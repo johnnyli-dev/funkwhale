@@ -84,10 +84,8 @@ const isUIv2 = useLocalStorage('ui-v2', true)
   <UiApp/>
   <!-- <LegacyLayout v-else /> -->
 </template>
-
 <style>
 html, body {
   font-size: 16px;
 }
-
 </style>
