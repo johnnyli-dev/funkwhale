@@ -3,6 +3,8 @@ import { defineConfig, type PluginOption } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 import UnoCSS from 'unocss/vite'
+import { fileURLToPath, URL } from 'node:url'
+import UnoCSS from 'unocss/vite'
 
 import manifest from './pwa-manifest.json'
 
