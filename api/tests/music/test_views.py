@@ -1615,3 +1615,33 @@ def test_album_create_artist_credit(factories, logged_in_api_client):
         url, {"artist": artist.pk, "title": "super album"}, format="json"
     )
     assert response.status_code == 204
+
+
+def test_can_create_upload_group_without_name(logged_in_api_client):
+    count = models.UploadGroup.objects.count()
+
+    url = reverse("api:v2:upload-groups-list")
+    response = logged_in_api_client.post(url)
+
+    assert response.status_code == 201
+    assert count + 1 == models.UploadGroup.objects.count()
+    assert response.data.get("guid") != ""
+    assert response.data.get("name") != ""
+    assert "https://test.federation/api/v2/upload-groups/" in response.data.get(
+        "uploadUrl"
+    )
+
+
+def test_can_create_upload_group_with_name(logged_in_api_client):
+    count = models.UploadGroup.objects.count()
+
+    url = reverse("api:v2:upload-groups-list")
+    response = logged_in_api_client.post(url, {"name": "Test Name"})
+
+    assert response.status_code == 201
+    assert count + 1 == models.UploadGroup.objects.count()
+    assert response.data.get("guid") != ""
+    assert response.data.get("name") == "Test Name"
+    assert "https://test.federation/api/v2/upload-groups/" in response.data.get(
+        "uploadUrl"
+    )
