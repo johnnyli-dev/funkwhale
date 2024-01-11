@@ -640,6 +640,35 @@ def test_listen_transcode_in_place(
     )
 
 
+def test_user_can_retrieve_another_user_library(factories, logged_in_api_client):
+    library = factories["music.Library"]()
+
+    url = reverse("api:v1:libraries-detail", kwargs={"uuid": library.uuid})
+    response = logged_in_api_client.get(url)
+
+    assert response.status_code == 200
+    assert response.data["uuid"] == str(library.uuid)
+
+
+def test_user_can_create_library(factories, logged_in_api_client):
+    actor = logged_in_api_client.user.create_actor()
+    url = reverse("api:v1:libraries-list")
+
+    response = logged_in_api_client.post(
+        url, {"name": "hello", "description": "world", "privacy_level": "me"}
+    )
+    library = actor.libraries.first()
+
+    assert response.status_code == 201
+
+    assert library.actor == actor
+    assert library.name == "hello"
+    assert library.description == "world"
+    assert library.privacy_level == "me"
+    assert library.fid == library.get_federation_id()
+    assert library.followers_url == library.fid + "/followers"
+
+
 def test_user_can_list_their_library(factories, logged_in_api_client):
     actor = logged_in_api_client.user.create_actor()
     library = factories["music.Library"](actor=actor)
@@ -1724,3 +1753,33 @@ def test_can_patch_upload_list(factories, logged_in_api_client):
 
     assert response.status_code == 200
     assert upload.library.privacy_level == "everyone"
+
+
+def test_can_create_upload_group_without_name(logged_in_api_client):
+    count = models.UploadGroup.objects.count()
+
+    url = reverse("api:v2:upload-groups-list")
+    response = logged_in_api_client.post(url)
+
+    assert response.status_code == 201
+    assert count + 1 == models.UploadGroup.objects.count()
+    assert response.data.get("guid") != ""
+    assert response.data.get("name") != ""
+    assert "https://test.federation/api/v2/upload-groups/" in response.data.get(
+        "uploadUrl"
+    )
+
+
+def test_can_create_upload_group_with_name(logged_in_api_client):
+    count = models.UploadGroup.objects.count()
+
+    url = reverse("api:v2:upload-groups-list")
+    response = logged_in_api_client.post(url, {"name": "Test Name"})
+
+    assert response.status_code == 201
+    assert count + 1 == models.UploadGroup.objects.count()
+    assert response.data.get("guid") != ""
+    assert response.data.get("name") == "Test Name"
+    assert "https://test.federation/api/v2/upload-groups/" in response.data.get(
+        "uploadUrl"
+    )
