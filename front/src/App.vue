@@ -22,6 +22,7 @@ const ShortcutsModal = defineAsyncComponent(() => import('~/components/Shortcuts
 const AudioPlayer = defineAsyncComponent(() => import('~/components/audio/Player.vue'))
 const Sidebar = defineAsyncComponent(() => import('~/components/Sidebar.vue'))
 const Queue = defineAsyncComponent(() => import('~/components/Queue.vue'))
+import { useLocalStorage } from '@vueuse/core'
 
 const logger = useLogger()
 logger.debug('App setup()')
@@ -79,10 +80,12 @@ const { width } = useWindowSize()
 // NOTE: We're not checking if we're authenticated in the store,
 //       because we want to learn if we are authenticated at all
 store.dispatch('auth/fetchUser')
+
+const isUIv2 = useLocalStorage('ui-v2', false)
 </script>
 
 <template>
-  <UiApp v-if="route.fullPath.startsWith('/ui')" />
+  <UiApp v-if="isUIv2" />
   <LegacyLayout v-else />
 </template>
 
