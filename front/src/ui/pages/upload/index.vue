@@ -88,6 +88,7 @@ const { state: items } = useAsyncState(
 
 
     <FwButton :disabled="!target" @click="openLibrary">
+    <FwButton @click="openLibrary">
       Open library
     </FwButton>
   </div>

@@ -79,12 +79,6 @@ useIntervalFn(() => {
 //       because we want to learn if we are authenticated at all
 store.dispatch('auth/fetchUser')
 
-// TODO:
-// Research...
-// - "What is the use case for this toggle?"
-// - "Is Local Storage (persistence on a specific browser
-//    on a specific machine) the right place?"
-const isUIv2 = useLocalStorage('ui-v2', true)
 </script>
 
 <template>

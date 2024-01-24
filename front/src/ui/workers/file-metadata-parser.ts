@@ -2,8 +2,7 @@
 
 import { getCoverUrl, getTags } from '~/ui/composables/metadata'
 
-
-const parse = async (id: number, file: File) => {
+const parse = async (id: string, file: File) => {
   try {
     console.log(`[${id}] parsing...`)
     const tags = await getTags(file)

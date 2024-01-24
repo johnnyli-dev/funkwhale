@@ -556,7 +556,7 @@ const tabs = computed(() => [
     <RouterLink
       v-for="tab in tabs"
       :key="tab.key"
-      :to="`/upload/${tab.key}`"
+      :to="`/ui/upload/${tab.key}`"
       custom
       #="{ navigate, isExactActive }"
     >

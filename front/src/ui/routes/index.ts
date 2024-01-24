@@ -50,7 +50,7 @@ export default [
             beforeEnter: (_to, _from, next) => {
               const uploads = useUploadsStore()
               if (uploads.uploadGroups.length === 0) {
-                next('/upload')
+                next('/ui/upload')
               } else {
                 next()
               }
