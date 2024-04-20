@@ -295,8 +295,6 @@ CONTEXTS = [
                 "Artist": "fw:Artist",
                 "ArtistCredit": "fw:ArtistCredit",
                 "Library": "fw:Library",
-                # might be possible to do "Favorite": "as:Like" ?
-                "Favorite": "fw:Favorite",
                 "bitrate": {"@id": "fw:bitrate", "@type": "xsd:nonNegativeInteger"},
                 "size": {"@id": "fw:size", "@type": "xsd:nonNegativeInteger"},
                 "position": {"@id": "fw:position", "@type": "xsd:nonNegativeInteger"},
