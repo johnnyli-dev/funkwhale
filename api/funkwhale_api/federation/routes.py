@@ -674,3 +674,6 @@ def inbox_delete_favorite(payload, context):
         logger.debug("Discarding deletion of unkwnown favorite %s", favorite_id)
         return
     favorite.delete()
+
+
+# to do : listening routes and broadcast
