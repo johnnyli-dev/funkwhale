@@ -154,7 +154,6 @@ def browse_dir(root, path):
 
 
 def get_artist_credit_string(obj):
-    # to do : index ?
     final_credit = ""
     for ac in obj.artist_credit.all():
         final_credit = final_credit + ac.credit + ac.joinphrase

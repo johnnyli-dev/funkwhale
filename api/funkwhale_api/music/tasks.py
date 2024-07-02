@@ -582,16 +582,15 @@ def _get_track(data, attributed_to=None, query_mb=True, **forced_values):
         )
         track_artists_credits = [track_artist_credit]
     else:
-        if mbid := query_mb and (
-            data.get("musicbrainz_id", None) or data.get("mbid", None)
-        ):
+        mbid = query_mb and (data.get("musicbrainz_id", None) or data.get("mbid", None))
+        try:
             track_artists_credits = get_or_create_artists_credits_from_musicbrainz(
                 "recording",
                 mbid,
                 attributed_to=attributed_to,
                 from_activity_id=from_activity_id,
             )
-        else:
+        except (NoMbid, ResponseError, NetworkError):
             track_artists_credits = (
                 get_or_create_artists_credits_from_artist_credit_metadata(
                     artist_credit_data,
@@ -606,23 +605,25 @@ def _get_track(data, attributed_to=None, query_mb=True, **forced_values):
     else:
         if album_artists_credits:
             pass
-        elif mbid := query_mb and (data.get("musicbrainz_albumid", None) or album_mbid):
+        mbid = query_mb and (data.get("musicbrainz_albumid", None) or album_mbid)
+        try:
             album_artists_credits = get_or_create_artists_credits_from_musicbrainz(
                 "release",
                 mbid,
                 attributed_to=attributed_to,
                 from_activity_id=from_activity_id,
             )
-        elif album_artists := getter(data, "album", "artist_credit", default=None):
-            album_artists_credits = (
-                get_or_create_artists_credits_from_artist_credit_metadata(
-                    album_artists,
-                    attributed_to=attributed_to,
-                    from_activity_id=from_activity_id,
+        except (NoMbid, ResponseError, NetworkError):
+            if album_artists := getter(data, "album", "artist_credit", default=None):
+                album_artists_credits = (
+                    get_or_create_artists_credits_from_artist_credit_metadata(
+                        album_artists,
+                        attributed_to=attributed_to,
+                        from_activity_id=from_activity_id,
+                    )
                 )
-            )
-        else:
-            album_artists_credits = track_artists_credits
+            else:
+                album_artists_credits = track_artists_credits
 
         # get / create album
         if "album" in data:
@@ -781,19 +782,27 @@ def get_or_create_artist(artist_data, attributed_to, from_activity_id):
     return artist
 
 
+class NoMbid(Exception):
+    pass
+
+
 def get_or_create_artists_credits_from_musicbrainz(
-    mb_obj_type, track_mbid, attributed_to, from_activity_id
+    mb_obj_type, mbid, attributed_to, from_activity_id
 ):
+    if not mbid:
+        raise NoMbid
+
     try:
         if mb_obj_type == "release":
-            mb_obj = musicbrainz.api.releases.get(track_mbid, includes=["artists"])
+            mb_obj = musicbrainz.api.releases.get(mbid, includes=["artists"])
         elif mb_obj_type == "recording":
-            mb_obj = musicbrainz.api.recordings.get(track_mbid, includes=["artists"])
+            mb_obj = musicbrainz.api.recordings.get(mbid, includes=["artists"])
     except (ResponseError, NetworkError) as e:
-        raise UploadImportError(
-            code=f"Couldn't get Musicbrainz information for {mb_obj_type} with {track_mbid} mbid  \
+        logger.warning(
+            f"Couldn't get Musicbrainz information for {mb_obj_type} with {mbid} mbid  \
             because of the following exception : {e}"
         )
+        raise e
 
     artists_credits = []
     acs = mb_obj.get("recording", mb_obj)["artist-credit"]

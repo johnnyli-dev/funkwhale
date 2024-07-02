@@ -643,6 +643,9 @@ class Track(APIModelMixin):
         kwargs.update({"title": title})
         return cls.objects.get_or_create(title__iexact=title, defaults=kwargs)
 
+    # to do : not used anymore, allow increase of performance when importing tracks using mbids.
+    # In its actual state it will not work since it assume track_data["recording"]["artist-credit"] can
+    # contain a joinphrase but it's not he case. Needs to be updated.
     @classmethod
     def get_or_create_from_release(cls, release_mbid, mbid):
         release_mbid = str(release_mbid)
@@ -670,7 +673,7 @@ class Track(APIModelMixin):
             try:
                 ac_mbid = ac["artist"]["id"]
             except TypeError:
-                # it's probably a string, like "feat.". This is not used but can be helpful
+                # it's probably a string, like "feat.".
                 continue
 
             track_artist = Artist.get_or_create_from_api(ac_mbid)[0]
