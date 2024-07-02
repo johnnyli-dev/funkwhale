@@ -503,7 +503,6 @@ class ArtistField(serializers.Field):
             data.get("artists", ""), None, None
         )
 
-        # to do : should handle this case by manually defaulting to mbids
         len_mbids = len(mbids)
         if (
             len(names_artists_credits_tuples) != len_mbids
