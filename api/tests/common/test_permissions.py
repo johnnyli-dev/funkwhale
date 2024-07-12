@@ -43,7 +43,7 @@ def test_owner_permission_read_only(anonymous_user, nodb_factories, api_request)
 
 @pytest.mark.parametrize(
     "privacy_level,expected",
-    [("me", False), ("instance", False), ("everyone", True)],
+    [("me", False), ("followers", False), ("instance", False), ("everyone", True)],
 )
 def test_privacylevel_permission_anonymous(
     factories, api_request, anonymous_user, privacy_level, expected
