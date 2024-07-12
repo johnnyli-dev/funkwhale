@@ -66,7 +66,8 @@ class PrivacyLevelPermission(BasePermission):
 
     def has_object_permission(self, request, view, obj):
         if not hasattr(obj, "user"):
-            # to do : it's a remote actor. We could trigger an update of the remote actor data
+            # to do : it's a remote actor object. It should be public.
+            # But we could trigger an update of the remote actor data
             # to avoid leaking data
             return True
         if obj.user.actor.privacy_level == "everyone":
@@ -91,7 +92,7 @@ class PrivacyLevelPermission(BasePermission):
 
         elif (
             obj.user.actor.privacy_level == "followers"
-            and request.user.actor in obj.user.actor.get_followers()
+            and request.actor in obj.user.actor.get_followers()
         ):
             return True
         else:
