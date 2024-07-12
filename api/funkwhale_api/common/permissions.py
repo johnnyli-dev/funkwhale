@@ -62,6 +62,7 @@ class PrivacyLevelPermission(BasePermission):
     """
     Ensure the request user have acces to the object considering the privacylevel configuration
     of the user. Could be expanded to other objects type.
+    request.user is None if actor, else its Anonymous if user is not auth.
     """
 
     def has_object_permission(self, request, view, obj):
@@ -70,29 +71,36 @@ class PrivacyLevelPermission(BasePermission):
             # But we could trigger an update of the remote actor data
             # to avoid leaking data
             return True
+
         if obj.user.actor.privacy_level == "everyone":
             return True
+
         # user is anonymous
-        elif not hasattr(request.user, "actor"):
+        if hasattr(request, "actor"):
+            request_actor = request.actor
+        elif request.user and request.user.is_authenticated:
+            request_actor = request.user.actor
+        else:
             return False
-        elif obj.user.actor.privacy_level == "instance":
+
+        if obj.user.actor.privacy_level == "instance":
             # user is local
-            if hasattr(request.user, "actor"):
+            if request.user and hasattr(request.user, "actor"):
                 return True
-            elif request.actor.is_local():
+            elif hasattr(request, "actor") and request.actor.is_local:
                 return True
             else:
                 return False
 
-        elif (
-            obj.user.actor.privacy_level == "me"
-            and obj.user.actor == request.user.actor
-        ):
+        elif obj.user.actor.privacy_level == "me" and obj.user.actor == request_actor:
             return True
 
         elif (
             obj.user.actor.privacy_level == "followers"
-            and request.actor in obj.user.actor.get_followers()
+            and request_actor.pk
+            in obj.user.actor.received_user_follows.filter(approved=True).values_list(
+                "actor", flat=True
+            )
         ):
             return True
         else:
