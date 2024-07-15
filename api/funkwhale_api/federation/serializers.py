@@ -648,12 +648,6 @@ class FollowSerializer(serializers.Serializer):
         target = self.validated_data["object"]
         if target._meta.label == "music.Library":
             follow_class = models.LibraryFollow
-        elif (
-            target._meta.label == "federation.Actor"
-            and target.type == "Person"
-            and not target.get_channel()
-        ):
-            follow_class = models.UserFollow
         else:
             follow_class = models.Follow
         defaults = kwargs
@@ -730,10 +724,6 @@ class FollowActionSerializer(serializers.Serializer):
         if target._meta.label == "music.Library":
             expected = target.actor
             follow_class = models.LibraryFollow
-        # to do : what if the follow is an AP follow of an non fw object ?
-        elif target._meta.label == "federation.Actor" and not target.get_channel():
-            expected = target
-            follow_class = models.UserFollow
         else:
             expected = target
             follow_class = models.Follow
@@ -815,8 +805,6 @@ class UndoFollowSerializer(serializers.Serializer):
 
         if target._meta.label == "music.Library":
             follow_class = models.LibraryFollow
-        elif target._meta.label == "federation.Actor" and not target.get_channel():
-            follow_class = models.UserFollow
         else:
             follow_class = models.Follow
 
@@ -2167,7 +2155,7 @@ class IndexSerializer(jsonld.JsonLdSerializer):
         return d
 
 
-class TrackFavoriteSerializer(jsonld.JsonLdSerializer):
+class FavoriteSerializer(jsonld.JsonLdSerializer):
     type = serializers.ChoiceField(choices=[contexts.AS.Like])
     id = serializers.URLField(max_length=500)
     object = serializers.URLField(max_length=500)
@@ -2179,6 +2167,8 @@ class TrackFavoriteSerializer(jsonld.JsonLdSerializer):
             "actor": jsonld.first_id(contexts.AS.actor),
         }
 
+
+class TrackFavoriteSerializer(FavoriteSerializer):
     def to_representation(self, favorite):
         payload = {
             "type": "Like",
@@ -2197,7 +2187,6 @@ class TrackFavoriteSerializer(jsonld.JsonLdSerializer):
             actor=actors.get_service_actor(),
             serializer_class=TrackSerializer,
         )
-
         return favorites_models.TrackFavorite.objects.create(
             fid=validated_data.get("id"),
             uuid=uuid.uuid4(),

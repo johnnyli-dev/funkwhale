@@ -358,7 +358,7 @@ def test_undo_follow_serializer_representation(factories):
         "followed_name",
         "follow_factory",
     ),
-    [("audio.Channel", "federation.Follow"), ("users.User", "federation.UserFollow")],
+    [("audio.Channel", "federation.Follow"), ("users.User", "federation.Follow")],
 )
 def test_undo_follow_serializer_save(factories, followed_name, follow_factory):
     follow = factories[follow_factory](approved=True)
@@ -379,7 +379,7 @@ def test_undo_follow_serializer_save(factories, followed_name, follow_factory):
         with pytest.raises(models.Follow.DoesNotExist):
             follow.refresh_from_db()
     else:
-        with pytest.raises(models.UserFollow.DoesNotExist):
+        with pytest.raises(models.Follow.DoesNotExist):
             follow.refresh_from_db()
 
 

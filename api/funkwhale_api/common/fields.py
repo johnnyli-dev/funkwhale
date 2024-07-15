@@ -24,14 +24,10 @@ def privacy_level_query(user, lookup_field="privacy_level", user_field="user"):
     if user.is_anonymous:
         return models.Q(**{lookup_field: "everyone"})
 
-    actors_follows = user.actor.user_follows.filter(approved=True).values_list(
-        "target", flat=True
-    )
-
     followers_query = models.Q(
         **{
             f"{lookup_field}": "followers",
-            f"{user_field}__actor__pk__in": actors_follows,
+            f"{user_field}__actor__in": user.actor.get_approved_followings(),
         }
     )
     return (

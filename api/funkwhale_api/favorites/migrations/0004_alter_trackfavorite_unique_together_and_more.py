@@ -13,7 +13,6 @@ def get_user_actor(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("federation", "0029_userfollow"),
         ("music", "0057_auto_20221118_2108"),
         ("favorites", "0003_trackfavorite_actor_trackfavorite_fid_and_more"),
     ]

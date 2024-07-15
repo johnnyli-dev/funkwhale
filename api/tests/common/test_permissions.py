@@ -106,7 +106,7 @@ def test_privacylevel_permission_followers(
     user = factories["users.User"]()
     user.create_actor(privacy_level=privacy_level)
 
-    user_follow = factories["federation.UserFollow"](target=user.actor, approved=True)
+    user_follow = factories["federation.Follow"](target=user.actor, approved=True)
     view = APIView.as_view()
     permission = permissions.PrivacyLevelPermission()
     request = api_request.get("/")
