@@ -252,6 +252,10 @@ class Actor(models.Model):
         follows = self.received_follows.filter(approved=True)
         return self.followers.filter(pk__in=follows.values_list("actor", flat=True))
 
+    def get_approved_followings(self):
+        follows = self.emitted_follows.filter(approved=True)
+        return Actor.objects.filter(pk__in=follows.values_list("target", flat=True))
+
     def should_autoapprove_follow(self, actor):
         if self.get_channel():
             return True
@@ -641,15 +645,3 @@ def update_denormalization_follow_deleted(sender, instance, **kwargs):
         music_models.TrackActor.objects.filter(
             actor=instance.actor, upload__in=instance.target.uploads.all()
         ).delete()
-
-
-class UserFollow(AbstractFollow):
-    actor = models.ForeignKey(
-        Actor, related_name="user_follows", on_delete=models.CASCADE
-    )
-    target = models.ForeignKey(
-        Actor, related_name="received_user_follows", on_delete=models.CASCADE
-    )
-
-    class Meta:
-        unique_together = ["actor", "target"]
