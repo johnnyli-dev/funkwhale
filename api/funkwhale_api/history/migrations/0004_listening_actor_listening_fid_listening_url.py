@@ -14,7 +14,6 @@ def gen_uuid(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("federation", "0029_userfollow"),
         ("history", "0003_listening_source"),
     ]
 

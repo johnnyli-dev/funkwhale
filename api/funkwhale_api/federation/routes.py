@@ -616,15 +616,15 @@ def outbox_delete_album(context):
 
 
 @outbox.register({"type": "Like", "object.type": "Track"})
-def outbox_create_favorite(context):
-    favorite = context["favorite"]
-    actor = favorite.actor
+def outbox_create_track_favorite(context):
+    track = context["track"]
+    actor = context["actor"]
 
     serializer = serializers.ActivitySerializer(
         {
             "type": "Like",
-            "id": favorite.fid,
-            "object": {"type": "Track", "id": favorite.track.fid},
+            "id": context["id"],
+            "object": {"type": "Track", "id": track.fid},
         }
     )
     yield {

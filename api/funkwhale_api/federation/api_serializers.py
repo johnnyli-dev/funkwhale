@@ -97,14 +97,14 @@ class LibraryFollowSerializer(serializers.ModelSerializer):
         return federation_serializers.APIActorSerializer(o.actor).data
 
 
-class UserFollowSerializer(serializers.ModelSerializer):
+class FollowSerializer(serializers.ModelSerializer):
     target = common_serializers.RelatedField(
         "fid", federation_serializers.APIActorSerializer(), required=True
     )
     actor = serializers.SerializerMethodField()
 
     class Meta:
-        model = models.UserFollow
+        model = models.Follow
         fields = ["creation_date", "actor", "uuid", "target", "approved"]
         read_only_fields = ["uuid", "actor", "approved", "creation_date"]
 
@@ -112,7 +112,7 @@ class UserFollowSerializer(serializers.ModelSerializer):
         request_actor = self.context["actor"]
         if v == request_actor:
             raise serializers.ValidationError("You cannot follow yourself")
-        if v.received_user_follows.filter(actor=request_actor).exists():
+        if v.received_follows.filter(actor=request_actor).exists():
             raise serializers.ValidationError("You are already following this user")
         return v
 
@@ -132,7 +132,7 @@ def serialize_generic_relation(activity, obj):
         data["name"] = obj.name
     if (
         data["type"] == "federation.LibraryFollow"
-        or data["type"] == "federation.UserFollow"
+        or data["type"] == "federation.Follow"
     ):
         data["approved"] = obj.approved
     return data

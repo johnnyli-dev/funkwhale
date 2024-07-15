@@ -11,7 +11,6 @@ from funkwhale_api.federation import (
 )
 from funkwhale_api.moderation import serializers as moderation_serializers
 from funkwhale_api.favorites import models as favorites_models
-from funkwhale_api.favorites import serializers as favorites_serializers
 
 
 @pytest.mark.parametrize(
@@ -91,7 +90,7 @@ def test_inbox_routes(route, handler):
         ),
         (
             {"type": "Like", "object": {"type": "Track"}},
-            routes.outbox_create_favorite,
+            routes.outbox_create_track_favorite,
         ),
     ],
 )
@@ -159,7 +158,7 @@ def test_inbox_follow_user_autoapprove(factories, mocker):
         payload,
         context={"actor": remote_actor, "inbox_items": [ii], "raise_exception": True},
     )
-    follow = local_actor.received_user_follows.latest("id")
+    follow = local_actor.received_follows.latest("id")
 
     assert result["object"] == local_actor
     assert result["related_object"] == follow
@@ -1036,12 +1035,15 @@ def test_outbox_flag(factory_name, factory_kwargs, factories, mocker):
     assert activity["actor"] == actors.get_service_actor()
 
 
-def test_outbox_create_favorite(factories, mocker):
+def test_outbox_create_track_favorite(factories, mocker):
     user = factories["users.User"](with_actor=True)
     favorite = factories["favorites.TrackFavorite"](actor=user.actor)
-    userfollow = factories["federation.UserFollow"](target=favorite.actor)
 
-    activity = list(routes.outbox_create_favorite({"favorite": favorite}))[0]
+    activity = list(
+        routes.outbox_create_track_favorite(
+            {"track": favorite.track, "actor": user.actor, "id": favorite.fid}
+        )
+    )[0]
     serializer = serializers.ActivitySerializer(
         {
             "type": "Like",
@@ -1055,7 +1057,7 @@ def test_outbox_create_favorite(factories, mocker):
     assert activity["actor"] == favorite.actor
 
 
-def test_inbox_create_favorite(factories, mocker):
+def test_inbox_create_track_favorite(factories, mocker):
     actor = factories["federation.Actor"]()
     favorite = factories["favorites.TrackFavorite"](actor=actor)
     serializer = serializers.TrackFavoriteSerializer(favorite)
@@ -1077,31 +1079,7 @@ def test_inbox_create_favorite(factories, mocker):
     assert init.call_count == 1
     args = init.call_args
     assert args[1]["data"] == serializers.TrackFavoriteSerializer(result["object"]).data
-    # assert args[1]["context"] == {"activity": activity, "actor": favorite.actor}
     assert save.call_count == 1
     assert favorites_models.TrackFavorite.objects.filter(
         track=favorite.track, actor=favorite.actor
     ).exists()
-
-
-def test_routes_user(factories):
-    favorite = factories["favorites.TrackFavorite"]()
-    follow = factories["federation.UserFollow"](target=favorite.actor, approved=True)
-    data = serializers.TrackFavoriteSerializer(favorite).data
-    serializer = serializers.ActivitySerializer(
-        {
-            "type": "Create",
-            "object": data,
-            "actor": favorite.actor.fid,
-        }
-    )
-
-    activities = routes.inbox.dispatch(
-        serializer.data,
-        context={
-            "activity": serializer.data,
-            "actor": favorite.actor.fid,
-            # "inbox_items": activity.inbox_items.filter(is_read=False).order_by("id"),
-        },
-    )
-    assert len(activities) == 1

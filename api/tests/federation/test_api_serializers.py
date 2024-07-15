@@ -182,11 +182,11 @@ def test_fetch_serializer_unhandled_obj(factories, to_api_date):
     assert api_serializers.FetchSerializer(fetch).data == expected
 
 
-def test_user_follow_serializer_do_not_allow_already_followed(factories):
+def test_follow_serializer_do_not_allow_already_followed(factories):
     actor = factories["federation.Actor"]()
-    follow = factories["federation.UserFollow"](actor=actor)
+    follow = factories["federation.Follow"](actor=actor)
 
-    serializer = api_serializers.UserFollowSerializer(context={"actor": actor})
+    serializer = api_serializers.FollowSerializer(context={"actor": actor})
     with pytest.raises(
         api_serializers.serializers.ValidationError, match=r"You cannot follow yourself"
     ):

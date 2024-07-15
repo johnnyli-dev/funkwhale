@@ -646,11 +646,11 @@ def test_index_libraries_page(factories, api_client, preferences):
 
 def test_get_followers(factories, logged_in_api_client):
     actor = logged_in_api_client.user.create_actor()
-    factories["federation.UserFollow"](target=actor, approved=True)
-    factories["federation.UserFollow"](target=actor, approved=True)
-    factories["federation.UserFollow"](target=actor, approved=True)
-    factories["federation.UserFollow"](target=actor, approved=True)
-    factories["federation.UserFollow"](target=actor, approved=True)
+    factories["federation.Follow"](target=actor, approved=True)
+    factories["federation.Follow"](target=actor, approved=True)
+    factories["federation.Follow"](target=actor, approved=True)
+    factories["federation.Follow"](target=actor, approved=True)
+    factories["federation.Follow"](target=actor, approved=True)
 
     url = reverse(
         "federation:actors-followers",
@@ -662,11 +662,11 @@ def test_get_followers(factories, logged_in_api_client):
 
 def test_get_following(factories, logged_in_api_client):
     actor = logged_in_api_client.user.create_actor()
-    factories["federation.UserFollow"](actor=actor, approved=True)
-    factories["federation.UserFollow"](actor=actor, approved=True)
-    factories["federation.UserFollow"](actor=actor, approved=True)
-    factories["federation.UserFollow"](actor=actor, approved=True)
-    factories["federation.UserFollow"](actor=actor, approved=True)
+    factories["federation.Follow"](actor=actor, approved=True)
+    factories["federation.Follow"](actor=actor, approved=True)
+    factories["federation.Follow"](actor=actor, approved=True)
+    factories["federation.Follow"](actor=actor, approved=True)
+    factories["federation.Follow"](actor=actor, approved=True)
 
     url = reverse(
         "federation:actors-following",
