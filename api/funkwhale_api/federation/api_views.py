@@ -314,7 +314,7 @@ class ActorViewSet(mixins.RetrieveModelMixin, viewsets.GenericViewSet):
 
 
 @extend_schema_view(
-    list=extend_schema(operation_id="get_federation_user_follows"),
+    list=extend_schema(operation_id="get_federation_received_follows"),
     create=extend_schema(operation_id="create_federation_user_follow"),
 )
 class UserFollowViewSet(
@@ -326,11 +326,12 @@ class UserFollowViewSet(
 ):
     lookup_field = "uuid"
     queryset = (
-        models.UserFollow.objects.all()
+        models.Follow.objects.all()
         .order_by("-creation_date")
         .select_related("actor", "target")
+        .filter(actor__type="Person")
     )
-    serializer_class = api_serializers.UserFollowSerializer
+    serializer_class = api_serializers.FollowSerializer
     permission_classes = [oauth_permissions.ScopePermission]
     required_scope = "follows"
     # to do :
@@ -377,7 +378,7 @@ class UserFollowViewSet(
             follow = self.queryset.get(
                 target=self.request.user.actor, uuid=kwargs["uuid"]
             )
-        except models.UserFollow.DoesNotExist:
+        except models.Follow.DoesNotExist:
             return response.Response({}, status=404)
         update_follow(follow, approved=True)
         return response.Response(status=204)
@@ -389,7 +390,7 @@ class UserFollowViewSet(
             follow = self.queryset.get(
                 target=self.request.user.actor, uuid=kwargs["uuid"]
             )
-        except models.UserFollow.DoesNotExist:
+        except models.Follow.DoesNotExist:
             return response.Response({}, status=404)
 
         update_follow(follow, approved=False)

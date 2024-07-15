@@ -1,13 +1,11 @@
 import pytest
 from django.contrib.auth.models import AnonymousUser
-from django.db.models import Q, QuerySet
+from django.db.models import Q
 
 from funkwhale_api.common import fields
-from funkwhale_api.users.factories import UserFactory
 
 from funkwhale_api.history import models
 from funkwhale_api.favorites import models as favorite_models
-from funkwhale_api.federation import models as federation_models
 
 
 def test_privacy_level_query(factories):
@@ -17,9 +15,7 @@ def test_privacy_level_query(factories):
         | Q(privacy_level="me", user=user)
         | Q(
             privacy_level="followers",
-            user__actor__pk__in=user.actor.user_follows.filter(
-                approved=True
-            ).values_list("target", flat=True),
+            user__actor__in=user.actor.get_approved_followings(),
         )
     )
 
@@ -34,22 +30,20 @@ def test_privacy_level_query(factories):
 
 def test_privacy_level_query_followers(factories):
     user = factories["users.User"](with_actor=True)
-    target = factories["users.User"]()
-    target.create_actor(privacy_level="followers")
+    target = factories["users.User"](with_actor=True)
+    target.actor.privacy_level = "followers"
+    target.actor.save()
 
-    target.refresh_from_db()
-
-    userfollow = factories["federation.UserFollow"](
+    userfollow = factories["federation.Follow"](
         actor=user.actor, target=target.actor, approved=True
     )
+    assert user.actor.get_approved_followings()[0] == target.actor
+
     listening = factories["history.Listening"](actor=userfollow.target)
     favorite = factories["favorites.TrackFavorite"](actor=userfollow.target)
-
-    factories["history.Listening"]()
     factories["history.Listening"]()
     factories["favorites.TrackFavorite"]()
     factories["favorites.TrackFavorite"]()
-
     queryset = models.Listening.objects.all().filter(
         fields.privacy_level_query(user, "actor__privacy_level", "actor__user")
     )
@@ -68,7 +62,7 @@ def test_privacy_level_query_not_followers(factories):
 
     target.refresh_from_db()
 
-    userfollow = factories["federation.UserFollow"](target=target.actor, approved=True)
+    userfollow = factories["federation.Follow"](target=target.actor, approved=True)
     listening = factories["history.Listening"](actor=userfollow.target)
     favorite = factories["favorites.TrackFavorite"](actor=userfollow.target)
 

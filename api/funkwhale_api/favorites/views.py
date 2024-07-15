@@ -55,7 +55,11 @@ class TrackFavoriteViewSet(
         record.send(instance)
         routes.outbox.dispatch(
             {"type": "Like", "object": {"type": "Track"}},
-            context={"favorite": instance},
+            context={
+                "track": instance.track,
+                "actor": instance.actor,
+                "id": instance.fid,
+            },
         )
         return Response(
             serializer.data, status=status.HTTP_201_CREATED, headers=headers
