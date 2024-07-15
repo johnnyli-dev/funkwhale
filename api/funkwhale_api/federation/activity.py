@@ -453,18 +453,11 @@ def prepare_deliveries_and_inbox_items(recipient_list, type, allowed_domains=Non
         elif r == PUBLIC_ADDRESS:
             urls.append(r)
         elif isinstance(r, dict) and r["type"] == "followers":
-            # to do : rename user_received_follows to received_follows ? Could clash with Follow model
             received_follows = (
                 r["target"]
                 .received_follows.filter(approved=True)
                 .select_related("actor__user")
             )
-            if not received_follows and hasattr(r["target"], "received_user_follows"):
-                received_follows = (
-                    r["target"]
-                    .received_user_follows.filter(approved=True)
-                    .select_related("actor__user")
-                )
             for follow in received_follows:
                 actor = follow.actor
                 if actor.is_local:

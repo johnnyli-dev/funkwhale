@@ -183,12 +183,6 @@ class ActorViewSet(FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericV
     def followers(self, request, *args, **kwargs):
         actor = self.get_object()
         followers = list(actor.get_approved_followers())
-        followers.extend(
-            actor.received_user_follows.filter(approved=True).values_list(
-                "actor", flat=True
-            )
-        )
-        actors_followers = models.Actor.objects.filter(pk__in=followers)
         conf = {
             "id": federation_utils.full_url(
                 reverse(
@@ -196,7 +190,7 @@ class ActorViewSet(FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericV
                     kwargs={"preferred_username": actor.preferred_username},
                 )
             ),
-            "items": actors_followers,
+            "items": followers,
             "item_serializer": serializers.ActorSerializer,
             "page_size": 100,
             "actor": None,
@@ -218,12 +212,6 @@ class ActorViewSet(FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericV
         followings = list(
             actor.emitted_follows.filter(approved=True).values_list("target", flat=True)
         )
-        followings.extend(
-            actor.user_follows.filter(approved=True).values_list("target", flat=True)
-        )
-        actors_followings = models.Actor.objects.filter(pk__in=followings).order_by(
-            "preferred_username"
-        )
         conf = {
             "id": federation_utils.full_url(
                 reverse(
@@ -231,7 +219,7 @@ class ActorViewSet(FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericV
                     kwargs={"preferred_username": actor.preferred_username},
                 )
             ),
-            "items": actors_followings,
+            "items": followings,
             "item_serializer": serializers.ActorSerializer,
             "page_size": 100,
             "actor": None,
