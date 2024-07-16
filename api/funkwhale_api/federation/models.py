@@ -218,8 +218,6 @@ class Actor(models.Model):
         on_delete=models.SET_NULL,
         related_name="iconed_actor",
     )
-    privacy_level = fields.get_privacy_field()
-
     objects = ActorQuerySet.as_manager()
 
     class Meta:

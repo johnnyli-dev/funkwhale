@@ -30,10 +30,7 @@ def test_privacy_level_query(factories):
 
 def test_privacy_level_query_followers(factories):
     user = factories["users.User"](with_actor=True)
-    target = factories["users.User"](with_actor=True)
-    target.actor.privacy_level = "followers"
-    target.actor.save()
-
+    target = factories["users.User"](with_actor=True, privacy_level="followers")
     userfollow = factories["federation.Follow"](
         actor=user.actor, target=target.actor, approved=True
     )
@@ -45,10 +42,10 @@ def test_privacy_level_query_followers(factories):
     factories["favorites.TrackFavorite"]()
     factories["favorites.TrackFavorite"]()
     queryset = models.Listening.objects.all().filter(
-        fields.privacy_level_query(user, "actor__privacy_level", "actor__user")
+        fields.privacy_level_query(user, "actor__user__privacy_level", "actor__user")
     )
     fav_qs = favorite_models.TrackFavorite.objects.all().filter(
-        fields.privacy_level_query(user, "actor__privacy_level", "actor__user")
+        fields.privacy_level_query(user, "actor__user__privacy_level", "actor__user")
     )
 
     assert listening in queryset
@@ -57,9 +54,8 @@ def test_privacy_level_query_followers(factories):
 
 def test_privacy_level_query_not_followers(factories):
     user = factories["users.User"](with_actor=True)
-    target = factories["users.User"]()
-    target.create_actor(privacy_level="followers")
-
+    target = factories["users.User"](privacy_level="followers")
+    target.create_actor()
     target.refresh_from_db()
 
     userfollow = factories["federation.Follow"](target=target.actor, approved=True)
@@ -72,10 +68,10 @@ def test_privacy_level_query_not_followers(factories):
     factories["favorites.TrackFavorite"]()
 
     queryset = models.Listening.objects.all().filter(
-        fields.privacy_level_query(user, "actor__privacy_level", "actor__user")
+        fields.privacy_level_query(user, "actor__user__privacy_level", "actor__user")
     )
     fav_qs = favorite_models.TrackFavorite.objects.all().filter(
-        fields.privacy_level_query(user, "actor__privacy_level", "actor__user")
+        fields.privacy_level_query(user, "actor__user__privacy_level", "actor__user")
     )
 
     assert listening not in queryset

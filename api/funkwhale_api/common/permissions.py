@@ -60,7 +60,7 @@ class OwnerPermission(BasePermission):
 
 class PrivacyLevelPermission(BasePermission):
     """
-    Ensure the request user have acces to the object considering the privacylevel configuration
+    Ensure the request actor have acces to the object considering the privacylevel configuration
     of the user.
     request.user is None if actor, else its Anonymous if user is not auth.
     """
@@ -75,8 +75,7 @@ class PrivacyLevelPermission(BasePermission):
             # But we could trigger an update of the remote actor data
             # to avoid leaking data (#2326)
             return True
-
-        if obj.user.actor.privacy_level == "everyone":
+        if obj.user.privacy_level == "everyone":
             return True
 
         # user is anonymous
@@ -87,7 +86,7 @@ class PrivacyLevelPermission(BasePermission):
         else:
             return False
 
-        if obj.user.actor.privacy_level == "instance":
+        if obj.user.privacy_level == "instance":
             # user is local
             if request.user and hasattr(request.user, "actor"):
                 return True
@@ -96,10 +95,10 @@ class PrivacyLevelPermission(BasePermission):
             else:
                 return False
 
-        elif obj.user.actor.privacy_level == "me" and obj.user.actor == request_actor:
+        elif obj.user.privacy_level == "me" and obj.user.actor == request_actor:
             return True
 
-        elif obj.user.actor.privacy_level == "followers" and (
+        elif obj.user.privacy_level == "followers" and (
             request_actor in obj.user.actor.get_approved_followers()
         ):
             return True

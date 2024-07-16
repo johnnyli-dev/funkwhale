@@ -199,7 +199,7 @@ def test_user_can_patch_his_own_settings(logged_in_api_client):
     assert response.status_code == 200
     user.refresh_from_db()
 
-    assert user.actor.privacy_level == "me"
+    assert user.privacy_level == "me"
 
 
 def test_user_can_patch_description(logged_in_api_client):

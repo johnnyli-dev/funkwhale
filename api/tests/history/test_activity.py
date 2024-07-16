@@ -54,8 +54,8 @@ def test_broadcast_listening_to_instance_activity(factories, mocker):
 
 def test_broadcast_listening_to_instance_activity_private(factories, mocker):
     p = mocker.patch("funkwhale_api.common.channels.group_send")
-    user = factories["users.User"]()
-    user.create_actor(privacy_level="me")
+    user = factories["users.User"](privacy_level="me")
+    user.create_actor()
     listening = factories["history.Listening"](actor=user.actor)
     data = serializers.ListeningActivitySerializer(listening).data
     consumer = activities.broadcast_listening_to_instance_activity

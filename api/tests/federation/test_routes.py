@@ -142,7 +142,7 @@ def test_inbox_follow_user_autoapprove(factories, mocker):
         "funkwhale_api.federation.activity.OutboxRouter.dispatch"
     )
 
-    local_actor = factories["users.User"]().create_actor(privacy_level="public")
+    local_actor = factories["users.User"](privacy_level="public").create_actor()
     remote_actor = factories["federation.Actor"]()
     ii = factories["federation.InboxItem"](actor=local_actor)
 

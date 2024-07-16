@@ -13,10 +13,10 @@ def test_get_activity(factories):
 
 
 def test_get_activity_honors_privacy_level(factories, anonymous_user):
-    user = factories["users.User"]()
-    user.create_actor(privacy_level="everyone")
-    user2 = factories["users.User"]()
-    user2.create_actor(privacy_level="instance")
+    user = factories["users.User"](privacy_level="everyone")
+    user.create_actor()
+    user2 = factories["users.User"](privacy_level="instance")
+    user2.create_actor()
 
     listening1 = factories["history.Listening"](actor=user.actor)
     favorite1 = factories["favorites.TrackFavorite"](actor=user.actor)
