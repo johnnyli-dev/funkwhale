@@ -49,7 +49,7 @@ class ListeningViewSet(
         queryset = super().get_queryset()
         queryset = queryset.filter(
             fields.privacy_level_query(
-                self.request.user, "actor__privacy_level", "actor__user"
+                self.request.user, "actor__user__privacy_level", "actor__user"
             )
         )
         tracks = (
