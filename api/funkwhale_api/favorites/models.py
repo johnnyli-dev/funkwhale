@@ -21,6 +21,7 @@ class TrackFavoriteQuerySet(models.QuerySet, common_models.LocalFromFidQuerySet)
             return self.filter(actor__privacy_level="everyone")
 
         if hasattr(actor, "user"):
+            breakpoint()
             me_query = models.Q(actor__privacy_level="me", actor=actor)
         me_query = models.Q(actor__privacy_level="me", actor=actor)
 

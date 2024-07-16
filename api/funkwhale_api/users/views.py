@@ -139,7 +139,6 @@ class UserViewSet(mixins.UpdateModelMixin, viewsets.GenericViewSet):
         serializer.save(request)
         return Response(status=204)
 
-    # to do : this work but maybe front should send privacy level update on the actor endpoint an not hte user endpoint ?
     def update(self, request, *args, **kwargs):
         if not self.request.user.username == kwargs.get("username"):
             return Response(status=403)

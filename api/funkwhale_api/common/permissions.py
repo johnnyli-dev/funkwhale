@@ -61,15 +61,19 @@ class OwnerPermission(BasePermission):
 class PrivacyLevelPermission(BasePermission):
     """
     Ensure the request user have acces to the object considering the privacylevel configuration
-    of the user. Could be expanded to other objects type.
+    of the user.
     request.user is None if actor, else its Anonymous if user is not auth.
     """
 
     def has_object_permission(self, request, view, obj):
-        if not hasattr(obj, "user"):
-            # to do : it's a remote actor object. It should be public.
+        if (
+            not hasattr(obj, "user")
+            and hasattr(obj, "actor")
+            and not obj.actor.is_local()
+        ):
+            # it's a remote actor object. It should be public.
             # But we could trigger an update of the remote actor data
-            # to avoid leaking data
+            # to avoid leaking data (#2326)
             return True
 
         if obj.user.actor.privacy_level == "everyone":

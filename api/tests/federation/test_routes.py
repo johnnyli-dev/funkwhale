@@ -137,7 +137,6 @@ def test_inbox_follow_library_autoapprove(factories, mocker):
     )
 
 
-# to do : autoapprove
 def test_inbox_follow_user_autoapprove(factories, mocker):
     mocked_outbox_dispatch = mocker.patch(
         "funkwhale_api.federation.activity.OutboxRouter.dispatch"
