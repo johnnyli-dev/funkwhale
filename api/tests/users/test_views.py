@@ -542,7 +542,7 @@ def test_user_change_email(logged_in_api_client, mocker, mailoutbox):
     assert len(mailoutbox) == 1
 
 
-# to do :
+# to do : privacy _level _dispatch_delete_activity
 # def test_user_changing_privacy_level_dispatch_delete_activity(
 #     logged_in_api_client, mocker
 # ):
