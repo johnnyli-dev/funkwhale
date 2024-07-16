@@ -334,8 +334,6 @@ class UserFollowViewSet(
     serializer_class = api_serializers.FollowSerializer
     permission_classes = [oauth_permissions.ScopePermission]
     required_scope = "follows"
-    # to do :
-    # filterset_class = filters.UserFollowFilter
     ordering_fields = ("creation_date",)
 
     @extend_schema(operation_id="get_federation_user_follow")
