@@ -38,7 +38,9 @@ def combined_recent(limit, **kwargs):
 
 
 def get_activity(user, limit=20):
-    query = fields.privacy_level_query(user, "actor__privacy_level", "actor__user")
+    query = fields.privacy_level_query(
+        user, "actor__user__privacy_level", "actor__user"
+    )
     querysets = [
         Listening.objects.filter(query)
         .select_related(

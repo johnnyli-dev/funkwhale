@@ -55,14 +55,14 @@ def test_playlist_inherits_user_privacy(logged_in_api_client):
     logged_in_api_client.user.create_actor()
     url = reverse("api:v1:playlists-list")
     user = logged_in_api_client.user
-    user.actor.privacy_level = "me"
+    user.privacy_level = "me"
     user.save()
 
     data = {"name": "test"}
 
     logged_in_api_client.post(url, data)
     playlist = user.playlists.latest("id")
-    assert playlist.privacy_level == user.actor.privacy_level
+    assert playlist.privacy_level == user.privacy_level
 
 
 @pytest.mark.parametrize(
