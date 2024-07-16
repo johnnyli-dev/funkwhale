@@ -433,3 +433,15 @@ def test_user_can_accept_or_reject_own_received_follows(
     mocked_dispatch.assert_called_once_with(
         {"type": action.title()}, context={"follow": follow}
     )
+
+
+# to do : protect follow endpoint
+def test_user_cannot_get_user_follow(factories, logged_in_api_client):
+    actor = logged_in_api_client.user.create_actor()
+    follow = factories["federation.Follow"](actor=actor)
+    factories["federation.Follow"]()
+
+    url = reverse("api:v1:federation:user-follows-detail", kwargs={"uuid": follow.uuid})
+    response = logged_in_api_client.get(url)
+
+    assert response.status_code == 403
