@@ -142,13 +142,6 @@ class UserViewSet(mixins.UpdateModelMixin, viewsets.GenericViewSet):
     def update(self, request, *args, **kwargs):
         if not self.request.user.username == kwargs.get("username"):
             return Response(status=403)
-        if "privacy_level" in request.data:
-            user = self.get_object()
-            request.data._mutable = True
-            privacy_level = request.data.pop("privacy_level")
-            request.data._mutable = False
-            user.actor.privacy_level = privacy_level[0]
-            user.actor.save()
         return super().update(request, *args, **kwargs)
 
     def partial_update(self, request, *args, **kwargs):
