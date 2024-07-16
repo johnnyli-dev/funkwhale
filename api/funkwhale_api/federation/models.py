@@ -257,7 +257,7 @@ class Actor(models.Model):
     def should_autoapprove_follow(self, actor):
         if self.get_channel():
             return True
-        if self.user.actor.privacy_level == "public":
+        if self.user.privacy_level == "public":
             return True
         return False
 
