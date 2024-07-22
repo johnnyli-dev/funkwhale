@@ -611,7 +611,7 @@ if AWS_ACCESS_KEY_ID:
     """
     Custom domain for serving your S3 files.
 
-    Useful is your provider offers a CDN-like service for your bucket.
+    Useful if your provider offers a CDN-like service for your bucket.
 
     .. important::
 
@@ -622,7 +622,7 @@ if AWS_ACCESS_KEY_ID:
     """
     Protocol to use when constructing the custom domain (see :attr:`AWS_S3_CUSTOM_DOMAIN`)
     .. important::
-        It must end with a `.`, remove `//`.
+        It must end with a `:`, remove `//`.
     """
     AWS_S3_ENDPOINT_URL = env("AWS_S3_ENDPOINT_URL", default=None)
     """
