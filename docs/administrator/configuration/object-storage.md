@@ -48,7 +48,7 @@ To set up S3-compatible storage, fill out the relevant details in the `.env` fil
 
 :::{dropdown} Environment variables
 
-Internally, Funkwhale uses the `django-storages` library. See [the documentation](https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html) for extensive details about the implemented environment variables.
+Internally, Funkwhale uses the `django-storages` library. See [the documentation](https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html) for more details about environment variables.
 
 ```{eval-rst}
 
