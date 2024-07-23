@@ -621,7 +621,7 @@ class IndexViewSet(FederationMixin, viewsets.GenericViewSet):
         return response.Response({}, status=200)
 
 
-# to do : this should follow privacy_level setting
+# to do : this should follow privacy_level setting and test retrieve
 class TrackFavoriteViewSet(
     FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet
 ):

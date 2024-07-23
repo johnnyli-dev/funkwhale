@@ -186,7 +186,7 @@ def logout(request):
 # to do : privacy downgrade
 def dispatch_privacy_downgrade(privacy_level, user):
     if privacy_level == "me" or privacy_level == "instance":
-        # this will automatically delete all related actor acitivities
+        # this will automatically delete all actor activities
         routes.outbox.dispatch(
             {"type": "Delete", "object": {"type": user.actor.type}},
             context={"actor": user.actor},
