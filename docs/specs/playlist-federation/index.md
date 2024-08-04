@@ -6,7 +6,7 @@ Playlists are a useful way to curate content and share curated lists of tracks. 
 
 ### Proposed Solution
 
-Make playlists a federated object to allow them to be added to remote libraries/pods. Send playlist updates throw federation activities. 
+Make playlists a federated object to allow them to be added to remote libraries/pods. Send playlist updates via federation activities. 
 
 ### Feature Behavior
 
@@ -17,7 +17,7 @@ Users will be able to click on a "Follow playlist" button. The playlist content 
 Adding a playlist to a library is an ActivityPub `Follow`. The follow request is made to an actor specially created for the playlist. 
 Endpoints and logic should follow the actual ActivityPub implementation : 
 - The follow request is accepted automatically if the playlist is public
-- When accepted, the playlist is added to the local pod, the playlist actor is maked has followed by the local actor
+- When accepted, the playlist is added to the local pod, the playlist actor is created has followed by the local actor
 
 For better understandability, the playlist actor should be named after the playlist name and the user actor owning the playlist. For example, if John has a "Rock" playlist, the actor should be called: john_rock_playlist.
 Add playlist update activities to notifications. 
@@ -26,7 +26,7 @@ Add playlist update activities to notifications.
 
 - Add a "Follow" button that will call an ActivityPub follow request on the playlist actor.
 - Update the playlist request in the "My library/Playlist" section to include followed playlist on top of owned playlist. 
-- make a viusual distinction betwenn owned and followed playlist in this page (optionnal)
+- Make a visual distinction between owned and followed playlist in this page (optional)
 
 ### Availability
 
