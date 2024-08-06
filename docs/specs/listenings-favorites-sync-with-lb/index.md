@@ -1,11 +1,8 @@
-Favorite and listenings sync with listenbrainz
-===
+# Favorite and listenings sync with listenbrainz
 
 ## The issue
 
 Currently, Funkwhale listens and favorites are useful only within the Funkwhale ecosystem. There is no way to import historical listens/favorites from other services, nor to communicate listens and favorites with external services to keep listening aligned across platforms.
-
-
 
 ## Proposed solution
 
@@ -18,8 +15,8 @@ The synchronization of content will behave as follows:
 - Funkwhale pulls new litenings from ListenBrainz on a daily basis for active users
 - The ListenBrainz plugin sends new listens and favorites to ListenBrainz when the user performs the corresponding action in Funkwhale
 
-
 ### Backend
+
 To facilitate syncing of data between Funkwhale and MusicBrainz, we need to update the ListenBrainz plugin to send favorites. We also need to create tasks to retrieve listenings and favorites from ListenBrainz.
 
 To keep track of where a favorite or listen occurred, we need to extend our data models to account for external sources. To do this, the following actions are needed:
@@ -34,7 +31,8 @@ On the server side, we require a new daily task to pull listenings and favorites
 
 ### Frontend
 
-Add the following options to the ListenBrainz plugin
+Add the following options to the ListenBrainz plugin :
+
 - User setting to set the listenbrainz User token
 - Push listens
 - Pull listens
@@ -46,13 +44,3 @@ Add the following options to the ListenBrainz plugin
 - [ ] Admin panel
 - [x] App frontend
 - [ ] CLI
-
-## Responsible parties
-
-
-## Open questions
-
-
-## Minimum viable product
-
-### Next steps
