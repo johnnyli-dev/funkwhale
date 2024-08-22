@@ -10,7 +10,7 @@ from django.db import transaction
 from django.db.models import F, Q
 from django.dispatch import receiver
 from django.utils import timezone
-from musicbrainzngs import ResponseError, NetworkError
+from musicbrainzngs import NetworkError, ResponseError
 from requests.exceptions import RequestException
 
 from funkwhale_api import musicbrainz
