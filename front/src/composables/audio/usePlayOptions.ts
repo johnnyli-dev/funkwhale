@@ -67,7 +67,8 @@ export default (props: PlayOptionsProps) => {
     }
 
     return artists
-  }); const filterArtist = async () => store.dispatch('moderation/hide', { type: 'artist', target: filterableArtist.value })
+  })
+  const filterArtist = async () => store.dispatch('moderation/hide', { type: 'artist', target: filterableArtist.value })
 
   const addMessage = (tracks: Track[]) => {
     if (!tracks.length) {

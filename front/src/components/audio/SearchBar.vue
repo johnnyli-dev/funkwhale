@@ -106,9 +106,9 @@ const categories = computed(() => [
     name: labels.value.track,
     getId: (obj: Track) => obj.id,
     getTitle: (obj: Track) => obj.title,
-    getDescription: (obj: Track) => {
-      const album = obj.album ?? null
-      return generateTrackCreditString(album) ?? generateTrackCreditString(obj) ?? ''
+    getDescription: (track: Track) => {
+      const album = track.album ?? null
+      return generateTrackCreditString(album) ?? generateTrackCreditString(track) ?? ''
     }
   },
   {

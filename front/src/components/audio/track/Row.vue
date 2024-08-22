@@ -130,7 +130,7 @@ const hover = ref(false)
         class="ui artist-track mini image"
       >
       <img
-        v-else-if="track.artist_credit && track.artist_credit[0].artist.cover?.urls.original"
+        v-else-if="track.artist_credit?.length && track.artist_credit[0].artist.cover?.urls.original"
         v-lazy="$store.getters['instance/absoluteUrl'](track.artist_credit[0].artist.cover.urls.medium_square_crop) "
         alt=""
         class="ui artist-track mini image"

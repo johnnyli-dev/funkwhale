@@ -824,16 +824,10 @@ def get_or_create_artists_credits_from_musicbrainz(
     for i, ac in enumerate(acs):
         if isinstance(ac, str):
             continue
-        logger.info("ac" + str(ac))
         artist_mbid = ac["artist"]["id"]
         artist_name = ac["artist"]["name"]
         credit = ac.get("name", artist_name)
-        if mb_obj_type == "recording":
-            joinphrase = ac["joinphrase"]
-        else:
-            joinphrase = ""
-            if i + 1 < len(acs):
-                joinphrase = acs[i + 1]
+        joinphrase = ac["joinphrase"]
 
         # artist creation
         query = Q(mbid=artist_mbid)
@@ -848,7 +842,7 @@ def get_or_create_artists_credits_from_musicbrainz(
             models.Artist, query, defaults=defaults, sort_fields=["mbid"]
         )
 
-        # we could import tag, description, cover here.
+        # we could import artist tag, description, cover here.
 
         # artist_credit creation
         defaults = {

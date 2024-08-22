@@ -33,7 +33,7 @@ const getRoute = (ac: ArtistCredit) => {
           :class="[{circular: ac.artist.content_category != 'podcast'}]"
         >
         <i
-          v-else-if="ac.index === 0 "
+          v-else-if="ac.index === 0"
           :class="[ac.artist.content_category != 'podcast' ? 'circular' : 'bordered', 'inverted violet users icon']"
         />
         {{ ac.credit }}

@@ -805,7 +805,6 @@ def test_activity_pub_album_serializer_to_ap(factories):
     assert serializer.data == expected
 
 
-# to do : this change will break federation, should album channels be allowed to have multiples artist ?
 def test_activity_pub_album_serializer_to_ap_channel_artist(factories):
     channel = factories["audio.Channel"]()
     album = factories["music.Album"](
@@ -2064,6 +2063,7 @@ def test_artist_credit_serializer_to_ap(factories):
     assert serializer.data == expected
 
 
+# to do :test
 # def test_artist_credit_serializer_from_ap(factories):
 #     ac = factories["music.ArtistCredit"](artist__local=True)
 
