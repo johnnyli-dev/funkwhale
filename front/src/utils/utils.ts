@@ -28,8 +28,8 @@ export function generateTrackCreditStringFromQueue (track: QueueItemSource | nul
 }
 
 export function getArtistCoverUrl (artistCredits: ArtistCredit[]): string | undefined {
-  for (const artistCredit in artistCredits) {
-    const cover = artistCredit.artist?.cover
+  for (const artistCredit of artistCredits) {
+    const cover = artistCredit.artist.cover
     const mediumSquareCrop = cover?.urls?.medium_square_crop
 
     if (mediumSquareCrop) {

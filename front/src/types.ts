@@ -104,7 +104,7 @@ export interface Track {
   downloads_count: number
 
   album?: Album
-  artist_credit?: ArtistCredit[]
+  artist_credit: ArtistCredit[]
   disc_number: number
 
   listen_url: string
