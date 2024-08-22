@@ -12,7 +12,7 @@ export function generateTrackCreditString (track: Track | Album | null): string 
     return ac.artist.name + (ac.joinphrase ? ` ${ac.joinphrase}` : '')
   })
 
-  return artistCredits.join()
+  return artistCredits.join('')
 }
 
 export function generateTrackCreditStringFromQueue (track: QueueItemSource | null): string | null {
@@ -24,12 +24,12 @@ export function generateTrackCreditStringFromQueue (track: QueueItemSource | nul
     return ac.artist.name + (ac.joinphrase ? ` ${ac.joinphrase}` : '')
   })
 
-  return artistCredits.join()
+  return artistCredits.join('')
 }
 
-export function getArtistCoverUrl (artistCredit: ArtistCredit[]): string | undefined {
-  for (let i = 0; i < artistCredit.length; i++) {
-    const cover = artistCredit[i]?.artist?.cover
+export function getArtistCoverUrl (artistCredits: ArtistCredit[]): string | undefined {
+  for (const artistCredit in artistCredits) {
+    const cover = artistCredit.artist?.cover
     const mediumSquareCrop = cover?.urls?.medium_square_crop
 
     if (mediumSquareCrop) {

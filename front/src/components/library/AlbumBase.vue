@@ -66,7 +66,6 @@ const fetchData = async () => {
   const artistResponse = await axios.get(`artists/${albumResponse.data.artist_credit[0].artist.id}/`)
 
   artist.value = artistResponse.data
-  // artist.value = albumResponse.data.artist_credit[0].artist
   if (artist.value?.channel) {
     artist.value.channel.artist = artist.value
   }

@@ -270,28 +270,3 @@ def test_filter_tag_related(
         queryset=obj.__class__.objects.all(),
     )
     assert filterset.qs == matches
-
-
-# def test_artist_credit_filter(factories, mocker, queryset_equal_list, anonymous_user):
-#     ac = factories["music.ArtistCredit"]()
-#     factories["music.Track"]()
-#     track1 = factories["music.Track"](artist_credit=ac)
-#     track2 = factories["music.Track"](album__artist_credit__artist=ac.artist)
-
-#     # qs = models.ArtistCredit.objects.all()
-#     # filterset = filters.ArtistCreditFilter(
-#     #     {"q": ac.credit},
-#     #     request=mocker.Mock(user=anonymous_user),
-#     #     queryset=qs,
-#     # )
-
-#     # for acf in filterset.qs:
-#     #     assert acf.credit == ac.credit
-
-#     qs = models.Artist.objects.all()
-#     filterset = filters.TrackFilter(
-#         {"artist": ac.artist.pk},
-#         # {"playable": True},
-#         request=mocker.Mock(user=anonymous_user, actor=None),
-#     )
-#     assert filterset.qs == [track1, track2]

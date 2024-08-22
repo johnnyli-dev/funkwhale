@@ -88,27 +88,6 @@ class LibraryFilterSet(filters.FilterSet):
         return qs
 
 
-# to do : filter artist credit ->  artistcreditviewset. Is it really needed ?
-class ArtistCreditFilter(moderation_filters.HiddenContentFilterSet):
-    q = fields.SearchFilter(search_fields=["credit"])
-    artist = filters.CharFilter(field_name="_", method="filter_artist")
-
-    def filter_artist(self, queryset, name, value):
-        if not value:
-            return queryset
-
-        artist = models.Artist.objects.get(pk=value)
-        if not artist:
-            return queryset.none()
-        qs = queryset.filter(artist_credit__artist=artist)
-
-        return qs
-
-    class Meta:
-        model = models.ArtistCredit
-        fields = ["credit", "artist"]
-
-
 class ArtistFilter(
     RelatedFilterSet,
     LibraryFilterSet,
@@ -158,7 +137,6 @@ class TrackFilter(
     RelatedFilterSet,
     ChannelFilterSet,
     LibraryFilterSet,
-    ArtistCreditFilter,
     audio_filters.IncludeChannelsFilterSet,
     moderation_filters.HiddenContentFilterSet,
 ):

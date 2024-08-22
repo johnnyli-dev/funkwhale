@@ -592,9 +592,10 @@ def inbox_delete_album(payload, context):
 @outbox.register({"type": "Delete", "object.type": "Album"})
 def outbox_delete_album(context):
     album = context["album"]
+    album_artist = album.artist_credit.all()[0].artist
     actor = (
-        album.artist_credit.all()[0].artist.channel.actor
-        if album.artist_credit.all()[0].artist.get_channel()
+        album_artist.channel.actor
+        if album_artist.get_channel()
         else album.attributed_to
     )
     actor = actor or actors.get_service_actor()

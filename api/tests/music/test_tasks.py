@@ -139,7 +139,8 @@ def test_can_create_track_from_file_metadata_featuring(mocker):
                     "type": "Group",
                     "name": "Santana",
                     "sort-name": "Santana",
-                }
+                },
+                "joinphrase": "",
             },
         ]
     }
@@ -232,8 +233,8 @@ def test_can_create_track_from_file_metadata_mbid(factories, mocker):
                     "name": "Test album artist",
                 },
                 "name": "s",
+                "joinphrase": "; ",
             },
-            "; ",
         ]
     }
 
@@ -303,8 +304,8 @@ def test_can_create_track_from_file_metadata_mbid_existing_album_artist(
                     "name": artist_credit.artist.name,
                 },
                 "name": artist_credit.artist.name,
+                "joinphrase": "; ",
             },
-            "; ",
         ]
     }
     mb_ac = {
@@ -400,8 +401,8 @@ def test_can_create_track_from_file_metadata_distinct_release_mbid(factories, mo
                     "name": artist_credit.artist.name,
                 },
                 "name": artist_credit.artist.name,
+                "joinphrase": "",
             },
-            "",
         ]
     }
     mocker.patch.object(
@@ -440,8 +441,8 @@ def test_can_create_track_from_file_metadata_distinct_position(factories, mocker
                     "name": artist_credit.artist.name,
                 },
                 "name": artist_credit.artist.name,
+                "joinphrase": "",
             },
-            "",
         ]
     }
     mocker.patch.object(
@@ -1487,6 +1488,7 @@ def test_can_import_track_with_same_mbid_in_different_albums(factories, mocker):
                     "name": artist.name,
                 },
                 "name": artist.name,
+                "joinphrase": "",
             },
         ]
     }
@@ -1573,8 +1575,8 @@ def test_can_import_track_with_same_position_in_different_discs(factories, mocke
                     "id": upload.track.album.artist_credit.all()[0].artist.mbid,
                     "name": upload.track.album.artist_credit.all()[0].artist.name,
                 },
+                "joinphrase": "",
             },
-            "",
         ]
     }
     mocker.patch.object(metadata.TrackMetadataSerializer, "validated_data", data)
@@ -1625,8 +1627,8 @@ def test_can_import_track_with_same_position_in_same_discs_skipped(factories, mo
                     "name": upload.track.album.artist_credit.all()[0].artist.name,
                 },
                 "name": upload.track.album.artist_credit.all()[0].artist.name,
+                "joinphrase": "",
             },
-            "",
         ]
     }
     mocker.patch.object(
@@ -1725,8 +1727,8 @@ def test_update_track_metadata_mbid(factories, mocker):
                     "id": "013c8e5b-d72a-4cd3-8dee-6c64d6125823",
                     "name": "Edvard Grieg",
                 },
+                "joinphrase": "; ",
             },
-            "; ",
             {
                 "artist": {
                     "id": "5b4d7d2d-36df-4b38-95e3-a964234f520f",

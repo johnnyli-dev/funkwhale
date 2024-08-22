@@ -643,7 +643,7 @@ class Track(APIModelMixin):
         kwargs.update({"title": title})
         return cls.objects.get_or_create(title__iexact=title, defaults=kwargs)
 
-    # to do : not used anymore, allow increase of performance when importing tracks using mbids.
+    # not used anymore, allow increase of performance when importing tracks using mbids.
     # In its actual state it will not work since it assume track_data["recording"]["artist-credit"] can
     # contain a joinphrase but it's not he case. Needs to be updated.
     @classmethod

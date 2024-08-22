@@ -1325,7 +1325,7 @@ class ArtistSerializer(MusicEntitySerializer):
 
 
 class ArtistCreditSerializer(jsonld.JsonLdSerializer):
-    artist = MultipleSerializer(allowed=[BasicActorSerializer, ArtistSerializer])
+    artist = ArtistSerializer()
     joinphrase = serializers.CharField(
         trim_whitespace=False, required=False, allow_null=True, allow_blank=True
     )
@@ -1435,7 +1435,7 @@ class AlbumSerializer(MusicEntitySerializer):
                 for ac in validated_data["artist_credit"]:
                     acs.append(
                         utils.retrieve_ap_object(
-                            validated_data["artist_credit"][0]["id"],
+                            ac["id"],
                             actor=self.context.get("fetch_actor"),
                             queryset=music_models.ArtistCredit,
                             serializer_class=ArtistCreditSerializer,
@@ -1546,14 +1546,14 @@ class TrackSerializer(MusicEntitySerializer):
             )
             or []
         )
-        album_artists = (
+        album_artists_credit = (
             common_utils.recursive_getattr(
                 validated_data, "album.artist_credit", permissive=True
             )
             or []
         )
 
-        for ac in artist_credit + album_artists:
+        for ac in artist_credit + album_artists_credit:
             actors_to_fetch.add(ac["artist"].get("attributedTo"))
 
         for url in actors_to_fetch:
@@ -1998,6 +1998,8 @@ class ChannelUploadSerializer(jsonld.JsonLdSerializer):
             fid=validated_data["id"],
             defaults=track_defaults,
         )
+
+        # only one artist_credit per channel
         query = (
             Q(
                 artist=channel.artist,
