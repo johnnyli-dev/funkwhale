@@ -169,21 +169,19 @@ watchEffect(() => {
                   {{ $t('components.library.TrackDetail.table.release.artist') }}
                 </td>
                 <td class="right aligned">
-                  <span>
-                    <template
-                      v-for="ac in track.artist_credit"
-                      :key="ac.artist.id"
+                  <template
+                    v-for="ac in track.artist_credit"
+                    :key="ac.artist.id"
+                  >
+                    <router-link
+                      class="discrete link"
+                      :to="{ name: 'library.artists.detail', params: { id: ac.artist.id }}"
+                      style="display: inline;"
                     >
-                      <router-link
-                        class="discrete link"
-                        :to="{ name: 'library.artists.detail', params: { id: ac.artist.id }}"
-                        style="display: inline;"
-                      >
-                        {{ ac.credit }}
-                      </router-link>
-                      <span style="display: inline;">{{ ac.joinphrase }}</span>
-                    </template>
-                  </span>
+                      {{ ac.credit }}
+                    </router-link>
+                    <span style="display: inline;">{{ ac.joinphrase }}</span>
+                  </template>
                 </td>
               </tr>
               <tr v-if="track.album">
