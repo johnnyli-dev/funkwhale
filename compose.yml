@@ -1,3 +1,8 @@
+networks:
+  internal:
+  federation:
+    external: true
+
 services:
   front:
     build:
@@ -192,9 +197,3 @@ services:
   #   networks:
   #     - federation
   #     - internal
-
-networks:
-  internal:
-  federation:
-    name: federation
-    external: true
