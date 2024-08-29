@@ -16,6 +16,7 @@ Users will be able to click on a "Follow playlist" button. The playlist content 
 
 Adding a playlist to a library is an ActivityPub `Follow`. The follow request is made to an actor specially created for the playlist.
 Endpoints and logic should follow the actual ActivityPub implementation :
+
 - The follow request is accepted automatically if the playlist is public
 - When accepted, the playlist is added to the local pod, the playlist actor is created has followed by the local actor
 
