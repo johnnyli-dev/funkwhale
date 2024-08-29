@@ -162,6 +162,7 @@ class ReleaseDate(types.BooleanPreference):
     default = False
 
 
+@global_preferences_registry.register
 class JoinPhrases(types.StringPreference):
     show_in_api = True
     section = music

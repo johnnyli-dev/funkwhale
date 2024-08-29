@@ -525,6 +525,7 @@ def truncate(v, length):
 
 
 def _get_track(data, attributed_to=None, query_mb=True, **forced_values):
+    sync_mb_tag = preferences.get("music__sync_musicbrainz_tags")
     track_uuid = getter(data, "funkwhale", "track", "uuid")
 
     if track_uuid:
@@ -752,6 +753,7 @@ def _get_track(data, attributed_to=None, query_mb=True, **forced_values):
 
 
 def get_or_create_artist(artist_data, attributed_to, from_activity_id):
+    sync_mb_tag = preferences.get("music__sync_musicbrainz_tags")
     mbid = artist_data.get("artist", {}).get("mbid", None)
     fid = artist_data.get("artist", {}).get("fid", None)
     name = artist_data.get("artist", {}).get("name", artist_data["credit"])
@@ -784,14 +786,10 @@ def get_or_create_artist(artist_data, attributed_to, from_activity_id):
         models.Artist, query, defaults=defaults, sort_fields=["mbid", "fid"]
     )
     if created:
-        tags_models.add_tags(artist, *artist_data.get("tags", []))
-        common_utils.attach_content(
-            artist, "description", artist_data.get("description")
-        )
-        common_utils.attach_file(
-            artist, "attachment_cover", artist_data.get("cover_data")
-        )
-    if sync_mb_tag and artist_mbid:
+        tags_models.add_tags(artist, *tags)
+        common_utils.attach_content(artist, "description", description)
+        common_utils.attach_file(artist, "attachment_cover", cover)
+    if sync_mb_tag and mbid:
         tags_tasks.sync_fw_item_tag_with_musicbrainz_tags(artist)
 
     return artist

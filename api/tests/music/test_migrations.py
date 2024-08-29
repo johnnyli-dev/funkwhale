@@ -31,14 +31,15 @@
 #     for upload in mapping_list:
 #         upload_obj = upload_manager.objects.get(pk=upload[4])
 #         assert upload_obj.quality == upload[3]
-# to do : maybe we want to test this on a real db to see how it behave with big database ?
+
+
 def test_artist_credit_migration(migrator):
     mapping_list = [("artist_name", "album_title", "track_title")]
 
     a, f, t = (
         "music",
-        "0057_auto_20221118_2108",
-        "0058_remove_album_artist_remove_track_artist_artistcredit_and_more",
+        "0058_upload_quality",
+        "0059_remove_album_artist_remove_track_artist_artistcredit_and_more",
     )
 
     migrator.migrate([(a, f)])
