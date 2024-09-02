@@ -4,7 +4,8 @@ import UiApp from '~/ui/App.vue'
 
 import type { QueueTrack } from '~/composables/audio/queue'
 
-import { watchEffect } from 'vue'
+import { watchEffect, computed, onMounted, nextTick } from 'vue'
+import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 
 import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
@@ -23,6 +24,7 @@ const AudioPlayer = defineAsyncComponent(() => import('~/components/audio/Player
 const Sidebar = defineAsyncComponent(() => import('~/components/Sidebar.vue'))
 const Queue = defineAsyncComponent(() => import('~/components/Queue.vue'))
 import { useLocalStorage } from '@vueuse/core'
+import { useLocalStorage, useStyleTag, useIntervalFn, useToggle, useWindowSize } from '@vueuse/core'
 
 const logger = useLogger()
 logger.debug('App setup()')
