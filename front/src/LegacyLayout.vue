@@ -11,7 +11,7 @@ const ChannelUploadModal = defineAsyncComponent(() => import('~/components/chann
 const PlaylistModal = defineAsyncComponent(() => import('~/components/playlists/PlaylistModal.vue'))
 const FilterModal = defineAsyncComponent(() => import('~/components/moderation/FilterModal.vue'))
 const ReportModal = defineAsyncComponent(() => import('~/components/moderation/ReportModal.vue'))
-const SetInstanceModal = defineAsyncComponent(() => import('~/components/SetInstanceModal.vue'))
+// const SetInstanceModal = defineAsyncComponent(() => import('~/components/SetInstanceModal.vue'))
 const ServiceMessages = defineAsyncComponent(() => import('~/components/ServiceMessages.vue'))
 const ShortcutsModal = defineAsyncComponent(() => import('~/components/ShortcutsModal.vue'))
 const AudioPlayer = defineAsyncComponent(() => import('~/components/audio/Player.vue'))
