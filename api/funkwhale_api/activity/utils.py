@@ -59,6 +59,7 @@ def get_activity(user, limit=20):
         .prefetch_related(
             "track__artist_credit__artist",
             "track__album__artist_credit__artist",
+        ),
     ]
     records = combined_recent(limit=limit, querysets=querysets)
     return [r["object"] for r in records]
