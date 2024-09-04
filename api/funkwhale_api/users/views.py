@@ -13,7 +13,6 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from funkwhale_api.common import preferences, throttling
-from funkwhale_api.federation import routes
 from . import models, serializers, tasks
 
 
