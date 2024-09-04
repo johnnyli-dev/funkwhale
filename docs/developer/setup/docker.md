@@ -30,15 +30,9 @@ Funkwhale can be run in Docker containers for local development. You can work on
 
 ## Set up your Docker environment
 
-````{note}
-
-Funkwhale provides a `dev.yml` file that contains the required docker compose setup. You need to pass the `-f dev.yml` flag you run docker compose commands to ensure it uses this file. If you don't want to add this each time, you can export it as a `COMPOSE_FILE` variable:
-
-```sh
-export COMPOSE_FILE=dev.yml
+```{note}
+Funkwhale provides a `compose.yml` file following the default file naming convention of a Docker Compose manifest. For Linux users, we assume that you finished the post-install steps to [manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user).
 ```
-
-````
 
 To set up your Docker environment:
 
@@ -64,7 +58,7 @@ To set up your Docker environment:
 Once you've set everything up, you need to build the containers. Run this command any time there are upstream changes or dependency changes to ensure you're up-to-date.
 
 ```sh
-sudo docker compose -f dev.yml build
+docker compose build
 ```
 
 ## Set up the database
@@ -72,7 +66,7 @@ sudo docker compose -f dev.yml build
 Funkwhale relies on a postgresql database to store information. To set this up, you need to run the `funkwhale-manage migrate` command:
 
 ```sh
-sudo docker compose -f dev.yml run --rm api funkwhale-manage migrate
+docker compose run --rm api funkwhale-manage migrate
 ```
 
 This command creates all the required tables. You need to run this whenever there are changes to the API schema. You can run this at any time without causing issues.
@@ -84,7 +78,7 @@ You need to create some local data to mimic a production environment.
 1. Create a superuser so you can log in to your local app:
 
    ```sh
-   sudo docker compose -f dev.yml run --rm api funkwhale-manage fw users create --superuser
+   docker compose run --rm api funkwhale-manage fw users create --superuser
    ```
 
 2. Add some fake data to populate the database. The following command creates 25 artists with random albums, tracks, and metadata.
@@ -92,7 +86,7 @@ You need to create some local data to mimic a production environment.
    ```sh
    artists=25 # Adds 25 fake artists
    command="from funkwhale_api.music import fake_data; fake_data.create_data($artists)"
-   echo $command | sudo docker compose -f dev.yml run --rm -T api funkwhale-manage shell -i python
+   echo $command | docker compose run --rm -T api funkwhale-manage shell -i python
    ```
 
 ## Manage services
@@ -100,7 +94,7 @@ You need to create some local data to mimic a production environment.
 Once you have set up your containers, launch all services to start working on them:
 
 ```sh
-sudo docker compose -f dev.yml up front api nginx celeryworker
+docker compose up front api nginx celeryworker
 ```
 
 This gives you access to the following:
@@ -112,13 +106,13 @@ This gives you access to the following:
 Once you're done with the containers, you can stop them all:
 
 ```sh
-sudo docker compose -f dev.yml stop
+docker compose stop
 ```
 
 If you want to destroy your containers, run the following:
 
 ```sh
-sudo docker compose -f dev.yml down -v
+docker compose down -v
 ```
 
 ## Set up federation support
@@ -178,7 +172,7 @@ To run a reverse proxy for your app:
 2. Launch traefik using the bundled configuration:
 
    ```sh
-   sudo docker compose -f docker/traefik.yml up -d
+   docker compose -f docker/traefik.yml up -d
    ```
 
 3. Set up as many different projects as you need. Make sure the `COMPOSE_PROJECT_NAME` and `VUE_PORT` variables are unique per instance
@@ -186,9 +180,9 @@ To run a reverse proxy for your app:
    ```sh
    export COMPOSE_PROJECT_NAME=node2
    export VUE_PORT=1234  # this has to be unique for each instance
-   sudo docker compose -f dev.yml run --rm api funkwhale-manage migrate
-   sudo docker compose -f dev.yml run --rm api funkwhale-manage fw users create --superuser
-   sudo docker compose -f dev.yml up nginx api front nginx api celeryworker
+   docker compose run --rm api funkwhale-manage migrate
+   docker compose run --rm api funkwhale-manage fw users create --superuser
+   docker compose up nginx api front nginx api celeryworker
    ```
 
 You can access your project at `https://{COMPOSE_PROJECT_NAME}.funkwhale.test`.
