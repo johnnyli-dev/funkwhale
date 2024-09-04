@@ -108,11 +108,14 @@ metadata.json
 .eslintcache
 tsconfig.tsbuildinfo
 
-# Vscode
-.vscode/
-
 # Nix
 .direnv/
 .envrc
 flake.nix
 flake.lock
+
+# Vscode
+.vscode/
+
+# Zed
+.zed/
