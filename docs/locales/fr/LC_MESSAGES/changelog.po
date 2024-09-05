@@ -9178,7 +9178,7 @@ msgstr ""
 #~ "using-the-repository>`_"
 #~ msgstr ""
 
-#~ msgid "```sh sudo docker-compose down ```"
+#~ msgid "```sh docker compose down ```"
 #~ msgstr ""
 
 #~ msgid "```sh docker compose up -d ```"

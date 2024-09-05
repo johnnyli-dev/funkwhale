@@ -94,7 +94,7 @@ You need to create some local data to mimic a production environment.
 Once you have set up your containers, launch all services to start working on them:
 
 ```sh
-docker compose up front api nginx celeryworker
+docker compose up -d
 ```
 
 This gives you access to the following:
@@ -102,6 +102,12 @@ This gives you access to the following:
 - The Funkwhale webapp on `http://localhost:8000`
 - The Funkwhale API on `http://localhost:8000/api/v1`
 - The Django admin interface on `http://localhost:8000/api/admin`
+
+Please note that at this stage, login will only work if you choose to run this together with the `single-node` overlay:
+
+```sh
+docker compose -f compose.yml -f compose.single-node.yml up -d
+```
 
 Once you're done with the containers, you can stop them all:
 
@@ -112,6 +118,12 @@ docker compose stop
 If you want to destroy your containers, run the following:
 
 ```sh
+docker compose down
+```
+
+To also destroy the state of your containers, run:
+
+```sh
 docker compose down -v
 ```
 
@@ -119,8 +131,8 @@ docker compose down -v
 
 Working on federation features requires some additional setup. You need to do the following:
 
-1. Update your DNS resolver to resolve all your .dev hostnames locally
-2. Set up a reverse proxy (such as traefik) to catch .dev requests with a TLS certificate
+1. Update your DNS resolver to resolve all your `.test` hostnames locally
+2. Set up a reverse proxy (such as traefik) to catch `.test` requests with a TLS certificate
 3. Set up two or more local instances
 
 To resolve hostnames locally, run the following:
@@ -145,20 +157,40 @@ sudo systemctl restart NetworkManager
 
 :::
 
+:::{tab-item} dnsmasq in Docker
+
+```sh
+docker compose -f docker/dnsmasq.yml up -d
+sudo resolvectl domain docker0 '~funkwhale.test.'
+sudo resolvectl dns docker0 172.17.0.1
+```
+
+:::
+
 ::::
 
-To add a wildcard certificate, copy the test certificate from the `docker/ssl` folder. This certificate is a wildcard for `*.funkwhale.test`
+To add a wildcard certificate, copy the test certificate from the `docker/ssl` folder to your system store. This certificate is a wildcard for `*.funkwhale.test`.
+
+For Debian-based systems, like Ubuntu, run:
 
 ```sh
 sudo cp docker/ssl/test.crt /usr/local/share/ca-certificates/
 sudo update-ca-certificates
 ```
 
+For RHEL-based systems, like Fedora, run:
+
+```sh
+sudo cp docker/ssl/test.crt /etc/pki/ca-trust/source/anchors/
+sudo update-ca-trust
+```
+
 To run a reverse proxy for your app:
 
 1. Add the following configuration to your `.env` file:
 
-   ```text
+   ```sh
+   cat >> .env <<< "
    # Remove any port binding so you can specify this per-instance
    VUE_PORT_BINDING=
    # Disable certificate validation
@@ -166,7 +198,7 @@ To run a reverse proxy for your app:
    # Ensure all links use https
    FUNKWHALE_PROTOCOL=https
    # Disable host ports binding for the nginx container so that traefik handles everything
-   NGINX_PORTS_MAPPING=80
+   NGINX_PORTS_MAPPING=80"
    ```
 
 2. Launch traefik using the bundled configuration:
@@ -175,14 +207,17 @@ To run a reverse proxy for your app:
    docker compose -f docker/traefik.yml up -d
    ```
 
+   Your previous instance is now reachable at https://funkwhale.funkwhale.test
+
 3. Set up as many different projects as you need. Make sure the `COMPOSE_PROJECT_NAME` and `VUE_PORT` variables are unique per instance
 
    ```sh
    export COMPOSE_PROJECT_NAME=node2
-   export VUE_PORT=1234  # this has to be unique for each instance
+   # VUE_PORT this has to be unique for each instance
+   export VUE_PORT=1234
    docker compose run --rm api funkwhale-manage migrate
    docker compose run --rm api funkwhale-manage fw users create --superuser
-   docker compose up nginx api front nginx api celeryworker
+   docker compose up -d
    ```
 
-You can access your project at `https://{COMPOSE_PROJECT_NAME}.funkwhale.test`.
+   You can access your project at `https://{COMPOSE_PROJECT_NAME}.funkwhale.test`.

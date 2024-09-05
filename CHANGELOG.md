@@ -402,7 +402,7 @@ Update instructions:
   2. Stop your containers using the **docker-compose** syntax.
 
   ```sh
-  sudo docker-compose down
+  docker compose down
   ```
 
   3. Bring the containers back up using the **docker compose** syntax.

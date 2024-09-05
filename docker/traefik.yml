@@ -13,16 +13,6 @@ services:
     networks:
       - federation
 
-  dnsmasq:
-    image: jamesmorrison/dnsmasq
-    ports:
-      - "172.17.0.1:53:53/udp"
-      - "172.17.0.1:53:53/tcp"
-    volumes:
-      - ./dnsmasq.conf:/etc/dnsmasq.conf
-      - ./funkwhale.test.conf:/etc/dnsmasq.d/funkwhale.test.conf
-    network_mode: bridge
-
 networks:
   federation:
     external: true
