@@ -1,0 +1,9 @@
+services:
+  traefik:
+    image: traefik:mimolette
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./etc/traefik/traefik.yml:/etc/traefik/traefik.yml
+      - ./var/test.key:/ssl/traefik.key
+      - ./var/test.crt:/ssl/traefik.crt
+    network_mode: host
