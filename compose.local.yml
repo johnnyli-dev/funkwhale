@@ -1,0 +1,8 @@
+include:
+  - path: docker/app.default.yml
+    env_file:
+      - .env.default
+  - path: docker/env.local.yml
+    env_file:
+      - .env.local
+      - .env.default
