@@ -1,4 +1,4 @@
-FROM alpine:3.19 as requirements
+FROM alpine:3.19 AS requirements
 
 RUN set -eux; \
   apk add --no-cache \
@@ -12,7 +12,7 @@ RUN set -eux; \
   poetry export --without-hashes --extras typesense > requirements.txt; \
   poetry export --without-hashes --with dev > dev-requirements.txt;
 
-FROM alpine:3.19 as builder
+FROM alpine:3.19 AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -80,7 +80,7 @@ RUN --mount=type=cache,target=~/.cache/pip; \
     watchfiles==0.19.0; \
   fi
 
-FROM alpine:3.19 as production
+FROM alpine:3.19 AS production
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
