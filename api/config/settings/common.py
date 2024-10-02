@@ -224,23 +224,9 @@ ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[]) + [FUNKWHALE_HOSTNA
 List of allowed hostnames for which the Funkwhale server will answer.
 """
 
-try:
-    FUNKWHALE_PORT = env.int("FUNKWHALE_PORT")
-except Exception as e:
-    logger.warning(f"Funkwhale is served from default port. {e}")
-
-try:
-    CSRF_TRUSTED_ORIGINS = [
-        urlparse(
-            "//" + o + (":" + str(FUNKWHALE_PORT) if (FUNKWHALE_PORT != 80) else ""),
-            FUNKWHALE_PROTOCOL,
-        ).geturl()
-        for o in ALLOWED_HOSTS
-    ]
-except Exception:
-    CSRF_TRUSTED_ORIGINS = [
-        urlparse("//" + o, FUNKWHALE_PROTOCOL).geturl() for o in ALLOWED_HOSTS
-    ]
+CSRF_TRUSTED_ORIGINS = [
+    urlparse("//" + o, FUNKWHALE_PROTOCOL).geturl() for o in ALLOWED_HOSTS
+]
 """
 List of origins that are trusted for unsafe requests
 We simply consider all allowed hosts to be trusted origins

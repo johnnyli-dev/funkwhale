@@ -4,6 +4,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./etc/traefik/traefik.yml:/etc/traefik/traefik.yml
-      - ./var/test.key:/ssl/traefik.key
-      - ./var/test.crt:/ssl/traefik.crt
+      - ./etc/traefik/dynamic:/etc/traefik/dynamic
+      - ./var/test.key:/ssl/test.key
+      - ./var/test.crt:/ssl/test.crt
     network_mode: host
