@@ -1,14 +1,15 @@
 providers:
   docker:
-    exposedByDefault: "false"
+    exposedByDefault: false
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+
+log:
+  level: debug
 
 api:
   insecure: true
-
-tls:
-  certificates:
-    - certFile: /ssl/traefik.crt
-      keyFile: /ssl/traefik.key
 
 entryPoints:
   traefik:

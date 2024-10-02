@@ -1,7 +1,9 @@
 name: funkwhale-services
 include:
-  - path: docker/net.dnsmasq.yml
-  - path: docker/net.traefik.yml
-  # uncomment on Linux hosts with empty docker0 bridges, which else are DOWN
-  # - path: docker/net.helpers.resolved.yml
-  - path: docker/net.verify.yml
+  - path: compose/net.dnsmasq.yml
+  - path: compose/net.traefik.yml
+  # Uncomment this line if your docker0 network does not stay up, because it
+  # is empty and has no containers attached to it.
+  #
+  - path: compose/net.helpers.docker0.yml
+  - path: compose/net.verify.yml
