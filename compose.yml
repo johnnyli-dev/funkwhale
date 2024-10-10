@@ -40,7 +40,7 @@ x-django: &django
 services:
   front:
     build:
-      context: ../front
+      context: ./front
       dockerfile: Dockerfile.dev
     ports:
       - "${VUE_PORT:-8080}:${VUE_PORT:-8080}"
@@ -65,12 +65,6 @@ services:
     extends:
       file: ./compose/app.django.yml
       service: celeryworker
-    <<: *django
-
-  migrate:
-    extends:
-      file: ./compose/app.django.yml
-      service: migrate
     <<: *django
 
   nginx:
