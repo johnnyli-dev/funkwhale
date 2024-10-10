@@ -20,9 +20,7 @@ services:
     <<: *django
     build:
       context: ../api
-      dockerfile: Dockerfile
-      args:
-        install_dev_deps: 1
+      dockerfile: Dockerfile.debian
     command: >
       bash -c "
         funkwhale-manage migrate &&
