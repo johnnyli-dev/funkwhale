@@ -148,4 +148,4 @@ MIDDLEWARE = (
     "funkwhale_api.common.middleware.PymallocMiddleware",
 ) + MIDDLEWARE
 
-TYPESENSE_API_KEY = "apikey"
+TYPESENSE_API_KEY = env.str("TYPESENSE_API_KEY", None)
