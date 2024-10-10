@@ -1,0 +1,15 @@
+networks:
+  web:
+    external: true
+
+services:
+  sphinx:
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.whoami-web.rule=Host(`docs.funkwhale.test`)"
+      - "traefik.http.routers.whoami-web.entrypoints=web"
+
+      - "traefik.http.routers.whoami-webs.rule=Host(`docs.funkwhale.test`)"
+      - "traefik.http.routers.whoami-webs.entrypoints=webs"
+      - "traefik.http.routers.whoami-webs.tls=true"
+    networks: ["web"]

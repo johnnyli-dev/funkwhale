@@ -1,6 +1,6 @@
 networks:
   internal:
-  federation:
+  web:
     external: true
 
 x-django: &django
@@ -88,7 +88,7 @@ services:
       - STATIC_ROOT
       - "MEDIA_ROOT=${MEDIA_ROOT:-/data/media}"
     networks:
-      - federation
+      - web
       - internal
 
     labels:

@@ -1,4 +1,4 @@
-name: funkwhale-services
+name: funkwhale-net
 include:
   - path: compose/net.dnsmasq.yml
   - path: compose/net.traefik.yml
