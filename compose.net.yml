@@ -2,6 +2,7 @@ name: funkwhale-net
 include:
   - path: compose/net.dnsmasq.yml
   - path: compose/net.traefik.yml
+  - path: compose/net.mailpit.yml
   # Nowadays people rarely use the default `bridge` network in
   # Docker (called `docker0` on the host system), why it often
   # has no containers present.
