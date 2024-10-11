@@ -1,13 +1,12 @@
 services:
   typesense:
-    env_file:
-      - .env.dev
-      - .env
-    image: typesense/typesense:0.24.0
+    environment:
+      - TYPESENSE_API_KEY
+    image: typesense/typesense:0.27.1
     networks:
       - internal
     volumes:
-      - ./typesense/data:/data
-    command: --data-dir /data --enable-cors
+      - ../.state/typesense/data:/data
+    command: --data-dir /data --api-key=$${TYPESENSE_API_KEY} --enable-cors
     profiles:
       - typesense
