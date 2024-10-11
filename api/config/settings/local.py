@@ -2,8 +2,7 @@
 Local settings
 
 - Run in Debug mode
-- Use console backend for e-mails
-- Add Django Debug Toolbar
+- Add Django Debug Toolbar when INTERNAL_IPS are given and match the request
 - Add django-extensions as app
 """
 
