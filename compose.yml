@@ -6,6 +6,7 @@ networks:
 x-django: &django
   environment:
     - DEBUG
+    - DEFAULT_FROM_EMAIL
 
     - DJANGO_SETTINGS_MODULE
     - DJANGO_SECRET_KEY
@@ -18,6 +19,7 @@ x-django: &django
 
     - DATABASE_URL
     - CACHE_URL
+    - EMAIL_CONFIG
 
     - "STATIC_URL=${FUNKWHALE_PROTOCOL}://${COMPOSE_PROJECT_NAME:-funkwhale}.${FUNKWHALE_DOMAIN}/static/"
     - "MEDIA_URL=${FUNKWHALE_PROTOCOL}://${COMPOSE_PROJECT_NAME:-funkwhale}.${FUNKWHALE_DOMAIN}/media/"
