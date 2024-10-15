@@ -1,12 +1,10 @@
-from rest_framework import renderers
-
-from funkwhale_api.music.models import Album, Artist, Track
-from funkwhale_api.playlists.models import Playlist
-
-from xml.etree.ElementTree import Element, SubElement
 import xml.etree.ElementTree as etree
+from xml.etree.ElementTree import Element, SubElement
 
 from defusedxml import minidom
+from rest_framework import renderers
+
+from funkwhale_api.playlists.models import Playlist
 
 
 class PlaylistXspfRenderer(renderers.BaseRenderer):
@@ -63,7 +61,7 @@ def write_xspf_track_data(track, trackList_xspf):
     title_xspf = SubElement(track_xspf, "title")
     title_xspf.text = str(track.title)
     creator_xspf = SubElement(track_xspf, "creator")
-    creator_xspf.text = str(track.artist)
+    creator_xspf.text = str(track.get_artist_credit_string)
     if str(track.album) == "[non-album tracks]":
         return
     else:

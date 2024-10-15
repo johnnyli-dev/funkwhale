@@ -1,16 +1,16 @@
+import logging
+
+from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
-from django.core.exceptions import ObjectDoesNotExist, ValidationError
 
 from funkwhale_api.federation import serializers as federation_serializers
 from funkwhale_api.music.models import Album, Artist, Track
-
 from funkwhale_api.music.serializers import TrackSerializer
 from funkwhale_api.users.serializers import UserBasicSerializer
-from . import models
 
-import logging
+from . import models
 
 logger = logging.getLogger(__name__)
 
@@ -140,6 +140,8 @@ class XspfTrackSerializer(serializers.Serializer):
         artist = data["creator"]
         title = data["title"]
         album = data.get("album", None)
+        # to do : multi artist parser
+        # ac_tuple = tasks.parse_credits(data["creator"])
         try:
             artist_id = Artist.objects.get(name=artist)
         except ObjectDoesNotExist:
@@ -148,12 +150,14 @@ class XspfTrackSerializer(serializers.Serializer):
             try:
                 album_id = Album.objects.get(title=album)
                 fw_track = Track.objects.get(
-                    title=title, artist=artist_id.id, album=album_id
+                    title=title, artist_credit__artist=artist_id.id, album=album_id
                 )
             except ObjectDoesNotExist:
                 pass
         try:
-            fw_track = Track.objects.get(title=title, artist=artist_id.id)
+            fw_track = Track.objects.get(
+                title=title, artist_credit__artist=artist_id.id
+            )
         except ObjectDoesNotExist as e:
             raise ValidationError(f"Couldn't find track in the database : {e!r}")
 

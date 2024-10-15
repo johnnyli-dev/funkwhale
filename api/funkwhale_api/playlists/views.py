@@ -1,23 +1,18 @@
 from django.db import transaction
 from django.db.models import Count
-from django.http import HttpResponse, FileResponse
-
-
 from drf_spectacular.utils import extend_schema
 from rest_framework import exceptions, mixins, viewsets
 from rest_framework.decorators import action
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
-from rest_framework.parsers import JSONParser, FormParser, MultiPartParser
 
 from funkwhale_api.common import fields, permissions
-from funkwhale_api.music import utils as music_utils
 from funkwhale_api.music import models as music_models
 from funkwhale_api.music import serializers as music_serializers
-
-
+from funkwhale_api.music import utils as music_utils
 from funkwhale_api.users.oauth import permissions as oauth_permissions
 
-from . import filters, models, serializers, renderers, parsers
+from . import filters, models, parsers, renderers, serializers
 
 
 class PlaylistViewSet(
@@ -69,7 +64,7 @@ class PlaylistViewSet(
         if content_type and "application/octet-stream" in content_type:
             request.accepted_renderer = renderers.PlaylistXspfRenderer()
             # https://docs.djangoproject.com/en/5.0/ref/request-response/#telling-the-browser-to-treat-the-response-as-a-file-attachment
-            # shoud we use https://docs.djangoproject.com/en/5.0/ref/request-response/#fileresponse-objects ?
+            # should we use https://docs.djangoproject.com/en/5.0/ref/request-response/#fileresponse-objects ?
             # eg FileResponse(xspf, as_attachment=True, filename=f"{playlist.name}.xspf")
             # return Response(playlist, content_type="xspf")
             pl = self.get_object()
@@ -231,7 +226,7 @@ class PlaylistViewSet(
         playlist = self.get_object()
         try:
             artists_pks = playlist.playlist_tracks.values_list(
-                "track__artist__pk", flat=True
+                "track__artist_credit__artist__pk", flat=True
             ).distinct()
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
