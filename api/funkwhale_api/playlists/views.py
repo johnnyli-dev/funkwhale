@@ -53,7 +53,7 @@ class PlaylistViewSet(
                     request.data["tracks"].remove(track_data)
 
             serializer = serializers.XspfSerializer(data=request.data)
-            serializer.is_valid()
+            serializer.is_valid(raise_exception=True)
             pl = serializer.save(request=request)
             return Response(serializers.PlaylistSerializer(pl).data, status=201)
         response = super().create(request, *args, **kwargs)
@@ -94,7 +94,7 @@ class PlaylistViewSet(
             playlist.insert_many(tracks)
 
             serializer = serializers.XspfSerializer(playlist, data=request.data)
-            serializer.is_valid()
+            serializer.is_valid(raise_exception=True)
             pl = serializer.save(request=request)
             return Response(serializers.PlaylistSerializer(pl).data, status=201)
         else:
