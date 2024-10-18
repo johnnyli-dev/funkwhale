@@ -180,6 +180,7 @@ env = [
   "MUSIC_USE_DENORMALIZATION=true",
   "PROXY_MEDIA=true",
   "SECRET_KEY=test",
+  "TYPESENSE_API_KEY=apikey",
   "WEAK_PASSWORDS=True",
 ]
 
