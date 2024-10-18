@@ -20,6 +20,7 @@ x-django: &django
     - DATABASE_URL
     - CACHE_URL
     - EMAIL_CONFIG
+    - TYPESENSE_API_KEY
 
     - "STATIC_URL=${FUNKWHALE_PROTOCOL}://${COMPOSE_PROJECT_NAME:-funkwhale}.${FUNKWHALE_DOMAIN}/static/"
     - "MEDIA_URL=${FUNKWHALE_PROTOCOL}://${COMPOSE_PROJECT_NAME:-funkwhale}.${FUNKWHALE_DOMAIN}/media/"
@@ -131,3 +132,8 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
+
+  typesense:
+    extends:
+      file: ./compose/app.typesense.yml
+      service: typesense
