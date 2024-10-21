@@ -10,6 +10,7 @@ import VueI18n from '@intlify/unplugin-vue-i18n/vite'
 import Vue from '@vitejs/plugin-vue'
 import VueMacros from 'unplugin-vue-macros/vite'
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
+import vueDevTools from 'vite-plugin-vue-devtools'
 
 const port = +(process.env.VUE_PORT ?? 8080)
 
@@ -53,7 +54,8 @@ export default defineConfig(({ mode }) => ({
 
 
     // https://unocss.dev/
-    UnoCSS()
+    UnoCSS(),
+    vueDevTools(),
   ],
   server: {
     port
