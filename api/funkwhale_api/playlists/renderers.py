@@ -17,12 +17,11 @@ class PlaylistXspfRenderer(renderers.BaseRenderer):
 
         fw_playlist = Playlist.objects.get(id=data["id"])
         plt_tracks = fw_playlist.playlist_tracks.prefetch_related("track")
-        top = Element("playlist")
-        top.set("version", "1")
+        top = Element("playlist", version="1", xmlns="http://xspf.org/ns/0/")
         title_xspf = SubElement(top, "title")
         title_xspf.text = fw_playlist.name
         date_xspf = SubElement(top, "date")
-        date_xspf.text = str(fw_playlist.creation_date)
+        date_xspf.text = fw_playlist.creation_date.isoformat()
         trackList_xspf = SubElement(top, "trackList")
 
         for plt_track in plt_tracks:

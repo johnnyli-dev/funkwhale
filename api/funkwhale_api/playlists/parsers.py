@@ -1,21 +1,12 @@
-import xml.etree.ElementTree as ElementTree
-
-from defusedxml import ElementTree as etree
 from defusedxml.ElementTree import parse
-
-from rest_framework.exceptions import ParseError
 from rest_framework.parsers import BaseParser
 
-from django.conf import settings
-
 # stolen from https://github.com/jpadilla/django-rest-framework-xml/blob/master/rest_framework_xml/parsers.py
-
-# class XSPFtoJSPF(BaseParser):
 
 
 class XspfParser(BaseParser):
     """
-    Takes a xspf sting, validated it, and return an xspf json
+    Takes a xspf steam, validated it, and return an xspf json
     """
 
     media_type = "application/octet-stream"
