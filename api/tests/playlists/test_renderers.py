@@ -10,8 +10,9 @@ def test_generate_xspf_from_playlist(factories):
         serializers.PlaylistSerializer(playlist).data
     )
     tree = etree.fromstring(xspf_test)
-    # track1 = playlist_factory.playlist_tracks.get(id=1)
-    # track1_name = track1.track
     track1_title = playlist_track.track.title
-    # assert playlist.name == tree.findtext("./title")
-    assert track1_title == tree.findtext("./trackList/track/title")
+    ns = {"xspf": "http://xspf.org/ns/0/"}
+    assert playlist.name == tree.findtext("./xspf:title", namespaces=ns)
+    assert track1_title == tree.findtext(
+        "./xspf:trackList/xspf:track/xspf:title", namespaces=ns
+    )

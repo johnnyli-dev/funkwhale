@@ -26,8 +26,9 @@ def test_can_get_playlists_octet_stream(factories, logged_in_api_client):
     headers = {"Content-Type": "application/octet-stream"}
     response = logged_in_api_client.get(url, headers=headers)
     el = etree.fromstring(response.content)
+    ns = {"xspf": "http://xspf.org/ns/0/"}
     assert response.status_code == 200
-    assert el.findtext("./title") == pl.name
+    assert el.findtext("./xspf:title", namespaces=ns) == pl.name
 
 
 def test_can_get_playlists_json(factories, logged_in_api_client):

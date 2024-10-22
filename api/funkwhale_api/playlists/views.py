@@ -4,6 +4,7 @@ from drf_spectacular.utils import extend_schema
 from rest_framework import exceptions, mixins, viewsets
 from rest_framework.decorators import action
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
+from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 
 from funkwhale_api.common import fields, permissions
@@ -41,6 +42,8 @@ class PlaylistViewSet(
     filterset_class = filters.PlaylistFilter
     ordering_fields = ("id", "name", "creation_date", "modification_date")
     parser_classes = [parsers.XspfParser, JSONParser, FormParser, MultiPartParser]
+    renderer_classes = [JSONRenderer, renderers.PlaylistXspfRenderer]
+
     # https://docs.djangoproject.com/en/5.0/topics/class-based-views/generic-editing/#content-negotiation-example
     # https://docs.djangoproject.com/en/5.0/ref/request-response/#django.http.HttpRequest.__iter__
 
@@ -61,8 +64,13 @@ class PlaylistViewSet(
 
     def retrieve(self, request, pk, *args, **kwargs):
         content_type = request.headers.get("Content-Type")
-        if content_type and "application/octet-stream" in content_type:
+        accept = request.headers.get("Accept")
+
+        if (content_type and "application/octet-stream" in content_type) or (
+            accept and "application/octet-stream" in accept
+        ):
             request.accepted_renderer = renderers.PlaylistXspfRenderer()
+            self.renderer_classes = [renderers.PlaylistXspfRenderer()]
             # https://docs.djangoproject.com/en/5.0/ref/request-response/#telling-the-browser-to-treat-the-response-as-a-file-attachment
             # should we use https://docs.djangoproject.com/en/5.0/ref/request-response/#fileresponse-objects ?
             # eg FileResponse(xspf, as_attachment=True, filename=f"{playlist.name}.xspf")
