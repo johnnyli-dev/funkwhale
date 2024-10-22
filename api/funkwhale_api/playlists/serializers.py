@@ -6,6 +6,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from funkwhale_api.federation import serializers as federation_serializers
+from funkwhale_api.music import tasks
 from funkwhale_api.music.models import Album, Artist, Track
 from funkwhale_api.music.serializers import TrackSerializer
 from funkwhale_api.users.serializers import UserBasicSerializer
@@ -137,27 +138,24 @@ class XspfTrackSerializer(serializers.Serializer):
     duration = serializers.CharField(allow_blank=True, required=False)
 
     def validate(self, data):
-        artist = data["creator"]
         title = data["title"]
         album = data.get("album", None)
         # to do : multi artist parser
-        # ac_tuple = tasks.parse_credits(data["creator"])
+        acs_tuples = tasks.parse_credits(data["creator"], "", 0)
         try:
-            artist_id = Artist.objects.get(name=artist)
+            artist_id = Artist.objects.get(name=acs_tuples[0][0])
         except ObjectDoesNotExist:
             raise ValidationError("Couldn't find artist in the database")
         if album:
             try:
                 album_id = Album.objects.get(title=album)
                 fw_track = Track.objects.get(
-                    title=title, artist_credit__artist=artist_id.id, album=album_id
+                    title=title, artist_credit__artist=artist_id, album=album_id
                 )
             except ObjectDoesNotExist:
                 pass
         try:
-            fw_track = Track.objects.get(
-                title=title, artist_credit__artist=artist_id.id
-            )
+            fw_track = Track.objects.get(title=title, artist_credit__artist=artist_id)
         except ObjectDoesNotExist as e:
             raise ValidationError(f"Couldn't find track in the database : {e!r}")
 
