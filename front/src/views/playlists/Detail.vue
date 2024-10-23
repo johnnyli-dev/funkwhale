@@ -162,6 +162,7 @@ const deletePlaylist = async () => {
             <div class="ui hidden horizontal divider" />
             <playlist-dropdown
               :playlist="playlist"
+              @import="fetchData"
             />
           </div>
         </div>

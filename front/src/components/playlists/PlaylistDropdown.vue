@@ -71,6 +71,7 @@ const patchPlaylist = async () => {
   // }
 
   await axios.patch(url, file, { headers })
+  emit('import')
 }
 
 // Function to trigger file input when clicking import
