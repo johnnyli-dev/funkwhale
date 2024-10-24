@@ -47,16 +47,20 @@ services:
       dockerfile: Dockerfile.dev
     ports:
       - "${VUE_PORT:-8080}:${VUE_PORT:-8080}"
+      - "24678:24678" # Vite HMR (Hot Module Replacement) port
     environment:
       - HOST
       - VUE_PORT
+      - VITE_HMR_HOST=localhost
+      - VITE_HMR_PORT=24678
     volumes:
+      - "./ui:/app/ui"
       - "./front:/app"
       - "/app/node_modules"
       - "./po:/po"
     networks:
       - internal
-    command: "yarn dev --host"
+    command: sh -c "ls -la && yarn dev --host"
 
   api:
     extends:

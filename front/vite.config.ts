@@ -58,7 +58,13 @@ export default defineConfig(({ mode }) => ({
     vueDevTools(),
   ],
   server: {
-    port
+    host: '0.0.0.0',
+    port: 8080,
+    hmr: {
+      host: 'localhost',
+      port: 24678,
+      protocol: 'ws'
+    },
   },
   resolve: {
     alias: [
