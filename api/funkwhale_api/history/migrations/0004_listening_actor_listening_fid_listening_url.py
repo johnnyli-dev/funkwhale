@@ -9,10 +9,15 @@ import django.db.models.deletion
 def gen_uuid(apps, schema_editor):
     MyModel = apps.get_model("history", "Listening")
     for row in MyModel.objects.all():
-        row.uuid = uuid.uuid4()
-        row.fid = utils.full_url(
-            reverse("history:listenings-detail", kwargs={"uuid": row.uuid})
+        unique_uuid = uuid.uuid4()
+        while MyModel.objects.filter(uuid=unique_uuid).exists():
+            unique_uuid = uuid.uuid4()
+
+        fid = utils.full_url(
+            reverse("api:v2:history:listenings-detail", kwargs={"pk": unique_uuid})
         )
+        row.uuid = unique_uuid
+        row.fid = fid
         row.save(update_fields=["uuid", "fid"])
 
 
