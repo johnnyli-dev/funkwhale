@@ -257,6 +257,26 @@ Review the configuration:
 docker compose config
 ```
 
+### Set up local data for development
+
+You can create local data to mimic a live environment.
+
+Add some fake data to populate the database. The following command creates 25 artists with random albums, tracks, and metadata.
+
+```sh
+artists=25 # Adds 25 fake artists
+command="from funkwhale_api.music import fake_data; fake_data.create_data($artists)"
+echo $command | docker compose run --rm -T api funkwhale-manage shell -i python
+```
+
+This will create a super user `y` with `funkwhale` password. Libraries, listenings and music data will be associated with the superuser :
+
+```sh
+artists=25 # Adds 25 fake artists
+command="from funkwhale_api.music import fake_data; fake_data.create_data($artists)"
+echo $command | docker compose run --rm -T api funkwhale-manage shell -i python
+```
+
 ### Lifecycle
 
 Recycle individual containers:
