@@ -43,6 +43,7 @@ class ManageUserSimpleSerializer(serializers.ModelSerializer):
             "is_superuser",
             "date_joined",
             "last_activity",
+            "privacy_level",
             "upload_quota",
         )
 
@@ -67,6 +68,7 @@ class ManageUserSerializer(serializers.ModelSerializer):
             "last_activity",
             "permissions",
             "upload_quota",
+            "privacy_level",
             "full_username",
         )
         read_only_fields = [

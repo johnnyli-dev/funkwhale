@@ -320,6 +320,7 @@ class ManageUserFilterSet(filters.FilterSet):
         model = users_models.User
         fields = [
             "is_active",
+            "privacy_level",
             "is_staff",
             "is_superuser",
             "permission_library",
