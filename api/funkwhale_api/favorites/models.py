@@ -1,14 +1,14 @@
 import uuid
+
 from django.db import models
-from django.utils import timezone
 from django.urls import reverse
+from django.utils import timezone
 
 from funkwhale_api.common import fields
 from funkwhale_api.common import models as common_models
-
-from funkwhale_api.music.models import Track
 from funkwhale_api.federation import models as federation_models
 from funkwhale_api.federation import utils as federation_utils
+from funkwhale_api.music.models import Track
 
 FAVORITE_PRIVACY_LEVEL_CHOICES = [
     (k, l) for k, l in fields.PRIVACY_LEVEL_CHOICES if k != "followers"
@@ -69,6 +69,9 @@ class TrackFavorite(federation_models.FederationMixin):
 
     def get_activity_url(self):
         return f"{self.actor.get_absolute_url()}/favorites/tracks/{self.pk}"
+
+    def get_absolute_url(self):
+        return f"/library/tracks/{self.track.pk}"
 
     def get_federation_id(self):
         if self.fid:
