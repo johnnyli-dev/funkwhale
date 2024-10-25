@@ -269,12 +269,11 @@ command="from funkwhale_api.music import fake_data; fake_data.create_data($artis
 echo $command | docker compose run --rm -T api funkwhale-manage shell -i python
 ```
 
-This will create a super user `y` with `funkwhale` password. Libraries, listenings and music data will be associated with the superuser :
+This will launch a development funkwhale instance with a super user having `COMPOSE_PROJECT_NAME` as username and `funkwhale` as password. Libraries, listenings and music data will be associated with the superuser :
 
 ```sh
-artists=25 # Adds 25 fake artists
-command="from funkwhale_api.music import fake_data; fake_data.create_data($artists)"
-echo $command | docker compose run --rm -T api funkwhale-manage shell -i python
+export COMPOSE_PROJECT_NAME=node2 ;  export VUE_PORT=8882 ; docker compose run --rm api funkwhale-manage migrate ; echo "from funkwhale_api.music import fake_data; fake_data.create_data(super_user_name=\"$COMPOSE_PROJECT_NAME\")" | docker compose run --rm -T api funkwhale-manage shell -i python ;  docker compose up
+
 ```
 
 ### Lifecycle
