@@ -49,7 +49,6 @@ def create_data(count=2, super_user_name=None):
         uploads = music_factories.UploadFactory.create_batch(
             size=random.randint(3, 18),
             playable=True,
-            in_place=True,
             library=library,
             local=True,
         )

@@ -319,6 +319,7 @@ CONTEXTS = [
                 "copyright": "fw:copyright",
                 "category": "schema:category",
                 "language": "schema:inLanguage",
+                "Listening": {"@id": "fw:Listening", "@type": "@id"},
             }
         },
     },

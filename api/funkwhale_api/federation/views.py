@@ -10,9 +10,9 @@ from rest_framework.decorators import action
 from funkwhale_api.common import permissions as common_permissions
 from funkwhale_api.common import preferences
 from funkwhale_api.common import utils as common_utils
-from funkwhale_api.history import models as history_models
 from funkwhale_api.favorites import models as favorites_models
 from funkwhale_api.federation import utils as federation_utils
+from funkwhale_api.history import models as history_models
 from funkwhale_api.moderation import models as moderation_models
 from funkwhale_api.music import models as music_models
 from funkwhale_api.music import utils as music_utils
@@ -648,8 +648,7 @@ class ListeningsViewSet(
     authentication_classes = [authentication.SignatureAuthentication]
     renderer_classes = renderers.get_ap_renderers()
     queryset = history_models.Listening.objects.local().select_related("track", "actor")
-    # to do :
-    # serializer_class = serializers.ListeningSerializer
+    serializer_class = serializers.ListeningSerializer
     lookup_field = "uuid"
 
     def retrieve(self, request, *args, **kwargs):

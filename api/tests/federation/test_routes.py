@@ -1,5 +1,6 @@
 import pytest
 
+from funkwhale_api.favorites import models as favorites_models
 from funkwhale_api.federation import (
     activity,
     actors,
@@ -9,8 +10,8 @@ from funkwhale_api.federation import (
     serializers,
     utils,
 )
+from funkwhale_api.history import models as history_models
 from funkwhale_api.moderation import serializers as moderation_serializers
-from funkwhale_api.favorites import models as favorites_models
 
 
 @pytest.mark.parametrize(
@@ -1081,4 +1082,54 @@ def test_inbox_create_track_favorite(factories, mocker):
     assert save.call_count == 1
     assert favorites_models.TrackFavorite.objects.filter(
         track=favorite.track, actor=favorite.actor
+    ).exists()
+
+
+def test_outbox_create_listening(factories, mocker):
+    user = factories["users.User"](with_actor=True)
+    listening = factories["history.Listening"](actor=user.actor)
+
+    activity = list(
+        routes.outbox_create_listening(
+            {"track": listening.track, "actor": user.actor, "id": listening.fid}
+        )
+    )[0]
+    serializer = serializers.ActivitySerializer(
+        {
+            "type": "Listening",
+            "id": listening.fid,
+            "object": {"type": "Track", "id": listening.track.fid},
+        }
+    )
+    expected = serializer.data
+    expected["to"] = [{"type": "followers", "target": listening.actor}]
+    assert dict(activity["payload"]) == dict(expected)
+    assert activity["actor"] == listening.actor
+
+
+def test_inbox_create_listening(factories, mocker):
+    actor = factories["federation.Actor"]()
+    listening = factories["history.Listening"](actor=actor)
+    serializer = serializers.ListeningSerializer(listening)
+
+    init = mocker.spy(serializers.ListeningSerializer, "__init__")
+    save = mocker.spy(serializers.ListeningSerializer, "save")
+    mocker.patch.object(utils, "retrieve_ap_object", return_value=listening.track)
+
+    listening.delete()
+
+    result = routes.inbox_create_listening(
+        serializer.data,
+        context={
+            "actor": listening.actor,
+            "raise_exception": True,
+        },
+    )
+
+    assert init.call_count == 1
+    args = init.call_args
+    assert args[1]["data"] == serializers.ListeningSerializer(result["object"]).data
+    assert save.call_count == 1
+    assert history_models.Listening.objects.filter(
+        track=listening.track, actor=listening.actor
     ).exists()
