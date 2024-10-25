@@ -35,35 +35,29 @@ def create_data(count=2, super_user_name=None):
                     print(
                         f"Superuser {super_user_name} already in db. Skipping fake-data creation"
                     )
-                    return
+                    continue
                 else:
                     raise e
         print(f"Superuser with username {super_user_name} and password `funkwhale`")
-    acs = music_factories.ArtistCreditFactory.create_batch(size=count)
 
-    for ac in acs:
-        print("Creating data for", ac.artist)
-        albums = music_factories.AlbumFactory.create_batch(
-            artist_credit=ac, size=random.randint(1, 5)
+        library = federation_factories.MusicLibraryFactory(
+            actor=super_user.actor
+            if super_user
+            else federation_factories.ActorFactory(),
+            local=True,
         )
-        for album in albums:
-            library = federation_factories.MusicLibraryFactory(
-                actor=super_user.actor
-                if super_user
-                else federation_factories.ActorFactory(),
-                local=True,
+        uploads = music_factories.UploadFactory.create_batch(
+            size=random.randint(3, 18),
+            playable=True,
+            in_place=True,
+            library=library,
+            local=True,
+        )
+        for upload in uploads:
+            history_factories.ListeningFactory(
+                track=upload.track, actor=upload.library.actor
             )
-            uploads = music_factories.UploadFactory.create_batch(
-                track__album=album,
-                size=random.randint(3, 18),
-                playable=True,
-                in_place=True,
-                library=library,
-            )
-            for upload in uploads:
-                history_factories.ListeningFactory(
-                    track=upload.track, actor=upload.library.actor
-                )
+        print("Created fid", upload.track.fid)
 
 
 if __name__ == "__main__":
