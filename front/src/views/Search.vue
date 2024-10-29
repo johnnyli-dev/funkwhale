@@ -225,6 +225,7 @@ const radioConfig = computed(() => {
     class="main pusher"
   >
     <section class="ui vertical stripe segment">
+    /Users/arnology/Sites/funkwhale/funkwhale/front/src/components/audio/Search.vue
       <div
         v-if="id"
         class="ui small text container"
