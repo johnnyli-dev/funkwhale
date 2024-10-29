@@ -59,9 +59,6 @@ export default defineConfig(({ mode }) => ({
   ],
   server: {
     port: +(process.env.VUE_PORT ?? 8080),
-    hmr: {
-      clientPort: +(process.env.VUE_PORT ?? 8080)
-    },
     watch: {
       usePolling: true,
     }
