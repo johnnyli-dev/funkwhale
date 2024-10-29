@@ -51,12 +51,11 @@ services:
       - HOST
       - VUE_PORT
     volumes:
+      - "../ui:/ui"
       - "./front:/app"
       - "/app/node_modules"
-      - "./po:/po"
     networks:
       - internal
-    command: sh -c "yarn dev --host"
 
   api:
     extends:
