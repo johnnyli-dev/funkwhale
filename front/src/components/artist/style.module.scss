@@ -1,0 +1,28 @@
+.funkwhale {
+  &.card.artist-card {
+    --fw-border-radius: 12px;
+    --fw-card-width: 208px;
+    --fw-card-image-width: calc(var(--fw-card-width) - 16px);
+    --fw-card-padding: 16px;
+
+    > .card-image {
+      border-radius: 50% !important;
+      width: var(--fw-card-image-width);
+      margin: calc(-1 * var(--fw-card-padding) + 8px) calc(-1 * var(--fw-card-padding) + 8px) 0;
+    }
+
+    .play-button {
+      top: calc(var(--fw-card-width) - 44px - 8px) !important;
+    }
+
+    > .card-title {
+      font-size: 1rem;
+      text-align: left !important;
+    }
+
+    > .card-content {
+      padding-top: 6px !important;
+      text-align: left !important;
+    }
+  }
+}

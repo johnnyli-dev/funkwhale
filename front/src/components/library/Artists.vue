@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ArtistCard from '~/components/artist/Card.vue'
 import type { OrderingProps } from '~/composables/navigation/useOrdering'
 import type { Artist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
@@ -15,7 +16,7 @@ import axios from 'axios'
 import $ from 'jquery'
 
 import TagsSelector from '~/components/library/TagsSelector.vue'
-import ArtistCard from '~/components/audio/artist/Card.vue'
+// import ArtistCard from '~/components/audio/artist/Card.vue'
 import Pagination from '~/components/vui/Pagination.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
@@ -121,6 +122,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 <template>
   <main v-title="labels.title">
     <section class="ui vertical stripe segment">
+    /Users/arnology/Sites/funkwhale/funkwhale/front/src/components/library/Artists.vue
       <h2 class="ui header">
         {{ $t('components.library.Artists.header.browse') }}
       </h2>
@@ -233,6 +235,11 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         >
           <div class="ui loader" />
         </div>
+        <ArtistCard
+         v-for="artist in result.results"
+         :key="artist.id"
+         :artist="artist"
+           />
         <artist-card
           v-for="artist in result.results"
           :key="artist.id"

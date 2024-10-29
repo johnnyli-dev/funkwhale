@@ -110,11 +110,11 @@ fetchData()
         <h3 class="ui header">
           {{ $t('components.library.Home.header.newChannels') }}
         </h3>
-        <channels-widget
+        <!-- <channels-widget
           :show-modification-date="true"
           :limit="12"
           :filters="{ordering: '-creation_date', external: 'false'}"
-        />
+        /> -->
       </template>
     </section>
   </main>
