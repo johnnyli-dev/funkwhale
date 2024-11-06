@@ -15,7 +15,7 @@ import axios from 'axios'
 import $ from 'jquery'
 
 import TagsSelector from '~/components/library/TagsSelector.vue'
-import AlbumCard from '~/components/audio/album/Card.vue'
+import AlbumCard from '~/components/album/Card.vue'
 import Pagination from '~/components/vui/Pagination.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
@@ -203,7 +203,6 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           </div>
         </div>
       </form>
-      <div class="ui hidden divider" />
       <div
         v-if="result"
         transition-duration="0"
@@ -214,7 +213,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       >
         <div
           v-if="result.results.length > 0"
-          class="ui app-cards cards"
+          style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
         >
           <album-card
             v-for="album in result.results"

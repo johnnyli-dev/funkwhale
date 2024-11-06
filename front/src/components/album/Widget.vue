@@ -6,7 +6,7 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
-import AlbumCard from '~/components/audio/album/Card.vue'
+import AlbumCard from '~/components/album/Card.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -66,6 +66,7 @@ watch(
 
 <template>
   <div class="wrapper">
+  front/src/components/album/Widget.vue
     <h3
       v-if="!!$slots.title"
       class="ui header"

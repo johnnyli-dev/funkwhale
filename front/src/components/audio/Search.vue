@@ -6,7 +6,7 @@ import { ref, computed, reactive, watch, onMounted } from 'vue'
 import { refDebounced } from '@vueuse/core'
 
 import axios from 'axios'
-import AlbumCard from '~/components/audio/album/Card.vue'
+import AlbumCard from '~/components/album/Card.vue'
 import ArtistCard from '~/components/audio/artist/Card.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
