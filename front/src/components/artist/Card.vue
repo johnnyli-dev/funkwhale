@@ -26,7 +26,7 @@ const image = artist.cover
 </script>
 
 <template>
-  /Users/arnology/Sites/funkwhale/funkwhale/front/src/components/artist/Card.vue
+  /front/src/components/artist/Card.vue
   <fw-card
     :title="artist.name"
     :image="image"

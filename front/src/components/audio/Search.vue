@@ -72,7 +72,7 @@ const labels = computed(() => ({
 
 <template>
   <div>
-  /Users/arnology/Sites/funkwhale/funkwhale/front/src/components/audio/Search.vue
+  /front/src/components/audio/Search.vue
     <h2>
       {{ $t('components.audio.Search.header.search') }}
     </h2>

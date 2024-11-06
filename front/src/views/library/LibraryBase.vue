@@ -86,7 +86,7 @@ const updateUploads = (count: number) => {
 <template>
   <main v-title="labels.title">
     <div class="ui vertical stripe segment container">
-    /Users/arnology/Sites/funkwhale/funkwhale/front/src/views/library/LibraryBase.vue
+    /front/src/views/library/LibraryBase.vue
       <div
         v-if="isLoading"
         class="ui centered active inline loader"

@@ -122,7 +122,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 <template>
   <main v-title="labels.title">
     <section class="ui vertical stripe segment">
-    /Users/arnology/Sites/funkwhale/funkwhale/front/src/components/library/Artists.vue
+    /front/src/components/library/Artists.vue
       <h2 class="ui header">
         {{ $t('components.library.Artists.header.browse') }}
       </h2>

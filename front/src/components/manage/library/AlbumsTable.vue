@@ -102,7 +102,7 @@ const labels = computed(() => ({
 <template>
   <div>
     <div class="ui inline form">
-    /Users/arnology/Sites/funkwhale/funkwhale/front/src/components/manage/library/AlbumsTable.vue
+    /front/src/components/manage/library/AlbumsTable.vue
       <div class="fields">
         <div class="ui six wide field">
           <label for="albums-search">{{ $t('components.manage.library.AlbumsTable.label.search') }}</label>
