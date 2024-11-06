@@ -16,7 +16,6 @@ import axios from 'axios'
 import $ from 'jquery'
 
 import TagsSelector from '~/components/library/TagsSelector.vue'
-// import ArtistCard from '~/components/audio/artist/Card.vue'
 import Pagination from '~/components/vui/Pagination.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
@@ -227,7 +226,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       <div class="ui hidden divider" />
       <div
         v-if="result && result.results.length > 0"
-        style = "display:flex; flex-wrap:wrap; gap: 32px;"
+        style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
       >
         <div
           v-if="isLoading"
@@ -235,11 +234,6 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         >
           <div class="ui loader" />
         </div>
-        <ArtistCard
-         v-for="artist in result.results"
-         :key="artist.id"
-         :artist="artist"
-           />
         <artist-card
           v-for="artist in result.results"
           :key="artist.id"
