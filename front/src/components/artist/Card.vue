@@ -26,7 +26,7 @@ const image = artist.cover
 </script>
 
 <template>
-  /front/src/components/artist/Card.vue
+  <span style="position:absolute; font-size:.7em">/front/src/components/artist/Card.vue</span>
   <fw-card
     :title="artist.name"
     :image="image"

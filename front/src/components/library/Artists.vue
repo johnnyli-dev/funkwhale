@@ -227,7 +227,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       <div class="ui hidden divider" />
       <div
         v-if="result && result.results.length > 0"
-        class="ui five app-cards cards"
+        style = "display:flex; flex-wrap:wrap; gap: 32px;"
       >
         <div
           v-if="isLoading"
