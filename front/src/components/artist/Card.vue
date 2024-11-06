@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useStore } from '~/store'
 
 import type { Artist } from '~/types'
 
@@ -20,26 +22,54 @@ if (import.meta.env.PROD) {
   navigate = () =>
     router.push({ name: 'library.artists.detail', params: { id: artist.id } })
 }
-const image = artist.cover
-  ? artist.cover.urls.original
+
+const cover = computed(() => !props.artist.cover?.urls.original
+  ? props.artist.albums.find(album => !!album.cover?.urls.original)?.cover
+  : props.artist.cover
+)
+
+const store = useStore()
+const imageUrl = computed(() => cover.value?.urls.original
+  ? store.getters['instance/absoluteUrl'](cover.value.urls.medium_square_crop)
   : `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
+)
 </script>
 
 <template>
   <span style="position:absolute; font-size:.7em">/front/src/components/artist/Card.vue</span>
+
   <fw-card
     :title="artist.name"
-    :image="image"
+    :image="imageUrl"
     :tags="artist.tags"
-    @click="navigate"
     class="artist-card"
   >
     <fw-play-button @play="play(artist)" />
 
+    <tags-list
+      label-classes="tiny"
+      :truncate-size="20"
+      :limit="2"
+      :show-more="false"
+      :tags="artist.tags"
+    />
+
     <template #footer>
-      {{ $t("components.audio.artist.Card.meta.tracks", artist.tracks_count) }}
-      <fw-options-button />
+        <span v-if="artist.content_category === 'music'">
+            {{ $t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
+        </span>
+        <span v-else>
+            {{ $t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
+        </span>
     </template>
+
+    <router-link
+        class="discrete link"
+        :to="{name: 'library.artists.detail', params: {id: artist.id}}"
+      >
+      Go to artist
+    </router-link>
+
   </fw-card>
 </template>
 
