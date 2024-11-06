@@ -6,7 +6,7 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
-import ArtistCard from '~/components/audio/artist/Card.vue'
+import ArtistCard from '~/components/artist/Card.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -79,7 +79,7 @@ watch(
       @search="performSearch"
     />
     <div class="ui hidden divider" />
-    <div class="ui five app-cards cards">
+    <div style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;">
       <div
         v-if="isLoading"
         class="ui inverted active dimmer"

@@ -7,7 +7,7 @@ import { refDebounced } from '@vueuse/core'
 
 import axios from 'axios'
 import AlbumCard from '~/components/album/Card.vue'
-import ArtistCard from '~/components/audio/artist/Card.vue'
+import ArtistCard from '~/components/artist/Card.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import useLogger from '~/composables/useLogger'

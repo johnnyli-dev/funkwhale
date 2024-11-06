@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Library } from '~/types'
 
-import ArtistWidget from '~/components/audio/artist/Widget.vue'
+import ArtistWidget from '~/components/artist/Widget.vue'
 
 interface Props {
   object: Library
