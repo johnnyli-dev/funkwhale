@@ -20,7 +20,7 @@ const defaultQuota = computed(() => humanSize(quota.value * 1e6))
     v-title="labels.title"
     class="ui vertical aligned stripe segment"
   >
-  /front/src/components/audio/Search.vue
+  front/src/views/content/Home.vue
     <div class="ui text container">
       <h1>{{ labels.title }}</h1>
       <p>
