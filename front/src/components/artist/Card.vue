@@ -42,7 +42,3 @@ const image = artist.cover
     </template>
   </fw-card>
 </template>
-
-<style lang="scss">
-@import "./style.scss";
-</style>
