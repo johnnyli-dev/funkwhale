@@ -83,8 +83,7 @@ watch(
       v-model="query"
       @search="performSearch"
     />
-    <div class="ui hidden divider" />
-    <div class="ui app-cards cards">
+    <div style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;">
       <div
         v-if="isLoading"
         class="ui inverted active dimmer"

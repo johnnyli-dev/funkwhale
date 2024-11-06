@@ -86,6 +86,7 @@ fetchData()
           </track-widget>
         </div>
         <div class="column">
+        PLAYLIST WIDGET
           <playlist-widget
             :url="'playlists/'"
             :filters="{scope: scope, playable: true, ordering: '-modification_date'}"

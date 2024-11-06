@@ -17,7 +17,7 @@ import $ from 'jquery'
 import TagsSelector from '~/components/library/TagsSelector.vue'
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
 import SemanticModal from '~/components/semantic/Modal.vue'
-import ArtistCard from '~/components/audio/artist/Card.vue'
+import ArtistCard from '~/components/artist/Card.vue'
 import Pagination from '~/components/vui/Pagination.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
