@@ -41,7 +41,7 @@ const libraryCreated = (library: Library) => {
 
 <template>
   <section class="ui vertical aligned stripe segment">
-  /Users/arnology/Sites/funkwhale/funkwhale/front/src/components/audio/Search.vue
+  /front/src/components/audio/Search.vue
     <div
       v-if="isLoading"
       :class="['ui', {'active': isLoading}, 'inverted', 'dimmer']"

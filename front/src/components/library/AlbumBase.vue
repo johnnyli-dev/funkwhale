@@ -143,7 +143,7 @@ const remove = async () => {
       <section class="ui vertical stripe segment channel-serie">
         <div class="ui stackable grid container">
           <div class="ui seven wide column">
-          /Users/arnology/Sites/funkwhale/funkwhale/front/src/components/library/AlbumBase.vue
+          /front/src/components/library/AlbumBase.vue
             <div
               v-if="isSerie"
               class="padded basic segment"
