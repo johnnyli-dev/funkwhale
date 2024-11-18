@@ -21,6 +21,14 @@ def gen_uuid(apps, schema_editor):
         row.save(update_fields=["uuid", "fid"])
 
 
+def get_user_actor(apps, schema_editor):
+    MyModel = apps.get_model("history", "Listening")
+    for row in MyModel.objects.all():
+        actor = row.user.actor
+        row.actor = actor
+        row.save(update_fields=["actor"])
+
+
 class Migration(migrations.Migration):
     dependencies = [
         ("history", "0003_listening_source"),
@@ -69,6 +77,12 @@ class Migration(migrations.Migration):
             field=models.URLField(
                 unique=True,
                 db_index=True,
+                max_length=500,
             ),
+        ),
+        migrations.RunPython(get_user_actor, reverse_code=migrations.RunPython.noop),
+        migrations.RemoveField(
+            model_name="listening",
+            name="user",
         ),
     ]

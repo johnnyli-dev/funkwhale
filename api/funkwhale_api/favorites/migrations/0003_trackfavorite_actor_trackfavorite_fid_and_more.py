@@ -15,7 +15,6 @@ def gen_uuid(apps, schema_editor):
         row.save(update_fields=["uuid"])
 
 
-# to do : test_migration (also for listening)
 class Migration(migrations.Migration):
     dependencies = [
         ("favorites", "0002_trackfavorite_source"),
