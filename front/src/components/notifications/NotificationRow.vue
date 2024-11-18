@@ -29,7 +29,9 @@ const notificationData = computed(() => {
   const activity = props.initialItem.activity
 
   if (activity.type === 'Follow') {
-    if (activity.object && activity.object.type === 'music.Library') {
+    if (activity.type === 'Follow' && activity.object?.type === 'music.Library') {
+      const libraryFollow = activity.related_object as LibraryFollow
+
       const detailUrl = { name: 'library.detail.edit', params: { id: activity.object.uuid } }
 
       if (activity.related_object?.approved === null) {
@@ -40,13 +42,13 @@ const notificationData = computed(() => {
             buttonClass: 'success',
             icon: 'check',
             label: t('components.notifications.NotificationRow.button.approve'),
-            handler: () => approveLibraryFollow(activity.related_object)
+            handler: () => approveLibraryFollow(libraryFollow)
           },
           rejectFollow: {
             buttonClass: 'danger',
             icon: 'x',
             label: t('components.notifications.NotificationRow.button.reject'),
-            handler: () => rejectLibraryFollow(activity.related_object)
+            handler: () => rejectLibraryFollow(libraryFollow)
           }
         }
       } else if (activity.related_object?.approved) {
@@ -62,23 +64,24 @@ const notificationData = computed(() => {
       }
     }
     if (activity.object && activity.object.type === 'federation.Actor') {
+      const userFollow = activity.related_object as UserFollow
       const detailUrl = { name: 'profile.full', params: { username: activity.actor.preferred_username, domain: activity.actor.domain } }
 
       if (activity.related_object?.approved === null) {
         return {
           detailUrl,
-          message: t('components.notifications.NotificationRow.message.userPendingFollow', { username: username.value, user: activity.object.full_username }),
+          message: t('components.notifications.NotificationRow.message.userPendingFollow', { username: username.value, user: activity.object.target?.full_username }),
           acceptFollow: {
             buttonClass: 'success',
             icon: 'check',
             label: t('components.notifications.NotificationRow.button.approve'),
-            handler: () => approveUserFollow(activity.related_object)
+            handler: () => approveUserFollow(userFollow)
           },
           rejectFollow: {
             buttonClass: 'danger',
             icon: 'x',
             label: t('components.notifications.NotificationRow.button.reject'),
-            handler: () => rejectUserFollow(activity.related_object)
+            handler: () => rejectUserFollow(userFollow)
           }
         }
       } else if (activity.related_object?.approved) {
