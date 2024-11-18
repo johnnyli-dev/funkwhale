@@ -1,7 +1,6 @@
 from funkwhale_api.federation import serializers as federation_serializers
 from funkwhale_api.history import serializers
 from funkwhale_api.music import serializers as music_serializers
-from funkwhale_api.users import serializers as users_serializers
 
 
 def test_listening_serializer(factories, to_api_date):

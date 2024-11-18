@@ -60,7 +60,7 @@ class OwnerPermission(BasePermission):
 
 class PrivacyLevelPermission(BasePermission):
     """
-    Ensure the request actor have acces to the object considering the privacylevel configuration
+    Ensure the request actor have access to the object considering the privacylevel configuration
     of the user.
     request.user is None if actor, else its Anonymous if user is not auth.
     """
