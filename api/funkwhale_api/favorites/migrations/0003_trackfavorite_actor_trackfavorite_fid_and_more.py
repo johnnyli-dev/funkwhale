@@ -2,20 +2,31 @@
 
 import uuid
 
-from django.db import migrations, models
+from django.db import migrations, models, transaction
 import django.db.models.deletion
 
 from django.conf import settings
 
+from funkwhale_api.federation import utils
+from django.urls import reverse
 
+
+@transaction.atomic
 def gen_uuid(apps, schema_editor):
     MyModel = apps.get_model("favorites", "TrackFavorite")
     for row in MyModel.objects.all():
-        row.uuid = uuid.uuid4()
-        row.save(update_fields=["uuid"])
+        unique_uuid = uuid.uuid4()
+        while MyModel.objects.filter(uuid=unique_uuid).exists():
+            unique_uuid = uuid.uuid4()
+
+        fid = utils.full_url(
+            reverse("federation:music:likes-detail", kwargs={"uuid": unique_uuid})
+        )
+        row.uuid = unique_uuid
+        row.fid = fid
+        row.save(update_fields=["uuid", "fid"])
 
 
-# to do : test_migration (also for listening)
 class Migration(migrations.Migration):
     dependencies = [
         ("favorites", "0002_trackfavorite_source"),
@@ -49,26 +60,15 @@ class Migration(migrations.Migration):
             name="url",
             field=models.URLField(blank=True, max_length=500, null=True),
         ),
-        migrations.AlterField(
-            model_name="trackfavorite",
-            name="user",
-            field=models.ForeignKey(
-                blank=True,
-                null=True,
-                on_delete=django.db.models.deletion.CASCADE,
-                related_name="track_favorites",
-                to=settings.AUTH_USER_MODEL,
-            ),
-        ),
         migrations.AddField(
             model_name="trackfavorite",
             name="uuid",
-            field=models.UUIDField(default=uuid.uuid4, null=True),
+            field=models.UUIDField(null=True),
         ),
         migrations.RunPython(gen_uuid, reverse_code=migrations.RunPython.noop),
         migrations.AlterField(
             model_name="trackfavorite",
             name="uuid",
-            field=models.UUIDField(default=uuid.uuid4, unique=True),
+            field=models.UUIDField(unique=True, null=False),
         ),
     ]
