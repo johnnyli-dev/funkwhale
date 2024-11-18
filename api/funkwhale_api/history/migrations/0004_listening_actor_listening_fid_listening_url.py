@@ -14,11 +14,19 @@ def gen_uuid(apps, schema_editor):
             unique_uuid = uuid.uuid4()
 
         fid = utils.full_url(
-            reverse("api:v2:history:listenings-detail", kwargs={"pk": unique_uuid})
+            reverse("federation:music:listenings-detail", kwargs={"uuid": unique_uuid})
         )
         row.uuid = unique_uuid
         row.fid = fid
         row.save(update_fields=["uuid", "fid"])
+
+
+def get_user_actor(apps, schema_editor):
+    MyModel = apps.get_model("history", "Listening")
+    for row in MyModel.objects.all():
+        actor = row.user.actor
+        row.actor = actor
+        row.save(update_fields=["actor"])
 
 
 class Migration(migrations.Migration):
@@ -62,13 +70,5 @@ class Migration(migrations.Migration):
             model_name="listening",
             name="uuid",
             field=models.UUIDField(unique=True),
-        ),
-        migrations.AlterField(
-            model_name="listening",
-            name="fid",
-            field=models.URLField(
-                unique=True,
-                db_index=True,
-            ),
         ),
     ]
