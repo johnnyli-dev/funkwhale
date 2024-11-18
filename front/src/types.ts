@@ -170,8 +170,6 @@ export interface LibraryFollow {
   type?: 'music.Library' | 'federation.LibraryFollow'
   target: Library
 }
-
-// to do : can't get Activity typescript to accept library follow and user follow
 export interface UserFollow {
   uuid: string
   approved: boolean
@@ -491,18 +489,10 @@ export interface UserRequest {
 export type Activity = {
   actor: Actor
   creation_date: string
-  related_object: UserFollow
+  related_object: LibraryFollow | UserFollow
   type: 'Follow' | 'Accept'
-  object: UserFollow
+  object: LibraryFollow | UserFollow
 }
-export type UserFollowActivity = {
-    actor: Actor
-    creation_date: string
-    related_object: UserFollow
-    type: 'Follow' | 'Accept'
-    object: UserFollow
-  }
-
 export interface Notification {
   id: number
   is_read: boolean
