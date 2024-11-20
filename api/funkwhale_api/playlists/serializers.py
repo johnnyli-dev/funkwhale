@@ -140,7 +140,6 @@ class XspfTrackSerializer(serializers.Serializer):
     def validate(self, data):
         title = data["title"]
         album = data.get("album", None)
-        # to do : multi artist parser
         acs_tuples = tasks.parse_credits(data["creator"], "", 0)
         try:
             artist_id = Artist.objects.get(name=acs_tuples[0][0])
@@ -159,6 +158,7 @@ class XspfTrackSerializer(serializers.Serializer):
         except ObjectDoesNotExist as e:
             raise ValidationError(f"Couldn't find track in the database : {e!r}")
 
+        super().validate(data)
         return fw_track
 
 
@@ -181,5 +181,7 @@ class XspfSerializer(serializers.Serializer):
 
     def update(self, instance, validated_data):
         instance.name = validated_data["title"]
+        instance.playlist_tracks.all().delete()
+        instance.insert_many(validated_data["tracks"])
         instance.save()
         return instance

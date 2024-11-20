@@ -23,7 +23,7 @@ def test_can_get_playlists_octet_stream(factories, logged_in_api_client):
     factories["playlists.PlaylistTrack"](playlist=pl)
 
     url = reverse("api:v2:playlists:playlists-detail", kwargs={"pk": pl.pk})
-    headers = {"Content-Type": "application/octet-stream"}
+    headers = {"Accept": "application/octet-stream"}
     response = logged_in_api_client.get(url, headers=headers)
     el = etree.fromstring(response.content)
     ns = {"xspf": "http://xspf.org/ns/0/"}
@@ -71,6 +71,15 @@ def test_can_post_playlists_octet_stream(factories, logged_in_api_client):
     factories["music.Track"](
         title="Opinel 12", artist_credit__artist=artist, album=album
     )
+    url = reverse("api:v2:playlists:playlists-list")
+    data = open("./tests/playlists/test.xspf", "rb").read()
+    response = logged_in_api_client.post(url, data=data, format="xspf")
+    data = json.loads(response.content)
+    assert response.status_code == 201
+    assert data["name"] == "Test"
+
+
+def test_can_post_playlists_octet_stream_invalid_track(factories, logged_in_api_client):
     url = reverse("api:v2:playlists:playlists-list")
     data = open("./tests/playlists/test.xspf", "rb").read()
     response = logged_in_api_client.post(url, data=data, format="xspf")
