@@ -18,7 +18,7 @@ v2_patterns += [
         include(("funkwhale_api.radios.urls_v2", "radios"), namespace="radios"),
     ),
     re_path(
-        r"^playlists",
+        r"^playlists/",
         include(
             ("funkwhale_api.playlists.urls_v2", "playlists"), namespace="playlists"
         ),

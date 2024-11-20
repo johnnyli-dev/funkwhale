@@ -1,12 +1,11 @@
 from defusedxml.ElementTree import parse
 from rest_framework.parsers import BaseParser
 
-# stolen from https://github.com/jpadilla/django-rest-framework-xml/blob/master/rest_framework_xml/parsers.py
 
-
+# from https://github.com/jpadilla/django-rest-framework-xml/blob/master/rest_framework_xml/parsers.py
 class XspfParser(BaseParser):
     """
-    Takes a xspf steam, validated it, and return an xspf json
+    Takes a xspf stream, validate it, and return an xspf json
     """
 
     media_type = "application/octet-stream"

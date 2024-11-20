@@ -1,3 +1,5 @@
+import logging
+
 from django.db import transaction
 from django.db.models import Count
 from drf_spectacular.utils import extend_schema
@@ -14,6 +16,8 @@ from funkwhale_api.music import utils as music_utils
 from funkwhale_api.users.oauth import permissions as oauth_permissions
 
 from . import filters, models, parsers, renderers, serializers
+
+logger = logging.getLogger(__name__)
 
 
 class PlaylistViewSet(
@@ -44,16 +48,17 @@ class PlaylistViewSet(
     parser_classes = [parsers.XspfParser, JSONParser, FormParser, MultiPartParser]
     renderer_classes = [JSONRenderer, renderers.PlaylistXspfRenderer]
 
-    # https://docs.djangoproject.com/en/5.0/topics/class-based-views/generic-editing/#content-negotiation-example
-    # https://docs.djangoproject.com/en/5.0/ref/request-response/#django.http.HttpRequest.__iter__
-
     def create(self, request, *args, **kwargs):
         content_type = request.headers.get("Content-Type")
         if content_type and "application/octet-stream" in content_type:
-            for track_data in request.data.get("tracks", []):
+            #  We check if tracks are in the db, and exclude the ones we don't find
+            for track_data in list(request.data.get("tracks", [])):
                 track_serializer = serializers.XspfTrackSerializer(data=track_data)
                 if not track_serializer.is_valid():
                     request.data["tracks"].remove(track_data)
+                    logger.info(
+                        f"Removing track {track_data} because we didn't find a match in db"
+                    )
 
             serializer = serializers.XspfSerializer(data=request.data)
             serializer.is_valid(raise_exception=True)
@@ -61,30 +66,6 @@ class PlaylistViewSet(
             return Response(serializers.PlaylistSerializer(pl).data, status=201)
         response = super().create(request, *args, **kwargs)
         return response
-
-    def retrieve(self, request, pk, *args, **kwargs):
-        content_type = request.headers.get("Content-Type")
-        accept = request.headers.get("Accept")
-
-        if (content_type and "application/octet-stream" in content_type) or (
-            accept and "application/octet-stream" in accept
-        ):
-            request.accepted_renderer = renderers.PlaylistXspfRenderer()
-            self.renderer_classes = [renderers.PlaylistXspfRenderer()]
-            # https://docs.djangoproject.com/en/5.0/ref/request-response/#telling-the-browser-to-treat-the-response-as-a-file-attachment
-            # should we use https://docs.djangoproject.com/en/5.0/ref/request-response/#fileresponse-objects ?
-            # eg FileResponse(xspf, as_attachment=True, filename=f"{playlist.name}.xspf")
-            # return Response(playlist, content_type="xspf")
-            pl = self.get_object()
-            return Response(
-                serializers.PlaylistSerializer(pl).data,
-                headers={
-                    "Content-Type": "application/octet-stream",
-                    "Content-Disposition": f'attachment; filename="{self.get_object().name}.xspf"',
-                },
-            )
-
-        return super().retrieve(request, *args, **kwargs)
 
     def update(self, request, *args, **kwargs):
         playlist = self.get_object()
@@ -97,16 +78,17 @@ class PlaylistViewSet(
                     tracks.append(track_serializer.validated_data)
                 else:
                     request.data["tracks"].remove(track_data)
+                    logger.info(
+                        f"Removing track {track_data} because we didn't find a match in db"
+                    )
 
-            playlist.playlist_tracks.all().delete()
-            playlist.insert_many(tracks)
-
-            serializer = serializers.XspfSerializer(playlist, data=request.data)
+            serializer = serializers.XspfSerializer(
+                playlist, data=request.data, partial=True
+            )
             serializer.is_valid(raise_exception=True)
-            pl = serializer.save(request=request)
+            pl = serializer.save()
             return Response(serializers.PlaylistSerializer(pl).data, status=201)
-        else:
-            return super().retrieve(request, *args, **kwargs)
+        return super().retrieve(request, *args, **kwargs)
 
     @extend_schema(responses=serializers.PlaylistTrackSerializer(many=True))
     @action(methods=["get"], detail=True)
