@@ -23,7 +23,7 @@ class PlaylistViewSet(
     serializer_class = serializers.PlaylistSerializer
     queryset = (
         models.Playlist.objects.all()
-        .select_related("user__actor__attachment_icon")
+        .select_related("actor__attachment_icon")
         .annotate(tracks_count=Count("playlist_tracks", distinct=True))
         .with_covers()
         .with_duration()
@@ -35,6 +35,7 @@ class PlaylistViewSet(
     required_scope = "playlists"
     anonymous_policy = "setting"
     owner_checks = ["write"]
+    owner_field = "actor.user"
     filterset_class = filters.PlaylistFilter
     ordering_fields = ("id", "name", "creation_date", "modification_date")
 
@@ -87,12 +88,14 @@ class PlaylistViewSet(
 
     def get_queryset(self):
         return self.queryset.filter(
-            fields.privacy_level_query(self.request.user)
+            fields.privacy_level_query(
+                self.request.user, "privacy_level", "actor__user"
+            )
         ).with_playable_plts(music_utils.get_actor_from_request(self.request))
 
     def perform_create(self, serializer):
         return serializer.save(
-            user=self.request.user,
+            actor=self.request.user.actor,
             privacy_level=serializer.validated_data.get(
                 "privacy_level", self.request.user.privacy_level
             ),
