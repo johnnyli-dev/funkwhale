@@ -112,7 +112,7 @@ const deletePlaylist = async () => {
           </div>
           <div class="ui buttons">
             <button
-              v-if="$store.state.auth.profile && playlist.actor.user.id === $store.state.auth.profile?.id"
+              v-if="$store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
               class="ui icon labeled button"
               @click="edit = !edit"
             >
