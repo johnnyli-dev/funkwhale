@@ -1,14 +1,19 @@
+import uuid
+
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.expressions import OuterRef, Subquery
 from django.utils import timezone
 from rest_framework import exceptions
 
-from funkwhale_api.common import fields, preferences
+from funkwhale_api.common import fields
+from funkwhale_api.common import models as common_models
+from funkwhale_api.common import preferences
+from funkwhale_api.federation import models as federation_models
 from funkwhale_api.music import models as music_models
 
 
-class PlaylistQuerySet(models.QuerySet):
+class PlaylistQuerySet(models.QuerySet, common_models.LocalFromFidQuerySet):
     def with_tracks_count(self):
         return self.annotate(_tracks_count=models.Count("playlist_tracks"))
 
@@ -67,10 +72,11 @@ class PlaylistQuerySet(models.QuerySet):
             return self.exclude(playlist_tracks__in=plts).distinct()
 
 
-class Playlist(models.Model):
+class Playlist(federation_models.FederationMixin):
+    uuid = models.UUIDField(default=uuid.uuid4, unique=True)
     name = models.CharField(max_length=50)
-    user = models.ForeignKey(
-        "users.User", related_name="playlists", on_delete=models.CASCADE
+    actor = models.ForeignKey(
+        "federation.Actor", related_name="playlists", on_delete=models.CASCADE
     )
     creation_date = models.DateTimeField(default=timezone.now)
     modification_date = models.DateTimeField(auto_now=True)
