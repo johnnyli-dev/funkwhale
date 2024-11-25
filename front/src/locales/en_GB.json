@@ -2,6 +2,27 @@
   "App": {
     "loading": "Loading…"
   },
+  "vui": {
+    "radio": "Radio",
+    "by-user": "by {'@'}{username}",
+    "go-to": "Go to",
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "albums": "{n} album | {n} albums",
+    "tracks": "{n} track | {n} tracks",
+    "episodes": "{n} episode | {n} episodes",
+    "aria": {
+      "pagination": {
+        "nav": "Pagination Navigation",
+        "gotoPage": "Goto Page {n}",
+        "gotoPrevious": "Goto Previous Page",
+        "gotoNext": "Goto Next Page",
+        "currentPage": "Current Page, Page {n}"
+      }
+    }
+  },
   "components": {
     "About": {
       "description": {
