@@ -16,7 +16,7 @@ export const locales: Record<SupportedLanguages, Locale> = {
   ca: {
     label: 'Català'
   },
-  "ca@valencia": {
+  'ca@valencia': {
     label: 'Català (Valencia)'
   },
   cs: {

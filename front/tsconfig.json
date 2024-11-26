@@ -19,7 +19,14 @@
       "~/*": ["src/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "test/**/*.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "vite.config.ts",
+    "test/**/*.ts",
+    "src/docs/vite.config.ts",
+    "src/docs/**/*.ts"
+  ],
   "vueCompilerOptions": {
     "plugins": [
       "@vue-macros/volar/define-options",

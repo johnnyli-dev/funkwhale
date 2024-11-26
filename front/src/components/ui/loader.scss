@@ -1,0 +1,60 @@
+.funkwhale {
+  &.loader-container {
+    position: relative;
+    height: 100%;
+  }
+
+  &.loader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 1.2em;
+
+    // Modified version of https://github.com/lukehaas/css-loaders
+    > .loader,
+    > .loader:after {
+      border-radius: 50%;
+      width: 1em;
+      height: 1em;
+    }
+
+    > .loader:after {
+      content: '';
+      position: absolute;
+      display: block;
+      border: .11em solid currentColor;
+      opacity: 0.2;
+      margin-left: -0.11em;
+      margin-top: -0.11em;
+    }
+
+    > .loader {
+      position: relative;
+
+      text-indent: -9999em;
+      font-size: 1em;
+
+      border-top: .11em solid transparent;
+      border-right: .11em solid transparent;
+      border-bottom: .11em solid transparent;
+      border-left: .11em solid currentColor;
+
+      will-change: transform;
+      transform: rotate(0deg);
+      animation: rotate .5s infinite linear;
+
+      @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    }
+  }
+
+}

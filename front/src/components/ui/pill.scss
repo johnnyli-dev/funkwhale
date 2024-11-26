@@ -1,0 +1,66 @@
+.funkwhale {
+  &.pill {
+    color: var(--fw-text-color);
+
+    @include light-theme {
+      background-color: var(--fw-pastel-2, var(--fw-bg-color));
+    }
+
+    @include dark-theme {
+      --fw-darken-pastel: color-mix(in srgb, var(--fw-pastel-4) 90%, black);
+      background-color: var(--fw-darken-pastel, var(--fw-bg-color));
+    }
+
+    position: relative;
+    display: inline-flex;
+
+    font-family: $font-main;
+
+    line-height: 1em;
+    font-size: small;
+
+    border-radius: 100vh;
+    margin: 0 0.5ch;
+
+    > .pill-content {
+      padding: 0.5em 0.75em;
+      white-space: nowrap;
+    }
+
+    > .pill-image {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      height: calc(2em - 4px);
+      margin: 2px;
+
+      + .pill-content {
+        padding-left: 0.25em;
+      }
+
+      > * {
+        height: 100%;
+        width: 100%;
+      }
+
+      > img {
+        object-fit: cover;
+      }
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &[disabled] {
+      font-weight: normal;
+      cursor: default;
+    }
+
+    &.is-focused,
+    &:focus {
+      box-shadow: none !important;
+    }
+  }
+}
