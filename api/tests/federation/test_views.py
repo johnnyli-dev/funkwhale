@@ -644,6 +644,7 @@ def test_index_libraries_page(factories, api_client, preferences):
     assert response.data == expected
 
 
+<<<<<<< HEAD
 def test_get_followers(factories, logged_in_api_client):
     actor = logged_in_api_client.user.create_actor()
     factories["federation.Follow"](target=actor, approved=True)
@@ -765,3 +766,13 @@ def test_get_listening(factories, logged_in_api_client, privacy_level, expected)
     )
     response = logged_in_api_client.get(url)
     assert response.status_code == expected
+=======
+def test_playlist_retrieve(factories, api_client):
+    playlist = factories["playlists.Playlist"](local=True)
+    url = reverse("federation:music:playlists-detail", kwargs={"uuid": playlist.uuid})
+    response = api_client.get(url)
+    expected = serializers.PlaylistSerializer(playlist).data
+
+    assert response.status_code == 200
+    assert response.data == expected
+>>>>>>> a00ba49f0 (feat(api):Add federation views, activities and routes for playlist object)

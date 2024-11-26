@@ -3,7 +3,7 @@ import logging
 from django.db import transaction
 from django.db.models import Count
 from drf_spectacular.utils import extend_schema
-from rest_framework import exceptions, mixins, viewsets
+from rest_framework import exceptions, mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.renderers import JSONRenderer
@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from funkwhale_api.common import fields, permissions
 from funkwhale_api.music import models as music_models
 from funkwhale_api.music import serializers as music_serializers
+from funkwhale_api.federation import routes
 from funkwhale_api.music import utils as music_utils
 from funkwhale_api.users.oauth import permissions as oauth_permissions
 
@@ -49,25 +50,6 @@ class PlaylistViewSet(
     parser_classes = [parsers.XspfParser, JSONParser, FormParser, MultiPartParser]
     renderer_classes = [JSONRenderer, renderers.PlaylistXspfRenderer]
 
-    def create(self, request, *args, **kwargs):
-        content_type = request.headers.get("Content-Type")
-        if content_type and "application/octet-stream" in content_type:
-            #  We check if tracks are in the db, and exclude the ones we don't find
-            for track_data in list(request.data.get("tracks", [])):
-                track_serializer = serializers.XspfTrackSerializer(data=track_data)
-                if not track_serializer.is_valid():
-                    request.data["tracks"].remove(track_data)
-                    logger.info(
-                        f"Removing track {track_data} because we didn't find a match in db"
-                    )
-
-            serializer = serializers.XspfSerializer(data=request.data)
-            serializer.is_valid(raise_exception=True)
-            pl = serializer.save(request=request)
-            return Response(serializers.PlaylistSerializer(pl).data, status=201)
-        response = super().create(request, *args, **kwargs)
-        return response
-
     def update(self, request, *args, **kwargs):
         playlist = self.get_object()
         content_type = request.headers.get("Content-Type")
@@ -90,6 +72,44 @@ class PlaylistViewSet(
             pl = serializer.save()
             return Response(serializers.PlaylistSerializer(pl).data, status=201)
         return super().retrieve(request, *args, **kwargs)
+
+    def create(self, request, *args, **kwargs):
+        content_type = request.headers.get("Content-Type")
+        if content_type and "application/octet-stream" in content_type:
+            #  We check if tracks are in the db, and exclude the ones we don't find
+            for track_data in list(request.data.get("tracks", [])):
+                track_serializer = serializers.XspfTrackSerializer(data=track_data)
+                if not track_serializer.is_valid():
+                    request.data["tracks"].remove(track_data)
+                    logger.info(
+                        f"Removing track {track_data} because we didn't find a match in db"
+                    )
+
+            serializer = serializers.XspfSerializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            pl = serializer.save(request=request)
+            return Response(serializers.PlaylistSerializer(pl).data, status=201)
+
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        playlist = self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        routes.outbox.dispatch(
+            {"type": "Create", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
+        return Response(
+            serializer.data, status=status.HTTP_201_CREATED, headers=headers
+        )
+
+    def destroy(self, request, *args, **kwargs):
+        playlist = self.get_object()
+        self.perform_destroy(playlist)
+        routes.outbox.dispatch(
+            {"type": "Delete", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     @extend_schema(responses=serializers.PlaylistTrackSerializer(many=True))
     @action(methods=["get"], detail=True)
@@ -127,6 +147,10 @@ class PlaylistViewSet(
         )
         serializer = serializers.PlaylistTrackSerializer(plts, many=True)
         data = {"count": len(plts), "results": serializer.data}
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
         return Response(data, status=201)
 
     @extend_schema(operation_id="clear_playlist")
@@ -136,6 +160,10 @@ class PlaylistViewSet(
         playlist = self.get_object()
         playlist.playlist_tracks.all().delete()
         playlist.save(update_fields=["modification_date"])
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
         return Response(status=204)
 
     def get_queryset(self):
@@ -169,7 +197,10 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         plt.delete(update_indexes=True)
-
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
         return Response(status=204)
 
     @extend_schema(operation_id="reorder_track_in_playlist")
@@ -194,6 +225,10 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         playlist.insert(plt, to_index)
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
         return Response(status=204)
 
     @extend_schema(operation_id="get_playlist_albums")

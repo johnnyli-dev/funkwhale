@@ -22,6 +22,7 @@ from funkwhale_api.moderation import signals as moderation_signals
 from funkwhale_api.music import licenses
 from funkwhale_api.music import models as music_models
 from funkwhale_api.music import tasks as music_tasks
+from funkwhale_api.playlists import models as playlists_models
 from funkwhale_api.tags import models as tags_models
 
 logger = logging.getLogger(__name__)
@@ -2186,6 +2187,72 @@ class TrackFavoriteSerializer(jsonld.JsonLdSerializer):
             "actor": favorite.actor.fid,
             "object": favorite.track.fid,
         }
+        return payload
+
+    def create(self, validated_data):
+        actor = utils.retrieve_ap_object(
+            validated_data["attributedTo"],
+            actor=self.context.get("fetch_actor"),
+            queryset=models.Actor,
+            serializer_class=ActorSerializer,
+        )
+        ap_to_fw_data = {
+            "fid": validated_data["id"],
+            "uuid": validated_data.get(
+                "uuid", validated_data["id"].rstrip("/").split("/")[-1]
+            ),
+            "actor": actor,
+            "name": validated_data["name"],
+            "creation_date": validated_data["published"],
+            "modification_date": validated_data.get("updated", None),
+            "privacy_level": validated_data["audience"],
+        }
+        return playlists_models.Playlist.objects.create(**ap_to_fw_data)
+
+
+class PlaylistSerializer(MusicEntitySerializer):
+    type = serializers.ChoiceField(choices=[contexts.FW.Playlist])
+    uuid = serializers.UUIDField(required=False)
+    name = serializers.CharField(required=False)
+    actor = serializers.URLField(max_length=500, required=False)
+    creation_date = serializers.DateTimeField(required=False)
+    modification_date = serializers.DateTimeField(required=False)
+    audience = serializers.ChoiceField(
+        choices=[None, "https://www.w3.org/ns/activitystreams#Public"],
+        required=False,
+        allow_null=True,
+        allow_blank=True,
+    )
+    # ("ap", "fw") only used by music entity serializer
+    updateable_fields = [
+        ("name", "title"),
+        ("attributedTo", "attributed_to"),
+    ]
+
+    class Meta:
+        model = playlists_models.Playlist
+        jsonld_mapping = common_utils.concat_dicts(
+            MUSIC_ENTITY_JSONLD_MAPPING,
+            {
+                "modification_date": jsonld.first_val(contexts.AS.published),
+                "audience": jsonld.first_id(contexts.AS.audience),
+            },
+        )
+
+    def to_representation(self, playlist):
+        payload = {
+            "type": "Playlist",
+            "id": playlist.fid,
+            "name": playlist.name,
+            "attributedTo": playlist.actor.fid,
+            "published": playlist.creation_date.isoformat(),
+            "audience": playlist.privacy_level,
+        }
+        payload["audience"] = (
+            contexts.AS.Public if playlist.privacy_level == "everyone" else ""
+        )
+        if playlist.modification_date:
+            payload["updated"]: playlist.modification_date.isoformat()
         if self.context.get("include_ap_context", True):
             payload["@context"] = jsonld.get_default_context()
         return payload
@@ -2197,6 +2264,7 @@ class TrackFavoriteSerializer(jsonld.JsonLdSerializer):
             actor=actors.get_service_actor(),
             serializer_class=TrackSerializer,
         )
+
         return favorites_models.TrackFavorite.objects.create(
             fid=validated_data.get("id"),
             uuid=uuid.uuid4(),
