@@ -5,7 +5,7 @@ from django.shortcuts import resolve_url
 from django.urls import reverse
 
 
-def test_can_get_playlists_list(factories, logged_in_api_client):
+def test_can_get_playlist_list(factories, logged_in_api_client):
     factories["playlists.Playlist"].create_batch(5)
     url = reverse("api:v2:playlists:playlists-list")
     headers = {"Content-Type": "application/json"}

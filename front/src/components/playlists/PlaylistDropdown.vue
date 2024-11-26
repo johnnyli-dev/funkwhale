@@ -66,10 +66,6 @@ const patchPlaylist = async () => {
     'Content-Type': 'application/octet-stream'
   }
 
-  // if (store.state.auth.oauth.accessToken) {
-  //   headers.Authorization = store.getters['auth/header']
-  // }
-
   await axios.patch(url, file, { headers })
   emit('import')
 }

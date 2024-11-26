@@ -193,20 +193,20 @@ class PlaylistViewSet(
         playlist.insert(plt, to_index)
         return Response(status=204)
 
-    @extend_schema(operation_id="get_playlist_releases")
+    @extend_schema(operation_id="get_playlist_albums")
     @action(methods=["get"], detail=True)
     @transaction.atomic
-    def releases(self, request, *args, **kwargs):
+    def albums(self, request, *args, **kwargs):
         playlist = self.get_object()
         try:
-            releases_pks = playlist.playlist_tracks.values_list(
+            albums_pks = playlist.playlist_tracks.values_list(
                 "track__album__pk", flat=True
             ).distinct()
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
-        releases = music_models.Album.objects.filter(pk__in=releases_pks)
+        releases = music_models.Album.objects.filter(pk__in=albums_pks)
         serializer = music_serializers.AlbumSerializer(data=releases, many=True)
-        serializer.is_valid()
+        serializer.is_valid(raise_exception=True)
         return Response(serializer.data, status=200)
 
     @extend_schema(operation_id="get_playlist_artits")
@@ -222,5 +222,5 @@ class PlaylistViewSet(
             return Response(status=404)
         artists = music_models.Artist.objects.filter(pk__in=artists_pks)
         serializer = music_serializers.SimpleArtistSerializer(data=artists, many=True)
-        serializer.is_valid()
+        serializer.is_valid(raise_exception=True)
         return Response(serializer.data, status=200)
