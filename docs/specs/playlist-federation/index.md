@@ -14,14 +14,13 @@ Users will be able to click on a "Follow playlist" button. The playlist content 
 
 #### Backend
 
-Adding a playlist to a library is an ActivityPub `Follow`. The follow request is made to an actor specially created for the playlist.
-Endpoints and logic should follow the actual ActivityPub implementation :
+#### UserFollow
 
-- The follow request is accepted automatically if the playlist is public
-- When accepted, the playlist is added to the local pod, the playlist actor is created has followed by the local actor
+In the context of an user A following user B owner of Playlist B. The User A will receive an `Create` activity when User B create a playlist. `Update` activities with `PlaylistTrack` objects will be send to the Instance A service actor.
 
-For better understandability, the playlist actor should be named after the playlist name and the user actor owning the playlist. For example, if John has a "Rock" playlist, the actor should be called: john_rock_playlist.
-Add playlist update activities to notifications.
+#### Adding a playlist to a library
+
+Adding a playlist to a user library is an ActivityPub `Like`.
 
 #### Frontend
 
@@ -42,3 +41,7 @@ Add playlist update activities to notifications.
 ### Minimum Viable Product
 
 ### Next Steps
+
+- Add playlist update activities to notifications.
+- Create a frontend thread with Update Playlist activities
+- Update the federation search to include Playlist objects

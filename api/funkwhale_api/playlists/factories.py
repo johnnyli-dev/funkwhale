@@ -1,6 +1,8 @@
 import factory
+from django.conf import settings
 
 from funkwhale_api.factories import NoUpdateOnCreate, registry
+from funkwhale_api.federation import models
 from funkwhale_api.federation.factories import ActorFactory
 from funkwhale_api.music.factories import TrackFactory
 
@@ -14,6 +16,16 @@ class PlaylistFactory(NoUpdateOnCreate, factory.django.DjangoModelFactory):
 
     class Meta:
         model = "playlists.Playlist"
+
+    @factory.post_generation
+    def local(self, create, extracted, **kwargs):
+        if not extracted and not kwargs:
+            return
+        domain = models.Domain.objects.get_or_create(name=settings.FEDERATION_HOSTNAME)[
+            0
+        ]
+        self.fid = f"https://{domain}/federation/music/favorite/{self.uuid}"
+        self.save(update_fields=["fid"])
 
 
 @registry.register
