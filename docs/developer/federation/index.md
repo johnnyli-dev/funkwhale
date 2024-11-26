@@ -646,6 +646,57 @@ An `Audio` object is a custom object used to store upload information. It extend
 }
 ```
 
+### Playlist
+
+A `Playlist` is a custom object used to store track information. Note that Peertube has its own [Playlist definition](https://docs.joinpeertube.org/api/activitypub#playlist-1)
+
+#### Properties
+
+```{list-table}
+:header-rows: 1
+
+  * - Property
+    - Data type
+    - Description
+  * - `type`*
+    - String
+    - The object type (`Playlist`)
+  * - `id`*
+    - String (URI)
+    - A URI that identifies the playlist over federation
+  * - `name`*
+    - String
+    - The playlist title
+  * - `published`*
+    - Datetime
+    - The date on which the playlist was created
+  * - `audience`*
+    - String
+    - The [audience](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-audience) of the playlist
+```
+
+#### Example
+
+```{code-block} json
+{
+    "type": "Playlist",
+    "id": "https://test.federation/federation/music/playlists/7775e395-0b0c-4f25-a71e-7117797d2562",
+    "name": "Zik No Macadam",
+    "attributedTo": "https://super.queer/users/niklabac",
+    "published": "2024-11-26T22:03:53.356375+00:00",
+    "audience": "",
+    "@context": [
+        "https://www.w3.org/ns/activitystreams",
+        "https://w3id.org/security/v1",
+        "https://funkwhale.audio/ns",
+        {
+            "manuallyApprovesFollowers": "as:manuallyApprovesFollowers",
+            "Hashtag": "as:Hashtag",
+        },
+    ],
+}
+```
+
 ## Audio fetching on restricted libraries
 
 [`Library` objects](#library) and [`Audio` objects] are subject to the following access rules:
