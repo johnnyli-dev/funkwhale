@@ -81,6 +81,7 @@ oldfront/node_modules/
 front/static/translations
 front/node_modules/
 front/dist/
+front/dev-dist/
 front/npm-debug.log*
 front/yarn-debug.log*
 front/yarn-error.log*
@@ -91,6 +92,7 @@ front/coverage/
 front/selenium-debug.log
 
 # Vitepress
+front/ui-docs/.vitepress/.vite
 front/ui-docs/.vitepress/cache
 front/ui-docs/.vitepress/dist
 front/ui-docs/public
