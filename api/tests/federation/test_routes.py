@@ -9,6 +9,7 @@ from funkwhale_api.federation import (
     serializers,
 )
 from funkwhale_api.moderation import serializers as moderation_serializers
+from funkwhale_api.playlists import models as playlists_models
 
 
 @pytest.mark.parametrize(
@@ -19,6 +20,10 @@ from funkwhale_api.moderation import serializers as moderation_serializers
         ({"type": "Reject"}, routes.inbox_reject_follow),
         ({"type": "Create", "object": {"type": "Audio"}}, routes.inbox_create_audio),
         (
+            {"type": "Create", "object": {"type": "Playlist"}},
+            routes.inbox_create_playlist,
+        ),
+        (
             {"type": "Update", "object": {"type": "Library"}},
             routes.inbox_update_library,
         ),
@@ -28,11 +33,19 @@ from funkwhale_api.moderation import serializers as moderation_serializers
         ),
         ({"type": "Delete", "object": {"type": "Audio"}}, routes.inbox_delete_audio),
         ({"type": "Delete", "object": {"type": "Album"}}, routes.inbox_delete_album),
+        (
+            {"type": "Delete", "object": {"type": "Playlist"}},
+            routes.inbox_delete_playlist,
+        ),
         ({"type": "Undo", "object": {"type": "Follow"}}, routes.inbox_undo_follow),
         ({"type": "Update", "object": {"type": "Artist"}}, routes.inbox_update_artist),
         ({"type": "Update", "object": {"type": "Album"}}, routes.inbox_update_album),
         ({"type": "Update", "object": {"type": "Track"}}, routes.inbox_update_track),
         ({"type": "Update", "object": {"type": "Audio"}}, routes.inbox_update_audio),
+        (
+            {"type": "Update", "object": {"type": "Playlist"}},
+            routes.inbox_update_playlist,
+        ),
         ({"type": "Delete", "object": {"type": "Person"}}, routes.inbox_delete_actor),
         ({"type": "Delete", "object": {"type": "Tombstone"}}, routes.inbox_delete),
         ({"type": "Flag"}, routes.inbox_flag),
@@ -55,6 +68,10 @@ def test_inbox_routes(route, handler):
         ({"type": "Reject"}, routes.outbox_reject_follow),
         ({"type": "Create", "object": {"type": "Audio"}}, routes.outbox_create_audio),
         (
+            {"type": "Create", "object": {"type": "Playlist"}},
+            routes.outbox_create_playlist,
+        ),
+        (
             {"type": "Update", "object": {"type": "Library"}},
             routes.outbox_update_library,
         ),
@@ -67,6 +84,10 @@ def test_inbox_routes(route, handler):
         ({"type": "Undo", "object": {"type": "Follow"}}, routes.outbox_undo_follow),
         ({"type": "Update", "object": {"type": "Track"}}, routes.outbox_update_track),
         ({"type": "Update", "object": {"type": "Audio"}}, routes.outbox_update_audio),
+        (
+            {"type": "Update", "object": {"type": "Playlist"}},
+            routes.outbox_update_playlist,
+        ),
         (
             {"type": "Delete", "object": {"type": "Tombstone"}},
             routes.outbox_delete_actor,
@@ -81,6 +102,10 @@ def test_inbox_routes(route, handler):
         (
             {"type": "Delete", "object": {"type": "Organization"}},
             routes.outbox_delete_actor,
+        ),
+        (
+            {"type": "Delete", "object": {"type": "Playlist"}},
+            routes.outbox_delete_playlist,
         ),
     ],
 )
@@ -988,3 +1013,60 @@ def test_outbox_flag(factory_name, factory_kwargs, factories, mocker):
     expected["to"] = [{"type": "actor_inbox", "actor": report.target_owner}]
     assert activity["payload"] == expected
     assert activity["actor"] == actors.get_service_actor()
+
+
+def test_outbox_create_playlist(factories, mocker):
+    user = factories["users.User"](with_actor=True)
+    playlist = factories["playlists.Playlist"](actor=user.actor)
+
+    activity = list(
+        routes.outbox_create_playlist(
+            {"playlist": playlist, "actor": user.actor, "id": playlist.fid}
+        )
+    )[0]
+    serializer = serializers.ActivitySerializer(
+        {
+            "type": "Create",
+            "actor": playlist.actor,
+            "object": {"type": "Playlist", "id": playlist.fid},
+        }
+    )
+    expected = serializer.data
+    expected["to"] = [{"type": "followers", "target": playlist.actor}]
+    assert dict(activity["payload"]) == dict(expected)
+    assert activity["actor"] == playlist.actor
+
+
+def test_inbox_create_playlist(factories, mocker):
+    from unittest.mock import Mock
+
+    actor = factories["federation.Actor"]()
+    playlist = factories["playlists.Playlist"](actor=actor)
+    playlist_data = serializers.PlaylistSerializer(playlist).data
+    init = mocker.spy(serializers.PlaylistSerializer, "__init__")
+    save = mocker.spy(serializers.PlaylistSerializer, "save")
+
+    mock_session = Mock()
+    mock_response = Mock()
+    mock_response.raise_for_status.return_value = None
+    mock_response.json.return_value = playlist_data
+    mock_session.get.return_value = mock_response
+    mocker.patch(
+        "funkwhale_api.federation.utils.session.get_session", return_value=mock_session
+    )
+
+    playlist.delete()
+
+    result = routes.inbox_create_playlist(
+        playlist_data,
+        context={
+            "actor": playlist.actor,
+            "raise_exception": True,
+        },
+    )
+
+    assert init.call_count == 1
+    args = init.call_args
+    assert args[1]["data"] == serializers.PlaylistSerializer(result["object"]).data
+    assert save.call_count == 1
+    assert playlists_models.Playlist.objects.filter(actor=playlist.actor).exists()

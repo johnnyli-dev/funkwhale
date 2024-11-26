@@ -1,11 +1,12 @@
 from django.db import transaction
 from django.db.models import Count
 from drf_spectacular.utils import extend_schema
-from rest_framework import exceptions, mixins, viewsets
+from rest_framework import exceptions, mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from funkwhale_api.common import fields, permissions
+from funkwhale_api.federation import routes
 from funkwhale_api.music import utils as music_utils
 from funkwhale_api.users.oauth import permissions as oauth_permissions
 
@@ -38,6 +39,28 @@ class PlaylistViewSet(
     owner_field = "actor.user"
     filterset_class = filters.PlaylistFilter
     ordering_fields = ("id", "name", "creation_date", "modification_date")
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        playlist = self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        routes.outbox.dispatch(
+            {"type": "Create", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
+        return Response(
+            serializer.data, status=status.HTTP_201_CREATED, headers=headers
+        )
+
+    def destroy(self, request, *args, **kwargs):
+        playlist = self.get_object()
+        self.perform_destroy(playlist)
+        routes.outbox.dispatch(
+            {"type": "Delete", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     @extend_schema(responses=serializers.PlaylistTrackSerializer(many=True))
     @action(methods=["get"], detail=True)
@@ -75,6 +98,10 @@ class PlaylistViewSet(
         )
         serializer = serializers.PlaylistTrackSerializer(plts, many=True)
         data = {"count": len(plts), "results": serializer.data}
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
         return Response(data, status=201)
 
     @extend_schema(operation_id="clear_playlist")
@@ -84,6 +111,10 @@ class PlaylistViewSet(
         playlist = self.get_object()
         playlist.playlist_tracks.all().delete()
         playlist.save(update_fields=["modification_date"])
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
         return Response(status=204)
 
     def get_queryset(self):
@@ -117,7 +148,10 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         plt.delete(update_indexes=True)
-
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
         return Response(status=204)
 
     @extend_schema(operation_id="reorder_track_in_playlist")
@@ -142,4 +176,8 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         playlist.insert(plt, to_index)
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": playlist},
+        )
         return Response(status=204)

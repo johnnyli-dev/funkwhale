@@ -642,3 +642,13 @@ def test_index_libraries_page(factories, api_client, preferences):
 
     assert response.status_code == 200
     assert response.data == expected
+
+
+def test_playlist_retrieve(factories, api_client):
+    playlist = factories["playlists.Playlist"](local=True)
+    url = reverse("federation:music:playlists-detail", kwargs={"uuid": playlist.uuid})
+    response = api_client.get(url)
+    expected = serializers.PlaylistSerializer(playlist).data
+
+    assert response.status_code == 200
+    assert response.data == expected
