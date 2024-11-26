@@ -1,0 +1,44 @@
+.funkwhale.alert {
+  color: var(--fw-gray-900);
+
+  @include light-theme {
+    background-color: var(--fw-pastel-1, var(--fw-bg-color));
+
+    > .actions .funkwhale.button {
+      --fw-bg-color: var(--fw-pastel-2);
+
+      &:hover, &.is-hovered {
+        --fw-bg-color: var(--fw-pastel-3);
+      }
+
+      &:active, &.is-active {
+        --fw-bg-color: var(--fw-pastel-4);
+      }
+    }
+  }
+
+  @include dark-theme {
+    background-color: var(--fw-pastel-3, var(--fw-bg-color));
+
+    > .actions .funkwhale.button {
+      --fw-bg-color: var(--fw-pastel-4);
+
+      &:hover, &.is-hovered {
+        --fw-bg-color: var(--fw-pastel-2);
+      }
+
+      &:active, &.is-active {
+        --fw-bg-color: var(--fw-pastel-1);
+      }
+    }
+  }
+
+  padding: 0.625rem 2rem;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+
+  > .actions {
+    margin-left: auto;
+  }
+}

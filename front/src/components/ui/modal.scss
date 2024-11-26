@@ -1,0 +1,109 @@
+.funkwhale.modal {
+  background: var(--fw-bg-color);
+
+  box-shadow: 0 2px 4px 2px rgba(#000, 0.2);
+  border-radius: 1rem;
+  max-width: min(90vw, 40rem);
+  width: 100%;
+
+  display: grid;
+  max-height: 90vh;
+  grid-template-rows: auto 1fr auto;
+
+  > h2 {
+    font-size: 1.25em;
+    padding: 1.625rem 4.5rem;
+    line-height: 1.2;
+    text-align: center;
+    position: relative;
+
+    > .funkwhale.button {
+      font-size: 1rem;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-49%);
+    }
+  }
+
+  .modal-content {
+    padding: 1rem 2rem;
+    overflow: auto;
+    position: relative;
+
+    > .alert-container {
+      position: sticky;
+      top: -1rem;
+      margin: -1rem -2rem 1rem;
+
+      display: grid;
+      grid-template-rows: 1fr;
+
+      &.v-enter-active,
+      &.v-leave-active {
+        transition: grid-template-rows 0.2s ease;
+      }
+
+      &.v-enter-from,
+      &.v-leave-to {
+        grid-template-rows: 0fr;
+      }
+
+      > div {
+        overflow: hidden;
+      }
+    }
+  }
+
+  .modal-actions {
+    padding: 0.75rem 2rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    > :first-child {
+      margin-left: 0px !important;
+    }
+
+    > :last-child {
+      margin-right: 0px !important;
+    }
+  }
+}
+
+.funkwhale.overlay {
+  background: rgba(#000, .2);
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 9001;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.v-enter-active,
+  &.v-leave-active {
+    transition: opacity 0.2s ease;
+
+    .funkwhale.modal {
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &.v-enter-from,
+  &.v-leave-to {
+    opacity: 0;
+
+    .funkwhale.modal {
+      transform: translateY(1rem);
+    }
+  }
+
+  &.v-leave-to {
+    .funkwhale.modal {
+      transform: translateY(-1rem);
+    }
+  }
+}
