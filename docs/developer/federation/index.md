@@ -670,6 +670,9 @@ A `Playlist` is a custom object used to store track information. Note that Peert
   * - `published`*
     - Datetime
     - The date on which the playlist was created
+  * - `playlistTracks`*
+    - List of [PlaylistTrack](###PlaylistTrack)
+    - A list of PlaylistTrack associated with the Playlist
   * - `audience`*
     - String
     - The [audience](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-audience) of the playlist
@@ -685,6 +688,16 @@ A `Playlist` is a custom object used to store track information. Note that Peert
     "attributedTo": "https://super.queer/users/niklabac",
     "published": "2024-11-26T22:03:53.356375+00:00",
     "audience": "",
+    "playlistTracks": [
+        {
+            "type": "PlaylistTrack",
+            "id": "https://eat.therich/federation/music/playlists/e43acbef-216b-4341-8379-09ec8f715371",
+            "track": "https://scott-cook.com//71fa5b7c-21b5-449a-ba81-59295e4abff0",
+            "index": 0,
+            "attributedTo": "https://eat.colonisators/users/kellie12768",
+            "published": "2024-11-29T22:35:04.322074+00:00",
+        }
+    ],
     "@context": [
         "https://www.w3.org/ns/activitystreams",
         "https://w3id.org/security/v1",
@@ -695,6 +708,62 @@ A `Playlist` is a custom object used to store track information. Note that Peert
         },
     ],
 }
+```
+
+### PlaylistTrack
+
+A `PlaylistTrack` is a custom object used to store playlist tracks information. Note that Peertube has its own `PlaylistElement` [definition](https://docs.joinpeertube.org/api/activitypub#playlistelement)
+
+#### Properties
+
+```{list-table}
+:header-rows: 1
+
+  * - Property
+    - Data type
+    - Description
+  * - `type`*
+    - String
+    - The object type (`Playlist`)
+  * - `id`*
+    - String (URI)
+    - A URI that identifies the playlist track over federation
+  * - `track`*
+    - String (URI)
+    - A URI that identifies the playlist track over federation
+  * - `playlist`*
+    - String (URI)
+    - A URI that identifies the playlist of the playlist track over federation
+  * - `index`*
+    - Int
+    - An integer that represent the place of the track in the playlist
+  * - `published`*
+    - Datetime
+    - The date on which the playlist track was created
+```
+
+#### Example
+
+```{code-block} json
+{
+    "type": "PlaylistTrack",
+    "id": "https://eat.therich/federation/music/playlists/41981526-3dbe-405c-8779-ab702c6fb7ae",
+    "track": "https://avila.com//131a9dd0-159a-4a66-a302-154d7394dfc1",
+    "index": 0,
+    "attributedTo": "https://tourist.gohome/users/smithpaul92",
+    "published": "2024-11-29T22:24:22.286170+00:00",
+    "@context": [
+        "https://www.w3.org/ns/activitystreams",
+        "https://w3id.org/security/v1",
+        "https://funkwhale.audio/ns",
+        {
+            "manuallyApprovesFollowers": "as:manuallyApprovesFollowers",
+            "Hashtag": "as:Hashtag",
+        },
+    ],
+    "playlist": "https://test.federation/federation/music/playlists/a610c927-443d-49b7-a701-8c6907665b25",
+}
+
 ```
 
 ## Audio fetching on restricted libraries

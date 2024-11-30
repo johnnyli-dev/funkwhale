@@ -14,13 +14,17 @@ Users will be able to click on a "Follow playlist" button. The playlist content 
 
 #### Backend
 
-#### UserFollow
+In the context of an user A following user B owner of Playlist B. The User A will receive an `Create` activity when User B create a playlist. `Update` activities with `Playlist` objects will be send to the Instance A service actor.
+The `Update` are triggered by a Celery task. We send the playlist object with tracks ids because it seems better to send one big object one time, rather than a multitude of little objects very often. In case of very big playlists this could be an issue : maybe we want to check the length of the playlist, and only send `PlaylistTracks` that have changed. Or we could limit the length of the playlists to 1000 tracks, and request users to use tags if they need a music category so big. The problem that could appears are :
 
-In the context of an user A following user B owner of Playlist B. The User A will receive an `Create` activity when User B create a playlist. `Update` activities with `PlaylistTrack` objects will be send to the Instance A service actor.
+- hanging function retreive_ap_object in `federation.PlaylistSerializer` -
+- being rate-limited
+  This shouldn't happen if the tracks are already in db.
 
-#### Adding a playlist to a library
+The `PlaylistTrack` object will only support `Create` activities, since update or delete would trigger a lot of them and they are not interesting.
+They will be send to User A followers.
 
-Adding a playlist to a user library is an ActivityPub `Like`.
+This will allow to receive notification when a user Add a track to a playlist. Other playlist actions will be silent but the playlist will be kept updated.
 
 #### Frontend
 
@@ -42,6 +46,8 @@ Adding a playlist to a user library is an ActivityPub `Like`.
 
 ### Next Steps
 
-- Add playlist update activities to notifications.
-- Create a frontend thread with Update Playlist activities
-- Update the federation search to include Playlist objects
+- [ ] Add playlist update activities to notifications.
+- [ ] Create a frontend thread with Update Playlist activities
+- [ ] Update the federation search to include Playlist objects
+- [ ] Adding a playlist to a user library as an ActivityPub `Like`
+- [ ] Check if sending whole big playlists become a problem.

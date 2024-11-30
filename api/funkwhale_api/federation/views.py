@@ -565,6 +565,9 @@ class IndexViewSet(FederationMixin, viewsets.GenericViewSet):
         return response.Response({}, status=200)
 
 
+# to do : this should follow privacy_level setting
+
+
 class PlaylistViewSet(
     FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet
 ):
@@ -572,6 +575,25 @@ class PlaylistViewSet(
     renderer_classes = renderers.get_ap_renderers()
     queryset = playlists_models.Playlist.objects.local().select_related("actor")
     serializer_class = serializers.PlaylistSerializer
+    lookup_field = "uuid"
+
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if utils.should_redirect_ap_to_html(request.headers.get("accept")):
+            return redirect_to_html(instance.get_absolute_url())
+
+        serializer = self.get_serializer(instance)
+        return response.Response(serializer.data)
+
+
+# to do : this should follow privacy_level setting
+class PlaylistTrackViewSet(
+    FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet
+):
+    authentication_classes = [authentication.SignatureAuthentication]
+    renderer_classes = renderers.get_ap_renderers()
+    queryset = playlists_models.PlaylistTrack.objects.local().select_related("track")
+    serializer_class = serializers.PlaylistTrackSerializer
     lookup_field = "uuid"
 
     def retrieve(self, request, *args, **kwargs):
