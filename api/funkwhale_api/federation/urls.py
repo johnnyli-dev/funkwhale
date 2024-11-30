@@ -21,6 +21,7 @@ music_router.register(r"artistcredit", views.MusicArtistCreditViewSet, "artistcr
 music_router.register(r"albums", views.MusicAlbumViewSet, "albums")
 music_router.register(r"tracks", views.MusicTrackViewSet, "tracks")
 music_router.register(r"playlists", views.PlaylistViewSet, "playlists")
+music_router.register(r"playlist-tracks", views.PlaylistTrackViewSet, "playlist-tracks")
 
 
 index_router.register(r"index", views.IndexViewSet, "index")

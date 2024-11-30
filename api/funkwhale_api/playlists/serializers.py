@@ -2,9 +2,9 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from funkwhale_api.federation.serializers import APIActorSerializer
 from funkwhale_api.music.models import Track
 from funkwhale_api.music.serializers import TrackSerializer
+from funkwhale_api.federation.serializers import APIActorSerializer
 
 from . import models
 
@@ -48,10 +48,10 @@ class PlaylistSerializer(serializers.ModelSerializer):
 
     @extend_schema_field(OpenApiTypes.BOOL)
     def get_is_playable(self, obj):
-        return getattr(obj, "is_playable_by_actor", False)
+        return getattr(obj, 'is_playable_by_actor', False)
 
     def get_tracks_count(self, obj) -> int:
-        return getattr(obj, "tracks_count", obj.playlist_tracks.count())
+        return getattr(obj, 'tracks_count', obj.playlist_tracks.count())
 
     def get_duration(self, obj) -> int:
         try:

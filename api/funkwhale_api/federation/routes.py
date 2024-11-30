@@ -712,3 +712,30 @@ def outbox_update_playlist(context):
             to=[activity.PUBLIC_ADDRESS, {"type": "instances_with_followers"}],
         ),
     }
+
+
+@inbox.register({"type": "Create", "object.type": "PlaylistTrack"})
+def inbox_create_playlist_track(payload, context):
+    serializer = serializers.PlaylistTrackSerializer(data=payload)
+    serializer.is_valid(raise_exception=True)
+    instance = serializer.save()
+    return {"object": instance}
+
+@outbox.register({"type": "Create", "object.type": "PlaylistTrack"})
+def outbox_create_playlisttrack(context):
+    plt = context["playlist"]
+
+    serializer = serializers.ActivitySerializer(
+        {
+            "type": "Create",
+            "actor": plt.playlist.actor,
+            "object": {"type": "PlaylistTrack", "id": plt.fid},
+        }
+    )
+    yield {
+        "type": "Create",
+        "actor": plt.laylist.actor,
+        "payload": with_recipients(
+            serializer.data,
+            to=[{"type": "followers", "target": plt.playlist.actor}],
+        ),}
