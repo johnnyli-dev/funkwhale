@@ -3,6 +3,7 @@ import uuid
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.expressions import OuterRef, Subquery
+from django.urls import reverse
 from django.utils import timezone
 from rest_framework import exceptions
 
@@ -10,6 +11,7 @@ from funkwhale_api.common import fields
 from funkwhale_api.common import models as common_models
 from funkwhale_api.common import preferences
 from funkwhale_api.federation import models as federation_models
+from funkwhale_api.federation import utils as federation_utils
 from funkwhale_api.music import models as music_models
 
 
@@ -83,12 +85,29 @@ class Playlist(federation_models.FederationMixin):
     privacy_level = fields.get_privacy_field()
 
     objects = PlaylistQuerySet.as_manager()
+    federation_namespace = "playlists"
 
     def __str__(self):
         return self.name
 
     def get_absolute_url(self):
         return f"/library/playlists/{self.pk}"
+
+    def get_federation_id(self):
+        if self.fid:
+            return self.fid
+        return federation_utils.full_url(
+            reverse(
+                f"federation:music:{self.federation_namespace}-detail",
+                kwargs={"uuid": self.uuid},
+            )
+        )
+
+    def save(self, **kwargs):
+        if not self.pk and not self.fid:
+            self.fid = self.get_federation_id()
+
+        return super().save(**kwargs)
 
     @transaction.atomic
     def insert(self, plt, index=None, allow_duplicates=True):
@@ -165,9 +184,20 @@ class Playlist(federation_models.FederationMixin):
 
         self.save(update_fields=["modification_date"])
         start = total
+
         plts = [
             PlaylistTrack(
-                creation_date=now, playlist=self, track=track, index=start + i
+                creation_date=now,
+                playlist=self,
+                track=track,
+                index=start + i,
+                uuid=(new_uuid := uuid.uuid4()),
+                fid=federation_utils.full_url(
+                    reverse(
+                        f"federation:music:{self.federation_namespace}-detail",
+                        kwargs={"uuid": new_uuid},  # Use the newly generated UUID
+                    )
+                ),
             )
             for i, track in enumerate(tracks)
         ]
@@ -194,7 +224,7 @@ class Playlist(federation_models.FederationMixin):
             )
 
 
-class PlaylistTrackQuerySet(models.QuerySet):
+class PlaylistTrackQuerySet(models.QuerySet, common_models.LocalFromFidQuerySet):
     def for_nested_serialization(self, actor=None):
         tracks = music_models.Track.objects.with_playable_uploads(actor)
         tracks = tracks.prefetch_related(
@@ -234,7 +264,8 @@ class PlaylistTrackQuerySet(models.QuerySet):
         return PlaylistTrack.objects.get(pk=plt_id)
 
 
-class PlaylistTrack(models.Model):
+class PlaylistTrack(federation_models.FederationMixin):
+    uuid = models.UUIDField(default=uuid.uuid4, unique=True)
     track = models.ForeignKey(
         "music.Track", related_name="playlist_tracks", on_delete=models.CASCADE
     )
@@ -245,6 +276,7 @@ class PlaylistTrack(models.Model):
     creation_date = models.DateTimeField(default=timezone.now)
 
     objects = PlaylistTrackQuerySet.as_manager()
+    federation_namespace = "playlist-tracks"
 
     class Meta:
         ordering = ("-playlist", "index")
@@ -257,3 +289,19 @@ class PlaylistTrack(models.Model):
         if index is not None and update_indexes:
             playlist.remove(index)
         return r
+
+    def get_federation_id(self):
+        if self.fid:
+            return self.fid
+        return federation_utils.full_url(
+            reverse(
+                f"federation:music:{self.federation_namespace}-detail",
+                kwargs={"uuid": self.uuid},
+            )
+        )
+
+    def save(self, **kwargs):
+        if not self.pk and not self.fid:
+            self.fid = self.get_federation_id()
+
+        return super().save(**kwargs)

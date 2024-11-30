@@ -775,4 +775,17 @@ def test_playlist_retrieve(factories, api_client):
 
     assert response.status_code == 200
     assert response.data == expected
+<<<<<<< HEAD
 >>>>>>> a00ba49f0 (feat(api):Add federation views, activities and routes for playlist object)
+=======
+
+
+def test_playlist_track_retrieve(factories, api_client):
+    plt = factories["playlists.PlaylistTrack"](local=True)
+    url = reverse("federation:music:playlist-tracks-detail", kwargs={"uuid": plt.uuid})
+    response = api_client.get(url)
+    expected = serializers.PlaylistTrackSerializer(plt).data
+
+    assert response.status_code == 200
+    assert response.data == expected
+>>>>>>> d0b357f5f (feat:Add PlaylistTrack views, routes, serializers and doc)
