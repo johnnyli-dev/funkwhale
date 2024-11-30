@@ -1,5 +1,6 @@
 import logging
 
+from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Count
 from drf_spectacular.utils import extend_schema
@@ -147,9 +148,11 @@ class PlaylistViewSet(
         )
         serializer = serializers.PlaylistTrackSerializer(plts, many=True)
         data = {"count": len(plts), "results": serializer.data}
+        # we send a create activity on PlaylistTrack because we want to allow user to receive notifications.
+        # Other playlisttrack updates (moving or removing ) will be send has a playlist update activity.
         routes.outbox.dispatch(
-            {"type": "Update", "object": {"type": "Playlist"}},
-            context={"playlist": playlist},
+            {"type": "Create", "object": {"type": "PlaylistTracks"}},
+            context={"playlist_tracks": plts},
         )
         return Response(data, status=201)
 
@@ -197,10 +200,9 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         plt.delete(update_indexes=True)
-        routes.outbox.dispatch(
-            {"type": "Update", "object": {"type": "Playlist"}},
-            context={"playlist": playlist},
-        )
+        # since this could append a lot we cache the playlists that changed and will use that in a celery task
+        playlists_cache = cache.get("playlists_for_ap_update") or []
+        cache.set("playlists_for_ap_update", playlists_cache.append(playlist.uuid))
         return Response(status=204)
 
     @extend_schema(operation_id="reorder_track_in_playlist")
@@ -225,10 +227,8 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         playlist.insert(plt, to_index)
-        routes.outbox.dispatch(
-            {"type": "Update", "object": {"type": "Playlist"}},
-            context={"playlist": playlist},
-        )
+        playlists_cache = cache.get("playlists_for_ap_update") or []
+        cache.set("playlists_for_ap_update", playlists_cache.append(playlist.uuid))
         return Response(status=204)
 
     @extend_schema(operation_id="get_playlist_albums")

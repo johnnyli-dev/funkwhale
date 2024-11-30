@@ -1059,7 +1059,6 @@ def test_outbox_flag(factory_name, factory_kwargs, factories, mocker):
     assert activity["actor"] == actors.get_service_actor()
 
 
-<<<<<<< HEAD
 def test_outbox_create_track_favorite(factories, mocker):
     user = factories["users.User"](with_actor=True)
     favorite = factories["favorites.TrackFavorite"](actor=user.actor)
@@ -1067,7 +1066,6 @@ def test_outbox_create_track_favorite(factories, mocker):
     activity = list(
         routes.outbox_create_track_favorite(
             {"track": favorite.track, "actor": user.actor, "id": favorite.fid}
-=======
 def test_outbox_create_playlist(factories, mocker):
     user = factories["users.User"](with_actor=True)
     playlist = factories["playlists.Playlist"](actor=user.actor)
@@ -1075,12 +1073,10 @@ def test_outbox_create_playlist(factories, mocker):
     activity = list(
         routes.outbox_create_playlist(
             {"playlist": playlist, "actor": user.actor, "id": playlist.fid}
->>>>>>> a00ba49f0 (feat(api):Add federation views, activities and routes for playlist object)
         )
     )[0]
     serializer = serializers.ActivitySerializer(
         {
-<<<<<<< HEAD
             "type": "Like",
             "id": favorite.fid,
             "object": {"type": "Track", "id": favorite.track.fid},
@@ -1107,7 +1103,6 @@ def test_inbox_create_track_favorite(factories, mocker):
         serializer.data,
         context={
             "actor": favorite.actor,
-=======
             "type": "Create",
             "actor": playlist.actor,
             "object": {"type": "Playlist", "id": playlist.fid},
@@ -1123,34 +1118,40 @@ def test_inbox_create_playlist(factories, mocker):
     from unittest.mock import Mock
 
     actor = factories["federation.Actor"]()
-    playlist = factories["playlists.Playlist"](actor=actor)
+    playlist = factories["playlists.Playlist"](actor=actor, local=True)
+    plt = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
+
     playlist_data = serializers.PlaylistSerializer(playlist).data
     init = mocker.spy(serializers.PlaylistSerializer, "__init__")
-    save = mocker.spy(serializers.PlaylistSerializer, "save")
+    create = mocker.spy(serializers.PlaylistSerializer, "create")
 
     mock_session = Mock()
     mock_response = Mock()
     mock_response.raise_for_status.return_value = None
-    mock_response.json.return_value = playlist_data
+    mock_response.json.side_effect = [
+        playlist_data["playlistTracks"][0]["track"],
+    ]
     mock_session.get.return_value = mock_response
     mocker.patch(
-        "funkwhale_api.federation.utils.session.get_session", return_value=mock_session
+        "funkwhale_api.federation.utils.session.get_session",
+        return_value=mock_session,
     )
+    mocker.patch("funkwhale_api.music.tasks.populate_album_cover")
 
     playlist.delete()
+
+    assert not playlists_models.PlaylistTrack.objects.filter(uuid=plt.uuid).exists()
 
     result = routes.inbox_create_playlist(
         playlist_data,
         context={
             "actor": playlist.actor,
->>>>>>> a00ba49f0 (feat(api):Add federation views, activities and routes for playlist object)
             "raise_exception": True,
         },
     )
 
     assert init.call_count == 1
     args = init.call_args
-<<<<<<< HEAD
     assert args[1]["data"] == serializers.TrackFavoriteSerializer(result["object"]).data
     assert save.call_count == 1
     assert favorites_models.TrackFavorite.objects.filter(
@@ -1208,9 +1209,53 @@ def test_inbox_create_listening(factories, mocker):
     ).exists()
 
 
-# to do : test dislike
-=======
+
     assert args[1]["data"] == serializers.PlaylistSerializer(result["object"]).data
-    assert save.call_count == 1
+    assert create.call_count == 1
+
     assert playlists_models.Playlist.objects.filter(actor=playlist.actor).exists()
->>>>>>> a00ba49f0 (feat(api):Add federation views, activities and routes for playlist object)
+    assert playlists_models.Playlist.objects.filter(uuid=playlist.uuid).exists()
+    assert playlists_models.PlaylistTrack.objects.filter(uuid=plt.uuid).exists()
+    assert serializers.PlaylistSerializer(result["object"]).data == playlist_data
+
+
+def test_inbox_create_playlist_track(factories, mocker):
+    from unittest.mock import Mock
+
+    actor = factories["federation.Actor"]()
+    playlist = factories["playlists.Playlist"](actor=actor, local=True)
+    plt = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
+
+    plt_data = serializers.PlaylistTrackSerializer(plt).data
+    init = mocker.spy(serializers.PlaylistTrackSerializer, "__init__")
+    create = mocker.spy(serializers.PlaylistTrackSerializer, "create")
+
+    mock_session = Mock()
+    mock_response = Mock()
+    mock_response.raise_for_status.return_value = None
+    mock_response.json.side_effect = [
+        plt,
+    ]
+    mock_session.get.return_value = mock_response
+    mocker.patch(
+        "funkwhale_api.federation.utils.session.get_session",
+        return_value=mock_session,
+    )
+    mocker.patch("funkwhale_api.music.tasks.populate_album_cover")
+
+    plt.delete()
+
+    result = routes.inbox_create_playlist_track(
+        plt_data,
+        context={
+            "actor": plt.playlist.actor,
+            "raise_exception": True,
+        },
+    )
+    assert init.call_count == 1
+    args = init.call_args
+    assert args[1]["data"] == serializers.PlaylistTrackSerializer(result["object"]).data
+    assert create.call_count == 1
+
+    assert serializers.PlaylistTrackSerializer(result["object"]).data == plt_data
+    assert playlists_models.Playlist.objects.filter(actor=plt.playlist.actor).exists()
