@@ -3,8 +3,6 @@ from funkwhale_api.activity import utils
 
 def test_get_activity(factories):
     user = factories["users.User"](with_actor=True)
-
-    # to do : only support local activities update to suport federated activities
     activity_user = factories["users.User"](with_actor=True)
     listening = factories["history.Listening"](actor=activity_user.actor)
     favorite = factories["favorites.TrackFavorite"](actor=activity_user.actor)
@@ -25,4 +23,3 @@ def test_get_activity_honors_privacy_level(factories, anonymous_user):
 
     objects = list(utils.get_activity(anonymous_user))
     assert objects == [favorite1, listening1]
-    # to do : test others

@@ -11,7 +11,6 @@ from funkwhale_api.federation import utils
 from django.urls import reverse
 
 
-@transaction.atomic
 def gen_uuid(apps, schema_editor):
     MyModel = apps.get_model("favorites", "TrackFavorite")
     for row in MyModel.objects.all():
@@ -25,6 +24,15 @@ def gen_uuid(apps, schema_editor):
         row.uuid = unique_uuid
         row.fid = fid
         row.save(update_fields=["uuid", "fid"])
+
+
+def get_user_actor(apps, schema_editor):
+    MyModel = apps.get_model("favorites", "TrackFavorite")
+    for row in MyModel.objects.all():
+        actor = row.user.actor
+        row.actor = actor
+        row.save(update_fields=["actor"])
+
 
 
 class Migration(migrations.Migration):
@@ -69,6 +77,26 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="trackfavorite",
             name="uuid",
-            field=models.UUIDField(unique=True, null=False),
+            field=models.UUIDField(default=uuid.uuid4, unique=True, null=False),
         ),
+        migrations.RunPython(get_user_actor, reverse_code=migrations.RunPython.noop),
+        migrations.AlterField(
+            model_name="trackfavorite",
+            name="actor",
+            field=models.ForeignKey(
+                blank=False,
+                null=False,
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="track_favorites",
+                to="federation.actor",
+            ),      ),
+        migrations.AlterUniqueTogether(
+            name="trackfavorite",
+            unique_together={("track", "actor")},
+        ),
+        migrations.RemoveField(
+            model_name="trackfavorite",
+            name="user",
+        ),
+
     ]
