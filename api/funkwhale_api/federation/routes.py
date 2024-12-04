@@ -7,7 +7,7 @@ from funkwhale_api.favorites import models as favorites_models
 from funkwhale_api.history import models as history_models
 from funkwhale_api.music import models as music_models
 from funkwhale_api.playlists import models as playlist_models
-
+from rest_framework.exceptions import ValidationError
 from . import activity, actors, models, serializers
 
 logger = logging.getLogger(__name__)
@@ -623,9 +623,15 @@ def outbox_create_track_favorite(context):
 
     serializer = serializers.ActivitySerializer(
         {
+<<<<<<< HEAD
             "type": "Like",
             "id": context["id"],
             "object": {"type": "Track", "id": track.fid},
+=======
+            "type": "Create",
+            "actor": playlist.actor,
+            "object": serializers.PlaylistSerializer(playlist).data,
+>>>>>>> 3280afc68 (fix:Migrate from Playlist Update to Playlist scan method, using ordered collection for playlist tracks)
         }
     )
     yield {
@@ -771,6 +777,7 @@ def inbox_delete_playlist(payload, context):
     except playlist_models.Playlist.DoesNotExist:
         logger.debug("Discarding deletion of unkwnown listening %s", playlist_id)
         return
+    playlist.playlist_tracks.all().delete()
     playlist.delete()
 
 
@@ -817,7 +824,7 @@ def inbox_update_playlist(payload, context):
 
     serializer = serializers.PlaylistSerializer(data=payload["object"])
     if serializer.is_valid():
-        serializer.save()
+        return serializer.save()
     else:
         logger.debug(
             "Discarding update of playlist_id %s because of payload errors: %s",
@@ -845,26 +852,32 @@ def outbox_update_playlist(context):
 
 @inbox.register({"type": "Create", "object.type": "PlaylistTrack"})
 def inbox_create_playlist_track(payload, context):
-    serializer = serializers.PlaylistTrackSerializer(data=payload)
-    serializer.is_valid(raise_exception=True)
-    instance = serializer.save()
-    return {"object": instance}
+    serializer = serializers.PlaylistTrackSerializer(data=payload, many=True)
+    try:
+        serializer.is_valid(raise_exception=True)
+    except ValidationError:
+        playlist = playlist_models.Playlist.objects.get(fid=payload[0]["playlist"])
+        playlist.schedule_scan(context["actor"])
+    instances = serializer.save()
+    return {"objects": instances}
+
 
 @outbox.register({"type": "Create", "object.type": "PlaylistTrack"})
-def outbox_create_playlisttrack(context):
-    plt = context["playlist"]
+def outbox_create_playlisttracks(context):
+    plts = context["playlist_tracks"]
 
     serializer = serializers.ActivitySerializer(
         {
             "type": "Create",
-            "actor": plt.playlist.actor,
-            "object": {"type": "PlaylistTrack", "id": plt.fid},
+            "actor": plts[0].playlist.actor,
+            "object": {"type": "PlaylistTracks", "id": plts.fid},
         }
     )
     yield {
         "type": "Create",
-        "actor": plt.laylist.actor,
+        "actor": plts[0].playlist.actor,
         "payload": with_recipients(
             serializer.data,
-            to=[{"type": "followers", "target": plt.playlist.actor}],
-        ),}
+            to=[{"type": "followers", "target": plts[0].playlist.actor}],
+        ),
+    }

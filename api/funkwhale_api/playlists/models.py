@@ -15,6 +15,12 @@ from funkwhale_api.federation import utils as federation_utils
 from funkwhale_api.music import models as music_models
 
 
+from funkwhale_api.common import utils as common_utils
+
+import datetime
+from django.core.exceptions import ValidationError
+
+
 class PlaylistQuerySet(models.QuerySet, common_models.LocalFromFidQuerySet):
     def with_tracks_count(self):
         return self.annotate(_tracks_count=models.Count("playlist_tracks"))
@@ -223,6 +229,30 @@ class Playlist(federation_models.FederationMixin):
                 }
             )
 
+    def schedule_scan(self, actor, force=False):
+        latest_scan = (
+            self.scans.exclude(status="errored").order_by("-creation_date").first()
+        )
+        delay_between_scans = datetime.timedelta(seconds=3600 * 24)
+        now = timezone.now()
+        if (
+            not force
+            and latest_scan
+            and latest_scan.creation_date + delay_between_scans > now
+        ):
+            return
+
+        from . import tasks
+
+        scan = self.scans.create(
+            total_files=len(self.playlist_tracks.all()), actor=actor
+        )
+
+        common_utils.on_commit(
+            tasks.start_playlist_scan.delay, Playlist_scan_id=scan.pk
+        )
+        return scan
+
 
 class PlaylistTrackQuerySet(models.QuerySet, common_models.LocalFromFidQuerySet):
     def for_nested_serialization(self, actor=None):
@@ -305,3 +335,18 @@ class PlaylistTrack(federation_models.FederationMixin):
             self.fid = self.get_federation_id()
 
         return super().save(**kwargs)
+
+
+class PlaylistScan(models.Model):
+    actor = models.ForeignKey(
+        "federation.Actor", null=True, blank=True, on_delete=models.CASCADE
+    )
+    playlist = models.ForeignKey(
+        Playlist, related_name="scans", on_delete=models.CASCADE
+    )
+    total_files = models.PositiveIntegerField(default=0)
+    processed_files = models.PositiveIntegerField(default=0)
+    errored_files = models.PositiveIntegerField(default=0)
+    status = models.CharField(default="pending", max_length=25)
+    creation_date = models.DateTimeField(default=timezone.now)
+    modification_date = models.DateTimeField(null=True, blank=True)
