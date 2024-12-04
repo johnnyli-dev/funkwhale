@@ -51,7 +51,7 @@ export default defineConfig({
           },
           {
             text: 'Layout', link: '/components/ui/layout/',
-            items: [{ text: "Spacer", link: "../../src/components/ui/layout/spacer" }]
+            items: [{ text: "Spacer", link: "/components/ui/layout/spacer" }]
           },
           { text: 'Loader', link: '/components/ui/loader' },
           { text: 'Modal', link: '/components/ui/modal' },
