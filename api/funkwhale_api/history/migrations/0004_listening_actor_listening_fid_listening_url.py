@@ -100,7 +100,7 @@ class Migration(migrations.Migration):
                 blank=False,
                 null=False,
                 on_delete=django.db.models.deletion.CASCADE,
-                related_name="track_listening",
+                related_name="listenings",
                 to="federation.actor",
             ),
         ),

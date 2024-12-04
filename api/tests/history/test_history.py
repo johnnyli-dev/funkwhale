@@ -5,7 +5,7 @@ from funkwhale_api.history import models
 
 def test_can_create_listening(factories):
     track = factories["music.Track"]()
-    user = factories["users.User"]()
+    user = factories["users.User"](with_actor=True)
     models.Listening.objects.create(actor=user.actor, track=track)
 
 
