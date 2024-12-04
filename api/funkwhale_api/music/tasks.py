@@ -380,9 +380,9 @@ def federation_audio_track_to_metadata(payload, references):
         "copyright": payload.get("copyright"),
         "description": payload.get("description"),
         "attributed_to": references.get(payload.get("attributedTo")),
-        "mbid": str(payload.get("musicbrainzId"))
-        if payload.get("musicbrainzId")
-        else None,
+        "mbid": (
+            str(payload.get("musicbrainzId")) if payload.get("musicbrainzId") else None
+        ),
         "cover_data": get_cover(payload, "image"),
         "album": {
             "title": payload["album"]["name"],
@@ -390,9 +390,11 @@ def federation_audio_track_to_metadata(payload, references):
             "fid": payload["album"]["id"],
             "description": payload["album"].get("description"),
             "attributed_to": references.get(payload["album"].get("attributedTo")),
-            "mbid": str(payload["album"]["musicbrainzId"])
-            if payload["album"].get("musicbrainzId")
-            else None,
+            "mbid": (
+                str(payload["album"]["musicbrainzId"])
+                if payload["album"].get("musicbrainzId")
+                else None
+            ),
             "cover_data": get_cover(payload["album"], "image"),
             "release_date": payload["album"].get("released"),
             "tags": [t["name"] for t in payload["album"].get("tags", []) or []],
@@ -407,9 +409,11 @@ def federation_audio_track_to_metadata(payload, references):
                         "attributed_to": references.get(
                             a["artist"].get("attributedTo")
                         ),
-                        "mbid": str(a["artist"]["musicbrainzId"])
-                        if a["artist"].get("musicbrainzId")
-                        else None,
+                        "mbid": (
+                            str(a["artist"]["musicbrainzId"])
+                            if a["artist"].get("musicbrainzId")
+                            else None
+                        ),
                         "tags": [t["name"] for t in a["artist"].get("tags", []) or []],
                     },
                     "joinphrase": (a["joinphrase"] if "joinphrase" in a else ""),
@@ -426,9 +430,11 @@ def federation_audio_track_to_metadata(payload, references):
                     "fdate": a["artist"]["published"],
                     "description": a["artist"].get("description"),
                     "attributed_to": references.get(a["artist"].get("attributedTo")),
-                    "mbid": str(a["artist"]["musicbrainzId"])
-                    if a["artist"].get("musicbrainzId")
-                    else None,
+                    "mbid": (
+                        str(a["artist"]["musicbrainzId"])
+                        if a["artist"].get("musicbrainzId")
+                        else None
+                    ),
                     "tags": [t["name"] for t in a["artist"].get("tags", []) or []],
                     "cover_data": get_cover(a["artist"], "image"),
                 },

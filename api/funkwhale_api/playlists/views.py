@@ -1,6 +1,5 @@
 import logging
 
-from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Count
 from drf_spectacular.utils import extend_schema
@@ -71,8 +70,18 @@ class PlaylistViewSet(
             )
             serializer.is_valid(raise_exception=True)
             pl = serializer.save()
+            routes.outbox.dispatch(
+                {"type": "Update", "object": {"type": "Playlist"}},
+                context={"playlist": pl},
+            )
             return Response(serializers.PlaylistSerializer(pl).data, status=201)
-        return super().retrieve(request, *args, **kwargs)
+
+        response = super().retrieve(request, *args, **kwargs)
+        routes.outbox.dispatch(
+            {"type": "Update", "object": {"type": "Playlist"}},
+            context={"playlist": self.get_object()},
+        )
+        return response
 
     def create(self, request, *args, **kwargs):
         content_type = request.headers.get("Content-Type")
@@ -163,10 +172,7 @@ class PlaylistViewSet(
         playlist = self.get_object()
         playlist.playlist_tracks.all().delete()
         playlist.save(update_fields=["modification_date"])
-        routes.outbox.dispatch(
-            {"type": "Update", "object": {"type": "Playlist"}},
-            context={"playlist": playlist},
-        )
+        playlist.schedule_scan(music_utils.get_actor_from_request(self.request))
         return Response(status=204)
 
     def get_queryset(self):
@@ -200,9 +206,7 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         plt.delete(update_indexes=True)
-        # since this could append a lot we cache the playlists that changed and will use that in a celery task
-        playlists_cache = cache.get("playlists_for_ap_update") or []
-        cache.set("playlists_for_ap_update", playlists_cache.append(playlist.uuid))
+        plt.playlist.schedule_scan(music_utils.get_actor_from_request(self.request))
         return Response(status=204)
 
     @extend_schema(operation_id="reorder_track_in_playlist")
@@ -227,8 +231,7 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         playlist.insert(plt, to_index)
-        playlists_cache = cache.get("playlists_for_ap_update") or []
-        cache.set("playlists_for_ap_update", playlists_cache.append(playlist.uuid))
+        plt.playlist.schedule_scan(music_utils.get_actor_from_request(self.request))
         return Response(status=204)
 
     @extend_schema(operation_id="get_playlist_albums")
