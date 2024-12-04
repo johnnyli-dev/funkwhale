@@ -18,6 +18,9 @@ from . import filters, models
 from . import serializers as federation_serializers
 
 
+from urllib.parse import urlparse
+
+
 class NestedLibraryFollowSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.LibraryFollow
@@ -204,6 +207,17 @@ FETCH_OBJECT_CONFIG = {
 FETCH_OBJECT_FIELD = common_fields.GenericRelation(FETCH_OBJECT_CONFIG)
 
 
+def convert_url_to_webginfer(url):
+    parsed_url = urlparse(url)
+    domain = parsed_url.netloc  # e.g., "node1.funkwhale.test"
+    path_parts = parsed_url.path.strip("/").split("/")
+    # Ensure the path is in the expected format
+    if len(path_parts) > 0 and path_parts[0].startswith("@"):
+        username = path_parts[0][1:]  # Remove the '@'
+        return f"{username}@{domain}"
+    return None
+
+
 class FetchSerializer(serializers.ModelSerializer):
     actor = federation_serializers.APIActorSerializer(read_only=True)
     object = serializers.CharField(write_only=True)
@@ -233,6 +247,10 @@ class FetchSerializer(serializers.ModelSerializer):
         ]
 
     def validate_object(self, value):
+        if value.startswith("https://"):
+            converted = convert_url_to_webginfer(value)
+            if converted:
+                value = converted
         # if value is a webginfer lookup, we craft a special url
         if value.startswith("@"):
             value = value.lstrip("@")
