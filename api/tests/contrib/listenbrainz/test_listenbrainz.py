@@ -47,7 +47,7 @@ def test_sync_listenings_from_listenbrainz(factories, mocker, caplog):
     logger = logging.getLogger("plugins")
     caplog.set_level(logging.INFO)
     logger.addHandler(caplog.handler)
-    user = factories["users.User"]()
+    user = factories["users.User"](with_actor=True)
 
     factories["music.Track"](mbid="f89db7f8-4a1f-4228-a0a1-e7ba028b7476")
     track = factories["music.Track"](mbid="54c60860-f43d-484e-b691-7ab7ec8de559")

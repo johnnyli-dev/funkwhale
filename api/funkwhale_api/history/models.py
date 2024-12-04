@@ -20,9 +20,6 @@ class Listening(federation_models.FederationMixin):
     track = models.ForeignKey(
         Track, related_name="listenings", on_delete=models.CASCADE
     )
-    # if actor is null it's a local TrackFavorite, maybe we should use `attributed_to` ?
-    # Maybe we should use user instead : if user is null it's a remote object :
-    # and delete the user attribute, but might be more work
     actor = models.ForeignKey(
         "federation.Actor",
         related_name="listenings",

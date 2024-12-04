@@ -133,6 +133,7 @@ def test_url_require_auth(url, method, db, preferences, client):
 
 
 def test_can_filter_tracks_by_favorites(factories, logged_in_api_client):
+    logged_in_api_client.user.create_actor()
     favorite = factories["favorites.TrackFavorite"](
         actor=logged_in_api_client.user.actor
     )
