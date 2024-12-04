@@ -46,8 +46,8 @@ class TrackFavorite(federation_models.FederationMixin):
         "federation.Actor",
         related_name="track_favorites",
         on_delete=models.CASCADE,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
     track = models.ForeignKey(
         Track, related_name="track_favorites", on_delete=models.CASCADE

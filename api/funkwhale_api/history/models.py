@@ -27,8 +27,8 @@ class Listening(federation_models.FederationMixin):
         "federation.Actor",
         related_name="listenings",
         on_delete=models.CASCADE,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
     session_key = models.CharField(max_length=100, null=True, blank=True)
     source = models.CharField(max_length=100, null=True, blank=True)
