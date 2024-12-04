@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { FwSanitizedHtml } from '~/components'
-
 import { char, createRegExp, exactly, global, oneOrMore, word } from 'magic-regexp/further-magic'
-
 import showdown from 'showdown'
+
+import SanitizedHtml from './SanitizedHtml.vue'
 
 interface Props {
   md: string
@@ -89,5 +88,5 @@ const html = computed(() => markdown.makeHtml(props.md))
 </script>
 
 <template>
-  <fw-sanitized-html :html="html" />
+  <SanitizedHtml :html="html" />
 </template>

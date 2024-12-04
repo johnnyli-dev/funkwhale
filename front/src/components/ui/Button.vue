@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useColor } from '~/composables/colors'
-import { FwLoader } from '~/components'
 import { ref, computed, useSlots } from 'vue'
-import type { ColorProps } from '~/types/common-props'
+import { useColor, type ColorProps } from '~/composables/colors'
+
+import Loader from '~/components/ui/Loader.vue'
 
 interface Props {
   variant?: 'solid' | 'outline' | 'ghost'
@@ -41,40 +41,30 @@ const click = async (...args: any[]) => {
 </script>
 
 <template>
-  <button
-    class="funkwhale is-colored button"
-    :class="[
-      color,
-      'is-' + (variant ?? 'solid'),
-      'is-' + (width ?? 'standard'),
-      'is-aligned-' + (alignText ?? 'center'),
-      {
-        'is-active': isActive,
-        'is-loading': isLoading,
-        'icon-only': iconOnly,
-        'has-icon': !!icon,
-        'is-round': round,
-        'is-shadow': shadow
-      }
-    ]"
-    @click="click"
-  >
-    <i
-      v-if="icon"
-      :class="['bi', icon]"
-    />
+  <button class="funkwhale is-colored button" :class="[
+    color,
+    'is-' + (variant ?? 'solid'),
+    'is-' + (width ?? 'standard'),
+    'is-aligned-' + (alignText ?? 'center'),
+    {
+      'is-active': isActive,
+      'is-loading': isLoading,
+      'icon-only': iconOnly,
+      'has-icon': !!icon,
+      'is-round': round,
+      'is-shadow': shadow
+    }
+  ]" @click="click">
+    <i v-if="icon" :class="['bi', icon]" />
 
     <span>
       <slot />
     </span>
 
-    <fw-loader
-      v-if="isLoading"
-      :container="false"
-    />
+    <Loader v-if="isLoading" :container="false" />
   </button>
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './button.scss'
 </style>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { FwButton } from '~/components'
+import Button from '../Button.vue'
 </script>
 
 <template>
-  <fw-button icon="bi-three-dots-vertical" class="options-button" color="secondary" variant="ghost" />
+  <Button icon="bi-three-dots-vertical" class="options-button" color="secondary" variant="ghost" />
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './options.scss'
 </style>

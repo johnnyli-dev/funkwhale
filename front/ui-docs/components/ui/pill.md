@@ -1,8 +1,12 @@
+<script setup>
+import Pill from '~/components/ui/Pill.vue'
+</script>
+
 # Pill
 
 Pills are decorative elements that display information about content they attach to. They can be links to other content or simple colored labels.
 
-You can add text to pills by adding it between the `<fw-pill>` tags.
+You can add text to pills by adding it between the `<Pill>` tags.
 
 | Prop    | Data type                                                                                       | Required? | Default     | Description            |
 | ------- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ---------------------- |
@@ -25,14 +29,14 @@ You can assign a type to your pill to indicate what kind of information it conve
 Primary pills convey **positive** information.
 
 ```vue-html
-<fw-pill color="primary">
+<Pill color="primary">
   Primary pill
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill color="primary">
+<Pill color="primary">
   Primary pill
-</fw-pill>
+</Pill>
 
 ### Secondary
 
@@ -43,28 +47,28 @@ This is the default type for pills. If you don't specify a type, a **secondary**
 :::
 
 ```vue-html
-<fw-pill>
+<Pill>
   Secondary pill
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill>
+<Pill>
   Secondary pill
-</fw-pill>
+</Pill>
 
 ### Destructive
 
 Destructive pills convey **destructive** or **negative** information. Use these to indicate that information could cause issues such as data loss.
 
 ```vue-html
-<fw-pill color="destructive">
+<Pill color="destructive">
   Destructive pill
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill color="destructive">
+<Pill color="destructive">
   Destructive pill
-</fw-pill>
+</Pill>
 
 ## Pill colors
 
@@ -83,79 +87,79 @@ Funkwhale pills support a range of pastel colors to create visually appealing in
 ### Blue
 
 ```vue-html
-<fw-pill color="blue">
+<Pill color="blue">
   Blue pill
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill color="blue">
+<Pill color="blue">
   Blue pill
-</fw-pill>
+</Pill>
 
 ### Red
 
 ```vue-html
-<fw-pill color="red">
+<Pill color="red">
   Red pill
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill color="red">
+<Pill color="red">
   Red pill
-</fw-pill>
+</Pill>
 
 ### Purple
 
 ```vue-html
-<fw-pill color="purple">
+<Pill color="purple">
   Purple pill
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill color="purple">
+<Pill color="purple">
   Purple pill
-</fw-pill>
+</Pill>
 
 ### Green
 
 ```vue-html
-<fw-pill color="green">
+<Pill color="green">
   Green pill
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill color="green">
+<Pill color="green">
   Green pill
-</fw-pill>
+</Pill>
 
 ### Yellow
 
 ```vue-html
-<fw-pill color="yellow">
+<Pill color="yellow">
   Yellow pill
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill color="yellow">
+<Pill color="yellow">
   Yellow pill
-</fw-pill>
+</Pill>
 
 ## Image pills
 
 Image pills contain a small circular image on their left. These can be used for decorative links such as artist links. To created an image pill, insert a link to the image between the pill tags as a `<template>`.
 
 ```vue-html{2-4}
-<fw-pill>
+<Pill>
   <template #image>
     <img src="/images/awesome-artist.png" />
   </template>
   Awesome artist
-</fw-pill>
+</Pill>
 ```
 
-<fw-pill>
+<Pill>
   <template #image>
     <div style="background-color: #0004" />
   </template>
   Awesome artist
-</fw-pill>
+</Pill>

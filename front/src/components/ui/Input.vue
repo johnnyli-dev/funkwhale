@@ -1,28 +1,27 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const icon = defineProp<string>()
-const placeholder = defineProp<string>()
+const { icon, placeholder } = defineProps<{ icon?: string, placeholder:string }>()
 
-const modelValue = defineModel<string>({
-  required: true
-})
+const model = defineModel<string|number>()
 
 const input = ref()
+
+// TODO(A11y): Add `inputmode="numeric" pattern="[0-9]*"` to input if model type is number:
+// https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/
 </script>
 
 <template>
-	<div
+	<label
     :class="{ 'has-icon': !!icon }"
     class="funkwhale input"
-    @click="input.focus()"
   >
     <div v-if="icon" class="prefix">
       <i :class="['bi', icon]" />
     </div>
     <input
       v-bind="$attrs"
-      v-model="modelValue"
+      v-model="model"
       ref="input"
       :placeholder="placeholder"
       @click.stop
@@ -30,9 +29,9 @@ const input = ref()
     <div v-if="$slots['input-right']" class="input-right">
       <slot name="input-right" />
     </div>
-  </div>
+  </label>
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './input.scss'
 </style>

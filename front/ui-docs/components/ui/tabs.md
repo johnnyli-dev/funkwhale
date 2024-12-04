@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import Input from '~/components/ui/Input.vue'
+import Tabs from '~/components/ui/Tabs.vue'
+import Tab from '~/components/ui/Tab.vue'
+</script>
+
 # Tabs
 
 Tabs are used to hide information until a user chooses to see it. You can use tabs to show two sets of information on the same page without the user needing to navigate away.
@@ -9,59 +15,59 @@ Tabs are used to hide information until a user chooses to see it. You can use ta
 ## Tabbed elements
 
 ::: warning
-The `<fw-tab>` component must be nested inside a `<fw-tabs>` component.
+The `<Tab>` component must be nested inside a `<Tabs>` component.
 :::
 
 ```vue-html
-<fw-tabs>
-  <fw-tab title="Overview">Overview content</fw-tab>
-  <fw-tab title="Activity">Activity content</fw-tab>
-</fw-tabs>
+<Tabs>
+  <Tab title="Overview">Overview content</Tab>
+  <Tab title="Activity">Activity content</Tab>
+</Tabs>
 ```
 
-<fw-tabs>
-  <fw-tab title="Overview">Overview content</fw-tab>
-  <fw-tab title="Activity">Activity content</fw-tab>
-</fw-tabs>
+<Tabs>
+  <Tab title="Overview">Overview content</Tab>
+  <Tab title="Activity">Activity content</Tab>
+</Tabs>
 
 ::: info
 If you add the same tab multiple times, the tab is rendered once with the combined content from the duplicates.
 :::
 
 ```vue-html{2,4}
-<fw-tabs>
-  <fw-tab title="Overview">Overview content</fw-tab>
-  <fw-tab title="Activity">Activity content</fw-tab>
-  <fw-tab title="Overview">More overview content</fw-tab>
-</fw-tabs>
+<Tabs>
+  <Tab title="Overview">Overview content</Tab>
+  <Tab title="Activity">Activity content</Tab>
+  <Tab title="Overview">More overview content</Tab>
+</Tabs>
 ```
 
-<fw-tabs>
-  <fw-tab title="Overview">Overview content</fw-tab>
-  <fw-tab title="Activity">Activity content</fw-tab>
-  <fw-tab title="Overview">More overview content</fw-tab>
-</fw-tabs>
+<Tabs>
+  <Tab title="Overview">Overview content</Tab>
+  <Tab title="Activity">Activity content</Tab>
+  <Tab title="Overview">More overview content</Tab>
+</Tabs>
 
 ## Tabs-right slot
 
 You can add a template to the right side of the tabs using the `#tabs-right` directive.
 
 ```vue-html{5-7}
-<fw-tabs>
-  <fw-tab title="Overview">Overview content</fw-tab>
-  <fw-tab title="Activity">Activity content</fw-tab>
+<Tabs>
+  <Tab title="Overview">Overview content</Tab>
+  <Tab title="Activity">Activity content</Tab>
 
   <template #tabs-right>
-    <fw-input icon="bi-search" placeholder="Search" />
+    <Input icon="bi-search" placeholder="Search" />
   </template>
-</fw-tabs>
+</Tabs>
 ```
 
-<fw-tabs>
-  <fw-tab title="Overview">Overview content</fw-tab>
-  <fw-tab title="Activity">Activity content</fw-tab>
+<Tabs>
+  <Tab title="Overview">Overview content</Tab>
+  <Tab title="Activity">Activity content</Tab>
 
 <template #tabs-right>
-<fw-input icon="bi-search" placeholder="Search" />
+<Input icon="bi-search" placeholder="Search" />
 </template>
-</fw-tabs>
+</Tabs>

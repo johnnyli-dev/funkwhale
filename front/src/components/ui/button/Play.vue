@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { FwButton } from '~/components'
+import Button from '../Button.vue'
 
-const play = defineEmit()
+const play = defineEmits()
 </script>
 
 <template>
-  <fw-button @click="play()" icon="bi-play-fill" class="play-button" shadow round />
+  <Button @click="play()" icon="bi-play-fill" class="play-button" shadow round />
 </template>
 
 <style lang="scss">
-@import './style.scss';
+@import './play.scss';
 </style>

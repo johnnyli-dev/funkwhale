@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useCssModule } from 'vue'
-import { FwPill } from '~/components'
 import { computed } from 'vue'
 
 import { type RouterLinkProps, RouterLink } from 'vue-router';
-import type { Pastel } from '~/types/common-props';
-import Layout from '../layout/Layout.vue';
-import Spacer from '../layout/Spacer.vue';
+import { type Pastel } from '~/composables/colors';
+
+import Pill from './Pill.vue'
+import Alert from './Alert.vue'
+import Layout from './Layout.vue';
+import Spacer from './layout/Spacer.vue';
 
 interface Props extends Partial<RouterLinkProps> {
   title: string
@@ -161,14 +163,14 @@ const c = useCssModule()
     <!-- Content -->
     <component :class="c.title" :is="typeof category === 'string' ? category : 'h6'">{{ title }}</component>
 
-    <fw-alert v-if="$slots.alert" :class="c.alert">
+    <Alert v-if="$slots.alert" :class="c.alert">
       <slot name="alert" />
-    </fw-alert>
+    </Alert>
 
     <div v-if="tags" :class="c.tags">
-      <fw-pill v-for="tag in tags" :key="tag">
+      <Pill v-for="tag in tags" :key="tag">
         #{{ tag }}
-      </fw-pill>
+      </Pill>
     </div>
 
     <div v-if="$slots.default" :class="c.content">

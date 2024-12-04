@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import Toc from '~/components/ui/Toc.vue'
+</script>
+
 # Table of Contents
 
 The table of contents component renders a navigation bar on the right of the screen. Users can click on the items in the contents bar to skip to specific headers.
@@ -22,17 +26,17 @@ The table of contents component renders a navigation bar on the right of the scr
 By default table of contents only renders `<h1>` tags
 
 ```vue-html
-<fw-toc>
+<Toc>
   <h1>This is a Table of Contents</h1>
   Content...
 
   <h1>It automatically generates from headings</h1>
   More content...
-</fw-toc>
+</Toc>
 ```
 
 <ClientOnly>
-  <fw-toc>
+  <Toc>
     <h1>This is a Table of Contents</h1>
     <p>
       In expedita ratione consequatur rerum et ullam architecto. Qui ut doloremque laboriosam perferendis corporis voluptatibus voluptates. Ad ducimus adipisci vitae mollitia quis. Aut placeat quaerat maxime velit et eius voluptas fugit. Omnis et et perspiciatis mollitia occaecati.
@@ -53,7 +57,7 @@ By default table of contents only renders `<h1>` tags
     <p>
       Qui impedit dicta earum. Qui repudiandae est magnam. Illum sit ratione exercitationem fugiat aut tempore. Ut sit deserunt ratione ut architecto deleniti ea magnam. Voluptatibus dignissimos voluptatem rem fugiat.
     </p>
-  </fw-toc>
+  </Toc>
 </ClientOnly>
 
 ## Custom headings
@@ -61,7 +65,7 @@ By default table of contents only renders `<h1>` tags
 You can specify the heading level you want to render in the table of contents by passing it to the `heading` prop.
 
 ```vue-html{2}
-<fw-toc
+<Toc
   heading="h2"
 >
   <h1>This is a Table of Contents</h1>
@@ -69,11 +73,11 @@ You can specify the heading level you want to render in the table of contents by
 
   <h2>It automatically generates from headings</h2>
   More content...
-</fw-toc>
+</Toc>
 ```
 
 <ClientOnly>
-  <fw-toc heading="h2">
+  <Toc heading="h2">
     <h1>This is a Table of Contents</h1>
     <p>
       In expedita ratione consequatur rerum et ullam architecto. Qui ut doloremque laboriosam perferendis corporis voluptatibus voluptates. Ad ducimus adipisci vitae mollitia quis. Aut placeat quaerat maxime velit et eius voluptas fugit. Omnis et et perspiciatis mollitia occaecati.
@@ -94,5 +98,5 @@ You can specify the heading level you want to render in the table of contents by
     <p>
       Qui impedit dicta earum. Qui repudiandae est magnam. Illum sit ratione exercitationem fugiat aut tempore. Ut sit deserunt ratione ut architecto deleniti ea magnam. Voluptatibus dignissimos voluptatem rem fugiat.
     </p>
-  </fw-toc>
+  </Toc>
 </ClientOnly>

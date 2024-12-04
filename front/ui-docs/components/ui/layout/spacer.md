@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Layout from '~/components/layout/Layout.vue'
-import Spacer from '~/components/layout/Spacer.vue'
-import Alert from '~/components/alert/Alert.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Spacer from '~/components/ui/layout/Spacer.vue'
 </script>
 
 <style>

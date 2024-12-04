@@ -1,4 +1,6 @@
 <script setup>
+import Button from '~/components/ui/Button.vue'
+
 const click = () => new Promise(resolve => setTimeout(resolve, 1000))
 </script>
 
@@ -29,42 +31,42 @@ This is the default type. If you don't specify a type, a primary button is rende
 :::
 
 ```vue-html
-<fw-button>
+<Button>
   Primary button
-</fw-button>
+</Button>
 ```
 
-<fw-button>
+<Button>
   Primary button
-</fw-button>
+</Button>
 
 ### Secondary
 
 Secondary buttons represent **neutral** actions such as cancelling a change or dismissing a notification.
 
 ```vue-html
-<fw-button color="secondary">
+<Button color="secondary">
   Secondary button
-</fw-button>
+</Button>
 ```
 
-<fw-button color="secondary">
+<Button color="secondary">
   Secondary button
-</fw-button>
+</Button>
 
 ### Destructive
 
 Desctrutive buttons represent **dangerous** actions including deleting items or purging domain information.
 
 ```vue-html
-<fw-button color="destructive">
+<Button color="destructive">
   Destructive button
-</fw-button>
+</Button>
 ```
 
-<fw-button color="destructive">
+<Button color="destructive">
   Destructive button
-</fw-button>
+</Button>
 
 ## Button variants
 
@@ -79,42 +81,42 @@ This is the default style. If you don't specify a style, a solid button is rende
 :::
 
 ```vue-html
-<fw-button>
+<Button>
   Filled button
-</fw-button>
+</Button>
 ```
 
-<fw-button>
+<Button>
   Filled button
-</fw-button>
+</Button>
 
 ### Outline
 
 Outline buttons have a transparent background. Use these to deemphasize the action the button performs.
 
 ```vue-html
-<fw-button variant="outline" color="secondary">
+<Button variant="outline" color="secondary">
   Outline button
-</fw-button>
+</Button>
 ```
 
-<fw-button variant="outline" color="secondary">
+<Button variant="outline" color="secondary">
   Outline button
-</fw-button>
+</Button>
 
 ### Ghost
 
 Ghost buttons have a transparent background and border. Use these to deemphasize the action the button performs.
 
 ```vue-html
-<fw-button variant="ghost" color="secondary">
+<Button variant="ghost" color="secondary">
   Ghost button
-</fw-button>
+</Button>
 ```
 
-<fw-button variant="ghost" color="secondary">
+<Button variant="ghost" color="secondary">
   Ghost button
-</fw-button>
+</Button>
 
 ## Button styles
 
@@ -123,14 +125,14 @@ Ghost buttons have a transparent background and border. Use these to deemphasize
 You can give a button a shadow to add depth.
 
 ```vue-html
-<fw-button shadow>
+<Button shadow>
   Shadow button
-</fw-button>
+</Button>
 ```
 
-<fw-button shadow>
+<Button shadow>
   Shadow button
-</fw-button>
+</Button>
 
 ## Button shapes
 
@@ -145,28 +147,28 @@ This is the default shape. If you don't specify a type, a normal button is rende
 :::
 
 ```vue-html
-<fw-button>
+<Button>
   Normal button
-</fw-button>
+</Button>
 ```
 
-<fw-button>
+<Button>
   Normal button
-</fw-button>
+</Button>
 
 ### Round
 
 Round buttons have fully rounded edges.
 
 ```vue-html
-<fw-button round>
+<Button round>
   Round button
-</fw-button>
+</Button>
 ```
 
-<fw-button round>
+<Button round>
   Round button
-</fw-button>
+</Button>
 
 ## Button states
 
@@ -177,49 +179,49 @@ You can pass a state to indicate whether a user can interact with a button.
 A button is active when clicked by a user. You can force an active state by passing an `is-active` prop.
 
 ```vue-html
-<fw-button is-active>
+<Button is-active>
   Active button
-</fw-button>
+</Button>
 ```
 
-<fw-button is-active>
+<Button is-active>
   Active button
-</fw-button>
+</Button>
 
 ### Disabled
 
 Disabled buttons are non-interactive and inherit a less bold color than the one provided. You can apply a disabled state by passing a `disabled` prop.
 
 ```vue-html
-<fw-button disabled>
+<Button disabled>
   Disabled button
-</fw-button>
+</Button>
 ```
 
-<fw-button disabled>
+<Button disabled>
   Disabled button
-</fw-button>
+</Button>
 
 ### Loading
 
 If a user can't interact with a button until something has finished loading, you can add a spinner by passing the `is-loading` prop.
 
 ```vue-html
-<fw-button is-loading>
+<Button is-loading>
   Loading button
-</fw-button>
+</Button>
 ```
 
-<fw-button is-loading>
+<Button is-loading>
   Loading button
-</fw-button>
+</Button>
 
 ### Promise handling in `@click`
 
 When a function passed to `@click` returns a promise, the button automatically toggles a loading state on click. When the promise resolves or is rejected, the loading state turns off.
 
 ::: danger
-There is no promise rejection mechanism implemented in the `<fw-button>` component. Make sure the `@click` handler never rejects.
+There is no promise rejection mechanism implemented in the `<Button>` component. Make sure the `@click` handler never rejects.
 :::
 
 ```vue
@@ -228,25 +230,25 @@ const click = () => new Promise((resolve) => setTimeout(resolve, 1000));
 </script>
 
 <template>
-  <fw-button @click="click"> Click me </fw-button>
+  <Button @click="click"> Click me </Button>
 </template>
 ```
 
-<fw-button @click="click">
+<Button @click="click">
 Click me
-</fw-button>
+</Button>
 
 You can override the promise state by passing a false `is-loading` prop.
 
 ```vue-html
-<fw-button :is-loading="false">
+<Button :is-loading="false">
   Click me
-</fw-button>
+</Button>
 ```
 
-<fw-button :is-loading="false">
+<Button :is-loading="false">
   Click me
-</fw-button>
+</Button>
 
 ## Icons
 
@@ -257,20 +259,20 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 :::
 
 ```vue-html
-<fw-button color="secondary" icon="bi-three-dots-vertical" />
+<Button color="secondary" icon="bi-three-dots-vertical" />
 
-<fw-button color="secondary" is-round icon="bi-x" />
+<Button color="secondary" is-round icon="bi-x" />
 
-<fw-button icon="bi-save">&nbsp;</fw-button>
+<Button icon="bi-save">&nbsp;</Button>
 
-<fw-button color="destructive" icon="bi-trash">
+<Button color="destructive" icon="bi-trash">
   Delete
-</fw-button>
+</Button>
 ```
 
-<fw-button color="secondary" icon="bi-three-dots-vertical" />
-<fw-button color="secondary" round icon="bi-x" />
-<fw-button icon="bi-save">&nbsp;</fw-button>
-<fw-button color="destructive" icon="bi-trash">
+<Button color="secondary" icon="bi-three-dots-vertical" />
+<Button color="secondary" round icon="bi-x" />
+<Button icon="bi-save">&nbsp;</Button>
+<Button color="destructive" icon="bi-trash">
   Delete
-</fw-button>
+</Button>

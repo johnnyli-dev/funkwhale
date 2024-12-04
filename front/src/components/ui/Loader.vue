@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const container = defineProp('container', { default: true })
+const { container = true } = defineProps<{ container?: boolean }>()
 </script>
 
 <template>
@@ -15,5 +15,5 @@ const container = defineProp('container', { default: true })
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './loader.scss'
 </style>

@@ -1,10 +1,13 @@
 <script setup lang="ts">
-  import Card from '~/components/card/Card.vue'
-  import Spacer from '~/components/layout/Spacer.vue'
-  import { useRouter } from 'vue-router'
+  import Button from '~/components/ui/Button.vue'
+  import Card from '~/components/ui/Card.vue'
+  import Layout from '~/components/ui/Layout.vue'
+  import OptionsButton from '~/components/ui/button/Options.vue'
+  import Spacer from '~/components/ui/layout/Spacer.vue'
+  // import { useRoute } from 'vue-router'
 
-  const alert = (message: string) => window.alert(message)
-  const router = useRouter()
+  const alert = ( message: string ) => window.alert(message)
+  // const router = useRouter()
 </script>
 
 # Card
@@ -33,16 +36,26 @@ You have to set a title for the card by passing a `title` prop.
 
 :::
 
+<Layout grid :column-width=290>
+
 ```vue-html
 <Card title="For music lovers">
-  Access your personal music collection from anywhere. Funkwhale gives you access to publication and sharing tools that you can use to promote your content across the web.
+  Access your personal music
+  collection from anywhere.
+  Funkwhale gives you access to
+  publication and sharing tools
+  you can use to promote that
+  your content across the web.
 </Card>
 ```
 
 <div class="preview">
 <Card title="For music lovers">
   Access your personal music collection from anywhere. Funkwhale gives you access to publication and sharing tools that you can use to promote your content across the web.
-</Card></div>
+</Card>
+</div>
+
+</Layout>
 
 ## Card as a Link
 
@@ -86,6 +99,8 @@ Category cards are basic cards that contain only a title. To create a category c
 
 Pass an image source to the `image` prop or set `image.src` and `image.style`.
 
+<Layout flex>
+
 ```vue-html{4,11-12}
 <Card
   style="--width:208px"
@@ -102,7 +117,6 @@ Pass an image source to the `image` prop or set `image.src` and `image.style`.
 </Card>
 ```
 
-<fw-layout flex>
 <div class="preview">
 <Card
   style="--width:208px"
@@ -117,7 +131,7 @@ title="For music lovers"
 :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
           style:'withPadding' }" />
 </div>
-</fw-layout>
+</Layout>
 
 ## Add an Alert
 
@@ -143,11 +157,11 @@ Items in this region are secondary and will be displayed smaller than the main c
 <Card title="My items">
   <template #alert> There are no items in this list </template>
   <template #footer>
-    <fw-button variant="outline" icon="bi-upload" @click="alert('Uploaded. Press OK!')">
+    <Button variant="outline" icon="bi-upload" @click="alert('Uploaded. Press OK!')">
       Upload
-    </fw-button>
+    </Button>
     <Spacer style="flex-grow: 1" />
-    <fw-options-button />
+    <OptionsButton />
   </template>
 </Card>
 ```
@@ -159,9 +173,9 @@ Items in this region are secondary and will be displayed smaller than the main c
 </template>
 
 <template #footer>
-<fw-button variant="outline" icon="bi-upload" @click="alert('Uploaded. Press OK!')">Upload</fw-button>
+<Button variant="outline" icon="bi-upload" @click="alert('Uploaded. Press OK!')">Upload</Button>
 <Spacer style="flex-grow: 1" />
-<fw-options-button />
+<OptionsButton />
 </template>
 
 </Card>
@@ -175,8 +189,8 @@ Large Buttons or links at the bottom edge of the card serve as Call-to-Actions (
 <Card title="Join an existing pod">
   The easiest way to get started with Funkwhale is to register an account on a public pod.
   <template #action>
-    <fw-button @click="alert('Open the pod picker')">Action!
-    </fw-button>
+    <Button @click="alert('Open the pod picker')">Action!
+    </Button>
   </template>
 </Card>
 ```
@@ -185,8 +199,8 @@ Large Buttons or links at the bottom edge of the card serve as Call-to-Actions (
   <Card title="Join an existing pod">
     The easiest way to get started with Funkwhale is to register an account on a public pod.
     <template #action>
-      <fw-button @click="alert('Open the pod picker')">Action!
-      </fw-button>
+      <Button @click="alert('Open the pod picker')">Action!
+      </Button>
     </template>
   </Card>
 </div>
@@ -197,12 +211,12 @@ If there are multiple actions, they will be presented in a row:
 <Card title="Delete this pod?">
   You cannot undo this action.
   <template #action>
-    <fw-button style="justify-content: flex-start;" icon="bi-chevron-left" color="secondary" variant="ghost">
+    <Button style="justify-content: flex-start;" icon="bi-chevron-left" color="secondary" variant="ghost">
       Back
-    </fw-button>
-    <fw-button style="flex-grow:0;" color="destructive" @click="alert('Deleted')">
+    </Button>
+    <Button style="flex-grow:0;" color="destructive" @click="alert('Deleted')">
       Delete
-    </fw-button>
+    </Button>
   </template>
 </Card>
 ```
@@ -211,12 +225,12 @@ If there are multiple actions, they will be presented in a row:
   <Card title="Delete this pod?">
     You cannot undo this action.
     <template #action>
-      <fw-button style="width:50%; justify-content: flex-start;" icon="bi-chevron-left" color="secondary" variant="ghost">
+      <Button style="width:50%; justify-content: flex-start;" icon="bi-chevron-left" color="secondary" variant="ghost">
         Back
-      </fw-button>
-      <fw-button style="width:50%" color="destructive" @click="alert('Deleted')">
+      </Button>
+      <Button style="width:50%" color="destructive" @click="alert('Deleted')">
         Delete
-      </fw-button>
+      </Button>
     </template>
   </Card>
 </div>

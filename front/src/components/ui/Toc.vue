@@ -3,13 +3,11 @@ import { computed, ref, watchEffect } from 'vue'
 import { slugify } from 'transliteration'
 import { useScroll } from '@vueuse/core';
 
-const heading = defineProp<'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'>('heading', {
-  default: 'h1'
-})
+const {heading='h1'} = defineProps<{heading?:'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'}>()
 
 const toc = ref()
 
-const headings = computed(() => toc.value?.querySelectorAll(heading.value) ?? [])
+const headings = computed(() => toc.value?.querySelectorAll(heading) ?? [])
 watchEffect(() => {
   for (const heading of headings.value) {
     heading.id = slugify(heading.textContent)
@@ -48,5 +46,5 @@ watchEffect(() => {
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './toc.scss'
 </style>

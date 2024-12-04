@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import PopoverRadioItem from './PopoverRadioItem.vue';
+
 import { computed } from 'vue'
 
-const choices = defineProp<string[]>('choices', {
-  required: true,
-})
+const { choices } = defineProps<{ choices:string[] }>()
 
-const filteredChoices = computed(() => new Set(choices.value))
+const filteredChoices = computed(() => new Set(choices))
 
 const value = defineModel<string>('modelValue', { required: true })
 
@@ -25,7 +25,7 @@ const choiceValues = new Proxy<Record<string, boolean>>(Object.create(null), {
 </script>
 
 <template>
-  <fw-popover-radio-item v-for="choice of filteredChoices" :key="choice" v-model="choiceValues[choice]">
+  <PopoverRadioItem v-for="choice of filteredChoices" :key="choice" v-model="choiceValues[choice]">
     {{ choice }}
-  </fw-popover-radio-item>
+  </PopoverRadioItem>
 </template>
