@@ -47,3 +47,12 @@ class PlaylistTrackFactory(NoUpdateOnCreate, factory.django.DjangoModelFactory):
         ]
         self.fid = f"https://{domain}/federation/music/playlists/{self.uuid}"
         self.save(update_fields=["fid"])
+
+
+@registry.register
+class PlaylistScanFactory(NoUpdateOnCreate, factory.django.DjangoModelFactory):
+    playlist = factory.SubFactory(PlaylistFactory)
+    actor = factory.SubFactory(ActorFactory)
+
+    class Meta:
+        model = "playlists.PlaylistScan"

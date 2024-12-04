@@ -973,7 +973,7 @@ class PaginatedCollectionSerializer(jsonld.JsonLdSerializer):
         first = common_utils.set_query_parameter(conf["id"], page=1)
         current = first
         last = common_utils.set_query_parameter(conf["id"], page=paginator.num_pages)
-        d = {
+        data = {
             "id": conf["id"],
             "attributedTo": conf["actor"].fid,
             "totalItems": paginator.count,
@@ -982,10 +982,10 @@ class PaginatedCollectionSerializer(jsonld.JsonLdSerializer):
             "first": first,
             "last": last,
         }
-        d.update(get_additional_fields(conf))
+        data.update(get_additional_fields(conf))
         if self.context.get("include_ap_context", True):
-            d["@context"] = jsonld.get_default_context()
-        return d
+            data["@context"] = jsonld.get_default_context()
+        return data
 
 
 class LibrarySerializer(PaginatedCollectionSerializer):
@@ -2257,7 +2257,7 @@ class PlaylistTrackSerializer(jsonld.JsonLdSerializer):
             serializer_class=PlaylistTrackSerializer,
         )
 
-        plt = playlists_models.PlaylistTrack.objects.create(
+        plt, created = playlists_models.PlaylistTrack.objects.update_or_create(
             uuid=validated_data["id"].rstrip("/").split("/")[-1],
             fid=validated_data["id"],
             track=track,
@@ -2269,13 +2269,28 @@ class PlaylistTrackSerializer(jsonld.JsonLdSerializer):
         return plt
 >>>>>>> d0b357f5f (feat:Add PlaylistTrack views, routes, serializers and doc)
 
+    def validate(self, data):
+        validated_data = super().validate(data)
 
-class PlaylistSerializer(MusicEntitySerializer):
+        if validated_data["index"] in playlists_models.Playlist.objects.get(
+            fid=validated_data["playlist"]
+        ).playlist_tracks.all().values_list("index", flat=True):
+            raise serializers.ValidationError("Duplicated index")
+
+        return validated_data
+
+
+class PlaylistSerializer(jsonld.JsonLdSerializer):
+    """
+    Used for playlist activities
+    """
+
     type = serializers.ChoiceField(choices=[contexts.FW.Playlist])
+    id = serializers.URLField(max_length=500)
     uuid = serializers.UUIDField(required=False)
     name = serializers.CharField(required=False)
-    actor = serializers.URLField(max_length=500, required=False)
-    creation_date = serializers.DateTimeField(required=False)
+    attributedTo = serializers.URLField(max_length=500, required=False)
+    published = serializers.DateTimeField(required=False)
     modification_date = serializers.DateTimeField(required=False)
     audience = serializers.ChoiceField(
         choices=[None, "https://www.w3.org/ns/activitystreams#Public"],
@@ -2283,11 +2298,6 @@ class PlaylistSerializer(MusicEntitySerializer):
         allow_null=True,
         allow_blank=True,
     )
-    playlist_tracks = serializers.ListField(
-        child=PlaylistTrackSerializer(), min_length=1
-    )
-
-    # ("ap", "fw") only used by music entity serializer
     updateable_fields = [
         ("name", "title"),
         ("attributedTo", "attributed_to"),
@@ -2300,9 +2310,6 @@ class PlaylistSerializer(MusicEntitySerializer):
             {
                 "modification_date": jsonld.first_val(contexts.AS.published),
                 "audience": jsonld.first_id(contexts.AS.audience),
-                "playlist_tracks": jsonld.first_attr(
-                    contexts.FW.playlistTracks, "@list"
-                ),
             },
         )
 
@@ -2314,11 +2321,6 @@ class PlaylistSerializer(MusicEntitySerializer):
             "attributedTo": playlist.actor.fid,
             "published": playlist.creation_date.isoformat(),
             "audience": playlist.privacy_level,
-            "playlistTracks": PlaylistTrackSerializer(
-                playlist.playlist_tracks.all(),
-                context={"include_ap_context": False, "include_playlist": False},
-                many=True,
-            ).data,
         }
         payload["audience"] = (
             contexts.AS.Public if playlist.privacy_level == "everyone" else ""
@@ -2356,6 +2358,7 @@ class ListeningSerializer(jsonld.JsonLdSerializer):
             "object": jsonld.first_id(contexts.AS.object),
             "actor": jsonld.first_id(contexts.AS.actor),
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
     def to_representation(self, listening):
@@ -2410,3 +2413,33 @@ class ListeningSerializer(jsonld.JsonLdSerializer):
         playlists_models.PlaylistTrack.objects.bulk_create(playlist_tracks_instance)
         return playlist
 >>>>>>> d0b357f5f (feat:Add PlaylistTrack views, routes, serializers and doc)
+=======
+        playlist, created = playlists_models.Playlist.objects.update_or_create(
+            fid=validated_data["id"],
+            defaults=ap_to_fw_data,
+        )
+        return playlist
+
+
+class PlaylistCollectionSerializer(PaginatedCollectionSerializer):
+    """
+    Used for the federation view.
+    """
+
+    type = serializers.ChoiceField(choices=[contexts.FW.Playlist])
+
+    def to_representation(self, playlist):
+        conf = {
+            "id": playlist.fid,
+            "name": playlist.name,
+            "page_size": 100,
+            "attributedTo": playlist.actor,
+            "actor": playlist.actor,
+            "items": playlist.playlist_tracks.order_by("index").prefetch_related(
+                "tracks",
+            ),
+            "type": "Playlist",
+        }
+        r = super().to_representation(conf)
+        return r
+>>>>>>> 3280afc68 (fix:Migrate from Playlist Update to Playlist scan method, using ordered collection for playlist tracks)

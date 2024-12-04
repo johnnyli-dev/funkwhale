@@ -14,15 +14,13 @@ Users will be able to click on a "Follow playlist" button. The playlist content 
 
 #### Backend
 
-In the context of an user A following user B owner of Playlist B. The User A will receive an `Create` activity when User B create a playlist. `Update` activities with `Playlist` objects will be send to the Instance A service actor.
-The `Update` are triggered by a Celery task. We send the playlist object with tracks ids because it seems better to send one big object one time, rather than a multitude of little objects very often. In case of very big playlists this could be an issue : maybe we want to check the length of the playlist, and only send `PlaylistTracks` that have changed. Or we could limit the length of the playlists to 1000 tracks, and request users to use tags if they need a music category so big. The problem that could appears are :
+In the context of an user A following user B owner of Playlist B. The User A will receive an `Create` activity when User B create a playlist. `Update` activities with `Playlist` objects will be send to the Instance A service actor. They **don't** contain PlalistTracks, only the playlist metatadat is added to database. Playlist tracks are imported thanks to the playlist scan. Or in some case through playlist track create activity.
 
-- hanging function retreive_ap_object in `federation.PlaylistSerializer` -
-- being rate-limited
-  This shouldn't happen if the tracks are already in db.
+When one of the playlist tracks is update a scan is triggered as Celery task. The scan will get the playlist track by querying the playlist federation endpoint. It return a ordered Collection. Each element of the collection is added to the local database.  
 
-The `PlaylistTrack` object will only support `Create` activities, since update or delete would trigger a lot of them and they are not interesting.
-They will be send to User A followers.
+The `PlaylistTrack` object will only support `Create` activities, since update or delete would trigger a lot of them and they are not interesting (we use playlist scan instead).
+`Create` activities will be send to User A followers.
+If a `PlaylistTrack` `Create` is sent and the index is not the good one it eans the receiving instance isn't up to date -> we trigger a full playlistscan
 
 This will allow to receive notification when a user Add a track to a playlist. Other playlist actions will be silent but the playlist will be kept updated.
 
