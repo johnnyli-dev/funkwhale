@@ -36,6 +36,8 @@ class ListeningSerializer(serializers.ModelSerializer):
 
 
 class ListeningWriteSerializer(serializers.ModelSerializer):
+    actor = federation_serializers.APIActorSerializer(read_only=True, required=False)
+
     class Meta:
         model = models.Listening
         fields = ("id", "actor", "track", "creation_date")
