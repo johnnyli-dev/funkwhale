@@ -9,17 +9,19 @@ export default defineConfig({
   resolve: {
     alias: {
       '~': fileURLToPath(new URL('../src', import.meta.url)),
+      '#': fileURLToPath(new URL('../src/ui/workers', import.meta.url)),
       '/node_modules': fileURLToPath(new URL('../node_modules', import.meta.url))
     }
   },
+
   css: {
     preprocessorOptions: {
       scss: {
-        // additionalData: `
-        //   @import "~/styles/inc/theme";
-        //   @import "~/styles/inc/docs";
-        //   $docs: ${!!process.env.VP_DOCS};
-        // `,
+        additionalData: `
+          @import "~/style/inc/docs";
+          @import "~/style/inc/theme";
+          $docs: ${!!process.env.VP_DOCS};
+        `,
       },
     },
   },

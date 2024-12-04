@@ -20,6 +20,7 @@
     }
   },
   "include": [
+    "**/*.md",
     "src/**/*.ts",
     "src/**/*.vue",
     "vite.config.ts",
@@ -28,6 +29,7 @@
     "src/docs/**/*.ts"
   ],
   "vueCompilerOptions": {
+    "vitePressExtensions": [".md"],
     "plugins": [
       "@vue-macros/volar/define-options",
       "@vue-macros/volar/define-models",

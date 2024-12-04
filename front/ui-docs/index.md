@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Layout from '../src/components/ui/Layout.vue'
 import Card from '../src/components/ui/Card.vue'
+import Spacer from '../src/components/ui/layout/Spacer.vue'
 
 // import { RouterLink, RouterView } from "vue-router";
 
@@ -29,17 +30,32 @@ import Card from '../src/components/ui/Card.vue'
 Welcome to the Funkwhale design component library. This repository contains a collection of reusable components written
 in [Vue.js](https://vuejs.org) and [Sass](https://sass-lang.com).
 
-<p>
+## Develop Ui components and Views
+
+**Prerequisites:** If you are using vscode, [enable `Vue` code hints in the `.md`
+docs](https://vitepress.dev/guide/using-vue#vs-code-intellisense-support):
+
+> **.vscode/settings.json**
+>
+> ```json
+> "vue.server.includeLanguages": ["vue", "markdown"]
+> ```
+
+<!-- <p>
   <strong>Current route path:</strong>
-  <!-- {{ $route.fullPath }} -->
-</p>
+  {{ $route.fullPath }}
+</p> -->
 <!-- <nav>
   <RouterLink to="/">Go to Home</RouterLink>
   <RouterLink to="/about">Go to About</RouterLink>
 </nav> -->
-<main>
-  <!-- <RouterView /> -->
-</main>
+<!-- <main>
+  <RouterView />
+</main> -->
+
+---
+
+<Spacer />
 
 <Layout stack>
 

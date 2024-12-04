@@ -70,6 +70,16 @@ export default defineConfig(({ mode }) => ({
       { find: '~', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
     ]
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: `
+          @import "~/style/inc/theme";
+          $docs: ${!!process.env.VP_DOCS};
+        `
+      }
+    }
+  },
   build: {
     sourcemap: true,
     // https://rollupjs.org/configuration-options/
