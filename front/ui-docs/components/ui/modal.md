@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref, watchEffect } from 'vue'
 
+import Alert from '~/components/ui/Alert.vue'
+import Button from '~/components/ui/Button.vue'
+import Modal from '~/components/ui/Modal.vue'
+
 const open = ref(false)
 const open2 = ref(false)
 
@@ -27,99 +31,99 @@ const open5 = ref(false)
 ## Modal open
 
 ```vue-html
-<fw-modal v-model="open" title="My modal">
+<Modal v-model="open" title="My modal">
   Modal content
-</fw-modal>
+</Modal>
 
-<fw-button @click="open = true">
+<Button @click="open = true">
   Open modal
-</fw-button>
+</Button>
 ```
 
-<fw-modal v-model="open" title="My modal">
+<Modal v-model="open" title="My modal">
   Modal content
-</fw-modal>
-<fw-button @click="open = true">
+</Modal>
+<Button @click="open = true">
   Open modal
-</fw-button>
+</Button>
 
 ## Modal actions
 
-Use the `#actions` slot to add actions to a modal. Actions typically take the form of [buttons](/components/button).
+Use the `#actions` slot to add actions to a modal. Actions typically take the form of [buttons](./button).
 
 ```vue-html
-<fw-modal v-model="open" title="My modal">
+<Modal v-model="open" title="My modal">
   Modal content
 
   <template #actions>
-    <fw-button @click="open = false" color="secondary">
+    <Button @click="open = false" color="secondary">
       Cancel
-    </fw-button>
+    </Button>
 
-    <fw-button @click="open = false">
+    <Button @click="open = false">
       Ok
-    </fw-button>
+    </Button>
   </template>
-</fw-modal>
+</Modal>
 
-<fw-button @click="open = true">
+<Button @click="open = true">
   Open modal
-</fw-button>
+</Button>
 ```
 
-<fw-modal v-model="open2" title="My modal">
+<Modal v-model="open2" title="My modal">
   Modal content
   <template #actions>
-    <fw-button @click="open2 = false" color="secondary">
+    <Button @click="open2 = false" color="secondary">
       Cancel
-    </fw-button>
-    <fw-button @click="open2 = false">
+    </Button>
+    <Button @click="open2 = false">
       Ok
-    </fw-button>
+    </Button>
   </template>
-</fw-modal>
-<fw-button @click="open2 = true">
+</Modal>
+<Button @click="open2 = true">
   Open modal
-</fw-button>
+</Button>
 
 ## Nested modals
 
 You can nest modals to allow users to open a modal from inside another modal. This can be useful when creating a multi-step workflow.
 
 ```vue-html
-<fw-modal v-model="open" title="My modal">
-  <fw-modal v-model="openNested" title="My modal">
+<Modal v-model="open" title="My modal">
+  <Modal v-model="openNested" title="My modal">
     Nested modal content
-  </fw-modal>
+  </Modal>
 
-  <fw-button @click="openNested = true">
+  <Button @click="openNested = true">
     Open nested modal
-  </fw-button>
-</fw-modal>
+  </Button>
+</Modal>
 
-<fw-button @click="open = true">
+<Button @click="open = true">
   Open modal
-</fw-button>
+</Button>
 ```
 
-<fw-modal v-model="open4" title="My modal">
-  <fw-modal v-model="open5" title="My modal">
+<Modal v-model="open4" title="My modal">
+  <Modal v-model="open5" title="My modal">
     Nested modal content
-  </fw-modal>
-  <fw-button @click="open5 = true">
+  </Modal>
+  <Button @click="open5 = true">
     Open nested modal
-  </fw-button>
-</fw-modal>
-<fw-button @click="open4 = true">
+  </Button>
+</Modal>
+<Button @click="open4 = true">
   Open modal
-</fw-button>
+</Button>
 
 ## Alert inside modal
 
-You can nest [Funkwhale alerts](/components/alert) to visually highlight content within the modal.
+You can nest [Funkwhale alerts](./alert) to visually highlight content within the modal.
 
 ```vue-html
-<fw-modal v-model="open" title="My modal">
+<Modal v-model="open" title="My modal">
   Modal content
 
   <template #alert v-if="alertOpen">
@@ -127,36 +131,36 @@ You can nest [Funkwhale alerts](/components/alert) to visually highlight content
       Alert content
 
       <template #actions>
-        <fw-button @click="alertOpen = false">Close alert</fw-button>
+        <Button @click="alertOpen = false">Close alert</Button>
       </template>
     </fw-alert>
   </template>
-</fw-modal>
+</Modal>
 
-<fw-button @click="open = true">
+<Button @click="open = true">
   Open modal
-</fw-button>
+</Button>
 ```
 
-<fw-modal v-model="open3" title="My modal">
+<Modal v-model="open3" title="My modal">
   Modal content
   <template #alert v-if="alertOpen">
-    <fw-alert>
+    <Alert>
       Alert content
       <template #actions>
-        <fw-button @click="alertOpen = false">Close alert</fw-button>
+        <Button @click="alertOpen = false">Close alert</Button>
       </template>
-    </fw-alert>
+    </Alert>
   </template>
   <template #actions>
-    <fw-button @click="open3 = false" color="secondary">
+    <Button @click="open3 = false" color="secondary">
       Cancel
-    </fw-button>
-    <fw-button @click="open3 = false">
+    </Button>
+    <Button @click="open3 = false">
       Ok
-    </fw-button>
+    </Button>
   </template>
-</fw-modal>
-<fw-button @click="open3 = true">
+</Modal>
+<Button @click="open3 = true">
   Open modal
-</fw-button>
+</Button>

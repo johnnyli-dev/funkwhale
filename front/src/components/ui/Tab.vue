@@ -3,18 +3,17 @@ import { TABS_INJECTION_KEY } from '~/injection-keys'
 import { whenever } from '@vueuse/core'
 import { inject, ref } from 'vue'
 
-const title = defineProp<string>('title', { required: true })
-const icon = defineProp<string|undefined>('icon')
+const { title, icon } = defineProps<{ title:string, icon?:string }>()
 
 const { currentTab, tabs, icons } = inject(TABS_INJECTION_KEY, {
-  currentTab: ref(title.value),
+  currentTab: ref(title),
   tabs: [],
   icons: [],
 })
 
-whenever(() => !tabs.includes(title.value), () => {
-  tabs.push(title.value)
-  icons.push(icon.value)
+whenever(() => !tabs.includes(title), () => {
+  tabs.push(title)
+  icons.push(icon)
 }, { immediate: true })
 </script>
 

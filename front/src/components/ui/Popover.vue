@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, inject, provide, shallowReactive, watch, onScopeDispose } from 'vue'
 import { whenever, useElementBounding, onClickOutside } from '@vueuse/core'
-import { POPOVER_INJECTION_KEY, POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys'
+
 import { isMobileView, useScreenSize } from '~/composables/screen'
+import { POPOVER_INJECTION_KEY, POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys'
 
 const open = defineModel('open', { default: false })
-const positioning = defineProp<'horizontal' | 'vertical'>('positioning', { default: 'vertical' })
+const { positioning = 'vertical' }  = defineProps<{ positioning?:'horizontal' | 'vertical' }>()
 
 // Template refs
 const popover = ref()
@@ -36,7 +37,7 @@ whenever(open, update, { immediate: true })
 
 const { width: screenWidth, height: screenHeight } = useScreenSize()
 const position = computed(() => {
-  if (positioning.value === 'vertical' || isMobile.value) {
+  if (positioning === 'vertical' || isMobile.value) {
     let offsetTop = top.value + height.value
     if (offsetTop + popoverHeight.value > screenHeight.value) {
       offsetTop -= popoverHeight.value + height.value
@@ -131,5 +132,5 @@ watch(open, (isOpen) => {
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './popover.scss'
 </style>

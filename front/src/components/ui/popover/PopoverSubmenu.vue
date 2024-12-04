@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import FwPopover from '../Popover.vue'
 import { inject, ref, watchEffect } from 'vue'
 import { POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys';
+
+import Popover from '../Popover.vue'
+import PopoverItem from './PopoverItem.vue'
 
 const context = inject(POPOVER_CONTEXT_INJECTION_KEY, {
   items: ref(0),
@@ -16,11 +18,11 @@ watchEffect(() => {
 </script>
 
 <template>
-  <fw-popover v-model:open="open" positioning="horizontal">
-    <fw-popover-item
+  <Popover v-model:open="open" positioning="horizontal">
+    <PopoverItem
       @click="open = !open"
       @internal:id="id = $event"
-      :vui-parent-popover-context="context"
+      :parent-popover-context="context"
       class="submenu"
     >
       <slot />
@@ -30,10 +32,10 @@ watchEffect(() => {
           <i class="bi bi-chevron-right" />
         </slot>
       </template>
-    </fw-popover-item>
+    </PopoverItem>
 
     <template #items>
       <slot name="items" />
     </template>
-  </fw-popover>
+  </Popover>
 </template>

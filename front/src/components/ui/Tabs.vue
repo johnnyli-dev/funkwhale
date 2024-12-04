@@ -41,5 +41,5 @@ watch(() => tabs.length, (to, from) => {
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './tabs.scss'
 </style>

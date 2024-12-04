@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import Loader from '~/components/ui/Loader.vue'
+</script>
+
 <style>
 .docs-loader-container div[style^=width] {
   border: 1px solid #666;
@@ -23,7 +27,7 @@ Loaders visually indicate when an operation is loading. This makes it visually c
 
 <div class="docs-loader-container">
   <div style="width: 50%">
-    <fw-loader />
+    <Loader />
   </div>
 </div>
 
@@ -34,7 +38,7 @@ By default the `<fw-loader />` component creates a container that takes up 100%
 ```vue-html
 <div style="position: relative">
   <div style="width: 50%">
-    <fw-loader :container="false" />
+    <Loader :container="false" />
   </div>
 </div>
 ```
@@ -42,7 +46,7 @@ By default the `<fw-loader />` component creates a container that takes up 100%
 <div class="docs-loader-container">
   <div style="position: relative">
     <div style="width: 50%">
-      <fw-loader :container="false" />
+      <Loader :container="false" />
     </div>
   </div>
 </div>

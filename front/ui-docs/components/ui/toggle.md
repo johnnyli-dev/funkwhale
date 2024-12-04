@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Toggle from '~/components/ui/Toggle.vue'
+
 import { ref } from 'vue'
 
 const toggle = ref(false)
@@ -19,20 +21,20 @@ Toggles are basic form inputs that visually represent a boolean value. Toggles c
 Link your toggle to an input using the `v-model` directive.
 
 ```vue-html
-<fw-toggle v-model="toggle" />
+<Toggle v-model="toggle" />
 ```
 
-<fw-toggle v-model="toggle" />
+<Toggle v-model="toggle" />
 
 ## Big toggle
 
 Pass a `big` prop to create a larger toggle.
 
 ```vue-html{2}
-<fw-toggle
+<Toggle
    big
    v-model="toggle"
 />
 ```
 
-<fw-toggle big v-model="toggle2" />
+<Toggle big v-model="toggle2" />

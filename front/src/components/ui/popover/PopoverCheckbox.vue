@@ -1,9 +1,11 @@
 <script setup lang="ts">
-const value = defineModel<boolean>('modelValue', { required: true })
+import PopoverItem from './PopoverItem.vue';
+
+const value = defineModel<boolean>()
 </script>
 
 <template>
-  <fw-popover-item
+  <PopoverItem
     @click="value = !value"
     class="checkbox"
   >
@@ -13,5 +15,5 @@ const value = defineModel<boolean>('modelValue', { required: true })
     <template #after>
       <slot name="after" />
     </template>
-  </fw-popover-item>
+  </PopoverItem>
 </template>

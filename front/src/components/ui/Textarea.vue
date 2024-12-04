@@ -1,22 +1,16 @@
 <script setup lang="ts">
-import { useTextareaAutosize, computedWithControl, useManualRefHistory, watchDebounced } from '@vueuse/core'
-import { FwButton } from '~/components'
 import { nextTick, computed, ref, type ComputedRef } from 'vue'
+import { useTextareaAutosize, computedWithControl, useManualRefHistory, watchDebounced } from '@vueuse/core'
 
-const max = defineProp<number>('max', {
-  default: Infinity
-})
+import Button from './Button.vue'
+import Markdown from './Markdown.vue'
 
-const placeholder = defineProp<string>('placeholder', {
-  default: ''
-})
+const { max=Infinity, placeholder='' } = defineProps<{ max?:number,placeholder?:string }>()
 
-const { modelValue: value } = defineModels<{
-  modelValue: string
-}>()
+const model = defineModel<string>({ default: '' })
 
-const { undo, redo, commit: commitHistory, last } = useManualRefHistory(value)
-const { textarea, triggerResize } = useTextareaAutosize({ input: value })
+const { undo, redo, commit: commitHistory, last } = useManualRefHistory(model)
+const { textarea, triggerResize } = useTextareaAutosize({ input: model })
 
 const commit = () => {
   triggerResize()
@@ -25,28 +19,28 @@ const commit = () => {
 
 const preview = ref(false)
 
-watchDebounced(value, (value) => {
+watchDebounced(model, (value) => {
   if (value !== last.value.snapshot) {
     commit()
   }
 }, { debounce: 300 })
 
 const lineNumber = computedWithControl(
-  () => [textarea.value, value.value],
+  () => [textarea.value, model],
   () => {
     const { selectionStart } = textarea.value ?? {}
-    return value.value.slice(0, selectionStart).split('\n').length - 1
+    return model.value.slice(0, selectionStart).split('\n').length - 1
   }
 )
 
 const updateLineNumber = () => setTimeout(lineNumber.trigger, 0)
 
 const currentLine = computed({
-  get: () => value.value.split('\n')[lineNumber.value],
+  get: () => model.value.split('\n')[lineNumber.value],
   set: (line) => {
-    const content = value.value.split('\n')
+    const content = model.value.split('\n')
     content[lineNumber.value] = line
-    value.value = content.join('\n')
+    model.value = content.join('\n')
   }
 })
 
@@ -54,7 +48,7 @@ const currentLine = computed({
 const splice = async (start: number, deleteCount: number, items?: string) => {
   let { selectionStart, selectionEnd } = textarea.value
 
-  const lineBeginning = value.value.slice(0, selectionStart).lastIndexOf('\n') + 1
+  const lineBeginning = model.value.slice(0, selectionStart).lastIndexOf('\n') + 1
   let lineStart = selectionStart - lineBeginning
   let lineEnd = selectionEnd - lineBeginning
 
@@ -154,7 +148,7 @@ newlineOperation(/^\* /, (line) => splice(line.length, 0, `\n* `))
 // Inline operations
 const inlineOperation = (chars: string) => async () => {
   const { selectionStart, selectionEnd } = textarea.value
-  const lineBeginning = value.value.slice(0, selectionStart).lastIndexOf('\n') + 1
+  const lineBeginning = model.value.slice(0, selectionStart).lastIndexOf('\n') + 1
   await splice(selectionStart - lineBeginning, 0, chars)
   await splice(selectionEnd - lineBeginning + chars.length, 0, chars)
 
@@ -171,7 +165,7 @@ const strikethrough = inlineOperation('~~')
 
 const link = async () => {
   const { selectionStart, selectionEnd } = textarea.value
-  const lineBeginning = value.value.slice(0, selectionStart).lastIndexOf('\n') + 1
+  const lineBeginning = model.value.slice(0, selectionStart).lastIndexOf('\n') + 1
   await splice(selectionStart - lineBeginning, 0, '[')
   await splice(selectionEnd - lineBeginning + 1, 0, '](url)')
   textarea.value.setSelectionRange(selectionEnd + 3, selectionEnd + 6)
@@ -184,39 +178,39 @@ const focus = () => textarea.value.focus()
 
 <template>
   <div :class="{ 'has-preview': preview }" class="funkwhale textarea" @mousedown.prevent="focus" @mouseup.prevent="focus">
-    <fw-markdown :md="value" class="preview" />
+    <Markdown :md="model" class="preview" />
     <textarea ref="textarea" @click="updateLineNumber" @mousedown.stop @mouseup.stop @keydown.left="updateLineNumber"
       @keydown.right="updateLineNumber" @keydown.up="updateLineNumber" @keydown.down="updateLineNumber"
       @keydown.enter="newline" @keydown.ctrl.shift.z.exact.prevent="redo" @keydown.ctrl.z.exact.prevent="undo"
       @keydown.ctrl.b.exact.prevent="bold" @keydown.ctrl.i.exact.prevent="italics"
       @keydown.ctrl.shift.x.exact.prevent="strikethrough" @keydown.ctrl.k.exact.prevent="link" :maxlength="max"
-      :placeholder="placeholder" v-model="value" id="textarea_id" />
+      :placeholder="placeholder" v-model="model" id="textarea_id" />
     <div class="textarea-buttons">
-      <fw-button @click="preview = !preview" icon="bi-eye" color="secondary" :is-active="preview" />
+      <Button @click="preview = !preview" icon="bi-eye" color="secondary" :is-active="preview" />
 
       <div class="separator" />
 
-      <fw-button @click="heading1" icon="bi-type-h1" color="secondary" :is-active="isHeading1" :disabled="preview" />
-      <fw-button @click="heading2" icon="bi-type-h2" color="secondary" :is-active="isHeading2" :disabled="preview" />
-      <fw-button @click="paragraph" icon="bi-paragraph" color="secondary" :is-active="isParagraph" :disabled="preview" />
-      <fw-button @click="quote" icon="bi-quote" color="secondary" :is-active="isQuote" :disabled="preview" />
-      <fw-button @click="orderedList" icon="bi-list-ol" color="secondary" :is-active="isOrderedList"
+      <Button @click="heading1" icon="bi-type-h1" color="secondary" :is-active="isHeading1" :disabled="preview" />
+      <Button @click="heading2" icon="bi-type-h2" color="secondary" :is-active="isHeading2" :disabled="preview" />
+      <Button @click="paragraph" icon="bi-paragraph" color="secondary" :is-active="isParagraph" :disabled="preview" />
+      <Button @click="quote" icon="bi-quote" color="secondary" :is-active="isQuote" :disabled="preview" />
+      <Button @click="orderedList" icon="bi-list-ol" color="secondary" :is-active="isOrderedList"
         :disabled="preview" />
-      <fw-button @click="unorderedList" icon="bi-list-ul" color="secondary" :is-active="isUnorderedList"
+      <Button @click="unorderedList" icon="bi-list-ul" color="secondary" :is-active="isUnorderedList"
         :disabled="preview" />
 
       <div class="separator" />
 
-      <fw-button @click="bold" icon="bi-type-bold" color="secondary" :disabled="preview" />
-      <fw-button @click="italics" icon="bi-type-italic" color="secondary" :disabled="preview" />
-      <fw-button @click="strikethrough" icon="bi-type-strikethrough" color="secondary" :disabled="preview" />
-      <fw-button @click="link" icon="bi-link-45deg" color="secondary" :disabled="preview" />
+      <Button @click="bold" icon="bi-type-bold" color="secondary" :disabled="preview" />
+      <Button @click="italics" icon="bi-type-italic" color="secondary" :disabled="preview" />
+      <Button @click="strikethrough" icon="bi-type-strikethrough" color="secondary" :disabled="preview" />
+      <Button @click="link" icon="bi-link-45deg" color="secondary" :disabled="preview" />
 
-      <span v-if="max !== Infinity && typeof max === 'number'" class="letter-count">{{ max - value.length }}</span>
+      <span v-if="max !== Infinity && typeof max === 'number'" class="letter-count">{{ max - model.length }}</span>
     </div>
   </div>
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './textarea.scss';
 </style>

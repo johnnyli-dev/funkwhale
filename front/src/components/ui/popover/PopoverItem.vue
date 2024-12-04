@@ -4,8 +4,8 @@ import { POPOVER_CONTEXT_INJECTION_KEY, type PopoverContext } from '~/injection-
 
 const setId = defineEmit<[value: number]>('internal:id')
 
-const parentPopoverContext = defineProp<PopoverContext>('vuiParentPopoverContext')
-const { items, hoveredItem } = parentPopoverContext.value ?? inject(POPOVER_CONTEXT_INJECTION_KEY, {
+const { parentPopoverContext } = defineProps<{ parentPopoverContext?: PopoverContext }>()
+const { items, hoveredItem } = parentPopoverContext ?? inject(POPOVER_CONTEXT_INJECTION_KEY, {
   items: ref(0),
   hoveredItem: ref(-2)
 })

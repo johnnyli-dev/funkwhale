@@ -1,3 +1,8 @@
+<script setup>
+import Alert from "~/components/ui/Alert.vue"
+import Button from "~/components/ui/Button.vue"
+</script>
+
 # Alert
 
 | Prop    | Data type                                          | Required? | Default     | Description                      |
@@ -21,78 +26,78 @@ Funkwhale alerts support a range of pastel colors for visual appeal.
 ### Blue
 
 ```vue-html
-<fw-alert color="blue">
+<Alert color="blue">
   Blue alert
-</fw-alert>
+</Alert>
 ```
 
-<fw-alert color="blue">
+<Alert color="blue">
   Blue alert
-</fw-alert>
+</Alert>
 
 ### Red
 
 ```vue-html
-<fw-alert color="red">
+<Alert color="red">
   Red alert
-</fw-alert>
+</Alert>
 ```
 
-<fw-alert color="red">
+<Alert color="red">
   Red alert
-</fw-alert>
+</Alert>
 
 ### Purple
 
 ```vue-html
-<fw-alert color="purple">
+<Alert color="purple">
   Purple alert
-</fw-alert>
+</Alert>
 ```
 
-<fw-alert color="purple">
+<Alert color="purple">
   Purple alert
-</fw-alert>
+</Alert>
 
 ### Green
 
 ```vue-html
-<fw-alert color="green">
+<Alert color="green">
   Green alert
-</fw-alert>
+</Alert>
 ```
 
-<fw-alert color="green">
+<Alert color="green">
   Green alert
-</fw-alert>
+</Alert>
 
 ### Yellow
 
 ```vue-html
-<fw-alert color="yellow">
+<Alert color="yellow">
   Yellow alert
-</fw-alert>
+</Alert>
 ```
 
-<fw-alert color="yellow">
+<Alert color="yellow">
   Yellow alert
-</fw-alert>
+</Alert>
 
 ## Alert actions
 
 ```vue-html{2-4}
-<fw-alert>
+<Alert>
   Awesome artist
 
   <template #actions>
-    <fw-button>Got it</fw-button>
+    <Button>Got it</Button>
   </template>
-</fw-alert>
+</Alert>
 ```
 
-<fw-alert>
+<Alert>
   Awesome artist
   <template #actions>
-    <fw-button>Got it</fw-button>
+    <Button>Got it</Button>
   </template>
-</fw-alert>
+</Alert>

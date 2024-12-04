@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Textarea from '~/components/ui/Textarea.vue'
 import { ref } from 'vue'
 
 const text1 = ref('# Funk\nwhale')
@@ -25,13 +26,13 @@ Funkwhale supports Markdown syntax in textarea blocks.
 Create a textarea and attach its input to a value using a `v-model` directive.
 
 ```vue-html{2}
-<fw-textarea
+<Textarea
   v-model="text"
 />
 ```
 
 <ClientOnly>
-  <fw-textarea v-model="text1" />
+  <Textarea v-model="text1" />
 </ClientOnly>
 
 ## Textarea max length
@@ -39,14 +40,14 @@ Create a textarea and attach its input to a value using a `v-model` directive.
 You can set the maximum length (in characters) that a user can enter in a textarea by passing a `max` prop.
 
 ```vue-html{3}
-<fw-textarea
+<Textarea
   v-model="text"
   :max="20"
 />
 ```
 
 <ClientOnly>
-  <fw-textarea v-model="text2" :max="20" />
+  <Textarea v-model="text2" :max="20" />
 </ClientOnly>
 
 ## Textarea placeholder
@@ -54,12 +55,12 @@ You can set the maximum length (in characters) that a user can enter in a textar
 Add a placeholder to a textarea to guide users on what they should enter by passing a `placeholder` prop.
 
 ```vue-html{3}
-<fw-textarea
+<Textarea
   v-model="text"
   placeholder="Describe this track here…"
 />
 ```
 
 <ClientOnly>
-  <fw-textarea v-model="text3" placeholder="Describe this track here…" />
+  <Textarea v-model="text3" placeholder="Describe this track here…" />
 </ClientOnly>

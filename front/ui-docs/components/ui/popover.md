@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import Button from "~/components/ui/Button.vue"
+import OptionsButton from "~/components/ui/button/Options.vue"
+import Pill from "~/components/ui/Pill.vue"
+import Popover from "~/components/ui/Popover.vue"
+import PopoverCheckbox from "~/components/ui/popover/PopoverCheckbox.vue"
+import PopoverItem from "~/components/ui/popover/PopoverItem.vue"
+import PopoverRadio from "~/components/ui/popover/PopoverRadio.vue"
+import PopoverSubmenu from "~/components/ui/popover/PopoverSubmenu.vue"
+
 // String values
 
 const privacyChoices = ['public', 'private', 'pod']
@@ -32,7 +41,7 @@ const fullMenu= ref(false)
 
 # Popover
 
-Popovers (`fw-popover`) are visually hidden menus of items activated by a simple button. Use popovers to create complex menus in a visually appealing way.
+Popovers (`Popover`) are visually hidden menus of items activated by a simple button. Use popovers to create complex menus in a visually appealing way.
 
 | Prop   | Data type | Required? | Description                                                |
 | ------ | --------- | --------- | ---------------------------------------------------------- |
@@ -40,7 +49,7 @@ Popovers (`fw-popover`) are visually hidden menus of items activated by a simple
 
 ## Options button
 
-The options button (`fw-options-button`) is a stylized button you can use to hide and show your popover. Use [Vue event handling](https://vuejs.org/guide/essentials/event-handling.html) to map the button to a boolean value.
+The options button (`OptionsButton`) is a stylized button you can use to hide and show your popover. Use [Vue event handling](https://vuejs.org/guide/essentials/event-handling.html) to map the button to a boolean value.
 
 ```vue{7}
 <script setup lang="ts">
@@ -48,15 +57,15 @@ The options button (`fw-options-button`) is a stylized button you can use to hid
 </script>
 
 <template>
-  <fw-popover v-model:open="open">
-    <fw-options-button @click="open = !open" />
-  </fw-popover>
+  <Popover v-model:open="open">
+    <OptionsButton @click="open = !open" />
+  </Popover>
 </template>
 ```
 
-<fw-popover v-model:open="emptyMenu">
-  <fw-options-button @click="emptyMenu = !emptyMenu" />
-</fw-popover>
+<Popover v-model:open="emptyMenu">
+  <OptionsButton @click="emptyMenu = !emptyMenu" />
+</Popover>
 
 You can also use the `toggleOpen` prop in the `<template #default`> tag if you prefer not to use refs to control the menu's visibility.
 
@@ -67,41 +76,41 @@ const bcPrivacy = ref('pod')
 </script>
 
 <template>
-  <fw-popover>
+  <Popover>
     <template #default="{ toggleOpen }">
-      <fw-pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
+      <Pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
         {{ bcPrivacy }}
-      </fw-pill>
+      </Pill>
     </template>
     <template #items>
-      <fw-popover-radio v-model="bcPrivacy" :choices="privacyChoices"/>
+      <PopoverRadio v-model="bcPrivacy" :choices="privacyChoices"/>
     </template>
-  </fw-popover>
+  </Popover>
 </template>
 ```
 
-<fw-popover>
+<Popover>
   <template #default="{ toggleOpen }">
-    <fw-pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
+    <Pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
       {{ bcPrivacy }}
-    </fw-pill>
+    </Pill>
   </template>
   <template #items>
-    <fw-popover-radio v-model="bcPrivacy" :choices="privacyChoices"/>
+    <PopoverRadio v-model="bcPrivacy" :choices="privacyChoices"/>
   </template>
-</fw-popover>
+</Popover>
 
 ## Items
 
 Popovers contain a list of menu items. Items can contain different information based on their type.
 
 ::: info
-Lists of items must be nested inside a `<template #items>` tag directly under the `<fw-popover>` tag.
+Lists of items must be nested inside a `<template #items>` tag directly under the `<Popover>` tag.
 :::
 
 ### Popover item
 
-The popover item (`fw-popover-item`) is a simple button that uses [Vue event handling](https://vuejs.org/guide/essentials/event-handling.html). Each item contains a [slot](https://vuejs.org/guide/components/slots.html) which you can use to add a menu label and icon.
+The popover item (`PopoverItem`) is a simple button that uses [Vue event handling](https://vuejs.org/guide/essentials/event-handling.html). Each item contains a [slot](https://vuejs.org/guide/components/slots.html) which you can use to add a menu label and icon.
 
 ```vue{10-13}
 <script setup lang="ts">
@@ -110,31 +119,31 @@ The popover item (`fw-popover-item`) is a simple button that uses [Vue event han
 </script>
 
 <template>
-  <fw-popover v-model:open="open">
-    <fw-options-button @click="open = !open" />
+  <Popover v-model:open="open">
+    <OptionsButton @click="open = !open" />
     <template #items>
-      <fw-popover-item @click="alert('Report this object?')">
+      <PopoverItem @click="alert('Report this object?')">
         <i class="bi bi-exclamation" />
         Report
-      </fw-popover-item>
+      </PopoverItem>
     </template>
-  </fw-popover>
+  </Popover>
 </template>
 ```
 
-<fw-popover v-model:open="singleItemMenu">
-  <fw-options-button @click="singleItemMenu = !singleItemMenu" />
+<Popover v-model:open="singleItemMenu">
+  <OptionsButton @click="singleItemMenu = !singleItemMenu" />
   <template #items>
-    <fw-popover-item @click="alert('Report this object?')">
+    <PopoverItem @click="alert('Report this object?')">
       <i class="bi bi-exclamation" />
       Report
-    </fw-popover-item>
+    </PopoverItem>
   </template>
-</fw-popover>
+</Popover>
 
 ### Checkbox
 
-The checkbox (`fw-popover-checkbox`) is an item that acts as a selectable box. Use [`v-model`](https://vuejs.org/api/built-in-directives.html#v-model) to bind the checkbox to a boolean value. Each checkbox contains a [slot](https://vuejs.org/guide/components/slots.html) which you can use to add a menu label.
+The checkbox (`PopoverCheckbox`) is an item that acts as a selectable box. Use [`v-model`](https://vuejs.org/api/built-in-directives.html#v-model) to bind the checkbox to a boolean value. Each checkbox contains a [slot](https://vuejs.org/guide/components/slots.html) which you can use to add a menu label.
 
 ```vue{11-16}
 <script setup lang="ts">
@@ -144,35 +153,35 @@ const open = ref(false)
 </script>
 
 <template>
-  <fw-popover v-model:open="open">
-    <fw-options-button @click="open = !open" />
+  <Popover v-model:open="open">
+    <OptionsButton @click="open = !open" />
     <template #items>
-      <fw-popover-checkbox v-model="bc">
+      <PopoverCheckbox v-model="bc">
         Bandcamp
-      </fw-popover-checkbox>
-      <fw-popover-checkbox v-model="cc">
+      </PopoverCheckbox>
+      <PopoverCheckbox v-model="cc">
         Creative commons
-      </fw-popover-checkbox>
+      </PopoverCheckbox>
     </template>
-  </fw-popover>
+  </Popover>
 </template>
 ```
 
-<fw-popover v-model:open="checkboxMenu">
-  <fw-options-button @click="checkboxMenu = !checkboxMenu" />
+<Popover v-model:open="checkboxMenu">
+  <OptionsButton @click="checkboxMenu = !checkboxMenu" />
   <template #items>
-    <fw-popover-checkbox v-model="bc">
+    <PopoverCheckbox v-model="bc">
       Bandcamp
-    </fw-popover-checkbox>
-    <fw-popover-checkbox v-model="cc">
+    </PopoverCheckbox>
+    <PopoverCheckbox v-model="cc">
       Creative commons
-    </fw-popover-checkbox>
+    </PopoverCheckbox>
   </template>
-</fw-popover>
+</Popover>
 
 ### Radio
 
-The radio (`fw-popover-radio`) is an item that acts as a radio selector.
+The radio (`PopoverRadio`) is an item that acts as a radio selector.
 
 | Prop         | Data type       | Required? | Description                                                                                                                      |
 | ------------ | --------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -187,21 +196,21 @@ const privacy = ["public", "private", "pod"];
 </script>
 
 <template>
-  <fw-popover v-model:open="open">
-    <fw-options-button @click="open = !open" />
+  <Popover v-model:open="open">
+    <OptionsButton @click="open = !open" />
     <template #items>
-      <fw-popover-radio v-model="currentChoice" :choices="choices" />
+      <PopoverRadio v-model="currentChoice" :choices="choices" />
     </template>
-  </fw-popover>
+  </Popover>
 </template>
 ```
 
-<fw-popover v-model:open="radioMenu">
-  <fw-options-button @click="radioMenu = !radioMenu" />
+<Popover v-model:open="radioMenu">
+  <OptionsButton @click="radioMenu = !radioMenu" />
     <template #items>
-      <fw-popover-radio v-model="bcPrivacy" :choices="privacyChoices"/>
+      <PopoverRadio v-model="bcPrivacy" :choices="privacyChoices"/>
     </template>
-</fw-popover>
+</Popover>
 
 ### Separator
 
@@ -215,37 +224,37 @@ const open = ref(false)
 </script>
 
 <template>
-  <fw-popover v-model:open="open">
-    <fw-options-button @click="open = !open" />
+  <Popover v-model:open="open">
+    <OptionsButton @click="open = !open" />
     <template #items>
-      <fw-popover-checkbox v-model="bc">
+      <PopoverCheckbox v-model="bc">
         Bandcamp
-      </fw-popover-checkbox>
+      </PopoverCheckbox>
       <hr>
-      <fw-popover-checkbox v-model="cc">
+      <PopoverCheckbox v-model="cc">
         Creative commons
-      </fw-popover-checkbox>
+      </PopoverCheckbox>
     </template>
-  </fw-popover>
+  </Popover>
 </template>
 ```
 
-<fw-popover v-model:open="seperatorMenu">
-  <fw-options-button @click="seperatorMenu = !seperatorMenu" />
+<Popover v-model:open="seperatorMenu">
+  <OptionsButton @click="seperatorMenu = !seperatorMenu" />
   <template #items>
-    <fw-popover-checkbox v-model="bc">
+    <PopoverCheckbox v-model="bc">
       Bandcamp
-    </fw-popover-checkbox>
+    </PopoverCheckbox>
     <hr>
-    <fw-popover-checkbox v-model="cc">
+    <PopoverCheckbox v-model="cc">
       Creative commons
-    </fw-popover-checkbox>
+    </PopoverCheckbox>
   </template>
-</fw-popover>
+</Popover>
 
 ## Submenus
 
-To create more complex menus, you can use submenus (`fw-popover-submenu`). Submenus are menu items which contain other menu items.
+To create more complex menus, you can use submenus (`PopoverSubmenu`). Submenus are menu items which contain other menu items.
 
 ```vue{10-18}
 <script setup lang="ts">
@@ -254,37 +263,37 @@ const open = ref(false)
 </script>
 
 <template>
-  <fw-popover v-model:open="open">
-    <fw-options-button @click="open = !open" />
+  <Popover v-model:open="open">
+    <OptionsButton @click="open = !open" />
     <template #items>
-      <fw-popover-submenu>
+      <PopoverSubmenu>
         <i class="bi bi-collection" />
         Organize and share
         <template #items>
-          <fw-popover-checkbox v-model="bc">
+          <PopoverCheckbox v-model="bc">
             Bandcamp
-          </fw-popover-checkbox>
+          </PopoverCheckbox>
         </template>
-      </fw-popover-submenu>
+      </PopoverSubmenu>
     </template>
-  </fw-popover>
+  </Popover>
 </template>
 ```
 
-<fw-popover v-model:open="subMenu">
-  <fw-options-button @click="subMenu = !subMenu" />
+<Popover v-model:open="subMenu">
+  <OptionsButton @click="subMenu = !subMenu" />
   <template #items>
-    <fw-popover-submenu>
+    <PopoverSubmenu>
       <i class="bi bi-collection" />
       Organize and share
       <template #items>
-        <fw-popover-checkbox v-model="bc">
+        <PopoverCheckbox v-model="bc">
           Bandcamp
-        </fw-popover-checkbox>
+        </PopoverCheckbox>
       </template>
-    </fw-popover-submenu>
+    </PopoverSubmenu>
   </template>
-</fw-popover>
+</Popover>
 
 ## Extra items
 
@@ -299,77 +308,77 @@ const open = ref(false)
 </script>
 
 <template>
-  <fw-popover v-model:open="open">
-    <fw-options-button @click="open = !open" />
+  <Popover v-model:open="open">
+    <OptionsButton @click="open = !open" />
     <template #items>
-      <fw-popover-submenu>
+      <PopoverSubmenu>
         <i class="bi bi-collection" />
         Organize and share
         <template #items>
-          <fw-popover-checkbox v-model="bc">
+          <PopoverCheckbox v-model="bc">
             Bandcamp
             <template #after>
-              <fw-popover>
+              <Popover>
                 <template #default="{ toggleOpen }">
-                  <fw-pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
+                  <Pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
                     {{ bcPrivacy }}
-                  </fw-pill>
+                  </Pill>
                 </template>
                 <template #items>
-                  <fw-popover-radio v-model="bcPrivacy" :choices="privacyChoices"/>
+                  <PopoverRadio v-model="bcPrivacy" :choices="privacyChoices"/>
                 </template>
-              </fw-popover>
+              </Popover>
             </template>
-          </fw-popover-checkbox>
+          </PopoverCheckbox>
           <hr>
-          <fw-popover-checkbox v-model="share">
+          <PopoverCheckbox v-model="share">
             Share by link
             <template #after>
-              <fw-button @click.stop="alert('Link copied to clipboard')" color="secondary" round icon="bi-link" />
-              <fw-button @click.stop="alert('Here is your code')" color="secondary" round icon="bi-code" />
+              <Button @click.stop="alert('Link copied to clipboard')" color="secondary" round icon="bi-link" />
+              <Button @click.stop="alert('Here is your code')" color="secondary" round icon="bi-code" />
             </template>
-          </fw-popover-checkbox>
+          </PopoverCheckbox>
         </template>
-      </fw-popover-submenu>
+      </PopoverSubmenu>
     </template>
-  </fw-popover>
+  </Popover>
 </template>
 ```
 
-<fw-popover v-model:open="extraItemsMenu">
-  <fw-options-button @click="extraItemsMenu = !extraItemsMenu" />
+<Popover v-model:open="extraItemsMenu">
+  <OptionsButton @click="extraItemsMenu = !extraItemsMenu" />
   <template #items>
-    <fw-popover-submenu>
+    <PopoverSubmenu>
       <i class="bi bi-collection" />
       Organize and share
       <template #items>
-        <fw-popover-checkbox v-model="bc">
+        <PopoverCheckbox v-model="bc">
           Bandcamp
           <template #after>
-            <fw-popover>
+            <Popover>
               <template #default="{ toggleOpen }">
-                <fw-pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
+                <Pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
                   {{ bcPrivacy }}
-                </fw-pill>
+                </Pill>
               </template>
               <template #items>
-                <fw-popover-radio v-model="bcPrivacy" :choices="privacyChoices"/>
+                <PopoverRadio v-model="bcPrivacy" :choices="privacyChoices"/>
               </template>
-            </fw-popover>
+            </Popover>
           </template>
-        </fw-popover-checkbox>
+        </PopoverCheckbox>
         <hr>
-        <fw-popover-checkbox v-model="share">
+        <PopoverCheckbox v-model="share">
           Share by link
           <template #after>
-            <fw-button @click.stop="alert('Link copied to clipboard')" secondary round icon="bi-link" />
-            <fw-button @click.stop="alert('Here is your code')" secondary round icon="bi-code" />
+            <Button @click.stop="alert('Link copied to clipboard')" secondary round icon="bi-link" />
+            <Button @click.stop="alert('Here is your code')" secondary round icon="bi-code" />
           </template>
-        </fw-popover-checkbox>
+        </PopoverCheckbox>
       </template>
-    </fw-popover-submenu>
+    </PopoverSubmenu>
   </template>
-</fw-popover>
+</Popover>
 
 ## Menu
 
@@ -387,202 +396,196 @@ const privacyChoices = ["private", "pod", "public"];
 </script>
 
 <template>
-  <fw-popover v-model:open="open">
-    <fw-options-button @click="open = !open" />
+  <Popover v-model:open="open">
+    <OptionsButton @click="open = !open" />
     <template #items>
-      <fw-popover-item>
+      <PopoverItem>
         <i class="bi bi-arrow-up-right" />
         Play next
-      </fw-popover-item>
-      <fw-popover-item>
+      </PopoverItem>
+      <PopoverItem>
         <i class="bi bi-arrow-down-right" />
         Append to queue
-      </fw-popover-item>
-      <fw-popover-submenu>
+      </PopoverItem>
+      <PopoverSubmenu>
         <i class="bi bi-music-note-list" />
         Add to playlist
         <template #items>
-          <fw-popover-item>
+          <PopoverItem>
             <i class="bi bi-music-note-list" />
             Sample playlist
-          </fw-popover-item>
+          </PopoverItem>
           <hr />
-          <fw-popover-item>
+          <PopoverItem>
             <i class="bi bi-plus-lg" />
             New playlist
-          </fw-popover-item>
+          </PopoverItem>
         </template>
-      </fw-popover-submenu>
+      </PopoverSubmenu>
       <hr />
-      <fw-popover-item>
+      <PopoverItem>
         <i class="bi bi-heart" />
         Add to favorites
-      </fw-popover-item>
-      <fw-popover-submenu>
+      </PopoverItem>
+      <PopoverSubmenu>
         <i class="bi bi-collection" />
         Organize and share
         <template #items>
-          <fw-popover-checkbox v-model="bc">
+          <PopoverCheckbox v-model="bc">
             Bandcamp
             <template #after>
-              <fw-popover>
+              <Popover>
                 <template #default="{ toggleOpen }">
-                  <fw-pill
+                  <Pill
                     @click.stop="toggleOpen"
                     :blue="bcPrivacy === 'pod'"
                     :red="bcPrivacy === 'public'"
                   >
                     {{ bcPrivacy }}
-                  </fw-pill>
+                  </Pill>
                 </template>
                 <template #items>
-                  <fw-popover-radio
-                    v-model="bcPrivacy"
-                    :choices="privacyChoices"
-                  />
+                  <PopoverRadio v-model="bcPrivacy" :choices="privacyChoices" />
                 </template>
-              </fw-popover>
+              </Popover>
             </template>
-          </fw-popover-checkbox>
-          <fw-popover-checkbox v-model="cc">
+          </PopoverCheckbox>
+          <PopoverCheckbox v-model="cc">
             Creative Commons
             <template #after>
-              <fw-popover>
+              <Popover>
                 <template #default="{ toggleOpen }">
-                  <fw-pill
+                  <Pill
                     @click.stop="toggleOpen"
                     :blue="ccPrivacy === 'pod'"
                     :red="ccPrivacy === 'public'"
                   >
                     {{ ccPrivacy }}
-                  </fw-pill>
+                  </Pill>
                 </template>
                 <template #items>
-                  <fw-popover-radio
-                    v-model="ccPrivacy"
-                    :choices="privacyChoices"
-                  />
+                  <PopoverRadio v-model="ccPrivacy" :choices="privacyChoices" />
                 </template>
-              </fw-popover>
+              </Popover>
             </template>
-          </fw-popover-checkbox>
+          </PopoverCheckbox>
           <hr />
-          <fw-popover-item>
+          <PopoverItem>
             <i class="bi bi-plus-lg" />
             New library
-          </fw-popover-item>
+          </PopoverItem>
           <hr />
-          <fw-popover-checkbox v-model="share">
+          <PopoverCheckbox v-model="share">
             Share by link
             <template #after>
-              <fw-button @click.stop color="secondary" round icon="bi-link" />
-              <fw-button @click.stop color="secondary" round icon="bi-code" />
+              <Button @click.stop color="secondary" round icon="bi-link" />
+              <Button @click.stop color="secondary" round icon="bi-code" />
             </template>
-          </fw-popover-checkbox>
+          </PopoverCheckbox>
         </template>
-      </fw-popover-submenu>
-      <fw-popover-item>
+      </PopoverSubmenu>
+      <PopoverItem>
         <i class="bi bi-cloud-download" />
         Download
-      </fw-popover-item>
+      </PopoverItem>
       <hr />
-      <fw-popover-item>
+      <PopoverItem>
         <i class="bi bi-exclamation" />
         Report
-      </fw-popover-item>
+      </PopoverItem>
     </template>
-  </fw-popover>
+  </Popover>
 </template>
 ```
 
-<fw-popover v-model:open="fullMenu">
-  <fw-options-button @click="fullMenu = !fullMenu" />
+<Popover v-model:open="fullMenu">
+  <OptionsButton @click="fullMenu = !fullMenu" />
   <template #items>
-    <fw-popover-item>
+    <PopoverItem>
       <i class="bi bi-arrow-up-right" />
       Play next
-    </fw-popover-item>
-    <fw-popover-item>
+    </PopoverItem>
+    <PopoverItem>
       <i class="bi bi-arrow-down-right" />
       Append to queue
-    </fw-popover-item>
-    <fw-popover-submenu>
+    </PopoverItem>
+    <PopoverSubmenu>
       <i class="bi bi-music-note-list" />
       Add to playlist
       <template #items>
-        <fw-popover-item>
+        <PopoverItem>
           <i class="bi bi-music-note-list" />
           Sample playlist
-        </fw-popover-item>
+        </PopoverItem>
         <hr>
-        <fw-popover-item>
+        <PopoverItem>
           <i class="bi bi-plus-lg" />
           New playlist
-        </fw-popover-item>
+        </PopoverItem>
       </template>
-    </fw-popover-submenu>
+    </PopoverSubmenu>
     <hr>
-    <fw-popover-item>
+    <PopoverItem>
       <i class="bi bi-heart" />
       Add to favorites
-    </fw-popover-item>
-    <fw-popover-submenu>
+    </PopoverItem>
+    <PopoverSubmenu>
       <i class="bi bi-collection" />
       Organize and share
       <template #items>
-        <fw-popover-checkbox v-model="bc">
+        <PopoverCheckbox v-model="bc">
           Bandcamp
           <template #after>
-            <fw-popover>
+            <Popover>
               <template #default="{ toggleOpen }">
-                <fw-pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
+                <Pill @click.stop="toggleOpen" :blue="bcPrivacy === 'pod'" :red="bcPrivacy === 'public'">
                   {{ bcPrivacy }}
-                </fw-pill>
+                </Pill>
               </template>
               <template #items>
-                <fw-popover-radio v-model="bcPrivacy" :choices="privacyChoices"/>
+                <PopoverRadio v-model="bcPrivacy" :choices="privacyChoices"/>
               </template>
-            </fw-popover>
+            </Popover>
           </template>
-        </fw-popover-checkbox>
-        <fw-popover-checkbox v-model="cc">
+        </PopoverCheckbox>
+        <PopoverCheckbox v-model="cc">
           Creative Commons
           <template #after>
-            <fw-popover>
+            <Popover>
               <template #default="{ toggleOpen }">
-                <fw-pill @click.stop="toggleOpen" :blue="ccPrivacy === 'pod'" :red="ccPrivacy === 'public'">
+                <Pill @click.stop="toggleOpen" :blue="ccPrivacy === 'pod'" :red="ccPrivacy === 'public'">
                   {{ ccPrivacy }}
-                </fw-pill>
+                </Pill>
               </template>
               <template #items>
-                <fw-popover-radio v-model="ccPrivacy" :choices="privacyChoices"/>
+                <PopoverRadio v-model="ccPrivacy" :choices="privacyChoices"/>
               </template>
-            </fw-popover>
+            </Popover>
           </template>
-        </fw-popover-checkbox>
+        </PopoverCheckbox>
         <hr>
-        <fw-popover-item>
+        <PopoverItem>
           <i class="bi bi-plus-lg" />
           New library
-        </fw-popover-item>
+        </PopoverItem>
         <hr>
-        <fw-popover-checkbox v-model="share">
+        <PopoverCheckbox v-model="share">
           Share by link
           <template #after>
-            <fw-button @click.stop color="secondary" round icon="bi-link" />
-            <fw-button @click.stop color="secondary" round icon="bi-code" />
+            <Button @click.stop color="secondary" round icon="bi-link" />
+            <Button @click.stop color="secondary" round icon="bi-code" />
           </template>
-        </fw-popover-checkbox>
+        </PopoverCheckbox>
       </template>
-    </fw-popover-submenu>
-    <fw-popover-item>
+    </PopoverSubmenu>
+    <PopoverItem>
       <i class="bi bi-cloud-download" />
       Download
-    </fw-popover-item>
+    </PopoverItem>
     <hr>
-    <fw-popover-item>
+    <PopoverItem>
       <i class="bi bi-exclamation" />
       Report
-    </fw-popover-item>
+    </PopoverItem>
   </template>
-</fw-popover>
+</Popover>

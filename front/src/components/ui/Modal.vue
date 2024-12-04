@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const title = defineProp<string>('title', { required: true })
+import Button from '~/components/ui/Button.vue'
+
+const { title } = defineProps<{ title:string }>()
 const open = defineModel<boolean>({ required: true })
 </script>
 
@@ -10,7 +12,7 @@ const open = defineModel<boolean>({ required: true })
         <div @click.stop class="funkwhale modal" :class="$slots.alert && 'has-alert'" >
           <h2>
             {{ title }}
-            <FwButton icon="bi-x-lg" color="secondary" variant="ghost" @click="open = false" />
+            <Button icon="bi-x-lg" color="secondary" variant="ghost" @click="open = false" />
           </h2>
 
           <div class="modal-content">
@@ -34,5 +36,5 @@ const open = defineModel<boolean>({ required: true })
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './modal.scss'
 </style>

@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import Layout from '../src/components/ui/Layout.vue'
+import Card from '../src/components/ui/Card.vue'
 
 // import { RouterLink, RouterView } from "vue-router";
 
 // import { createWebHistory, createRouter } from 'vue-router'
 
-// import HomeView from './components/layout.md'
-// import AboutView from './components/card.md'
+// import HomeView from './components/ui/layout.md'
+// import AboutView from './components/ui/card.md'
 
 // const routes = [
 //   { path: '/', component: HomeView },
@@ -43,9 +44,9 @@ in [Vue.js](https://vuejs.org) and [Sass](https://sass-lang.com).
 <Layout stack>
 
   <a href="https://design.funkwhale.audio" style="text-decoration: none">
-    <fw-card title="Looking for the designs?">
+    <Card title="Looking for the designs?">
       Check out the design system on our Penpot.
-    </fw-card>
+    </Card>
   </a>
 
 ::: warning Deprecation of Activity, AlbumCard

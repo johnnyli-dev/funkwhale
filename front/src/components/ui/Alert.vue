@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { useColorOrPastel } from '~/composables/colors'
-import type { PastelProps } from '~/types/common-props'
+import { useColorOrPastel, type PastelProps } from '~/composables/colors'
 
 const props = defineProps<PastelProps>()
 const color = useColorOrPastel(() => props.color, 'blue')
@@ -20,5 +19,5 @@ const color = useColorOrPastel(() => props.color, 'blue')
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './alert.scss'
 </style>

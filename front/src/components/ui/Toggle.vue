@@ -5,9 +5,7 @@ interface Props {
 
 defineProps<Props>()
 
-const { modelValue: enabled } = defineModels<{
-  modelValue: boolean
-}>()
+const enabled = defineModel<boolean>()
 </script>
 
 <template>
@@ -20,5 +18,5 @@ const { modelValue: enabled } = defineModels<{
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@import './toggle.scss'
 </style>
