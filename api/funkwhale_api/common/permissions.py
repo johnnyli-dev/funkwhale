@@ -69,13 +69,21 @@ class PrivacyLevelPermission(BasePermission):
         if (
             not hasattr(obj, "user")
             and hasattr(obj, "actor")
-            and not obj.actor.is_local()
+            and not obj.actor.is_local
         ):
             # it's a remote actor object. It should be public.
             # But we could trigger an update of the remote actor data
             # to avoid leaking data (#2326)
             return True
-        if obj.user.privacy_level == "everyone":
+
+        privacy_level = (
+            obj.actor.user.privacy_level
+            if hasattr(obj, "actor")
+            else obj.user.privacy_level
+        )
+        obj_actor = obj.actor if hasattr(obj, "actor") else obj.user.actor
+
+        if privacy_level == "everyone":
             return True
 
         # user is anonymous
@@ -86,19 +94,19 @@ class PrivacyLevelPermission(BasePermission):
         else:
             return False
 
-        if obj.user.privacy_level == "instance":
+        if privacy_level == "instance":
             # user is local
             if request.user and hasattr(request.user, "actor"):
                 return True
-            elif hasattr(request, "actor") and request.actor.is_local:
+            elif hasattr(request, "actor") and request.actor and request.actor.is_local:
                 return True
             else:
                 return False
 
-        elif obj.user.privacy_level == "me" and obj.user.actor == request_actor:
+        elif privacy_level == "me" and obj_actor == request_actor:
             return True
 
-        elif obj.user.privacy_level == "followers" and (
+        elif privacy_level == "followers" and (
             request_actor in obj.user.actor.get_approved_followers()
         ):
             return True

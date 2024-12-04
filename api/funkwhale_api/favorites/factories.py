@@ -25,4 +25,4 @@ class TrackFavorite(NoUpdateOnCreate, factory.django.DjangoModelFactory):
             0
         ]
         self.fid = f"https://{domain}/federation/music/favorite/{self.uuid}"
-        self.save(update_fields=["domain", "fid"])
+        self.save(update_fields=["fid"])
