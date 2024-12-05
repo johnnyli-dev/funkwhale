@@ -1,0 +1,25 @@
+@charset "utf-8";
+@import "base/index";
+@import "font";
+@import "colors";
+
+html, body {
+  font-family: $font-main;
+  font-size: 16px !important;
+  // background-color: var(--fw-bg-color);
+}
+
+.has-background-light {
+  background-color: var(--fw-gray-100);
+}
+
+* {
+  --fw-translate-x: 0;
+  --fw-translate-y: 0;
+  --fw-scale: 1;
+}
+
+.funkwhale,
+:root {
+  --fw-border-radius: 8px;
+}
