@@ -14,22 +14,25 @@ Users will be able to click on a "Download playlist" or "Rebuild playlist" butto
 
 #### Backend
 
-GET from the /api/v2/playlists/{guid} endpoint and receive either:
+GET from the `/api/v2/playlists/{guid}` endpoint and receive either:
 
-- application/json: a summary of the playlist
-- application/octet-stream: the full exported XSPF file
-  PATCH the /api/v2/playlists/{guid} endpoint using either:
-- application/json: updated fields for the playlist metadata
-- application/octet-stream: an updated XSPF file containing updated information about the playlist7
+- `application/json`: a summary of the playlist
+- `application/octet-stream`: the full exported XSPF file
 
-Additional endpoints for scripts and frontend :
-POST to the /api/v2/playlists endpoint and post either:
+PATCH the `/api/v2/playlists/{guid}` endpoint using either:
 
-- application/json: a small amount of metadata about the created playlist
-- application/octet-stream: an XSPF file containing the playlist data
+- `application/json`: updated fields for the playlist metadata
+- `application/octet-stream`: an updated XSPF file containing updated information about the playlist7
 
-GET from the /api/v2/playlists/{guid}/artists endpoint and receive either:
+POST to the `/api/v2/playlists` endpoint and post either:
 
-- application/json: a list a artist present in the playlist
-  GET from the /api/v2/playlists/{guid}/albums endpoint and receive either:
-- application/json: a list a albums present in the playlist
+- `application/json`: a small amount of metadata about the created playlist
+- `application/octet-stream`: an XSPF file containing the playlist data
+
+GET from the `/api/v2/playlists/{guid}/artists` endpoint and receive either:
+
+- `application/json`: a list a artist present in the playlist
+
+GET from the `/api/v2/playlists/{guid}/albums` endpoint and receive either:
+
+- `application/json`: a list a albums present in the playlist

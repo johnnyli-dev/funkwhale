@@ -120,7 +120,7 @@ def test_can_get_playlists_track(factories, logged_in_api_client):
 def test_can_get_playlists_releases(factories, logged_in_api_client):
     playlist = factories["playlists.Playlist"]()
     plt = factories["playlists.PlaylistTrack"](playlist=playlist)
-    url = reverse("api:v2:playlists:playlists-releases", kwargs={"pk": playlist.pk})
+    url = reverse("api:v2:playlists:playlists-albums", kwargs={"pk": playlist.pk})
     response = logged_in_api_client.get(url)
     data = json.loads(response.content)
     assert response.status_code == 200

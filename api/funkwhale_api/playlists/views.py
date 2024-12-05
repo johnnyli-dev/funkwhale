@@ -205,8 +205,7 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         releases = music_models.Album.objects.filter(pk__in=albums_pks)
-        serializer = music_serializers.AlbumSerializer(data=releases, many=True)
-        serializer.is_valid(raise_exception=True)
+        serializer = music_serializers.AlbumSerializer(releases, many=True)
         return Response(serializer.data, status=200)
 
     @extend_schema(operation_id="get_playlist_artits")
@@ -221,6 +220,5 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         artists = music_models.Artist.objects.filter(pk__in=artists_pks)
-        serializer = music_serializers.SimpleArtistSerializer(data=artists, many=True)
-        serializer.is_valid(raise_exception=True)
+        serializer = music_serializers.SimpleArtistSerializer(artists, many=True)
         return Response(serializer.data, status=200)
