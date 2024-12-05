@@ -300,7 +300,7 @@ def schedule_key_rotation(actor_id, delay):
 
 
 def activity_pass_privacy_level(context, routing):
-    TYPE_FOLLOW_USER_PRIVACY_LEVEL = ["Listening", "Like"]
+    TYPE_FOLLOW_USER_PRIVACY_LEVEL = ["Listen", "Like"]
     TYPE_IGNORE_USER_PRIVACY_LEVEL = ["Delete", "Accept", "Follow"]
     MUSIC_OBJECT_TYPE = ["Audio", "Track", "Album", "Artist"]
 
