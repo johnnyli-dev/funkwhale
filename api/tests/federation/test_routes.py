@@ -1096,7 +1096,7 @@ def test_outbox_create_listening(factories, mocker):
     )[0]
     serializer = serializers.ActivitySerializer(
         {
-            "type": "Listening",
+            "type": "Listen",
             "id": listening.fid,
             "object": {"type": "Track", "id": listening.track.fid},
         }
@@ -1133,3 +1133,6 @@ def test_inbox_create_listening(factories, mocker):
     assert history_models.Listening.objects.filter(
         track=listening.track, actor=listening.actor
     ).exists()
+
+
+# to do : test dislike

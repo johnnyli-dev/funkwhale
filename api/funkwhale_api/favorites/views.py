@@ -103,7 +103,7 @@ class TrackFavoriteViewSet(
         except (AttributeError, ValueError, models.TrackFavorite.DoesNotExist):
             return Response({}, status=400)
         routes.outbox.dispatch(
-            {"type": "Delete", "object": {"type": "Like"}},
+            {"type": "Dislike", "object": {"type": "Track"}},
             context={"favorite": favorite},
         )
         favorite.delete()
