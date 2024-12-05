@@ -24,8 +24,6 @@ import radios from './radios'
 import auth from './auth'
 import ui from './ui'
 import users from './users'
-import user from '~/router/routes/user'
-
 export interface RootState {
   moderation: ModerationState
   playlists: PlaylistsState

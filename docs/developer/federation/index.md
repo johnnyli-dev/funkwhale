@@ -1,4 +1,5 @@
 # Funkwhale federation
+
 ```{toctree}
 ---
 maxdepth: 1
