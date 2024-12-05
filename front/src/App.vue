@@ -13,6 +13,17 @@ import { useStore } from '~/store'
 import useLogger from '~/composables/useLogger'
 
 import { useLocalStorage, useStyleTag, useIntervalFn } from '@vueuse/core'
+import { generateTrackCreditStringFromQueue } from '~/utils/utils'
+
+const ChannelUploadModal = defineAsyncComponent(() => import('~/components/channels/UploadModal.vue'))
+const PlaylistModal = defineAsyncComponent(() => import('~/components/playlists/PlaylistModal.vue'))
+const FilterModal = defineAsyncComponent(() => import('~/components/moderation/FilterModal.vue'))
+const ReportModal = defineAsyncComponent(() => import('~/components/moderation/ReportModal.vue'))
+const ServiceMessages = defineAsyncComponent(() => import('~/components/ServiceMessages.vue'))
+const ShortcutsModal = defineAsyncComponent(() => import('~/components/ShortcutsModal.vue'))
+const AudioPlayer = defineAsyncComponent(() => import('~/components/audio/Player.vue'))
+const Sidebar = defineAsyncComponent(() => import('~/components/Sidebar.vue'))
+const Queue = defineAsyncComponent(() => import('~/components/Queue.vue'))
 
 const logger = useLogger()
 logger.debug('App setup()')
@@ -26,7 +37,7 @@ const getTrackInformationText = (track: QueueTrack | undefined) => {
     return null
   }
 
-  return `♫ ${track.title} – ${track.artistCredit} ♫`
+  return `♫ ${track.title} – ${generateTrackCreditStringFromQueue(track)} ♫`
 }
 
 // Update title
