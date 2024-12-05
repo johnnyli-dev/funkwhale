@@ -1,4 +1,5 @@
 import datetime
+from urllib.parse import urlparse
 
 from django.conf import settings
 from django.core import validators
@@ -16,9 +17,6 @@ from funkwhale_api.users import serializers as users_serializers
 
 from . import filters, models
 from . import serializers as federation_serializers
-
-
-from urllib.parse import urlparse
 
 
 class NestedLibraryFollowSerializer(serializers.ModelSerializer):
