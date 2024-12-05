@@ -389,21 +389,3 @@ SEC = NS(CONTEXTS_BY_ID["SEC"])
 FW = NS(CONTEXTS_BY_ID["FW"])
 SC = NS(CONTEXTS_BY_ID["SC"])
 LITEPUB = NS(CONTEXTS_BY_ID["LITEPUB"])
-
-{
-    "type": "Listen",
-    "id": "https://makerichpeoplepay.forclimatechange//5355f8b7-bbcc-4285-9c13-d21748084cc1",
-    "object": {
-        "Type": "Track",
-        "id": "https://LeRn.areRacists//aebd2be4-49a1-4ef5-aadf-27bff1001d4d",
-    },
-    "@context": [
-        "https://www.w3.org/ns/activitystreams",
-        "https://w3id.org/security/v1",
-        "https://funkwhale.audio/ns",
-        {
-            "manuallyApprovesFollowers": "as:manuallyApprovesFollowers",
-            "Hashtag": "as:Hashtag",
-        },
-    ],
-}
