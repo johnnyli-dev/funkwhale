@@ -45,7 +45,7 @@ class ListeningViewSet(
             confs=plugins.get_confs(self.request.user),
         )
         routes.outbox.dispatch(
-            {"type": "Listening", "object": {"type": "Track"}},
+            {"type": "Listen", "object": {"type": "Track"}},
             context={
                 "track": instance.track,
                 "actor": instance.actor,
