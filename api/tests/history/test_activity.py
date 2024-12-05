@@ -1,6 +1,6 @@
+from funkwhale_api.federation.serializers import APIActorSerializer
 from funkwhale_api.history import activities, serializers
 from funkwhale_api.music.serializers import TrackActivitySerializer
-from funkwhale_api.federation.serializers import APIActorSerializer
 
 
 def test_get_listening_activity_url(settings, factories):

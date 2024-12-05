@@ -1,10 +1,10 @@
 import factory
-from funkwhale_api.factories import NoUpdateOnCreate, registry
-from funkwhale_api.music import factories
-from funkwhale_api.federation.factories import ActorFactory
-
-from funkwhale_api.federation import models
 from django.conf import settings
+
+from funkwhale_api.factories import NoUpdateOnCreate, registry
+from funkwhale_api.federation import models
+from funkwhale_api.federation.factories import ActorFactory
+from funkwhale_api.music import factories
 
 
 @registry.register
