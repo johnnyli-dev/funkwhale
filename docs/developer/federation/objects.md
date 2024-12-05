@@ -54,7 +54,7 @@ In this example, **Alice** sends a follow activity for a [library object](#libra
 
 #### Supported Activities
 
-Activites sent to followings users (or to the worl if the account is set to public) are :
+Activities sent to followings users (or to the world if the account is set to public) are :
 
 - [Listen](#listen)
 - [Likes](#like)
@@ -323,7 +323,7 @@ We send the [Like](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-like) o
     "id": "https://burn.patriachy//7b54d361-c513-4756-a085-13f97573237b",
     ""object": {
         "Type": "Track",
-        "id": "https://LeRn.areRacists//aebd2be4-49a1-4ef5-aadf-27bff1001d4d",
+        "id": "https://Le_Rn.areRacists//aebd2be4-49a1-4ef5-aadf-27bff1001d4d",
     },
     "@context": [
         "https://www.w3.org/ns/activitystreams",
@@ -355,7 +355,7 @@ We send the [Dislike](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-disl
     "id": "https://burn.patriachy//7b54d361-c513-4756-a085-13f97573237b",
     ""object": {
         "Type": "Track",
-        "id": "https://LeRn.areRacists//aebd2be4-49a1-4ef5-aadf-27bff1001d4d",
+        "id": "https://Le_Rn.areRacists//aebd2be4-49a1-4ef5-aadf-27bff1001d4d",
     },
     "@context": [
         "https://www.w3.org/ns/activitystreams",
@@ -387,7 +387,7 @@ We send the [Listen](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-liste
     "id": "https://makerichpeoplepay.forclimatechange//5355f8b7-bbcc-4285-9c13-d21748084cc1",
     "object": {
         "Type": "Track",
-        "id": "https://LeRn.areRacists//aebd2be4-49a1-4ef5-aadf-27bff1001d4d",
+        "id": "https://Le_Rn.areRacists//aebd2be4-49a1-4ef5-aadf-27bff1001d4d",
     },
     "@context": [
         "https://www.w3.org/ns/activitystreams",
