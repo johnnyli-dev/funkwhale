@@ -18,9 +18,10 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         additionalData: `
-          @import "~/style/inc/docs";
-          @import "~/style/inc/theme";
           $docs: ${!!process.env.VP_DOCS};
+          @import "~/style/inc/theme.scss";
+          @import "~/style/inc/docs.scss";
+          @import "~/style/funkwhale.scss";
         `,
       },
     },

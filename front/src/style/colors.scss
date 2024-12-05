@@ -1,0 +1,245 @@
+:root, .funkwhale {
+  @include light-theme {
+    --fw-bg-color: var(--fw-blue-010);
+    --fw-text-color: var(--fw-blue-900);
+  }
+
+  @include dark-theme {
+    --fw-bg-color: var(--fw-gray-900);
+    --fw-text-color: var(--fw-gray-100);
+  }
+}
+
+@if $docs {
+  body {
+    @include dark-theme {
+      --vp-c-bg: var(--fw-page-bg-color) !important;
+    }
+  }
+}
+
+:root {
+  // Blue
+  --fw-blue-010: #fdfdff;
+  --fw-blue-100: #65a2bb;
+  --fw-blue-400: #067cae;
+  --fw-blue-500: #05719e;
+  --fw-blue-600: #00638c;
+  --fw-blue-700: #004f70;
+  --fw-blue-800: #003f5a;
+  --fw-blue-900: #1f1f2d;
+
+  // Red
+  --fw-red-010: #fffcfc;
+  --fw-red-100: #c4766e;
+  --fw-red-400: #cd2e1f;
+  --fw-red-500: #bb2a1c;
+  --fw-red-600: #af271a;
+  --fw-red-700: #9c1a0e;
+  --fw-red-800: #7d150b;
+  --fw-red-900: #520600;
+
+  // gray
+  --fw-gray-100: #f2efef;
+  --fw-gray-200: #eee9e9;
+  --fw-gray-300: #ddd9d9;
+  --fw-gray-400: #cfcaca;
+  --fw-gray-500: #b3afaf;
+  --fw-gray-600: #908888;
+  --fw-gray-700: #605656;
+  --fw-gray-800: #4d4547;
+  --fw-gray-900: #292525;
+
+  --fw-gray-850: #403a3b;
+  --fw-gray-950: #322f2f;
+  --fw-gray-960: #292525;
+  --fw-gray-970: #211e1e;
+
+  // Beige
+  --fw-beige-100: #fafaf6;
+  --fw-beige-200: #f5f5f1;
+  --fw-beige-300: #e8e8e4;
+  --fw-beige-400: #dadad6;
+
+  // Pastels
+  --fw-pastel-blue-1: #afdde9;
+  --fw-pastel-blue-2: #87cdde;
+  --fw-pastel-blue-3: #5fbcd3;
+  --fw-pastel-blue-4: #37abc8;
+
+  --fw-pastel-red-1: #f4d7d7;
+  --fw-pastel-red-2: #e9afaf;
+  --fw-pastel-red-3: #de8787;
+  --fw-pastel-red-4: #d35f5f;
+
+  --fw-pastel-purple-1: #b37db1;
+  --fw-pastel-purple-2: #a0619b;
+  --fw-pastel-purple-3: #806b7e;
+  --fw-pastel-purple-4: #67535f;
+
+  --fw-pastel-green-1: #afcd7d;
+  --fw-pastel-green-2: #84a846;
+  --fw-pastel-green-3: #5aa546;
+  --fw-pastel-green-4: #5d944e;
+
+  --fw-pastel-yellow-1: #fdeb63;
+  --fw-pastel-yellow-2: #ffe32f;
+  --fw-pastel-yellow-3: #fed100;
+  --fw-pastel-yellow-4: #efa300;
+
+  // Override Bulma
+  --fw-primary: var(--fw-blue-500);
+  --fw-secondary: #ff6600;
+  --fw-destructive: var(--fw-red-500);
+
+  // Globals
+  --fw-page-bg-color: var(--fw-gray-960);
+}
+
+.funkwhale {
+  @include light-theme {
+    &.is-primary {
+      --fw-bg-color: var(--fw-blue-400);
+      --fw-text-color: var(--fw-blue-010);
+
+      &.is-colored {
+        &[disabled] {
+          --fw-bg-color: var(--fw-blue-100) !important;
+          --fw-text-color: var(--fw-blue-900) !important;
+        }
+
+        &.is-hovered,
+        &:hover {
+          --fw-bg-color: var(--fw-blue-500);
+        }
+
+        &.is-active,
+        &:active {
+          --fw-bg-color: var(--fw-blue-600);
+        }
+      }
+    }
+
+    &.is-secondary {
+      --fw-bg-color: var(--fw-gray-200);
+      --fw-text-color: var(--fw-gray-900);
+
+      &.is-colored {
+        &[disabled] {
+          --fw-bg-color: var(--fw-gray-100) !important;
+        }
+
+        &.is-hovered,
+        &:hover {
+          --fw-bg-color: var(--fw-gray-300);
+        }
+
+        &.is-active,
+        &:active {
+          --fw-bg-color: var(--fw-gray-400);
+        }
+      }
+    }
+
+    &.is-destructive {
+      --fw-bg-color: var(--fw-red-400);
+      --fw-text-color: var(--fw-red-010);
+
+      &.is-colored {
+        &[disabled] {
+          --fw-bg-color: var(--fw-red-100) !important;
+          --fw-text-color: var(--fw-blue-900) !important;
+        }
+
+        &.is-hovered,
+        &:hover {
+          --fw-bg-color: var(--fw-red-600);
+        }
+
+        &.is-active,
+        &:active {
+          --fw-bg-color: var(--fw-red-700);
+        }
+      }
+    }
+  }
+
+  @include dark-theme {
+    &.is-primary {
+      --fw-bg-color: var(--fw-blue-600);
+      --fw-text-color: var(--fw-blue-010);
+
+      &.is-colored {
+        &[disabled] {
+          --fw-bg-color: var(--fw-blue-100) !important;
+          --fw-text-color: var(--fw-blue-900) !important;
+        }
+
+        &.is-hovered,
+        &:hover {
+          --fw-bg-color: var(--fw-blue-700);
+        }
+
+        &.is-active,
+        &:active {
+          --fw-bg-color: var(--fw-blue-800);
+        }
+      }
+    }
+
+    &.is-secondary {
+      --fw-bg-color: var(--fw-gray-700);
+      --fw-text-color: var(--fw-red-010);
+
+      &.is-colored {
+        &[disabled] {
+          --fw-bg-color: var(--fw-gray-600) !important;
+          --fw-text-color: var(--fw-gray-950) !important;
+        }
+
+        &.is-hovered,
+        &:hover {
+          --fw-bg-color: var(--fw-gray-800);
+        }
+
+        &.is-active,
+        &:active {
+          --fw-bg-color: var(--fw-gray-900);
+        }
+      }
+    }
+
+    &.is-destructive {
+      --fw-bg-color: var(--fw-red-600);
+      --fw-text-color: var(--fw-red-010);
+
+      &.is-colored {
+        &[disabled] {
+          --fw-bg-color: var(--fw-red-100) !important;
+          --fw-text-color: var(--fw-red-900) !important;
+        }
+
+        &.is-hovered,
+        &:hover {
+          --fw-bg-color: var(--fw-red-700);
+        }
+
+        &.is-active,
+        &:active {
+          --fw-bg-color: var(--fw-red-800);
+        }
+      }
+    }
+  }
+}
+
+.funkwhale {
+  @each $pastel in ("blue", "red", "green", "purple", "yellow") {
+    &.is-#{$pastel} {
+      --fw-pastel-1: var(--fw-pastel-#{$pastel}-1);
+      --fw-pastel-2: var(--fw-pastel-#{$pastel}-2);
+      --fw-pastel-3: var(--fw-pastel-#{$pastel}-3);
+      --fw-pastel-4: var(--fw-pastel-#{$pastel}-4);
+    }
+  }
+}

@@ -1,0 +1,9 @@
+@import "./theme.scss";
+
+@mixin docs {
+  @if $docs {
+    .vp-doc & {
+      @content;
+    }
+  }
+}
