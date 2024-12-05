@@ -1,6 +1,6 @@
 from funkwhale_api.favorites import activities, serializers
-from funkwhale_api.music.serializers import TrackActivitySerializer
 from funkwhale_api.federation.serializers import APIActorSerializer
+from funkwhale_api.music.serializers import TrackActivitySerializer
 
 
 def test_get_favorite_activity_url(settings, factories):
