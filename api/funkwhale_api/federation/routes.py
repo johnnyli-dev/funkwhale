@@ -637,15 +637,15 @@ def outbox_create_track_favorite(context):
     }
 
 
-@outbox.register({"type": "Delete", "object.type": "Like"})
+@outbox.register({"type": "Dislike", "object.type": "Track"})
 def outbox_delete_favorite(context):
     favorite = context["favorite"]
     actor = favorite.actor
     serializer = serializers.ActivitySerializer(
-        {"type": "Delete", "object": {"type": "Like", "id": favorite.fid}}
+        {"type": "Dislike", "object": {"type": "Track", "id": favorite.track.fid}}
     )
     yield {
-        "type": "Delete",
+        "type": "Dislike",
         "actor": actor,
         "payload": with_recipients(
             serializer.data,
@@ -662,16 +662,18 @@ def inbox_create_favorite(payload, context):
     return {"object": instance}
 
 
-@inbox.register({"type": "Delete", "object.type": "Like"})
+@inbox.register({"type": "Dislike", "object.type": "Track"})
 def inbox_delete_favorite(payload, context):
     actor = context["actor"]
-    favorite_id = payload["object"].get("id")
+    track_id = payload["object"].get("id")
 
-    query = Q(fid=favorite_id) & Q(actor=actor)
+    query = Q(track__fid=track_id) & Q(actor=actor)
     try:
         favorite = favorites_models.TrackFavorite.objects.get(query)
     except favorites_models.TrackFavorite.DoesNotExist:
-        logger.debug("Discarding deletion of unkwnown favorite %s", favorite_id)
+        logger.debug(
+            "Discarding deletion of unkwnown favorite with track : %s", track_id
+        )
         return
     favorite.delete()
 
@@ -679,20 +681,20 @@ def inbox_delete_favorite(payload, context):
 # to do : test listening routes and broadcast
 
 
-@outbox.register({"type": "Listening", "object.type": "Track"})
+@outbox.register({"type": "Listen", "object.type": "Track"})
 def outbox_create_listening(context):
     track = context["track"]
     actor = context["actor"]
 
     serializer = serializers.ActivitySerializer(
         {
-            "type": "Listening",
+            "type": "Listen",
             "id": context["id"],
             "object": {"type": "Track", "id": track.fid},
         }
     )
     yield {
-        "type": "Listening",
+        "type": "Listen",
         "actor": actor,
         "payload": with_recipients(
             serializer.data,
@@ -701,12 +703,12 @@ def outbox_create_listening(context):
     }
 
 
-@outbox.register({"type": "Delete", "object.type": "Listening"})
+@outbox.register({"type": "Delete", "object.type": "Listen"})
 def outbox_delete_listening(context):
     listening = context["listening"]
     actor = listening.actor
     serializer = serializers.ActivitySerializer(
-        {"type": "Delete", "object": {"type": "Listening", "id": listening.fid}}
+        {"type": "Delete", "object": {"type": "Listen", "id": listening.fid}}
     )
     yield {
         "type": "Delete",
@@ -718,7 +720,7 @@ def outbox_delete_listening(context):
     }
 
 
-@inbox.register({"type": "Listening", "object.type": "Track"})
+@inbox.register({"type": "Listen", "object.type": "Track"})
 def inbox_create_listening(payload, context):
     serializer = serializers.ListeningSerializer(data=payload)
     serializer.is_valid(raise_exception=True)
@@ -726,7 +728,7 @@ def inbox_create_listening(payload, context):
     return {"object": instance}
 
 
-@inbox.register({"type": "Delete", "object.type": "Listening"})
+@inbox.register({"type": "Delete", "object.type": "Listen"})
 def inbox_delete_listening(payload, context):
     actor = context["actor"]
     listening_id = payload["object"].get("id")
