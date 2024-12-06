@@ -2167,7 +2167,7 @@ class IndexSerializer(jsonld.JsonLdSerializer):
         return d
 
 
-class FavoriteSerializer(jsonld.JsonLdSerializer):
+class TrackFavoriteSerializer(jsonld.JsonLdSerializer):
     type = serializers.ChoiceField(choices=[contexts.AS.Like])
     id = serializers.URLField(max_length=500)
     object = serializers.URLField(max_length=500)
@@ -2179,8 +2179,6 @@ class FavoriteSerializer(jsonld.JsonLdSerializer):
             "actor": jsonld.first_id(contexts.AS.actor),
         }
 
-
-class TrackFavoriteSerializer(FavoriteSerializer):
     def to_representation(self, favorite):
         payload = {
             "type": "Like",
@@ -2239,7 +2237,7 @@ class ListeningSerializer(jsonld.JsonLdSerializer):
         )
         return history_models.Listening.objects.create(
             fid=validated_data.get("id"),
-            uuid=uuid.uuid4(),
+            uuid=validated_data["id"].rstrip("/").split("/")[-1],
             actor=actor,
             track=track,
         )
