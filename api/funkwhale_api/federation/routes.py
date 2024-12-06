@@ -2,12 +2,13 @@ import logging
 import uuid
 
 from django.db.models import Q
+from rest_framework.exceptions import ValidationError
 
 from funkwhale_api.favorites import models as favorites_models
 from funkwhale_api.history import models as history_models
 from funkwhale_api.music import models as music_models
 from funkwhale_api.playlists import models as playlist_models
-from rest_framework.exceptions import ValidationError
+
 from . import activity, actors, models, serializers
 
 logger = logging.getLogger(__name__)
@@ -623,15 +624,9 @@ def outbox_create_track_favorite(context):
 
     serializer = serializers.ActivitySerializer(
         {
-<<<<<<< HEAD
             "type": "Like",
             "id": context["id"],
             "object": {"type": "Track", "id": track.fid},
-=======
-            "type": "Create",
-            "actor": playlist.actor,
-            "object": serializers.PlaylistSerializer(playlist).data,
->>>>>>> 3280afc68 (fix:Migrate from Playlist Update to Playlist scan method, using ordered collection for playlist tracks)
         }
     )
     yield {
@@ -683,9 +678,6 @@ def inbox_delete_favorite(payload, context):
         )
         return
     favorite.delete()
-
-
-# to do : test listening routes and broadcast
 
 
 @outbox.register({"type": "Listen", "object.type": "Track"})
@@ -749,6 +741,27 @@ def inbox_delete_listening(payload, context):
     favorite.delete()
 
 
+@outbox.register({"type": "Create", "object.type": "Playlist"})
+def outbox_create_playlist(context):
+    playlist = context["playlist"]
+
+    serializer = serializers.ActivitySerializer(
+        {
+            "type": "Create",
+            "actor": playlist.actor,
+            "object": serializers.PlaylistSerializer(playlist).data,
+        }
+    )
+    yield {
+        "type": "Create",
+        "actor": playlist.actor,
+        "payload": with_recipients(
+            serializer.data,
+            to=[{"type": "followers", "target": playlist.actor}],
+        ),
+    }
+
+
 @outbox.register({"type": "Delete", "object.type": "Playlist"})
 def outbox_delete_playlist(context):
     playlist = context["playlist"]
@@ -766,6 +779,14 @@ def outbox_delete_playlist(context):
     }
 
 
+@inbox.register({"type": "Create", "object.type": "Playlist"})
+def inbox_create_playlist(payload, context):
+    serializer = serializers.PlaylistSerializer(data=payload)
+    serializer.is_valid(raise_exception=True)
+    instance = serializer.save()
+    return {"object": instance}
+
+
 @inbox.register({"type": "Delete", "object.type": "Playlist"})
 def inbox_delete_playlist(payload, context):
     actor = context["actor"]
@@ -779,35 +800,6 @@ def inbox_delete_playlist(payload, context):
         return
     playlist.playlist_tracks.all().delete()
     playlist.delete()
-
-
-@inbox.register({"type": "Create", "object.type": "Playlist"})
-def inbox_create_playlist(payload, context):
-    serializer = serializers.PlaylistSerializer(data=payload)
-    serializer.is_valid(raise_exception=True)
-    instance = serializer.save()
-    return {"object": instance}
-
-
-@outbox.register({"type": "Create", "object.type": "Playlist"})
-def outbox_create_playlist(context):
-    playlist = context["playlist"]
-
-    serializer = serializers.ActivitySerializer(
-        {
-            "type": "Create",
-            "actor": playlist.actor,
-            "object": {"type": "Playlist", "id": playlist.fid},
-        }
-    )
-    yield {
-        "type": "Create",
-        "actor": playlist.actor,
-        "payload": with_recipients(
-            serializer.data,
-            to=[{"type": "followers", "target": playlist.actor}],
-        ),
-    }
 
 
 @inbox.register({"type": "Update", "object.type": "Playlist"})

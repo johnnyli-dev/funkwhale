@@ -5,7 +5,7 @@ from django.urls import reverse
 from funkwhale_api.common import utils
 from funkwhale_api.federation import actors, serializers
 from funkwhale_api.federation import utils as federation_utils
-from funkwhale_api.federation import webfinger, views
+from funkwhale_api.federation import views, webfinger
 
 
 def test_authenticate_allows_anonymous_actor_fetch_when_allow_list_enabled(
@@ -644,7 +644,6 @@ def test_index_libraries_page(factories, api_client, preferences):
     assert response.data == expected
 
 
-<<<<<<< HEAD
 def test_get_followers(factories, logged_in_api_client):
     actor = logged_in_api_client.user.create_actor()
     factories["federation.Follow"](target=actor, approved=True)
@@ -766,7 +765,8 @@ def test_get_listening(factories, logged_in_api_client, privacy_level, expected)
     )
     response = logged_in_api_client.get(url)
     assert response.status_code == expected
-=======
+
+
 def test_playlist_retrieve(factories, api_client):
     playlist = factories["playlists.Playlist"](local=True)
     url = reverse("federation:music:playlists-detail", kwargs={"uuid": playlist.uuid})
@@ -775,9 +775,6 @@ def test_playlist_retrieve(factories, api_client):
 
     assert response.status_code == 200
     assert response.data == expected
-<<<<<<< HEAD
->>>>>>> a00ba49f0 (feat(api):Add federation views, activities and routes for playlist object)
-=======
 
 
 def test_playlist_track_retrieve(factories, api_client):
@@ -788,9 +785,6 @@ def test_playlist_track_retrieve(factories, api_client):
 
     assert response.status_code == 200
     assert response.data == expected
-<<<<<<< HEAD
->>>>>>> d0b357f5f (feat:Add PlaylistTrack views, routes, serializers and doc)
-=======
 
 
 def test_playlist_get_collection_response(factories, mocker):
@@ -818,4 +812,3 @@ def test_playlist_get_collection_response(factories, mocker):
 
     assert playlist_data.data["totalItems"] == 5
     assert playlist_data.data["items"][4]["track"] == plt.track.fid
->>>>>>> 3280afc68 (fix:Migrate from Playlist Update to Playlist scan method, using ordered collection for playlist tracks)

@@ -5,9 +5,9 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from funkwhale_api.federation.serializers import APIActorSerializer
 from funkwhale_api.music import tasks
 from funkwhale_api.music.models import Album, Artist, Track
-from funkwhale_api.federation.serializers import APIActorSerializer
 from funkwhale_api.music.serializers import TrackSerializer
 
 from . import models
@@ -158,7 +158,7 @@ class XspfSerializer(serializers.Serializer):
         pl = models.Playlist.objects.create(
             name=validated_data["title"],
             privacy_level="private",
-            user=validated_data["request"].user,
+            actor=validated_data["request"].user.actor,
         )
         pl.insert_many(validated_data["tracks"])
 
