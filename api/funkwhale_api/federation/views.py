@@ -274,7 +274,7 @@ class ActorViewSet(FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericV
                 )
             ),
             "items": likes,
-            "item_serializer": serializers.FavoriteSerializer,
+            "item_serializer": serializers.TrackFavoriteSerializer,
             "page_size": 100,
             "actor": None,
         }
