@@ -44,8 +44,8 @@ def test_can_get_playlists_json(factories, logged_in_api_client):
 
 def test_can_get_user_playlists_list(factories, logged_in_api_client):
     logged_in_api_client.user.create_actor()
-    user = factories["users.User"]()
-    factories["playlists.Playlist"](user=user)
+    user = factories["users.User"](with_actor=True)
+    factories["playlists.Playlist"](actor=user.actor)
 
     url = reverse("api:v2:playlists:playlists-list")
     url = resolve_url(url) + "?user=me"
@@ -97,7 +97,7 @@ def test_can_post_playlists_octet_stream_invalid_track(factories, logged_in_api_
 
 def test_can_patch_playlists_octet_stream(factories, logged_in_api_client):
     logged_in_api_client.user.create_actor()
-    pl = factories["playlists.Playlist"](user=logged_in_api_client.user)
+    pl = factories["playlists.Playlist"](actor=logged_in_api_client.user.actor)
     artist = factories["music.Artist"](name="Davinhor")
     album = factories["music.Album"](
         title="Racisme en pls", artist_credit__artist=artist

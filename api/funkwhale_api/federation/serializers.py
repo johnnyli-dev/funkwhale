@@ -2168,7 +2168,6 @@ class IndexSerializer(jsonld.JsonLdSerializer):
         return d
 
 
-<<<<<<< HEAD
 class TrackFavoriteSerializer(jsonld.JsonLdSerializer):
     type = serializers.ChoiceField(choices=[contexts.AS.Like])
     id = serializers.URLField(max_length=500)
@@ -2188,28 +2187,63 @@ class TrackFavoriteSerializer(jsonld.JsonLdSerializer):
             "actor": favorite.actor.fid,
             "object": favorite.track.fid,
         }
+        if self.context.get("include_ap_context", True):
+            payload["@context"] = jsonld.get_default_context()
         return payload
 
     def create(self, validated_data):
-        actor = utils.retrieve_ap_object(
-            validated_data["attributedTo"],
-            actor=self.context.get("fetch_actor"),
-            queryset=models.Actor,
-            serializer_class=ActorSerializer,
+        actor = actors.get_actor(validated_data["actor"])
+        track = utils.retrieve_ap_object(
+            validated_data["object"],
+            actor=actors.get_service_actor(),
+            serializer_class=TrackSerializer,
         )
-        ap_to_fw_data = {
-            "fid": validated_data["id"],
-            "uuid": validated_data.get(
-                "uuid", validated_data["id"].rstrip("/").split("/")[-1]
-            ),
-            "actor": actor,
-            "name": validated_data["name"],
-            "creation_date": validated_data["published"],
-            "modification_date": validated_data.get("updated", None),
-            "privacy_level": validated_data["audience"],
+        return favorites_models.TrackFavorite.objects.create(
+            fid=validated_data.get("id"),
+            uuid=uuid.uuid4(),
+            actor=actor,
+            track=track,
+        )
+
+
+class ListeningSerializer(jsonld.JsonLdSerializer):
+    type = serializers.ChoiceField(choices=[contexts.AS.Listen])
+    id = serializers.URLField(max_length=500)
+    object = serializers.URLField(max_length=500)
+    actor = serializers.URLField(max_length=500)
+
+    class Meta:
+        jsonld_mapping = {
+            "object": jsonld.first_id(contexts.AS.object),
+            "actor": jsonld.first_id(contexts.AS.actor),
         }
-        return playlists_models.Playlist.objects.create(**ap_to_fw_data)
-=======
+
+    def to_representation(self, listening):
+        payload = {
+            "type": "Listen",
+            "id": listening.fid,
+            "actor": listening.actor.fid,
+            "object": listening.track.fid,
+        }
+        if self.context.get("include_ap_context", True):
+            payload["@context"] = jsonld.get_default_context()
+        return payload
+
+    def create(self, validated_data):
+        actor = actors.get_actor(validated_data["actor"])
+        track = utils.retrieve_ap_object(
+            validated_data["object"],
+            actor=actors.get_service_actor(),
+            serializer_class=TrackSerializer,
+        )
+        return history_models.Listening.objects.create(
+            fid=validated_data.get("id"),
+            uuid=validated_data["id"].rstrip("/").split("/")[-1],
+            actor=actor,
+            track=track,
+        )
+
+
 class PlaylistTrackSerializer(jsonld.JsonLdSerializer):
     type = serializers.ChoiceField(choices=[contexts.FW.PlaylistTrack])
     id = serializers.URLField(max_length=500)
@@ -2267,7 +2301,6 @@ class PlaylistTrackSerializer(jsonld.JsonLdSerializer):
         )
 
         return plt
->>>>>>> d0b357f5f (feat:Add PlaylistTrack views, routes, serializers and doc)
 
     def validate(self, data):
         validated_data = super().validate(data)
@@ -2332,88 +2365,23 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
         return payload
 
     def create(self, validated_data):
-        actor = actors.get_actor(validated_data["actor"])
-        track = utils.retrieve_ap_object(
-            validated_data["object"],
-            actor=actors.get_service_actor(),
-            serializer_class=TrackSerializer,
+        actor = utils.retrieve_ap_object(
+            validated_data["attributedTo"],
+            actor=self.context.get("fetch_actor"),
+            queryset=models.Actor,
+            serializer_class=ActorSerializer,
         )
-
-        return favorites_models.TrackFavorite.objects.create(
-            fid=validated_data.get("id"),
-            uuid=uuid.uuid4(),
-            actor=actor,
-            track=track,
-        )
-
-
-class ListeningSerializer(jsonld.JsonLdSerializer):
-    type = serializers.ChoiceField(choices=[contexts.AS.Listen])
-    id = serializers.URLField(max_length=500)
-    object = serializers.URLField(max_length=500)
-    actor = serializers.URLField(max_length=500)
-
-    class Meta:
-        jsonld_mapping = {
-            "object": jsonld.first_id(contexts.AS.object),
-            "actor": jsonld.first_id(contexts.AS.actor),
+        ap_to_fw_data = {
+            "fid": validated_data["id"],
+            "uuid": validated_data.get(
+                "uuid", validated_data["id"].rstrip("/").split("/")[-1]
+            ),
+            "actor": actor,
+            "name": validated_data["name"],
+            "creation_date": validated_data["published"],
+            "modification_date": validated_data.get("updated", None),
+            "privacy_level": validated_data["audience"],
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    def to_representation(self, listening):
-        payload = {
-            "type": "Listen",
-            "id": listening.fid,
-            "actor": listening.actor.fid,
-            "object": listening.track.fid,
-        }
-        if self.context.get("include_ap_context", True):
-            payload["@context"] = jsonld.get_default_context()
-        return payload
-
-    def create(self, validated_data):
-        actor = actors.get_actor(validated_data["actor"])
-        track = utils.retrieve_ap_object(
-            validated_data["object"],
-            actor=actors.get_service_actor(),
-            serializer_class=TrackSerializer,
-        )
-        return history_models.Listening.objects.create(
-            fid=validated_data.get("id"),
-            uuid=validated_data["id"].rstrip("/").split("/")[-1],
-            actor=actor,
-            track=track,
-        )
-=======
-        playlist = playlists_models.Playlist.objects.create(**ap_to_fw_data)
-
-        # we get the tracks before creating the PlaylistTrack
-        playlist_tracks_instance = []
-        for i, playlist_track_data in enumerate(validated_data["playlist_tracks"]):
-            track = utils.retrieve_ap_object(
-                playlist_track_data["track"],
-                actor=self.context.get("fetch_actor"),
-                queryset=music_models.Track,
-                serializer_class=TrackSerializer,
-            )
-            ap_to_fw_instance = playlists_models.PlaylistTrack(
-                uuid=validated_data["playlist_tracks"][i]["id"]
-                .rstrip("/")
-                .split("/")[-1],
-                fid=validated_data["playlist_tracks"][i]["id"],
-                track=track,
-                index=validated_data["playlist_tracks"][i]["index"],
-                creation_date=validated_data["playlist_tracks"][i]["creation_date"],
-                playlist=playlist,
-            )
-
-            playlist_tracks_instance.append(ap_to_fw_instance)
-
-        playlists_models.PlaylistTrack.objects.bulk_create(playlist_tracks_instance)
-        return playlist
->>>>>>> d0b357f5f (feat:Add PlaylistTrack views, routes, serializers and doc)
-=======
         playlist, created = playlists_models.Playlist.objects.update_or_create(
             fid=validated_data["id"],
             defaults=ap_to_fw_data,
@@ -2442,4 +2410,3 @@ class PlaylistCollectionSerializer(PaginatedCollectionSerializer):
         }
         r = super().to_representation(conf)
         return r
->>>>>>> 3280afc68 (fix:Migrate from Playlist Update to Playlist scan method, using ordered collection for playlist tracks)
