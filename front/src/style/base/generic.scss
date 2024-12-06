@@ -68,7 +68,7 @@
 hr:not(.is-raw) {
   @extend %hr;
 
-  @include docs {
+  @if $docs {
     @extend %hr;
   }
 }

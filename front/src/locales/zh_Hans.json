@@ -5,7 +5,7 @@
   "vui": {
     "tracks": "{n} 歌曲 | {n} 歌曲",
     "episodes": "{n} 节目 | {n} 节目",
-    "by-user": "由 {'@'}{用户名}",
+    "by-user": "由 {'@'}{username}",
     "go-to": "去",
     "pagination": {
       "previous": "以前的",
