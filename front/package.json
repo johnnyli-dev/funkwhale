@@ -17,8 +17,7 @@
     "test:unit": "vitest run --coverage",
     "test:generate-mock-server": "msw-auto-mock ../docs/schema.yml -o test/msw-server.ts --node",
     "lint": "eslint --cache --cache-strategy content --ext .ts,.js,.vue,.json,.html src test cypress public/embed.html",
-    "lint:tsc": "vue-tsc --noEmit --incremental && tsc --noEmit --incremental -p cypress",
-    "postinstall": "yarn run fix-fomantic-css"
+    "lint:tsc": "vue-tsc --noEmit --incremental && tsc --noEmit --incremental -p cypress"
   },
   "dependencies": {
     "@sentry/tracing": "7.47.0",
@@ -39,6 +38,7 @@
     "dompurify": "3.0.8",
     "focus-trap": "7.2.0",
     "idb-keyval": "6.2.1",
+    "jquery": "3.7.1",
     "jsmediatags": "3.9.7",
     "lodash-es": "4.17.21",
     "lru-cache": "10.2.0",
