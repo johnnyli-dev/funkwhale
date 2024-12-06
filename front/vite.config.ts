@@ -74,8 +74,10 @@ export default defineConfig(({ mode }) => ({
     preprocessorOptions: {
       scss: {
         additionalData: `
-          @import "~/style/inc/theme";
           $docs: ${!!process.env.VP_DOCS};
+          @use "~/style/_vars" as *;
+          @import "~/style/inc/theme";
+          @import "~/style/funkwhale";
         `
       }
     }

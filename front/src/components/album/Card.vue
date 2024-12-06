@@ -18,8 +18,8 @@ let navigate = (to: 'artist' | 'album') => {}
 if (import.meta.env.PROD) {
   const router = useRouter()
   navigate = (to: 'artist' | 'album') => to === 'album'
-    ? router.push({ name: 'library.albums.detail', params: { id: album.value.id } })
-    : router.push({ name: 'library.artists.detail', params: { id: album.value.artist.id } })
+    ? router.push({ name: 'library.albums.detail', params: { id: album.id } })
+    : router.push({ name: 'library.artists.detail', params: { id: album.artist_credit.artist.id } })
 }
 </script>
 

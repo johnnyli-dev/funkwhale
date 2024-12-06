@@ -9,9 +9,6 @@ import { createPinia } from 'pinia'
 import useLogger from '~/composables/useLogger'
 import useTheme from '~/composables/useTheme'
 
-import Funkwhale from '@funkwhale/ui'
-import '@funkwhale/ui/style.css'
-
 import '~/style/_main.scss'
 
 import '~/api'
