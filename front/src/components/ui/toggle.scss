@@ -38,10 +38,10 @@
       }
 
       &.is-active {
-        --fw-bg-color: var(--fw-bg-400);
+        --fw-bg-color: var(--fw-blue-400);
 
         &:hover {
-          --fw-bg-color: var(--fw-blue-500);
+          --fw-bg-color: var(--fw-blue-700);
         }
 
         &::before {
