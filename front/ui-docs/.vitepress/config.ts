@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'Funkwhale Vue Components',
+  title: 'Funkwhale Ui',
   cleanUrls: true,
   cacheDir: './.vitepress/.vite',
   themeConfig: {
@@ -10,8 +10,14 @@ export default defineConfig({
       { text: 'Gitlab', link: 'https://dev.funkwhale.audio/funkwhale/ui' },
     ],
     sidebar: [
+      {text:'Contributing', link:'/contributing'},
       {
-        text: 'Components',
+        text: 'Using Color', link: '/using-color'
+      },
+      {
+        text: 'Using Components', link: '/using-components'
+      },
+      {
         items: [
           { text: 'Activity', link: '/components/ui/activity' },
           { text: 'Alert', link: '/components/ui/alert' },

@@ -3,6 +3,10 @@ import Layout from '../src/components/ui/Layout.vue'
 import Card from '../src/components/ui/Card.vue'
 import Spacer from '../src/components/ui/layout/Spacer.vue'
 
+import {useRouter} from 'vitepress'
+
+const docsRouter = useRouter()
+
 // import { RouterLink, RouterView } from "vue-router";
 
 // import { createWebHistory, createRouter } from 'vue-router'
@@ -27,19 +31,31 @@ import Spacer from '../src/components/ui/layout/Spacer.vue'
 
 # Funkwhale design component library
 
-Welcome to the Funkwhale design component library. This repository contains a collection of reusable components written
-in [Vue.js](https://vuejs.org) and [Sass](https://sass-lang.com).
+## Contribute
 
-## Develop Ui components and Views
+- [Improve the component library!](./contributing)
+- [Found a bug? Report it here](https://dev.funkwhale.audio/funkwhale/funkwhale/-/issues/?sort=created_date&state=opened&label_name%5B%5D=Type%3A%3AUX%2FUI&first_page_size=20)
 
-**Prerequisites:** If you are using vscode, [enable `Vue` code hints in the `.md`
-docs](https://vitepress.dev/guide/using-vue#vs-code-intellisense-support):
+## Use
 
-> **.vscode/settings.json**
->
-> ```json
-> "vue.server.includeLanguages": ["vue", "markdown"]
-> ```
+<Layout flex>
+  <Card to='./using-components' title="Components" style="width:min-content"/>
+
+  <a href="./using-components">
+    <Card title="Components" style="width:min-content"/>
+  </a>
+
+  <a href="./using-color">
+    <Card title="Colors" style="width:min-content" />
+  </a>
+
+  <a href="https://design.funkwhale.audio">
+    <Card title="Designs" style="width:max-content">
+      Check out the design system on our Penpot.
+    </Card>
+  </a>
+
+</Layout>
 
 <!-- <p>
   <strong>Current route path:</strong>
@@ -53,17 +69,13 @@ docs](https://vitepress.dev/guide/using-vue#vs-code-intellisense-support):
   <RouterView />
 </main> -->
 
+<Spacer />
+
 ---
 
 <Spacer />
 
-<Layout stack>
-
-  <a href="https://design.funkwhale.audio" style="text-decoration: none">
-    <Card title="Looking for the designs?">
-      Check out the design system on our Penpot.
-    </Card>
-  </a>
+<Layout flex>
 
 ::: warning Deprecation of Activity, AlbumCard
 
