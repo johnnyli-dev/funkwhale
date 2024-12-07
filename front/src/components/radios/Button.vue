@@ -74,14 +74,12 @@ const toggleRadio = () => {
 </script>
 
 <template>
-  <button
-    :class="['ui', 'primary', {'inverted': running}, 'icon', 'labeled', 'button']"
+  <Button
+    :is-active="running"
+    color="primary"
+    icon="bi-broadcast"
     @click="toggleRadio"
   >
-    <i
-      class="ui feed icon"
-      role="button"
-    />
     {{ buttonLabel }}
-  </button>
+  </Button>
 </template>

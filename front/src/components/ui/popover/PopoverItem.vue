@@ -2,7 +2,7 @@
 import { inject, ref } from 'vue'
 import { POPOVER_CONTEXT_INJECTION_KEY, type PopoverContext } from '~/injection-keys'
 
-const setId = defineEmit<[value: number]>('internal:id')
+const emit = defineEmits<{'internal:id': [value: number]}>()
 
 const { parentPopoverContext } = defineProps<{ parentPopoverContext?: PopoverContext }>()
 const { items, hoveredItem } = parentPopoverContext ?? inject(POPOVER_CONTEXT_INJECTION_KEY, {
@@ -11,7 +11,7 @@ const { items, hoveredItem } = parentPopoverContext ?? inject(POPOVER_CONTEXT_IN
 })
 
 const id = items.value++
-setId(id)
+emit('internal:id', id)
 </script>
 
 <template>

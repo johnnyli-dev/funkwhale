@@ -81,7 +81,7 @@
       }
     }
 
-    @include docs {
+    @if $docs {
       color: var(--fw-text-color) !important;
     }
 

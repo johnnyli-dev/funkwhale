@@ -3,10 +3,21 @@ import { useColorOrPastel, type ColorProps, type PastelProps } from '~/composabl
 
 const props = defineProps<ColorProps | PastelProps>()
 const color = useColorOrPastel(() => props.color, 'secondary')
+const emit = defineEmits<{
+  click: [event: MouseEvent]
+}>()
+const handleClick = (event: MouseEvent) => {
+  emit('click', event)
+}
 </script>
 
 <template>
-  <button class="funkwhale is-colored pill" :class="[color]">
+  <button
+    type="button"
+    class="funkwhale is-colored pill"
+    :class="[color]"
+    @click.stop="handleClick"
+  >
     <div v-if="!!$slots.image" class="pill-image">
       <slot name="image" />
     </div>

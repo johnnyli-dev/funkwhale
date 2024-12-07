@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SemanticModal from '~/components/semantic/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 import { ref } from 'vue'
 
 interface Events {
@@ -9,7 +10,7 @@ interface Events {
 interface Props {
   action?: () => void
   disabled?: boolean
-  confirmColor?: 'danger' | 'success'
+  confirmColor?: 'destructive' | 'primary'
 }
 
 const emit = defineEmits<Events>()
@@ -30,7 +31,8 @@ const confirm = () => {
 
 <template>
   <button
-    :class="[{disabled: disabled}]"
+    class="funkwhale dangerous-button"
+    :class="{ 'is-disabled': disabled }"
     :disabled="disabled"
     @click.prevent.stop="showModal = true"
   >
@@ -51,17 +53,21 @@ const confirm = () => {
         </div>
       </div>
       <div class="actions">
-        <button class="ui basic cancel button">
+        <Button
+          color="secondary"
+          variant="outline"
+          @click="showModal = false"
+        >
           {{ $t('components.common.DangerousButton.button.cancel') }}
-        </button>
-        <button
-          :class="['ui', 'confirm', confirmColor, 'button']"
+        </Button>
+        <Button
+          :color="confirmColor"
           @click="confirm"
         >
           <slot name="modal-confirm">
             {{ $t('components.common.DangerousButton.button.confirm') }}
           </slot>
-        </button>
+        </Button>
       </div>
     </semantic-modal>
   </button>
