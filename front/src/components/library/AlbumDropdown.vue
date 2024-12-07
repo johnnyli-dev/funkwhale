@@ -10,6 +10,10 @@ import useReport from '~/composables/moderation/useReport'
 
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import SemanticModal from '~/components/semantic/Modal.vue'
+import Button from '~/components/ui/Button.vue'
+import Popover from '~/components/ui/Popover.vue'
+import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
+import DangerousButton from '~/components/common/DangerousButton.vue'
 
 interface Events {
   (e: 'remove'): void
@@ -43,6 +47,8 @@ const musicbrainzUrl = computed(() => props.object?.mbid ? `https://musicbrainz.
 const discogsUrl = computed(() => `https://discogs.com/search/?type=release&title=${encodeURI(props.object?.title)}&artist=${encodeURI(props.object?.artist_credit[0].artist.name)}`)
 
 const remove = () => emit('remove')
+
+const open = ref(false)
 </script>
 
 <template>
@@ -65,120 +71,116 @@ const remove = () => emit('remove')
         </div>
       </div>
       <div class="actions">
-        <button class="ui basic deny button">
+        <Button
+          color="secondary"
+          variant="outline"
+          @click="showEmbedModal = false"
+        >
           {{ $t('components.library.AlbumDropdown.button.cancel') }}
-        </button>
+        </Button>
       </div>
     </semantic-modal>
-    <button
-      v-dropdown="{direction: 'downward'}"
-      class="ui floating dropdown circular icon basic button"
-      :title="labels.more"
-    >
-      <i class="ellipsis vertical icon" />
-      <div class="menu">
-        <a
+    <Popover v-model:open="open">
+      <template #default="{ toggleOpen }">
+        <Button
+          variant="ghost"
+          color="secondary"
+          round
+          icon="bi-three-dots-vertical"
+          :title="labels.more"
+          @click="toggleOpen"
+        />
+      </template>
+
+      <template #items>
+        <PopoverItem
           v-if="domain != $store.getters['instance/domain']"
           :href="object.fid"
           target="_blank"
-          class="basic item"
         >
-          <i class="external icon" />
+          <i class="bi bi-box-arrow-up-right" />
           {{ $t('components.library.AlbumDropdown.link.domain') }}
-        </a>
+        </PopoverItem>
 
-        <div
+        <PopoverItem
           v-if="isEmbedable"
-          role="button"
-          class="basic item"
           @click="showEmbedModal = !showEmbedModal"
         >
-          <i class="code icon" />
+          <i class="bi bi-code" />
           {{ $t('components.library.AlbumDropdown.button.embed') }}
-        </div>
-        <a
+        </PopoverItem>
+
+        <PopoverItem
           v-if="isAlbum && musicbrainzUrl"
           :href="musicbrainzUrl"
           target="_blank"
           rel="noreferrer noopener"
-          class="basic item"
         >
-          <i class="external icon" />
+          <i class="bi bi-box-arrow-up-right" />
           {{ $t('components.library.AlbumDropdown.link.musicbrainz') }}
-        </a>
-        <a
+        </PopoverItem>
+
+        <PopoverItem
           v-if="!isChannel && isAlbum"
           :href="discogsUrl"
           target="_blank"
           rel="noreferrer noopener"
-          class="basic item"
         >
-          <i class="external icon" />
+          <i class="bi bi-box-arrow-up-right" />
           {{ $t('components.library.AlbumDropdown.link.discogs') }}
-        </a>
-        <router-link
+        </PopoverItem>
+
+        <PopoverItem
           v-if="object.is_local"
           :to="{name: 'library.albums.edit', params: {id: object.id }}"
-          class="basic item"
         >
-          <i class="edit icon" />
+          <i class="bi bi-pencil" />
           {{ $t('components.library.AlbumDropdown.button.edit') }}
-        </router-link>
-        <dangerous-button
+        </PopoverItem>
+
+        <PopoverItem
           v-if="artistCredit[0] && $store.state.auth.authenticated && artistCredit[0].artist.channel && artistCredit[0].artist.attributed_to?.full_username === $store.state.auth.fullUsername"
-          :class="['ui', {loading: isLoading}, 'item']"
-          @confirm="remove()"
         >
-          <i class="ui trash icon" />
-          {{ $t('components.library.AlbumDropdown.button.delete') }}
-          <template #modal-header>
-            <p>
-              {{ $t('components.library.AlbumDropdown.modal.delete.header') }}
-            </p>
-          </template>
-          <template #modal-content>
-            <div>
-              <p>
-                {{ $t('components.library.AlbumDropdown.modal.delete.content.warning') }}
-              </p>
-            </div>
-          </template>
-          <template #modal-confirm>
-            <p>
-              {{ $t('components.library.AlbumDropdown.button.delete') }}
-            </p>
-          </template>
-        </dangerous-button>
-        <div class="divider" />
-        <div
+          <DangerousButton
+            :is-loading="isLoading"
+            @confirm="remove()"
+          >
+            <i class="bi bi-trash" />
+            {{ $t('components.library.AlbumDropdown.button.delete') }}
+          </DangerousButton>
+        </PopoverItem>
+
+        <hr>
+
+        <PopoverItem
           v-for="obj in getReportableObjects({album: object, channel: artistCredit[0]?.artist.channel})"
           :key="obj.target.type + obj.target.id"
-          role="button"
-          class="basic item"
-          @click.stop.prevent="report(obj)"
+          @click="report(obj)"
         >
-          <i class="share icon" /> {{ obj.label }}
-        </div>
-        <div class="divider" />
-        <router-link
+          <i class="bi bi-flag" />
+          {{ obj.label }}
+        </PopoverItem>
+
+        <hr>
+
+        <PopoverItem
           v-if="$store.state.auth.availablePermissions['library']"
-          class="basic item"
           :to="{name: 'manage.library.albums.detail', params: {id: object.id}}"
         >
-          <i class="wrench icon" />
+          <i class="bi bi-wrench" />
           {{ $t('components.library.AlbumDropdown.link.moderation') }}
-        </router-link>
-        <a
+        </PopoverItem>
+
+        <PopoverItem
           v-if="$store.state.auth.profile && $store.state.auth.profile?.is_superuser"
-          class="basic item"
           :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/album/${object.id}`)"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <i class="wrench icon" />
+          <i class="bi bi-wrench" />
           {{ $t('components.library.AlbumDropdown.link.django') }}
-        </a>
-      </div>
-    </button>
+        </PopoverItem>
+      </template>
+    </Popover>
   </span>
 </template>

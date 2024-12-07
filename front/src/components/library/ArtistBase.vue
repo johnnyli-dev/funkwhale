@@ -14,6 +14,8 @@ import SemanticModal from '~/components/semantic/Modal.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import RadioButton from '~/components/radios/Button.vue'
 import TagsList from '~/components/tags/List.vue'
+import Popover from '~/components/ui/Popover.vue'
+import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 
 import useReport from '~/composables/moderation/useReport'
 import useLogger from '~/composables/useLogger'
@@ -35,8 +37,6 @@ const nextAlbumsUrl = ref(null)
 const nextTracksUrl = ref(null)
 const totalAlbums = ref(0)
 const totalTracks = ref(0)
-
-const dropdown = ref()
 
 const logger = useLogger()
 const store = useStore()
@@ -166,107 +166,103 @@ watch(() => props.id, fetchData, { immediate: true })
               </div>
             </semantic-modal>
             <div class="ui buttons">
-              <button
-                class="ui button"
-                @click="dropdown.click()"
-              >
-                {{ $t('components.library.ArtistBase.button.more') }}
-              </button>
-              <button
-                ref="dropdown"
-                v-dropdown
-                class="ui floating dropdown icon button"
-              >
-                <i class="dropdown icon" />
-                <div class="menu">
-                  <a
-                    v-if="domain != $store.getters['instance/domain']"
-                    :href="object.fid"
-                    target="_blank"
-                    class="basic item"
-                  >
-                    <i class="external icon" />
-                    {{ $t('components.library.ArtistBase.link.domain', {domain: domain}) }}
-                  </a>
+            <Popover>
+              <template #default="{ toggleOpen }">
+                <button
+                  class="ui button"
+                  @click="toggleOpen"
+                >
+                  {{ $t('components.library.ArtistBase.button.more') }}
+                  <i class="dropdown icon" />
+                </button>
+              </template>
 
-                  <button
-                    v-if="publicLibraries.length > 0"
-                    role="button"
-                    class="basic item"
-                    @click.prevent="showEmbedModal = !showEmbedModal"
-                  >
-                    <i class="code icon" />
-                    {{ $t('components.library.ArtistBase.button.embed') }}
-                  </button>
-                  <a
-                    :href="wikipediaUrl"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    class="basic item"
-                  >
-                    <i class="wikipedia w icon" />
-                    {{ $t('components.library.ArtistBase.link.wikipedia') }}
-                  </a>
-                  <a
-                    v-if="musicbrainzUrl"
-                    :href="musicbrainzUrl"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    class="basic item"
-                  >
-                    <i class="external icon" />
-                    {{ $t('components.library.ArtistBase.link.musicbrainz') }}
-                  </a>
-                  <a
-                    :href="discogsUrl"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    class="basic item"
-                  >
-                    <i class="external icon" />
-                    {{ $t('components.library.ArtistBase.link.discogs') }}
-                  </a>
-                  <router-link
-                    v-if="object.is_local"
-                    :to="{name: 'library.artists.edit', params: {id: object.id }}"
-                    class="basic item"
-                  >
-                    <i class="edit icon" />
-                    {{ $t('components.library.ArtistBase.button.edit') }}
-                  </router-link>
-                  <div class="divider" />
-                  <div
-                    v-for="obj in getReportableObjects({artist: object})"
-                    :key="obj.target.type + obj.target.id"
-                    role="button"
-                    class="basic item"
-                    @click.stop.prevent="report(obj)"
-                  >
-                    <i class="share icon" /> {{ obj.label }}
-                  </div>
+              <template #items>
+                <PopoverItem
+                  v-if="domain != $store.getters['instance/domain']"
+                  :href="object.fid"
+                  target="_blank"
+                  class="funkwhale item"
+                >
+                  <i class="external icon" />
+                  {{ $t('components.library.ArtistBase.link.domain', {domain: domain}) }}
+                </PopoverItem>
 
-                  <div class="divider" />
-                  <router-link
-                    v-if="$store.state.auth.availablePermissions['library']"
-                    class="basic item"
-                    :to="{name: 'manage.library.artists.detail', params: {id: object.id}}"
-                  >
-                    <i class="wrench icon" />
-                    {{ $t('components.library.ArtistBase.link.moderation') }}
-                  </router-link>
-                  <a
-                    v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
-                    class="basic item"
-                    :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/artist/${object.id}`)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <i class="wrench icon" />
-                    {{ $t('components.library.ArtistBase.link.django') }}
-                  </a>
-                </div>
-              </button>
-            </div>
+                <PopoverItem
+                  v-if="publicLibraries.length > 0"
+                  @click="showEmbedModal = !showEmbedModal"
+                >
+                  <i class="code icon" />
+                  {{ $t('components.library.ArtistBase.button.embed') }}
+                </PopoverItem>
+
+                <PopoverItem
+                  :href="wikipediaUrl"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <i class="wikipedia w icon" />
+                  {{ $t('components.library.ArtistBase.link.wikipedia') }}
+                </PopoverItem>
+
+                <PopoverItem
+                  v-if="musicbrainzUrl"
+                  :href="musicbrainzUrl"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <i class="external icon" />
+                  {{ $t('components.library.ArtistBase.link.musicbrainz') }}
+                </PopoverItem>
+
+                <PopoverItem
+                  :href="discogsUrl"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <i class="external icon" />
+                  {{ $t('components.library.ArtistBase.link.discogs') }}
+                </PopoverItem>
+
+                <PopoverItem
+                  v-if="object.is_local"
+                  :to="{name: 'library.artists.edit', params: {id: object.id }}"
+                >
+                  <i class="edit icon" />
+                  {{ $t('components.library.ArtistBase.button.edit') }}
+                </PopoverItem>
+
+                <hr>
+
+                <PopoverItem
+                  v-for="obj in getReportableObjects({artist: object})"
+                  :key="obj.target.type + obj.target.id"
+                  @click="report(obj)"
+                >
+                  <i class="share icon" /> {{ obj.label }}
+                </PopoverItem>
+
+                <hr>
+
+                <PopoverItem
+                  v-if="$store.state.auth.availablePermissions['library']"
+                  :to="{name: 'manage.library.artists.detail', params: {id: object.id}}"
+                >
+                  <i class="wrench icon" />
+                  {{ $t('components.library.ArtistBase.link.moderation') }}
+                </PopoverItem>
+
+                <PopoverItem
+                  v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                  :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/artist/${object.id}`)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="wrench icon" />
+                  {{ $t('components.library.ArtistBase.link.django') }}
+                </PopoverItem>
+              </template>
+            </Popover>
           </div>
         </div>
       </section>

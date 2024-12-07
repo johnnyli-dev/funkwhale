@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import SemanticModal from '~/components/semantic/Modal.vue'
 import ChannelUploadForm from '~/components/channels/UploadForm.vue'
+import Popover from '~/components/ui/Popover.vue'
+import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
+import Button from '~/components/ui/Button.vue'
 import { humanSize } from '~/utils/filters'
 import { useRouter } from 'vue-router'
 import { useStore } from '~/store'
@@ -45,6 +48,8 @@ const statusInfo = computed(() => {
 
 const step = ref(1)
 const isLoading = ref(false)
+
+const dropdownOpen = ref(false)
 </script>
 
 <template>
@@ -86,70 +91,70 @@ const isLoading = ref(false)
         </template>
       </div>
       <div class="ui hidden clearing divider mobile-only" />
-      <button
+      <Button
         v-if="step === 1"
-        class="ui basic cancel button"
+        color="secondary"
+        variant="outline"
+        @click="update(false)"
       >
         {{ $t('components.channels.UploadModal.button.cancel') }}
-      </button>
-      <button
+      </Button>
+      <Button
         v-else-if="step < 3"
-        class="ui basic button"
+        color="secondary"
+        variant="outline"
         @click.stop.prevent="uploadForm.step -= 1"
       >
         {{ $t('components.channels.UploadModal.button.previous') }}
-      </button>
-      <button
+      </Button>
+      <Button
         v-else-if="step === 3"
-        class="ui basic button"
+        color="secondary"
         @click.stop.prevent="uploadForm.step -= 1"
       >
         {{ $t('components.channels.UploadModal.button.update') }}
-      </button>
-      <button
+      </Button>
+      <Button
         v-if="step === 1"
-        class="ui primary button"
+        color="secondary"
         @click.stop.prevent="uploadForm.step += 1"
       >
         {{ $t('components.channels.UploadModal.button.next') }}
-      </button>
-      <div
-        v-if="step === 2"
-        class="ui primary buttons"
-      >
-        <button
-          :class="['ui', 'primary button', {loading: isLoading}]"
+      </Button>
+      <div class="ui primary buttons">
+        <Button
+          :is-loading="isLoading"
           type="submit"
-          :disabled="!statusData?.canSubmit || undefined"
+          :disabled="!statusData?.canSubmit"
           @click.prevent.stop="uploadForm.publish"
         >
           {{ $t('components.channels.UploadModal.button.publish') }}
-        </button>
-        <button
-          ref="dropdown"
-          v-dropdown
-          class="ui floating dropdown icon button"
-          :disabled="!statusData?.canSubmit || undefined"
-        >
-          <i class="dropdown icon" />
-          <div class="menu">
-            <div
-              role="button"
-              class="basic item"
-              @click="update(false)"
-            >
+        </Button>
+
+        <Popover v-model:open="dropdownOpen">
+          <template #default="{ toggleOpen }">
+            <Button
+              color="primary"
+              icon="bi-chevron-down"
+              :disabled="!statusData?.canSubmit"
+              @click="toggleOpen"
+            />
+          </template>
+          <template #items>
+            <PopoverItem @click="update(false)">
               {{ $t('components.channels.UploadModal.button.finishLater') }}
-            </div>
-          </div>
-        </button>
+            </PopoverItem>
+          </template>
+        </Popover>
       </div>
-      <button
+
+      <Button
         v-if="step === 4"
-        class="ui basic cancel button"
+        color="secondary"
         @click="update(false)"
       >
         {{ $t('components.channels.UploadModal.button.close') }}
-      </button>
+      </Button>
     </div>
   </semantic-modal>
 </template>
