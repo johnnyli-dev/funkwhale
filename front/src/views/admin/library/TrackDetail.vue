@@ -3,6 +3,7 @@ import { humanSize, truncate } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { ref, computed } from 'vue'
+import { useStore } from '~/store'
 
 import axios from 'axios'
 
@@ -56,6 +57,8 @@ fetchData()
 fetchStats()
 
 const router = useRouter()
+const store = useStore()
+
 const remove = async () => {
   isLoading.value = true
 
@@ -91,7 +94,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h2 class="ui header">
                 <img
                   v-if="track.cover && track.cover.urls.medium_square_crop"
-                  v-lazy="$store.getters['instance/absoluteUrl'](track.cover.urls.medium_square_crop)"
+                  v-lazy="store.getters['instance/absoluteUrl'](track.cover.urls.medium_square_crop)"
                   alt=""
                 >
                 <img
@@ -105,7 +108,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     <template v-if="track.is_local">
                       <span class="ui tiny accent label">
                         <i class="home icon" />
-                        {{ $t('views.admin.library.TrackDetail.header.local') }}
+                        {{ t('views.admin.library.TrackDetail.header.local') }}
                       </span>
                       &nbsp;
                     </template>
@@ -129,7 +132,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     :to="{name: 'library.tracks.detail', params: {id: track.id }}"
                   >
                     <i class="info icon" />
-                    {{ $t('views.admin.library.TrackDetail.link.localProfile') }}
+                    {{ t('views.admin.library.TrackDetail.link.localProfile') }}
                   </router-link>
                   <button
                     v-dropdown
@@ -138,14 +141,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     <i class="dropdown icon" />
                     <div class="menu">
                       <a
-                        v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                        v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
                         class="basic item"
-                        :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/track/${track.id}`)"
+                        :href="store.getters['instance/absoluteUrl'](`/api/admin/music/track/${track.id}`)"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         <i class="wrench icon" />
-                        {{ $t('views.admin.library.TrackDetail.link.django') }}
+                        {{ t('views.admin.library.TrackDetail.link.django') }}
                       </a>
                       <a
                         v-if="track.mbid"
@@ -155,7 +158,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                         rel="noopener noreferrer"
                       >
                         <i class="external icon" />
-                        {{ $t('views.admin.library.TrackDetail.link.musicbrainz') }}
+                        {{ t('views.admin.library.TrackDetail.link.musicbrainz') }}
                       </a>
                       <fetch-button
                         v-if="!track.is_local"
@@ -164,7 +167,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                         @refresh="fetchData"
                       >
                         <i class="refresh icon" />&nbsp;
-                        {{ $t('views.admin.library.TrackDetail.button.remoteRefresh') }}
+                        {{ t('views.admin.library.TrackDetail.button.remoteRefresh') }}
                       </fetch-button>
                       <a
                         class="basic item"
@@ -173,7 +176,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                         rel="noopener noreferrer"
                       >
                         <i class="external icon" />
-                        {{ $t('views.admin.library.TrackDetail.link.remoteProfile') }}
+                        {{ t('views.admin.library.TrackDetail.link.remoteProfile') }}
                       </a>
                     </div>
                   </button>
@@ -185,7 +188,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     class="ui labeled icon button"
                   >
                     <i class="edit icon" />
-                    {{ $t('views.admin.library.TrackDetail.button.edit') }}
+                    {{ t('views.admin.library.TrackDetail.button.edit') }}
                   </router-link>
                 </div>
                 <div class="ui buttons">
@@ -193,22 +196,22 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     :class="['ui', {loading: isLoading}, 'basic danger button']"
                     :action="remove"
                   >
-                    {{ $t('views.admin.library.TrackDetail.button.delete') }}
+                    {{ t('views.admin.library.TrackDetail.button.delete') }}
                     <template #modal-header>
                       <p>
-                        {{ $t('views.admin.library.TrackDetail.modal.delete.header') }}
+                        {{ t('views.admin.library.TrackDetail.modal.delete.header') }}
                       </p>
                     </template>
                     <template #modal-content>
                       <div>
                         <p>
-                          {{ $t('views.admin.library.TrackDetail.modal.delete.content.warning') }}
+                          {{ t('views.admin.library.TrackDetail.modal.delete.content.warning') }}
                         </p>
                       </div>
                     </template>
                     <template #modal-confirm>
                       <p>
-                        {{ $t('views.admin.library.TrackDetail.button.delete') }}
+                        {{ t('views.admin.library.TrackDetail.button.delete') }}
                       </p>
                     </template>
                   </dangerous-button>
@@ -225,14 +228,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="info icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.TrackDetail.header.trackData') }}
+                  {{ t('views.admin.library.TrackDetail.header.trackData') }}
                 </div>
               </h3>
               <table class="ui very basic table">
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.track.title') }}
+                      {{ t('views.admin.library.TrackDetail.table.track.title') }}
                     </td>
                     <td>
                       {{ track.title }}
@@ -241,7 +244,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr v-if="track.album">
                     <td>
                       <router-link :to="{name: 'manage.library.albums.detail', params: {id: track.album.id }}">
-                        {{ $t('views.admin.library.TrackDetail.link.album') }}
+                        {{ t('views.admin.library.TrackDetail.link.album') }}
                       </router-link>
                     </td>
                     <td>
@@ -252,7 +255,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.artists.detail', params: {id: track.artist.id }}">
-                        {{ $t('views.admin.library.TrackDetail.link.artist') }}
+                        {{ t('views.admin.library.TrackDetail.link.artist') }}
                       </router-link>
                     </td>
                     <td>
@@ -262,7 +265,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr v-if="track.album">
                     <td>
                       <router-link :to="{name: 'manage.library.artists.detail', params: {id: track.album.artist.id }}">
-                        {{ $t('views.admin.library.TrackDetail.link.albumArtist') }}
+                        {{ t('views.admin.library.TrackDetail.link.albumArtist') }}
                       </router-link>
                     </td>
                     <td>
@@ -271,7 +274,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.track.position') }}
+                      {{ t('views.admin.library.TrackDetail.table.track.position') }}
                     </td>
                     <td>
                       {{ track.position }}
@@ -279,7 +282,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr v-if="track.disc_number">
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.track.discNumber') }}
+                      {{ t('views.admin.library.TrackDetail.table.track.discNumber') }}
                     </td>
                     <td>
                       {{ track.disc_number }}
@@ -287,13 +290,13 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr v-if="track.copyright">
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.track.copyright') }}
+                      {{ t('views.admin.library.TrackDetail.table.track.copyright') }}
                     </td>
                     <td>{{ track.copyright }}</td>
                   </tr>
                   <tr v-if="track.license">
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.track.license') }}
+                      {{ t('views.admin.library.TrackDetail.table.track.license') }}
                     </td>
                     <td>
                       <router-link :to="{name: 'manage.library.tracks', query: {q: getQuery('license', track.license)}}">
@@ -304,7 +307,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr v-if="!track.is_local">
                     <td>
                       <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: track.domain }}">
-                        {{ $t('views.admin.library.TrackDetail.link.domain') }}
+                        {{ t('views.admin.library.TrackDetail.link.domain') }}
                       </router-link>
                     </td>
                     <td>
@@ -313,7 +316,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr v-if="track.description">
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.track.description') }}
+                      {{ t('views.admin.library.TrackDetail.table.track.description') }}
                     </td>
                     <sanitized-html
                       tag="td"
@@ -329,7 +332,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="feed icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.TrackDetail.header.activity') }}&nbsp;
+                  {{ t('views.admin.library.TrackDetail.header.activity') }}&nbsp;
                   <span :data-tooltip="labels.statsWarning"><i class="question circle icon" /></span>
                 </div>
               </h3>
@@ -349,7 +352,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.activity.firstSeen') }}
+                      {{ t('views.admin.library.TrackDetail.table.activity.firstSeen') }}
                     </td>
                     <td>
                       <human-date :date="track.creation_date" />
@@ -357,7 +360,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.activity.listenings') }}
+                      {{ t('views.admin.library.TrackDetail.table.activity.listenings') }}
                     </td>
                     <td>
                       {{ stats.listenings }}
@@ -365,7 +368,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.activity.favorited') }}
+                      {{ t('views.admin.library.TrackDetail.table.activity.favorited') }}
                     </td>
                     <td>
                       {{ stats.track_favorites }}
@@ -373,7 +376,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.activity.playlists') }}
+                      {{ t('views.admin.library.TrackDetail.table.activity.playlists') }}
                     </td>
                     <td>
                       {{ stats.playlists }}
@@ -382,7 +385,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.moderation.reports.list', query: {q: getQuery('target', `track:${track.id}`) }}">
-                        {{ $t('views.admin.library.TrackDetail.link.reports') }}
+                        {{ t('views.admin.library.TrackDetail.link.reports') }}
                       </router-link>
                     </td>
                     <td>
@@ -392,7 +395,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.edits', query: {q: getQuery('target', 'track ' + track.id)}}">
-                        {{ $t('views.admin.library.TrackDetail.link.edits') }}
+                        {{ t('views.admin.library.TrackDetail.link.edits') }}
                       </router-link>
                     </td>
                     <td>
@@ -408,7 +411,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="music icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.TrackDetail.header.trackData') }}&nbsp;
+                  {{ t('views.admin.library.TrackDetail.header.trackData') }}&nbsp;
                   <span :data-tooltip="labels.statsWarning"><i class="question circle icon" /></span>
                 </div>
               </h3>
@@ -428,7 +431,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.trackData.cachedSize') }}
+                      {{ t('views.admin.library.TrackDetail.table.trackData.cachedSize') }}
                     </td>
                     <td>
                       {{ humanSize(stats.media_downloaded_size) }}
@@ -436,7 +439,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TrackDetail.table.trackData.totalSize') }}
+                      {{ t('views.admin.library.TrackDetail.table.trackData.totalSize') }}
                     </td>
                     <td>
                       {{ humanSize(stats.media_total_size) }}
@@ -446,7 +449,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.libraries', query: {q: getQuery('track_id', track.id) }}">
-                        {{ $t('views.admin.library.TrackDetail.link.libraries') }}
+                        {{ t('views.admin.library.TrackDetail.link.libraries') }}
                       </router-link>
                     </td>
                     <td>
@@ -456,7 +459,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.uploads', query: {q: getQuery('track_id', track.id) }}">
-                        {{ $t('views.admin.library.TrackDetail.link.uploads') }}
+                        {{ t('views.admin.library.TrackDetail.link.uploads') }}
                       </router-link>
                     </td>
                     <td>

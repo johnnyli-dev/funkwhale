@@ -101,7 +101,7 @@ const labels = computed(() => ({
     <div class="ui inline form">
       <div class="fields">
         <div class="ui six wide field">
-          <label for="tracks-search">{{ $t('components.manage.library.TracksTable.label.search') }}</label>
+          <label for="tracks-search">{{ t('components.manage.library.TracksTable.label.search') }}</label>
           <form @submit.prevent="query = search.value">
             <input
               id="tracks-search"
@@ -114,7 +114,7 @@ const labels = computed(() => ({
           </form>
         </div>
         <div class="field">
-          <label for="tracks-ordering">{{ $t('components.manage.library.TracksTable.ordering.label') }}</label>
+          <label for="tracks-ordering">{{ t('components.manage.library.TracksTable.ordering.label') }}</label>
           <select
             id="tracks-ordering"
             v-model="ordering"
@@ -130,17 +130,17 @@ const labels = computed(() => ({
           </select>
         </div>
         <div class="field">
-          <label for="tracks-ordering-direction">{{ $t('components.manage.library.TracksTable.ordering.direction.label') }}</label>
+          <label for="tracks-ordering-direction">{{ t('components.manage.library.TracksTable.ordering.direction.label') }}</label>
           <select
             id="tracks-ordering-direction"
             v-model="orderingDirection"
             class="ui dropdown"
           >
             <option value="+">
-              {{ $t('components.manage.library.TracksTable.ordering.direction.ascending') }}
+              {{ t('components.manage.library.TracksTable.ordering.direction.ascending') }}
             </option>
             <option value="-">
-              {{ $t('components.manage.library.TracksTable.ordering.direction.descending') }}
+              {{ t('components.manage.library.TracksTable.ordering.direction.descending') }}
             </option>
           </select>
         </div>
@@ -163,22 +163,22 @@ const labels = computed(() => ({
       >
         <template #header-cells>
           <th>
-            {{ $t('components.manage.library.TracksTable.table.track.header.title') }}
+            {{ t('components.manage.library.TracksTable.table.track.header.title') }}
           </th>
           <th>
-            {{ $t('components.manage.library.TracksTable.table.track.header.album') }}
+            {{ t('components.manage.library.TracksTable.table.track.header.album') }}
           </th>
           <th>
-            {{ $t('components.manage.library.TracksTable.table.track.header.artist') }}
+            {{ t('components.manage.library.TracksTable.table.track.header.artist') }}
           </th>
           <th>
-            {{ $t('components.manage.library.TracksTable.table.track.header.domain') }}
+            {{ t('components.manage.library.TracksTable.table.track.header.domain') }}
           </th>
           <th>
-            {{ $t('components.manage.library.TracksTable.table.track.header.license') }}
+            {{ t('components.manage.library.TracksTable.table.track.header.license') }}
           </th>
           <th>
-            {{ $t('components.manage.library.TracksTable.table.track.header.creationDate') }}
+            {{ t('components.manage.library.TracksTable.table.track.header.creationDate') }}
           </th>
         </template>
         <template
@@ -232,7 +232,7 @@ const labels = computed(() => ({
               @click.prevent="addSearchToken('domain', scope.obj.domain)"
             >
               <i class="home icon" />
-              {{ $t('components.manage.library.TracksTable.link.local') }}
+              {{ t('components.manage.library.TracksTable.link.local') }}
             </a>
           </td>
           <td>
@@ -244,7 +244,7 @@ const labels = computed(() => ({
               @click.prevent="addSearchToken('license', scope.obj.license)"
             >{{ scope.obj.license }}</a>
             <span v-else>
-              {{ $t('components.manage.library.TracksTable.notApplicable') }}
+              {{ t('components.manage.library.TracksTable.notApplicable') }}
             </span>
           </td>
           <td>
@@ -263,7 +263,7 @@ const labels = computed(() => ({
       />
 
       <span v-if="result && result.results.length > 0">
-        {{ $t('components.manage.library.TracksTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
+        {{ t('components.manage.library.TracksTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
       </span>
     </div>
   </div>

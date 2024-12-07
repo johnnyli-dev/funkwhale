@@ -3,11 +3,16 @@ import type { User } from '~/types'
 
 import { hashCode, intToRGB } from '~/utils/color'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 interface Props {
   user: User
   avatar?: boolean
 }
+
+const store = useStore()
+const { t } = useI18n()
 
 const props = withDefaults(defineProps<Props>(), {
   avatar: true
@@ -22,7 +27,7 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${userColor.valu
     <template v-if="avatar">
       <img
         v-if="user.avatar && user.avatar.urls.medium_square_crop"
-        v-lazy="$store.getters['instance/absoluteUrl'](user.avatar.urls.medium_square_crop)"
+        v-lazy="store.getters['instance/absoluteUrl'](user.avatar.urls.medium_square_crop)"
         class="ui tiny circular avatar"
         alt=""
       >
@@ -33,6 +38,6 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${userColor.valu
       >{{ user.username[0] }}</span>
       &nbsp;
     </template>
-    {{ $t('components.common.UserLink.link.username', {username: user.username}) }}
+    {{ t('components.common.UserLink.link.username', {username: user.username}) }}
   </span>
 </template>

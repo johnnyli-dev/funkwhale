@@ -194,7 +194,7 @@ watch(showScan, (shouldShow) => {
       </div>
       <div class="meta">
         <i class="music icon" />
-        {{ $t('views.content.remote.Card.meta.tracks', library.uploads_count) }}
+        {{ t('views.content.remote.Card.meta.tracks', library.uploads_count) }}
       </div>
       <div
         v-if="displayScan && latestScan"
@@ -202,30 +202,30 @@ watch(showScan, (shouldShow) => {
       >
         <template v-if="latestScan.status === 'pending'">
           <i class="hourglass icon" />
-          {{ $t('views.content.remote.Card.label.scanPending') }}
+          {{ t('views.content.remote.Card.label.scanPending') }}
         </template>
         <template v-if="latestScan.status === 'scanning'">
           <i class="loading spinner icon" />
-          {{ $t('views.content.remote.Card.label.scanProgress', {progress: scanProgress}) }}
+          {{ t('views.content.remote.Card.label.scanProgress', {progress: scanProgress}) }}
         </template>
         <template v-else-if="latestScan.status === 'errored'">
           <i class="dangerdownload icon" />
-          {{ $t('views.content.remote.Card.label.scanFailure') }}
+          {{ t('views.content.remote.Card.label.scanFailure') }}
         </template>
         <template v-else-if="latestScan.status === 'finished' && latestScan.errored_files === 0">
           <i class="success download icon" />
-          {{ $t('views.content.remote.Card.label.scanSuccess') }}
+          {{ t('views.content.remote.Card.label.scanSuccess') }}
         </template>
         <template v-else-if="latestScan.status === 'finished' && latestScan.errored_files > 0">
           <i class="warning download icon" />
-          {{ $t('views.content.remote.Card.label.scanPartialSuccess') }}
+          {{ t('views.content.remote.Card.label.scanPartialSuccess') }}
         </template>
         <a
           href=""
           class="link right floated"
           @click.prevent="showScan = !showScan"
         >
-          {{ $t('views.content.remote.Card.link.scanDetails') }}
+          {{ t('views.content.remote.Card.link.scanDetails') }}
           <i
             v-if="showScan"
             class="angle down icon"
@@ -237,9 +237,9 @@ watch(showScan, (shouldShow) => {
         </a>
         <div v-if="showScan">
           <template v-if="latestScan.modification_date">
-            {{ $t('views.content.remote.Card.meta.lastUpdate') }}<human-date :date="latestScan.modification_date" /><br>
+            {{ t('views.content.remote.Card.meta.lastUpdate') }}<human-date :date="latestScan.modification_date" /><br>
           </template>
-          {{ $t('views.content.remote.Card.meta.failedTracks', {tracks: latestScan.errored_files}) }}
+          {{ t('views.content.remote.Card.meta.failedTracks', {tracks: latestScan.errored_files}) }}
         </div>
       </div>
       <div
@@ -251,7 +251,7 @@ watch(showScan, (shouldShow) => {
           class="right floated link"
           @click.prevent="launchScan"
         >
-          {{ $t('views.content.remote.Card.link.scan') }}<i class="paper plane icon" />
+          {{ t('views.content.remote.Card.link.scan') }}<i class="paper plane icon" />
         </a>
       </div>
     </div>
@@ -267,7 +267,7 @@ watch(showScan, (shouldShow) => {
     >
       <div class="ui form">
         <div class="field">
-          <label :for="library.fid">{{ $t('views.content.remote.Card.label.sharingLink') }}</label>
+          <label :for="library.fid">{{ t('views.content.remote.Card.label.sharingLink') }}</label>
           <copy-input
             :id="library.fid"
             :button-classes="'basic'"
@@ -291,20 +291,20 @@ watch(showScan, (shouldShow) => {
           :class="['ui', 'success', {'loading': isLoadingFollow}, 'button']"
           @click="follow()"
         >
-          {{ $t('views.content.remote.Card.button.follow') }}
+          {{ t('views.content.remote.Card.button.follow') }}
         </button>
         <template v-else-if="!library.follow.approved">
           <button
             class="ui disabled button"
           >
             <i class="hourglass icon" />
-            {{ $t('views.content.remote.Card.button.pending') }}
+            {{ t('views.content.remote.Card.button.pending') }}
           </button>
           <button
             class="ui button"
             @click="unfollow"
           >
-            {{ $t('views.content.remote.Card.button.cancel') }}
+            {{ t('views.content.remote.Card.button.cancel') }}
           </button>
         </template>
         <template v-else-if="library.follow.approved">
@@ -312,22 +312,22 @@ watch(showScan, (shouldShow) => {
             :class="['ui', 'button']"
             :action="unfollow"
           >
-            {{ $t('views.content.remote.Card.button.unfollow') }}
+            {{ t('views.content.remote.Card.button.unfollow') }}
             <template #modal-header>
               <p>
-                {{ $t('views.content.remote.Card.modal.unfollow.header') }}
+                {{ t('views.content.remote.Card.modal.unfollow.header') }}
               </p>
             </template>
             <template #modal-content>
               <div>
                 <p>
-                  {{ $t('views.content.remote.Card.modal.unfollow.content.warning') }}
+                  {{ t('views.content.remote.Card.modal.unfollow.content.warning') }}
                 </p>
               </div>
             </template>
             <template #modal-confirm>
               <div>
-                {{ $t('views.content.remote.Card.button.unfollow') }}
+                {{ t('views.content.remote.Card.button.unfollow') }}
               </div>
             </template>
           </dangerous-button>

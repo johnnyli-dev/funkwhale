@@ -2,6 +2,8 @@
 import { truncate } from '~/utils/filters'
 import { useRouter } from 'vue-router'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 import axios from 'axios'
 
@@ -11,8 +13,11 @@ interface Props {
   id: number
 }
 
+const { t } = useI18n()
+
 const props = defineProps<Props>()
 
+const store = useStore()
 const router = useRouter()
 
 const isLoading = ref(false)
@@ -77,7 +82,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     :to="{name: 'library.tags.detail', params: {id: object.name }}"
                   >
                     <i class="info icon" />
-                    {{ $t('views.admin.library.TagDetail.link.localProfile') }}
+                    {{ t('views.admin.library.TagDetail.link.localProfile') }}
                   </router-link>
                   <button
                     v-dropdown
@@ -86,14 +91,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     <i class="dropdown icon" />
                     <div class="menu">
                       <a
-                        v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                        v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
                         class="basic item"
-                        :href="$store.getters['instance/absoluteUrl'](`/api/admin/tags/tag/${object.id}`)"
+                        :href="store.getters['instance/absoluteUrl'](`/api/admin/tags/tag/${object.id}`)"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         <i class="wrench icon" />
-                        {{ $t('views.admin.library.TagDetail.link.django') }}
+                        {{ t('views.admin.library.TagDetail.link.django') }}
                       </a>
                     </div>
                   </button>
@@ -103,22 +108,22 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     :class="['ui', {loading: isLoading}, 'basic danger button']"
                     :action="remove"
                   >
-                    {{ $t('views.admin.library.TagDetail.button.delete') }}
+                    {{ t('views.admin.library.TagDetail.button.delete') }}
                     <template #modal-header>
                       <p>
-                        {{ $t('views.admin.library.TagDetail.modal.delete.header') }}
+                        {{ t('views.admin.library.TagDetail.modal.delete.header') }}
                       </p>
                     </template>
                     <template #modal-content>
                       <div>
                         <p>
-                          {{ $t('views.admin.library.TagDetail.modal.delete.content.warning') }}
+                          {{ t('views.admin.library.TagDetail.modal.delete.content.warning') }}
                         </p>
                       </div>
                     </template>
                     <template #modal-confirm>
                       <p>
-                        {{ $t('views.admin.library.TagDetail.button.delete') }}
+                        {{ t('views.admin.library.TagDetail.button.delete') }}
                       </p>
                     </template>
                   </dangerous-button>
@@ -135,14 +140,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="info icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.TagDetail.header.tagData') }}
+                  {{ t('views.admin.library.TagDetail.header.tagData') }}
                 </div>
               </h3>
               <table class="ui very basic table">
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TagDetail.table.tag.name') }}
+                      {{ t('views.admin.library.TagDetail.table.tag.name') }}
                     </td>
                     <td>
                       {{ object.name }}
@@ -157,14 +162,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="feed icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.TagDetail.header.activity') }}&nbsp;
+                  {{ t('views.admin.library.TagDetail.header.activity') }}&nbsp;
                 </div>
               </h3>
               <table class="ui very basic table">
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.TagDetail.table.activity.firstSeen') }}
+                      {{ t('views.admin.library.TagDetail.table.activity.firstSeen') }}
                     </td>
                     <td>
                       <human-date :date="object.creation_date" />
@@ -179,7 +184,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="music icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.TagDetail.header.audioContent') }}&nbsp;
+                  {{ t('views.admin.library.TagDetail.header.audioContent') }}&nbsp;
                 </div>
               </h3>
               <table class="ui very basic table">
@@ -187,7 +192,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.artists', query: {q: getQuery('tag', object.name) }}">
-                        {{ $t('views.admin.library.TagDetail.link.artists') }}
+                        {{ t('views.admin.library.TagDetail.link.artists') }}
                       </router-link>
                     </td>
                     <td>
@@ -197,7 +202,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.albums', query: {q: getQuery('tag', object.name) }}">
-                        {{ $t('views.admin.library.TagDetail.link.albums') }}
+                        {{ t('views.admin.library.TagDetail.link.albums') }}
                       </router-link>
                     </td>
                     <td>
@@ -207,7 +212,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.tracks', query: {q: getQuery('tag', object.name) }}">
-                        {{ $t('views.admin.library.TagDetail.link.tracks') }}
+                        {{ t('views.admin.library.TagDetail.link.tracks') }}
                       </router-link>
                     </td>
                     <td>

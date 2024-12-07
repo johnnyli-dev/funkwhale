@@ -4,6 +4,8 @@ import type { ContentFilter } from '~/store/moderation'
 
 import { ref, computed, reactive } from 'vue'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
+
 
 import axios from 'axios'
 
@@ -25,6 +27,8 @@ interface Props {
   nextTracksUrl?: string | null
   nextAlbumsUrl?: string | null
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
@@ -65,19 +69,19 @@ const loadMoreAlbums = async () => {
       <div class="ui hidden divider" />
       <div class="ui message">
         <p>
-          {{ $t('components.library.ArtistDetail.message.filter') }}
+          {{ t('components.library.ArtistDetail.message.filter') }}
         </p>
         <router-link
           class="right floated"
           :to="{name: 'settings'}"
         >
-          {{ $t('components.library.ArtistDetail.link.filter') }}
+          {{ t('components.library.ArtistDetail.link.filter') }}
         </router-link>
         <button
           class="ui basic tiny button"
-          @click="$store.dispatch('moderation/deleteContentFilter', contentFilter.uuid)"
+          @click="store.dispatch('moderation/deleteContentFilter', contentFilter.uuid)"
         >
-          {{ $t('components.library.ArtistDetail.button.filter') }}
+          {{ t('components.library.ArtistDetail.button.filter') }}
         </button>
       </div>
     </div>
@@ -92,7 +96,7 @@ const loadMoreAlbums = async () => {
       class="ui vertical stripe segment"
     >
       <h2>
-        {{ $t('components.library.ArtistDetail.header.album') }}
+        {{ t('components.library.ArtistDetail.header.album') }}
       </h2>
       <div class="ui cards app-cards">
         <album-card
@@ -107,7 +111,7 @@ const loadMoreAlbums = async () => {
         :class="['ui', {loading: isLoadingMoreAlbums}, 'button']"
         @click="loadMoreAlbums()"
       >
-        {{ $t('components.library.ArtistDetail.button.more') }}
+        {{ t('components.library.ArtistDetail.button.more') }}
       </button>
     </section>
     <section
@@ -122,7 +126,7 @@ const loadMoreAlbums = async () => {
       >
         <template #header>
           <h2>
-            {{ $t('components.library.ArtistDetail.header.track') }}
+            {{ t('components.library.ArtistDetail.header.track') }}
           </h2>
           <div class="ui hidden divider" />
         </template>
@@ -130,13 +134,13 @@ const loadMoreAlbums = async () => {
     </section>
     <section class="ui vertical stripe segment">
       <h2>
-        {{ $t('components.library.ArtistDetail.header.library') }}
+        {{ t('components.library.ArtistDetail.header.library') }}
       </h2>
       <library-widget
         :url="'artists/' + object.id + '/libraries/'"
         @loaded="emit('libraries-loaded', $event)"
       >
-        {{ $t('components.library.ArtistDetail.description.library') }}
+        {{ t('components.library.ArtistDetail.description.library') }}
       </library-widget>
     </section>
   </div>

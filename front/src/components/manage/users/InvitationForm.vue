@@ -57,7 +57,7 @@ const getUrl = (code: string) => store.getters['instance/absoluteUrl'](router.re
         class="ui negative message"
       >
         <h4 class="header">
-          {{ $t('components.manage.users.InvitationForm.header.failure') }}
+          {{ t('components.manage.users.InvitationForm.header.failure') }}
         </h4>
         <ul class="list">
           <li
@@ -70,7 +70,7 @@ const getUrl = (code: string) => store.getters['instance/absoluteUrl'](router.re
       </div>
       <div class="inline fields">
         <div class="ui field">
-          <label for="invitation-code">{{ $t('components.manage.users.InvitationForm.label.invite') }}</label>
+          <label for="invitation-code">{{ t('components.manage.users.InvitationForm.label.invite') }}</label>
           <input
             v-model="code"
             for="invitation-code"
@@ -85,7 +85,7 @@ const getUrl = (code: string) => store.getters['instance/absoluteUrl'](router.re
             :disabled="isLoading"
             type="submit"
           >
-            {{ $t('components.manage.users.InvitationForm.button.new') }}
+            {{ t('components.manage.users.InvitationForm.button.new') }}
           </button>
         </div>
       </div>
@@ -96,10 +96,10 @@ const getUrl = (code: string) => store.getters['instance/absoluteUrl'](router.re
         <thead>
           <tr>
             <th>
-              {{ $t('components.manage.users.InvitationForm.table.invitation.header.code') }}
+              {{ t('components.manage.users.InvitationForm.table.invitation.header.code') }}
             </th>
             <th>
-              {{ $t('components.manage.users.InvitationForm.table.invitation.header.link') }}
+              {{ t('components.manage.users.InvitationForm.table.invitation.header.link') }}
             </th>
           </tr>
         </thead>
@@ -122,7 +122,7 @@ const getUrl = (code: string) => store.getters['instance/absoluteUrl'](router.re
         class="ui basic button"
         @click="invitations.length = 0"
       >
-        {{ $t('components.manage.users.InvitationForm.button.clear') }}
+        {{ t('components.manage.users.InvitationForm.button.clear') }}
       </button>
     </div>
   </div>

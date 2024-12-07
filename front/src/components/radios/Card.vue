@@ -3,6 +3,7 @@ import type { Radio } from '~/types'
 
 import { ref, computed } from 'vue'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
 
 import RadioButton from './Button.vue'
 
@@ -11,6 +12,8 @@ interface Props {
   customRadio?: Radio | null
   objectId?: string | null
 }
+
+const { t } = useI18n()
 
 const props = withDefaults(defineProps<Props>(), {
   customRadio: null,
@@ -66,11 +69,11 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
         :object-id="objectId"
       />
       <router-link
-        v-if="$store.state.auth.authenticated && type === 'custom' && radio.user.id === $store.state.auth.profile?.id"
+        v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
         class="ui success button right floated"
         :to="{name: 'library.radios.edit', params: {id: customRadioId }}"
       >
-        {{ $t('components.radios.Card.button.edit') }}
+        {{ t('components.radios.Card.button.edit') }}
       </router-link>
     </div>
   </div>

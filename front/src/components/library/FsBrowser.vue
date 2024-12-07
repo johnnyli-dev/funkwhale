@@ -2,6 +2,8 @@
 import type { FileSystem, FSEntry } from '~/types'
 
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
 
 interface Events {
   (e: 'update:modelValue', value: string[]): void
@@ -13,6 +15,8 @@ interface Props {
   loading: boolean
   modelValue: string[]
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = defineProps<Props>()
@@ -42,7 +46,7 @@ const handleClick = (entry: FSEntry) => {
         class="ui button"
         @click.prevent="emit('import')"
       >
-        {{ $t('components.library.FsBrowser.button.import') }}
+        {{ t('components.library.FsBrowser.button.import') }}
       </button>
     </div>
     <div class="ui list component-fs-browser">

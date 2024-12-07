@@ -3,7 +3,7 @@ import type { Track, Album, Artist, Library } from '~/types'
 
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { getDomain } from '~/utils'
 import { useStore } from '~/store'
 
@@ -41,6 +41,7 @@ const totalTracks = ref(0)
 const logger = useLogger()
 const store = useStore()
 const router = useRouter()
+const route = useRoute()
 
 const domain = computed(() => getDomain(object.value?.fid ?? ''))
 const isPlayable = computed(() => !!object.value?.albums.some(album => album.is_playable))
@@ -117,8 +118,8 @@ watch(() => props.id, fetchData, { immediate: true })
                 v-if="albums"
                 class="sub header"
               >
-                {{ $t('components.library.ArtistBase.meta.tracks', totalTracks) }}
-                {{ $t('components.library.ArtistBase.meta.albums', totalAlbums) }}
+                {{ t('components.library.ArtistBase.meta.tracks', totalTracks) }}
+                {{ t('components.library.ArtistBase.meta.albums', totalAlbums) }}
               </div>
             </div>
           </h2>
@@ -140,7 +141,7 @@ watch(() => props.id, fetchData, { immediate: true })
                 class="vibrant"
                 :artist="object"
               >
-                {{ $t('components.library.ArtistBase.button.play') }}
+                {{ t('components.library.ArtistBase.button.play') }}
               </play-button>
             </div>
 
@@ -149,7 +150,7 @@ watch(() => props.id, fetchData, { immediate: true })
               v-model:show="showEmbedModal"
             >
               <h4 class="header">
-                {{ $t('components.library.ArtistBase.modal.embed.header') }}
+                {{ t('components.library.ArtistBase.modal.embed.header') }}
               </h4>
               <div class="scrolling content">
                 <div class="description">
@@ -161,7 +162,7 @@ watch(() => props.id, fetchData, { immediate: true })
               </div>
               <div class="actions">
                 <button class="ui deny button">
-                  {{ $t('components.library.ArtistBase.button.cancel') }}
+                  {{ t('components.library.ArtistBase.button.cancel') }}
                 </button>
               </div>
             </semantic-modal>
@@ -172,20 +173,20 @@ watch(() => props.id, fetchData, { immediate: true })
                   class="ui button"
                   @click="toggleOpen"
                 >
-                  {{ $t('components.library.ArtistBase.button.more') }}
+                  {{ t('components.library.ArtistBase.button.more') }}
                   <i class="dropdown icon" />
                 </button>
               </template>
 
               <template #items>
                 <PopoverItem
-                  v-if="domain != $store.getters['instance/domain']"
+                  v-if="domain != store.getters['instance/domain']"
                   :href="object.fid"
                   target="_blank"
                   class="funkwhale item"
                 >
                   <i class="external icon" />
-                  {{ $t('components.library.ArtistBase.link.domain', {domain: domain}) }}
+                  {{ t('components.library.ArtistBase.link.domain', {domain: domain}) }}
                 </PopoverItem>
 
                 <PopoverItem
@@ -193,7 +194,7 @@ watch(() => props.id, fetchData, { immediate: true })
                   @click="showEmbedModal = !showEmbedModal"
                 >
                   <i class="code icon" />
-                  {{ $t('components.library.ArtistBase.button.embed') }}
+                  {{ t('components.library.ArtistBase.button.embed') }}
                 </PopoverItem>
 
                 <PopoverItem
@@ -202,7 +203,7 @@ watch(() => props.id, fetchData, { immediate: true })
                   rel="noreferrer noopener"
                 >
                   <i class="wikipedia w icon" />
-                  {{ $t('components.library.ArtistBase.link.wikipedia') }}
+                  {{ t('components.library.ArtistBase.link.wikipedia') }}
                 </PopoverItem>
 
                 <PopoverItem
@@ -212,7 +213,7 @@ watch(() => props.id, fetchData, { immediate: true })
                   rel="noreferrer noopener"
                 >
                   <i class="external icon" />
-                  {{ $t('components.library.ArtistBase.link.musicbrainz') }}
+                  {{ t('components.library.ArtistBase.link.musicbrainz') }}
                 </PopoverItem>
 
                 <PopoverItem
@@ -221,7 +222,7 @@ watch(() => props.id, fetchData, { immediate: true })
                   rel="noreferrer noopener"
                 >
                   <i class="external icon" />
-                  {{ $t('components.library.ArtistBase.link.discogs') }}
+                  {{ t('components.library.ArtistBase.link.discogs') }}
                 </PopoverItem>
 
                 <PopoverItem
@@ -229,7 +230,7 @@ watch(() => props.id, fetchData, { immediate: true })
                   :to="{name: 'library.artists.edit', params: {id: object.id }}"
                 >
                   <i class="edit icon" />
-                  {{ $t('components.library.ArtistBase.button.edit') }}
+                  {{ t('components.library.ArtistBase.button.edit') }}
                 </PopoverItem>
 
                 <hr>
@@ -245,21 +246,21 @@ watch(() => props.id, fetchData, { immediate: true })
                 <hr>
 
                 <PopoverItem
-                  v-if="$store.state.auth.availablePermissions['library']"
+                  v-if="store.state.auth.availablePermissions['library']"
                   :to="{name: 'manage.library.artists.detail', params: {id: object.id}}"
                 >
                   <i class="wrench icon" />
-                  {{ $t('components.library.ArtistBase.link.moderation') }}
+                  {{ t('components.library.ArtistBase.link.moderation') }}
                 </PopoverItem>
 
                 <PopoverItem
-                  v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
-                  :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/artist/${object.id}`)"
+                  v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
+                  :href="store.getters['instance/absoluteUrl'](`/api/admin/music/artist/${object.id}`)"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <i class="wrench icon" />
-                  {{ $t('components.library.ArtistBase.link.django') }}
+                  {{ t('components.library.ArtistBase.link.django') }}
                 </PopoverItem>
               </template>
             </Popover>
@@ -267,7 +268,7 @@ watch(() => props.id, fetchData, { immediate: true })
         </div>
       </section>
       <router-view
-        :key="$route.fullPath"
+        :key="route.fullPath"
         :tracks="tracks"
         :next-tracks-url="nextTracksUrl"
         :next-albums-url="nextAlbumsUrl"

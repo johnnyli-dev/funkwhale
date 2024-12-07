@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+
 
 import type { Album } from '~/types'
 
@@ -8,6 +10,8 @@ const play = defineEmit<[album: Album]>()
 interface Props {
   album: Album;
 }
+
+const { t } = useI18n()
 
 const props = defineProps<Props>()
 
@@ -37,7 +41,7 @@ if (import.meta.env.PROD) {
       class="funkwhale link"
       @click.stop="navigate('artist')"
     >
-      {{ ac.credit ?? $t('components.Queue.meta.unknownArtist') }}
+      {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
       {{ ac.joinphrase }}
     </a>
 
@@ -57,7 +61,7 @@ if (import.meta.env.PROD) {
     </router-link>
 
     <template #footer>
-      {{ $t('components.audio.album.Card.meta.tracks', album.tracks?.length || 0) }}
+      {{ t('components.audio.album.Card.meta.tracks', album.tracks?.length || 0) }}
       <fw-options-button />
     </template>
   </fw-card>

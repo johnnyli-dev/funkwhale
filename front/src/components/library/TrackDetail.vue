@@ -3,6 +3,8 @@ import type { Track, Library } from '~/types'
 
 import { humanSize, momentFormat, truncate } from '~/utils/filters'
 import { computed, ref, watchEffect } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 import time from '~/utils/time'
 import axios from 'axios'
@@ -20,6 +22,9 @@ interface Events {
 interface Props {
   track: Track
 }
+
+const store = useStore()
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = defineProps<Props>()
@@ -59,13 +64,13 @@ watchEffect(() => {
           <template v-if="upload">
             <img
               v-if="track.cover && track.cover.urls.large_square_crop"
-              v-lazy="$store.getters['instance/absoluteUrl'](track.cover.urls.large_square_crop)"
+              v-lazy="store.getters['instance/absoluteUrl'](track.cover.urls.large_square_crop)"
               alt="Cover Image"
               class="ui fluid image track-cover-image"
             >
             <img
               v-else-if="track.album && track.album.cover && track.album.cover.urls.large_square_crop"
-              v-lazy="$store.getters['instance/absoluteUrl'](track.album.cover.urls.large_square_crop)"
+              v-lazy="store.getters['instance/absoluteUrl'](track.album.cover.urls.large_square_crop)"
               alt="Cover Image"
               class="ui fluid image track-cover-image"
             >
@@ -77,69 +82,69 @@ watchEffect(() => {
             >
             <h3 class="ui header">
               <span v-if="track.artist_credit?.[0].artist?.content_category === 'music'">
-                {{ $t('components.library.TrackDetail.header.track') }}
+                {{ t('components.library.TrackDetail.header.track') }}
               </span>
               <span v-else>
-                {{ $t('components.library.TrackDetail.header.episode') }}
+                {{ t('components.library.TrackDetail.header.episode') }}
               </span>
             </h3>
             <table class="ui basic table">
               <tbody>
                 <tr>
                   <td>
-                    {{ $t('components.library.TrackDetail.table.track.duration') }}
+                    {{ t('components.library.TrackDetail.table.track.duration') }}
                   </td>
                   <td class="right aligned">
                     <template v-if="upload.duration">
                       {{ time.parse(upload.duration) }}
                     </template>
                     <span v-else>
-                      {{ $t('components.library.TrackDetail.notApplicable') }}
+                      {{ t('components.library.TrackDetail.notApplicable') }}
                     </span>
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    {{ $t('components.library.TrackDetail.table.track.size') }}
+                    {{ t('components.library.TrackDetail.table.track.size') }}
                   </td>
                   <td class="right aligned">
                     <template v-if="upload.size">
                       {{ humanSize(upload.size) }}
                     </template>
                     <span v-else>
-                      {{ $t('components.library.TrackDetail.notApplicable') }}
+                      {{ t('components.library.TrackDetail.notApplicable') }}
                     </span>
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    {{ $t('components.library.TrackDetail.table.track.codec') }}
+                    {{ t('components.library.TrackDetail.table.track.codec') }}
                   </td>
                   <td class="right aligned">
                     <template v-if="upload.extension">
                       {{ upload.extension }}
                     </template>
                     <span v-else>
-                      {{ $t('components.library.TrackDetail.notApplicable') }}
+                      {{ t('components.library.TrackDetail.notApplicable') }}
                     </span>
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    {{ $t('components.library.TrackDetail.table.track.bitrate.label') }}
+                    {{ t('components.library.TrackDetail.table.track.bitrate.label') }}
                   </td>
                   <td class="right aligned">
                     <template v-if="upload.bitrate">
-                      {{ $t('components.library.TrackDetail.table.track.bitrate.value', {bitrate: humanSize(upload.bitrate)}) }}
+                      {{ t('components.library.TrackDetail.table.track.bitrate.value', {bitrate: humanSize(upload.bitrate)}) }}
                     </template>
                     <span v-else>
-                      {{ $t('components.library.TrackDetail.notApplicable') }}
+                      {{ t('components.library.TrackDetail.notApplicable') }}
                     </span>
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    {{ $t('components.library.TrackDetail.table.track.downloads') }}
+                    {{ t('components.library.TrackDetail.table.track.downloads') }}
                   </td>
                   <td class="right aligned">
                     {{ track.downloads_count }}
@@ -160,13 +165,13 @@ watchEffect(() => {
             :can-update="false"
           />
           <h2 class="ui header">
-            {{ $t('components.library.TrackDetail.header.release') }}
+            {{ t('components.library.TrackDetail.header.release') }}
           </h2>
           <table class="ui basic table ellipsis-rows">
             <tbody>
               <tr>
                 <td>
-                  {{ $t('components.library.TrackDetail.table.release.artist') }}
+                  {{ t('components.library.TrackDetail.table.release.artist') }}
                 </td>
                 <td class="right aligned">
                   <template
@@ -187,10 +192,10 @@ watchEffect(() => {
               <tr v-if="track.album">
                 <td>
                   <span v-if="track.album.artist_credit?.[0].artist.content_category === 'music'">
-                    {{ $t('components.library.TrackDetail.table.release.album') }}
+                    {{ t('components.library.TrackDetail.table.release.album') }}
                   </span>
                   <span v-else>
-                    {{ $t('components.library.TrackDetail.table.release.series') }}
+                    {{ t('components.library.TrackDetail.table.release.series') }}
                   </span>
                 </td>
                 <td class="right aligned">
@@ -201,20 +206,20 @@ watchEffect(() => {
               </tr>
               <tr>
                 <td>
-                  {{ $t('components.library.TrackDetail.table.release.year') }}
+                  {{ t('components.library.TrackDetail.table.release.year') }}
                 </td>
                 <td class="right aligned">
                   <template v-if="track.album && track.album.release_date">
                     {{ momentFormat(new Date(track.album.release_date), 'Y') }}
                   </template>
                   <template v-else>
-                    {{ $t('components.library.TrackDetail.notApplicable') }}
+                    {{ t('components.library.TrackDetail.notApplicable') }}
                   </template>
                 </td>
               </tr>
               <tr>
                 <td>
-                  {{ $t('components.library.TrackDetail.table.release.copyright') }}
+                  {{ t('components.library.TrackDetail.table.release.copyright') }}
                 </td>
                 <td class="right aligned">
                   <span
@@ -222,13 +227,13 @@ watchEffect(() => {
                     :title="track.copyright"
                   >{{ truncate(track.copyright, 50) }}</span>
                   <template v-else>
-                    {{ $t('components.library.TrackDetail.notApplicable') }}
+                    {{ t('components.library.TrackDetail.notApplicable') }}
                   </template>
                 </td>
               </tr>
               <tr>
                 <td>
-                  {{ $t('components.library.TrackDetail.table.release.license') }}
+                  {{ t('components.library.TrackDetail.table.release.license') }}
                 </td>
                 <td class="right aligned">
                   <a
@@ -238,13 +243,13 @@ watchEffect(() => {
                     rel="noopener noreferrer"
                   >{{ license.name }}</a>
                   <span v-else>
-                    {{ $t('components.library.TrackDetail.notApplicable') }}
+                    {{ t('components.library.TrackDetail.notApplicable') }}
                   </span>
                 </td>
               </tr>
               <tr v-if="!track.is_local">
                 <td>
-                  {{ $t('components.library.TrackDetail.table.release.url') }}
+                  {{ t('components.library.TrackDetail.table.release.url') }}
                 </td>
                 <td :title="track.fid">
                   <a
@@ -265,10 +270,10 @@ watchEffect(() => {
             rel="noreferrer noopener"
           >
             <i class="external icon" />
-            {{ $t('components.library.TrackDetail.link.musicbrainz') }}
+            {{ t('components.library.TrackDetail.link.musicbrainz') }}
           </a>
           <h2 class="ui header">
-            {{ $t('components.library.TrackDetail.header.playlists') }}
+            {{ t('components.library.TrackDetail.header.playlists') }}
           </h2>
           <playlist-widget
             :url="'playlists/'"
@@ -276,13 +281,13 @@ watchEffect(() => {
           />
 
           <h2 class="ui header">
-            {{ $t('components.library.TrackDetail.header.library') }}
+            {{ t('components.library.TrackDetail.header.library') }}
           </h2>
           <library-widget
             :url="`tracks/${track.id}/libraries/`"
             @loaded="emit('libraries-loaded', $event)"
           >
-            {{ $t('components.library.TrackDetail.description.library') }}
+            {{ t('components.library.TrackDetail.description.library') }}
           </library-widget>
         </div>
       </div>

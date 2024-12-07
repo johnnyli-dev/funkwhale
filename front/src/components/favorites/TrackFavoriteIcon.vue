@@ -36,10 +36,10 @@ const title = computed(() => isFavorite.value
   >
     <i class="heart icon" />
     <span v-if="isFavorite">
-      {{ $t('components.favorites.TrackFavoriteIcon.label.inFavorites') }}
+      {{ t('components.favorites.TrackFavoriteIcon.label.inFavorites') }}
     </span>
     <span v-else>
-      {{ $t('components.favorites.TrackFavoriteIcon.button.add') }}
+      {{ t('components.favorites.TrackFavoriteIcon.button.add') }}
     </span>
   </button>
   <button

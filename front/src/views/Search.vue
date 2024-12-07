@@ -242,7 +242,7 @@ const radioConfig = computed(() => {
       >
         <h2>
           <label for="query">
-            {{ $t('views.Search.header.search') }}
+            {{ t('views.Search.header.search') }}
           </label>
         </h2>
         <div class="ui two column doubling stackable grid container">

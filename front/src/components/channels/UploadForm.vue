@@ -440,7 +440,7 @@ defineExpose({
       class="ui negative message"
     >
       <h4 class="header">
-        {{ $t('components.channels.UploadForm.header.error') }}
+        {{ t('components.channels.UploadForm.header.error') }}
       </h4>
       <ul class="list">
         <li
@@ -453,7 +453,7 @@ defineExpose({
     </div>
     <div :class="['ui', 'required', {hidden: step > 1}, 'field']">
       <label for="channel-dropdown">
-        {{ $t('components.channels.UploadForm.label.channel') }}
+        {{ t('components.channels.UploadForm.label.channel') }}
       </label>
       <div
         id="channel-dropdown"
@@ -476,7 +476,7 @@ defineExpose({
       <div class="content">
         <p>
           <i class="copyright icon" />
-          {{ $t('components.channels.UploadForm.help.license') }}
+          {{ t('components.channels.UploadForm.help.license') }}
         </p>
       </div>
     </div>
@@ -489,7 +489,7 @@ defineExpose({
         <div class="content">
           <p>
             <i class="warning icon" />
-            {{ $t('components.channels.UploadForm.warning.quota') }}
+            {{ t('components.channels.UploadForm.warning.quota') }}
           </p>
         </div>
       </div>
@@ -500,19 +500,19 @@ defineExpose({
         >
           <p>
             <i class="redo icon" />
-            {{ $t('components.channels.UploadForm.message.pending') }}
+            {{ t('components.channels.UploadForm.message.pending') }}
           </p>
           <button
             class="ui basic button"
             @click.stop.prevent="includeDraftUploads = false"
           >
-            {{ $t('components.channels.UploadForm.button.ignore') }}
+            {{ t('components.channels.UploadForm.button.ignore') }}
           </button>
           <button
             class="ui basic button"
             @click.stop.prevent="includeDraftUploads = true"
           >
-            {{ $t('components.channels.UploadForm.button.resume') }}
+            {{ t('components.channels.UploadForm.button.resume') }}
           </button>
         </div>
         <div
@@ -564,13 +564,13 @@ defineExpose({
                 </template>
                 <template v-else>
                   <span v-if="file.active">
-                    {{ $t('components.channels.UploadForm.status.uploading') }}
+                    {{ t('components.channels.UploadForm.status.uploading') }}
                   </span>
                   <span v-else-if="file.error">
-                    {{ $t('components.channels.UploadForm.status.errored') }}
+                    {{ t('components.channels.UploadForm.status.errored') }}
                   </span>
                   <span v-else>
-                    {{ $t('components.channels.UploadForm.status.pending') }}
+                    {{ t('components.channels.UploadForm.status.pending') }}
                   </span>
                   <span class="middle middledot symbol" />
                   {{ humanSize(file.size ?? 0) }}
@@ -580,12 +580,12 @@ defineExpose({
                 </template>
                 <span class="middle middledot symbol" />
                 <a @click.stop.prevent="remove(file)">
-                  {{ $t('components.channels.UploadForm.button.remove') }}
+                  {{ t('components.channels.UploadForm.button.remove') }}
                 </a>
                 <template v-if="file.error">
                   <span class="middle middledot symbol" />
                   <a @click.stop.prevent="retry(file)">
-                    {{ $t('components.channels.UploadForm.button.retry') }}
+                    {{ t('components.channels.UploadForm.button.retry') }}
                   </a>
                 </template>
               </div>
@@ -604,7 +604,7 @@ defineExpose({
           <div class="content">
             <p>
               <i class="info icon" />
-              {{ $t('components.channels.UploadForm.description.extensions', {extensions: $store.state.ui.supportedExtensions.join(', ')}) }}
+              {{ t('components.channels.UploadForm.description.extensions', {extensions: $store.state.ui.supportedExtensions.join(', ')}) }}
             </p>
           </div>
         </div>
@@ -617,11 +617,11 @@ defineExpose({
         >
           <div>
             <i class="upload icon" />&nbsp;
-            {{ $t('components.channels.UploadForm.message.dragAndDrop') }}
+            {{ t('components.channels.UploadForm.message.dragAndDrop') }}
           </div>
           <div class="ui very small divider" />
           <div>
-            {{ $t('components.channels.UploadForm.label.openBrowser') }}
+            {{ t('components.channels.UploadForm.label.openBrowser') }}
           </div>
         </file-upload-widget>
         <div class="ui hidden divider" />

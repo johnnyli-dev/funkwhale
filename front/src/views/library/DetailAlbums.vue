@@ -3,6 +3,10 @@ import type { Library } from '~/types'
 
 import AlbumWidget from '~/components/album/Widget.vue'
 
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 interface Props {
   object: Library
   isOwner: boolean
@@ -26,12 +30,12 @@ defineProps<Props>()
             <span
               v-if="isOwner"
             >
-              {{ $t('views.library.DetailAlbums.empty.upload') }}
+              {{ t('views.library.DetailAlbums.empty.upload') }}
             </span>
             <span
               v-else
             >
-              {{ $t('views.library.DetailAlbums.empty.follow') }}
+              {{ t('views.library.DetailAlbums.empty.follow') }}
             </span>
           </p>
         </empty-state>

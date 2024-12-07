@@ -4,7 +4,7 @@ import type { Track, Artist, Library } from '~/types'
 import { momentFormat } from '~/utils/filters'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { getDomain } from '~/utils'
 import { useStore } from '~/store'
 
@@ -15,6 +15,10 @@ import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import SemanticModal from '~/components/semantic/Modal.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
+import Button from '~/components/ui/Button.vue'
+import Popover from '~/components/ui/Popover.vue'
+import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
+import DangerousButton from '~/components/common/DangerousButton.vue'
 
 import updateQueryString from '~/composables/updateQueryString'
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -41,6 +45,7 @@ const libraries = ref([] as Library[])
 
 const logger = useLogger()
 const router = useRouter()
+const route = useRoute()
 const store = useStore()
 
 const domain = computed(() => getDomain(track.value?.fid ?? ''))
@@ -100,6 +105,8 @@ const remove = async () => {
 
   isLoading.value = false
 }
+
+const open = ref(false)
 </script>
 
 <template>
@@ -158,16 +165,16 @@ const remove = async () => {
                 class="vibrant"
                 :track="track"
               >
-                {{ $t('components.library.TrackBase.button.play') }}
+                {{ t('components.library.TrackBase.button.play') }}
               </play-button>
               &nbsp;
               <track-favorite-icon
-                v-if="$store.state.auth.authenticated"
+                v-if="store.state.auth.authenticated"
                 :border="true"
                 :track="track"
               />
               <track-playlist-icon
-                v-if="$store.state.auth.authenticated"
+                v-if="store.state.auth.authenticated"
                 class="circular"
                 :border="true"
                 :track="track"
@@ -188,7 +195,7 @@ const remove = async () => {
                 v-model:show="showEmbedModal"
               >
                 <h4 class="header">
-                  {{ $t('components.library.TrackBase.modal.embed.header') }}
+                  {{ t('components.library.TrackBase.modal.embed.header') }}
                 </h4>
                 <div class="scrolling content">
                   <div class="description">
@@ -200,7 +207,7 @@ const remove = async () => {
                 </div>
                 <div class="actions">
                   <button class="ui basic deny button">
-                    {{ $t('components.library.TrackBase.button.cancel') }}
+                    {{ t('components.library.TrackBase.button.cancel') }}
                   </button>
                 </div>
               </semantic-modal>
@@ -215,13 +222,13 @@ const remove = async () => {
                   style="right: 0; left: auto"
                 >
                   <a
-                    v-if="domain != $store.getters['instance/domain']"
+                    v-if="domain != store.getters['instance/domain']"
                     :href="track.fid"
                     target="_blank"
                     class="basic item"
                   >
                     <i class="external icon" />
-                    {{ $t('components.library.TrackBase.link.domain', {domain: domain}) }}
+                    {{ t('components.library.TrackBase.link.domain', {domain: domain}) }}
                   </a>
                   <div
                     v-if="isEmbedable"
@@ -230,7 +237,7 @@ const remove = async () => {
                     @click="showEmbedModal = !showEmbedModal"
                   >
                     <i class="code icon" />
-                    {{ $t('components.library.TrackBase.button.embed') }}
+                    {{ t('components.library.TrackBase.button.embed') }}
                   </div>
                   <a
                     :href="wikipediaUrl"
@@ -239,7 +246,7 @@ const remove = async () => {
                     class="basic item"
                   >
                     <i class="wikipedia w icon" />
-                    {{ $t('components.library.TrackBase.link.wikipedia') }}
+                    {{ t('components.library.TrackBase.link.wikipedia') }}
                   </a>
                   <a
                     v-if="discogsUrl"
@@ -249,7 +256,7 @@ const remove = async () => {
                     class="basic item"
                   >
                     <i class="external icon" />
-                    {{ $t('components.library.TrackBase.link.discogs') }}
+                    {{ t('components.library.TrackBase.link.discogs') }}
                   </a>
                   <router-link
                     v-if="track.is_local"
@@ -257,30 +264,30 @@ const remove = async () => {
                     class="basic item"
                   >
                     <i class="edit icon" />
-                    {{ $t('components.library.TrackBase.button.edit') }}
+                    {{ t('components.library.TrackBase.button.edit') }}
                   </router-link>
                   <dangerous-button
-                    v-if="artist && $store.state.auth.authenticated && artist.channel && artist.attributed_to.full_username === $store.state.auth.fullUsername"
+                    v-if="artist && store.state.auth.authenticated && artist.channel && artist.attributed_to.full_username === store.state.auth.fullUsername"
                     :class="['ui', {loading: isLoading}, 'item']"
                     @confirm="remove()"
                   >
                     <i class="ui trash icon" />
-                    {{ $t('components.library.TrackBase.button.delete') }}
+                    {{ t('components.library.TrackBase.button.delete') }}
                     <template #modal-header>
                       <p>
-                        {{ $t('components.library.TrackBase.modal.delete.header') }}
+                        {{ t('components.library.TrackBase.modal.delete.header') }}
                       </p>
                     </template>
                     <template #modal-content>
                       <div>
                         <p>
-                          {{ $t('components.library.TrackBase.modal.delete.content.warning') }}
+                          {{ t('components.library.TrackBase.modal.delete.content.warning') }}
                         </p>
                       </div>
                     </template>
                     <template #modal-confirm>
                       <p>
-                        {{ $t('components.library.TrackBase.button.delete') }}
+                        {{ t('components.library.TrackBase.button.delete') }}
                       </p>
                     </template>
                   </dangerous-button>
@@ -296,22 +303,22 @@ const remove = async () => {
                   </div>
                   <div class="divider" />
                   <router-link
-                    v-if="$store.state.auth.availablePermissions['library']"
+                    v-if="store.state.auth.availablePermissions['library']"
                     class="basic item"
                     :to="{name: 'manage.library.tracks.detail', params: {id: track.id}}"
                   >
                     <i class="wrench icon" />
-                    {{ $t('components.library.TrackBase.link.moderation') }}
+                    {{ t('components.library.TrackBase.link.moderation') }}
                   </router-link>
                   <a
-                    v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                    v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
                     class="basic item"
-                    :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/track/${track.id}`)"
+                    :href="store.getters['instance/absoluteUrl'](`/api/admin/music/track/${track.id}`)"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <i class="wrench icon" />
-                    {{ $t('components.library.TrackBase.link.django') }}
+                    {{ t('components.library.TrackBase.link.django') }}
                   </a>
                 </div>
               </button>
@@ -321,7 +328,7 @@ const remove = async () => {
       </section>
       <router-view
         v-if="track"
-        :key="$route.fullPath"
+        :key="route.fullPath"
         :track="track"
         :object="track"
         object-type="track"

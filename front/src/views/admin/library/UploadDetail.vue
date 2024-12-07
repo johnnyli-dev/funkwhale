@@ -4,6 +4,8 @@ import type { PrivacyLevel, ImportStatus } from '~/types'
 import { humanSize, truncate } from '~/utils/filters'
 import { useRouter } from 'vue-router'
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 import time from '~/utils/time'
 import axios from 'axios'
@@ -17,10 +19,13 @@ interface Props {
   id: number
 }
 
+const router = useRouter()
+const store = useStore()
+const { t } = useI18n()
+
 const props = defineProps<Props>()
 
 const sharedLabels = useSharedLabels()
-const router = useRouter()
 
 const privacyLevels = computed(() => sharedLabels.fields.privacy_level.shortChoices[object.value.library.privacy_level as PrivacyLevel])
 const importStatus = computed(() => sharedLabels.fields.import_status.choices[object.value.import_status as ImportStatus].label)
@@ -89,7 +94,7 @@ const showUploadDetailModal = ref(false)
                     <template v-if="object.is_local">
                       <span class="ui tiny accent label">
                         <i class="home icon" />
-                        {{ $t('views.admin.library.UploadDetail.header.local') }}
+                        {{ t('views.admin.library.UploadDetail.header.local') }}
                       </span>
                       &nbsp;
                     </template>
@@ -99,14 +104,14 @@ const showUploadDetailModal = ref(false)
               <div class="header-buttons">
                 <div class="ui icon buttons">
                   <a
-                    v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                    v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
                     class="ui labeled icon button"
-                    :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/upload/${object.id}`)"
+                    :href="store.getters['instance/absoluteUrl'](`/api/admin/music/upload/${object.id}`)"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <i class="wrench icon" />
-                    {{ $t('views.admin.library.UploadDetail.link.django') }}
+                    {{ t('views.admin.library.UploadDetail.link.django') }}
                   </a>
                   <button
                     v-dropdown
@@ -115,14 +120,14 @@ const showUploadDetailModal = ref(false)
                     <i class="dropdown icon" />
                     <div class="menu">
                       <a
-                        v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                        v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
                         class="basic item"
-                        :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/upload/${object.id}`)"
+                        :href="store.getters['instance/absoluteUrl'](`/api/admin/music/upload/${object.id}`)"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         <i class="wrench icon" />
-                        {{ $t('views.admin.library.UploadDetail.link.django') }}
+                        {{ t('views.admin.library.UploadDetail.link.django') }}
                       </a>
                       <a
                         class="basic item"
@@ -131,7 +136,7 @@ const showUploadDetailModal = ref(false)
                         rel="noopener noreferrer"
                       >
                         <i class="external icon" />
-                        {{ $t('views.admin.library.UploadDetail.link.remoteProfile') }}
+                        {{ t('views.admin.library.UploadDetail.link.remoteProfile') }}
                       </a>
                     </div>
                   </button>
@@ -140,12 +145,12 @@ const showUploadDetailModal = ref(false)
                   <a
                     v-if="object.audio_file"
                     class="ui labeled icon button"
-                    :href="$store.getters['instance/absoluteUrl'](object.audio_file)"
+                    :href="store.getters['instance/absoluteUrl'](object.audio_file)"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <i class="download icon" />
-                    {{ $t('views.admin.library.UploadDetail.button.download') }}
+                    {{ t('views.admin.library.UploadDetail.button.download') }}
                   </a>
                 </div>
                 <div class="ui buttons">
@@ -153,22 +158,22 @@ const showUploadDetailModal = ref(false)
                     :class="['ui', {loading: isLoading}, 'basic danger button']"
                     :action="remove"
                   >
-                    {{ $t('views.admin.library.UploadDetail.button.delete') }}
+                    {{ t('views.admin.library.UploadDetail.button.delete') }}
                     <template #modal-header>
                       <p>
-                        {{ $t('views.admin.library.UploadDetail.modal.delete.header') }}
+                        {{ t('views.admin.library.UploadDetail.modal.delete.header') }}
                       </p>
                     </template>
                     <template #modal-content>
                       <div>
                         <p>
-                          {{ $t('views.admin.library.UploadDetail.modal.delete.content.warning') }}
+                          {{ t('views.admin.library.UploadDetail.modal.delete.content.warning') }}
                         </p>
                       </div>
                     </template>
                     <template #modal-confirm>
                       <p>
-                        {{ $t('views.admin.library.UploadDetail.button.delete') }}
+                        {{ t('views.admin.library.UploadDetail.button.delete') }}
                       </p>
                     </template>
                   </dangerous-button>
@@ -185,14 +190,14 @@ const showUploadDetailModal = ref(false)
               <h3 class="ui header">
                 <i class="info icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.UploadDetail.header.uploadData') }}
+                  {{ t('views.admin.library.UploadDetail.header.uploadData') }}
                 </div>
               </h3>
               <table class="ui very basic table">
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.UploadDetail.table.upload.name') }}
+                      {{ t('views.admin.library.UploadDetail.table.upload.name') }}
                     </td>
                     <td>
                       {{ displayName(object) }}
@@ -201,7 +206,7 @@ const showUploadDetailModal = ref(false)
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.uploads', query: {q: getQuery('privacy_level', object.library.privacy_level) }}">
-                        {{ $t('views.admin.library.UploadDetail.link.visibility') }}
+                        {{ t('views.admin.library.UploadDetail.link.visibility') }}
                       </router-link>
                     </td>
                     <td>
@@ -211,7 +216,7 @@ const showUploadDetailModal = ref(false)
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.moderation.accounts.detail', params: {id: object.library.actor.full_username }}">
-                        {{ $t('views.admin.library.UploadDetail.link.account') }}
+                        {{ t('views.admin.library.UploadDetail.link.account') }}
                       </router-link>
                     </td>
                     <td>
@@ -221,7 +226,7 @@ const showUploadDetailModal = ref(false)
                   <tr v-if="!object.is_local">
                     <td>
                       <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: object.domain }}">
-                        {{ $t('views.admin.library.UploadDetail.link.domain') }}
+                        {{ t('views.admin.library.UploadDetail.link.domain') }}
                       </router-link>
                     </td>
                     <td>
@@ -231,7 +236,7 @@ const showUploadDetailModal = ref(false)
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.uploads', query: {q: getQuery('status', object.import_status) }}">
-                        {{ $t('views.admin.library.UploadDetail.link.importStatus') }}
+                        {{ t('views.admin.library.UploadDetail.link.importStatus') }}
                       </router-link>
                     </td>
                     <td>
@@ -248,7 +253,7 @@ const showUploadDetailModal = ref(false)
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.libraries.detail', params: {id: object.library.uuid }}">
-                        {{ $t('views.admin.library.UploadDetail.link.library') }}
+                        {{ t('views.admin.library.UploadDetail.link.library') }}
                       </router-link>
                     </td>
                     <td>
@@ -264,14 +269,14 @@ const showUploadDetailModal = ref(false)
               <h3 class="ui header">
                 <i class="feed icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.UploadDetail.header.activity') }}&nbsp;
+                  {{ t('views.admin.library.UploadDetail.header.activity') }}&nbsp;
                 </div>
               </h3>
               <table class="ui very basic table">
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.UploadDetail.table.activity.firstSeen') }}
+                      {{ t('views.admin.library.UploadDetail.table.activity.firstSeen') }}
                     </td>
                     <td>
                       <human-date :date="object.creation_date" />
@@ -279,7 +284,7 @@ const showUploadDetailModal = ref(false)
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.UploadDetail.table.activity.accessedDate') }}
+                      {{ t('views.admin.library.UploadDetail.table.activity.accessedDate') }}
                     </td>
                     <td>
                       <human-date
@@ -289,7 +294,7 @@ const showUploadDetailModal = ref(false)
                       <span
                         v-else
                       >
-                        {{ $t('views.admin.library.UploadDetail.notApplicable') }}
+                        {{ t('views.admin.library.UploadDetail.notApplicable') }}
                       </span>
                     </td>
                   </tr>
@@ -302,7 +307,7 @@ const showUploadDetailModal = ref(false)
               <h3 class="ui header">
                 <i class="music icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.UploadDetail.header.audioContent') }}&nbsp;
+                  {{ t('views.admin.library.UploadDetail.header.audioContent') }}&nbsp;
                 </div>
               </h3>
               <table class="ui very basic table">
@@ -310,7 +315,7 @@ const showUploadDetailModal = ref(false)
                   <tr v-if="object.track">
                     <td>
                       <router-link :to="{name: 'manage.library.tracks.detail', params: {id: object.track.id }}">
-                        {{ $t('views.admin.library.UploadDetail.table.audioContent.track') }}
+                        {{ t('views.admin.library.UploadDetail.table.audioContent.track') }}
                       </router-link>
                     </td>
                     <td>
@@ -319,7 +324,7 @@ const showUploadDetailModal = ref(false)
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.UploadDetail.table.audioContent.cachedSize') }}
+                      {{ t('views.admin.library.UploadDetail.table.audioContent.cachedSize') }}
                     </td>
                     <td>
                       <template v-if="object.audio_file">
@@ -328,13 +333,13 @@ const showUploadDetailModal = ref(false)
                       <span
                         v-else
                       >
-                        {{ $t('views.admin.library.UploadDetail.notApplicable') }}
+                        {{ t('views.admin.library.UploadDetail.notApplicable') }}
                       </span>
                     </td>
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.UploadDetail.table.audioContent.size') }}
+                      {{ t('views.admin.library.UploadDetail.table.audioContent.size') }}
                     </td>
                     <td>
                       {{ humanSize(object.size) }}
@@ -342,22 +347,22 @@ const showUploadDetailModal = ref(false)
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.UploadDetail.table.audioContent.bitrate.label') }}
+                      {{ t('views.admin.library.UploadDetail.table.audioContent.bitrate.label') }}
                     </td>
                     <td>
                       <template v-if="object.bitrate">
-                        {{ $t('views.admin.library.UploadDetail.table.audioContent.bitrate.value', {bitrate: humanSize(object.bitrate)}) }}
+                        {{ t('views.admin.library.UploadDetail.table.audioContent.bitrate.value', {bitrate: humanSize(object.bitrate)}) }}
                       </template>
                       <span
                         v-else
                       >
-                        {{ $t('views.admin.library.UploadDetail.notApplicable') }}
+                        {{ t('views.admin.library.UploadDetail.notApplicable') }}
                       </span>
                     </td>
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.UploadDetail.table.audioContent.duration') }}
+                      {{ t('views.admin.library.UploadDetail.table.audioContent.duration') }}
                     </td>
                     <td>
                       <template v-if="object.duration">
@@ -366,14 +371,14 @@ const showUploadDetailModal = ref(false)
                       <span
                         v-else
                       >
-                        {{ $t('views.admin.library.UploadDetail.notApplicable') }}
+                        {{ t('views.admin.library.UploadDetail.notApplicable') }}
                       </span>
                     </td>
                   </tr>
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.uploads', query: {q: getQuery('type', object.mimetype) }}">
-                        {{ $t('views.admin.library.UploadDetail.link.type') }}
+                        {{ t('views.admin.library.UploadDetail.link.type') }}
                       </router-link>
                     </td>
                     <td>
@@ -383,7 +388,7 @@ const showUploadDetailModal = ref(false)
                       <span
                         v-else
                       >
-                        {{ $t('views.admin.library.UploadDetail.notApplicable') }}
+                        {{ t('views.admin.library.UploadDetail.notApplicable') }}
                       </span>
                     </td>
                   </tr>

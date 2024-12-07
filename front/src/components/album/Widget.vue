@@ -3,12 +3,16 @@ import type { Album } from '~/types'
 
 import { reactive, ref, watch } from 'vue'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
+
 
 import axios from 'axios'
 
 import AlbumCard from '~/components/album/Card.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
+
+const { t } = useI18n()
 
 interface Props {
   filters: Record<string, string | boolean>
@@ -112,7 +116,7 @@ watch(
         :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
-        {{ $t('components.audio.album.Widget.button.more') }}
+        {{ t('components.audio.album.Widget.button.more') }}
       </button>
     </template>
   </div>

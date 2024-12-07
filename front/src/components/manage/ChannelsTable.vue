@@ -92,7 +92,7 @@ const labels = computed(() => ({
     <div class="ui inline form">
       <div class="fields">
         <div class="ui six wide field">
-          <label for="channel-search">{{ $t('components.manage.ChannelsTable.label.search') }}</label>
+          <label for="channel-search">{{ t('components.manage.ChannelsTable.label.search') }}</label>
           <form @submit.prevent="query = search.value">
             <input
               id="channel-search"
@@ -105,7 +105,7 @@ const labels = computed(() => ({
           </form>
         </div>
         <div class="field">
-          <label for="channel-category">{{ $t('components.manage.ChannelsTable.label.category') }}</label>
+          <label for="channel-category">{{ t('components.manage.ChannelsTable.label.category') }}</label>
           <select
             id="channel-category"
             class="ui dropdown"
@@ -113,7 +113,7 @@ const labels = computed(() => ({
             @change="addSearchToken('category', ($event.target as HTMLSelectElement).value)"
           >
             <option value="">
-              {{ $t('components.manage.ChannelsTable.option.all') }}
+              {{ t('components.manage.ChannelsTable.option.all') }}
             </option>
             <option value="podcast">
               {{ sharedLabels.fields.content_category.choices.podcast }}
@@ -127,7 +127,7 @@ const labels = computed(() => ({
           </select>
         </div>
         <div class="field">
-          <label for="channel-ordering">{{ $t('components.manage.ChannelsTable.ordering.label') }}</label>
+          <label for="channel-ordering">{{ t('components.manage.ChannelsTable.ordering.label') }}</label>
           <select
             id="channel-ordering"
             v-model="ordering"
@@ -143,17 +143,17 @@ const labels = computed(() => ({
           </select>
         </div>
         <div class="field">
-          <label for="channel-ordering-direction">{{ $t('components.manage.ChannelsTable.ordering.direction.label') }}</label>
+          <label for="channel-ordering-direction">{{ t('components.manage.ChannelsTable.ordering.direction.label') }}</label>
           <select
             id="channel-ordering-direction"
             v-model="orderingDirection"
             class="ui dropdown"
           >
             <option value="+">
-              {{ $t('components.manage.ChannelsTable.ordering.direction.ascending') }}
+              {{ t('components.manage.ChannelsTable.ordering.direction.ascending') }}
             </option>
             <option value="-">
-              {{ $t('components.manage.ChannelsTable.ordering.direction.descending') }}
+              {{ t('components.manage.ChannelsTable.ordering.direction.descending') }}
             </option>
           </select>
         </div>
@@ -176,22 +176,22 @@ const labels = computed(() => ({
       >
         <template #header-cells>
           <th>
-            {{ $t('components.manage.ChannelsTable.table.channel.header.name') }}
+            {{ t('components.manage.ChannelsTable.table.channel.header.name') }}
           </th>
           <th>
-            {{ $t('components.manage.ChannelsTable.table.channel.header.account') }}
+            {{ t('components.manage.ChannelsTable.table.channel.header.account') }}
           </th>
           <th>
-            {{ $t('components.manage.ChannelsTable.table.channel.header.domain') }}
+            {{ t('components.manage.ChannelsTable.table.channel.header.domain') }}
           </th>
           <th>
-            {{ $t('components.manage.ChannelsTable.table.channel.header.albums') }}
+            {{ t('components.manage.ChannelsTable.table.channel.header.albums') }}
           </th>
           <th>
-            {{ $t('components.manage.ChannelsTable.table.channel.header.tracks') }}
+            {{ t('components.manage.ChannelsTable.table.channel.header.tracks') }}
           </th>
           <th>
-            {{ $t('components.manage.ChannelsTable.table.channel.header.creationDate') }}
+            {{ t('components.manage.ChannelsTable.table.channel.header.creationDate') }}
           </th>
         </template>
         <template
@@ -232,7 +232,7 @@ const labels = computed(() => ({
               @click.prevent="addSearchToken('domain', scope.obj.attributed_to.domain)"
             >
               <i class="home icon" />
-              {{ $t('components.manage.ChannelsTable.link.local') }}
+              {{ t('components.manage.ChannelsTable.link.local') }}
             </a>
           </td>
           <td>
@@ -257,7 +257,7 @@ const labels = computed(() => ({
       />
 
       <span v-if="result && result.results.length > 0">
-        {{ $t('components.manage.ChannelsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
+        {{ t('components.manage.ChannelsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
       </span>
     </div>
   </div>

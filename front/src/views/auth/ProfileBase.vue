@@ -100,7 +100,7 @@ watch(props, fetchData, { immediate: true })
                 class="basic item"
               >
                 <i class="external icon" />
-                {{ $t('views.auth.ProfileBase.link.domainView', {domain: object.domain}) }}
+                {{ t('views.auth.ProfileBase.link.domainView', {domain: object.domain}) }}
               </a>
               <div
                 v-for="obj in getReportableObjects({account: object})"
@@ -119,7 +119,7 @@ watch(props, fetchData, { immediate: true })
                 :to="{name: 'manage.moderation.accounts.detail', params: {id: object.full_username}}"
               >
                 <i class="wrench icon" />
-                {{ $t('views.auth.ProfileBase.link.moderation') }}
+                {{ t('views.auth.ProfileBase.link.moderation') }}
               </router-link>
             </div>
           </button>
@@ -152,7 +152,7 @@ watch(props, fetchData, { immediate: true })
             <template v-if="object.full_username === $store.state.auth.fullUsername">
               <div class="ui very small hidden divider" />
               <div class="ui basic success label">
-                {{ $t('views.auth.ProfileBase.label.self') }}
+                {{ t('views.auth.ProfileBase.label.self') }}
               </div>
             </template>
           </h1>
@@ -175,13 +175,13 @@ watch(props, fetchData, { immediate: true })
                   class="item"
                   :to="{name: 'profile.overview', params: routerParams}"
                 >
-                  {{ $t('views.auth.ProfileBase.link.overview') }}
+                  {{ t('views.auth.ProfileBase.link.overview') }}
                 </router-link>
                 <router-link
                   class="item"
                   :to="{name: 'profile.activity', params: routerParams}"
                 >
-                  {{ $t('views.auth.ProfileBase.link.activity') }}
+                  {{ t('views.auth.ProfileBase.link.activity') }}
                 </router-link>
               </div>
               <div class="ui hidden divider" />

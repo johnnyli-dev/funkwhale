@@ -3,6 +3,7 @@ import type { Cover, Track, BackendResponse, BackendError } from '~/types'
 
 import { clone } from 'lodash-es'
 import { ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 import PodcastTable from '~/components/audio/podcast/Table.vue'
@@ -18,6 +19,7 @@ interface Props {
   defaultCover: Cover | null
   isPodcast: boolean
 }
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
@@ -103,7 +105,7 @@ watch(page, fetchData, { immediate: true })
         @refresh="fetchData()"
       >
         <p>
-          {{ $t('components.audio.ChannelEntries.help.subscribe') }}
+          {{ t('components.audio.ChannelEntries.help.subscribe') }}
         </p>
       </empty-state>
     </template>

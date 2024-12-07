@@ -2,10 +2,14 @@
 import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
 import { get } from 'lodash-es'
+import { useStore } from '~/store'
+import { useRoute } from 'vue-router'
 
 import axios from 'axios'
 
+const store = useStore()
 const { t } = useI18n()
+const route = useRoute()
 
 const allowListEnabled = ref(false)
 const labels = computed(() => ({
@@ -35,41 +39,41 @@ fetchNodeInfo()
         class="ui item"
         :to="{name: 'manage.moderation.reports.list', query: {q: 'resolved:no'}}"
       >
-        {{ $t('views.admin.moderation.Base.link.reports') }}
+        {{ t('views.admin.moderation.Base.link.reports') }}
         <div
-          v-if="$store.state.ui.notifications.pendingReviewReports > 0"
+          v-if="store.state.ui.notifications.pendingReviewReports > 0"
           :class="['ui', 'circular', 'mini', 'right floated', 'accent', 'label']"
         >
-          {{ $store.state.ui.notifications.pendingReviewReports }}
+          {{ store.state.ui.notifications.pendingReviewReports }}
         </div>
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.moderation.requests.list', query: {q: 'status:pending'}}"
       >
-        {{ $t('views.admin.moderation.Base.link.userRequests') }}
+        {{ t('views.admin.moderation.Base.link.userRequests') }}
         <div
-          v-if="$store.state.ui.notifications.pendingReviewRequests > 0"
+          v-if="store.state.ui.notifications.pendingReviewRequests > 0"
           :class="['ui', 'circular', 'mini', 'right floated', 'accent', 'label']"
         >
-          {{ $store.state.ui.notifications.pendingReviewRequests }}
+          {{ store.state.ui.notifications.pendingReviewRequests }}
         </div>
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.moderation.domains.list'}"
       >
-        {{ $t('views.admin.moderation.Base.link.domains') }}
+        {{ t('views.admin.moderation.Base.link.domains') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.moderation.accounts.list'}"
       >
-        {{ $t('views.admin.moderation.Base.link.accounts') }}
+        {{ t('views.admin.moderation.Base.link.accounts') }}
       </router-link>
     </nav>
     <router-view
-      :key="$route.fullPath"
+      :key="route.fullPath"
       :allow-list-enabled="allowListEnabled"
     />
   </div>

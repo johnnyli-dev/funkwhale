@@ -82,26 +82,26 @@ fetchToken()
     @submit.prevent="requestNewToken()"
   >
     <h2>
-      {{ $t('components.auth.SubsonicTokenForm.header.subsonic') }}
+      {{ t('components.auth.SubsonicTokenForm.header.subsonic') }}
     </h2>
     <p
       v-if="!subsonicEnabled"
       class="ui message"
     >
-      {{ $t('components.auth.SubsonicTokenForm.message.unavailable') }}
+      {{ t('components.auth.SubsonicTokenForm.message.unavailable') }}
     </p>
     <p>
-      {{ $t('components.auth.SubsonicTokenForm.description.subsonic.paragraph1') }}&nbsp;{{ $t('components.auth.SubsonicTokenForm.description.subsonic.paragraph2') }}
+      {{ t('components.auth.SubsonicTokenForm.description.subsonic.paragraph1') }}&nbsp;{{ t('components.auth.SubsonicTokenForm.description.subsonic.paragraph2') }}
     </p>
     <p>
-      {{ $t('components.auth.SubsonicTokenForm.description.subsonic.paragraph3') }}
+      {{ t('components.auth.SubsonicTokenForm.description.subsonic.paragraph3') }}
     </p>
     <p>
       <a
         href="https://docs.funkwhale.audio/users/apps.html#subsonic-compatible-clients"
         target="_blank"
       >
-        {{ $t('components.auth.SubsonicTokenForm.link.apps') }}
+        {{ t('components.auth.SubsonicTokenForm.link.apps') }}
       </a>
     </p>
     <div
@@ -118,7 +118,7 @@ fetchToken()
       class="ui negative message"
     >
       <h4 class="header">
-        {{ $t('components.auth.SubsonicTokenForm.header.error') }}
+        {{ t('components.auth.SubsonicTokenForm.header.error') }}
       </h4>
       <ul class="list">
         <li
@@ -152,20 +152,20 @@ fetchToken()
         :class="['ui', {'loading': isLoading}, 'button']"
         :action="requestNewToken"
       >
-        {{ $t('components.auth.SubsonicTokenForm.button.newPassword') }}
+        {{ t('components.auth.SubsonicTokenForm.button.newPassword') }}
         <template #modal-header>
           <p>
-            {{ $t('components.auth.SubsonicTokenForm.modal.newPassword.header') }}
+            {{ t('components.auth.SubsonicTokenForm.modal.newPassword.header') }}
           </p>
         </template>
         <template #modal-content>
           <p>
-            {{ $t('components.auth.SubsonicTokenForm.modal.newPassword.content.warning') }}
+            {{ t('components.auth.SubsonicTokenForm.modal.newPassword.content.warning') }}
           </p>
         </template>
         <template #modal-confirm>
           <div>
-            {{ $t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
+            {{ t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
           </div>
         </template>
       </dangerous-button>
@@ -175,27 +175,27 @@ fetchToken()
         :class="['ui', {'loading': isLoading}, 'button']"
         @click="requestNewToken"
       >
-        {{ $t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
+        {{ t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
       </button>
       <dangerous-button
         v-if="token"
         :class="['ui', {'loading': isLoading}, 'warning', 'button']"
         :action="disable"
       >
-        {{ $t('components.auth.SubsonicTokenForm.button.disable') }}
+        {{ t('components.auth.SubsonicTokenForm.button.disable') }}
         <template #modal-header>
           <p>
-            {{ $t('components.auth.SubsonicTokenForm.modal.disableSubsonic.header') }}
+            {{ t('components.auth.SubsonicTokenForm.modal.disableSubsonic.header') }}
           </p>
         </template>
         <template #modal-content>
           <p>
-            {{ $t('components.auth.SubsonicTokenForm.modal.disableSubsonic.content.warning') }}
+            {{ t('components.auth.SubsonicTokenForm.modal.disableSubsonic.content.warning') }}
           </p>
         </template>
         <template #modal-confirm>
           <div>
-            {{ $t('components.auth.SubsonicTokenForm.button.confirmDisable') }}
+            {{ t('components.auth.SubsonicTokenForm.button.confirmDisable') }}
           </div>
         </template>
       </dangerous-button>

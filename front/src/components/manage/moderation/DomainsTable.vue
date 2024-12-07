@@ -124,7 +124,7 @@ const labels = computed(() => ({
     <div class="ui inline form">
       <div class="fields">
         <div class="ui field">
-          <label for="domains-search">{{ $t('components.manage.moderation.DomainsTable.label.search') }}</label>
+          <label for="domains-search">{{ t('components.manage.moderation.DomainsTable.label.search') }}</label>
           <input
             id="domains-search"
             v-model="query"
@@ -137,25 +137,25 @@ const labels = computed(() => ({
           v-if="allowListEnabled"
           class="field"
         >
-          <label for="domains-allow-list">{{ $t('components.manage.moderation.DomainsTable.label.inList') }}</label>
+          <label for="domains-allow-list">{{ t('components.manage.moderation.DomainsTable.label.inList') }}</label>
           <select
             id="domains-allow-list"
             v-model="allowed"
             class="ui dropdown"
           >
             <option :value="null">
-              {{ $t('components.manage.moderation.DomainsTable.option.all') }}
+              {{ t('components.manage.moderation.DomainsTable.option.all') }}
             </option>
             <option :value="true">
-              {{ $t('components.manage.moderation.DomainsTable.option.yes') }}
+              {{ t('components.manage.moderation.DomainsTable.option.yes') }}
             </option>
             <option :value="false">
-              {{ $t('components.manage.moderation.DomainsTable.option.no') }}
+              {{ t('components.manage.moderation.DomainsTable.option.no') }}
             </option>
           </select>
         </div>
         <div class="field">
-          <label for="domains-ordering">{{ $t('components.manage.moderation.DomainsTable.ordering.label') }}</label>
+          <label for="domains-ordering">{{ t('components.manage.moderation.DomainsTable.ordering.label') }}</label>
           <select
             id="domains-ordering"
             v-model="ordering"
@@ -171,17 +171,17 @@ const labels = computed(() => ({
           </select>
         </div>
         <div class="field">
-          <label for="domains-ordering-direction">{{ $t('components.manage.moderation.DomainsTable.ordering.direction.label') }}</label>
+          <label for="domains-ordering-direction">{{ t('components.manage.moderation.DomainsTable.ordering.direction.label') }}</label>
           <select
             id="domains-ordering-direction"
             v-model="orderingDirection"
             class="ui dropdown"
           >
             <option value="+">
-              {{ $t('components.manage.moderation.DomainsTable.ordering.direction.ascending') }}
+              {{ t('components.manage.moderation.DomainsTable.ordering.direction.ascending') }}
             </option>
             <option value="-">
-              {{ $t('components.manage.moderation.DomainsTable.ordering.direction.descending') }}
+              {{ t('components.manage.moderation.DomainsTable.ordering.direction.descending') }}
             </option>
           </select>
         </div>
@@ -205,19 +205,19 @@ const labels = computed(() => ({
       >
         <template #header-cells>
           <th>
-            {{ $t('components.manage.moderation.DomainsTable.table.domain.header.name') }}
+            {{ t('components.manage.moderation.DomainsTable.table.domain.header.name') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.DomainsTable.table.domain.header.users') }}
+            {{ t('components.manage.moderation.DomainsTable.table.domain.header.users') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.DomainsTable.table.domain.header.receivedMessages') }}
+            {{ t('components.manage.moderation.DomainsTable.table.domain.header.receivedMessages') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.DomainsTable.table.domain.header.firstSeen') }}
+            {{ t('components.manage.moderation.DomainsTable.table.domain.header.firstSeen') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.DomainsTable.table.domain.header.moderationRule') }}
+            {{ t('components.manage.moderation.DomainsTable.table.domain.header.moderationRule') }}
           </th>
         </template>
         <template
@@ -243,7 +243,7 @@ const labels = computed(() => ({
             <human-date :date="scope.obj.creation_date" />
           </td>
           <td>
-            <span v-if="scope.obj.instance_policy"><i class="shield icon" />{{ $t('components.manage.moderation.DomainsTable.table.domain.moderationRule') }}</span>
+            <span v-if="scope.obj.instance_policy"><i class="shield icon" />{{ t('components.manage.moderation.DomainsTable.table.domain.moderationRule') }}</span>
           </td>
         </template>
       </action-table>
@@ -253,7 +253,7 @@ const labels = computed(() => ({
       >
         <div class="ui icon header">
           <i class="server icon" />
-          {{ $t('components.manage.moderation.DomainsTable.empty.noPods') }}
+          {{ t('components.manage.moderation.DomainsTable.empty.noPods') }}
         </div>
       </div>
     </div>
@@ -267,7 +267,7 @@ const labels = computed(() => ({
       />
 
       <span v-if="result && result.results.length > 0">
-        {{ $t('components.manage.moderation.DomainsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
+        {{ t('components.manage.moderation.DomainsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
       </span>
     </div>
   </div>

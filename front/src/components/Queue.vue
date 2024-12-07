@@ -5,7 +5,6 @@ import { whenever, watchDebounced, useCurrentElement, useScrollLock, useFullscre
 import { nextTick, ref, computed, watchEffect, defineAsyncComponent } from 'vue'
 import { useFocusTrap } from '@vueuse/integrations/useFocusTrap'
 import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
 import { usePlayer } from '~/composables/audio/player'
@@ -14,12 +13,16 @@ import { useQueue } from '~/composables/audio/queue'
 
 import time from '~/utils/time'
 
+import { useI18n } from 'vue-i18n'
+
 import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import PlayerControls from '~/components/audio/PlayerControls.vue'
 
 import VirtualList from '~/components/vui/list/VirtualList.vue'
 import QueueItem from '~/components/QueueItem.vue'
+
+const { t } = useI18n()
 
 const MilkDrop = defineAsyncComponent(() => import('~/components/audio/visualizer/MilkDrop.vue'))
 
@@ -194,12 +197,12 @@ if (!isWebGLSupported) {
                 <img
                   v-if="fullscreen"
                   class="cover-shadow"
-                  :src="$store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
+                  :src="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
                 >
                 <img
                   ref="cover"
                   alt=""
-                  :src="$store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
+                  :src="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
                 >
               </template>
               <milk-drop
@@ -212,7 +215,7 @@ if (!isWebGLSupported) {
                   v-if="!fullscreen || !idle"
                   class="cover-buttons"
                 >
-                  <tooltip :content="!isWebGLSupported && $t('components.Queue.message.webglUnsupported')">
+                  <tooltip :content="!isWebGLSupported && t('components.Queue.message.webglUnsupported')">
                     <button
                       v-if="coverType === CoverType.COVER_ART"
                       class="ui secondary button"
@@ -267,11 +270,11 @@ if (!isWebGLSupported) {
                       v-for="ac in currentTrack.artistCredit"
                       :key="ac.artist.id"
                     >
-                      {{ ac.credit ?? $t('components.Queue.meta.unknownArtist') }}
+                      {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
                       <span>{{ ac.joinphrase }}</span>
                     </div>
                     <span class="symbol hyphen middle" />
-                    {{ currentTrack.albumTitle ?? $t('components.Queue.meta.unknownAlbum') }}
+                    {{ currentTrack.albumTitle ?? t('components.Queue.meta.unknownAlbum') }}
                   </h2>
                 </div>
               </Transition>
@@ -296,7 +299,7 @@ if (!isWebGLSupported) {
                       :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
                       @click.stop.prevent=""
                     >
-                      {{ ac.credit ?? $t('components.Queue.meta.unknownArtist') }}
+                      {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
                     </router-link>
                     <span>{{ ac.joinphrase }}</span>
                   </template>
@@ -307,7 +310,7 @@ if (!isWebGLSupported) {
                     class="discrete link album"
                     :to="{name: 'library.albums.detail', params: {id: currentTrack.albumId }}"
                   >
-                    {{ currentTrack.albumTitle ?? $t('components.Queue.meta.unknownAlbum') }}
+                    {{ currentTrack.albumTitle ?? t('components.Queue.meta.unknownAlbum') }}
                   </router-link>
                 </template>
               </div>
@@ -318,14 +321,14 @@ if (!isWebGLSupported) {
             class="ui small warning message"
           >
             <h3 class="header">
-              {{ $t('components.Queue.header.failure') }}
+              {{ t('components.Queue.header.failure') }}
             </h3>
             <p v-if="hasNext && isPlaying">
-              {{ $t('components.Queue.message.automaticPlay') }}
+              {{ t('components.Queue.message.automaticPlay') }}
               <i class="loading spinner icon" />
             </p>
             <p>
-              {{ $t('components.Queue.warning.connectivity') }}
+              {{ t('components.Queue.warning.connectivity') }}
             </p>
           </div>
           <div
@@ -333,24 +336,24 @@ if (!isWebGLSupported) {
             class="ui small warning message"
           >
             <h3 class="header">
-              {{ $t('components.Queue.header.noSources') }}
+              {{ t('components.Queue.header.noSources') }}
             </h3>
             <p v-if="hasNext && isPlaying">
-              {{ $t('components.Queue.message.automaticPlay') }}
+              {{ t('components.Queue.message.automaticPlay') }}
               <i class="loading spinner icon" />
             </p>
           </div>
           <div class="additional-controls desktop-and-below">
             <track-favorite-icon
-              v-if="$store.state.auth.authenticated"
+              v-if="store.state.auth.authenticated"
               :track="currentTrack"
             />
             <track-playlist-icon
-              v-if="$store.state.auth.authenticated"
+              v-if="store.state.auth.authenticated"
               :track="currentTrack"
             />
             <button
-              v-if="$store.state.auth.authenticated"
+              v-if="store.state.auth.authenticated"
               :class="['ui', 'really', 'basic', 'circular', 'icon', 'button']"
               :aria-label="labels.addArtistContentFilter"
               :title="labels.addArtistContentFilter"
@@ -386,8 +389,8 @@ if (!isWebGLSupported) {
                 <span class="right floated timer total">{{ time.parse(Math.round(duration)) }}</span>
               </template>
               <template v-else>
-                <span class="left floated timer">{{ $t('components.Queue.meta.startTime') }}</span>
-                <span class="right floated timer">{{ $t('components.Queue.meta.startTime') }}</span>
+                <span class="left floated timer">{{ t('components.Queue.meta.startTime') }}</span>
+                <span class="right floated timer">{{ t('components.Queue.meta.startTime') }}</span>
               </template>
             </div>
           </div>
@@ -401,7 +404,7 @@ if (!isWebGLSupported) {
               <button
                 v-t="'components.Queue.button.close'"
                 class="ui right floated basic button"
-                @click="$store.commit('ui/queueFocused', null)"
+                @click="store.commit('ui/queueFocused', null)"
               />
               <button
                 v-t="'components.Queue.button.clear'"
@@ -451,29 +454,29 @@ if (!isWebGLSupported) {
           </template>
           <template #footer>
             <div
-              v-if="$store.state.radios.populating"
+              v-if="store.state.radios.populating"
               class="radio-populating"
             >
               <i class="loading spinner icon" />
               {{ labels.populating }}
             </div>
             <div
-              v-if="$store.state.radios.running"
+              v-if="store.state.radios.running"
               class="ui info message radio-message"
             >
               <div class="content">
                 <h3 class="header">
                   <i class="feed icon" />
-                  {{ $t('components.Queue.header.radio') }}
+                  {{ t('components.Queue.header.radio') }}
                 </h3>
                 <p>
-                  {{ $t('components.Queue.message.radio') }}
+                  {{ t('components.Queue.message.radio') }}
                 </p>
                 <button
                   class="ui basic primary button"
-                  @click="$store.dispatch('radios/stop')"
+                  @click="store.dispatch('radios/stop')"
                 >
-                  {{ $t('components.Queue.button.stopRadio') }}
+                  {{ t('components.Queue.button.stopRadio') }}
                 </button>
               </div>
             </div>

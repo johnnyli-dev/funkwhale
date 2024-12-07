@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { toRefs, useClipboard } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
 
 interface Props {
   value: string
@@ -12,6 +13,8 @@ const props = withDefaults(defineProps<Props>(), {
   id: 'copy-input'
 })
 
+const { t } = useI18n()
+
 const { value } = toRefs(props)
 const { copy, isSupported: canCopy, copied } = useClipboard({ source: value, copiedDuring: 5000 })
 </script>
@@ -22,7 +25,7 @@ const { copy, isSupported: canCopy, copied } = useClipboard({ source: value, cop
       v-if="copied"
       class="message"
     >
-      {{ $t('components.common.CopyInput.message.success') }}
+      {{ t('components.common.CopyInput.message.success') }}
     </p>
     <input
       :id="id"
@@ -37,7 +40,7 @@ const { copy, isSupported: canCopy, copied } = useClipboard({ source: value, cop
       @click="copy()"
     >
       <i class="copy icon" />
-      {{ $t('components.common.CopyInput.button.copy') }}
+      {{ t('components.common.CopyInput.button.copy') }}
     </button>
   </div>
 </template>

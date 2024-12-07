@@ -2,6 +2,8 @@
 import type { Library } from '~/types'
 
 import { ref, reactive } from 'vue'
+import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 
@@ -16,6 +18,9 @@ interface Events {
 interface Props {
   url: string
 }
+
+const { t } = useI18n()
+const store = useStore()
 
 const emit = defineEmits<Events>()
 const props = defineProps<Props>()
@@ -64,7 +69,7 @@ fetchData()
       v-if="!isLoading && libraries.length === 0"
       class="ui subtitle"
     >
-      {{ $t('components.federation.LibraryWidget.empty.noMatch') }}
+      {{ t('components.federation.LibraryWidget.empty.noMatch') }}
     </p>
     <div class="ui hidden divider" />
     <div class="ui cards">
@@ -78,7 +83,7 @@ fetchData()
         v-for="library in libraries"
         :key="library.uuid"
         :display-scan="false"
-        :display-follow="$store.state.auth.authenticated && library.actor.full_username != $store.state.auth.fullUsername"
+        :display-follow="store.state.auth.authenticated && library.actor.full_username != store.state.auth.fullUsername"
         :initial-library="library"
         :display-copy-fid="true"
       />
@@ -90,7 +95,7 @@ fetchData()
         :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
-        {{ $t('components.federation.LibraryWidget.button.showMore') }}
+        {{ t('components.federation.LibraryWidget.button.showMore') }}
       </button>
     </template>
   </div>

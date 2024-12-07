@@ -4,6 +4,7 @@ import type { Album, Channel } from '~/types'
 import axios from 'axios'
 import { useVModel } from '@vueuse/core'
 import { reactive, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 interface Events {
   (e: 'update:modelValue', value: string): void
@@ -13,6 +14,8 @@ interface Props {
   modelValue: string | null
   channel: Channel | null
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
@@ -48,10 +51,10 @@ watch(() => props.channel, fetchData, { immediate: true })
   <div>
     <label for="album-dropdown">
       <span v-if="channel && channel.artist && channel.artist.content_category === 'podcast'">
-        {{ $t('components.channels.AlbumSelect.label.series') }}
+        {{ t('components.channels.AlbumSelect.label.series') }}
       </span>
       <span v-else>
-        {{ $t('components.channels.AlbumSelect.label.album') }}
+        {{ t('components.channels.AlbumSelect.label.album') }}
       </span>
     </label>
     <select
@@ -60,7 +63,7 @@ watch(() => props.channel, fetchData, { immediate: true })
       class="ui search normal dropdown"
     >
       <option value="">
-        {{ $t('components.channels.AlbumSelect.option.none') }}
+        {{ t('components.channels.AlbumSelect.option.none') }}
       </option>
       <option
         v-for="album in albums"
@@ -69,7 +72,7 @@ watch(() => props.channel, fetchData, { immediate: true })
       >
         {{ album.title }}
         <span>
-          {{ $t('components.channels.AlbumSelect.meta.tracks', album.tracks_count) }}
+          {{ t('components.channels.AlbumSelect.meta.tracks', album.tracks_count) }}
         </span>
       </option>
     </select>

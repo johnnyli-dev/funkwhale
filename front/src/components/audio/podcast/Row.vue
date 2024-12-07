@@ -5,6 +5,7 @@ import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
 import { ref } from 'vue'
 
 import { useQueue } from '~/composables/audio/queue'
+import { useStore } from '~/store'
 
 import axios from 'axios'
 
@@ -48,6 +49,8 @@ const props = withDefaults(defineProps<Props>(), {
   account: null
 })
 
+const store = useStore()
+
 const description = ref('')
 const renderedDescription = useMarkdown(description)
 
@@ -83,13 +86,13 @@ await fetchData()
     >
       <img
         v-if="track.cover?.urls.original"
-        v-lazy="$store.getters['instance/absoluteUrl'](track.cover.urls.medium_square_crop)"
+        v-lazy="store.getters['instance/absoluteUrl'](track.cover.urls.medium_square_crop)"
         alt=""
         class="ui artist-track mini image"
       >
       <img
         v-else-if="defaultCover"
-        v-lazy="$store.getters['instance/absoluteUrl'](defaultCover.urls.medium_square_crop)"
+        v-lazy="store.getters['instance/absoluteUrl'](defaultCover.urls.medium_square_crop)"
         alt=""
         class="ui artist-track mini image"
       >

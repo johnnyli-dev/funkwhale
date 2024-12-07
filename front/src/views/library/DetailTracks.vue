@@ -25,12 +25,12 @@ defineProps<Props>()
             <span
               v-if="isOwner"
             >
-              {{ $t('views.library.DetailTracks.empty.upload') }}
+              {{ t('views.library.DetailTracks.empty.upload') }}
             </span>
             <span
               v-else
             >
-              {{ $t('views.library.DetailTracks.empty.follow') }}
+              {{ t('views.library.DetailTracks.empty.follow') }}
             </span>
           </p>
         </empty-state>

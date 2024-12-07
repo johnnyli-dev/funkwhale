@@ -167,7 +167,7 @@ const launchAction = async () => {
               class="right floated"
             >
               <span v-if="needsRefresh">
-                {{ $t('components.common.ActionTable.message.needsRefresh') }}
+                {{ t('components.common.ActionTable.message.needsRefresh') }}
               </span>
               <button
                 class="ui basic icon button"
@@ -185,7 +185,7 @@ const launchAction = async () => {
             >
               <div class="ui inline fields">
                 <div class="field">
-                  <label for="actions-select">{{ $t('components.common.ActionTable.label.actions') }}</label>
+                  <label for="actions-select">{{ t('components.common.ActionTable.label.actions') }}</label>
                   <select
                     id="actions-select"
                     v-model="currentActionName"
@@ -208,11 +208,11 @@ const launchAction = async () => {
                     :aria-label="labels.performAction"
                     @confirm="launchAction"
                   >
-                    {{ $t('components.common.ActionTable.button.go') }}
+                    {{ t('components.common.ActionTable.button.go') }}
                     <template #modal-header>
                       <p>
                         <span key="1">
-                          {{ $t('components.common.ActionTable.modal.performAction.header', { action: currentActionName }, affectedObjectsCount) }}
+                          {{ t('components.common.ActionTable.modal.performAction.header', { action: currentActionName }, affectedObjectsCount) }}
                         </span>
                       </p>
                     </template>
@@ -222,13 +222,13 @@ const launchAction = async () => {
                           {{ currentAction?.confirmationMessage }}
                         </template>
                         <span v-else>
-                          {{ $t('components.common.ActionTable.modal.performAction.content.warning') }}
+                          {{ t('components.common.ActionTable.modal.performAction.content.warning') }}
                         </span>
                       </p>
                     </template>
                     <template #modal-confirm>
                       <div :aria-label="labels.performAction">
-                        {{ $t('components.common.ActionTable.button.launch') }}
+                        {{ t('components.common.ActionTable.button.launch') }}
                       </div>
                     </template>
                   </dangerous-button>
@@ -239,15 +239,15 @@ const launchAction = async () => {
                     :class="['ui', {disabled: checked.length === 0}, {'loading': isLoading}, 'button']"
                     @click="launchAction"
                   >
-                    {{ $t('components.common.ActionTable.button.go') }}
+                    {{ t('components.common.ActionTable.button.go') }}
                   </button>
                 </div>
                 <div class="count field">
                   <span v-if="selectAll">
-                    {{ $t('components.common.ActionTable.button.allSelected', objectsData.count) }}
+                    {{ t('components.common.ActionTable.button.allSelected', objectsData.count) }}
                   </span>
                   <span v-else>
-                    {{ $t('components.common.ActionTable.button.selected', { total: objectsData.count }, checked.length) }}
+                    {{ t('components.common.ActionTable.button.selected', { total: objectsData.count }, checked.length) }}
                   </span>
                   <template v-if="currentAction?.allowAll && checkable.length > 0 && checkable.length === checked.length">
                     <a
@@ -256,7 +256,7 @@ const launchAction = async () => {
                       @click.prevent="selectAll = true"
                     >
                       <span key="3">
-                        {{ $t('components.common.ActionTable.button.selectElement', objectsData.count) }}
+                        {{ t('components.common.ActionTable.button.selectElement', objectsData.count) }}
                       </span>
                     </a>
                     <a
@@ -265,7 +265,7 @@ const launchAction = async () => {
                       @click.prevent="selectAll = false"
                     >
                       <span key="4">
-                        {{ $t('components.common.ActionTable.button.selectCurrentPage') }}
+                        {{ t('components.common.ActionTable.button.selectCurrentPage') }}
                       </span>
                     </a>
                   </template>
@@ -277,7 +277,7 @@ const launchAction = async () => {
                 class="ui negative message"
               >
                 <h4 class="header">
-                  {{ $t('components.common.ActionTable.header.error') }}
+                  {{ t('components.common.ActionTable.header.error') }}
                 </h4>
                 <ul class="list">
                   <li
@@ -294,7 +294,7 @@ const launchAction = async () => {
               >
                 <p>
                   <span>
-                    {{ $t('components.common.ActionTable.message.success', { action: result.action }, result.updated) }}
+                    {{ t('components.common.ActionTable.message.success', { action: result.action }, result.updated) }}
                   </span>
                 </p>
 

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+
 interface Events {
   (e: 'refresh'): void
 }
@@ -6,6 +9,8 @@ interface Events {
 interface Props {
   refresh?: boolean
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 withDefaults(defineProps<Props>(), {
@@ -19,7 +24,7 @@ withDefaults(defineProps<Props>(), {
       <div class="content">
         <slot name="title">
           <i class="search icon" />
-          {{ $t('components.common.EmptyState.header.noResults') }}
+          {{ t('components.common.EmptyState.header.noResults') }}
         </slot>
       </div>
     </h4>
@@ -30,7 +35,7 @@ withDefaults(defineProps<Props>(), {
         class="ui button"
         @click="emit('refresh')"
       >
-        {{ $t('components.common.EmptyState.button.refresh') }}
+        {{ t('components.common.EmptyState.button.refresh') }}
       </button>
     </div>
   </div>

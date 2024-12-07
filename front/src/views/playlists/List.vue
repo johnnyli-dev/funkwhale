@@ -9,6 +9,7 @@ import { useRouteQuery } from '@vueuse/router'
 import { useI18n } from 'vue-i18n'
 import { syncRef } from '@vueuse/core'
 import { sortedUniq } from 'lodash-es'
+import { useStore } from '~/store'
 
 import axios from 'axios'
 import $ from 'jquery'
@@ -28,6 +29,8 @@ interface Props extends OrderingProps {
   // TODO(wvffle): Remove after https://github.com/vuejs/core/pull/4512 is merged
   orderingConfigName?: RouteRecordName
 }
+
+const store = useStore()
 
 const props = withDefaults(defineProps<Props>(), {
   scope: 'all',
@@ -108,14 +111,14 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
   <main v-title="labels.playlists">
     <section class="ui vertical stripe segment">
       <h2 class="ui header">
-        {{ $t('views.playlists.List.header.browse') }}
+        {{ t('views.playlists.List.header.browse') }}
       </h2>
-      <template v-if="$store.state.auth.authenticated">
+      <template v-if="store.state.auth.authenticated">
         <button
           class="ui success button"
-          @click="$store.commit('playlists/showModal', true)"
+          @click="store.commit('playlists/showModal', true)"
         >
-          {{ $t('views.playlists.List.button.manage') }}
+          {{ t('views.playlists.List.button.manage') }}
         </button>
         <div class="ui hidden divider" />
       </template>
@@ -125,7 +128,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       >
         <div class="fields">
           <div class="field">
-            <label for="playlists-search">{{ $t('views.playlists.List.label.search') }}</label>
+            <label for="playlists-search">{{ t('views.playlists.List.label.search') }}</label>
             <div class="ui action input">
               <input
                 id="playlists-search"
@@ -144,7 +147,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
             </div>
           </div>
           <div class="field">
-            <label for="playlists-ordering">{{ $t('views.playlists.List.ordering.label') }}</label>
+            <label for="playlists-ordering">{{ t('views.playlists.List.ordering.label') }}</label>
             <select
               id="playlists-ordering"
               v-model="ordering"
@@ -160,22 +163,22 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
             </select>
           </div>
           <div class="field">
-            <label for="playlists-ordering-direction">{{ $t('views.playlists.List.ordering.direction.label') }}</label>
+            <label for="playlists-ordering-direction">{{ t('views.playlists.List.ordering.direction.label') }}</label>
             <select
               id="playlists-ordering-direction"
               v-model="orderingDirection"
               class="ui dropdown"
             >
               <option value="+">
-                {{ $t('views.playlists.List.ordering.direction.ascending') }}
+                {{ t('views.playlists.List.ordering.direction.ascending') }}
               </option>
               <option value="-">
-                {{ $t('views.playlists.List.ordering.direction.descending') }}
+                {{ t('views.playlists.List.ordering.direction.descending') }}
               </option>
             </select>
           </div>
           <div class="field">
-            <label for="playlists-results">{{ $t('views.playlists.List.pagination.results') }}</label>
+            <label for="playlists-results">{{ t('views.playlists.List.pagination.results') }}</label>
             <select
               id="playlists-results"
               v-model="paginateBy"
@@ -204,15 +207,15 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       >
         <div class="ui icon header">
           <i class="list icon" />
-          {{ $t('views.playlists.List.empty.noResults') }}
+          {{ t('views.playlists.List.empty.noResults') }}
         </div>
         <button
-          v-if="$store.state.auth.authenticated"
+          v-if="store.state.auth.authenticated"
           class="ui success button labeled icon"
-          @click="$store.commit('playlists/showModal', true)"
+          @click="store.commit('playlists/showModal', true)"
         >
           <i class="list icon" />
-          {{ $t('views.playlists.List.button.create') }}
+          {{ t('views.playlists.List.button.create') }}
         </button>
       </div>
       <div class="ui center aligned basic segment">

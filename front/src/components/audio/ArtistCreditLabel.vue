@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { ArtistCredit } from '~/types'
+import { useStore } from '~/store'
+
+const store = useStore()
 
 interface Props {
   artistCredit: ArtistCredit[]
@@ -28,7 +31,7 @@ const getRoute = (ac: ArtistCredit) => {
       >
         <img
           v-if="ac.index === 0 && ac.artist.cover && ac.artist.cover.urls.original"
-          v-lazy="$store.getters['instance/absoluteUrl'](ac.artist.cover.urls.medium_square_crop)"
+          v-lazy="store.getters['instance/absoluteUrl'](ac.artist.cover.urls.medium_square_crop)"
           alt=""
           :class="[{circular: ac.artist.content_category != 'podcast'}]"
         >

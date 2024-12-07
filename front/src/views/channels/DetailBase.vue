@@ -174,19 +174,19 @@ const updateSubscriptionCount = (delta: number) => {
                   <span
                     v-if="object.artist?.content_category === 'podcast'"
                   >
-                    {{ $t('views.channels.DetailBase.meta.episodes', totalTracks) }}
+                    {{ t('views.channels.DetailBase.meta.episodes', totalTracks) }}
                   </span>
                   <span
                     v-else
                   >
-                    {{ $t('views.channels.DetailBase.meta.tracks', totalTracks) }}
+                    {{ t('views.channels.DetailBase.meta.tracks', totalTracks) }}
                   </span>
                 </template>
                 <template v-if="object.attributed_to.full_username === $store.state.auth.fullUsername || $store.getters['channels/isSubscribed'](object.uuid)">
                   <br>
-                  {{ $t('views.channels.DetailBase.meta.subscribers', object?.subscriptions_count ?? 0) }}
+                  {{ t('views.channels.DetailBase.meta.subscribers', object?.subscriptions_count ?? 0) }}
                   <br>
-                  {{ $t('views.channels.DetailBase.meta.listenings', object?.downloads_count ?? 0) }}
+                  {{ t('views.channels.DetailBase.meta.listenings', object?.downloads_count ?? 0) }}
                 </template>
                 <div class="ui hidden small divider" />
                 <a
@@ -200,14 +200,14 @@ const updateSubscriptionCount = (delta: number) => {
                   class="tiny"
                 >
                   <h4 class="header">
-                    {{ $t('views.channels.DetailBase.modal.subscribe.header') }}
+                    {{ t('views.channels.DetailBase.modal.subscribe.header') }}
                   </h4>
                   <div class="scrollable content">
                     <div class="description">
                       <template v-if="$store.state.auth.authenticated">
                         <h3>
                           <i class="user icon" />
-                          {{ $t('views.channels.DetailBase.modal.subscribe.funkwhale.header') }}
+                          {{ t('views.channels.DetailBase.modal.subscribe.funkwhale.header') }}
                         </h3>
                         <subscribe-button
                           :channel="object"
@@ -218,20 +218,20 @@ const updateSubscriptionCount = (delta: number) => {
                       <template v-if="object.rss_url">
                         <h3>
                           <i class="feed icon" />
-                          {{ $t('views.channels.DetailBase.modal.subscribe.rss.header') }}
+                          {{ t('views.channels.DetailBase.modal.subscribe.rss.header') }}
                         </h3>
                         <p>
-                          {{ $t('views.channels.DetailBase.modal.subscribe.rss.content.help') }}
+                          {{ t('views.channels.DetailBase.modal.subscribe.rss.content.help') }}
                         </p>
                         <copy-input :value="object.rss_url" />
                       </template>
                       <template v-if="object.actor">
                         <h3>
                           <i class="bell icon" />
-                          {{ $t('views.channels.DetailBase.modal.subscribe.fediverse.header') }}
+                          {{ t('views.channels.DetailBase.modal.subscribe.fediverse.header') }}
                         </h3>
                         <p>
-                          {{ $t('views.channels.DetailBase.modal.subscribe.fediverse.content.help') }}
+                          {{ t('views.channels.DetailBase.modal.subscribe.fediverse.content.help') }}
                         </p>
                         <copy-input
                           id="copy-tag"
@@ -242,7 +242,7 @@ const updateSubscriptionCount = (delta: number) => {
                   </div>
                   <div class="actions">
                     <button class="ui basic deny button">
-                      {{ $t('views.channels.DetailBase.button.cancel') }}
+                      {{ t('views.channels.DetailBase.button.cancel') }}
                     </button>
                   </div>
                 </semantic-modal>
@@ -260,7 +260,7 @@ const updateSubscriptionCount = (delta: number) => {
                       @click.prevent="showEmbedModal = !showEmbedModal"
                     >
                       <i class="code icon" />
-                      {{ $t('views.channels.DetailBase.button.embed') }}
+                      {{ t('views.channels.DetailBase.button.embed') }}
                     </a>
                     <a
                       v-if="object.actor && object.actor.domain != $store.getters['instance/domain']"
@@ -269,7 +269,7 @@ const updateSubscriptionCount = (delta: number) => {
                       class="basic item"
                     >
                       <i class="external icon" />
-                      {{ $t('views.channels.DetailBase.link.domainView', {domain: object.actor.domain}) }}
+                      {{ t('views.channels.DetailBase.link.domainView', {domain: object.actor.domain}) }}
                     </a>
                     <div class="divider" />
                     <a
@@ -290,7 +290,7 @@ const updateSubscriptionCount = (delta: number) => {
                         @click.stop.prevent="showEditModal = true"
                       >
                         <i class="edit icon" />
-                        {{ $t('views.channels.DetailBase.button.edit') }}
+                        {{ t('views.channels.DetailBase.button.edit') }}
                       </a>
                       <dangerous-button
                         v-if="object"
@@ -298,22 +298,22 @@ const updateSubscriptionCount = (delta: number) => {
                         @confirm="remove()"
                       >
                         <i class="ui trash icon" />
-                        {{ $t('views.channels.DetailBase.button.delete') }}
+                        {{ t('views.channels.DetailBase.button.delete') }}
                         <template #modal-header>
                           <p>
-                            {{ $t('views.channels.DetailBase.modal.delete.header') }}
+                            {{ t('views.channels.DetailBase.modal.delete.header') }}
                           </p>
                         </template>
                         <template #modal-content>
                           <div>
                             <p>
-                              {{ $t('views.channels.DetailBase.modal.delete.content.warning') }}
+                              {{ t('views.channels.DetailBase.modal.delete.content.warning') }}
                             </p>
                           </div>
                         </template>
                         <template #modal-confirm>
                           <p>
-                            {{ $t('views.channels.DetailBase.button.confirm') }}
+                            {{ t('views.channels.DetailBase.button.confirm') }}
                           </p>
                         </template>
                       </dangerous-button>
@@ -325,7 +325,7 @@ const updateSubscriptionCount = (delta: number) => {
                         :to="{name: 'manage.channels.detail', params: {id: object.uuid}}"
                       >
                         <i class="wrench icon" />
-                        {{ $t('views.channels.DetailBase.link.moderation') }}
+                        {{ t('views.channels.DetailBase.link.moderation') }}
                       </router-link>
                     </template>
                   </div>
@@ -356,7 +356,7 @@ const updateSubscriptionCount = (delta: number) => {
                     target="_blank"
                   >
                     <i class="external link icon" />
-                    {{ $t('views.channels.DetailBase.link.mirrored', {domain: externalDomain}) }}
+                    {{ t('views.channels.DetailBase.link.mirrored', {domain: externalDomain}) }}
                   </a>
                 </div>
               </div>
@@ -371,7 +371,7 @@ const updateSubscriptionCount = (delta: number) => {
                   @click.prevent.stop="$store.commit('channels/showUploadModal', {show: true, config: {channel: object}})"
                 >
                   <i class="upload icon" />
-                  {{ $t('views.channels.DetailBase.button.upload') }}
+                  {{ t('views.channels.DetailBase.button.upload') }}
                 </button>
               </div>
               <div class="ui buttons">
@@ -380,7 +380,7 @@ const updateSubscriptionCount = (delta: number) => {
                   class="vibrant"
                   :artist="object.artist"
                 >
-                  {{ $t('views.channels.DetailBase.button.play') }}
+                  {{ t('views.channels.DetailBase.button.play') }}
                 </play-button>
               </div>
               <div class="ui buttons">
@@ -396,7 +396,7 @@ const updateSubscriptionCount = (delta: number) => {
                 v-model:show="showEmbedModal"
               >
                 <h4 class="header">
-                  {{ $t('views.channels.DetailBase.modal.embed.header') }}
+                  {{ t('views.channels.DetailBase.modal.embed.header') }}
                 </h4>
                 <div class="scrolling content">
                   <div class="description">
@@ -408,7 +408,7 @@ const updateSubscriptionCount = (delta: number) => {
                 </div>
                 <div class="actions">
                   <button class="ui basic deny button">
-                    {{ $t('views.channels.DetailBase.button.cancel') }}
+                    {{ t('views.channels.DetailBase.button.cancel') }}
                   </button>
                 </div>
               </semantic-modal>
@@ -420,12 +420,12 @@ const updateSubscriptionCount = (delta: number) => {
                   <span
                     v-if="object.artist?.content_category === 'podcast'"
                   >
-                    {{ $t('views.channels.DetailBase.header.podcastChannel') }}
+                    {{ t('views.channels.DetailBase.header.podcastChannel') }}
                   </span>
                   <span
                     v-else
                   >
-                    {{ $t('views.channels.DetailBase.header.artistChannel') }}
+                    {{ t('views.channels.DetailBase.header.artistChannel') }}
                   </span>
                 </h4>
                 <div class="scrolling content">
@@ -440,14 +440,14 @@ const updateSubscriptionCount = (delta: number) => {
                 </div>
                 <div class="actions">
                   <button class="ui left floated basic deny button">
-                    {{ $t('views.channels.DetailBase.button.cancel') }}
+                    {{ t('views.channels.DetailBase.button.cancel') }}
                   </button>
                   <button
                     :class="['ui', 'primary', 'confirm', {loading: edit.loading}, 'button']"
                     :disabled="!edit.submittable"
                     @click.stop="editForm?.submit"
                   >
-                    {{ $t('views.channels.DetailBase.button.updateChannel') }}
+                    {{ t('views.channels.DetailBase.button.updateChannel') }}
                   </button>
                 </div>
               </semantic-modal>
@@ -468,7 +468,7 @@ const updateSubscriptionCount = (delta: number) => {
 
                 :to="{name: 'channels.detail', params: {id: id}}"
               >
-                {{ $t('views.channels.DetailBase.link.channelOverview') }}
+                {{ t('views.channels.DetailBase.link.channelOverview') }}
               </router-link>
               <router-link
                 class="item"
@@ -478,12 +478,12 @@ const updateSubscriptionCount = (delta: number) => {
                 <span
                   v-if="isPodcast"
                 >
-                  {{ $t('views.channels.DetailBase.link.channelEpisodes') }}
+                  {{ t('views.channels.DetailBase.link.channelEpisodes') }}
                 </span>
                 <span
                   v-else
                 >
-                  {{ $t('views.channels.DetailBase.link.channelTracks') }}
+                  {{ t('views.channels.DetailBase.link.channelTracks') }}
                 </span>
               </router-link>
             </div>

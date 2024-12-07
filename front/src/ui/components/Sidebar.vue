@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
 import { useUploadsStore } from '../stores/upload'
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 const searchQuery = ref('')
 
@@ -10,7 +11,9 @@ onMounted(() => {
   document.getElementById('fake-app')?.remove()
 })
 
-const route = useRoute()
+const { t } = useI18n()
+
+const store = useStore()
 const uploads = useUploadsStore()
 </script>
 
@@ -67,13 +70,13 @@ const uploads = useUploadsStore()
           @click.prevent
         >
           <img
-            v-if="$store.state.auth.authenticated && $store.state.auth.profile?.avatar?.urls.medium_square_crop"
+            v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"
             alt=""
-            :src="$store.getters['instance/absoluteUrl']($store.state.auth.profile?.avatar.urls.medium_square_crop)"
+            :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.medium_square_crop)"
           >
           <!--ActorAvatar
-            v-else-if="$store.state.auth.authenticated"
-            :actor="{preferred_username: $store.state.auth.username, full_username: $store.state.auth.username,}"
+            v-else-if="store.state.auth.authenticated"
+            :actor="{preferred_username: store.state.auth.username, full_username: store.state.auth.username,}"
           /-->
           <i
             v-else
@@ -86,7 +89,7 @@ const uploads = useUploadsStore()
         <FwInput
           v-model="searchQuery"
           icon="bi-search"
-          :placeholder="$t('components.audio.SearchBar.placeholder.search')"
+          :placeholder="t('components.audio.SearchBar.placeholder.search')"
         />
       </div>
 

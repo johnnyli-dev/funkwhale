@@ -55,7 +55,7 @@ const updatedAgo = computed(() => moment(props.channel.artist?.modification_date
         <span
           class="meta ellipsis"
         >
-          {{ $t('components.audio.ChannelCard.meta.tracks', channel.artist?.tracks_count ?? 0) }}
+          {{ t('components.audio.ChannelCard.meta.tracks', channel.artist?.tracks_count ?? 0) }}
         </span>
         <tags-list
           style="pointer-events:none;"

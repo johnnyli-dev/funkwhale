@@ -123,7 +123,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
     <div class="ui inline form">
       <div class="fields">
         <div class="ui six wide field">
-          <label for="uploads-search">{{ $t('components.manage.library.UploadsTable.label.search') }}</label>
+          <label for="uploads-search">{{ t('components.manage.library.UploadsTable.label.search') }}</label>
           <form @submit.prevent="query = search.value">
             <input
               id="uploads-search"
@@ -136,7 +136,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
           </form>
         </div>
         <div class="field">
-          <label for="uploads-visibility">{{ $t('components.manage.library.UploadsTable.label.visibility') }}</label>
+          <label for="uploads-visibility">{{ t('components.manage.library.UploadsTable.label.visibility') }}</label>
           <select
             id="uploads-visibility"
             class="ui dropdown"
@@ -144,7 +144,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
             @change="addSearchToken('privacy_level', ($event.target as HTMLSelectElement).value)"
           >
             <option value="">
-              {{ $t('components.manage.library.UploadsTable.option.all') }}
+              {{ t('components.manage.library.UploadsTable.option.all') }}
             </option>
             <option value="me">
               {{ sharedLabels.fields.privacy_level.shortChoices.me }}
@@ -158,7 +158,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
           </select>
         </div>
         <div class="field">
-          <label for="uploads-status">{{ $t('components.manage.library.UploadsTable.label.status') }}</label>
+          <label for="uploads-status">{{ t('components.manage.library.UploadsTable.label.status') }}</label>
           <select
             id="uploads-status"
             class="ui dropdown"
@@ -166,24 +166,24 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
             @change="addSearchToken('status', ($event.target as HTMLSelectElement).value)"
           >
             <option value="">
-              {{ $t('components.manage.library.UploadsTable.option.all') }}
+              {{ t('components.manage.library.UploadsTable.option.all') }}
             </option>
             <option value="pending">
-              {{ $t('components.manage.library.UploadsTable.option.pending') }}
+              {{ t('components.manage.library.UploadsTable.option.pending') }}
             </option>
             <option value="skipped">
-              {{ $t('components.manage.library.UploadsTable.option.skipped') }}
+              {{ t('components.manage.library.UploadsTable.option.skipped') }}
             </option>
             <option value="errored">
-              {{ $t('components.manage.library.UploadsTable.option.failed') }}
+              {{ t('components.manage.library.UploadsTable.option.failed') }}
             </option>
             <option value="finished">
-              {{ $t('components.manage.library.UploadsTable.option.finished') }}
+              {{ t('components.manage.library.UploadsTable.option.finished') }}
             </option>
           </select>
         </div>
         <div class="field">
-          <label for="uploads-ordering">{{ $t('components.manage.library.UploadsTable.ordering.label') }}</label>
+          <label for="uploads-ordering">{{ t('components.manage.library.UploadsTable.ordering.label') }}</label>
           <select
             id="uploads-ordering"
             v-model="ordering"
@@ -199,17 +199,17 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
           </select>
         </div>
         <div class="field">
-          <label for="uploads-ordering-direction">{{ $t('components.manage.library.UploadsTable.ordering.direction.label') }}</label>
+          <label for="uploads-ordering-direction">{{ t('components.manage.library.UploadsTable.ordering.direction.label') }}</label>
           <select
             id="uploads-ordering-direction"
             v-model="orderingDirection"
             class="ui dropdown"
           >
             <option value="+">
-              {{ $t('components.manage.library.UploadsTable.ordering.direction.ascending') }}
+              {{ t('components.manage.library.UploadsTable.ordering.direction.ascending') }}
             </option>
             <option value="-">
-              {{ $t('components.manage.library.UploadsTable.ordering.direction.descending') }}
+              {{ t('components.manage.library.UploadsTable.ordering.direction.descending') }}
             </option>
           </select>
         </div>
@@ -238,31 +238,31 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
       >
         <template #header-cells>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.name') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.name') }}
           </th>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.library') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.library') }}
           </th>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.account') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.account') }}
           </th>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.domain') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.domain') }}
           </th>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.visibility') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.visibility') }}
           </th>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.importStatus') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.importStatus') }}
           </th>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.size') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.size') }}
           </th>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.creationDate') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.creationDate') }}
           </th>
           <th>
-            {{ $t('components.manage.library.UploadsTable.table.upload.header.accessedDate') }}
+            {{ t('components.manage.library.UploadsTable.table.upload.header.accessedDate') }}
           </th>
         </template>
         <template #row-cells="scope">
@@ -312,7 +312,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
               @click.prevent="addSearchToken('domain', scope.obj.domain)"
             >
               <i class="home icon" />
-              {{ $t('components.manage.library.UploadsTable.link.local') }}
+              {{ t('components.manage.library.UploadsTable.link.local') }}
             </a>
           </td>
           <td>
@@ -345,7 +345,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
           <td>
             <span v-if="scope.obj.size">{{ humanSize(scope.obj.size) }}</span>
             <span v-else>
-              {{ $t('components.manage.library.UploadsTable.notApplicable') }}
+              {{ t('components.manage.library.UploadsTable.notApplicable') }}
             </span>
           </td>
           <td>
@@ -357,7 +357,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
               :date="scope.obj.accessed_date"
             />
             <span v-else>
-              {{ $t('components.manage.library.UploadsTable.notApplicable') }}
+              {{ t('components.manage.library.UploadsTable.notApplicable') }}
             </span>
           </td>
         </template>
@@ -373,7 +373,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
       />
 
       <span v-if="result && result.results.length > 0">
-        {{ $t('components.manage.library.UploadsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
+        {{ t('components.manage.library.UploadsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
       </span>
     </div>
   </div>

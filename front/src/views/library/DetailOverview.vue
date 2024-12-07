@@ -3,6 +3,12 @@ import type { Library } from '~/types'
 
 import ArtistWidget from '~/components/artist/Widget.vue'
 
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
+
+const { t } = useI18n()
+const store = useStore()
+
 interface Props {
   object: Library
   isOwner: boolean
@@ -13,7 +19,7 @@ defineProps<Props>()
 
 <template>
   <section>
-    <template v-if="$store.getters['ui/layoutVersion'] === 'small'">
+    <template v-if="store.getters['ui/layoutVersion'] === 'small'">
       <rendered-description
         :content="object.description ? {html: object.description} : null"
         :update-url="`channels/${object.uuid}/`"
@@ -35,12 +41,12 @@ defineProps<Props>()
             <span
               v-if="isOwner"
             >
-              {{ $t('views.library.DetailOverview.empty.upload') }}
+              {{ t('views.library.DetailOverview.empty.upload') }}
             </span>
             <span
               v-else
             >
-              {{ $t('views.library.DetailOverview.empty.follow') }}
+              {{ t('views.library.DetailOverview.empty.follow') }}
             </span>
           </p>
         </empty-state>

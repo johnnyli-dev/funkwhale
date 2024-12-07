@@ -6,6 +6,9 @@ import useFormData from '~/composables/useFormData'
 import { ref, computed, reactive } from 'vue'
 import { useStore } from '~/store'
 import useLogger from '~/composables/useLogger'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 interface Props {
   group: SettingsGroup
@@ -111,7 +114,7 @@ const save = async () => {
       class="ui negative message"
     >
       <h4 class="header">
-        {{ $t('components.admin.SettingsGroup.header.error') }}
+        {{ t('components.admin.SettingsGroup.header.error') }}
       </h4>
       <ul class="list">
         <li
@@ -126,7 +129,7 @@ const save = async () => {
       v-if="result"
       class="ui positive message"
     >
-      {{ $t('components.admin.SettingsGroup.message.success') }}
+      {{ t('components.admin.SettingsGroup.message.success') }}
     </div>
     <div
       v-for="(setting, key) in settings"
@@ -240,13 +243,13 @@ const save = async () => {
         <div v-if="values[setting.identifier]">
           <div class="ui hidden divider" />
           <h3 class="ui header">
-            {{ $t('components.admin.SettingsGroup.header.image') }}
+            {{ t('components.admin.SettingsGroup.header.image') }}
           </h3>
           <img
             v-if="values[setting.identifier]"
             class="ui image"
             alt=""
-            :src="$store.getters['instance/absoluteUrl'](values[setting.identifier])"
+            :src="store.getters['instance/absoluteUrl'](values[setting.identifier])"
           >
         </div>
       </div>
@@ -255,7 +258,7 @@ const save = async () => {
       type="submit"
       :class="['ui', {'loading': isLoading}, 'right', 'floated', 'success', 'button']"
     >
-      {{ $t('components.admin.SettingsGroup.button.save') }}
+      {{ t('components.admin.SettingsGroup.button.save') }}
     </button>
   </form>
 </template>

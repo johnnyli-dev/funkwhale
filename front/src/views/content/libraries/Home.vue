@@ -11,6 +11,10 @@ import Quota from './Quota.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const router = useRouter()
 
 const libraries = ref([] as Library[])
@@ -47,7 +51,7 @@ const libraryCreated = (library: Library) => {
       :class="['ui', {'active': isLoading}, 'inverted', 'dimmer']"
     >
       <div class="ui text loader">
-        {{ $t('views.content.libraries.Home.loading.libraries') }}
+        {{ t('views.content.libraries.Home.loading.libraries') }}
       </div>
     </div>
     <div
@@ -55,11 +59,11 @@ const libraryCreated = (library: Library) => {
       class="ui text container"
     >
       <h1 class="ui header">
-        {{ $t('views.content.libraries.Home.header.libraries') }}
+        {{ t('views.content.libraries.Home.header.libraries') }}
       </h1>
 
       <p v-if="libraries.length == 0">
-        {{ $t('views.content.libraries.Home.empty.noLibrary') }}
+        {{ t('views.content.libraries.Home.empty.noLibrary') }}
       </p>
       <a
         :aria-expanded="!hiddenForm"
@@ -74,7 +78,7 @@ const libraryCreated = (library: Library) => {
           v-else
           class="minus icon"
         />
-        {{ $t('views.content.libraries.Home.link.createLibrary') }}
+        {{ t('views.content.libraries.Home.link.createLibrary') }}
       </a>
       <library-form
         v-if="!hiddenForm"

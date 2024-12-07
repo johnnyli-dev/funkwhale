@@ -3,6 +3,7 @@ import type { BackendError, Album } from '~/types'
 
 import { clone } from 'lodash-es'
 import { ref, reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 import ChannelSerieCard from '~/components/audio/ChannelSerieCard.vue'
@@ -13,6 +14,8 @@ interface Props {
   isPodcast?: boolean
   limit?: number
 }
+
+const { t } = useI18n()
 
 const props = withDefaults(defineProps<Props>(), {
   isPodcast: true,
@@ -84,7 +87,7 @@ fetchData()
         :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
-        {{ $t('components.audio.ChannelSeries.button.showMore') }}
+        {{ t('components.audio.ChannelSeries.button.showMore') }}
       </button>
     </template>
     <template v-if="!isLoading && albums.length === 0">
@@ -93,7 +96,7 @@ fetchData()
         @refresh="fetchData()"
       >
         <p>
-          {{ $t('components.audio.ChannelSeries.help.subscribe') }}
+          {{ t('components.audio.ChannelSeries.help.subscribe') }}
         </p>
       </empty-state>
     </template>

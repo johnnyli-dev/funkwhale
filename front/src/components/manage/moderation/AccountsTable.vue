@@ -102,7 +102,7 @@ const labels = computed(() => ({
     <div class="ui inline form">
       <div class="fields">
         <div class="ui six wide field">
-          <label for="accounts-search">{{ $t('components.manage.moderation.AccountsTable.label.search') }}</label>
+          <label for="accounts-search">{{ t('components.manage.moderation.AccountsTable.label.search') }}</label>
           <form @submit.prevent="query = search.value">
             <input
               id="accounts-search"
@@ -115,7 +115,7 @@ const labels = computed(() => ({
           </form>
         </div>
         <div class="field">
-          <label for="accounts-ordering">{{ $t('components.manage.moderation.AccountsTable.ordering.label') }}</label>
+          <label for="accounts-ordering">{{ t('components.manage.moderation.AccountsTable.ordering.label') }}</label>
           <select
             id="accounts-ordering"
             v-model="ordering"
@@ -131,17 +131,17 @@ const labels = computed(() => ({
           </select>
         </div>
         <div class="field">
-          <label for="accounts-ordering-direction">{{ $t('components.manage.moderation.AccountsTable.ordering.direction.label') }}</label>
+          <label for="accounts-ordering-direction">{{ t('components.manage.moderation.AccountsTable.ordering.direction.label') }}</label>
           <select
             id="accounts-ordering-direction"
             v-model="orderingDirection"
             class="ui dropdown"
           >
             <option value="+">
-              {{ $t('components.manage.moderation.AccountsTable.ordering.direction.ascending') }}
+              {{ t('components.manage.moderation.AccountsTable.ordering.direction.ascending') }}
             </option>
             <option value="-">
-              {{ $t('components.manage.moderation.AccountsTable.ordering.direction.descending') }}
+              {{ t('components.manage.moderation.AccountsTable.ordering.direction.descending') }}
             </option>
           </select>
         </div>
@@ -164,22 +164,22 @@ const labels = computed(() => ({
       >
         <template #header-cells>
           <th>
-            {{ $t('components.manage.moderation.AccountsTable.table.account.header.name') }}
+            {{ t('components.manage.moderation.AccountsTable.table.account.header.name') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.AccountsTable.table.account.header.domain') }}
+            {{ t('components.manage.moderation.AccountsTable.table.account.header.domain') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.AccountsTable.table.account.header.uploads') }}
+            {{ t('components.manage.moderation.AccountsTable.table.account.header.uploads') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.AccountsTable.table.account.header.firstSeen') }}
+            {{ t('components.manage.moderation.AccountsTable.table.account.header.firstSeen') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.AccountsTable.table.account.header.lastSeen') }}
+            {{ t('components.manage.moderation.AccountsTable.table.account.header.lastSeen') }}
           </th>
           <th>
-            {{ $t('components.manage.moderation.AccountsTable.table.account.header.moderationRule') }}
+            {{ t('components.manage.moderation.AccountsTable.table.account.header.moderationRule') }}
           </th>
         </template>
         <template
@@ -209,7 +209,7 @@ const labels = computed(() => ({
               @click.prevent="addSearchToken('domain', scope.obj.domain)"
             >
               <i class="home icon" />
-              {{ $t('components.manage.moderation.AccountsTable.link.local') }}
+              {{ t('components.manage.moderation.AccountsTable.link.local') }}
             </a>
           </td>
           <td>
@@ -225,7 +225,7 @@ const labels = computed(() => ({
             />
           </td>
           <td>
-            <span v-if="scope.obj.instance_policy"><i class="shield icon" />{{ $t('components.manage.moderation.AccountsTable.table.account.moderationRule') }}</span>
+            <span v-if="scope.obj.instance_policy"><i class="shield icon" />{{ t('components.manage.moderation.AccountsTable.table.account.moderationRule') }}</span>
           </td>
         </template>
       </action-table>
@@ -240,7 +240,7 @@ const labels = computed(() => ({
       />
 
       <span v-if="result && result.results.length > 0">
-        {{ $t('components.manage.moderation.AccountsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
+        {{ t('components.manage.moderation.AccountsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
       </span>
     </div>
   </div>

@@ -3,6 +3,7 @@ import type { Channel } from '~/types'
 import SemanticModal from '~/components/semantic/Modal.vue'
 import ChannelAlbumForm from '~/components/channels/AlbumForm.vue'
 import { watch, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 interface Events {
   (e: 'created'): void
@@ -11,6 +12,8 @@ interface Events {
 interface Props {
   channel: Channel
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 defineProps<Props>()
@@ -37,10 +40,10 @@ defineExpose({
   >
     <h4 class="header">
       <span v-if="channel.content_category === 'podcast'">
-        {{ $t('components.channels.AlbumModal.header.newSeries') }}
+        {{ t('components.channels.AlbumModal.header.newSeries') }}
       </span>
       <span v-else>
-        {{ $t('components.channels.AlbumModal.header.newAlbum') }}
+        {{ t('components.channels.AlbumModal.header.newAlbum') }}
       </span>
     </h4>
     <div class="scrolling content">
@@ -54,14 +57,14 @@ defineExpose({
     </div>
     <div class="actions">
       <button class="ui basic cancel button">
-        {{ $t('components.channels.AlbumModal.button.cancel') }}
+        {{ t('components.channels.AlbumModal.button.cancel') }}
       </button>
       <button
         :class="['ui', 'primary', {loading: isLoading}, 'button']"
         :disabled="!submittable"
         @click.stop.prevent="albumForm.submit()"
       >
-        {{ $t('components.channels.AlbumModal.button.create') }}
+        {{ t('components.channels.AlbumModal.button.create') }}
       </button>
     </div>
   </semantic-modal>

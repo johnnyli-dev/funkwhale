@@ -2,6 +2,7 @@
 import type { BackendError, Channel } from '~/types'
 
 import { computed, watch, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
 interface Events {
@@ -13,6 +14,8 @@ interface Events {
 interface Props {
   channel: Channel
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = defineProps<Props>()
@@ -59,7 +62,7 @@ defineExpose({
       class="ui negative message"
     >
       <h4 class="header">
-        {{ $t('components.channels.AlbumForm.header.error') }}
+        {{ t('components.channels.AlbumForm.header.error') }}
       </h4>
       <ul class="list">
         <li
@@ -72,7 +75,7 @@ defineExpose({
     </div>
     <div class="ui required field">
       <label for="album-title">
-        {{ $t('components.channels.AlbumForm.label.albumTitle') }}
+        {{ t('components.channels.AlbumForm.label.albumTitle') }}
       </label>
       <input
         v-model="title"

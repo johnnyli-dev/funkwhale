@@ -5,6 +5,7 @@ import { computed, ref, reactive, nextTick, watch } from 'vue'
 import { useCurrentElement } from '@vueuse/core'
 import { humanSize } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 import axios from 'axios'
 import $ from 'jquery'
@@ -21,6 +22,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const store = useStore()
 const { t } = useI18n()
 
 const logger = useLogger()
@@ -167,7 +169,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                     <template v-if="object.user">
                       <span class="ui tiny accent label">
                         <i class="home icon" />
-                        {{ $t('views.admin.moderation.AccountsDetail.header.localAccount') }}
+                        {{ t('views.admin.moderation.AccountsDetail.header.localAccount') }}
                       </span>
                       &nbsp;
                     </template>
@@ -176,7 +178,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {{ $t('views.admin.moderation.AccountsDetail.link.openProfile') }}&nbsp;
+                      {{ t('views.admin.moderation.AccountsDetail.link.openProfile') }}&nbsp;
                       <i class="external icon" />
                     </a>
                   </div>
@@ -185,24 +187,24 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
               <div class="header-buttons">
                 <div class="ui icon buttons">
                   <a
-                    v-if="object.user && $store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                    v-if="object.user && store.state.auth.profile && store.state.auth.profile.is_superuser"
                     class="ui labeled icon button"
-                    :href="$store.getters['instance/absoluteUrl'](`/api/admin/users/user/${object.user.id}`)"
+                    :href="store.getters['instance/absoluteUrl'](`/api/admin/users/user/${object.user.id}`)"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <i class="wrench icon" />
-                    {{ $t('views.admin.moderation.AccountsDetail.link.django') }}&nbsp;
+                    {{ t('views.admin.moderation.AccountsDetail.link.django') }}&nbsp;
                   </a>
                   <a
-                    v-else-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                    v-else-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
                     class="ui labeled icon button"
-                    :href="$store.getters['instance/absoluteUrl'](`/api/admin/federation/actor/${object.id}`)"
+                    :href="store.getters['instance/absoluteUrl'](`/api/admin/federation/actor/${object.id}`)"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <i class="wrench icon" />
-                    {{ $t('views.admin.moderation.AccountsDetail.link.django') }}&nbsp;
+                    {{ t('views.admin.moderation.AccountsDetail.link.django') }}&nbsp;
                   </a>
                   <button
                     v-dropdown
@@ -217,7 +219,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                         rel="noopener noreferrer"
                       >
                         <i class="external icon" />
-                        {{ $t('views.admin.moderation.AccountsDetail.link.remoteProfile') }}&nbsp;
+                        {{ t('views.admin.moderation.AccountsDetail.link.remoteProfile') }}&nbsp;
                       </a>
                     </div>
                   </button>
@@ -243,17 +245,17 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                 <header class="ui header">
                   <h3>
                     <i class="shield icon" />
-                    {{ $t('views.admin.moderation.AccountsDetail.header.noPolicy') }}
+                    {{ t('views.admin.moderation.AccountsDetail.header.noPolicy') }}
                   </h3>
                 </header>
                 <p>
-                  {{ $t('views.admin.moderation.AccountsDetail.description.policy') }}
+                  {{ t('views.admin.moderation.AccountsDetail.description.policy') }}
                 </p>
                 <button
                   class="ui primary button"
                   @click="showPolicyForm = true"
                 >
-                  {{ $t('views.admin.moderation.AccountsDetail.button.addPolicy') }}
+                  {{ t('views.admin.moderation.AccountsDetail.button.addPolicy') }}
                 </button>
               </template>
               <instance-policy-card
@@ -263,7 +265,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
               >
                 <header class="ui header">
                   <h3>
-                    {{ $t('views.admin.moderation.AccountsDetail.header.activePolicy') }}
+                    {{ t('views.admin.moderation.AccountsDetail.header.activePolicy') }}
                   </h3>
                 </header>
               </instance-policy-card>
@@ -287,14 +289,14 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
               <h3 class="ui header">
                 <i class="info icon" />
                 <div class="content">
-                  {{ $t('views.admin.moderation.AccountsDetail.header.accountData') }}
+                  {{ t('views.admin.moderation.AccountsDetail.header.accountData') }}
                 </div>
               </h3>
               <table class="ui very basic table">
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.username') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.username') }}
                     </td>
                     <td>
                       {{ object.preferred_username }}
@@ -303,7 +305,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   <tr v-if="!object.user">
                     <td>
                       <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: object.domain }}">
-                        {{ $t('views.admin.moderation.AccountsDetail.link.domain') }}
+                        {{ t('views.admin.moderation.AccountsDetail.link.domain') }}
                       </router-link>
                     </td>
                     <td>
@@ -312,7 +314,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.displayName') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.displayName') }}
                     </td>
                     <td>
                       {{ object.name }}
@@ -320,7 +322,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr v-if="object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.email') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.email') }}
                     </td>
                     <td>
                       {{ object.user.email }}
@@ -328,11 +330,11 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr v-if="object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.label') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.label') }}
                     </td>
                     <td>
                       <div
-                        v-if="object.user.username != $store.state.auth.profile?.username"
+                        v-if="object.user.username != store.state.auth.profile?.username"
                         class="ui toggle checkbox"
                       >
                         <input
@@ -344,27 +346,27 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                         <label for="is-active">
                           <span
                             v-if="object.user.is_active"
-                          >{{ $t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.enabled') }}</span>
+                          >{{ t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.enabled') }}</span>
                           <span
                             v-else
-                          >{{ $t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.disabled') }}</span>
+                          >{{ t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.disabled') }}</span>
                         </label>
                       </div>
                       <span
                         v-else-if="object.user.is_active"
                       >
-                        {{ $t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.enabled') }}
+                        {{ t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.enabled') }}
                       </span>
                       <span
                         v-else
                       >
-                        {{ $t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.disabled') }}
+                        {{ t('views.admin.moderation.AccountsDetail.table.accountData.loginStatus.disabled') }}
                       </span>
                     </td>
                   </tr>
                   <tr v-if="object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.permissions') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.permissions') }}
                     </td>
                     <td>
                       <select
@@ -386,7 +388,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.userType') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.userType') }}
                     </td>
                     <td>
                       {{ object.type }}
@@ -394,7 +396,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr v-if="!object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.lastChecked') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.lastChecked') }}
                     </td>
                     <td>
                       <human-date
@@ -404,13 +406,13 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                       <span
                         v-else
                       >
-                        {{ $t('views.admin.moderation.AccountsDetail.notApplicable') }}
+                        {{ t('views.admin.moderation.AccountsDetail.notApplicable') }}
                       </span>
                     </td>
                   </tr>
                   <tr v-if="object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.signupDate') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.signupDate') }}
                     </td>
                     <td>
                       <human-date :date="object.user.date_joined" />
@@ -418,7 +420,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr v-if="object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.accountData.lastActivity') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.accountData.lastActivity') }}
                     </td>
                     <td>
                       <human-date :date="object.user.last_activity" />
@@ -433,7 +435,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
               <h3 class="ui header">
                 <i class="feed icon" />
                 <div class="content">
-                  {{ $t('views.admin.moderation.AccountsDetail.header.activity') }}&nbsp;
+                  {{ t('views.admin.moderation.AccountsDetail.header.activity') }}&nbsp;
                   <span :data-tooltip="labels.statsWarning"><i class="question circle icon" /></span>
                 </div>
               </h3>
@@ -453,7 +455,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                 <tbody>
                   <tr v-if="!object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.activity.firstSeen') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.activity.firstSeen') }}
                     </td>
                     <td>
                       <human-date :date="object.creation_date" />
@@ -461,7 +463,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.activity.emittedMessages') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.activity.emittedMessages') }}
                     </td>
                     <td>
                       {{ stats.outbox_activities }}
@@ -469,7 +471,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.activity.receivedFollows') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.activity.receivedFollows') }}
                     </td>
                     <td>
                       {{ stats.received_library_follows }}
@@ -477,7 +479,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.activity.emittedFollows') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.activity.emittedFollows') }}
                     </td>
                     <td>
                       {{ stats.emitted_library_follows }}
@@ -486,7 +488,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.moderation.reports.list', query: {q: getQuery('target', `account:${object.full_username}`) }}">
-                        {{ $t('views.admin.moderation.AccountsDetail.link.linkedReports') }}
+                        {{ t('views.admin.moderation.AccountsDetail.link.linkedReports') }}
                       </router-link>
                     </td>
                     <td>
@@ -496,7 +498,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.moderation.requests.list', query: {q: getQuery('submitter', `${object.full_username}`) }}">
-                        {{ $t('views.admin.moderation.AccountsDetail.link.requests') }}
+                        {{ t('views.admin.moderation.AccountsDetail.link.requests') }}
                       </router-link>
                     </td>
                     <td>
@@ -512,7 +514,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
               <h3 class="ui header">
                 <i class="music icon" />
                 <div class="content">
-                  {{ $t('views.admin.moderation.AccountsDetail.header.audioContent') }}&nbsp;
+                  {{ t('views.admin.moderation.AccountsDetail.header.audioContent') }}&nbsp;
                   <span :data-tooltip="labels.statsWarning"><i class="question circle icon" /></span>
                 </div>
               </h3>
@@ -532,7 +534,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                 <tbody>
                   <tr v-if="!object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.audioContent.cachedSize') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.audioContent.cachedSize') }}
                     </td>
                     <td>
                       {{ humanSize(stats.media_downloaded_size) }}
@@ -540,7 +542,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr v-if="object.user">
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.audioContent.uploadQuota') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.audioContent.uploadQuota') }}
                       <span :data-tooltip="labels.uploadQuota"><i class="question circle icon" /></span>
                     </td>
                     <td>
@@ -553,7 +555,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                           @change="updateUser('upload_quota', true)"
                         >
                         <div class="ui basic label">
-                          {{ $t('views.admin.moderation.AccountsDetail.table.audioContent.megabyte') }}
+                          {{ t('views.admin.moderation.AccountsDetail.table.audioContent.megabyte') }}
                         </div>
                         <action-feedback
                           class="ui basic label"
@@ -565,7 +567,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.table.audioContent.totalSize') }}
+                      {{ t('views.admin.moderation.AccountsDetail.table.audioContent.totalSize') }}
                     </td>
                     <td>
                       {{ humanSize(stats.media_total_size) }}
@@ -574,7 +576,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.channels', query: {q: getQuery('account', object.full_username) }}">
-                        {{ $t('views.admin.moderation.AccountsDetail.link.channels') }}
+                        {{ t('views.admin.moderation.AccountsDetail.link.channels') }}
                       </router-link>
                     </td>
                     <td>
@@ -584,7 +586,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.libraries', query: {q: getQuery('account', object.full_username) }}">
-                        {{ $t('views.admin.moderation.AccountsDetail.link.libraries') }}
+                        {{ t('views.admin.moderation.AccountsDetail.link.libraries') }}
                       </router-link>
                     </td>
                     <td>
@@ -594,7 +596,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.uploads', query: {q: getQuery('account', object.full_username) }}">
-                        {{ $t('views.admin.moderation.AccountsDetail.link.uploads') }}
+                        {{ t('views.admin.moderation.AccountsDetail.link.uploads') }}
                       </router-link>
                     </td>
                     <td>
@@ -603,7 +605,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.link.artists') }}
+                      {{ t('views.admin.moderation.AccountsDetail.link.artists') }}
                     </td>
                     <td>
                       {{ stats.artists }}
@@ -611,7 +613,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.link.albums') }}
+                      {{ t('views.admin.moderation.AccountsDetail.link.albums') }}
                     </td>
                     <td>
                       {{ stats.albums }}
@@ -619,7 +621,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.moderation.AccountsDetail.link.tracks') }}
+                      {{ t('views.admin.moderation.AccountsDetail.link.tracks') }}
                     </td>
                     <td>
                       {{ stats.tracks }}

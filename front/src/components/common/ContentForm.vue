@@ -90,13 +90,13 @@ onMounted(async () => {
           :class="[{active: !isPreviewing}, 'item']"
           @click.prevent="isPreviewing = false"
         >
-          {{ $t('components.common.ContentForm.button.write') }}
+          {{ t('components.common.ContentForm.button.write') }}
         </button>
         <button
           :class="[{active: isPreviewing}, 'item']"
           @click.prevent="isPreviewing = true"
         >
-          {{ $t('components.common.ContentForm.button.preview') }}
+          {{ t('components.common.ContentForm.button.preview') }}
         </button>
       </div>
       <template v-if="isPreviewing">
@@ -112,7 +112,7 @@ onMounted(async () => {
           </div>
         </div>
         <p v-else-if="!preview">
-          {{ $t('components.common.ContentForm.empty.noContent') }}
+          {{ t('components.common.ContentForm.empty.noContent') }}
         </p>
         <sanitized-html
           v-else
@@ -139,7 +139,7 @@ onMounted(async () => {
         {{ remainingChars }}
       </span>
       <p>
-        {{ $t('components.common.ContentForm.help.markdown') }}
+        {{ t('components.common.ContentForm.help.markdown') }}
       </p>
     </div>
   </div>

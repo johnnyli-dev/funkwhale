@@ -2,6 +2,7 @@
 import SemanticModal from '~/components/semantic/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 interface Events {
   (e: 'confirm'): void
@@ -12,6 +13,8 @@ interface Props {
   disabled?: boolean
   confirmColor?: 'destructive' | 'primary'
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
@@ -44,7 +47,7 @@ const confirm = () => {
     >
       <h4 class="header">
         <slot name="modal-header">
-          {{ $t('components.common.DangerousButton.header.confirm') }}
+          {{ t('components.common.DangerousButton.header.confirm') }}
         </slot>
       </h4>
       <div class="scrolling content">
@@ -58,14 +61,14 @@ const confirm = () => {
           variant="outline"
           @click="showModal = false"
         >
-          {{ $t('components.common.DangerousButton.button.cancel') }}
+          {{ t('components.common.DangerousButton.button.cancel') }}
         </Button>
         <Button
           :color="confirmColor"
           @click="confirm"
         >
           <slot name="modal-confirm">
-            {{ $t('components.common.DangerousButton.button.confirm') }}
+            {{ t('components.common.DangerousButton.button.confirm') }}
           </slot>
         </Button>
       </div>

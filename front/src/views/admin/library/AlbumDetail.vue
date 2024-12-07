@@ -3,6 +3,7 @@ import { humanSize, truncate } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { computed, ref } from 'vue'
+import { useStore } from '~/store'
 
 import axios from 'axios'
 
@@ -17,6 +18,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const store = useStore()
 const { t } = useI18n()
 const router = useRouter()
 
@@ -92,7 +94,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h2 class="ui header">
                 <img
                   v-if="object.cover?.urls.original"
-                  v-lazy="$store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
+                  v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
                   alt=""
                 >
                 <img
@@ -106,7 +108,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     <template v-if="object.is_local">
                       <span class="ui tiny accent label">
                         <i class="home icon" />
-                        {{ $t('views.admin.library.AlbumDetail.header.local') }}
+                        {{ t('views.admin.library.AlbumDetail.header.local') }}
                       </span>
                       &nbsp;
                     </template>
@@ -130,7 +132,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     :to="{name: 'library.albums.detail', params: {id: object.id }}"
                   >
                     <i class="info icon" />
-                    {{ $t('views.admin.library.AlbumDetail.link.localProfile') }}
+                    {{ t('views.admin.library.AlbumDetail.link.localProfile') }}
                   </router-link>
                   <button
                     v-dropdown
@@ -139,14 +141,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     <i class="dropdown icon" />
                     <div class="menu">
                       <a
-                        v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                        v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
                         class="basic item"
-                        :href="$store.getters['instance/absoluteUrl'](`/api/admin/music/album/${object.id}`)"
+                        :href="store.getters['instance/absoluteUrl'](`/api/admin/music/album/${object.id}`)"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         <i class="wrench icon" />
-                        {{ $t('views.admin.library.AlbumDetail.link.django') }}
+                        {{ t('views.admin.library.AlbumDetail.link.django') }}
                       </a>
                       <a
                         v-if="object.mbid"
@@ -156,7 +158,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                         rel="noopener noreferrer"
                       >
                         <i class="external icon" />
-                        {{ $t('views.admin.library.AlbumDetail.link.musicbrainz') }}
+                        {{ t('views.admin.library.AlbumDetail.link.musicbrainz') }}
                       </a>
                       <fetch-button
                         v-if="!object.is_local"
@@ -165,7 +167,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                         @refresh="fetchData"
                       >
                         <i class="refresh icon" />&nbsp;
-                        {{ $t('views.admin.library.AlbumDetail.button.remoteRefresh') }}
+                        {{ t('views.admin.library.AlbumDetail.button.remoteRefresh') }}
                       </fetch-button>
                       <a
                         class="basic item"
@@ -174,7 +176,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                         rel="noopener noreferrer"
                       >
                         <i class="external icon" />
-                        {{ $t('views.admin.library.AlbumDetail.link.remoteProfile') }}
+                        {{ t('views.admin.library.AlbumDetail.link.remoteProfile') }}
                       </a>
                     </div>
                   </button>
@@ -186,7 +188,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     class="ui labeled icon button"
                   >
                     <i class="edit icon" />
-                    {{ $t('views.admin.library.AlbumDetail.button.edit') }}
+                    {{ t('views.admin.library.AlbumDetail.button.edit') }}
                   </router-link>
                 </div>
                 <div class="ui buttons">
@@ -194,22 +196,22 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     :class="['ui', {loading: isLoading}, 'basic danger button']"
                     :action="remove"
                   >
-                    {{ $t('views.admin.library.AlbumDetail.button.delete') }}
+                    {{ t('views.admin.library.AlbumDetail.button.delete') }}
                     <template #modal-header>
                       <p>
-                        {{ $t('views.admin.library.AlbumDetail.modal.delete.header') }}
+                        {{ t('views.admin.library.AlbumDetail.modal.delete.header') }}
                       </p>
                     </template>
                     <template #modal-content>
                       <div>
                         <p>
-                          {{ $t('views.admin.library.AlbumDetail.modal.delete.content.warning') }}
+                          {{ t('views.admin.library.AlbumDetail.modal.delete.content.warning') }}
                         </p>
                       </div>
                     </template>
                     <template #modal-confirm>
                       <p>
-                        {{ $t('views.admin.library.AlbumDetail.button.delete') }}
+                        {{ t('views.admin.library.AlbumDetail.button.delete') }}
                       </p>
                     </template>
                   </dangerous-button>
@@ -226,14 +228,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="info icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.AlbumDetail.header.albumData') }}
+                  {{ t('views.admin.library.AlbumDetail.header.albumData') }}
                 </div>
               </h3>
               <table class="ui very basic table">
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.AlbumDetail.table.album.title') }}
+                      {{ t('views.admin.library.AlbumDetail.table.album.title') }}
                     </td>
                     <td>
                       {{ object.title }}
@@ -242,7 +244,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.artists.detail', params: {id: object.artist.id }}">
-                        {{ $t('views.admin.library.AlbumDetail.link.artist') }}
+                        {{ t('views.admin.library.AlbumDetail.link.artist') }}
                       </router-link>
                     </td>
                     <td>
@@ -252,7 +254,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr v-if="!object.is_local">
                     <td>
                       <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: object.domain }}">
-                        {{ $t('views.admin.library.AlbumDetail.link.domain') }}
+                        {{ t('views.admin.library.AlbumDetail.link.domain') }}
                       </router-link>
                     </td>
                     <td>
@@ -261,7 +263,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr v-if="object.description">
                     <td>
-                      {{ $t('views.admin.library.AlbumDetail.table.album.description') }}
+                      {{ t('views.admin.library.AlbumDetail.table.album.description') }}
                     </td>
                     <sanitized-html
                       tag="td"
@@ -277,7 +279,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="feed icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.AlbumDetail.header.activity') }}&nbsp;
+                  {{ t('views.admin.library.AlbumDetail.header.activity') }}&nbsp;
                   <span :data-tooltip="labels.statsWarning"><i class="question circle icon" /></span>
                 </div>
               </h3>
@@ -297,7 +299,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.AlbumDetail.table.activity.firstSeen') }}
+                      {{ t('views.admin.library.AlbumDetail.table.activity.firstSeen') }}
                     </td>
                     <td>
                       <human-date :date="object.creation_date" />
@@ -305,7 +307,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.AlbumDetail.table.activity.listenings') }}
+                      {{ t('views.admin.library.AlbumDetail.table.activity.listenings') }}
                     </td>
                     <td>
                       {{ stats.listenings }}
@@ -313,7 +315,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.AlbumDetail.table.activity.favorited') }}
+                      {{ t('views.admin.library.AlbumDetail.table.activity.favorited') }}
                     </td>
                     <td>
                       {{ stats.track_favorites }}
@@ -321,7 +323,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.AlbumDetail.table.activity.playlists') }}
+                      {{ t('views.admin.library.AlbumDetail.table.activity.playlists') }}
                     </td>
                     <td>
                       {{ stats.playlists }}
@@ -330,7 +332,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.moderation.reports.list', query: {q: getQuery('target', `album:${object.id}`) }}">
-                        {{ $t('views.admin.library.AlbumDetail.link.reports') }}
+                        {{ t('views.admin.library.AlbumDetail.link.reports') }}
                       </router-link>
                     </td>
                     <td>
@@ -340,7 +342,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.edits', query: {q: getQuery('target', 'album ' + object.id)}}">
-                        {{ $t('views.admin.library.AlbumDetail.link.edits') }}
+                        {{ t('views.admin.library.AlbumDetail.link.edits') }}
                       </router-link>
                     </td>
                     <td>
@@ -356,7 +358,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="music icon" />
                 <div class="content">
-                  {{ $t('views.admin.library.AlbumDetail.header.audioContent') }}&nbsp;
+                  {{ t('views.admin.library.AlbumDetail.header.audioContent') }}&nbsp;
                   <span :data-tooltip="labels.statsWarning"><i class="question circle icon" /></span>
                 </div>
               </h3>
@@ -376,7 +378,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.AlbumDetail.table.audioContent.cachedSize') }}
+                      {{ t('views.admin.library.AlbumDetail.table.audioContent.cachedSize') }}
                     </td>
                     <td>
                       {{ humanSize(stats.media_downloaded_size) }}
@@ -384,7 +386,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.library.AlbumDetail.table.audioContent.totalSize') }}
+                      {{ t('views.admin.library.AlbumDetail.table.audioContent.totalSize') }}
                     </td>
                     <td>
                       {{ humanSize(stats.media_total_size) }}
@@ -394,7 +396,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.libraries', query: {q: getQuery('album_id', object.id) }}">
-                        {{ $t('views.admin.library.AlbumDetail.link.libraries') }}
+                        {{ t('views.admin.library.AlbumDetail.link.libraries') }}
                       </router-link>
                     </td>
                     <td>
@@ -404,7 +406,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.uploads', query: {q: getQuery('album_id', object.id) }}">
-                        {{ $t('views.admin.library.AlbumDetail.link.uploads') }}
+                        {{ t('views.admin.library.AlbumDetail.link.uploads') }}
                       </router-link>
                     </td>
                     <td>
@@ -414,7 +416,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.tracks', query: {q: getQuery('album_id', object.id) }}">
-                        {{ $t('views.admin.library.AlbumDetail.link.tracks') }}
+                        {{ t('views.admin.library.AlbumDetail.link.tracks') }}
                       </router-link>
                     </td>
                     <td>

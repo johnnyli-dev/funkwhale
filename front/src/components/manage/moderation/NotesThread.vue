@@ -3,6 +3,8 @@ import type { Note } from '~/types'
 
 import { useMarkdownRaw } from '~/composables/useMarkdown'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
 
 import axios from 'axios'
 
@@ -14,6 +16,8 @@ interface Events {
 interface Props {
   notes: Note[]
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 defineProps<Props>()
@@ -64,22 +68,22 @@ const remove = async (note: Note) => {
             @confirm="remove(note)"
           >
             <i class="trash icon" />
-            {{ $t('components.manage.moderation.NotesThread.button.delete') }}
+            {{ t('components.manage.moderation.NotesThread.button.delete') }}
             <template #modal-header>
               <p>
-                {{ $t('components.manage.moderation.NotesThread.modal.delete.header') }}
+                {{ t('components.manage.moderation.NotesThread.modal.delete.header') }}
               </p>
             </template>
             <template #modal-content>
               <div>
                 <p>
-                  {{ $t('components.manage.moderation.NotesThread.modal.delete.content.warning') }}
+                  {{ t('components.manage.moderation.NotesThread.modal.delete.content.warning') }}
                 </p>
               </div>
             </template>
             <template #modal-confirm>
               <p>
-                {{ $t('components.manage.moderation.NotesThread.button.delete') }}
+                {{ t('components.manage.moderation.NotesThread.button.delete') }}
               </p>
             </template>
           </dangerous-button>

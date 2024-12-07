@@ -2,6 +2,8 @@
 import { useRouter } from 'vue-router'
 import { computed } from 'vue'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
+
 
 import type { Artist } from '~/types'
 
@@ -10,6 +12,8 @@ const play = defineEmit<[artist: Artist]>()
 interface Props {
   artist: Artist;
 }
+
+const { t } = useI18n()
 
 const props = defineProps<Props>()
 
@@ -56,10 +60,10 @@ const imageUrl = computed(() => cover.value?.urls.original
 
     <template #footer>
         <span v-if="artist.content_category === 'music'">
-            {{ $t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
+            {{ t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
         </span>
         <span v-else>
-            {{ $t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
+            {{ t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
         </span>
     </template>
 

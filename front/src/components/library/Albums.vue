@@ -122,7 +122,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
     <section class="ui vertical stripe segment">
     /front/src/components/library/Albums.vue
       <h2 class="ui header">
-        {{ $t('components.library.Albums.header.browse') }}
+        {{ t('components.library.Albums.header.browse') }}
       </h2>
       <form
         :class="['ui', {'loading': isLoading}, 'form']"
@@ -131,7 +131,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         <div class="fields">
           <div class="field">
             <label for="albums-search">
-              {{ $t('components.library.Albums.label.search') }}
+              {{ t('components.library.Albums.label.search') }}
             </label>
             <div class="ui action input">
               <input
@@ -151,11 +151,11 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
             </div>
           </div>
           <div class="field">
-            <label for="tags-search">{{ $t('components.library.Albums.label.tags') }}</label>
+            <label for="tags-search">{{ t('components.library.Albums.label.tags') }}</label>
             <tags-selector v-model="tags" />
           </div>
           <div class="field">
-            <label for="album-ordering">{{ $t('components.library.Albums.ordering.label') }}</label>
+            <label for="album-ordering">{{ t('components.library.Albums.ordering.label') }}</label>
             <select
               id="album-ordering"
               v-model="ordering"
@@ -171,22 +171,22 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
             </select>
           </div>
           <div class="field">
-            <label for="album-ordering-direction">{{ $t('components.library.Albums.ordering.direction.label') }}</label>
+            <label for="album-ordering-direction">{{ t('components.library.Albums.ordering.direction.label') }}</label>
             <select
               id="album-ordering-direction"
               v-model="orderingDirection"
               class="ui dropdown"
             >
               <option value="+">
-                {{ $t('components.library.Albums.ordering.direction.ascending') }}
+                {{ t('components.library.Albums.ordering.direction.ascending') }}
               </option>
               <option value="-">
-                {{ $t('components.library.Albums.ordering.direction.descending') }}
+                {{ t('components.library.Albums.ordering.direction.descending') }}
               </option>
             </select>
           </div>
           <div class="field">
-            <label for="album-results">{{ $t('components.library.Albums.pagination.results') }}</label>
+            <label for="album-results">{{ t('components.library.Albums.pagination.results') }}</label>
             <select
               id="album-results"
               v-model="paginateBy"
@@ -228,7 +228,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         >
           <div class="ui icon header">
             <i class="compact disc icon" />
-            {{ $t('components.library.Albums.empty.noResults') }}
+            {{ t('components.library.Albums.empty.noResults') }}
           </div>
           <router-link
             v-if="$store.state.auth.authenticated"
@@ -236,7 +236,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
             class="ui success button labeled icon"
           >
             <i class="upload icon" />
-            {{ $t('components.library.Albums.link.addMusic') }}
+            {{ t('components.library.Albums.link.addMusic') }}
           </router-link>
         </div>
       </div>

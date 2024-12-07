@@ -112,12 +112,12 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
   <main v-title="labels.title">
     <section class="ui vertical stripe segment">
       <h2 class="ui header">
-        {{ $t('components.library.Radios.header.browse') }}
+        {{ t('components.library.Radios.header.browse') }}
       </h2>
       <div class="ui hidden divider" />
       <div class="ui row">
         <h3 class="ui header">
-          {{ $t('components.library.Radios.header.instance') }}
+          {{ t('components.library.Radios.header.instance') }}
         </h3>
         <div class="ui cards">
           <radio-card
@@ -151,14 +151,14 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
 
       <div class="ui hidden divider" />
       <h3 class="ui header">
-        {{ $t('components.library.Radios.header.user') }}
+        {{ t('components.library.Radios.header.user') }}
       </h3>
       <router-link
         v-if="isAuthenticated"
         class="ui success button"
         to="/library/radios/build"
       >
-        {{ $t('components.library.Radios.button.create') }}
+        {{ t('components.library.Radios.button.create') }}
       </router-link>
       <div class="ui hidden divider" />
       <form
@@ -167,7 +167,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       >
         <div class="fields">
           <div class="field">
-            <label for="radios-search">{{ $t('components.library.Radios.label.search') }}</label>
+            <label for="radios-search">{{ t('components.library.Radios.label.search') }}</label>
             <div class="ui action input">
               <input
                 id="radios-search"
@@ -186,7 +186,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
             </div>
           </div>
           <div class="field">
-            <label for="radios-ordering">{{ $t('components.library.Radios.ordering.label') }}</label>
+            <label for="radios-ordering">{{ t('components.library.Radios.ordering.label') }}</label>
             <select
               id="radios-ordering"
               v-model="ordering"
@@ -202,22 +202,22 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
             </select>
           </div>
           <div class="field">
-            <label for="radios-ordering-direction">{{ $t('components.library.Radios.ordering.direction.label') }}</label>
+            <label for="radios-ordering-direction">{{ t('components.library.Radios.ordering.direction.label') }}</label>
             <select
               id="radios-ordering-direction"
               v-model="orderingDirection"
               class="ui dropdown"
             >
               <option value="+">
-                {{ $t('components.library.Radios.ordering.direction.ascending') }}
+                {{ t('components.library.Radios.ordering.direction.ascending') }}
               </option>
               <option value="-">
-                {{ $t('components.library.Radios.ordering.direction.descending') }}
+                {{ t('components.library.Radios.ordering.direction.descending') }}
               </option>
             </select>
           </div>
           <div class="field">
-            <label for="radios-results">{{ $t('components.library.Radios.pagination.results') }}</label>
+            <label for="radios-results">{{ t('components.library.Radios.pagination.results') }}</label>
             <select
               id="radios-results"
               v-model="paginateBy"
@@ -241,7 +241,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       >
         <div class="ui icon header">
           <i class="feed icon" />
-          {{ $t('components.library.Radios.empty.noResults') }}
+          {{ t('components.library.Radios.empty.noResults') }}
         </div>
         <router-link
           v-if="$store.state.auth.authenticated"
@@ -249,7 +249,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           class="ui success button labeled icon"
         >
           <i class="rss icon" />
-          {{ $t('components.library.Radios.button.add') }}
+          {{ t('components.library.Radios.button.add') }}
         </router-link>
       </div>
       <div

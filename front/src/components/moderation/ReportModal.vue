@@ -125,7 +125,7 @@ watchEffect(async () => {
       v-if="target"
       class="ui header"
     >
-      {{ $t('components.moderation.ReportModal.header.modal') }}
+      {{ t('components.moderation.ReportModal.header.modal') }}
       <div class="ui sub header">
         {{ target.typeLabel }}
         <span class="middle hyphen symbol" />
@@ -140,7 +140,7 @@ watchEffect(async () => {
           class="ui negative message"
         >
           <h4 class="header">
-            {{ $t('components.moderation.ReportModal.header.submissionFailure') }}
+            {{ t('components.moderation.ReportModal.header.submissionFailure') }}
           </h4>
           <ul class="list">
             <li
@@ -153,7 +153,7 @@ watchEffect(async () => {
         </div>
       </div>
       <p>
-        {{ $t('components.moderation.ReportModal.description.modal') }}
+        {{ t('components.moderation.ReportModal.description.modal') }}
       </p>
       <form
         v-if="canSubmit"
@@ -175,7 +175,7 @@ watchEffect(async () => {
             class="ui eight wide required field"
           >
             <label for="report-submitter-email">
-              {{ $t('components.moderation.ReportModal.label.email') }}
+              {{ t('components.moderation.ReportModal.label.email') }}
             </label>
             <input
               id="report-submitter-email"
@@ -185,16 +185,16 @@ watchEffect(async () => {
               required
             >
             <p>
-              {{ $t('components.moderation.ReportModal.description.email') }}
+              {{ t('components.moderation.ReportModal.description.email') }}
             </p>
           </div>
         </div>
         <div class="ui field">
           <label for="report-summary">
-            {{ $t('components.moderation.ReportModal.label.message') }}
+            {{ t('components.moderation.ReportModal.label.message') }}
           </label>
           <p>
-            {{ $t('components.moderation.ReportModal.description.message') }}
+            {{ t('components.moderation.ReportModal.description.message') }}
           </p>
           <content-form
             v-model="summary"
@@ -214,10 +214,10 @@ watchEffect(async () => {
             >
             <label for="report-forward">
               <strong>
-                {{ $t('components.moderation.ReportModal.label.forwardToDomain', {domain: targetDomain}) }}
+                {{ t('components.moderation.ReportModal.label.forwardToDomain', {domain: targetDomain}) }}
               </strong>
               <p>
-                {{ $t('components.moderation.ReportModal.description.forwardToDomain') }}
+                {{ t('components.moderation.ReportModal.description.forwardToDomain') }}
               </p>
             </label>
           </div>
@@ -234,13 +234,13 @@ watchEffect(async () => {
         class="ui warning message"
       >
         <h4 class="header">
-          {{ $t('components.moderation.ReportModal.header.disabled') }}
+          {{ t('components.moderation.ReportModal.header.disabled') }}
         </h4>
       </div>
     </div>
     <div class="actions">
       <button class="ui basic cancel button">
-        {{ $t('components.moderation.ReportModal.button.cancel') }}
+        {{ t('components.moderation.ReportModal.button.cancel') }}
       </button>
       <button
         v-if="canSubmit"
@@ -248,7 +248,7 @@ watchEffect(async () => {
         type="submit"
         form="report-form"
       >
-        {{ $t('components.moderation.ReportModal.button.submit') }}
+        {{ t('components.moderation.ReportModal.button.submit') }}
       </button>
     </div>
   </semantic-modal>

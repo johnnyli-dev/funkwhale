@@ -4,8 +4,10 @@ import type { Channel, Upload } from '~/types'
 import { computed, ref, reactive, watch } from 'vue'
 import { whenever } from '@vueuse/core'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
+
 
 import ChannelEntries from '~/components/audio/ChannelEntries.vue'
 import ChannelSeries from '~/components/audio/ChannelSeries.vue'
@@ -16,6 +18,8 @@ import useWebSocketHandler from '~/composables/useWebSocketHandler'
 interface Props {
   object: Channel
 }
+
+const { t } = useI18n()
 
 const props = defineProps<Props>()
 
@@ -101,15 +105,15 @@ const albumModal = ref()
           @click="pendingUploads.length = 0"
         />
         <h3 class="ui header">
-          {{ $t('views.channels.DetailOverview.header.uploadsSuccess') }}
+          {{ t('views.channels.DetailOverview.header.uploadsSuccess') }}
         </h3>
         <p>
-          {{ $t('views.channels.DetailOverview.meta.progress', {finished: processedUploads.length, total: pendingUploads.length}) }}
+          {{ t('views.channels.DetailOverview.meta.progress', {finished: processedUploads.length, total: pendingUploads.length}) }}
         </p>
       </template>
       <template v-else-if="isOver">
         <h3 class="ui header">
-          {{ $t('views.channels.DetailOverview.header.uploadsFailure') }}
+          {{ t('views.channels.DetailOverview.header.uploadsFailure') }}
         </h3>
         <div class="ui hidden divider" />
         <router-link
@@ -117,30 +121,30 @@ const albumModal = ref()
           class="ui basic button"
           :to="{name: 'content.libraries.files', query: {q: 'status:skipped'}}"
         >
-          {{ $t('views.channels.DetailOverview.link.skippedUploads') }}
+          {{ t('views.channels.DetailOverview.link.skippedUploads') }}
         </router-link>
         <router-link
           v-if="erroredUploads.length > 0"
           class="ui basic button"
           :to="{name: 'content.libraries.files', query: {q: 'status:errored'}}"
         >
-          {{ $t('views.channels.DetailOverview.link.erroredUploads') }}
+          {{ t('views.channels.DetailOverview.link.erroredUploads') }}
         </router-link>
       </template>
       <template v-else>
         <div class="ui inline right floated active loader" />
         <h3 class="ui header">
-          {{ $t('views.channels.DetailOverview.header.uploadsProcessing') }}
+          {{ t('views.channels.DetailOverview.header.uploadsProcessing') }}
         </h3>
         <p>
-          {{ $t('views.channels.DetailOverview.message.processing') }}
+          {{ t('views.channels.DetailOverview.message.processing') }}
         </p>
         <p>
-          {{ $t('views.channels.DetailOverview.meta.progress', {finished: processedUploads.length, total: pendingUploads.length}) }}
+          {{ t('views.channels.DetailOverview.meta.progress', {finished: processedUploads.length, total: pendingUploads.length}) }}
         </p>
       </template>
     </div>
-    <div v-if="$store.getters['ui/layoutVersion'] === 'small'">
+    <div v-if="store.getters['ui/layoutVersion'] === 'small'">
       <rendered-description
         :content="object.artist?.description"
         :update-url="`channels/${object.uuid}/`"
@@ -159,12 +163,12 @@ const albumModal = ref()
         <span
           v-if="isPodcast"
         >
-          {{ $t('views.channels.DetailOverview.header.latestEpisodes') }}
+          {{ t('views.channels.DetailOverview.header.latestEpisodes') }}
         </span>
         <span
           v-else
         >
-          {{ $t('views.channels.DetailOverview.header.latestTracks') }}
+          {{ t('views.channels.DetailOverview.header.latestTracks') }}
         </span>
       </h2>
     </channel-entries>
@@ -178,12 +182,12 @@ const albumModal = ref()
         <span
           v-if="isPodcast"
         >
-          {{ $t('views.channels.DetailOverview.header.series') }}
+          {{ t('views.channels.DetailOverview.header.series') }}
         </span>
         <span
           v-else
         >
-          {{ $t('views.channels.DetailOverview.header.albums') }}
+          {{ t('views.channels.DetailOverview.header.albums') }}
         </span>
         <div
           v-if="isOwner"
@@ -191,7 +195,7 @@ const albumModal = ref()
         >
           <a @click.stop.prevent="albumModal.show = true">
             <i class="plus icon" />
-            {{ $t('views.channels.DetailOverview.link.addAlbum') }}
+            {{ t('views.channels.DetailOverview.link.addAlbum') }}
           </a>
         </div>
       </h2>

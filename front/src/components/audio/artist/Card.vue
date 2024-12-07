@@ -6,10 +6,13 @@ import TagsList from '~/components/tags/List.vue'
 import { computed } from 'vue'
 import { useStore } from '~/store'
 import { truncate } from '~/utils/filters'
+import { useI18n } from 'vue-i18n'
 
 interface Props {
   artist: Artist
 }
+
+const { t } = useI18n()
 
 const props = defineProps<Props>()
 
@@ -63,10 +66,10 @@ const imageUrl = computed(() => cover.value?.urls.original
     </div>
     <div class="extra content">
       <span v-if="artist.content_category === 'music'">
-        {{ $t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
+        {{ t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
       </span>
       <span v-else>
-        {{ $t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
+        {{ t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
       </span>
       <play-button
         class="right floated basic icon"

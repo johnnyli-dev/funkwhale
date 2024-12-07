@@ -4,6 +4,7 @@ import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
 // import type { Track } from '~/types'
 
 import { useStore } from '~/store'
+import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import SemanticModal from '~/components/semantic/Modal.vue'
 import { computed, ref } from 'vue'
@@ -55,11 +56,13 @@ const show = useVModel(props, 'show', emit)
 
 const { report, getReportableObjects } = useReport()
 const { enqueue, enqueueNext } = usePlayOptions(props)
+
 const store = useStore()
+const router = useRouter()
+const { t } = useI18n()
 
 const isFavorite = computed(() => store.getters['favorites/isFavorite'](props.track.id))
 
-const { t } = useI18n()
 const favoriteButton = computed(() => isFavorite.value
   ? t('components.audio.podcast.Modal.button.removeFromFavorites')
   : t('components.audio.podcast.Modal.button.addToFavorites')
@@ -101,7 +104,7 @@ const labels = computed(() => ({
         <img
           v-if="track.album && track.album.cover && track.album.cover.urls.original"
           v-lazy="
-            $store.getters['instance/absoluteUrl'](
+            store.getters['instance/absoluteUrl'](
               track.album.cover.urls.medium_square_crop
             )
           "
@@ -111,7 +114,7 @@ const labels = computed(() => ({
         <img
           v-else-if="track.cover"
           v-lazy="
-            $store.getters['instance/absoluteUrl'](
+            store.getters['instance/absoluteUrl'](
               track.cover.urls.medium_square_crop
             )
           "
@@ -144,7 +147,7 @@ const labels = computed(() => ({
     <div class="content">
       <div class="ui one column unstackable grid">
         <div
-          v-if="$store.state.auth.authenticated && track.artist_credit?.[0].artist?.content_category !== 'podcast'"
+          v-if="store.state.auth.authenticated && track.artist_credit?.[0].artist?.content_category !== 'podcast'"
           class="row"
         >
           <div
@@ -152,7 +155,7 @@ const labels = computed(() => ({
             class="column"
             role="button"
             :aria-label="favoriteButton"
-            @click.stop="$store.dispatch('favorites/toggle', track.id)"
+            @click.stop="store.dispatch('favorites/toggle', track.id)"
           >
             <i
               :class="[
@@ -202,7 +205,7 @@ const labels = computed(() => ({
             role="button"
             :aria-label="labels.startRadio"
             @click.stop.prevent="
-              $store.dispatch('radios/start', {
+              store.dispatch('radios/start', {
                 type: 'similar',
                 objectId: track.id,
               });
@@ -218,7 +221,7 @@ const labels = computed(() => ({
             class="column"
             role="button"
             :aria-label="labels.addToPlaylist"
-            @click.stop="$store.commit('playlists/chooseTrack', track)"
+            @click.stop="store.commit('playlists/chooseTrack', track)"
           >
             <i class="list icon track-modal list-icon" />
             <span class="track-modal list-item">{{
@@ -236,7 +239,7 @@ const labels = computed(() => ({
             role="button"
             :aria-label="albumDetailsButton"
             @click.prevent.exact="
-              $router.push({
+              router.push({
                 name: 'library.albums.detail',
                 params: { id: track.album?.id },
               })
@@ -258,7 +261,7 @@ const labels = computed(() => ({
             class="column"
             role="button"
             :aria-label="artistDetailsButton"
-            @click.prevent.exact="$router.push({ name: 'library.artists.detail', params: { id: ac.artist.id } })"
+            @click.prevent.exact="router.push({ name: 'library.artists.detail', params: { id: ac.artist.id } })"
           >
             <i class="user icon track-modal list-icon" />
             <span class="track-modal list-item">{{ ac.artist.name }}</span>
@@ -271,7 +274,7 @@ const labels = computed(() => ({
             role="button"
             :aria-label="trackDetailsButton"
             @click.prevent.exact="
-              $router.push({
+              router.push({
                 name: 'library.tracks.detail',
                 params: { id: track.id },
               })
