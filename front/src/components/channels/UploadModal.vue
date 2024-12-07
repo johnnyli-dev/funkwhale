@@ -54,7 +54,7 @@ const open = ref(false)
 
 <template>
   <semantic-modal
-    v-model:show="$store.state.channels.showUploadModal"
+    v-model:show="store.state.channels.showUploadModal"
     class="small"
   >
     <h4 class="header">
@@ -74,7 +74,7 @@ const open = ref(false)
     <div class="scrolling content">
       <channel-upload-form
         ref="uploadForm"
-        :channel="$store.state.channels.uploadModalConfig.channel ?? null"
+        :channel="store.state.channels.uploadModalConfig.channel ?? null"
         @step="step = $event"
         @loading="isLoading = $event"
         @status="statusData = $event"

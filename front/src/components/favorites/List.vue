@@ -120,15 +120,15 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         class="ui center aligned icon header"
       >
         <i class="circular inverted heart pink icon" />
-        {{ t('components.favorites.List.header.favorites', $store.state.favorites.count) }}
+        {{ t('components.favorites.List.header.favorites', store.state.favorites.count) }}
       </h2>
       <radio-button
-        v-if="$store.state.favorites.count > 0"
+        v-if="store.state.favorites.count > 0"
         type="favorites"
       />
     </section>
     <section
-      v-if="$store.state.favorites.count > 0"
+      v-if="store.state.favorites.count > 0"
       class="ui vertical stripe segment"
     >
       <div :class="['ui', { 'loading': isLoading }, 'form']">
