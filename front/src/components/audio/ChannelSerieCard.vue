@@ -3,6 +3,13 @@ import type { Album } from '~/types'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
+import { useRouter } from 'vue-router'
+
+const { t } = useI18n()
+const store = useStore()
+const router = useRouter()
 
 interface Props {
   serie: Album
@@ -18,31 +25,31 @@ const cover = computed(() => props.serie?.cover ?? null)
     <div class="two-images">
       <img
         v-if="cover && cover.urls.original"
-        v-lazy="$store.getters['instance/absoluteUrl'](cover.urls.medium_square_crop)"
+        v-lazy="store.getters['instance/absoluteUrl'](cover.urls.medium_square_crop)"
         alt=""
         class="channel-image"
-        @click="$router.push({name: 'library.albums.detail', params: {id: serie.id}})"
+        @click="router.push({name: 'library.albums.detail', params: {id: serie.id}})"
       >
       <img
         v-else
         alt=""
         class="channel-image"
         src="../../assets/audio/default-cover.png"
-        @click="$router.push({name: 'library.albums.detail', params: {id: serie.id}})"
+        @click="router.push({name: 'library.albums.detail', params: {id: serie.id}})"
       >
       <img
         v-if="cover && cover.urls.original"
-        v-lazy="$store.getters['instance/absoluteUrl'](cover.urls.medium_square_crop)"
+        v-lazy="store.getters['instance/absoluteUrl'](cover.urls.medium_square_crop)"
         alt=""
         class="channel-image"
-        @click="$router.push({name: 'library.albums.detail', params: {id: serie.id}})"
+        @click="router.push({name: 'library.albums.detail', params: {id: serie.id}})"
       >
       <img
         v-else
         alt=""
         class="channel-image"
         src="../../assets/audio/default-cover.png"
-        @click="$router.push({name: 'library.albums.detail', params: {id: serie.id}})"
+        @click="router.push({name: 'library.albums.detail', params: {id: serie.id}})"
       >
     </div>
     <div class="content ellipsis">
@@ -56,7 +63,7 @@ const cover = computed(() => props.serie?.cover ?? null)
       </strong>
       <div class="description">
         <span>
-          {{ $t('components.audio.ChannelSerieCard.meta.episodes', serie.tracks_count) }}
+          {{ t('components.audio.ChannelSerieCard.meta.episodes', serie.tracks_count) }}
         </span>
       </div>
     </div>

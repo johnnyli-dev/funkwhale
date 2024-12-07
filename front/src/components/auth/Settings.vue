@@ -276,7 +276,7 @@ fetchOwnedApps()
     <div class="ui vertical stripe segment">
       <section class="ui text container">
         <h2 class="ui header">
-          {{ $t('components.auth.Settings.header.accountSettings') }}
+          {{ t('components.auth.Settings.header.accountSettings') }}
         </h2>
         <form
           class="ui form"
@@ -287,7 +287,7 @@ fetchOwnedApps()
             class="ui positive message"
           >
             <h4 class="header">
-              {{ $t('components.auth.Settings.header.settingsUpdated') }}
+              {{ t('components.auth.Settings.header.settingsUpdated') }}
             </h4>
           </div>
           <div
@@ -296,7 +296,7 @@ fetchOwnedApps()
             class="ui negative message"
           >
             <h4 class="header">
-              {{ $t('components.auth.Settings.header.updateFailure') }}
+              {{ t('components.auth.Settings.header.updateFailure') }}
             </h4>
             <ul class="list">
               <li
@@ -340,14 +340,14 @@ fetchOwnedApps()
             :class="['ui', { loading: isLoading }, 'button']"
             type="submit"
           >
-            {{ $t('components.auth.Settings.button.updateSettings') }}
+            {{ t('components.auth.Settings.button.updateSettings') }}
           </button>
         </form>
       </section>
       <section class="ui text container">
         <div class="ui hidden divider" />
         <h2 class="ui header">
-          {{ $t('components.auth.Settings.header.avatar') }}
+          {{ t('components.auth.Settings.header.avatar') }}
         </h2>
         <div class="ui form">
           <div
@@ -356,7 +356,7 @@ fetchOwnedApps()
             class="ui negative message"
           >
             <h4 class="header">
-              {{ $t('components.auth.Settings.header.avatarFailure') }}
+              {{ t('components.auth.Settings.header.avatarFailure') }}
             </h4>
             <ul class="list">
               <li
@@ -373,7 +373,7 @@ fetchOwnedApps()
             @update:model-value="submitAvatar($event)"
             @delete="avatar = {uuid: null}"
           >
-            {{ $t('components.auth.Settings.label.avatar') }}
+            {{ t('components.auth.Settings.label.avatar') }}
           </attachment-input>
         </div>
       </section>
@@ -381,10 +381,10 @@ fetchOwnedApps()
       <section class="ui text container">
         <div class="ui hidden divider" />
         <h2 class="ui header">
-          {{ $t('components.auth.Settings.header.changePassword') }}
+          {{ t('components.auth.Settings.header.changePassword') }}
         </h2>
         <div class="ui message">
-          {{ $t('components.auth.Settings.description.changePassword.paragraph1') }}&nbsp;{{ $t('components.auth.Settings.description.changePassword.paragraph2') }}
+          {{ t('components.auth.Settings.description.changePassword.paragraph1') }}&nbsp;{{ t('components.auth.Settings.description.changePassword.paragraph2') }}
         </div>
         <form
           class="ui form"
@@ -396,16 +396,16 @@ fetchOwnedApps()
             class="ui negative message"
           >
             <h4 class="header">
-              {{ $t('components.auth.Settings.header.passwordFailure') }}
+              {{ t('components.auth.Settings.header.passwordFailure') }}
             </h4>
             <ul class="list">
               <li v-if="passwordError == 'invalid_credentials'">
-                {{ $t('components.auth.Settings.help.changePassword') }}
+                {{ t('components.auth.Settings.help.changePassword') }}
               </li>
             </ul>
           </div>
           <div class="field">
-            <label for="old-password-field">{{ $t('components.auth.Settings.label.currentPassword') }}</label>
+            <label for="old-password-field">{{ t('components.auth.Settings.label.currentPassword') }}</label>
             <password-input
               v-model="credentials.oldPassword"
               field-id="old-password-field"
@@ -413,7 +413,7 @@ fetchOwnedApps()
             />
           </div>
           <div class="field">
-            <label for="new-password-field">{{ $t('components.auth.Settings.label.newPassword') }}</label>
+            <label for="new-password-field">{{ t('components.auth.Settings.label.newPassword') }}</label>
             <password-input
               v-model="credentials.newPassword"
               field-id="new-password-field"
@@ -424,30 +424,30 @@ fetchOwnedApps()
             :class="['ui', {'loading': isLoadingPassword}, {disabled: !credentials.newPassword || !credentials.oldPassword}, 'warning', 'button']"
             :action="submitPassword"
           >
-            {{ $t('components.auth.Settings.button.password') }}
+            {{ t('components.auth.Settings.button.password') }}
             <template #modal-header>
               <p>
-                {{ $t('components.auth.Settings.modal.changePassword.header') }}
+                {{ t('components.auth.Settings.modal.changePassword.header') }}
               </p>
             </template>
             <template #modal-content>
               <div>
                 <p>
-                  {{ $t('components.auth.Settings.modal.changePassword.content.warning') }}
+                  {{ t('components.auth.Settings.modal.changePassword.content.warning') }}
                 </p>
                 <ul>
                   <li>
-                    {{ $t('components.auth.Settings.modal.changePassword.content.logout') }}
+                    {{ t('components.auth.Settings.modal.changePassword.content.logout') }}
                   </li>
                   <li>
-                    {{ $t('components.auth.Settings.modal.changePassword.content.subsonic') }}
+                    {{ t('components.auth.Settings.modal.changePassword.content.subsonic') }}
                   </li>
                 </ul>
               </div>
             </template>
             <template #modal-confirm>
               <div>
-                {{ $t('components.auth.Settings.button.disableSubsonic') }}
+                {{ t('components.auth.Settings.button.disableSubsonic') }}
               </div>
             </template>
           </dangerous-button>
@@ -464,11 +464,11 @@ fetchOwnedApps()
         <h2 class="ui header">
           <i class="eye slash outline icon" />
           <div class="content">
-            {{ $t('components.auth.Settings.header.contentFilters') }}
+            {{ t('components.auth.Settings.header.contentFilters') }}
           </div>
         </h2>
         <p>
-          {{ $t('components.auth.Settings.description.contentFilters') }}
+          {{ t('components.auth.Settings.description.contentFilters') }}
         </p>
 
         <button
@@ -476,19 +476,19 @@ fetchOwnedApps()
           @click="$store.dispatch('moderation/fetchContentFilters')"
         >
           <i class="refresh icon" />&nbsp;
-          {{ $t('components.auth.Settings.button.refresh') }}
+          {{ t('components.auth.Settings.button.refresh') }}
         </button>
         <h3 class="ui header">
-          {{ $t('components.auth.Settings.header.hiddenArtists') }}
+          {{ t('components.auth.Settings.header.hiddenArtists') }}
         </h3>
         <table class="ui compact very basic unstackable table">
           <thead>
             <tr>
               <th>
-                {{ $t('components.auth.Settings.table.artists.header.name') }}
+                {{ t('components.auth.Settings.table.artists.header.name') }}
               </th>
               <th>
-                {{ $t('components.auth.Settings.table.artists.header.creationDate') }}
+                {{ t('components.auth.Settings.table.artists.header.creationDate') }}
               </th>
               <th />
             </tr>
@@ -511,7 +511,7 @@ fetchOwnedApps()
                   class="ui basic tiny button"
                   @click="$store.dispatch('moderation/deleteContentFilter', filter.uuid)"
                 >
-                  {{ $t('components.auth.Settings.button.delete') }}
+                  {{ t('components.auth.Settings.button.delete') }}
                 </button>
               </td>
             </tr>
@@ -526,18 +526,18 @@ fetchOwnedApps()
         <h2 class="ui header">
           <i class="open lock icon" />
           <div class="content">
-            {{ $t('components.auth.Settings.header.authorizedApps') }}
+            {{ t('components.auth.Settings.header.authorizedApps') }}
           </div>
         </h2>
         <p>
-          {{ $t('components.auth.Settings.description.authorizedApps') }}
+          {{ t('components.auth.Settings.description.authorizedApps') }}
         </p>
         <button
           :class="['ui', 'icon', { loading: isLoadingApps }, 'button']"
           @click="fetchApps()"
         >
           <i class="refresh icon" />&nbsp;
-          {{ $t('components.auth.Settings.button.refresh') }}
+          {{ t('components.auth.Settings.button.refresh') }}
         </button>
         <table
           v-if="apps.length > 0"
@@ -546,10 +546,10 @@ fetchOwnedApps()
           <thead>
             <tr>
               <th>
-                {{ $t('components.auth.Settings.table.authorizedApps.header.application') }}
+                {{ t('components.auth.Settings.table.authorizedApps.header.application') }}
               </th>
               <th>
-                {{ $t('components.auth.Settings.table.authorizedApps.header.permissions') }}
+                {{ t('components.auth.Settings.table.authorizedApps.header.permissions') }}
               </th>
               <th />
             </tr>
@@ -570,20 +570,20 @@ fetchOwnedApps()
                   :class="['ui', 'tiny', 'danger', { loading: isRevoking.has(app.client_id) }, 'button']"
                   @confirm="revokeApp(app.client_id)"
                 >
-                  {{ $t('components.auth.Settings.button.revoke') }}
+                  {{ t('components.auth.Settings.button.revoke') }}
                   <template #modal-header>
                     <p>
-                      {{ $t('components.auth.Settings.modal.revokeApp.header', {app: app.name}) }}
+                      {{ t('components.auth.Settings.modal.revokeApp.header', {app: app.name}) }}
                     </p>
                   </template>
                   <template #modal-content>
                     <p>
-                      {{ $t('components.auth.Settings.modal.revokeApp.content.warning') }}
+                      {{ t('components.auth.Settings.modal.revokeApp.content.warning') }}
                     </p>
                   </template>
                   <template #modal-confirm>
                     <div>
-                      {{ $t('components.auth.Settings.button.revokeAccess') }}
+                      {{ t('components.auth.Settings.button.revokeAccess') }}
                     </div>
                   </template>
                 </dangerous-button>
@@ -593,9 +593,9 @@ fetchOwnedApps()
         </table>
         <empty-state v-else>
           <template #title>
-            {{ $t('components.auth.Settings.header.noApps') }}
+            {{ t('components.auth.Settings.header.noApps') }}
           </template>
-          {{ $t('components.auth.Settings.help.noApps') }}
+          {{ t('components.auth.Settings.help.noApps') }}
         </empty-state>
       </section>
       <section
@@ -606,17 +606,17 @@ fetchOwnedApps()
         <h2 class="ui header">
           <i class="code icon" />
           <div class="content">
-            {{ $t('components.auth.Settings.header.yourApps') }}
+            {{ t('components.auth.Settings.header.yourApps') }}
           </div>
         </h2>
         <p>
-          {{ $t('components.auth.Settings.description.yourApps') }}
+          {{ t('components.auth.Settings.description.yourApps') }}
         </p>
         <router-link
           class="ui success button"
           :to="{name: 'settings.applications.new'}"
         >
-          {{ $t('components.auth.Settings.link.newApp') }}
+          {{ t('components.auth.Settings.link.newApp') }}
         </router-link>
         <table
           v-if="ownedApps.length > 0"
@@ -625,13 +625,13 @@ fetchOwnedApps()
           <thead>
             <tr>
               <th>
-                {{ $t('components.auth.Settings.table.yourApps.header.application') }}
+                {{ t('components.auth.Settings.table.yourApps.header.application') }}
               </th>
               <th>
-                {{ $t('components.auth.Settings.table.yourApps.header.scopes') }}
+                {{ t('components.auth.Settings.table.yourApps.header.scopes') }}
               </th>
               <th>
-                {{ $t('components.auth.Settings.table.yourApps.header.creationDate') }}
+                {{ t('components.auth.Settings.table.yourApps.header.creationDate') }}
               </th>
               <th />
             </tr>
@@ -657,26 +657,26 @@ fetchOwnedApps()
                   class="ui tiny success button"
                   :to="{name: 'settings.applications.edit', params: {id: app.client_id}}"
                 >
-                  {{ $t('components.auth.Settings.button.edit') }}
+                  {{ t('components.auth.Settings.button.edit') }}
                 </router-link>
                 <dangerous-button
                   :class="['ui', 'tiny', 'danger', { loading: isDeleting.has(app.client_id) }, 'button']"
                   @confirm="deleteApp(app.client_id)"
                 >
-                  {{ $t('components.auth.Settings.button.remove') }}
+                  {{ t('components.auth.Settings.button.remove') }}
                   <template #modal-header>
                     <p>
-                      {{ $t('components.auth.Settings.modal.deleteApp.header', {app: app.name}) }}
+                      {{ t('components.auth.Settings.modal.deleteApp.header', {app: app.name}) }}
                     </p>
                   </template>
                   <template #modal-content>
                     <p>
-                      {{ $t('components.auth.Settings.modal.deleteApp.content.warning') }}
+                      {{ t('components.auth.Settings.modal.deleteApp.content.warning') }}
                     </p>
                   </template>
                   <template #modal-confirm>
                     <div>
-                      {{ $t('components.auth.Settings.button.removeApp') }}
+                      {{ t('components.auth.Settings.button.removeApp') }}
                     </div>
                   </template>
                 </dangerous-button>
@@ -686,9 +686,9 @@ fetchOwnedApps()
         </table>
         <empty-state v-else>
           <template #title>
-            {{ $t('components.auth.Settings.header.noPersonalApps') }}
+            {{ t('components.auth.Settings.header.noPersonalApps') }}
           </template>
-          {{ $t('components.auth.Settings.help.noPersonalApps') }}
+          {{ t('components.auth.Settings.help.noPersonalApps') }}
         </empty-state>
       </section>
 
@@ -700,17 +700,17 @@ fetchOwnedApps()
         <h2 class="ui header">
           <i class="code icon" />
           <div class="content">
-            {{ $t('components.auth.Settings.header.plugins') }}
+            {{ t('components.auth.Settings.header.plugins') }}
           </div>
         </h2>
         <p>
-          {{ $t('components.auth.Settings.description.plugins') }}
+          {{ t('components.auth.Settings.description.plugins') }}
         </p>
         <router-link
           class="ui success button"
           :to="{name: 'settings.plugins'}"
         >
-          {{ $t('components.auth.Settings.link.managePlugins') }}
+          {{ t('components.auth.Settings.link.managePlugins') }}
         </router-link>
       </section>
       <section class="ui text container">
@@ -718,14 +718,14 @@ fetchOwnedApps()
         <h2 class="ui header">
           <i class="comment icon" />
           <div class="content">
-            {{ $t('components.auth.Settings.header.changeEmail') }}
+            {{ t('components.auth.Settings.header.changeEmail') }}
           </div>
         </h2>
         <p>
-          {{ $t('components.auth.Settings.description.changeEmail') }}
+          {{ t('components.auth.Settings.description.changeEmail') }}
         </p>
         <p>
-          {{ $t('components.auth.Settings.message.currentEmail', { email: $store.state.auth.profile?.email }) }}
+          {{ t('components.auth.Settings.message.currentEmail', { email: $store.state.auth.profile?.email }) }}
         </p>
         <form
           class="ui form"
@@ -737,7 +737,7 @@ fetchOwnedApps()
             class="ui negative message"
           >
             <h4 class="header">
-              {{ $t('components.auth.Settings.header.emailFailure') }}
+              {{ t('components.auth.Settings.header.emailFailure') }}
             </h4>
             <ul class="list">
               <li
@@ -749,7 +749,7 @@ fetchOwnedApps()
             </ul>
           </div>
           <div class="field">
-            <label for="new-email">{{ $t('components.auth.Settings.label.newEmail') }}</label>
+            <label for="new-email">{{ t('components.auth.Settings.label.newEmail') }}</label>
             <input
               id="new-email"
               v-model="newEmail"
@@ -758,7 +758,7 @@ fetchOwnedApps()
             >
           </div>
           <div class="field">
-            <label for="current-password-field-email">{{ $t('components.auth.Settings.label.password') }}</label>
+            <label for="current-password-field-email">{{ t('components.auth.Settings.label.password') }}</label>
             <password-input
               v-model="emailPassword"
               field-id="current-password-field-email"
@@ -769,7 +769,7 @@ fetchOwnedApps()
             type="submit"
             class="ui button"
           >
-            {{ $t('components.auth.Settings.button.update') }}
+            {{ t('components.auth.Settings.button.update') }}
           </button>
         </form>
       </section>
@@ -778,17 +778,17 @@ fetchOwnedApps()
         <h2 class="ui header">
           <i class="trash icon" />
           <div class="content">
-            {{ $t('components.auth.Settings.header.deleteAccount') }}
+            {{ t('components.auth.Settings.header.deleteAccount') }}
           </div>
         </h2>
         <p>
-          {{ $t('components.auth.Settings.description.deleteAccount') }}
+          {{ t('components.auth.Settings.description.deleteAccount') }}
         </p>
         <div
           role="alert"
           class="ui warning message"
         >
-          {{ $t('components.auth.Settings.warning.deleteAccount') }}
+          {{ t('components.auth.Settings.warning.deleteAccount') }}
         </div>
         <div class="ui form">
           <div
@@ -797,7 +797,7 @@ fetchOwnedApps()
             class="ui negative message"
           >
             <h4 class="header">
-              {{ $t('components.auth.Settings.header.accountFailure') }}
+              {{ t('components.auth.Settings.header.accountFailure') }}
             </h4>
             <ul class="list">
               <li
@@ -809,7 +809,7 @@ fetchOwnedApps()
             </ul>
           </div>
           <div class="field">
-            <label for="current-password-field">{{ $t('components.auth.Settings.label.currentPassword') }}</label>
+            <label for="current-password-field">{{ t('components.auth.Settings.label.currentPassword') }}</label>
             <password-input
               v-model="deleteAccountPassword"
               field-id="current-password-field"
@@ -820,22 +820,22 @@ fetchOwnedApps()
             :class="['ui', {'loading': isDeletingAccount}, {disabled: !deleteAccountPassword}, {danger: deleteAccountPassword}, 'button']"
             :action="deleteAccount"
           >
-            {{ $t('components.auth.Settings.button.deleteAccount') }}
+            {{ t('components.auth.Settings.button.deleteAccount') }}
             <template #modal-header>
               <p>
-                {{ $t('components.auth.Settings.modal.deleteAccount.header') }}
+                {{ t('components.auth.Settings.modal.deleteAccount.header') }}
               </p>
             </template>
             <template #modal-content>
               <div>
                 <p>
-                  {{ $t('components.auth.Settings.modal.deleteAccount.content.warning') }}
+                  {{ t('components.auth.Settings.modal.deleteAccount.content.warning') }}
                 </p>
               </div>
             </template>
             <template #modal-confirm>
               <div>
-                {{ $t('components.auth.Settings.button.deleteAccountConfirm') }}
+                {{ t('components.auth.Settings.button.deleteAccountConfirm') }}
               </div>
             </template>
           </dangerous-button>

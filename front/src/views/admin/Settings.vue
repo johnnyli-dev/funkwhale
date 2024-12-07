@@ -205,7 +205,7 @@ await nextTick()
           <div class="four wide column">
             <div class="ui sticky vertical secondary menu">
               <div class="header item">
-                {{ $t('views.admin.Settings.header.sections') }}
+                {{ t('views.admin.Settings.header.sections') }}
               </div>
               <a
                 v-for="(group, key) in groups"

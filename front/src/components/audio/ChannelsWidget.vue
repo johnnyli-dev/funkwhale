@@ -3,6 +3,7 @@ import type { BackendError, BackendResponse, Channel } from '~/types'
 
 import { ref, reactive } from 'vue'
 import { clone } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 
@@ -16,6 +17,8 @@ interface Props {
   filters: object
   limit?: number
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
@@ -77,7 +80,7 @@ fetchData()
         :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
-        {{ $t('components.audio.ChannelsWidget.button.showMore') }}
+        {{ t('components.audio.ChannelsWidget.button.showMore') }}
       </button>
     </template>
     <template v-if="!isLoading && channels.length === 0">

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { EditObjectType } from '~/composables/moderation/useEditConfigs'
 import type { Artist, Library } from '~/types'
+import { useI18n } from 'vue-i18n'
+
 
 import { useStore } from '~/store'
 
@@ -14,7 +16,9 @@ interface Props {
 
 defineProps<Props>()
 
+const { t } = useI18n()
 const store = useStore()
+
 const canEdit = store.state.auth.availablePermissions.library
 </script>
 
@@ -23,17 +27,17 @@ const canEdit = store.state.auth.availablePermissions.library
     <div class="ui text container">
       <h2>
         <span v-if="canEdit">
-          {{ $t('components.library.ArtistEdit.header.edit') }}
+          {{ t('components.library.ArtistEdit.header.edit') }}
         </span>
         <span v-else>
-          {{ $t('components.library.ArtistEdit.header.suggest') }}
+          {{ t('components.library.ArtistEdit.header.suggest') }}
         </span>
       </h2>
       <div
         v-if="!object.is_local"
         class="ui message"
       >
-        {{ $t('components.library.ArtistEdit.message.remote') }}
+        {{ t('components.library.ArtistEdit.message.remote') }}
       </div>
       <edit-form
         v-else

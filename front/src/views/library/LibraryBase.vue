@@ -111,7 +111,7 @@ const updateUploads = (count: number) => {
                 class="basic item"
               >
                 <i class="external icon" />
-                {{ $t('views.library.LibraryBase.link.domain', {domain: object.actor.domain}) }}
+                {{ t('views.library.LibraryBase.link.domain', {domain: object.actor.domain}) }}
               </a>
               <div
                 v-for="obj in getReportableObjects({library: object})"
@@ -130,7 +130,7 @@ const updateUploads = (count: number) => {
                 :to="{name: 'manage.library.libraries.detail', params: {id: object.uuid}}"
               >
                 <i class="wrench icon" />
-                {{ $t('views.library.LibraryBase.link.moderation') }}
+                {{ t('views.library.LibraryBase.link.moderation') }}
               </router-link>
             </div>
           </button>
@@ -149,7 +149,7 @@ const updateUploads = (count: number) => {
                   :actor="object.actor"
                   :truncate-length="0"
                 >
-                  {{ $t('views.library.LibraryBase.link.owner', {username: object.actor.full_username}) }}
+                  {{ t('views.library.LibraryBase.link.owner', {username: object.actor.full_username}) }}
                 </actor-link>
               </div>
             </div>
@@ -179,7 +179,7 @@ const updateUploads = (count: number) => {
             </span>
             <span class="middledot icon">
               <i class="music icon" />
-              {{ $t('views.library.LibraryBase.meta.tracks', object.uploads_count) }}
+              {{ t('views.library.LibraryBase.meta.tracks', object.uploads_count) }}
             </span>
             <span v-if="object.size">
               <i class="database icon" />
@@ -217,10 +217,10 @@ const updateUploads = (count: number) => {
           <div class="ui form">
             <div class="field">
               <label for="copy-input">
-                {{ $t('views.library.LibraryBase.label.sharingLink') }}
+                {{ t('views.library.LibraryBase.label.sharingLink') }}
               </label>
               <p>
-                {{ $t('views.library.LibraryBase.description.sharingLink') }}
+                {{ t('views.library.LibraryBase.description.sharingLink') }}
               </p>
               <copy-input :value="object.fid" />
             </div>
@@ -236,7 +236,7 @@ const updateUploads = (count: number) => {
                   active-class=""
                   :to="{name: 'library.detail'}"
                 >
-                  {{ $t('views.library.LibraryBase.link.artists') }}
+                  {{ t('views.library.LibraryBase.link.artists') }}
                 </router-link>
                 <router-link
                   class="item"
@@ -244,7 +244,7 @@ const updateUploads = (count: number) => {
                   active-class=""
                   :to="{name: 'library.detail.albums'}"
                 >
-                  {{ $t('views.library.LibraryBase.link.albums') }}
+                  {{ t('views.library.LibraryBase.link.albums') }}
                 </router-link>
                 <router-link
                   class="item"
@@ -252,7 +252,7 @@ const updateUploads = (count: number) => {
                   active-class=""
                   :to="{name: 'library.detail.tracks'}"
                 >
-                  {{ $t('views.library.LibraryBase.link.tracks') }}
+                  {{ t('views.library.LibraryBase.link.tracks') }}
                 </router-link>
                 <router-link
                   v-if="isOwner"
@@ -262,7 +262,7 @@ const updateUploads = (count: number) => {
                   :to="{name: 'library.detail.upload'}"
                 >
                   <i class="upload icon" />
-                  {{ $t('views.library.LibraryBase.button.upload') }}
+                  {{ t('views.library.LibraryBase.button.upload') }}
                 </router-link>
                 <router-link
                   v-if="isOwner"
@@ -272,7 +272,7 @@ const updateUploads = (count: number) => {
                   :to="{name: 'library.detail.edit'}"
                 >
                   <i class="pencil icon" />
-                  {{ $t('views.library.LibraryBase.button.edit') }}
+                  {{ t('views.library.LibraryBase.button.edit') }}
                 </router-link>
               </div>
               <div class="ui hidden divider" />

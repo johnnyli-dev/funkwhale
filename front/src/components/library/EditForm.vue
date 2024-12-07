@@ -148,7 +148,7 @@ const resetField = (fieldId: string) => {
   <div v-if="submittedMutation">
     <div class="ui positive message">
       <h4 class="header">
-        {{ $t('components.library.EditForm.header.success') }}
+        {{ t('components.library.EditForm.header.success') }}
       </h4>
     </div>
     <edit-card
@@ -159,7 +159,7 @@ const resetField = (fieldId: string) => {
       class="ui button"
       @click.prevent="submittedMutation = null"
     >
-      {{ $t('components.library.EditForm.button.new') }}
+      {{ t('components.library.EditForm.button.new') }}
     </button>
   </div>
   <div v-else>
@@ -171,27 +171,27 @@ const resetField = (fieldId: string) => {
     >
       <div>
         <template v-if="showPendingReview">
-          {{ $t('components.library.EditForm.header.unreviewed') }}
+          {{ t('components.library.EditForm.header.unreviewed') }}
           <button
             class="ui tiny basic right floated button"
             @click.prevent="showPendingReview = false"
           >
-            {{ $t('components.library.EditForm.button.showAll') }}
+            {{ t('components.library.EditForm.button.showAll') }}
           </button>
         </template>
         <template v-else>
-          {{ $t('components.library.EditForm.header.recentEdits') }}
+          {{ t('components.library.EditForm.header.recentEdits') }}
           <button
             class="ui tiny basic right floated button"
             @click.prevent="showPendingReview = true"
           >
-            {{ $t('components.library.EditForm.button.showUnreviewed') }}
+            {{ t('components.library.EditForm.button.showUnreviewed') }}
           </button>
         </template>
       </div>
       <template #empty-state>
         <empty-state>
-          {{ $t('components.library.EditForm.empty.suggestEdit') }}
+          {{ t('components.library.EditForm.empty.suggestEdit') }}
         </empty-state>
       </template>
     </edit-list>
@@ -206,7 +206,7 @@ const resetField = (fieldId: string) => {
         class="ui negative message"
       >
         <h4 class="header">
-          {{ $t('components.library.EditForm.header.failure') }}
+          {{ t('components.library.EditForm.header.failure') }}
         </h4>
         <ul class="list">
           <li
@@ -221,7 +221,7 @@ const resetField = (fieldId: string) => {
         v-if="!canEdit"
         class="ui message"
       >
-        {{ $t('components.library.EditForm.message.noPermission') }}
+        {{ t('components.library.EditForm.message.noPermission') }}
       </div>
       <template v-if="values">
         <div
@@ -250,7 +250,7 @@ const resetField = (fieldId: string) => {
               class="ui fluid search dropdown"
             >
               <option :value="null">
-                {{ $t('components.library.EditForm.notApplicable') }}
+                {{ t('components.library.EditForm.notApplicable') }}
               </option>
               <option
                 v-for="{ code, name } in licenses"
@@ -266,7 +266,7 @@ const resetField = (fieldId: string) => {
               @click.prevent="values[fieldConfig.id] = null"
             >
               <i class="x icon" />
-              {{ $t('components.library.EditForm.button.clear') }}
+              {{ t('components.library.EditForm.button.clear') }}
             </button>
           </template>
           <template v-else-if="fieldConfig.type === 'content'">
@@ -303,7 +303,7 @@ const resetField = (fieldId: string) => {
               @click.prevent="values[fieldConfig.id] = []"
             >
               <i class="x icon" />
-              {{ $t('components.library.EditForm.button.clear') }}
+              {{ t('components.library.EditForm.button.clear') }}
             </button>
           </template>
           <div v-if="fieldValuesChanged(fieldConfig.id)">
@@ -313,13 +313,13 @@ const resetField = (fieldId: string) => {
               @click.prevent="resetField(fieldConfig.id)"
             >
               <i class="undo icon" />
-              {{ $t('components.library.EditForm.button.reset') }}
+              {{ t('components.library.EditForm.button.reset') }}
             </button>
           </div>
         </div>
       </template>
       <div class="field">
-        <label for="summary">{{ $t('components.library.EditForm.label.summary') }}</label>
+        <label for="summary">{{ t('components.library.EditForm.label.summary') }}</label>
         <textarea
           id="change-summary"
           v-model="summary"
@@ -333,7 +333,7 @@ const resetField = (fieldId: string) => {
         class="ui left floated button"
         :to="{name: 'library.tracks.detail', params: {id: object.id }}"
       >
-        {{ $t('components.library.EditForm.button.cancel') }}
+        {{ t('components.library.EditForm.button.cancel') }}
       </router-link>
       <button
         :class="['ui', {'loading': isLoading}, 'right', 'floated', 'success', 'button']"
@@ -341,10 +341,10 @@ const resetField = (fieldId: string) => {
         :disabled="isLoading || !mutationPayload"
       >
         <span v-if="canEdit">
-          {{ $t('components.library.EditForm.button.submit') }}
+          {{ t('components.library.EditForm.button.submit') }}
         </span>
         <span v-else>
-          {{ $t('components.library.EditForm.button.suggest') }}
+          {{ t('components.library.EditForm.button.suggest') }}
         </span>
       </button>
     </form>

@@ -3,6 +3,8 @@ import type { Playlist } from '~/types'
 
 import { ref, reactive, watch } from 'vue'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
+
 
 import axios from 'axios'
 
@@ -14,6 +16,8 @@ interface Props {
   filters: Record<string, unknown>
   url: string
 }
+
+const { t } = useI18n()
 
 const props = defineProps<Props>()
 
@@ -78,15 +82,15 @@ watch(
     >
       <div class="ui icon header">
         <i class="list icon" />
-        {{ $t('components.playlists.Widget.placeholder.noPlaylists') }}
+        {{ t('components.playlists.Widget.placeholder.noPlaylists') }}
       </div>
       <button
-        v-if="$store.state.auth.authenticated"
+        v-if="store.state.auth.authenticated"
         class="ui success icon labeled button"
-        @click="$store.commit('playlists/chooseTrack', null)"
+        @click="store.commit('playlists/chooseTrack', null)"
       >
         <i class="list icon" />
-        {{ $t('components.playlists.Widget.button.create') }}
+        {{ t('components.playlists.Widget.button.create') }}
       </button>
     </div>
     <template v-if="nextPage">
@@ -96,7 +100,7 @@ watch(
         :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
-        {{ $t('components.playlists.Widget.button.more') }}
+        {{ t('components.playlists.Widget.button.more') }}
       </button>
     </template>
   </div>

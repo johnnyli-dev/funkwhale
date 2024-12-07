@@ -8,6 +8,9 @@ import usePlayOptions from '~/composables/audio/usePlayOptions'
 import useReport from '~/composables/moderation/useReport'
 import { useCurrentElement } from '@vueuse/core'
 import { setupDropdown } from '~/utils/fomantic'
+import { useStore } from '~/store'
+import { useRouter, useRoute } from 'vue-router'
+
 
 interface Props extends PlayOptionsProps {
   dropdownIconClasses?: string[]
@@ -64,6 +67,10 @@ const {
 const { report, getReportableObjects } = useReport()
 
 const { t } = useI18n()
+const store = useStore()
+const router = useRouter()
+const route = useRoute()
+
 const labels = computed(() => ({
   playNow: t('components.audio.PlayButton.button.playNow'),
   addToQueue: t('components.audio.PlayButton.button.addToQueue'),
@@ -139,7 +146,7 @@ const openMenu = () => {
         v-else
         :class="[playIconClass, 'icon']"
       />
-      <template v-if="!discrete && !iconOnly">&nbsp;<slot>{{ $t('components.audio.PlayButton.button.discretePlay') }}</slot></template>
+      <template v-if="!discrete && !iconOnly">&nbsp;<slot>{{ t('components.audio.PlayButton.button.discretePlay') }}</slot></template>
     </button>
     <button
       v-if="!discrete && !iconOnly"
@@ -180,7 +187,7 @@ const openMenu = () => {
           class="item basic"
           :disabled="!playable"
           :title="labels.startRadio"
-          @click.stop.prevent="$store.dispatch('radios/start', {type: 'similar', objectId: track?.id})"
+          @click.stop.prevent="store.dispatch('radios/start', {type: 'similar', objectId: track?.id})"
         >
           <i class="feed icon" />{{ labels.startRadio }}
         </button>
@@ -188,22 +195,22 @@ const openMenu = () => {
           v-if="track"
           class="item basic"
           :disabled="!playable"
-          @click.stop="$store.commit('playlists/chooseTrack', track)"
+          @click.stop="store.commit('playlists/chooseTrack', track)"
         >
           <i class="list icon" />
           {{ labels.addToPlaylist }}
         </button>
         <button
-          v-if="track && $route.name !== 'library.tracks.detail'"
+          v-if="track && route.name !== 'library.tracks.detail'"
           class="item basic"
-          @click.stop.prevent="$router.push(`/library/tracks/${track?.id}/`)"
+          @click.stop.prevent="router.push(`/library/tracks/${track?.id}/`)"
         >
           <i class="info icon" />
           <span v-if="track.artist_credit?.some(ac => ac.artist.content_category === 'podcast')">
-            {{ $t('components.audio.PlayButton.button.episodeDetails') }}
+            {{ t('components.audio.PlayButton.button.episodeDetails') }}
           </span>
           <span v-else>
-            {{ $t('components.audio.PlayButton.button.trackDetails') }}
+            {{ t('components.audio.PlayButton.button.trackDetails') }}
           </span>
         </button>
         <div class="divider" />

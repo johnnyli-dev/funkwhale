@@ -5,6 +5,7 @@ import type { Cover } from '~/types'
 import SemanticModal from '~/components/semantic/Modal.vue'
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 interface Props {
   nextRoute: RouteLocationRaw
@@ -13,6 +14,8 @@ interface Props {
 }
 
 defineProps<Props>()
+
+const store = useStore()
 
 const show = ref(false)
 
@@ -66,7 +69,7 @@ const labels = computed(() => ({
         {{ labels.login }}
       </router-link>
       <router-link
-        v-if="$store.state.instance.settings.users.registration_enabled.value"
+        v-if="store.state.instance.settings.users.registration_enabled.value"
         :to="{path: '/signup'}"
         class="ui labeled icon button"
       >

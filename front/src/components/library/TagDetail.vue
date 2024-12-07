@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 import TrackWidget from '~/components/audio/track/Widget.vue'
@@ -10,6 +12,9 @@ import RadioButton from '~/components/radios/Button.vue'
 interface Props {
   id: string
 }
+
+const store = useStore()
+const { t } = useI18n()
 
 const props = defineProps<Props>()
 
@@ -31,12 +36,12 @@ const labels = computed(() => ({
         :object-id="id"
       />
       <router-link
-        v-if="$store.state.auth.availablePermissions['library']"
+        v-if="store.state.auth.availablePermissions['library']"
         class="ui right floated button"
         :to="{name: 'manage.library.tags.detail', params: {id: id}}"
       >
         <i class="wrench icon" />
-        {{ $t('components.library.TagDetail.link.moderation') }}
+        {{ t('components.library.TagDetail.link.moderation') }}
       </router-link>
 
       <div class="ui hidden divider" />
@@ -48,14 +53,14 @@ const labels = computed(() => ({
         >
           <template #title>
             <router-link :to="{name: 'library.artists.browse', query: {tag: id}}">
-              {{ $t('components.library.TagDetail.link.artists') }}
+              {{ t('components.library.TagDetail.link.artists') }}
             </router-link>
           </template>
         </artist-widget>
         <div class="ui hidden divider" />
         <div class="ui hidden divider" />
         <h3 class="ui header">
-          {{ $t('components.library.TagDetail.header.channels') }}
+          {{ t('components.library.TagDetail.header.channels') }}
         </h3>
         <channels-widget
           :key="'channels' + id"
@@ -73,7 +78,7 @@ const labels = computed(() => ({
         >
           <template #title>
             <router-link :to="{name: 'library.albums.browse', query: {tag: id}}">
-              {{ $t('components.library.TagDetail.link.albums') }}
+              {{ t('components.library.TagDetail.link.albums') }}
             </router-link>
           </template>
         </album-widget>
@@ -89,7 +94,7 @@ const labels = computed(() => ({
           :filters="{playable: true, ordering: '-creation_date', tag: id}"
         >
           <template #title>
-            {{ $t('components.library.TagDetail.header.tracks') }}
+            {{ t('components.library.TagDetail.header.tracks') }}
           </template>
         </track-widget>
         <div class="ui clearing hidden divider" />

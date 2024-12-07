@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
+const store = useStore()
 const { t } = useI18n()
+
 const labels = computed(() => ({
   title: t('components.auth.Logout.title')
 }))
@@ -15,20 +18,20 @@ const labels = computed(() => ({
   >
     <section class="ui vertical stripe segment">
       <div
-        v-if="$store.state.auth.authenticated"
+        v-if="store.state.auth.authenticated"
         class="ui small text container"
       >
         <h2>
-          {{ $t('components.auth.Logout.header.confirm') }}
+          {{ t('components.auth.Logout.header.confirm') }}
         </h2>
         <p>
-          {{ $t('components.auth.Logout.message.loggedIn', { username: $store.state.auth.username }) }}
+          {{ t('components.auth.Logout.message.loggedIn', { username: store.state.auth.username }) }}
         </p>
         <button
           class="ui button"
-          @click="$store.dispatch('auth/logout')"
+          @click="store.dispatch('auth/logout')"
         >
-          {{ $t('components.auth.Logout.button.logout') }}
+          {{ t('components.auth.Logout.button.logout') }}
         </button>
       </div>
       <div
@@ -36,13 +39,13 @@ const labels = computed(() => ({
         class="ui small text container"
       >
         <h2>
-          {{ $t('components.auth.Logout.header.unauthenticated') }}
+          {{ t('components.auth.Logout.header.unauthenticated') }}
         </h2>
         <router-link
           to="/login"
           class="ui button"
         >
-          {{ $t('components.auth.Logout.link.login') }}
+          {{ t('components.auth.Logout.link.login') }}
         </router-link>
       </div>
     </section>

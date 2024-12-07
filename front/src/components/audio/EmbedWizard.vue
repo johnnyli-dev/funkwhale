@@ -3,11 +3,14 @@ import { get } from 'lodash-es'
 import { ref, computed } from 'vue'
 import { useStore } from '~/store'
 import { useClipboard } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
 
 interface Props {
   type: string
   id: number
 }
+
+const { t } = useI18n()
 
 const props = defineProps<Props>()
 const width = ref(null)
@@ -51,20 +54,20 @@ const { copy, copied } = useClipboard({ source: embedCode })
     >
       <p>
         <strong>
-          {{ $t('components.audio.EmbedWizard.warning.anonymous') }}
+          {{ t('components.audio.EmbedWizard.warning.anonymous') }}
         </strong>
       </p>
       <p>
-        {{ $t('components.audio.EmbedWizard.help.anonymous') }}
+        {{ t('components.audio.EmbedWizard.help.anonymous') }}
       </p>
     </div>
     <div class="ui form">
       <div class="two fields">
         <div class="field">
           <div class="field">
-            <label for="embed-width">{{ $t('components.audio.EmbedWizard.label.width') }}</label>
+            <label for="embed-width">{{ t('components.audio.EmbedWizard.label.width') }}</label>
             <p>
-              {{ $t('components.audio.EmbedWizard.help.width') }}
+              {{ t('components.audio.EmbedWizard.help.width') }}
             </p>
             <input
               id="embed-width"
@@ -77,7 +80,7 @@ const { copy, copied } = useClipboard({ source: embedCode })
           <template v-if="type != 'track'">
             <br>
             <div class="field">
-              <label for="embed-height">{{ $t('components.audio.EmbedWizard.label.height') }}</label>
+              <label for="embed-height">{{ t('components.audio.EmbedWizard.label.height') }}</label>
               <input
                 id="embed-height"
                 v-model="height"
@@ -95,11 +98,11 @@ const { copy, copied } = useClipboard({ source: embedCode })
             @click="copy()"
           >
             <i class="copy icon" />
-            {{ $t('components.audio.EmbedWizard.button.copy') }}
+            {{ t('components.audio.EmbedWizard.button.copy') }}
           </button>
-          <label for="embed-width">{{ $t('components.audio.EmbedWizard.label.embed') }}</label>
+          <label for="embed-width">{{ t('components.audio.EmbedWizard.label.embed') }}</label>
           <p>
-            {{ $t('components.audio.EmbedWizard.help.embed') }}
+            {{ t('components.audio.EmbedWizard.help.embed') }}
           </p>
           <textarea
             v-model="embedCode"
@@ -111,7 +114,7 @@ const { copy, copied } = useClipboard({ source: embedCode })
               v-if="copied"
               class="message"
             >
-              {{ $t('components.audio.EmbedWizard.message.copy') }}
+              {{ t('components.audio.EmbedWizard.message.copy') }}
             </p>
           </div>
         </div>
@@ -123,7 +126,7 @@ const { copy, copied } = useClipboard({ source: embedCode })
           :href="iframeSrc"
           target="_blank"
         >
-          {{ $t('components.audio.EmbedWizard.header.preview') }}
+          {{ t('components.audio.EmbedWizard.header.preview') }}
         </a>
       </h3>
       <iframe

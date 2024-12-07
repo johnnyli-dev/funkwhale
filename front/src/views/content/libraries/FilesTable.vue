@@ -138,7 +138,7 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
       <div class="fields">
         <div class="ui six wide field">
           <label for="files-search">
-            {{ $t('views.content.libraries.FilesTable.label.search') }}
+            {{ t('views.content.libraries.FilesTable.label.search') }}
           </label>
           <form @submit.prevent="query = search.value">
             <input
@@ -153,7 +153,7 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
         </div>
         <div class="field">
           <label for="import-status">
-            {{ $t('views.content.libraries.FilesTable.label.importStatus') }}
+            {{ t('views.content.libraries.FilesTable.label.importStatus') }}
           </label>
           <select
             id="import-status"
@@ -162,28 +162,28 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
             @change="addSearchToken('status', ($event.target as HTMLSelectElement).value)"
           >
             <option value>
-              {{ $t('views.content.libraries.FilesTable.option.status.all') }}
+              {{ t('views.content.libraries.FilesTable.option.status.all') }}
             </option>
             <option value="draft">
-              {{ $t('views.content.libraries.FilesTable.option.status.draft') }}
+              {{ t('views.content.libraries.FilesTable.option.status.draft') }}
             </option>
             <option value="pending">
-              {{ $t('views.content.libraries.FilesTable.option.status.pending') }}
+              {{ t('views.content.libraries.FilesTable.option.status.pending') }}
             </option>
             <option value="skipped">
-              {{ $t('views.content.libraries.FilesTable.option.status.skipped') }}
+              {{ t('views.content.libraries.FilesTable.option.status.skipped') }}
             </option>
             <option value="errored">
-              {{ $t('views.content.libraries.FilesTable.option.status.failed') }}
+              {{ t('views.content.libraries.FilesTable.option.status.failed') }}
             </option>
             <option value="finished">
-              {{ $t('views.content.libraries.FilesTable.option.status.finished') }}
+              {{ t('views.content.libraries.FilesTable.option.status.finished') }}
             </option>
           </select>
         </div>
         <div class="field">
           <label for="ordering-select">
-            {{ $t('views.content.libraries.FilesTable.ordering.label') }}
+            {{ t('views.content.libraries.FilesTable.ordering.label') }}
           </label>
           <select
             id="ordering-select"
@@ -201,7 +201,7 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
         </div>
         <div class="field">
           <label for="ordering-direction">
-            {{ $t('views.content.libraries.FilesTable.ordering.direction.label') }}
+            {{ t('views.content.libraries.FilesTable.ordering.direction.label') }}
           </label>
           <select
             id="ordering-direction"
@@ -209,10 +209,10 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
             class="ui dropdown"
           >
             <option value="+">
-              {{ $t('views.content.libraries.FilesTable.ordering.direction.ascending') }}
+              {{ t('views.content.libraries.FilesTable.ordering.direction.ascending') }}
             </option>
             <option value="-">
-              {{ $t('views.content.libraries.FilesTable.ordering.direction.descending') }}
+              {{ t('views.content.libraries.FilesTable.ordering.direction.descending') }}
             </option>
           </select>
         </div>
@@ -236,7 +236,7 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
       >
         <div class="ui icon header">
           <i class="upload icon" />
-          {{ $t('views.content.libraries.FilesTable.empty.noTracks') }}
+          {{ t('views.content.libraries.FilesTable.empty.noTracks') }}
         </div>
       </div>
       <action-table
@@ -254,25 +254,25 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
       >
         <template #header-cells>
           <th>
-            {{ $t('views.content.libraries.FilesTable.table.file.header.title') }}
+            {{ t('views.content.libraries.FilesTable.table.file.header.title') }}
           </th>
           <th>
-            {{ $t('views.content.libraries.FilesTable.table.file.header.artist') }}
+            {{ t('views.content.libraries.FilesTable.table.file.header.artist') }}
           </th>
           <th>
-            {{ $t('views.content.libraries.FilesTable.table.file.header.album') }}
+            {{ t('views.content.libraries.FilesTable.table.file.header.album') }}
           </th>
           <th>
-            {{ $t('views.content.libraries.FilesTable.table.file.header.uploadDate') }}
+            {{ t('views.content.libraries.FilesTable.table.file.header.uploadDate') }}
           </th>
           <th>
-            {{ $t('views.content.libraries.FilesTable.table.file.header.importStatus') }}
+            {{ t('views.content.libraries.FilesTable.table.file.header.importStatus') }}
           </th>
           <th>
-            {{ $t('views.content.libraries.FilesTable.table.file.header.duration') }}
+            {{ t('views.content.libraries.FilesTable.table.file.header.duration') }}
           </th>
           <th>
-            {{ $t('views.content.libraries.FilesTable.table.file.header.size') }}
+            {{ t('views.content.libraries.FilesTable.table.file.header.size') }}
           </th>
         </template>
         <template
@@ -330,13 +330,13 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
             {{ time.parse(scope.obj.duration) }}
           </td>
           <td v-else>
-            {{ $t('views.content.libraries.FilesTable.notApplicable') }}
+            {{ t('views.content.libraries.FilesTable.notApplicable') }}
           </td>
           <td v-if="scope.obj.size">
             {{ humanSize(scope.obj.size) }}
           </td>
           <td v-else>
-            {{ $t('views.content.libraries.FilesTable.notApplicable') }}
+            {{ t('views.content.libraries.FilesTable.notApplicable') }}
           </td>
         </template>
       </action-table>
@@ -351,7 +351,7 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
       />
 
       <span v-if="result && result.results.length > 0">
-        {{ $t('views.content.libraries.FilesTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
+        {{ t('views.content.libraries.FilesTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
       </span>
     </div>
   </div>

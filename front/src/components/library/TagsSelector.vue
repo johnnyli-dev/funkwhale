@@ -4,6 +4,8 @@ import type { Tag } from '~/types'
 import { ref, watch, onMounted, nextTick } from 'vue'
 import { isEqual } from 'lodash-es'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
+
 
 import $ from 'jquery'
 
@@ -14,6 +16,8 @@ interface Events {
 interface Props {
   modelValue: string[]
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = defineProps<Props>()
@@ -99,7 +103,7 @@ onMounted(async () => {
       class="search"
     >
     <div class="default text">
-      {{ $t('components.library.TagSelector.placeholder.search') }}
+      {{ t('components.library.TagSelector.placeholder.search') }}
     </div>
   </div>
 </template>

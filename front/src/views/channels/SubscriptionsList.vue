@@ -66,7 +66,7 @@ const showSubscribeModal = ref(false)
         <div class="actions">
           <a @click.stop.prevent="showSubscribeModal = true">
             <i class="plus icon" />
-            {{ $t('views.channels.SubscriptionsList.link.addNew') }}
+            {{ t('views.channels.SubscriptionsList.link.addNew') }}
           </a>
         </div>
       </h1>
@@ -76,7 +76,7 @@ const showSubscribeModal = ref(false)
         :fullscreen="false"
       >
         <h2 class="header">
-          {{ $t('views.channels.SubscriptionsList.modal.subscription.header') }}
+          {{ t('views.channels.SubscriptionsList.modal.subscription.header') }}
         </h2>
         <div
           ref="modalContent"
@@ -92,7 +92,7 @@ const showSubscribeModal = ref(false)
         </div>
         <div class="actions">
           <button class="ui basic deny button">
-            {{ $t('views.channels.SubscriptionsList.button.cancel') }}
+            {{ t('views.channels.SubscriptionsList.button.cancel') }}
           </button>
           <button
             form="remote-search"
@@ -100,7 +100,7 @@ const showSubscribeModal = ref(false)
             class="ui primary button"
           >
             <i class="bookmark icon" />
-            {{ $t('views.channels.SubscriptionsList.button.subscribe') }}
+            {{ t('views.channels.SubscriptionsList.button.subscribe') }}
           </button>
         </div>
       </semantic-modal>

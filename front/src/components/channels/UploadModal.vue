@@ -49,7 +49,7 @@ const statusInfo = computed(() => {
 const step = ref(1)
 const isLoading = ref(false)
 
-const dropdownOpen = ref(false)
+const open = ref(false)
 </script>
 
 <template>
@@ -59,16 +59,16 @@ const dropdownOpen = ref(false)
   >
     <h4 class="header">
       <span v-if="step === 1">
-        {{ $t('components.channels.UploadModal.header.publish') }}
+        {{ t('components.channels.UploadModal.header.publish') }}
       </span>
       <span v-else-if="step === 2">
-        {{ $t('components.channels.UploadModal.header.uploadFiles') }}
+        {{ t('components.channels.UploadModal.header.uploadFiles') }}
       </span>
       <span v-else-if="step === 3">
-        {{ $t('components.channels.UploadModal.header.uploadDetails') }}
+        {{ t('components.channels.UploadModal.header.uploadDetails') }}
       </span>
       <span v-else-if="step === 4">
-        {{ $t('components.channels.UploadModal.header.processing') }}
+        {{ t('components.channels.UploadModal.header.processing') }}
       </span>
     </h4>
     <div class="scrolling content">
@@ -87,7 +87,7 @@ const dropdownOpen = ref(false)
         </template>
         <div class="ui very small hidden divider" />
         <template v-if="statusData && statusData.quotaStatus">
-          {{ $t('components.channels.UploadModal.meta.quota', humanSize((statusData.quotaStatus.remaining - statusData.uploadedSize) * 1000 * 1000)) }}
+          {{ t('components.channels.UploadModal.meta.quota', humanSize((statusData.quotaStatus.remaining - statusData.uploadedSize) * 1000 * 1000)) }}
         </template>
       </div>
       <div class="ui hidden clearing divider mobile-only" />
@@ -97,7 +97,7 @@ const dropdownOpen = ref(false)
         variant="outline"
         @click="update(false)"
       >
-        {{ $t('components.channels.UploadModal.button.cancel') }}
+        {{ t('components.channels.UploadModal.button.cancel') }}
       </Button>
       <Button
         v-else-if="step < 3"
@@ -105,21 +105,21 @@ const dropdownOpen = ref(false)
         variant="outline"
         @click.stop.prevent="uploadForm.step -= 1"
       >
-        {{ $t('components.channels.UploadModal.button.previous') }}
+        {{ t('components.channels.UploadModal.button.previous') }}
       </Button>
       <Button
         v-else-if="step === 3"
         color="secondary"
         @click.stop.prevent="uploadForm.step -= 1"
       >
-        {{ $t('components.channels.UploadModal.button.update') }}
+        {{ t('components.channels.UploadModal.button.update') }}
       </Button>
       <Button
         v-if="step === 1"
         color="secondary"
         @click.stop.prevent="uploadForm.step += 1"
       >
-        {{ $t('components.channels.UploadModal.button.next') }}
+        {{ t('components.channels.UploadModal.button.next') }}
       </Button>
       <div class="ui primary buttons">
         <Button
@@ -128,10 +128,10 @@ const dropdownOpen = ref(false)
           :disabled="!statusData?.canSubmit"
           @click.prevent.stop="uploadForm.publish"
         >
-          {{ $t('components.channels.UploadModal.button.publish') }}
+          {{ t('components.channels.UploadModal.button.publish') }}
         </Button>
 
-        <Popover v-model:open="dropdownOpen">
+        <Popover v-model:open="open">
           <template #default="{ toggleOpen }">
             <Button
               color="primary"
@@ -142,7 +142,7 @@ const dropdownOpen = ref(false)
           </template>
           <template #items>
             <PopoverItem @click="update(false)">
-              {{ $t('components.channels.UploadModal.button.finishLater') }}
+              {{ t('components.channels.UploadModal.button.finishLater') }}
             </PopoverItem>
           </template>
         </Popover>
@@ -153,7 +153,7 @@ const dropdownOpen = ref(false)
         color="secondary"
         @click="update(false)"
       >
-        {{ $t('components.channels.UploadModal.button.close') }}
+        {{ t('components.channels.UploadModal.button.close') }}
       </Button>
     </div>
   </semantic-modal>

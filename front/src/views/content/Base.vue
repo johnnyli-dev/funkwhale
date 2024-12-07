@@ -24,13 +24,13 @@ const labels = computed(() => ({
         class="ui item"
         :to="{name: 'content.libraries.index'}"
       >
-        {{ $t('views.content.Base.link.libraries') }}
+        {{ t('views.content.Base.link.libraries') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'content.libraries.files'}"
       >
-        {{ $t('views.content.Base.link.tracks') }}
+        {{ t('views.content.Base.link.tracks') }}
       </router-link>
     </nav>
     <router-view :key="$route.fullPath" />

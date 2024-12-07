@@ -23,49 +23,49 @@ const labels = computed(() => ({
         class="ui item"
         :to="{name: 'manage.library.edits'}"
       >
-        {{ $t('views.admin.library.Base.link.edits') }}
+        {{ t('views.admin.library.Base.link.edits') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.channels'}"
       >
-        {{ $t('views.admin.library.Base.link.channels') }}
+        {{ t('views.admin.library.Base.link.channels') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.library.artists'}"
       >
-        {{ $t('views.admin.library.Base.link.artists') }}
+        {{ t('views.admin.library.Base.link.artists') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.library.albums'}"
       >
-        {{ $t('views.admin.library.Base.link.albums') }}
+        {{ t('views.admin.library.Base.link.albums') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.library.tracks'}"
       >
-        {{ $t('views.admin.library.Base.link.tracks') }}
+        {{ t('views.admin.library.Base.link.tracks') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.library.libraries'}"
       >
-        {{ $t('views.admin.library.Base.link.libraries') }}
+        {{ t('views.admin.library.Base.link.libraries') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.library.uploads'}"
       >
-        {{ $t('views.admin.library.Base.link.uploads') }}
+        {{ t('views.admin.library.Base.link.uploads') }}
       </router-link>
       <router-link
         class="ui item"
         :to="{name: 'manage.library.tags'}"
       >
-        {{ $t('views.admin.library.Base.link.tags') }}
+        {{ t('views.admin.library.Base.link.tags') }}
       </router-link>
     </nav>
     <router-view :key="$route.fullPath" />

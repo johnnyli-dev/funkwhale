@@ -5,6 +5,8 @@ import PlayButton from '~/components/audio/PlayButton.vue'
 import defaultCover from '~/assets/audio/default-cover.png'
 import { computed } from 'vue'
 import { useStore } from '~/store'
+import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 
 interface Props {
   playlist: Playlist
@@ -12,6 +14,8 @@ interface Props {
 
 const props = defineProps<Props>()
 const store = useStore()
+const router = useRouter()
+const { t } = useI18n()
 
 const images = computed(() => {
   const urls = props.playlist.album_covers.slice(0, 4).map(url => store.getters['instance/absoluteUrl'](url))
@@ -28,7 +32,7 @@ const images = computed(() => {
   <div class="ui app-card card">
     <div
       :class="['ui', 'head-image', 'squares']"
-      @click="$router.push({name: 'library.playlists.detail', params: {id: playlist.id }})"
+      @click="router.push({name: 'library.playlists.detail', params: {id: playlist.id }})"
     >
       <img
         v-for="(url, idx) in images"
@@ -61,7 +65,7 @@ const images = computed(() => {
       </div>
     </div>
     <div class="extra content">
-      {{ $t('components.playlists.Card.meta.tracks', playlist.tracks_count) }}
+      {{ t('components.playlists.Card.meta.tracks', playlist.tracks_count) }}
       <play-button
         class="right floated basic icon"
         :dropdown-only="true"

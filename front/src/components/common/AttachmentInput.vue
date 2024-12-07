@@ -5,6 +5,7 @@ import axios from 'axios'
 import { useVModel } from '@vueuse/core'
 import { reactive, ref, watch } from 'vue'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
 import useFormData from '~/composables/useFormData'
 
 interface Events {
@@ -19,6 +20,8 @@ interface Props {
   name?: string | undefined
   initialValue?: string | undefined
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
@@ -107,7 +110,7 @@ const getAttachmentUrl = (uuid: string) => {
       class="ui negative message"
     >
       <h4 class="header">
-        {{ $t('components.common.AttachmentInput.header.failure') }}
+        {{ t('components.common.AttachmentInput.header.failure') }}
       </h4>
       <ul class="list">
         <li
@@ -144,7 +147,7 @@ const getAttachmentUrl = (uuid: string) => {
         <div class="eleven wide column">
           <div class="file-input">
             <label :for="attachmentId">
-              {{ $t('components.common.AttachmentInput.label.upload') }}
+              {{ t('components.common.AttachmentInput.label.upload') }}
             </label>
             <input
               :id="attachmentId"
@@ -159,21 +162,21 @@ const getAttachmentUrl = (uuid: string) => {
           </div>
           <div class="ui very small hidden divider" />
           <p>
-            {{ $t('components.common.AttachmentInput.help.upload') }}
+            {{ t('components.common.AttachmentInput.help.upload') }}
           </p>
           <button
             v-if="value"
             class="ui basic tiny button"
             @click.stop.prevent="remove(value as string)"
           >
-            {{ $t('components.common.AttachmentInput.button.remove') }}
+            {{ t('components.common.AttachmentInput.button.remove') }}
           </button>
           <div
             v-if="isLoading"
             class="ui active inverted dimmer"
           >
             <div class="ui indeterminate text loader">
-              {{ $t('components.common.AttachmentInput.loader.uploading') }}
+              {{ t('components.common.AttachmentInput.loader.uploading') }}
             </div>
           </div>
         </div>

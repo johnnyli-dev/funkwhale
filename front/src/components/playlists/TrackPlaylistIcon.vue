@@ -4,6 +4,7 @@ import type { Track } from '~/types'
 
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
+import { useStore } from '~/store'
 
 interface Props {
   track?: Track | QueueTrack
@@ -17,6 +18,7 @@ withDefaults(defineProps<Props>(), {
   border: false
 })
 
+const store = useStore()
 const { t } = useI18n()
 
 const labels = computed(() => ({
@@ -28,17 +30,17 @@ const labels = computed(() => ({
   <button
     v-if="button"
     :class="['ui', 'icon', 'labeled', 'button']"
-    @click.stop="$store.commit('playlists/chooseTrack', track)"
+    @click.stop="store.commit('playlists/chooseTrack', track)"
   >
     <i class="list icon" />
-    {{ $t('components.playlists.TrackPlaylistIcon.button.add') }}
+    {{ t('components.playlists.TrackPlaylistIcon.button.add') }}
   </button>
   <button
     v-else
     :class="['ui', 'basic', 'circular', 'icon', {'really': !border}, 'button']"
     :aria-label="labels.addToPlaylist"
     :title="labels.addToPlaylist"
-    @click.stop="$store.commit('playlists/chooseTrack', track)"
+    @click.stop="store.commit('playlists/chooseTrack', track)"
   >
     <i :class="['list', 'basic', 'icon']" />
   </button>

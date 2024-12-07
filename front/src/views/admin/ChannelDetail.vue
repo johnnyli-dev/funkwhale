@@ -3,6 +3,7 @@ import { humanSize, truncate } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { computed, ref } from 'vue'
+import { useStore } from '~/store'
 
 import axios from 'axios'
 
@@ -17,6 +18,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const store = useStore()
 const { t } = useI18n()
 const router = useRouter()
 
@@ -92,7 +94,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h2 class="ui header">
                 <img
                   v-if="object.artist.cover && object.artist.cover.urls.medium_square_crop"
-                  v-lazy="$store.getters['instance/absoluteUrl'](object.artist.cover.urls.medium_square_crop)"
+                  v-lazy="store.getters['instance/absoluteUrl'](object.artist.cover.urls.medium_square_crop)"
                   alt=""
                 >
                 <img
@@ -106,7 +108,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     <template v-if="object.artist.is_local">
                       <span class="ui tiny accent label">
                         <i class="home icon" />
-                        {{ $t('views.admin.ChannelDetail.label.local') }}
+                        {{ t('views.admin.ChannelDetail.label.local') }}
                       </span>
                       &nbsp;
                     </template>
@@ -129,7 +131,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     :to="{name: 'channels.detail', params: {id: object.uuid }}"
                   >
                     <i class="info icon" />
-                    {{ $t('views.admin.ChannelDetail.link.localProfile') }}
+                    {{ t('views.admin.ChannelDetail.link.localProfile') }}
                   </router-link>
                   <button
                     v-dropdown
@@ -138,14 +140,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     <i class="dropdown icon" />
                     <div class="menu">
                       <a
-                        v-if="$store.state.auth.profile && $store.state.auth.profile.is_superuser"
+                        v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
                         class="basic item"
-                        :href="$store.getters['instance/absoluteUrl'](`/api/admin/audio/channel/${object.id}`)"
+                        :href="store.getters['instance/absoluteUrl'](`/api/admin/audio/channel/${object.id}`)"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         <i class="wrench icon" />
-                        {{ $t('views.admin.ChannelDetail.link.django') }}
+                        {{ t('views.admin.ChannelDetail.link.django') }}
                       </a>
                       <fetch-button
                         v-if="!object.actor.is_local"
@@ -154,7 +156,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                         @refresh="fetchData"
                       >
                         <i class="refresh icon" />&nbsp;
-                        {{ $t('views.admin.ChannelDetail.button.refresh') }}
+                        {{ t('views.admin.ChannelDetail.button.refresh') }}
                       </fetch-button>
                       <a
                         class="basic item"
@@ -163,7 +165,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                         rel="noopener noreferrer"
                       >
                         <i class="external icon" />
-                        {{ $t('views.admin.ChannelDetail.button.openRemote') }}
+                        {{ t('views.admin.ChannelDetail.button.openRemote') }}
                       </a>
                     </div>
                   </button>
@@ -173,22 +175,22 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                     :class="['ui', {loading: isLoading}, 'basic danger button']"
                     :action="remove"
                   >
-                    {{ $t('views.admin.ChannelDetail.button.delete') }}
+                    {{ t('views.admin.ChannelDetail.button.delete') }}
                     <template #modal-header>
                       <p>
-                        {{ $t('views.admin.ChannelDetail.modal.delete.header') }}
+                        {{ t('views.admin.ChannelDetail.modal.delete.header') }}
                       </p>
                     </template>
                     <template #modal-content>
                       <div>
                         <p>
-                          {{ $t('views.admin.ChannelDetail.modal.delete.content.warning') }}
+                          {{ t('views.admin.ChannelDetail.modal.delete.content.warning') }}
                         </p>
                       </div>
                     </template>
                     <template #modal-confirm>
                       <p>
-                        {{ $t('views.admin.ChannelDetail.button.delete') }}
+                        {{ t('views.admin.ChannelDetail.button.delete') }}
                       </p>
                     </template>
                   </dangerous-button>
@@ -205,14 +207,14 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="info icon" />
                 <div class="content">
-                  {{ $t('views.admin.ChannelDetail.header.channelData') }}
+                  {{ t('views.admin.ChannelDetail.header.channelData') }}
                 </div>
               </h3>
               <table class="ui very basic table">
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.channelData.name') }}
+                      {{ t('views.admin.ChannelDetail.table.channelData.name') }}
                     </td>
                     <td>
                       {{ object.artist.name }}
@@ -221,7 +223,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.channels', query: {q: getQuery('category', object.artist.content_category) }}">
-                        {{ $t('views.admin.ChannelDetail.table.channelData.category') }}
+                        {{ t('views.admin.ChannelDetail.table.channelData.category') }}
                       </router-link>
                     </td>
                     <td>
@@ -231,7 +233,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.moderation.accounts.detail', params: {id: object.attributed_to.full_username }}">
-                        {{ $t('views.admin.ChannelDetail.table.channelData.account') }}
+                        {{ t('views.admin.ChannelDetail.table.channelData.account') }}
                       </router-link>
                     </td>
                     <td>
@@ -241,7 +243,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr v-if="!object.actor.is_local">
                     <td>
                       <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: object.actor.domain }}">
-                        {{ $t('views.admin.ChannelDetail.table.channelData.domain') }}
+                        {{ t('views.admin.ChannelDetail.table.channelData.domain') }}
                       </router-link>
                     </td>
                     <td>
@@ -250,7 +252,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr v-if="object.artist.description">
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.channelData.description') }}
+                      {{ t('views.admin.ChannelDetail.table.channelData.description') }}
                     </td>
                     <sanitized-html
                       tag="td"
@@ -259,7 +261,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr v-if="object.actor.url">
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.channelData.url') }}
+                      {{ t('views.admin.ChannelDetail.table.channelData.url') }}
                     </td>
                     <td>
                       <a
@@ -271,7 +273,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr v-if="object.rss_url">
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.channelData.rss') }}
+                      {{ t('views.admin.ChannelDetail.table.channelData.rss') }}
                     </td>
                     <td>
                       <a
@@ -290,7 +292,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="feed icon" />
                 <div class="content">
-                  {{ $t('views.admin.ChannelDetail.header.activity') }}&nbsp;
+                  {{ t('views.admin.ChannelDetail.header.activity') }}&nbsp;
                   <span :data-tooltip="labels.statsWarning"><i class="question circle icon" /></span>
                 </div>
               </h3>
@@ -310,7 +312,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.activity.firstSeen') }}
+                      {{ t('views.admin.ChannelDetail.table.activity.firstSeen') }}
                     </td>
                     <td>
                       <human-date :date="object.creation_date" />
@@ -318,7 +320,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.activity.listenings') }}
+                      {{ t('views.admin.ChannelDetail.table.activity.listenings') }}
                     </td>
                     <td>
                       {{ stats.listenings }}
@@ -326,7 +328,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.activity.favorited') }}
+                      {{ t('views.admin.ChannelDetail.table.activity.favorited') }}
                     </td>
                     <td>
                       {{ stats.track_favorites }}
@@ -334,7 +336,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.activity.playlists') }}
+                      {{ t('views.admin.ChannelDetail.table.activity.playlists') }}
                     </td>
                     <td>
                       {{ stats.playlists }}
@@ -343,7 +345,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.moderation.reports.list', query: {q: getQuery('target', `channel:${object.uuid}`) }}">
-                        {{ $t('views.admin.ChannelDetail.table.activity.linkedReports') }}
+                        {{ t('views.admin.ChannelDetail.table.activity.linkedReports') }}
                       </router-link>
                     </td>
                     <td>
@@ -353,7 +355,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.edits', query: {q: getQuery('target', 'artist ' + object.artist.id)}}">
-                        {{ $t('views.admin.ChannelDetail.table.activity.edits') }}
+                        {{ t('views.admin.ChannelDetail.table.activity.edits') }}
                       </router-link>
                     </td>
                     <td>
@@ -369,7 +371,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
               <h3 class="ui header">
                 <i class="music icon" />
                 <div class="content">
-                  {{ $t('views.admin.ChannelDetail.header.audioContent') }}&nbsp;
+                  {{ t('views.admin.ChannelDetail.header.audioContent') }}&nbsp;
                   <span :data-tooltip="labels.statsWarning"><i class="question circle icon" /></span>
                 </div>
               </h3>
@@ -389,7 +391,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                 <tbody>
                   <tr>
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.audioContent.cachedSize') }}
+                      {{ t('views.admin.ChannelDetail.table.audioContent.cachedSize') }}
                     </td>
                     <td>
                       {{ humanSize(stats.media_downloaded_size) }}
@@ -397,7 +399,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </tr>
                   <tr>
                     <td>
-                      {{ $t('views.admin.ChannelDetail.table.audioContent.totalSize') }}
+                      {{ t('views.admin.ChannelDetail.table.audioContent.totalSize') }}
                     </td>
                     <td>
                       {{ humanSize(stats.media_total_size) }}
@@ -406,7 +408,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.uploads', query: {q: getQuery('channel_id', object.uuid) }}">
-                        {{ $t('views.admin.ChannelDetail.table.audioContent.uploads') }}
+                        {{ t('views.admin.ChannelDetail.table.audioContent.uploads') }}
                       </router-link>
                     </td>
                     <td>
@@ -416,7 +418,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.albums', query: {q: getQuery('channel_id', object.uuid) }}">
-                        {{ $t('views.admin.ChannelDetail.table.audioContent.albums') }}
+                        {{ t('views.admin.ChannelDetail.table.audioContent.albums') }}
                       </router-link>
                     </td>
                     <td>
@@ -426,7 +428,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   <tr>
                     <td>
                       <router-link :to="{name: 'manage.library.tracks', query: {q: getQuery('channel_id', object.uuid) }}">
-                        {{ $t('views.admin.ChannelDetail.table.audioContent.tracks') }}
+                        {{ t('views.admin.ChannelDetail.table.audioContent.tracks') }}
                       </router-link>
                     </td>
                     <td>

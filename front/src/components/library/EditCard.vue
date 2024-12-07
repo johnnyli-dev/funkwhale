@@ -7,6 +7,8 @@ import { diffWordsWithSpace } from 'diff'
 import { useRouter } from 'vue-router'
 import { computed, ref } from 'vue'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
+
 
 import axios from 'axios'
 
@@ -22,6 +24,8 @@ interface Props {
   obj: Review
   currentState?: ReviewState
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
@@ -155,7 +159,7 @@ const approve = async (approved: boolean) => {
     <div class="content">
       <h4 class="header">
         <router-link :to="detailUrl">
-          {{ $t('components.library.EditCard.header.modification', {id: obj.uuid.substring(0, 8)}) }}
+          {{ t('components.library.EditCard.header.modification', {id: obj.uuid.substring(0, 8)}) }}
         </router-link>
       </h4>
       <div class="meta">
@@ -164,7 +168,7 @@ const approve = async (approved: boolean) => {
           :to="{name: 'library.tracks.detail', params: {id: obj.target.id }}"
         >
           <i class="music icon" />
-          {{ $t('components.library.EditCard.link.track', {id: obj.target.id, name: obj.target.repr}) }}
+          {{ t('components.library.EditCard.link.track', {id: obj.target.id, name: obj.target.repr}) }}
         </router-link>
         <br>
         <human-date
@@ -175,19 +179,19 @@ const approve = async (approved: boolean) => {
         <span class="right floated">
           <span v-if="obj.is_approved && obj.is_applied">
             <i class="success check icon" />
-            {{ $t('components.library.EditCard.status.applied') }}
+            {{ t('components.library.EditCard.status.applied') }}
           </span>
           <span v-else-if="obj.is_approved">
             <i class="success check icon" />
-            {{ $t('components.library.EditCard.status.approved') }}
+            {{ t('components.library.EditCard.status.approved') }}
           </span>
           <span v-else-if="obj.is_approved === null">
             <i class="warning hourglass icon" />
-            {{ $t('components.library.EditCard.status.pending') }}
+            {{ t('components.library.EditCard.status.pending') }}
           </span>
           <span v-else-if="obj.is_approved === false">
             <i class="danger x icon" />
-            {{ $t('components.library.EditCard.status.rejected') }}
+            {{ t('components.library.EditCard.status.rejected') }}
           </span>
         </span>
       </div>
@@ -206,13 +210,13 @@ const approve = async (approved: boolean) => {
         <thead>
           <tr>
             <th>
-              {{ $t('components.library.EditCard.table.update.header.field') }}
+              {{ t('components.library.EditCard.table.update.header.field') }}
             </th>
             <th>
-              {{ $t('components.library.EditCard.table.update.header.oldValue') }}
+              {{ t('components.library.EditCard.table.update.header.oldValue') }}
             </th>
             <th>
-              {{ $t('components.library.EditCard.table.update.header.newValue') }}
+              {{ t('components.library.EditCard.table.update.header.newValue') }}
             </th>
           </tr>
         </thead>
@@ -228,7 +232,7 @@ const approve = async (approved: boolean) => {
                 <img
                   class="ui image"
                   alt=""
-                  :src="$store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.oldRepr}/proxy?next=medium_square_crop`)"
+                  :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.oldRepr}/proxy?next=medium_square_crop`)"
                 >
               </template>
               <template v-else>
@@ -242,7 +246,7 @@ const approve = async (approved: boolean) => {
               </template>
             </td>
             <td v-else>
-              {{ $t('components.library.EditCard.table.update.notApplicable') }}
+              {{ t('components.library.EditCard.table.update.notApplicable') }}
             </td>
 
             <td
@@ -253,7 +257,7 @@ const approve = async (approved: boolean) => {
                 <img
                   class="ui image"
                   alt=""
-                  :src="$store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.newRepr}/proxy?next=medium_square_crop`)"
+                  :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.newRepr}/proxy?next=medium_square_crop`)"
                 >
               </template>
               <template v-else>
@@ -274,7 +278,7 @@ const approve = async (approved: boolean) => {
                 <img
                   class="ui image"
                   alt=""
-                  :src="$store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.newRepr}/proxy?next=medium_square_crop`)"
+                  :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.newRepr}/proxy?next=medium_square_crop`)"
                 >
               </template>
               <template v-else>
@@ -300,36 +304,36 @@ const approve = async (approved: boolean) => {
         :class="['ui', {loading: isLoading}, 'success', 'basic', 'button']"
         @click="approve(true)"
       >
-        {{ $t('components.library.EditCard.button.approve') }}
+        {{ t('components.library.EditCard.button.approve') }}
       </button>
       <button
         v-if="canApprove && obj.is_approved === null"
         :class="['ui', {loading: isLoading}, 'warning', 'basic', 'button']"
         @click="approve(false)"
       >
-        {{ $t('components.library.EditCard.button.reject') }}
+        {{ t('components.library.EditCard.button.reject') }}
       </button>
       <dangerous-button
         v-if="canDelete"
         :class="['ui', {loading: isLoading}, 'basic danger button']"
         :action="remove"
       >
-        {{ $t('components.library.EditCard.button.delete') }}
+        {{ t('components.library.EditCard.button.delete') }}
         <template #modal-header>
           <p>
-            {{ $t('components.library.EditCard.modal.delete.header') }}
+            {{ t('components.library.EditCard.modal.delete.header') }}
           </p>
         </template>
         <template #modal-content>
           <div>
             <p>
-              {{ $t('components.library.EditCard.modal.content.warning') }}
+              {{ t('components.library.EditCard.modal.content.warning') }}
             </p>
           </div>
         </template>
         <template #modal-confirm>
           <p>
-            {{ $t('components.library.EditCard.button.delete') }}
+            {{ t('components.library.EditCard.button.delete') }}
           </p>
         </template>
       </dangerous-button>

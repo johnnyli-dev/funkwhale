@@ -3,6 +3,9 @@ import type { QueueItemSource } from '~/types'
 
 import time from '~/utils/time'
 import { generateTrackCreditStringFromQueue } from '~/utils/utils'
+import { useStore } from '~/store'
+
+const store = useStore()
 
 interface Events {
   (e: 'play', index: number): void
@@ -55,14 +58,14 @@ defineProps<Props>()
     </div>
     <div class="controls">
       <button
-        v-if="$store.state.auth.authenticated"
+        v-if="store.state.auth.authenticated"
         :aria-label="source.labels.favorite"
         :title="source.labels.favorite"
         class="ui really basic circular icon button"
-        @click.stop="$store.dispatch('favorites/toggle', source.id)"
+        @click.stop="store.dispatch('favorites/toggle', source.id)"
       >
         <i
-          :class="$store.getters['favorites/isFavorite'](source.id) ? 'pink' : ''"
+          :class="store.getters['favorites/isFavorite'](source.id) ? 'pink' : ''"
           class="heart icon"
         />
       </button>

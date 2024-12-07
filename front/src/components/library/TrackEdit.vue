@@ -3,6 +3,8 @@ import type { EditObject, EditObjectType } from '~/composables/moderation/useEdi
 import type { Library } from '~/types'
 
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
 
 import store from '~/store'
 import axios from 'axios'
@@ -19,6 +21,8 @@ interface Props {
 withDefaults(defineProps<Props>(), {
   libraries: null
 })
+
+const { t } = useI18n()
 
 const canEdit = store.state.auth.availablePermissions.library
 
@@ -45,17 +49,17 @@ fetchLicenses()
     <div class="ui text container">
       <h2>
         <span v-if="canEdit">
-          {{ $t('components.library.TrackEdit.header.edit') }}
+          {{ t('components.library.TrackEdit.header.edit') }}
         </span>
         <span key="2">
-          {{ $t('components.library.TrackEdit.header.suggest') }}
+          {{ t('components.library.TrackEdit.header.suggest') }}
         </span>
       </h2>
       <div
         v-if="!object.is_local"
         class="ui message"
       >
-        {{ $t('components.library.TrackEdit.message.remote') }}
+        {{ t('components.library.TrackEdit.message.remote') }}
       </div>
       <edit-form
         v-else-if="!isLoadingLicenses"

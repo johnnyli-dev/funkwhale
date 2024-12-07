@@ -6,6 +6,9 @@ import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 import ChannelForm from '~/components/audio/ChannelForm.vue'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
+import { useRouter } from 'vue-router'
 
 interface Events {
   (e: 'updated', value: Actor): void
@@ -14,6 +17,10 @@ interface Events {
 interface Props {
   object: Actor
 }
+
+const store = useStore()
+const { t } = useI18n()
+const router = useRouter()
 
 const emit = defineEmits<Events>()
 defineProps<Props>()
@@ -30,21 +37,21 @@ const createForm = ref()
 
 <template>
   <section>
-    <div v-if="$store.getters['ui/layoutVersion'] === 'small'">
+    <div v-if="store.getters['ui/layoutVersion'] === 'small'">
       <rendered-description
         :content="object.summary"
         :field-name="'summary'"
-        :update-url="`users/${$store.state.auth.username}/`"
-        :can-update="$store.state.auth.authenticated && object.full_username === $store.state.auth.fullUsername"
+        :update-url="`users/${store.state.auth.username}/`"
+        :can-update="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
         @updated="emit('updated', $event)"
       />
       <div class="ui hidden divider" />
     </div>
     <div>
       <h2 class="ui with-actions header">
-        {{ $t('views.auth.ProfileOverview.header.channels') }}
+        {{ t('views.auth.ProfileOverview.header.channels') }}
         <div
-          v-if="$store.state.auth.authenticated && object.full_username === $store.state.auth.fullUsername"
+          v-if="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
           class="actions"
         >
           <a
@@ -52,26 +59,26 @@ const createForm = ref()
             @click.stop.prevent="showCreateModal = true"
           >
             <i class="plus icon" />
-            {{ $t('views.auth.ProfileOverview.link.addNew') }}
+            {{ t('views.auth.ProfileOverview.link.addNew') }}
           </a>
         </div>
       </h2>
       <channels-widget :filters="{scope: `actor:${object.full_username}`}" />
       <h2 class="ui with-actions header">
-        {{ $t('views.auth.ProfileOverview.header.libraries') }}
+        {{ t('views.auth.ProfileOverview.header.libraries') }}
         <div
-          v-if="$store.state.auth.authenticated && object.full_username === $store.state.auth.fullUsername"
+          v-if="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
           class="actions"
         >
           <router-link :to="{name: 'content.libraries.index'}">
             <i class="plus icon" />
-            {{ $t('views.auth.ProfileOverview.link.addNew') }}
+            {{ t('views.auth.ProfileOverview.link.addNew') }}
           </router-link>
         </div>
       </h2>
       <library-widget :url="`federation/actors/${object.full_username}/libraries/`">
         <template #title>
-          {{ $t('views.auth.ProfileOverview.header.sharedLibraries') }}
+          {{ t('views.auth.ProfileOverview.header.sharedLibraries') }}
         </template>
       </library-widget>
     </div>
@@ -81,17 +88,17 @@ const createForm = ref()
         <span
           v-if="step === 1"
         >
-          {{ $t('views.auth.ProfileOverview.modal.createChannel.header') }}
+          {{ t('views.auth.ProfileOverview.modal.createChannel.header') }}
         </span>
         <span
           v-else-if="category === 'podcast'"
         >
-          {{ $t('views.auth.ProfileOverview.modal.createChannel.podcast.header') }}
+          {{ t('views.auth.ProfileOverview.modal.createChannel.podcast.header') }}
         </span>
         <span
           v-else
         >
-          {{ $t('views.auth.ProfileOverview.modal.createChannel.artist.header') }}
+          {{ t('views.auth.ProfileOverview.modal.createChannel.artist.header') }}
         </span>
       </h4>
       <div
@@ -106,7 +113,7 @@ const createForm = ref()
           @submittable="submittable = $event"
           @category="category = $event"
           @errored="modalContent.scrollTop = 0"
-          @created="$router.push({name: 'channels.detail', params: {id: $event.actor.preferred_username}})"
+          @created="router.push({name: 'channels.detail', params: {id: $event.actor.preferred_username}})"
         />
         <div class="ui hidden divider" />
       </div>
@@ -115,21 +122,21 @@ const createForm = ref()
           v-if="step === 1"
           class="ui basic deny button"
         >
-          {{ $t('views.auth.ProfileOverview.button.cancel') }}
+          {{ t('views.auth.ProfileOverview.button.cancel') }}
         </button>
         <button
           v-if="step > 1"
           class="ui basic button"
           @click.stop.prevent="step -= 1"
         >
-          {{ $t('views.auth.ProfileOverview.button.previous') }}
+          {{ t('views.auth.ProfileOverview.button.previous') }}
         </button>
         <button
           v-if="step === 1"
           class="ui primary button"
           @click.stop.prevent="step += 1"
         >
-          {{ $t('views.auth.ProfileOverview.button.next') }}
+          {{ t('views.auth.ProfileOverview.button.next') }}
         </button>
         <button
           v-if="step === 2"
@@ -138,7 +145,7 @@ const createForm = ref()
           :disabled="!submittable && !loading"
           @click.prevent.stop="createForm.submit"
         >
-          {{ $t('views.auth.ProfileOverview.button.createChannel') }}
+          {{ t('views.auth.ProfileOverview.button.createChannel') }}
         </button>
       </div>
     </semantic-modal>

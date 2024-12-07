@@ -4,6 +4,9 @@ import type { Channel } from '~/types'
 import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
 import { useStore } from '~/store'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
 
 import LoginModal from '~/components/common/LoginModal.vue'
 
@@ -44,7 +47,7 @@ const loginModal = ref()
 
 <template>
   <button
-    v-if="$store.state.auth.authenticated"
+    v-if="store.state.auth.authenticated"
     :class="['ui', 'pink', {'inverted': isSubscribed}, {'favorited': isSubscribed}, 'icon', 'labeled', 'button']"
     @click.stop="toggle"
   >
@@ -61,7 +64,7 @@ const loginModal = ref()
     <login-modal
       ref="loginModal"
       class="small"
-      :next-route="$route.fullPath"
+      :next-route="route.fullPath"
       :message="message.authMessage"
       :cover="channel.artist?.cover!"
       @created="loginModal.show = false"

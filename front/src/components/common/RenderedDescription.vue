@@ -3,6 +3,7 @@ import type { BackendError } from '~/types'
 
 import { ref, computed } from 'vue'
 import { whenever } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 import clip from 'text-clipper'
@@ -20,6 +21,8 @@ interface Props {
   permissive?: boolean
   truncateLength?: number
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
@@ -91,19 +94,19 @@ const submit = async () => {
           href=""
           @click.stop.prevent="showMore = true"
         >
-          {{ $t('components.common.RenderedDescription.button.more') }}
+          {{ t('components.common.RenderedDescription.button.more') }}
         </a>
         <a
           v-else
           href=""
           @click.stop.prevent="showMore = false"
         >
-          {{ $t('components.common.RenderedDescription.button.less') }}
+          {{ t('components.common.RenderedDescription.button.less') }}
         </a>
       </template>
     </template>
     <p v-else-if="!isUpdating">
-      {{ $t('components.common.RenderedDescription.empty.noDescription') }}
+      {{ t('components.common.RenderedDescription.empty.noDescription') }}
     </p>
     <template v-if="!isUpdating && canUpdate && updateUrl">
       <div class="ui hidden divider" />
@@ -112,7 +115,7 @@ const submit = async () => {
         @click="isUpdating = true"
       >
         <i class="pencil icon" />
-        {{ $t('components.common.RenderedDescription.button.edit') }}
+        {{ t('components.common.RenderedDescription.button.edit') }}
       </span>
     </template>
     <form
@@ -126,7 +129,7 @@ const submit = async () => {
         class="ui negative message"
       >
         <h4 class="header">
-          {{ $t('components.common.RenderedDescription.header.failure') }}
+          {{ t('components.common.RenderedDescription.header.failure') }}
         </h4>
         <ul class="list">
           <li
@@ -145,14 +148,14 @@ const submit = async () => {
         class="left floated"
         @click.prevent="isUpdating = false"
       >
-        {{ $t('components.common.RenderedDescription.button.cancel') }}
+        {{ t('components.common.RenderedDescription.button.cancel') }}
       </a>
       <button
         :class="['ui', {'loading': isLoading}, 'right', 'floated', 'button']"
         type="submit"
         :disabled="isLoading"
       >
-        {{ $t('components.common.RenderedDescription.button.update') }}
+        {{ t('components.common.RenderedDescription.button.update') }}
       </button>
       <div class="ui clearing hidden divider" />
     </form>

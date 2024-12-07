@@ -7,6 +7,7 @@ import TrackTable from '~/components/audio/track/Table.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Pagination from '~/components/vui/Pagination.vue'
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 interface Events {
   (e: 'libraries-loaded', libraries: Library[]): void
@@ -24,6 +25,7 @@ interface Props {
 
 const emit = defineEmits<Events>()
 const props = defineProps<Props>()
+const { t } = useI18n()
 
 const getDiscKey = (disc: Track[]) => disc?.map(track => track.id).join('|') ?? ''
 const page = ref(1)
@@ -58,10 +60,10 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
   >
     <h2 class="ui header">
       <span v-if="isSerie">
-        {{ $t('components.library.AlbumDetail.header.episodes') }}
+        {{ t('components.library.AlbumDetail.header.episodes') }}
       </span>
       <span v-else>
-        {{ $t('components.library.AlbumDetail.header.tracks') }}
+        {{ t('components.library.AlbumDetail.header.tracks') }}
       </span>
     </h2>
 
@@ -85,7 +87,7 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
               :tracks="discs[index]"
             />
             <h3>
-              {{ $t('components.library.AlbumDetail.meta.volume', {number: tracks[0].disc_number}) }}
+              {{ t('components.library.AlbumDetail.meta.volume', {number: tracks[0].disc_number}) }}
             </h3>
             <track-table
               :is-album="true"
@@ -125,13 +127,13 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
 
     <template v-if="artistCredit && !artistCredit[0]?.artist.channel && !isSerie">
       <h2>
-        {{ $t('components.library.AlbumDetail.header.libraries') }}
+        {{ t('components.library.AlbumDetail.header.libraries') }}
       </h2>
       <library-widget
         :url="'albums/' + object.id + '/libraries/'"
         @loaded="emit('libraries-loaded', $event)"
       >
-        {{ $t('components.library.AlbumDetail.description.libraries') }}
+        {{ t('components.library.AlbumDetail.description.libraries') }}
       </library-widget>
     </template>
   </div>

@@ -4,8 +4,9 @@ import type { Track, Album, Artist, Library, ArtistCredit } from '~/types'
 import { momentFormat } from '~/utils/filters'
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { sum } from 'lodash-es'
+import { useStore } from '~/store'
 
 import axios from 'axios'
 
@@ -24,6 +25,8 @@ interface Events {
 interface Props {
   id: number
 }
+
+const store = useStore()
 
 const emit = defineEmits<Events>()
 const props = defineProps<Props>()
@@ -116,6 +119,8 @@ const fetchTracks = async () => {
 watch(() => props.id, fetchData, { immediate: true })
 
 const router = useRouter()
+const route = useRoute()
+
 const remove = async () => {
   isLoading.value = true
   try {
@@ -156,7 +161,7 @@ const remove = async () => {
                   <div class="large two-images">
                     <img
                       v-if="object.cover && object.cover.urls.original"
-                      v-lazy="$store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
+                      v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
                       alt=""
                       class="channel-image"
                     >
@@ -168,7 +173,7 @@ const remove = async () => {
                     >
                     <img
                       v-if="object.cover && object.cover.urls.original"
-                      v-lazy="$store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
+                      v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
                       alt=""
                       class="channel-image"
                     >
@@ -193,10 +198,10 @@ const remove = async () => {
                   <template v-if="totalTracks > 0">
                     <div class="ui hidden very small divider" />
                     <span v-if="isSerie">
-                      {{ $t('components.library.AlbumBase.meta.episodes', totalTracks) }}
+                      {{ t('components.library.AlbumBase.meta.episodes', totalTracks) }}
                     </span>
                     <span v-else>
-                      {{ $t('components.library.AlbumBase.meta.tracks', totalTracks) }}
+                      {{ t('components.library.AlbumBase.meta.tracks', totalTracks) }}
                     </span>
                   </template>
                   <div class="ui small hidden divider" />
@@ -238,7 +243,7 @@ const remove = async () => {
             >
               <img
                 v-if="object.cover && object.cover.urls.original"
-                v-lazy="$store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
+                v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
                 alt=""
                 class="channel-image"
               >
@@ -271,10 +276,10 @@ const remove = async () => {
               </template>
               <template v-if="totalTracks > 0">
                 <span v-if="isSerie">
-                  {{ $t('components.library.AlbumBase.meta.episodes', totalTracks) }}
+                  {{ t('components.library.AlbumBase.meta.episodes', totalTracks) }}
                 </span>
                 <span v-else>
-                  {{ $t('components.library.AlbumBase.meta.tracks', totalTracks) }}
+                  {{ t('components.library.AlbumBase.meta.tracks', totalTracks) }}
                 </span>
                 <span class="middle middledot symbol" />
               </template>
@@ -299,7 +304,7 @@ const remove = async () => {
                 :artist-credit="artistCredit"
                 @remove="remove"
               />
-              <div v-if="(object.tags && object.tags.length > 0) || object.description || $store.state.auth.authenticated && object.is_local">
+              <div v-if="(object.tags && object.tags.length > 0) || object.description || store.state.auth.authenticated && object.is_local">
                 <div class="ui small hidden divider" />
                 <div class="ui divider" />
                 <div class="ui small hidden divider" />
@@ -313,11 +318,11 @@ const remove = async () => {
                   :can-update="false"
                 />
                 <router-link
-                  v-else-if="$store.state.auth.authenticated && object.is_local"
+                  v-else-if="store.state.auth.authenticated && object.is_local"
                   :to="{name: 'library.albums.edit', params: {id: object.id }}"
                 >
                   <i class="pencil icon" />
-                  {{ $t('components.library.AlbumBase.link.addDescription') }}
+                  {{ t('components.library.AlbumBase.link.addDescription') }}
                 </router-link>
               </div>
             </div>
@@ -329,18 +334,18 @@ const remove = async () => {
                 :can-update="false"
               />
               <router-link
-                v-else-if="$store.state.auth.authenticated && object.is_local"
+                v-else-if="store.state.auth.authenticated && object.is_local"
                 :to="{name: 'library.albums.edit', params: {id: object.id }}"
               >
                 <i class="pencil icon" />
-                {{ $t('components.library.AlbumBase.link.addDescription') }}
+                {{ t('components.library.AlbumBase.link.addDescription') }}
               </router-link>
             </template>
           </div>
           <div class="nine wide column">
             <router-view
               v-if="object"
-              :key="$route.fullPath"
+              :key="route.fullPath"
               :paginate-by="paginateBy"
               :total-tracks="totalTracks"
               :is-serie="isSerie"

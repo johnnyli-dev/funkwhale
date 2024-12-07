@@ -104,7 +104,7 @@ const labels = computed(() => ({
     <div class="ui inline form">
       <div class="fields">
         <div class="ui field">
-          <label for="invitations-search">{{ $t('components.manage.users.InvitationsTable.label.search') }}</label>
+          <label for="invitations-search">{{ t('components.manage.users.InvitationsTable.label.search') }}</label>
           <input
             id="invitations-search"
             v-model="query"
@@ -114,7 +114,7 @@ const labels = computed(() => ({
           >
         </div>
         <div class="field">
-          <label for="invitations-ordering">{{ $t('components.manage.users.InvitationsTable.ordering.label') }}</label>
+          <label for="invitations-ordering">{{ t('components.manage.users.InvitationsTable.ordering.label') }}</label>
           <select
             id="invitations-ordering"
             v-model="ordering"
@@ -130,20 +130,20 @@ const labels = computed(() => ({
           </select>
         </div>
         <div class="field">
-          <label for="invitations-status">{{ $t('components.manage.users.InvitationsTable.label.status') }}</label>
+          <label for="invitations-status">{{ t('components.manage.users.InvitationsTable.label.status') }}</label>
           <select
             id="invitations-status"
             v-model="isOpen"
             class="ui dropdown"
           >
             <option :value="null">
-              {{ $t('components.manage.users.InvitationsTable.option.all') }}
+              {{ t('components.manage.users.InvitationsTable.option.all') }}
             </option>
             <option :value="true">
-              {{ $t('components.manage.users.InvitationsTable.option.open') }}
+              {{ t('components.manage.users.InvitationsTable.option.open') }}
             </option>
             <option :value="false">
-              {{ $t('components.manage.users.InvitationsTable.option.expired') }}
+              {{ t('components.manage.users.InvitationsTable.option.expired') }}
             </option>
           </select>
         </div>
@@ -166,22 +166,22 @@ const labels = computed(() => ({
       >
         <template #header-cells>
           <th>
-            {{ $t('components.manage.users.InvitationsTable.table.invitation.header.owner') }}
+            {{ t('components.manage.users.InvitationsTable.table.invitation.header.owner') }}
           </th>
           <th>
-            {{ $t('components.manage.users.InvitationsTable.table.invitation.header.user') }}
+            {{ t('components.manage.users.InvitationsTable.table.invitation.header.user') }}
           </th>
           <th>
-            {{ $t('components.manage.users.InvitationsTable.table.invitation.header.status') }}
+            {{ t('components.manage.users.InvitationsTable.table.invitation.header.status') }}
           </th>
           <th>
-            {{ $t('components.manage.users.InvitationsTable.table.invitation.header.creationDate') }}
+            {{ t('components.manage.users.InvitationsTable.table.invitation.header.creationDate') }}
           </th>
           <th>
-            {{ $t('components.manage.users.InvitationsTable.table.invitation.header.expirationDate') }}
+            {{ t('components.manage.users.InvitationsTable.table.invitation.header.expirationDate') }}
           </th>
           <th>
-            {{ $t('components.manage.users.InvitationsTable.table.invitation.header.code') }}
+            {{ t('components.manage.users.InvitationsTable.table.invitation.header.code') }}
           </th>
         </template>
         <template
@@ -201,15 +201,15 @@ const labels = computed(() => ({
             <span
               v-if="scope.obj.users.length > 0"
               class="ui success basic label"
-            >{{ $t('components.manage.users.InvitationsTable.label.used') }}</span>
+            >{{ t('components.manage.users.InvitationsTable.label.used') }}</span>
             <span
               v-else-if="moment().isAfter(scope.obj.expiration_date)"
               class="ui danger basic label"
-            >{{ $t('components.manage.users.InvitationsTable.label.expired') }}</span>
+            >{{ t('components.manage.users.InvitationsTable.label.expired') }}</span>
             <span
               v-else
               class="ui basic label"
-            >{{ $t('components.manage.users.InvitationsTable.label.unused') }}</span>
+            >{{ t('components.manage.users.InvitationsTable.label.unused') }}</span>
           </td>
           <td>
             <human-date :date="scope.obj.creation_date" />
@@ -233,7 +233,7 @@ const labels = computed(() => ({
       />
 
       <span v-if="result && result.results.length > 0">
-        {{ $t('components.manage.users.InvitationsTable.pagination.results', { start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count }, result.results.length) }}
+        {{ t('components.manage.users.InvitationsTable.pagination.results', { start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count }, result.results.length) }}
       </span>
     </div>
   </div>

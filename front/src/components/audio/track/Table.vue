@@ -4,6 +4,8 @@ import type { Track } from '~/types'
 import { useI18n } from 'vue-i18n'
 import { clone, uniqBy } from 'lodash-es'
 import { ref, computed } from 'vue'
+import { useStore } from '~/store'
+
 
 import axios from 'axios'
 
@@ -84,6 +86,8 @@ const allTracks = computed(() => {
 })
 
 const { t } = useI18n()
+const store = useStore()
+
 const labels = computed(() => ({
   title: t('components.audio.track.Table.table.header.title'),
   album: t('components.audio.track.Table.table.header.album'),
@@ -202,7 +206,7 @@ const updatePage = (page: number) => {
             <b>{{ labels.artist }}</b>
           </div>
           <div
-            v-if="$store.state.auth.authenticated"
+            v-if="store.state.auth.authenticated"
             class="meta right floated column"
           />
           <div

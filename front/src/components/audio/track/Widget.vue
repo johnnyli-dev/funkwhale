@@ -4,6 +4,7 @@ import type { Track, Listening } from '~/types'
 import { ref, reactive, watch } from 'vue'
 import { useStore } from '~/store'
 import { clone } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 
@@ -39,6 +40,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const store = useStore()
+const { t } = useI18n()
 
 const objects = reactive([] as Listening[])
 const count = ref(0)
@@ -110,12 +112,12 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         <div class="ui tiny image">
           <img
             v-if="object.track.album && object.track.album.cover"
-            v-lazy="$store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
+            v-lazy="store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
             alt=""
           >
           <img
             v-else-if="object.track.cover"
-            v-lazy="$store.getters['instance/absoluteUrl'](object.track.cover.urls.medium_square_crop)"
+            v-lazy="store.getters['instance/absoluteUrl'](object.track.cover.urls.medium_square_crop)"
             alt=""
           >
           <img
@@ -206,7 +208,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
     >
       <div class="ui icon header">
         <i class="music icon" />
-        {{ $t('components.audio.track.Widget.empty.noResults') }}
+        {{ t('components.audio.track.Widget.empty.noResults') }}
       </div>
       <div
         v-if="isLoading"
@@ -221,7 +223,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage as string)"
       >
-        {{ $t('components.audio.track.Widget.button.more') }}
+        {{ t('components.audio.track.Widget.button.more') }}
       </button>
     </template>
   </div>

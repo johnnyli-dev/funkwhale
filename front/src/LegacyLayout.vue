@@ -4,8 +4,12 @@ import { computed, ref, defineAsyncComponent, nextTick, onMounted } from 'vue'
 
 import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
+
 
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
+
+const { t } = useI18n()
 
 const ChannelUploadModal = defineAsyncComponent(() => import('~/components/channels/UploadModal.vue'))
 const PlaylistModal = defineAsyncComponent(() => import('~/components/playlists/PlaylistModal.vue'))
@@ -85,7 +89,7 @@ const showSetInstanceModal = ref(false)
             <component :is="Component" />
             <template #fallback>
               <!-- TODO (wvffle): Add loader -->
-              {{ $t('App.loading') }}
+              {{ t('App.loading') }}
             </template>
           </Suspense>
         </keep-alive>

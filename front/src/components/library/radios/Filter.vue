@@ -2,6 +2,7 @@
 // TODO (wvffle): SORT IMPORTS LIKE SO EVERYWHERE
 import type { BuilderFilter, FilterConfig } from './Builder.vue'
 import type { Track } from '~/types'
+import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 import $ from 'jquery'
@@ -30,6 +31,8 @@ interface Props {
     config: FilterConfig
   }
 }
+
+const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = defineProps<Props>()
@@ -126,7 +129,7 @@ fetchCandidates()
           for="exclude-filter"
           class="visually-hidden"
         >
-          {{ $t('components.library.radios.Filter.excludeLabel') }}
+          {{ t('components.library.radios.Filter.excludeLabel') }}
         </label>
       </div>
     </td>
@@ -176,14 +179,14 @@ fetchCandidates()
         :class="['ui', { success: checkResult.candidates.count > 10 }, 'label']"
         @click.prevent="showCandidadesModal = !showCandidadesModal"
       >
-        {{ $t('components.library.radios.Filter.matchingTracks', checkResult.candidates.count) }}
+        {{ t('components.library.radios.Filter.matchingTracks', checkResult.candidates.count) }}
       </a>
       <semantic-modal
         v-if="checkResult"
         v-model:show="showCandidadesModal"
       >
         <h4 class="header">
-          {{ $t('components.library.radios.Filter.matchingTracksModalHeader') }}
+          {{ t('components.library.radios.Filter.matchingTracksModalHeader') }}
         </h4>
         <div class="content">
           <div class="description">
@@ -195,7 +198,7 @@ fetchCandidates()
         </div>
         <div class="actions">
           <button class="ui deny button">
-            {{ $t('components.library.radios.Filter.cancelButton') }}
+            {{ t('components.library.radios.Filter.cancelButton') }}
           </button>
         </div>
       </semantic-modal>
@@ -205,7 +208,7 @@ fetchCandidates()
         class="ui danger button"
         @click="emit('delete')"
       >
-        {{ $t('components.library.radios.Filter.removeButton') }}
+        {{ t('components.library.radios.Filter.removeButton') }}
       </button>
     </td>
   </tr>

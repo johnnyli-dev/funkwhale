@@ -42,7 +42,7 @@ const search = () => {
         for="search-query"
         class="hidden"
       >
-        {{ $t('components.common.InlineSearchBar.label.search') }}
+        {{ t('components.common.InlineSearchBar.label.search') }}
       </label>
       <input
         id="search-query"

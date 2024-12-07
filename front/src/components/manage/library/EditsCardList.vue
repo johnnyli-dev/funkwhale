@@ -164,7 +164,7 @@ const getCurrentState = (target?: StateTarget): ReviewState => {
     <div class="ui inline form">
       <div class="fields">
         <div class="ui field">
-          <label for="search-edits">{{ $t('components.manage.library.EditsCardList.label.search') }}</label>
+          <label for="search-edits">{{ t('components.manage.library.EditsCardList.label.search') }}</label>
           <form @submit.prevent="query = search.value">
             <input
               id="search-edits"
@@ -177,7 +177,7 @@ const getCurrentState = (target?: StateTarget): ReviewState => {
           </form>
         </div>
         <div class="field">
-          <label for="edit-status">{{ $t('components.manage.library.EditsCardList.label.status') }}</label>
+          <label for="edit-status">{{ t('components.manage.library.EditsCardList.label.status') }}</label>
           <select
             id="edit-status"
             class="ui dropdown"
@@ -185,21 +185,21 @@ const getCurrentState = (target?: StateTarget): ReviewState => {
             @change="addSearchToken('is_approved', ($event.target as HTMLSelectElement).value)"
           >
             <option value="">
-              {{ $t('components.manage.library.EditsCardList.option.all') }}
+              {{ t('components.manage.library.EditsCardList.option.all') }}
             </option>
             <option value="null">
-              {{ $t('components.manage.library.EditsCardList.option.pending') }}
+              {{ t('components.manage.library.EditsCardList.option.pending') }}
             </option>
             <option value="yes">
-              {{ $t('components.manage.library.EditsCardList.option.approved') }}
+              {{ t('components.manage.library.EditsCardList.option.approved') }}
             </option>
             <option value="no">
-              {{ $t('components.manage.library.EditsCardList.option.rejected') }}
+              {{ t('components.manage.library.EditsCardList.option.rejected') }}
             </option>
           </select>
         </div>
         <div class="field">
-          <label for="edit-ordering">{{ $t('components.manage.library.EditsCardList.ordering.label') }}</label>
+          <label for="edit-ordering">{{ t('components.manage.library.EditsCardList.ordering.label') }}</label>
           <select
             id="edit-ordering"
             v-model="ordering"
@@ -215,17 +215,17 @@ const getCurrentState = (target?: StateTarget): ReviewState => {
           </select>
         </div>
         <div class="field">
-          <label for="edit-ordering-direction">{{ $t('components.manage.library.EditsCardList.ordering.direction.label') }}</label>
+          <label for="edit-ordering-direction">{{ t('components.manage.library.EditsCardList.ordering.direction.label') }}</label>
           <select
             id="edit-ordering-direction"
             v-model="orderingDirection"
             class="ui dropdown"
           >
             <option value="+">
-              {{ $t('components.manage.library.EditsCardList.ordering.direction.ascending') }}
+              {{ t('components.manage.library.EditsCardList.ordering.direction.ascending') }}
             </option>
             <option value="-">
-              {{ $t('components.manage.library.EditsCardList.ordering.direction.descending') }}
+              {{ t('components.manage.library.EditsCardList.ordering.direction.descending') }}
             </option>
           </select>
         </div>
@@ -265,7 +265,7 @@ const getCurrentState = (target?: StateTarget): ReviewState => {
       />
 
       <span v-if="result && result.results.length > 0">
-        {{ $t('components.manage.library.EditsCardList.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
+        {{ t('components.manage.library.EditsCardList.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
       </span>
     </div>
   </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { truncate } from '~/utils/filters'
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 interface Props {
   tags: string[]
@@ -19,6 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
   detailRoute: 'library.tags.detail'
 })
 
+const { t } = useI18n()
 const honorLimit = ref(true)
 
 const tags = computed(() => {
@@ -47,7 +49,7 @@ const tags = computed(() => {
       class="ui circular inverted accent label"
       @click.prevent="honorLimit = false"
     >
-      {{ $t('components.tags.List.button.more', props.tags.length - tags.length) }}
+      {{ t('components.tags.List.button.more', props.tags.length - tags.length) }}
     </div>
   </div>
 </template>

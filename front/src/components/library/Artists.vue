@@ -123,7 +123,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     <section class="ui vertical stripe segment">
     /front/src/components/library/Artists.vue
       <h2 class="ui header">
-        {{ $t('components.library.Artists.header.browse') }}
+        {{ t('components.library.Artists.header.browse') }}
       </h2>
       <form
         :class="['ui', {'loading': isLoading}, 'form']"
@@ -132,7 +132,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         <div class="fields">
           <div class="field">
             <label for="artist-search">
-              {{ $t('components.library.Artists.label.search') }}
+              {{ t('components.library.Artists.label.search') }}
             </label>
             <div class="ui action input">
               <input
@@ -152,11 +152,11 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
             </div>
           </div>
           <div class="field">
-            <label for="tags-search">{{ $t('components.library.Artists.label.tags') }}</label>
+            <label for="tags-search">{{ t('components.library.Artists.label.tags') }}</label>
             <tags-selector v-model="tags" />
           </div>
           <div class="field">
-            <label for="artist-ordering">{{ $t('components.library.Artists.ordering.label') }}</label>
+            <label for="artist-ordering">{{ t('components.library.Artists.ordering.label') }}</label>
             <select
               id="artist-ordering"
               v-model="ordering"
@@ -172,22 +172,22 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
             </select>
           </div>
           <div class="field">
-            <label for="artist-ordering-direction">{{ $t('components.library.Artists.ordering.direction.label') }}</label>
+            <label for="artist-ordering-direction">{{ t('components.library.Artists.ordering.direction.label') }}</label>
             <select
               id="artist-ordering-direction"
               v-model="orderingDirection"
               class="ui dropdown"
             >
               <option value="+">
-                {{ $t('components.library.Artists.ordering.direction.ascending') }}
+                {{ t('components.library.Artists.ordering.direction.ascending') }}
               </option>
               <option value="-">
-                {{ $t('components.library.Artists.ordering.direction.descending') }}
+                {{ t('components.library.Artists.ordering.direction.descending') }}
               </option>
             </select>
           </div>
           <div class="field">
-            <label for="artist-results">{{ $t('components.library.Artists.pagination.results') }}</label>
+            <label for="artist-results">{{ t('components.library.Artists.pagination.results') }}</label>
             <select
               id="artist-results"
               v-model="paginateBy"
@@ -203,7 +203,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
             </select>
           </div>
           <div class="field">
-            <span id="excludeHeader">{{ $t('components.library.Artists.label.excludeCompilation') }}</span>
+            <span id="excludeHeader">{{ t('components.library.Artists.label.excludeCompilation') }}</span>
             <div
               id="excludeCompilation"
               class="ui toggle checkbox"
@@ -218,7 +218,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
               <label
                 for="exclude-compilation"
                 class="visually-hidden"
-              >{{ $t('components.library.Artists.label.excludeCompilation') }}</label>
+              >{{ t('components.library.Artists.label.excludeCompilation') }}</label>
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       >
         <div class="ui icon header">
           <i class="compact disc icon" />
-          {{ $t('components.library.Artists.empty.noResults') }}
+          {{ t('components.library.Artists.empty.noResults') }}
         </div>
         <router-link
           v-if="$store.state.auth.authenticated"
@@ -255,7 +255,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           class="ui success button labeled icon"
         >
           <i class="upload icon" />
-          {{ $t('components.library.Artists.button.upload') }}
+          {{ t('components.library.Artists.button.upload') }}
         </router-link>
       </div>
       <div class="ui center aligned basic segment">

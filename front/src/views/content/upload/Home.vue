@@ -21,6 +21,8 @@ import Upload from '~/ui/pages/upload.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
+const { t } = useI18n()
+
 const router = useRouter()
 
 const libraries = ref([] as Library[])
@@ -116,7 +118,7 @@ const openModal = (object_: Library | Channel) => {
     <div class="ui text container">
       <h1>{{ labels.title }}</h1>
       <p>
-        <strong>{{ $t('views.content.Home.help.uploadQuota', { quota: defaultQuota }) }}</strong>
+        <strong>{{ t('views.content.Home.help.uploadQuota', { quota: defaultQuota }) }}</strong>
       </p>
       <hr/>
       <h3>Choose a library:</h3>

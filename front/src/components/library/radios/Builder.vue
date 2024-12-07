@@ -199,10 +199,10 @@ onMounted(() => {
     <div>
       <section>
         <h2 class="ui header">
-          {{ $t('components.library.radios.Builder.header.builder') }}
+          {{ t('components.library.radios.Builder.header.builder') }}
         </h2>
         <p>
-          {{ $t('components.library.radios.Builder.description.builder') }}
+          {{ t('components.library.radios.Builder.description.builder') }}
         </p>
         <div class="ui form">
           <div
@@ -211,16 +211,16 @@ onMounted(() => {
           >
             <h4 class="header">
               <template v-if="radioName">
-                {{ $t('components.library.radios.Builder.header.updated') }}
+                {{ t('components.library.radios.Builder.header.updated') }}
               </template>
               <template v-else>
-                {{ $t('components.library.radios.Builder.header.created') }}
+                {{ t('components.library.radios.Builder.header.created') }}
               </template>
             </h4>
           </div>
           <div class="">
             <div class="field">
-              <label for="name">{{ $t('components.library.radios.Builder.label.name') }}</label>
+              <label for="name">{{ t('components.library.radios.Builder.label.name') }}</label>
               <input
                 id="name"
                 v-model="radioName"
@@ -230,7 +230,7 @@ onMounted(() => {
               >
             </div>
             <div class="field">
-              <label for="description">{{ $t('components.library.radios.Builder.label.description') }}</label>
+              <label for="description">{{ t('components.library.radios.Builder.label.description') }}</label>
               <textarea
                 id="description"
                 v-model="radioDesc"
@@ -245,7 +245,7 @@ onMounted(() => {
                 v-model="isPublic"
                 type="checkbox"
               >
-              <label for="public">{{ $t('components.library.radios.Builder.label.public') }}</label>
+              <label for="public">{{ t('components.library.radios.Builder.label.public') }}</label>
             </div>
             <div class="ui hidden divider" />
             <button
@@ -253,7 +253,7 @@ onMounted(() => {
               :class="['ui', 'success', {loading: isLoading}, 'button']"
               @click="save"
             >
-              {{ $t('components.library.radios.Builder.button.save') }}
+              {{ t('components.library.radios.Builder.button.save') }}
             </button>
             <radio-button
               v-if="id"
@@ -267,14 +267,14 @@ onMounted(() => {
             <label
               id="radioFilterLabel"
               for="radio-filters"
-            >{{ $t('components.library.radios.Builder.label.filter') }}</label>
+            >{{ t('components.library.radios.Builder.label.filter') }}</label>
             <select
               id="radio-filters"
               v-model="currentFilterType"
               class="ui dropdown"
             >
               <option value="">
-                {{ $t('components.library.radios.Builder.option.filter') }}
+                {{ t('components.library.radios.Builder.option.filter') }}
               </option>
               <option
                 v-for="f in availableFilters"
@@ -290,7 +290,7 @@ onMounted(() => {
               class="ui button"
               @click="add"
             >
-              {{ $t('components.library.radios.Builder.button.filter') }}
+              {{ t('components.library.radios.Builder.button.filter') }}
             </button>
           </div>
           <p v-if="currentFilter">
@@ -301,19 +301,19 @@ onMounted(() => {
           <thead>
             <tr>
               <th class="two wide">
-                {{ $t('components.library.radios.Builder.table.filter.header.name') }}
+                {{ t('components.library.radios.Builder.table.filter.header.name') }}
               </th>
               <th class="one wide">
-                {{ $t('components.library.radios.Builder.table.filter.header.exclude') }}
+                {{ t('components.library.radios.Builder.table.filter.header.exclude') }}
               </th>
               <th class="six wide">
-                {{ $t('components.library.radios.Builder.table.filter.header.config') }}
+                {{ t('components.library.radios.Builder.table.filter.header.config') }}
               </th>
               <th class="five wide">
-                {{ $t('components.library.radios.Builder.table.filter.header.candidates') }}
+                {{ t('components.library.radios.Builder.table.filter.header.candidates') }}
               </th>
               <th class="two wide">
-                {{ $t('components.library.radios.Builder.table.filter.header.actions') }}
+                {{ t('components.library.radios.Builder.table.filter.header.actions') }}
               </th>
             </tr>
           </thead>
@@ -328,7 +328,7 @@ onMounted(() => {
         </table>
         <template v-if="checkResult && checkResult.candidates && checkResult.candidates.count">
           <h3 class="ui header">
-            {{ $t('components.library.radios.Builder.header.matches', checkResult.candidates.count) }}
+            {{ t('components.library.radios.Builder.header.matches', checkResult.candidates.count) }}
           </h3>
           <track-table
             v-if="checkResult.candidates.sample"

@@ -174,7 +174,7 @@ watch(() => props.initialId, () => {
       @click.prevent="type = 'rss'"
     >
       <i class="feed icon" />
-      {{ $t('components.RemoteSearchForm.button.rss') }}
+      {{ t('components.RemoteSearchForm.button.rss') }}
     </button>
     <div class="or" />
     <button
@@ -182,7 +182,7 @@ watch(() => props.initialId, () => {
       @click.prevent="type = 'artists'"
     >
       <i class="globe icon" />
-      {{ $t('components.RemoteSearchForm.button.fediverse') }}
+      {{ t('components.RemoteSearchForm.button.fediverse') }}
     </button>
   </div>
   <div v-else>
@@ -197,7 +197,7 @@ watch(() => props.initialId, () => {
         class="ui negative message"
       >
         <h3 class="header">
-          {{ $t('components.RemoteSearchForm.header.fetchFailed') }}
+          {{ t('components.RemoteSearchForm.header.fetchFailed') }}
         </h3>
         <ul class="list">
           <li
@@ -213,10 +213,10 @@ watch(() => props.initialId, () => {
           {{ labels.fieldLabel }}
         </label>
         <p v-if="type === 'rss'">
-          {{ $t('components.RemoteSearchForm.description.rss') }}
+          {{ t('components.RemoteSearchForm.description.rss') }}
         </p>
         <p v-else-if="type === 'artists'">
-          {{ $t('components.RemoteSearchForm.description.fediverse') }}
+          {{ t('components.RemoteSearchForm.description.fediverse') }}
         </p>
         <input
           id="object-id"
@@ -233,7 +233,7 @@ watch(() => props.initialId, () => {
         :class="['ui', 'primary', {loading: isLoading}, 'button']"
         :disabled="isLoading || !id || id.length === 0"
       >
-        {{ $t('components.RemoteSearchForm.button.search') }}
+        {{ t('components.RemoteSearchForm.button.search') }}
       </button>
     </form>
     <div
@@ -242,7 +242,7 @@ watch(() => props.initialId, () => {
       class="ui warning message"
     >
       <p>
-        {{ $t('components.RemoteSearchForm.warning.unsupported') }}
+        {{ t('components.RemoteSearchForm.warning.unsupported') }}
       </p>
     </div>
   </div>

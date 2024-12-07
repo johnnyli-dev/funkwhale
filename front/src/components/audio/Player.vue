@@ -6,6 +6,7 @@ import { useMouse, useWindowSize } from '@vueuse/core'
 import { computed, ref } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 import time from '~/utils/time'
@@ -43,6 +44,7 @@ const {
 } = useQueue()
 
 const store = useStore()
+const router = useRouter()
 const { t } = useI18n()
 
 const toggleMobilePlayer = () => {
@@ -156,12 +158,12 @@ const hideArtist = () => {
         <div class="controls track-controls queue-not-focused desktop-and-up">
           <div
             class="ui tiny image"
-            @click.stop.prevent="$router.push({name: 'library.tracks.detail', params: {id: currentTrack.id }})"
+            @click.stop.prevent="router.push({name: 'library.tracks.detail', params: {id: currentTrack.id }})"
           >
             <img
               ref="cover"
               alt=""
-              :src="$store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
+              :src="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
             >
           </div>
           <div
@@ -188,7 +190,7 @@ const hideArtist = () => {
                     :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
                     @click.stop.prevent=""
                   >
-                    {{ ac.credit ?? $t('components.audio.Player.meta.unknownArtist') }}
+                    {{ ac.credit ?? t('components.audio.Player.meta.unknownArtist') }}
                   </router-link>
                   <span>{{ ac.joinphrase }}</span>
                 </template>
@@ -200,7 +202,7 @@ const hideArtist = () => {
                   :to="{name: 'library.albums.detail', params: {id: currentTrack.albumId }}"
                   @click.stop.prevent=""
                 >
-                  {{ currentTrack.albumTitle ?? $t('components.audio.Player.meta.unknownAlbum') }}
+                  {{ currentTrack.albumTitle ?? t('components.audio.Player.meta.unknownAlbum') }}
                 </router-link>
               </template>
             </div>
@@ -211,7 +213,7 @@ const hideArtist = () => {
             <img
               ref="cover"
               alt=""
-              :src="$store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
+              :src="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
             >
           </div>
           <div class="middle aligned content ellipsis">
@@ -223,18 +225,18 @@ const hideArtist = () => {
                 v-for="ac in currentTrack.artistCredit"
                 :key="ac.artist.id"
               >
-                {{ ac.credit ?? $t('components.audio.Player.meta.unknownArtist') }}
+                {{ ac.credit ?? t('components.audio.Player.meta.unknownArtist') }}
                 <span>{{ ac.joinphrase }}</span>
               </div>
               <template v-if="currentTrack.albumId !== -1">
                 <span class="middle slash symbol" />
-                {{ currentTrack.albumTitle ?? $t('components.audio.Player.meta.unknownAlbum') }}
+                {{ currentTrack.albumTitle ?? t('components.audio.Player.meta.unknownAlbum') }}
               </template>
             </div>
           </div>
         </div>
         <div
-          v-if="$store.state.auth.authenticated"
+          v-if="store.state.auth.authenticated"
           class="controls desktop-and-up fluid align-right"
         >
           <track-favorite-icon
@@ -340,7 +342,7 @@ const hideArtist = () => {
               </button>
 
               <button
-                v-if="$store.state.ui.queueFocused"
+                v-if="store.state.ui.queueFocused"
                 class="circular control button close-control desktop-and-up"
                 @click.stop="toggleMobilePlayer"
               >
@@ -354,14 +356,14 @@ const hideArtist = () => {
                 <i class="large up angle icon" />
               </button>
               <button
-                v-if="$store.state.ui.queueFocused === 'player'"
+                v-if="store.state.ui.queueFocused === 'player'"
                 class="circular control button close-control desktop-and-below"
                 @click.stop="switchTab"
               >
                 <i class="large up angle icon" />
               </button>
               <button
-                v-if="$store.state.ui.queueFocused === 'queue'"
+                v-if="store.state.ui.queueFocused === 'queue'"
                 class="circular control button desktop-and-below"
                 @click.stop="switchTab"
               >
@@ -370,7 +372,7 @@ const hideArtist = () => {
             </div>
             <button
               class="circular control button close-control desktop-and-below"
-              @click.stop="$store.commit('ui/queueFocused', null)"
+              @click.stop="store.commit('ui/queueFocused', null)"
             >
               <i class="x icon" />
             </button>

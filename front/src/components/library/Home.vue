@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { ref, computed } from 'vue'
 import { useStore } from '~/store'
+import { useRoute } from 'vue-router'
 
 import axios from 'axios'
 
@@ -22,6 +23,7 @@ withDefaults(defineProps<Props>(), {
 })
 
 const store = useStore()
+const route = useRoute()
 const qualityFilters = computed(() => store.getters['instance/qualityFilters'])
 
 const artists = ref([])
@@ -59,7 +61,7 @@ fetchData()
 
 <template>
   <main
-    :key="$route?.name ?? undefined"
+    :key="route?.name ?? undefined"
     v-title="labels.title"
   >
     <section class="ui vertical stripe segment">
@@ -71,7 +73,7 @@ fetchData()
             :websocket-handlers="['Listen']"
           >
             <template #title>
-              {{ $t('components.library.Home.header.recentlyListened') }}
+              {{ t('components.library.Home.header.recentlyListened') }}
             </template>
           </track-widget>
         </div>
@@ -81,7 +83,7 @@ fetchData()
             :filters="{scope: scope, ordering: '-creation_date'}"
           >
             <template #title>
-              {{ $t('components.library.Home.header.recentlyFavorited') }}
+              {{ t('components.library.Home.header.recentlyFavorited') }}
             </template>
           </track-widget>
         </div>
@@ -92,7 +94,7 @@ fetchData()
             :filters="{scope: scope, playable: true, ordering: '-modification_date'}"
           >
             <template #title>
-              {{ $t('components.library.Home.header.playlists') }}
+              {{ t('components.library.Home.header.playlists') }}
             </template>
           </playlist-widget>
         </div>
@@ -102,14 +104,14 @@ fetchData()
         <div class="column">
           <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
             <template #title>
-              {{ $t('components.library.Home.header.recentlyAdded') }}
+              {{ t('components.library.Home.header.recentlyAdded') }}
             </template>
           </album-widget>
         </div>
       </div>
       <template v-if="scope === 'all'">
         <h3 class="ui header">
-          {{ $t('components.library.Home.header.newChannels') }}
+          {{ t('components.library.Home.header.newChannels') }}
         </h3>
         <channels-widget
           :show-modification-date="true"
