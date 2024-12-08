@@ -123,7 +123,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           <radio-card
             v-if="isAuthenticated"
             :type="'actor-content'"
-            :object-id="$store.state.auth.fullUsername"
+            :object-id="store.state.auth.fullUsername"
           />
           <radio-card
             v-if="isAuthenticated && hasFavorites"
@@ -139,11 +139,11 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           />
           <radio-card :type="'recently-added'" />
           <radio-card
-            v-if="$store.state.auth.authenticated && scope === 'all'"
+            v-if="store.state.auth.authenticated && scope === 'all'"
             :type="'less-listened'"
           />
           <radio-card
-            v-if="$store.state.auth.authenticated && scope === 'me'"
+            v-if="store.state.auth.authenticated && scope === 'me'"
             :type="'less-listened_library'"
           />
         </div>
@@ -244,7 +244,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           {{ t('components.library.Radios.empty.noResults') }}
         </div>
         <router-link
-          v-if="$store.state.auth.authenticated"
+          v-if="store.state.auth.authenticated"
           :to="{name: 'library.radios.build'}"
           class="ui success button labeled icon"
         >

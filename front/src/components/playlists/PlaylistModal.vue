@@ -82,7 +82,7 @@ store.dispatch('playlists/fetchOwn')
 
 <template>
   <semantic-modal
-    v-model:show="$store.state.playlists.showModal"
+    v-model:show="store.state.playlists.showModal"
   >
     <h4 class="header">
       <template v-if="track">
@@ -197,7 +197,7 @@ store.dispatch('playlists/fetchOwn')
               <td>
                 <router-link
                   :to="{name: 'library.playlists.detail', params: {id: playlist.id }}"
-                  @click="$store.state.playlists.showModal = false"
+                  @click="store.state.playlists.showModal = false"
                 >
                   {{ playlist.name }}
                 </router-link>

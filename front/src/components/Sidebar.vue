@@ -138,7 +138,7 @@ onMounted(() => {
       <nav class="top ui compact right aligned inverted text menu">
         <div class="right menu">
           <div
-            v-if="$store.state.auth.availablePermissions['settings'] || $store.state.auth.availablePermissions['moderation']"
+            v-if="store.state.auth.availablePermissions['settings'] || store.state.auth.availablePermissions['moderation']"
             class="item"
             :title="labels.administration"
           >
@@ -156,42 +156,42 @@ onMounted(() => {
                 </h3>
                 <div class="divider" />
                 <router-link
-                  v-if="$store.state.auth.availablePermissions['library']"
+                  v-if="store.state.auth.availablePermissions['library']"
                   class="item"
                   :to="{name: 'manage.library.edits', query: {q: 'is_approved:null'}}"
                 >
                   <div
-                    v-if="$store.state.ui.notifications.pendingReviewEdits > 0"
+                    v-if="store.state.ui.notifications.pendingReviewEdits > 0"
                     :title="labels.pendingReviewEdits"
                     :class="['ui', 'circular', 'mini', 'right floated', 'accent', 'label']"
                   >
-                    {{ $store.state.ui.notifications.pendingReviewEdits }}
+                    {{ store.state.ui.notifications.pendingReviewEdits }}
                   </div>
                   {{ t('components.Sidebar.link.library') }}
                 </router-link>
                 <router-link
-                  v-if="$store.state.auth.availablePermissions['moderation']"
+                  v-if="store.state.auth.availablePermissions['moderation']"
                   class="item"
                   :to="{name: 'manage.moderation.reports.list', query: {q: 'resolved:no'}}"
                 >
                   <div
-                    v-if="$store.state.ui.notifications.pendingReviewReports + $store.state.ui.notifications.pendingReviewRequests > 0"
+                    v-if="store.state.ui.notifications.pendingReviewReports + store.state.ui.notifications.pendingReviewRequests > 0"
                     :title="labels.pendingReviewReports"
                     :class="['ui', 'circular', 'mini', 'right floated', 'accent', 'label']"
                   >
-                    {{ $store.state.ui.notifications.pendingReviewReports + $store.state.ui.notifications.pendingReviewRequests }}
+                    {{ store.state.ui.notifications.pendingReviewReports + store.state.ui.notifications.pendingReviewRequests }}
                   </div>
                   {{ t('components.Sidebar.link.moderation') }}
                 </router-link>
                 <router-link
-                  v-if="$store.state.auth.availablePermissions['settings']"
+                  v-if="store.state.auth.availablePermissions['settings']"
                   class="item"
                   :to="{name: 'manage.users.users.list'}"
                 >
                   {{ t('components.Sidebar.link.users') }}
                 </router-link>
                 <router-link
-                  v-if="$store.state.auth.availablePermissions['settings']"
+                  v-if="store.state.auth.availablePermissions['settings']"
                   class="item"
                   :to="{path: '/manage/settings'}"
                 >
@@ -202,7 +202,7 @@ onMounted(() => {
           </div>
         </div>
         <router-link
-          v-if="$store.state.auth.authenticated"
+          v-if="store.state.auth.authenticated"
           class="item"
           :to="{name: 'content.index'}"
         >
@@ -213,24 +213,24 @@ onMounted(() => {
           <div class="item">
             <div class="ui user-dropdown dropdown">
               <img
-                v-if="$store.state.auth.authenticated && $store.state.auth.profile?.avatar && $store.state.auth.profile?.avatar.urls.medium_square_crop"
+                v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar && store.state.auth.profile?.avatar.urls.medium_square_crop"
                 class="ui avatar image"
                 alt=""
-                :src="$store.getters['instance/absoluteUrl']($store.state.auth.profile?.avatar.urls.medium_square_crop)"
+                :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.medium_square_crop)"
               >
               <actor-avatar
-                v-else-if="$store.state.auth.authenticated"
-                :actor="{preferred_username: $store.state.auth.username, full_username: $store.state.auth.username,}"
+                v-else-if="store.state.auth.authenticated"
+                :actor="{preferred_username: store.state.auth.username, full_username: store.state.auth.username,}"
               />
               <i
                 v-else
                 class="cog icon"
               />
               <div
-                v-if="$store.state.ui.notifications.inbox + additionalNotifications > 0"
+                v-if="store.state.ui.notifications.inbox + additionalNotifications > 0"
                 :class="['ui', 'accent', 'mini', 'bottom floating', 'circular', 'label']"
               >
-                {{ $store.state.ui.notifications.inbox + additionalNotifications }}
+                {{ store.state.ui.notifications.inbox + additionalNotifications }}
               </div>
               <user-menu
                 v-bind="$attrs"
@@ -246,24 +246,24 @@ onMounted(() => {
             @click.prevent.exact="showUserModal = !showUserModal"
           >
             <img
-              v-if="$store.state.auth.authenticated && $store.state.auth.profile?.avatar?.urls.medium_square_crop"
+              v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"
               class="ui avatar image"
               alt=""
-              :src="$store.getters['instance/absoluteUrl']($store.state.auth.profile?.avatar.urls.medium_square_crop)"
+              :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.medium_square_crop)"
             >
             <actor-avatar
-              v-else-if="$store.state.auth.authenticated"
-              :actor="{preferred_username: $store.state.auth.username, full_username: $store.state.auth.username,}"
+              v-else-if="store.state.auth.authenticated"
+              :actor="{preferred_username: store.state.auth.username, full_username: store.state.auth.username,}"
             />
             <i
               v-else
               class="cog icon"
             />
             <div
-              v-if="$store.state.ui.notifications.inbox + additionalNotifications > 0"
+              v-if="store.state.ui.notifications.inbox + additionalNotifications > 0"
               :class="['ui', 'accent', 'mini', 'bottom floating', 'circular', 'label']"
             >
-              {{ $store.state.ui.notifications.inbox + additionalNotifications }}
+              {{ store.state.ui.notifications.inbox + additionalNotifications }}
             </div>
           </a>
         </template>
@@ -348,7 +348,7 @@ onMounted(() => {
       <search-bar @search="isCollapsed = false" />
     </div>
     <div
-      v-if="!$store.state.auth.authenticated"
+      v-if="!store.state.auth.authenticated"
       class="ui basic signup segment"
     >
       <router-link
@@ -454,7 +454,7 @@ onMounted(() => {
             </div>
           </div>
           <div
-            v-if="$store.state.auth.authenticated"
+            v-if="store.state.auth.authenticated"
             :class="[{ collapsed: expanded !== 'myLibrary' }, 'collapsible item']"
           >
             <h3
@@ -516,7 +516,7 @@ onMounted(() => {
             </div>
           </div>
           <router-link
-            v-if="$store.state.auth.authenticated"
+            v-if="store.state.auth.authenticated"
             class="header item"
             :to="{name: 'subscriptions'}"
           >

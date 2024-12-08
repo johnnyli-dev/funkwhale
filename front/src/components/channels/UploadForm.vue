@@ -604,7 +604,7 @@ defineExpose({
           <div class="content">
             <p>
               <i class="info icon" />
-              {{ t('components.channels.UploadForm.description.extensions', {extensions: $store.state.ui.supportedExtensions.join(', ')}) }}
+              {{ t('components.channels.UploadForm.description.extensions', {extensions: store.state.ui.supportedExtensions.join(', ')}) }}
             </p>
           </div>
         </div>

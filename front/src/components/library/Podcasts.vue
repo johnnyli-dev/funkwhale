@@ -231,7 +231,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           {{ t('components.library.Podcasts.empty.noResults') }}
         </div>
         <router-link
-          v-if="$store.state.auth.authenticated"
+          v-if="store.state.auth.authenticated"
           :to="{name: 'content.index'}"
           class="ui success button labeled icon"
         >
@@ -239,7 +239,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           {{ t('components.library.Podcasts.button.channel') }}
         </router-link>
         <h1
-          v-if="$store.state.auth.authenticated"
+          v-if="store.state.auth.authenticated"
           class="ui with-actions header"
         >
           <div class="actions">

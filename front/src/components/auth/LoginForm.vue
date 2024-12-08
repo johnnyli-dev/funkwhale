@@ -91,7 +91,7 @@ const submit = async () => {
       </h4>
       <ul class="list">
         <li
-          v-if="errors[0] == 'invalid_credentials' && $store.state.instance.settings.moderation.signup_approval_enabled.value"
+          v-if="errors[0] == 'invalid_credentials' && store.state.instance.settings.moderation.signup_approval_enabled.value"
         >
           {{ t('components.auth.LoginForm.help.approvalRequired') }}
         </li>
@@ -103,7 +103,7 @@ const submit = async () => {
         </li>
       </ul>
     </div>
-    <template v-if="domain === $store.getters['instance/domain']">
+    <template v-if="domain === store.getters['instance/domain']">
       <div class="field">
         <label for="username-field">
           {{ t('components.auth.LoginForm.label.username') }}
@@ -145,7 +145,7 @@ const submit = async () => {
     </template>
     <template v-else>
       <p>
-        {{ t('components.auth.LoginForm.message.redirect', { domain: $store.getters['instance/domain'] }) }}
+        {{ t('components.auth.LoginForm.message.redirect', { domain: store.getters['instance/domain'] }) }}
       </p>
     </template>
     <button

@@ -105,7 +105,7 @@ const updateUploads = (count: number) => {
             <i class="ellipsis vertical icon" />
             <div class="menu">
               <a
-                v-if="object.actor.domain != $store.getters['instance/domain']"
+                v-if="object.actor.domain != store.getters['instance/domain']"
                 :href="object.fid"
                 target="_blank"
                 class="basic item"
@@ -125,7 +125,7 @@ const updateUploads = (count: number) => {
 
               <div class="divider" />
               <router-link
-                v-if="$store.state.auth.availablePermissions['moderation']"
+                v-if="store.state.auth.availablePermissions['moderation']"
                 class="basic item"
                 :to="{name: 'manage.library.libraries.detail', params: {id: object.uuid}}"
               >
@@ -200,13 +200,13 @@ const updateUploads = (count: number) => {
               class="ui small buttons"
             >
               <library-follow-button
-                v-if="$store.state.auth.authenticated"
+                v-if="store.state.auth.authenticated"
                 :library="object"
               />
             </div>
           </div>
 
-          <template v-if="$store.getters['ui/layoutVersion'] === 'large'">
+          <template v-if="store.getters['ui/layoutVersion'] === 'large'">
             <rendered-description
               :content="object.description ? {html: object.description} : null"
               :update-url="`channels/${object.uuid}/`"

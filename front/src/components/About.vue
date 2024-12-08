@@ -80,7 +80,7 @@ const headerStyle = computed(() => {
           <div class="ui two stackable cards">
             <div class="ui card">
               <div
-                v-if="!$store.state.auth.authenticated"
+                v-if="!store.state.auth.authenticated"
                 class="signup-form content"
               >
                 <h3 class="header">
@@ -124,7 +124,7 @@ const headerStyle = computed(() => {
                       {{ t('components.About.message.loggedIn') }}
                     </div>
                     <p>
-                      {{ t('components.About.message.greeting', {username: $store.state.auth.username}) }}
+                      {{ t('components.About.message.greeting', {username: store.state.auth.username}) }}
                     </p>
                   </div>
                 </h3>
@@ -162,14 +162,14 @@ const headerStyle = computed(() => {
                     <div class="two column row">
                       <div class="column">
                         <span class="statistics-figure ui text">
-                          <span class="ui big text"><strong>{{ stats.users.toLocaleString($store.state.ui.momentLocale) }}</strong></span>
+                          <span class="ui big text"><strong>{{ stats.users.toLocaleString(store.state.ui.momentLocale) }}</strong></span>
                           <br>
                           {{ t('components.About.stat.activeUsers', stats.users) }}
                         </span>
                       </div>
                       <div class="column">
                         <span class="statistics-figure ui text">
-                          <span class="ui big text"><strong>{{ stats.hours.toLocaleString($store.state.ui.momentLocale) }}</strong></span>
+                          <span class="ui big text"><strong>{{ stats.hours.toLocaleString(store.state.ui.momentLocale) }}</strong></span>
                           <br>
                           {{ t('components.About.stat.hoursOfMusic', stats.hours) }}
                         </span>

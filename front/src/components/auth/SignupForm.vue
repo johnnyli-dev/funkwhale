@@ -108,7 +108,7 @@ fetchInstanceSettings()
     @submit.prevent="submit()"
   >
     <p
-      v-if="!$store.state.instance.settings.users.registration_enabled.value"
+      v-if="!store.state.instance.settings.users.registration_enabled.value"
       class="ui message"
     >
       {{ t('components.auth.SignupForm.message.registrationClosed') }}
@@ -177,7 +177,7 @@ fetchInstanceSettings()
       />
     </div>
     <div
-      v-if="!$store.state.instance.settings.users.registration_enabled.value"
+      v-if="!store.state.instance.settings.users.registration_enabled.value"
       class="required field"
     >
       <label for="invitation-code">{{ t('components.auth.SignupForm.label.invitation') }}</label>

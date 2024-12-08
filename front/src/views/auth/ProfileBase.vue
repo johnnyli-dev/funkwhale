@@ -94,7 +94,7 @@ watch(props, fetchData, { immediate: true })
             <i class="ellipsis vertical icon" />
             <div class="menu">
               <a
-                v-if="object.domain != $store.getters['instance/domain']"
+                v-if="object.domain != store.getters['instance/domain']"
                 :href="object.fid"
                 target="_blank"
                 class="basic item"
@@ -114,7 +114,7 @@ watch(props, fetchData, { immediate: true })
 
               <div class="divider" />
               <router-link
-                v-if="$store.state.auth.availablePermissions['moderation']"
+                v-if="store.state.auth.availablePermissions['moderation']"
                 class="basic item"
                 :to="{name: 'manage.moderation.accounts.detail', params: {id: object.full_username}}"
               >
@@ -130,7 +130,7 @@ watch(props, fetchData, { immediate: true })
             />
             <img
               v-else
-              v-lazy="$store.getters['instance/absoluteUrl'](object.icon.urls.medium_square_crop)"
+              v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.medium_square_crop)"
               alt=""
               class="ui big circular image"
             >
@@ -145,7 +145,7 @@ watch(props, fetchData, { immediate: true })
                 {{ object.full_username }}
               </div>
             </div>
-            <template v-if="object.full_username === $store.state.auth.fullUsername">
+            <template v-if="object.full_username === store.state.auth.fullUsername">
               <div class="ui very small hidden divider" />
               <div class="ui basic success label">
                 {{ t('views.auth.ProfileBase.label.self') }}
@@ -153,12 +153,12 @@ watch(props, fetchData, { immediate: true })
             </template>
           </h1>
           <div class="ui small hidden divider" />
-          <div v-if="$store.getters['ui/layoutVersion'] === 'large'">
+          <div v-if="store.getters['ui/layoutVersion'] === 'large'">
             <rendered-description
               :content="object.summary"
               :field-name="'summary'"
-              :update-url="`users/${$store.state.auth.username}/`"
-              :can-update="$store.state.auth.authenticated && object.full_username === $store.state.auth.fullUsername"
+              :update-url="`users/${store.state.auth.username}/`"
+              :can-update="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
               @updated="emit('updated', $event)"
             />
           </div>

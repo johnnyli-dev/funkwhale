@@ -171,7 +171,7 @@ watchEffect(async () => {
             :label="true"
           />
           <div
-            v-if="!$store.state.auth.authenticated"
+            v-if="!store.state.auth.authenticated"
             class="ui eight wide required field"
           >
             <label for="report-submitter-email">
