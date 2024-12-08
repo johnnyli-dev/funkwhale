@@ -6,8 +6,8 @@ import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import usePlayOptions from '~/composables/audio/usePlayOptions'
 import useReport from '~/composables/moderation/useReport'
-import { useCurrentElement } from '@vueuse/core'
-import { setupDropdown } from '~/utils/fomantic'
+// import { useCurrentElement } from '@vueuse/core'
+// import { setupDropdown } from '~/utils/fomantic'
 import { useStore } from '~/store'
 import { useRouter, useRoute } from 'vue-router'
 
@@ -102,27 +102,31 @@ const title = computed(() => {
   return ''
 })
 
-const el = useCurrentElement()
-const dropdown = ref()
-onMounted(() => {
-  dropdown.value = setupDropdown('.ui.dropdown', el.value)
-})
+// const el = useCurrentElement()
+// const dropdown = ref()
+// onMounted(() => {
+//   dropdown.value = setupDropdown('.ui.dropdown', el.value)
+// })
 
 const openMenu = () => {
   // little magic to ensure the menu is always visible in the viewport
   // By default, try to display it on the right if there is enough room
-  const menu = dropdown.value.find('.menu')
-  if (menu.hasClass('visible')) return
-  const viewportOffset = menu.get(0)?.getBoundingClientRect() ?? { right: 0, left: 0 }
-  const viewportWidth = document.documentElement.clientWidth
-  const rightOverflow = viewportOffset.right - viewportWidth
-  const leftOverflow = -viewportOffset.left
 
-  menu.css({
-    cssText: rightOverflow > 0
-      ? `left: ${-rightOverflow - 5}px !important;`
-      : `right: ${-leftOverflow + 5}px !important;`
-  })
+  // TODO: Re-implement with `Popover` component instead of fomantic dropdown
+
+  // const menu = dropdown.value.find('.menu')
+
+  // if (menu.hasClass('visible')) return
+  // const viewportOffset = menu.get(0)?.getBoundingClientRect() ?? { right: 0, left: 0 }
+  // const viewportWidth = document.documentElement.clientWidth
+  // const rightOverflow = viewportOffset.right - viewportWidth
+  // const leftOverflow = -viewportOffset.left
+
+  // menu.css({
+  //   cssText: rightOverflow > 0
+  //     ? `left: ${-rightOverflow - 5}px !important;`
+  //     : `right: ${-leftOverflow + 5}px !important;`
+  // })
 }
 </script>
 
