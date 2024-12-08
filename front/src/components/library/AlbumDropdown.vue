@@ -90,7 +90,7 @@ const open = ref(false)
           round
           icon="bi-three-dots-vertical"
           :title="labels.more"
-          @click="toggleOpen"
+          @click="toggleOpen()"
         />
       </template>
 
