@@ -4,7 +4,7 @@ import type { RouteRecordName } from 'vue-router'
 import { computed, ref, watch, watchEffect, onMounted } from 'vue'
 import { setI18nLanguage, SUPPORTED_LOCALES } from '~/init/locale'
 import { useCurrentElement } from '@vueuse/core'
-import { setupDropdown } from '~/utils/fomantic'
+// import { setupDropdown } from '~/utils/fomantic'
 import { useRoute } from 'vue-router'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
@@ -109,14 +109,14 @@ const isTauri = checkTauri()
 const showUserModal = ref(false)
 const showThemeModal = ref(false)
 
-const el = useCurrentElement()
-watchEffect(() => {
-  if (store.state.auth.authenticated) {
-    setupDropdown('.admin-dropdown', el.value)
-  }
+// const el = useCurrentElement()
+// watchEffect(() => {
+//   if (store.state.auth.authenticated) {
+//     setupDropdown('.admin-dropdown', el.value)
+//   }
 
-  setupDropdown('.user-dropdown', el.value)
-})
+//   setupDropdown('.user-dropdown', el.value)
+// })
 
 onMounted(() => {
   document.getElementById('fake-sidebar')?.classList.add('loaded')
