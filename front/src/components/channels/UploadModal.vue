@@ -137,7 +137,7 @@ const open = ref(false)
               color="primary"
               icon="bi-chevron-down"
               :disabled="!statusData?.canSubmit"
-              @click="toggleOpen"
+              @click.stop="toggleOpen()"
             />
           </template>
           <template #items>
