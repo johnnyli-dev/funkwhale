@@ -18,8 +18,8 @@ const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
-  action: () => undefined,
-  disabled: false,
+  action: () => undefined,      // -> Button.onClick prop
+  disabled: false,              // -> Pure html/css. Just add attribute `disabled` and the button is inert.
   confirmColor: 'destructive'
 })
 

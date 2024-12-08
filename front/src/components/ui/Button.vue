@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, useSlots } from 'vue'
+import { ref, computed, useSlots, onMounted } from 'vue'
 import { useColor, type ColorProps } from '~/composables/colors'
 
 import Loader from '~/components/ui/Loader.vue'
@@ -17,6 +17,8 @@ interface Props {
   icon?: string
 
   onClick?: (...args: any[]) => void | Promise<void>
+
+  autofocus? : boolean
 }
 
 const props = defineProps<Props & ColorProps>()
@@ -29,6 +31,10 @@ const iconOnly = computed(() => !!props.icon && !slots.default)
 const internalLoader = ref(false)
 const isLoading = computed(() => props.isLoading || internalLoader.value)
 
+const button = ref()
+
+console.log("props.autofocus", props.autofocus)
+
 const click = async (...args: any[]) => {
   internalLoader.value = true
 
@@ -38,10 +44,13 @@ const click = async (...args: any[]) => {
     internalLoader.value = false
   }
 }
+onMounted(() => {
+  if (props.autofocus) button.value.focus();
+})
 </script>
 
 <template>
-  <button class="funkwhale is-colored button" :class="[
+  <button ref="button" class="funkwhale is-colored button" :class="[
     color,
     'is-' + (variant ?? 'solid'),
     'is-' + (width ?? 'standard'),

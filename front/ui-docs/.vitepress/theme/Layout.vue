@@ -18,6 +18,10 @@ const { Layout } = DefaultTheme
   font-size: 14px;
 }
 
+.language-template:has(~.preview){
+  flex-grow:1000;
+}
+
 .preview,
 .vp-doc .preview {
   padding: 16px 0;
