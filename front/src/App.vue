@@ -25,6 +25,7 @@ const Sidebar = defineAsyncComponent(() => import('~/components/Sidebar.vue'))
 const Queue = defineAsyncComponent(() => import('~/components/Queue.vue'))
 import { useLocalStorage } from '@vueuse/core'
 import { useLocalStorage, useStyleTag, useIntervalFn, useToggle, useWindowSize } from '@vueuse/core'
+import { useLocalStorage, useStyleTag, useIntervalFn, useToggle } from '@vueuse/core'
 
 const logger = useLogger()
 logger.debug('App setup()')
@@ -54,10 +55,6 @@ watchEffect(() => {
 })
 
 // Styles
-const customStylesheets = computed(() => {
-  return store.state.instance.frontSettings.additionalStylesheets ?? []
-})
-
 useStyleTag(computed(() => store.state.instance.settings.ui.custom_css.value))
 
 // Fake content
@@ -73,10 +70,8 @@ useIntervalFn(() => {
 }, 1000 * 60)
 
 // Shortcuts
-const [showShortcutsModal, toggleShortcutsModal] = useToggle(false)
+const [_, toggleShortcutsModal] = useToggle(false)
 onKeyboardShortcut('h', () => toggleShortcutsModal())
-
-const { width } = useWindowSize()
 
 // Fetch user data on startup
 // NOTE: We're not checking if we're authenticated in the store,
