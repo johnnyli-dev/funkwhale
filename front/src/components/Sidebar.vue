@@ -3,7 +3,7 @@ import type { RouteRecordName } from 'vue-router'
 
 import { computed, ref, watch, watchEffect, onMounted } from 'vue'
 import { setI18nLanguage, SUPPORTED_LOCALES } from '~/init/locale'
-import { useCurrentElement } from '@vueuse/core'
+// import { useCurrentElement } from '@vueuse/core'
 // import { setupDropdown } from '~/utils/fomantic'
 import { useRoute } from 'vue-router'
 import { useStore } from '~/store'

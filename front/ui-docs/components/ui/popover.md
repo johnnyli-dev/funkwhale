@@ -29,7 +29,7 @@ const alert = (message: string) => window.alert(message)
 // Menu controls
 
 const emptyMenu = ref(false)
-const separator = ref(false)
+// const separator = ref(false)
 const singleItemMenu = ref(false)
 const checkboxMenu = ref(false)
 const radioMenu = ref(false)
