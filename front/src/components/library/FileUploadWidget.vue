@@ -86,12 +86,12 @@ export default { inheritAttrs: false }
   <file-upload
     ref="upload"
     v-bind="$attrs"
-    :post-action="$store.getters['instance/absoluteUrl']('/api/v1/uploads/')"
+    :post-action="store.getters['instance/absoluteUrl']('/api/v1/uploads/')"
     :multiple="true"
     :thread="1"
     :custom-action="uploadAction"
     :headers="headers"
-    :extensions="$store.state.ui.supportedExtensions"
+    :extensions="store.state.ui.supportedExtensions"
     :drop="true"
     name="audio_file"
   >

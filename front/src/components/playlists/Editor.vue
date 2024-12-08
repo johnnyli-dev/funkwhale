@@ -278,7 +278,7 @@ const insertMany = async (insertedTracks: number[], allowDuplicates: boolean) =>
                   <td class="center aligned">
                     <img
                       v-if="plt.track.album && plt.track.album.cover && plt.track.album.cover.urls.original"
-                      v-lazy="$store.getters['instance/absoluteUrl'](plt.track.album.cover.urls.medium_square_crop)"
+                      v-lazy="store.getters['instance/absoluteUrl'](plt.track.album.cover.urls.medium_square_crop)"
                       alt=""
                       class="ui mini image"
                     >

@@ -231,7 +231,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
             {{ t('components.library.Albums.empty.noResults') }}
           </div>
           <router-link
-            v-if="$store.state.auth.authenticated"
+            v-if="store.state.auth.authenticated"
             :to="{name: 'content.index'}"
             class="ui success button labeled icon"
           >

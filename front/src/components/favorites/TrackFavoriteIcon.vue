@@ -32,7 +32,7 @@ const title = computed(() => isFavorite.value
   <button
     v-if="button"
     :class="['ui', 'pink', {'inverted': isFavorite}, {'favorited': isFavorite}, 'icon', 'labeled', 'button']"
-    @click.stop="$store.dispatch('favorites/toggle', track.id)"
+    @click.stop="store.dispatch('favorites/toggle', track.id)"
   >
     <i class="heart icon" />
     <span v-if="isFavorite">
@@ -47,7 +47,7 @@ const title = computed(() => isFavorite.value
     :class="['ui', 'favorite-icon', {'pink': isFavorite}, {'favorited': isFavorite}, 'basic', 'circular', 'icon', {'really': !border}, 'button']"
     :aria-label="title"
     :title="title"
-    @click.stop="$store.dispatch('favorites/toggle', track.id)"
+    @click.stop="store.dispatch('favorites/toggle', track.id)"
   >
     <i :class="['heart', {'pink': isFavorite}, 'basic', 'icon']" />
   </button>

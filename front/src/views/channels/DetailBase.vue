@@ -151,7 +151,7 @@ const updateSubscriptionCount = (delta: number) => {
                   v-if="object.artist?.cover"
                   alt=""
                   class="huge channel-image"
-                  :src="$store.getters['instance/absoluteUrl'](object.artist.cover.urls.medium_square_crop)"
+                  :src="store.getters['instance/absoluteUrl'](object.artist.cover.urls.medium_square_crop)"
                 >
                 <i
                   v-else
@@ -182,7 +182,7 @@ const updateSubscriptionCount = (delta: number) => {
                     {{ t('views.channels.DetailBase.meta.tracks', totalTracks) }}
                   </span>
                 </template>
-                <template v-if="object.attributed_to.full_username === $store.state.auth.fullUsername || $store.getters['channels/isSubscribed'](object.uuid)">
+                <template v-if="object.attributed_to.full_username === store.state.auth.fullUsername || store.getters['channels/isSubscribed'](object.uuid)">
                   <br>
                   {{ t('views.channels.DetailBase.meta.subscribers', object?.subscriptions_count ?? 0) }}
                   <br>
@@ -204,7 +204,7 @@ const updateSubscriptionCount = (delta: number) => {
                   </h4>
                   <div class="scrollable content">
                     <div class="description">
-                      <template v-if="$store.state.auth.authenticated">
+                      <template v-if="store.state.auth.authenticated">
                         <h3>
                           <i class="user icon" />
                           {{ t('views.channels.DetailBase.modal.subscribe.funkwhale.header') }}
@@ -263,7 +263,7 @@ const updateSubscriptionCount = (delta: number) => {
                       {{ t('views.channels.DetailBase.button.embed') }}
                     </a>
                     <a
-                      v-if="object.actor && object.actor.domain != $store.getters['instance/domain']"
+                      v-if="object.actor && object.actor.domain != store.getters['instance/domain']"
                       :href="object.url"
                       target="_blank"
                       class="basic item"
@@ -318,7 +318,7 @@ const updateSubscriptionCount = (delta: number) => {
                         </template>
                       </dangerous-button>
                     </template>
-                    <template v-if="$store.state.auth.availablePermissions['library']">
+                    <template v-if="store.state.auth.availablePermissions['library']">
                       <div class="divider" />
                       <router-link
                         class="basic item"
@@ -368,7 +368,7 @@ const updateSubscriptionCount = (delta: number) => {
               >
                 <button
                   class="ui basic labeled icon button"
-                  @click.prevent.stop="$store.commit('channels/showUploadModal', {show: true, config: {channel: object}})"
+                  @click.prevent.stop="store.commit('channels/showUploadModal', {show: true, config: {channel: object}})"
                 >
                   <i class="upload icon" />
                   {{ t('views.channels.DetailBase.button.upload') }}
@@ -452,7 +452,7 @@ const updateSubscriptionCount = (delta: number) => {
                 </div>
               </semantic-modal>
             </div>
-            <div v-if="$store.getters['ui/layoutVersion'] === 'large'">
+            <div v-if="store.getters['ui/layoutVersion'] === 'large'">
               <rendered-description
                 :content="object.artist?.description"
                 :update-url="`channels/${object.uuid}/`"

@@ -114,7 +114,7 @@ const deletePlaylist = async () => {
           </div>
           <div class="ui buttons">
             <button
-              v-if="$store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
+              v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
               class="ui icon labeled button"
               @click="edit = !edit"
             >
@@ -137,7 +137,7 @@ const deletePlaylist = async () => {
               {{ t('views.playlists.Detail.button.embed') }}
             </button>
             <dangerous-button
-              v-if="$store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
+              v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
               class="ui labeled danger icon button"
               :action="deletePlaylist"
             >
