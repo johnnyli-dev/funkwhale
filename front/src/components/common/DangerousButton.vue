@@ -20,7 +20,7 @@ const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
   action: () => undefined,
   disabled: false,
-  confirmColor: 'danger'
+  confirmColor: 'destructive'
 })
 
 const showModal = ref(false)
