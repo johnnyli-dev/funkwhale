@@ -2,17 +2,17 @@
 import Button from '~/components/ui/Button.vue'
 
 const { title } = defineProps<{ title:string }>()
-const open = defineModel<boolean>({ required: true })
+const isOpen = defineModel<boolean>({ required: true })
 </script>
 
 <template>
   <Teleport to="body">
     <Transition mode="out-in">
-      <div v-if="open" @click.exact.stop="open = false" class="funkwhale overlay">
+      <div v-if="isOpen" @click.exact.stop="isOpen = false" class="funkwhale overlay">
         <div @click.stop class="funkwhale modal" :class="$slots.alert && 'has-alert'" >
           <h2>
             {{ title }}
-            <Button icon="bi-x-lg" color="secondary" variant="ghost" @click="open = false" />
+            <Button icon="bi-x-lg" color="secondary" variant="ghost" @click="isOpen = false" />
           </h2>
 
           <div class="modal-content">

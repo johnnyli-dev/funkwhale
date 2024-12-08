@@ -37,7 +37,7 @@ const seperatorMenu = ref(false)
 const subMenu = ref(false)
 const extraItemsMenu = ref(false)
 const fullMenu= ref(false)
-const open = ref(false)
+const isOpen = ref(false)
 </script>
 
 # Popover (Dropdown Menu)
@@ -85,14 +85,14 @@ const bcPrivacy = ref('pod')
 </script>
 
 <template>
-  <Popover v-model:open="open">
+  <Popover v-model:open="isOpen">
     <template #default="{ toggleOpen }">
       <Pill
       @click="(e) => {
         console.log('Pill clicked');
-        console.log('Before toggleOpen:', open);
+        console.log('Before toggleOpen:', isOpen);
         toggleOpen();
-        console.log('After toggleOpen:', open);
+        console.log('After toggleOpen:', isOpen);
       }"
         :blue="bcPrivacy === 'pod'"
         :red="bcPrivacy === 'public'"
@@ -107,14 +107,14 @@ const bcPrivacy = ref('pod')
 </template>
 ```
 
-<Popover v-model:open="open">
+<Popover v-model:open="isOpen">
   <template #default="{ toggleOpen }">
     <Pill
     @click="(e) => {
       console.log('Pill clicked');
-      console.log('Before toggleOpen:', open);
+      console.log('Before toggleOpen:', isOpen);
       toggleOpen();
-      console.log('After toggleOpen:', open);
+      console.log('After toggleOpen:', isOpen);
     }"
       :blue="bcPrivacy === 'pod'"
       :red="bcPrivacy === 'public'"
