@@ -96,8 +96,7 @@ const deletePlaylist = async () => {
           <div class="content">
             {{ playlist.name }}
             <div class="sub header">
-              {{ t('views.playlists.Detail.meta.tracks', { username: playlist.user.username }, playlist.tracks_count) }}
-              {{ $t('views.playlists.Detail.meta.tracks', { username: playlist.actor.name }, playlist.tracks_count) }}
+              {{ t('views.playlists.Detail.meta.tracks', { username: playlist.actor.name }, playlist.tracks_count) }}
               <br>
               <duration :seconds="playlist.duration" />
             </div>
@@ -119,7 +118,7 @@ const deletePlaylist = async () => {
               v-if="store.state.auth.profile && playlist.user.id === store.state.auth.profile?.id"
               icon="bi-pencil"
             <button
-              v-if="$store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
+              v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
               class="ui icon labeled button"
               @click="edit = !edit"
             >
@@ -147,7 +146,7 @@ const deletePlaylist = async () => {
               {{ $t('views.playlists.Detail.button.embed') }}
             </button>
             <dangerous-button
-              v-if="$store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
+              v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
               class="ui labeled danger icon button"
               :action="deletePlaylist"
             >
