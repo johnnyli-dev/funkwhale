@@ -3,6 +3,11 @@ import Button from '~/components/ui/Button.vue'
 
 const { title } = defineProps<{ title:string }>()
 const isOpen = defineModel<boolean>({ required: true })
+
+// TODO:
+// - [ ] Trap focus while open
+// - [ ] Close on ESC (Implement a global stack of closable/focusable elements)
+// - [ ] Add aria role to inform screenreaders
 </script>
 
 <template>
