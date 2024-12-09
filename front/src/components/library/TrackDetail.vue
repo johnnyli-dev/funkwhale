@@ -156,7 +156,7 @@ watchEffect(() => {
         </div>
         <div class="ten wide column">
           <template v-if="track.tags && track.tags.length > 0">
-            <tags-list :tags="track.tags" />
+            <TagsList :tags="track.tags" />
             <div class="ui hidden divider" />
           </template>
 

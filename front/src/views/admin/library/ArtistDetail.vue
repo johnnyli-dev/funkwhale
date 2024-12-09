@@ -116,7 +116,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                 </div>
               </h2>
               <template v-if="object.tags && object.tags.length > 0">
-                <tags-list
+                <TagsList
                   :limit="5"
                   detail-route="manage.library.tags.detail"
                   :tags="object.tags"

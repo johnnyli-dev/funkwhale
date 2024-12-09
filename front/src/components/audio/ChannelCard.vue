@@ -75,7 +75,7 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
         <span v-else>
           {{ t('components.audio.ChannelCard.meta.tracks', object.artist?.tracks_count ?? 0) }}
         </span>
-        <tags-list
+        <TagsList
           label-classes="tiny"
           :truncate-size="20"
           :limit="2"

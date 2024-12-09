@@ -8,17 +8,17 @@ import { getDomain } from '~/utils'
 import { useStore } from '~/store'
 
 import axios from 'axios'
+import useReport from '~/composables/moderation/useReport'
+import useLogger from '~/composables/useLogger'
 
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import SemanticModal from '~/components/semantic/Modal.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import RadioButton from '~/components/radios/Button.vue'
-import TagsList from '~/components/tags/List.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
+import TagsList from '~/components/tags/List.vue'
 
-import useReport from '~/composables/moderation/useReport'
-import useLogger from '~/composables/useLogger'
 
 interface Props {
   id: number
@@ -123,7 +123,7 @@ watch(() => props.id, fetchData, { immediate: true })
               </div>
             </div>
           </h2>
-          <tags-list
+          <TagsList
             v-if="object.tags && object.tags.length > 0"
             :tags="object.tags"
           />

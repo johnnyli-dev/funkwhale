@@ -186,7 +186,7 @@ const remove = async () => {
                   </div>
                 </div>
                 <div class="ui column right aligned">
-                  <tags-list
+                  <TagsList
                     v-if="object.tags && object.tags.length > 0"
                     :tags="object.tags"
                   />
@@ -309,7 +309,7 @@ const remove = async () => {
                 <div class="ui divider" />
                 <div class="ui small hidden divider" />
                 <template v-if="object.tags && object.tags.length > 0">
-                  <tags-list :tags="object.tags" />
+                  <TagsList :tags="object.tags" />
                   <div class="ui small hidden divider" />
                 </template>
                 <rendered-description

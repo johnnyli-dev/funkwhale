@@ -3,6 +3,8 @@ import { truncate } from '~/utils/filters'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import TagsList from '~/components/tags/List.vue'
+
 interface Props {
   tags: string[]
   showMore?: boolean

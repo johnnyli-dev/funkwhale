@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
+import TagsList from '~/components/tags/List.vue'
 
 import type { Artist } from '~/types'
 
@@ -50,7 +51,7 @@ const imageUrl = computed(() => cover.value?.urls.original
   >
     <fw-play-button @play="play(artist)" />
 
-    <tags-list
+    <TagsList
       label-classes="tiny"
       :truncate-size="20"
       :limit="2"

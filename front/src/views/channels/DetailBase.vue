@@ -159,7 +159,7 @@ const updateSubscriptionCount = (delta: number) => {
                 />
               </div>
               <div class="ui column right aligned">
-                <tags-list
+                <TagsList
                   v-if="object.artist?.tags && object.artist?.tags.length > 0"
                   :tags="object.artist.tags"
                 />

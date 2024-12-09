@@ -1,25 +1,28 @@
 <script setup lang="ts">
-import { FwCard, FwOptionsButton } from '~/components'
 import { useTimeAgo } from '@vueuse/core'
 import { useRouter } from 'vue-router'
-import type { Podcast } from '~/types/models'
+import type { Channel } from '~/types'
 
-const podcast = defineProp<Podcast>('podcast', { required: true })
+import OptionsButton from '~/components/ui/button/Options.vue'
+import Card from '~/components/ui/Card.vue'
 
-const timeAgo = useTimeAgo(new Date(podcast.value.artist.modification_date))
+const { podcast } = defineProps<{ podcast: Channel }>()
+
+const timeAgo = useTimeAgo(new Date(podcast.artist?.modification_date ?? new Date()))
 
 let navigate = () => {}
 
 if (import.meta.env.PROD) {
   const router = useRouter()
-  navigate = () => router.push({ name: 'library.artists.detail', params: { id: podcast.value.artist.id } })
+  navigate = () => router.push({ name: 'library.artists.detail', params: { id: podcast.artist?.id } })
 }
+
 </script>
 
 <template>
-  <fw-card
-    :title="podcast.name"
-    :image="podcast.artist.cover.urls.original"
+  <Card
+    :title="podcast.uuid"
+    :image="podcast.artist?.cover?.urls.original"
     @click="navigate"
     class="podcast-card"
   >
@@ -27,14 +30,14 @@ if (import.meta.env.PROD) {
       @click.stop="navigate"
       class="funkwhale link"
     >
-      {{ podcast.artist.name }}
+      {{ podcast.artist?.name }}
     </a>
 
     <template #footer>
       {{ timeAgo }}
-      <fw-options-button />
+      <OptionsButton />
     </template>
-  </fw-card>
+  </Card>
 </template>
 
 <style lang="scss">
