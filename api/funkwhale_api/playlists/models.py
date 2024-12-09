@@ -1,3 +1,4 @@
+import datetime
 import uuid
 
 from django.db import models, transaction
@@ -10,15 +11,10 @@ from rest_framework import exceptions
 from funkwhale_api.common import fields
 from funkwhale_api.common import models as common_models
 from funkwhale_api.common import preferences
+from funkwhale_api.common import utils as common_utils
 from funkwhale_api.federation import models as federation_models
 from funkwhale_api.federation import utils as federation_utils
 from funkwhale_api.music import models as music_models
-
-
-from funkwhale_api.common import utils as common_utils
-
-import datetime
-from django.core.exceptions import ValidationError
 
 
 class PlaylistQuerySet(models.QuerySet, common_models.LocalFromFidQuerySet):
@@ -230,6 +226,9 @@ class Playlist(federation_models.FederationMixin):
             )
 
     def schedule_scan(self, actor, force=False):
+        """Update playlist tracks if playlist is a remote one. If it's a local playlist it send an update activity
+        on the remote server which will trigger a scan"""
+
         latest_scan = (
             self.scans.exclude(status="errored").order_by("-creation_date").first()
         )
@@ -247,6 +246,13 @@ class Playlist(federation_models.FederationMixin):
         scan = self.scans.create(
             total_files=len(self.playlist_tracks.all()), actor=actor
         )
+
+        if not actor.is_local:
+            from funkwhale_api.federation import routes
+
+            routes.outbox.dispatch({"Type": "Update"}, context={"playlist": self})
+            scan.status = "finished"
+            return
 
         common_utils.on_commit(
             tasks.start_playlist_scan.delay, Playlist_scan_id=scan.pk
