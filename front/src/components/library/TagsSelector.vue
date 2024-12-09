@@ -5,8 +5,6 @@ import { ref, watch, onMounted, nextTick } from 'vue'
 import { isEqual } from 'lodash-es'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
-
-
 import $ from 'jquery'
 
 interface Events {
@@ -25,6 +23,7 @@ const props = defineProps<Props>()
 const store = useStore()
 
 const dropdown = ref()
+
 watch(() => props.modelValue, (value) => {
   const current = $(dropdown.value).dropdown('get value').split(',').sort()
 

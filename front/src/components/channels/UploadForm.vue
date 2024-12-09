@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
 import axios from 'axios'
+
 import $ from 'jquery'
 
 import UploadMetadataForm from '~/components/channels/UploadMetadataForm.vue'
