@@ -807,16 +807,19 @@ def inbox_update_playlist(payload, context):
     actor = context["actor"]
     playlist_id = payload["object"].get("id")
     if not playlist_id:
-        logger.debug("Discarding deletion of empty playlist")
+        logger.debug("Discarding update of playlist without id")
         return
 
     if not actor.playlists.filter(fid=playlist_id).exists():
-        logger.debug("Discarding deletion of unkwnown playlist_id %s", playlist_id)
+        logger.debug("Discarding update of unkwnown playlist_id %s", playlist_id)
         return
 
     serializer = serializers.PlaylistSerializer(data=payload["object"])
     if serializer.is_valid():
-        return serializer.save()
+        playlist = serializer.save()
+        # we trigger a scan since we use this activity to avoid sending many PlaylistTracks activities
+        playlist.schedule_scan(actor)
+        return playlist
     else:
         logger.debug(
             "Discarding update of playlist_id %s because of payload errors: %s",
@@ -847,9 +850,15 @@ def inbox_create_playlist_track(payload, context):
     serializer = serializers.PlaylistTrackSerializer(data=payload, many=True)
     try:
         serializer.is_valid(raise_exception=True)
-    except ValidationError:
-        playlist = playlist_models.Playlist.objects.get(fid=payload[0]["playlist"])
-        playlist.schedule_scan(context["actor"])
+    except ValidationError as e:
+        if (
+            e.detail[0].get("non_field_errors", False)
+            and "Duplicated index" in e.detail[0]["non_field_errors"][0]
+        ):
+            playlist = playlist_models.Playlist.objects.get(fid=payload[0]["playlist"])
+            playlist.schedule_scan(context["actor"])
+            return playlist
+        raise e
     instances = serializer.save()
     return {"objects": instances}
 
