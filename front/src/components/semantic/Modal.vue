@@ -37,7 +37,8 @@ const classes = computed(() => [
 </script>
 
 <template>
-  <Modal
+  <!-- TODO: Replace this file with `components/ui/Modal` -->
+  <!-- <Modal
     :model-value="show"
     @update:model-value="(value) => emit('update:show', value)"
     :class="classes"
@@ -45,7 +46,8 @@ const classes = computed(() => [
     @deny="emit('deny')"
     @show="emit('show')"
     @hide="emit('hide')"
+
   >
     <slot />
-  </Modal>
+  </Modal> -->
 </template>

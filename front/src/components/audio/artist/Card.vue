@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { Artist } from '~/types'
 
-import PlayButton from '~/components/audio/PlayButton.vue'
-import TagsList from '~/components/tags/List.vue'
 import { computed } from 'vue'
 import { useStore } from '~/store'
 import { truncate } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
+
+import PlayButton from '~/components/audio/PlayButton.vue'
+import TagsList from '~/components/tags/List.vue'
 
 interface Props {
   artist: Artist
@@ -56,7 +57,7 @@ const imageUrl = computed(() => cover.value?.urls.original
         </router-link>
       </strong>
 
-      <tags-list
+      <TagsList
         label-classes="tiny"
         :truncate-size="20"
         :limit="2"

@@ -57,7 +57,7 @@ const updatedAgo = computed(() => moment(props.channel.artist?.modification_date
         >
           {{ t('components.audio.ChannelCard.meta.tracks', channel.artist?.tracks_count ?? 0) }}
         </span>
-        <tags-list
+        <TagsList
           style="pointer-events:none;"
           label-classes="tiny"
           :truncate-size="20"

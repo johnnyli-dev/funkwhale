@@ -2,6 +2,10 @@
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
+import PlayButton from '~/components/ui/button/Play.vue'
+import OptionsButton from '~/components/ui/button/Options.vue'
+import Card from '~/components/ui/Card.vue'
+import TagsList from '~/components/tags/List.vue'
 
 import type { Album } from '~/types'
 
@@ -19,21 +23,24 @@ const { album } = props
 
 let navigate = (to: 'artist' | 'album') => {}
 
+const artist_credit = album.artist_credit || []
+const firstArtist = artist_credit.length > 0 ? artist_credit[0].artist : null
+
 if (import.meta.env.PROD) {
   const router = useRouter()
   navigate = (to: 'artist' | 'album') => to === 'album'
     ? router.push({ name: 'library.albums.detail', params: { id: album.id } })
-    : router.push({ name: 'library.artists.detail', params: { id: album.artist_credit.artist.id } })
+    : router.push({ name: 'library.artists.detail', params: { id: firstArtist?.id } })
 }
 </script>
 
 <template>
-  <fw-card
+  <Card
     :title="album.title"
     :image="album.cover?.urls.original"
     class="album-card"
   >
-    <fw-play-button @play="play(album)" />
+    <PlayButton @play="play(album)" />
 
     <a
       v-for="ac in album.artist_credit"
@@ -45,7 +52,7 @@ if (import.meta.env.PROD) {
       {{ ac.joinphrase }}
     </a>
 
-    <tags-list
+    <TagsList
       label-classes="tiny"
       :truncate-size="20"
       :limit="2"
@@ -62,23 +69,23 @@ if (import.meta.env.PROD) {
 
     <template #footer>
       {{ t('components.audio.album.Card.meta.tracks', album.tracks?.length || 0) }}
-      <fw-options-button />
+      <OptionsButton />
     </template>
-  </fw-card>
+  </Card>
 </template>
 
 <style scoped>
 .funkwhale {
   &.card.album-card {
     --fw-border-radius: 12px;
-    --fw-card-width: 208px;
-    --fw-card-image-width: var(--fw-card-width);
-    --fw-card-padding: 16px;
+    --Card-width: 208px;
+    --Card-image-width: var(--Card-width);
+    --Card-padding: 16px;
 
     > .card-image {
       border-radius: 0 !important;
-      width: var(--fw-card-image-width);
-      margin: calc(-1 * var(--fw-card-padding)) calc(-1 * var(--fw-card-padding)) 0;
+      width: var(--Card-image-width);
+      margin: calc(-1 * var(--Card-padding)) calc(-1 * var(--Card-padding)) 0;
     }
 
     > .card-title {

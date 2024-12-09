@@ -352,7 +352,7 @@ const radioConfig = computed(() => {
             :custom-radio="radio"
           />
         </div>
-        <tags-list
+        <TagsList
           v-else-if="type === 'tags'"
           :truncate-size="200"
           :limit="paginateBy"
