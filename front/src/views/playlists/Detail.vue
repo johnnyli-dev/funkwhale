@@ -10,9 +10,10 @@ import axios from 'axios'
 
 import PlaylistEditor from '~/components/playlists/Editor.vue'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import TrackTable from '~/components/audio/track/Table.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -111,35 +112,34 @@ const deletePlaylist = async () => {
             </play-button>
           </div>
           <div class="ui buttons">
-            <button
+            <Button
               v-if="store.state.auth.profile && playlist.user.id === store.state.auth.profile?.id"
-              class="ui icon labeled button"
+              icon="bi-pencil"
               @click="edit = !edit"
             >
-              <i class="pencil icon" />
               <template v-if="edit">
                 {{ t('views.playlists.Detail.button.stopEdit') }}
               </template>
               <template v-else>
                 {{ t('views.playlists.Detail.button.edit') }}
               </template>
-            </button>
+            </Button>
           </div>
           <div class="ui buttons">
-            <button
+            <Button
               v-if="playlist.privacy_level === 'everyone' && playlist.is_playable"
-              class="ui icon labeled button"
+              icon="bi-code-slash"
               @click="showEmbedModal = !showEmbedModal"
             >
               <i class="code icon" />
               {{ t('views.playlists.Detail.button.embed') }}
-            </button>
-            <dangerous-button
-              v-if="storestate.auth.profile && playlist.user.id === sstoretate.auth.profile.id"
-              class="ui labeled danger icon button"
+            </Button>
+            <Button
+              color="destructive"
+              icon="bi-trash"
+              v-if="store.state.auth.profile && playlist.user.id === store.state.auth.profile.id"
               :action="deletePlaylist"
             >
-              <i class="trash icon" />
               {{ t('views.playlists.Detail.button.delete') }}
               <template #modal-header>
                 <p>
@@ -156,16 +156,14 @@ const deletePlaylist = async () => {
                   {{ t('views.playlists.Detail.button.confirm') }}
                 </div>
               </template>
-            </dangerous-button>
+            </Button>
           </div>
         </div>
-        <semantic-modal
+        <Modal
           v-if="playlist.privacy_level === 'everyone' && playlist.is_playable"
-          v-model:show="showEmbedModal"
+          v-model="showEmbedModal"
+          title="t('views.playlists.Detail.modal.embed.header')"
         >
-          <h4 class="header">
-            {{ t('views.playlists.Detail.modal.embed.header') }}
-          </h4>
           <div class="scrolling content">
             <div class="description">
               <embed-wizard
@@ -174,12 +172,12 @@ const deletePlaylist = async () => {
               />
             </div>
           </div>
-          <div class="actions">
-            <button class="ui basic deny button">
+          <template #actions>
+            <Button variant="outline">
               {{ t('views.playlists.Detail.button.cancel') }}
-            </button>
-          </div>
-        </semantic-modal>
+            </Button>
+          </template>
+        </Modal>
       </div>
     </section>
     <section class="ui vertical stripe segment">
@@ -207,13 +205,12 @@ const deletePlaylist = async () => {
           <i class="list icon" />
           {{ t('views.playlists.Detail.empty.noTracks') }}
         </div>
-        <button
-          class="ui success icon labeled button"
+        <Button
+          icon="bi-pencil"
           @click="edit = !edit"
         >
-          <i class="pencil icon" />
           {{ t('views.playlists.Detail.button.edit') }}
-        </button>
+        </Button>
       </div>
     </section>
   </main>

@@ -2,7 +2,7 @@
 import Modal from '~/components/ui/Modal.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-
+import Button from '~/components/ui/Button.vue'
 
 const model = defineModel<boolean>()
 
@@ -141,9 +141,9 @@ const player = computed(() => [
       </div>
     </section>
     <footer class="actions">
-      <button class="ui basic cancel button">
+      <Button color="secondary">
         {{ t('components.ShortcutsModal.button.close') }}
-      </button>
+      </Button>
     </footer>
   </Modal>
 </template>
