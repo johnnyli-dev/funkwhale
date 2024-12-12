@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
 import useWebSocketHandler from '~/composables/useWebSocketHandler'
+import Button from '~/components/ui/Button.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
 
@@ -219,12 +220,11 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
     </div>
     <template v-if="nextPage">
       <div class="ui hidden divider" />
-      <button
-        :class="['ui', 'basic', 'button']"
+      <Button
         @click="fetchData(nextPage as string)"
       >
         {{ t('components.audio.track.Widget.button.more') }}
-      </button>
+      </Button>
     </template>
   </div>
 </template>

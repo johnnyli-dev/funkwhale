@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
+import Button from '~/components/ui/Button.vue'
+
 const store = useStore()
 const { t } = useI18n()
 
@@ -27,12 +29,11 @@ const labels = computed(() => ({
         <p>
           {{ t('components.auth.Logout.message.loggedIn', { username: store.state.auth.username }) }}
         </p>
-        <button
-          class="ui button"
+        <Button
           @click="store.dispatch('auth/logout')"
         >
           {{ t('components.auth.Logout.button.logout') }}
-        </button>
+        </Button>
       </div>
       <div
         v-else

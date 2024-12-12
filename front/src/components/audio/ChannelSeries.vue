@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 import ChannelSerieCard from '~/components/audio/ChannelSerieCard.vue'
 import AlbumCard from '~/components/audio/album/Card.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface Props {
   filters: object
@@ -82,13 +83,12 @@ fetchData()
     </div>
     <template v-if="nextPage">
       <div class="ui hidden divider" />
-      <button
+      <Button
         v-if="nextPage"
-        :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
         {{ t('components.audio.ChannelSeries.button.showMore') }}
-      </button>
+      </Button>
     </template>
     <template v-if="!isLoading && albums.length === 0">
       <empty-state

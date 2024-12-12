@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
 import LibraryCard from '~/views/content/remote/Card.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -90,13 +91,12 @@ fetchData()
     </div>
     <template v-if="nextPage">
       <div class="ui hidden divider" />
-      <button
+      <Button
         v-if="nextPage"
-        :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
         {{ t('components.federation.LibraryWidget.button.showMore') }}
-      </button>
+      </Button>
     </template>
   </div>
 </template>

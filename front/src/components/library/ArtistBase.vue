@@ -13,6 +13,7 @@ import useLogger from '~/composables/useLogger'
 
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import SemanticModal from '~/components/semantic/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import RadioButton from '~/components/radios/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
@@ -161,21 +162,20 @@ watch(() => props.id, fetchData, { immediate: true })
                 </div>
               </div>
               <div class="actions">
-                <button class="ui deny button">
+                <Button color="secondary">
                   {{ t('components.library.ArtistBase.button.cancel') }}
-                </button>
+                </Button>
               </div>
             </semantic-modal>
             <div class="ui buttons">
               <Popover>
                 <template #default="{ toggleOpen }">
-                  <button
-                    class="ui button"
+                  <Button
                     @click="toggleOpen"
+                    icon="caret-down-fill"
                   >
                     {{ t('components.library.ArtistBase.button.more') }}
-                    <i class="dropdown icon" />
-                  </button>
+                  </Button>
                 </template>
 
                 <template #items>

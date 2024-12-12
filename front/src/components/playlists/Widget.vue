@@ -11,6 +11,7 @@ import axios from 'axios'
 import useErrorHandler from '~/composables/useErrorHandler'
 
 import PlaylistCard from '~/components/playlists/Card.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface Props {
   filters: Record<string, unknown>
@@ -84,24 +85,22 @@ watch(
         <i class="list icon" />
         {{ t('components.playlists.Widget.placeholder.noPlaylists') }}
       </div>
-      <button
+      <Button
         v-if="store.state.auth.authenticated"
-        class="ui success icon labeled button"
+        icon="bi-card-list"
         @click="store.commit('playlists/chooseTrack', null)"
       >
-        <i class="list icon" />
         {{ t('components.playlists.Widget.button.create') }}
-      </button>
+      </Button>
     </div>
     <template v-if="nextPage">
       <div class="ui hidden divider" />
-      <button
+      <Button
         v-if="nextPage"
-        :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
         {{ t('components.playlists.Widget.button.more') }}
-      </button>
+      </Button>
     </template>
   </div>
 </template>

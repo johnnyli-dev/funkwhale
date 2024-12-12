@@ -9,6 +9,7 @@ import { ref, computed } from 'vue'
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useScopes from '~/composables/auth/useScopes'
 import useFormData from '~/composables/useFormData'
+import Button from '~/components/ui/Button.vue'
 
 interface Props {
   clientId: string
@@ -204,13 +205,12 @@ whenever(() => props.clientId, fetchApplication, { immediate: true })
               <li>{{ unknownscope }}</li>
             </ul>
           </div>
-          <button
-            class="ui success labeled icon button"
+          <Button
+            icon="bi-unlock"
             type="submit"
           >
-            <i class="lock open icon" />
             {{ t('components.auth.Authorize.button.authorize', { app: application.name }) }}
-          </button>
+          </Button>
           <p
             v-if="redirectUri === 'urn:ietf:wg:oauth:2.0:oob'"
           >

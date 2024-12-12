@@ -4,6 +4,8 @@ import type { FileSystem, FSEntry } from '~/types'
 import { useVModel } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
+import Button from '~/components/ui/Button.vue'
+
 
 interface Events {
   (e: 'update:modelValue', value: string[]): void
@@ -42,12 +44,12 @@ const handleClick = (entry: FSEntry) => {
         disabled
         :value="props.data.root + '/' + value.join('/')"
       >
-      <button
+      <Button
         class="ui button"
         @click.prevent="emit('import')"
       >
         {{ t('components.library.FsBrowser.button.import') }}
-      </button>
+      </Button>
     </div>
     <div class="ui list component-fs-browser">
       <a

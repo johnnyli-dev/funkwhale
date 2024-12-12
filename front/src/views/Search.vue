@@ -17,6 +17,7 @@ import Pagination from '~/components/vui/Pagination.vue'
 import RadioButton from '~/components/radios/Button.vue'
 import RadioCard from '~/components/radios/Card.vue'
 import TagsList from '~/components/tags/List.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import useLogger from '~/composables/useLogger'
@@ -260,13 +261,12 @@ const radioConfig = computed(() => {
                     name="query"
                     type="text"
                   >
-                  <button
+                  <Button
                     :aria-label="labels.submitSearch"
                     type="submit"
-                    class="ui icon button"
+                    icon="bi-search"
                   >
-                    <i class="search icon" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             </form>

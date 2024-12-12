@@ -16,6 +16,7 @@ import $ from 'jquery'
 
 import PlaylistCardList from '~/components/playlists/CardList.vue'
 import Pagination from '~/components/vui/Pagination.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -114,12 +115,11 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         {{ t('views.playlists.List.header.browse') }}
       </h2>
       <template v-if="store.state.auth.authenticated">
-        <button
-          class="ui success button"
+        <Button
           @click="store.commit('playlists/showModal', true)"
         >
           {{ t('views.playlists.List.button.manage') }}
-        </button>
+        </Button>
         <div class="ui hidden divider" />
       </template>
       <form
@@ -137,13 +137,13 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
                 name="search"
                 :placeholder="labels.searchPlaceholder"
               >
-              <button
-                class="ui icon button"
+              <Button
                 type="submit"
+                icon="bi-search"
                 :aria-label="t('views.playlists.List.button.search')"
               >
                 <i class="search icon" />
-              </button>
+              </Button>
             </div>
           </div>
           <div class="field">
@@ -209,14 +209,13 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           <i class="list icon" />
           {{ t('views.playlists.List.empty.noResults') }}
         </div>
-        <button
+        <Button
           v-if="store.state.auth.authenticated"
-          class="ui success button labeled icon"
+          icon="bi-list"
           @click="store.commit('playlists/showModal', true)"
         >
-          <i class="list icon" />
           {{ t('views.playlists.List.button.create') }}
-        </button>
+        </Button>
       </div>
       <div class="ui center aligned basic segment">
         <pagination

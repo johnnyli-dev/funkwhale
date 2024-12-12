@@ -14,6 +14,7 @@ import { clone } from 'lodash-es'
 
 import SemanticModal from '~/components/semantic/Modal.vue'
 import TrackTable from '~/components/audio/track/Table.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -197,9 +198,9 @@ fetchCandidates()
           </div>
         </div>
         <div class="actions">
-          <button class="ui deny button">
+          <Button color="secondary">
             {{ t('components.library.radios.Filter.cancelButton') }}
-          </button>
+          </Button>
         </div>
       </semantic-modal>
     </td>

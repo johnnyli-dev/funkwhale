@@ -4,6 +4,8 @@ import { useI18n } from 'vue-i18n'
 import { useClipboard, useVModel } from '@vueuse/core'
 import { useStore } from '~/store'
 
+import Button from '~/components/ui/Button.vue'
+
 interface Events {
   (e: 'update:modelValue', value: string): void
 }
@@ -53,22 +55,20 @@ const copyPassword = () => {
       name="password"
       :type="passwordInputType"
     >
-    <button
+    <Button
       type="button"
       :title="labels.title"
-      class="ui icon button"
+      icon="bi-eye"
       @click.prevent="showPassword = !showPassword"
     >
-      <i class="eye icon" />
-    </button>
-    <button
+    </Button>
+    <Button
       v-if="copyButton && canCopy"
       type="button"
-      class="ui icon button"
+      icon="bi-copy"
       :title="labels.copy"
       @click.prevent="copyPassword"
     >
-      <i class="copy icon" />
-    </button>
+    </Button>
   </div>
 </template>

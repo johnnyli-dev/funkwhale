@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Upload } from '~/types'
-
-import SemanticModal from '~/components/semantic/Modal.vue'
 import { useVModel } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
+
+import SemanticModal from '~/components/semantic/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface ErrorEntry {
   key: string
@@ -183,9 +184,9 @@ const getErrorData = (upload: Upload) => {
       </div>
     </div>
     <div class="actions">
-      <button class="ui deny button">
+      <Button color="secondary">
         {{ t('components.library.ImportStatusModal.button.close') }}
-      </button>
+      </Button>
     </div>
   </semantic-modal>
 </template>

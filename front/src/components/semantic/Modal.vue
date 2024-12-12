@@ -1,26 +1,15 @@
 <script setup lang="ts">
-import { useFocusTrap } from '@vueuse/integrations/useFocusTrap'
-import { computed, onBeforeUnmount, ref, watchEffect } from 'vue'
-import { useVModel } from '@vueuse/core'
+import { ref } from 'vue'
+import { computed } from 'vue'
 import { useStore } from '~/store'
 import Modal from '~/components/ui/Modal.vue'
 
-interface Events {
-  (e: 'update:show', show: boolean): void
-  (e: 'approved'): void
-  (e: 'deny'): void
-  (e: 'show'): void
-  (e: 'hide'): void
-}
-
 interface Props {
-  show: boolean
   fullscreen?: boolean
   scrolling?: boolean
   additionalClasses?: string[]
 }
 
-const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
   fullscreen: true,
   scrolling: false,
@@ -34,20 +23,17 @@ const classes = computed(() => [
     'overlay fullscreen': props.fullscreen && ['phone', 'tablet'].includes(store.getters['ui/windowSize'])
   }
 ])
+
+const isOpen = ref(false)
+
 </script>
 
 <template>
-  <!-- TODO: Replace this file with `components/ui/Modal` -->
-  <!-- <Modal
-    :model-value="show"
-    @update:model-value="(value) => emit('update:show', value)"
-    :class="classes"
-    @approve="emit('approved')"
-    @deny="emit('deny')"
-    @show="emit('show')"
-    @hide="emit('hide')"
-
+  <Modal <!-- :isOpen="props.show" -->
+  title="props.title"
+  :class="classes"
   >
-    <slot />
+    <template v-if="$slots.actions" #actions>
+    </template>
   </Modal> -->
 </template>

@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import InstancePolicyForm from '~/components/manage/moderation/InstancePolicyForm.vue'
 import InstancePolicyCard from '~/components/manage/moderation/InstancePolicyCard.vue'
 import SemanticModal from '~/components/semantic/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface Props {
   target: string
@@ -59,8 +60,7 @@ const fetchData = async () => {
 </script>
 
 <template>
-  <button
-    class="ui button"
+  <Button
     @click.prevent="show = !show"
   >
     <i class="shield icon" />&nbsp;
@@ -105,10 +105,10 @@ const fetchData = async () => {
         <div class="ui hidden divider" />
       </div>
       <div class="actions">
-        <button class="ui deny button">
+        <Button color="secondary">
           {{ t('components.manage.moderation.InstancePolicyModal.button.close') }}
-        </button>
+        </Button>
       </div>
     </semantic-modal>
-  </button>
+  </Button>
 </template>

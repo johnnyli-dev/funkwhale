@@ -3,6 +3,7 @@ import type { BackendError } from '~/types'
 
 import axios from 'axios'
 import SemanticModal from '~/components/semantic/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 import { useTimeoutFn } from '@vueuse/core'
 import { ref } from 'vue'
 
@@ -212,16 +213,15 @@ const { start: startPolling } = useTimeoutFn(poll, 1000, { immediate: false })
         </div>
       </div>
       <div class="actions">
-        <button class="ui basic cancel button">
+        <Button color="secondary">
           {{ t('components.federation.FetchButton.button.close') }}
-        </button>
-        <button
+        </Button>
+        <Button
           v-if="data && data.status === 'finished'"
-          class="ui confirm success button"
           @click.prevent="showModal = false; emit('refresh')"
         >
           {{ t('components.federation.FetchButton.button.reload') }}
-        </button>
+        </Button>
       </div>
     </semantic-modal>
   </div>

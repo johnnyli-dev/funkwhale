@@ -9,6 +9,7 @@ import axios from 'axios'
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
 import SemanticModal from '~/components/semantic/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -91,17 +92,16 @@ const showSubscribeModal = ref(false)
           />
         </div>
         <div class="actions">
-          <button class="ui basic deny button">
+          <Button color="secondary">
             {{ t('views.channels.SubscriptionsList.button.cancel') }}
-          </button>
-          <button
+          </Button>
+          <Button
             form="remote-search"
             type="submit"
-            class="ui primary button"
+            icon="bi-bookmark-check-fill"
           >
-            <i class="bookmark icon" />
             {{ t('views.channels.SubscriptionsList.button.subscribe') }}
-          </button>
+          </Button>
         </div>
       </semantic-modal>
 
