@@ -306,6 +306,7 @@ onMounted(() => {
           </div>
         </Modal>
         <Modal
+          :title="labels.theme"
           ref="themeModal"
           v-model:show="isThemeModalOpen"
           :fullscreen="false"
