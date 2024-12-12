@@ -4,7 +4,7 @@ import type { BackendError, Playlist, APIErrorResponse } from '~/types'
 import { filter, sortBy, flow } from 'lodash-es'
 import axios from 'axios'
 import { useI18n } from 'vue-i18n'
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import PlaylistForm from '~/components/playlists/Form.vue'
 import useLogger from '~/composables/useLogger'
 import { useStore } from '~/store'
@@ -78,14 +78,17 @@ const addToPlaylist = async (playlistId: number, allowDuplicates: boolean) => {
 }
 
 store.dispatch('playlists/fetchOwn')
+const playlistIsOpen = store.state.playlists.showModal
 </script>
 
 <template>
-  <semantic-modal
-    v-model:show="store.state.playlists.showModal"
+  <Modal
+    v-model=playlistIsOpen
+    title="t('components.playlists.PlaylistModal.header.addToPlaylist')"
   >
     <h4 class="header">
       <template v-if="track">
+      // TODO: Check subheader
         <h2 class="ui header">
           {{ t('components.playlists.PlaylistModal.header.addToPlaylist') }}
           <div class="ui sub header">
@@ -241,5 +244,5 @@ store.dispatch('playlists/fetchOwn')
         {{ t('components.playlists.PlaylistModal.button.cancel') }}
       </button>
     </div>
-  </semantic-modal>
+  </Modal>
 </template>

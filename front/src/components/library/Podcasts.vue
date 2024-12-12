@@ -3,8 +3,10 @@ import type { OrderingProps } from '~/composables/navigation/useOrdering'
 import type { Artist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
+import Popover from "~/components/ui/Popover.vue"
+import PopoverItem from "~/components/ui/popover/PopoverItem.vue"
 
-import { computed, ref, watch, onMounted } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
 import { useI18n } from 'vue-i18n'
 import { syncRef } from '@vueuse/core'
@@ -12,11 +14,10 @@ import { sortedUniq } from 'lodash-es'
 import { useStore } from '~/store'
 
 import axios from 'axios'
-import $ from 'jquery'
 
 import TagsSelector from '~/components/library/TagsSelector.vue'
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import ArtistCard from '~/components/artist/Card.vue'
 import Pagination from '~/components/vui/Pagination.vue'
 
@@ -103,12 +104,12 @@ const search = () => {
   q.value = query.value
 }
 
+const artistOrdering = ref(false)
+
 onOrderingUpdate(() => {
   page.value = 1
   fetchData()
 })
-
-onMounted(() => $('.ui.dropdown').dropdown())
 
 const { t } = useI18n()
 const labels = computed(() => ({
@@ -157,19 +158,16 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           </div>
           <div class="field">
             <label for="artist-ordering">{{ t('components.library.Podcasts.ordering.label') }}</label>
-            <select
-              id="artist-ordering"
-              v-model="ordering"
-              class="ui dropdown"
-            >
-              <option
+            <Popover v-model:open="artistOrdering">
+              <OptionsButton @click="artistOrdering = !artistOrdering" id="artist-ordering" v-model="ordering"/>
+              <PopoverItem
                 v-for="(option, key) in orderingOptions"
                 :key="key"
                 :value="option[0]"
               >
                 {{ sharedLabels.filters[option[1]] }}
-              </option>
-            </select>
+              </PopoverItem>
+            </Popover>
           </div>
           <div class="field">
             <label for="artist-ordering-direction">{{ t('components.library.Podcasts.ordering.direction.label') }}</label>
@@ -259,14 +257,11 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         />
       </div>
     </section>
-    <semantic-modal
+    <Modal
       v-model:show="showSubscribeModal"
-      class="tiny"
-      :fullscreen="false"
+      title="t('components.library.Podcasts.modal.subscription.header')"
+      <!-- class="tiny" TODO: check if necessary -->
     >
-      <h2 class="header">
-        {{ t('components.library.Podcasts.modal.subscription.header') }}
-      </h2>
       <div
         ref="modalContent"
         class="scrolling content"
@@ -292,6 +287,6 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           {{ t('components.library.Podcasts.button.subscribe') }}
         </button>
       </div>
-    </semantic-modal>
+    </Modal>
   </main>
 </template>

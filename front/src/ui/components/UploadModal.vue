@@ -2,8 +2,11 @@
 import { computed, ref, reactive } from 'vue'
 import { useUploadsStore } from '~/ui/stores/upload'
 import { bytesToHumanSize } from '~/ui/composables/bytes'
-import UploadList from '~/ui/components/UploadList.vue'
 import { useRouter } from 'vue-router'
+import UploadList from '~/ui/components/UploadList.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Button from '~/components/ui/Button.vue'
+import Modal from '~/components/ui/Modal.vue'
 
 const uploads = useUploadsStore()
 
@@ -54,6 +57,8 @@ const continueInBackground = () => {
   return router.push('/upload/running')
 }
 
+//TODO (whole file): Translations
+
 // Sorting
 const sortItems = reactive([
   { label: 'Upload time', value: 'upload-time' },
@@ -67,25 +72,24 @@ const filterItems = reactive([
   { label: 'All', value: 'all' }
 ])
 const currentFilter = ref(filterItems[0])
-
 </script>
 
 <template>
-  <FwModal
+  <Modal
     v-model="libraryOpen"
     title="Upload music to library"
   >
-    <template #alert="{ closeAlert }">
-      <FwAlert>
+    <template #alert="closeAlert">
+      <Alert>
         Before uploading, please ensure your files are tagged properly.
         We recommend using Picard for that purpose.
 
         <template #actions>
-          <FwButton @click="closeAlert">
+          <Button @click="closeAlert">
             Got it
-          </FwButton>
+          </Button>
         </template>
-      </FwAlert>
+      </Alert>
     </template>
 
     <FwFileInput
@@ -125,24 +129,25 @@ const currentFilter = ref(filterItems[0])
           v-model="serverPath"
           class="w-full mr-4"
         />
-        <FwButton color="secondary">
+        <Button color="secondary">
           Import
-        </FwButton>
+        </Button>
       </div>
     </template>
 
     <template #actions>
-      <FwButton
+      <Button
         color="secondary"
         @click="cancel"
       >
         Cancel
-      </FwButton>
-      <FwButton @click="continueInBackground">
+      </Button>
+      <Button @click="continueInBackground">
         {{ uploads.queue.length ? 'Continue in background' : 'Save and close' }}
-      </FwButton>
+        //TODO: Translations
+      </Button>
     </template>
-  </FwModal>
+  </Modal>
 </template>
 
 <style scoped lang="scss">
