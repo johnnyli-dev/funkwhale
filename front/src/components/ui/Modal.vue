@@ -2,7 +2,7 @@
 import Button from '~/components/ui/Button.vue'
 
 const { title } = defineProps<{ title:string }>()
-const isOpen = defineModel<boolean>({ required: true })
+const isOpen = defineModel<boolean>({ default:false })
 
 // TODO:
 // - [ ] Trap focus while open
