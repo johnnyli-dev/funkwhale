@@ -28,7 +28,7 @@ const isOpen6 = ref(false)
 | Prop      | Data type         | Required? | Default | Description                        |
 | --------- | ----------------- | --------- | ------- | ---------------------------------- |
 | `title`   | `string`          | Yes       |         | The modal title                    |
-| `v-model` | `true` \| `false` | Yes       |         | Whether the modal is isOpen or not |
+| `v-model` | `true` \| `false` | No        |         | Whether the modal is isOpen or not |
 
 <Layout flex>
 
@@ -149,12 +149,12 @@ You will not be able to restore your account.
 Delete my account ...
 </Button>
 <Modal v-model="isOpen6" title="Delete account?">
-  <template #alert>
-    <Alert color="red">
+<template #alert>
+<Alert color="red">
 1 082 music files that you uploaded will be deleted.<br />
 7 879 items in your collections will be unlinked.
-    </Alert>
-  </template>
+</Alert>
+</template>
 Do you want to delete your account forever?
 
 You will not be able to restore your account.
