@@ -17,6 +17,7 @@ import $ from 'jquery'
 
 import TagsSelector from '~/components/library/TagsSelector.vue'
 import Pagination from '~/components/vui/Pagination.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -142,13 +143,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
                 name="search"
                 :placeholder="labels.searchPlaceholder"
               >
-              <button
-                class="ui icon button"
+              <Button
                 type="submit"
+                icon="bi-search"
                 :aria-label="t('components.library.Artists.button.search')"
               >
-                <i class="search icon" />
-              </button>
+              </Button>
             </div>
           </div>
           <div class="field">

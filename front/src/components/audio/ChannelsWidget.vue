@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
 import ChannelCard from '~/components/audio/ChannelCard.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface Events {
   (e: 'fetched', channels: BackendResponse<Channel>): void
@@ -75,13 +76,12 @@ fetchData()
     </div>
     <template v-if="nextPage">
       <div class="ui hidden divider" />
-      <button
+      <Button
         v-if="nextPage"
-        :class="['ui', 'basic', 'button']"
         @click="fetchData(nextPage)"
       >
         {{ t('components.audio.ChannelsWidget.button.showMore') }}
-      </button>
+      </Button>
     </template>
     <template v-if="!isLoading && channels.length === 0">
       <empty-state

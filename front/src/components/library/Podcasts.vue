@@ -3,8 +3,6 @@ import type { OrderingProps } from '~/composables/navigation/useOrdering'
 import type { Artist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
-import Popover from "~/components/ui/Popover.vue"
-import PopoverItem from "~/components/ui/popover/PopoverItem.vue"
 
 import { computed, ref, watch } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
@@ -20,6 +18,9 @@ import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
 import Modal from '~/components/ui/Modal.vue'
 import ArtistCard from '~/components/artist/Card.vue'
 import Pagination from '~/components/vui/Pagination.vue'
+import Popover from "~/components/ui/Popover.vue"
+import PopoverItem from "~/components/ui/popover/PopoverItem.vue"
+import Button from '~/components/ui/Button.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -143,13 +144,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
                 name="search"
                 :placeholder="labels.searchPlaceholder"
               >
-              <button
-                class="ui icon button"
+              <Button
+                icon="bi-search"
                 type="submit"
                 :aria-label="t('components.library.Podcasts.button.search')"
               >
-                <i class="search icon" />
-              </button>
+              </Button>
             </div>
           </div>
           <div class="field">
@@ -275,17 +275,16 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         />
       </div>
       <div class="actions">
-        <button class="ui basic deny button">
+        <Button color="secondary">
           {{ t('components.library.Podcasts.button.cancel') }}
-        </button>
-        <button
+        </Button>
+        <Button
           form="remote-search"
           type="submit"
-          class="ui primary button"
         >
           <i class="bookmark icon" />
           {{ t('components.library.Podcasts.button.subscribe') }}
-        </button>
+        </Button>
       </div>
     </Modal>
   </main>

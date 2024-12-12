@@ -18,6 +18,7 @@ import PlayButton from '~/components/audio/PlayButton.vue'
 import Button from '~/components/ui/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
+import Button from '~/components/ui/Button.vue'
 
 import updateQueryString from '~/composables/updateQueryString'
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -191,9 +192,9 @@ const open = ref(false)
                   </div>
                 </div>
                 <div class="actions">
-                  <button class="ui basic deny button">
+                  <Button color="secondary">
                     {{ t('components.library.TrackBase.button.cancel') }}
-                  </button>
+                  </Button>
                 </div>
               </semantic-modal>
               <Popover v-model:open="open">

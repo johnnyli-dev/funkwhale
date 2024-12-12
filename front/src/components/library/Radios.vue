@@ -176,13 +176,12 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
                 name="search"
                 :placeholder="labels.searchPlaceholder"
               >
-              <button
-                class="ui icon button"
+              <Button
+                icon="bi-search"
                 type="submit"
                 :aria-label="t('components.library.Radios.button.search')"
               >
-                <i class="search icon" />
-              </button>
+              </Button>
             </div>
           </div>
           <div class="field">

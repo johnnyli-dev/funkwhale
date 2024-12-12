@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
+import Button from '~/components/ui/Button.vue'
 
 interface Events {
   (e: 'refresh'): void
@@ -30,13 +31,12 @@ withDefaults(defineProps<Props>(), {
     </h4>
     <div class="inline center aligned text">
       <slot />
-      <button
+      <Button
         v-if="refresh"
-        class="ui button"
         @click="emit('refresh')"
       >
         {{ t('components.common.EmptyState.button.refresh') }}
-      </button>
+      </Button>
     </div>
   </div>
 </template>

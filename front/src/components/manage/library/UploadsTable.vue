@@ -14,6 +14,7 @@ import axios from 'axios'
 import ImportStatusModal from '~/components/library/ImportStatusModal.vue'
 import ActionTable from '~/components/common/ActionTable.vue'
 import Pagination from '~/components/vui/Pagination.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useSmartSearch from '~/composables/navigation/useSmartSearch'
 import useSharedLabels from '~/composables/locale/useSharedLabels'
@@ -334,13 +335,13 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
             >
               {{ getImportStatusChoice(scope.obj.import_status).label }}
             </a>
-            <button
-              class="ui tiny basic icon button"
+            <Button
+              class="tiny"
+              icon="bi-question-circle"
               :title="sharedLabels.fields.import_status.label"
               @click="detailedUpload = scope.obj; showUploadDetailModal = true"
             >
-              <i class="question circle outline icon" />
-            </button>
+            </Button>
           </td>
           <td>
             <span v-if="scope.obj.size">{{ humanSize(scope.obj.size) }}</span>
