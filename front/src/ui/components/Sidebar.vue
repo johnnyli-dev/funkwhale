@@ -7,6 +7,7 @@ import { useStore } from '~/store'
 import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 import Pill from '~/components/ui/Pill.vue'
+import Link from '~/components/ui/Link.vue'
 
 const searchQuery = ref('')
 
@@ -99,13 +100,13 @@ const uploads = useUploadsStore()
 
       <h3>Explore</h3>
       <nav class="button-list">
-        <Button
+        <Link to="/content"
           color="secondary"
           variant="ghost"
           icon="bi-compass"
         >
           All Funkwhale
-        </Button>
+      </Link>
         <Button
           color="secondary"
           variant="ghost"

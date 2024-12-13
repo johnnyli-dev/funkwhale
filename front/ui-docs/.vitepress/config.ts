@@ -39,6 +39,9 @@ export default defineConfig({
               { text: 'Tabs', link: '/components/ui/tabs' },
             ],
           },
+          { text: 'Link',
+            link: 'components/ui/link'
+          },
           {
             text: 'Form',
             items: [
