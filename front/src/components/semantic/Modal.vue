@@ -29,11 +29,5 @@ const isOpen = ref(false)
 </script>
 
 <template>
-  <Modal <!-- :isOpen="props.show" -->
-  title="props.title"
-  :class="classes"
-  >
-    <template v-if="$slots.actions" #actions>
-    </template>
-  </Modal> -->
+  (Semantic Modal)
 </template>
