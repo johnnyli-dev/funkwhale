@@ -16,6 +16,7 @@ import useLogger from '~/composables/useLogger'
 import SubsonicTokenForm from '~/components/auth/SubsonicTokenForm.vue'
 import AttachmentInput from '~/components/common/AttachmentInput.vue'
 import PasswordInput from '~/components/forms/PasswordInput.vue'
+import Button from '~/components/ui/Button.vue'
 
 const SETTINGS_ORDER: FieldId[] = ['summary', 'privacy_level']
 
@@ -336,12 +337,12 @@ fetchOwnedApps()
               :field-id="f.id"
             />
           </div>
-          <button
-            :class="['ui', { loading: isLoading }, 'button']"
+          <Button
+            is-loading="true"
             type="submit"
           >
             {{ t('components.auth.Settings.button.updateSettings') }}
-          </button>
+          </Button>
         </form>
       </section>
       <section class="ui text container">
@@ -471,13 +472,12 @@ fetchOwnedApps()
           {{ t('components.auth.Settings.description.contentFilters') }}
         </p>
 
-        <button
-          class="ui icon button"
+        <Button
+          icon="bi-arrow-clockwise"
           @click="store.dispatch('moderation/fetchContentFilters')"
         >
-          <i class="refresh icon" />&nbsp;
           {{ t('components.auth.Settings.button.refresh') }}
-        </button>
+        </Button>
         <h3 class="ui header">
           {{ t('components.auth.Settings.header.hiddenArtists') }}
         </h3>
@@ -507,12 +507,11 @@ fetchOwnedApps()
                 <human-date :date="filter.creation_date" />
               </td>
               <td>
-                <button
-                  class="ui basic tiny button"
+                <Button
                   @click="store.dispatch('moderation/deleteContentFilter', filter.uuid)"
                 >
                   {{ t('components.auth.Settings.button.delete') }}
-                </button>
+                </Button>
               </td>
             </tr>
           </tbody>
@@ -532,13 +531,13 @@ fetchOwnedApps()
         <p>
           {{ t('components.auth.Settings.description.authorizedApps') }}
         </p>
-        <button
-          :class="['ui', 'icon', { loading: isLoadingApps }, 'button']"
+        <Button
+          icon="bi-arrow-clockwise"
+          :is-loading="isLoadingApps"
           @click="fetchApps()"
         >
-          <i class="refresh icon" />&nbsp;
           {{ t('components.auth.Settings.button.refresh') }}
-        </button>
+        </Button>
         <table
           v-if="apps.length > 0"
           class="ui compact very basic unstackable table"
@@ -659,8 +658,10 @@ fetchOwnedApps()
                 >
                   {{ t('components.auth.Settings.button.edit') }}
                 </router-link>
-                <dangerous-button
-                  :class="['ui', 'tiny', 'danger', { loading: isDeleting.has(app.client_id) }, 'button']"
+                <Button
+                  color="destructive"
+                  :is-loading="isDeleting.has(app.client_id)"
+                  class="tiny"
                   @confirm="deleteApp(app.client_id)"
                 >
                   {{ t('components.auth.Settings.button.remove') }}
@@ -679,7 +680,7 @@ fetchOwnedApps()
                       {{ t('components.auth.Settings.button.removeApp') }}
                     </div>
                   </template>
-                </dangerous-button>
+                </Button>
               </td>
             </tr>
           </tbody>
@@ -765,12 +766,11 @@ fetchOwnedApps()
               required
             />
           </div>
-          <button
+          <Button
             type="submit"
-            class="ui button"
           >
             {{ t('components.auth.Settings.button.update') }}
-          </button>
+          </Button>
         </form>
       </section>
       <section class="ui text container">

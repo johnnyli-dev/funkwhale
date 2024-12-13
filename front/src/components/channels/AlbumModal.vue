@@ -2,6 +2,8 @@
 import type { Channel } from '~/types'
 import SemanticModal from '~/components/semantic/Modal.vue'
 import ChannelAlbumForm from '~/components/channels/AlbumForm.vue'
+import Button from '~/components/ui/Button.vue'
+
 import { watch, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -56,16 +58,16 @@ defineExpose({
       />
     </div>
     <div class="actions">
-      <button class="ui basic cancel button">
+      <Button color="secondary">
         {{ t('components.channels.AlbumModal.button.cancel') }}
-      </button>
-      <button
-        :class="['ui', 'primary', {loading: isLoading}, 'button']"
+      </Button>
+      <Button
+        :is-loading="isLoading"
         :disabled="!submittable"
         @click.stop.prevent="albumForm.submit()"
       >
         {{ t('components.channels.AlbumModal.button.create') }}
-      </button>
+      </Button>
     </div>
   </semantic-modal>
 </template>

@@ -12,6 +12,7 @@ import axios from 'axios'
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 import TrackTable from '~/components/audio/track/Table.vue'
 import AlbumCard from '~/components/album/Card.vue'
+import Button from '~/components/ui/Button.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -77,12 +78,12 @@ const loadMoreAlbums = async () => {
         >
           {{ t('components.library.ArtistDetail.link.filter') }}
         </router-link>
-        <button
-          class="ui basic tiny button"
+        <Button
+          class="tiny"
           @click="store.dispatch('moderation/deleteContentFilter', contentFilter.uuid)"
         >
           {{ t('components.library.ArtistDetail.button.filter') }}
-        </button>
+        </Button>
       </div>
     </div>
     <section
@@ -106,13 +107,13 @@ const loadMoreAlbums = async () => {
         />
       </div>
       <div class="ui hidden divider" />
-      <button
+      <Button
         v-if="loadMoreAlbumsUrl !== null"
-        :class="['ui', {loading: isLoadingMoreAlbums}, 'button']"
+        :is-loading="isLoadingMoreAlbums"
         @click="loadMoreAlbums()"
       >
         {{ t('components.library.ArtistDetail.button.more') }}
-      </button>
+      </Button>
     </section>
     <section
       v-if="tracks.length > 0"
