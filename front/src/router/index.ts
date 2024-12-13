@@ -5,7 +5,12 @@ import { forceInstanceChooser } from './guards'
 import routesV1 from './routes'
 import routesV2 from '~/ui/routes'
 
-const isUIv2 = useLocalStorage('ui-v2', false)
+// TODO:
+// Research...
+// - "What is the use case for this toggle?"
+// - "Is Local Storage (persistence on a specific browser
+//    on a specific machine) the right place?"
+const isUIv2 = useLocalStorage('ui-v2', true)
 const routes = isUIv2.value ? routesV2 : routesV1
 
 const router = createRouter({

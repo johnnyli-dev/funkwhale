@@ -4,6 +4,10 @@ import { useUploadsStore } from '../stores/upload'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
+import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
+import Pill from '~/components/ui/Pill.vue'
+
 const searchQuery = ref('')
 
 // Hide the fake app when the real one is loaded
@@ -29,14 +33,14 @@ const uploads = useUploadsStore()
           >
         </RouterLink>
 
-        <FwButton
+        <Button
           icon="bi:wrench"
           color="secondary"
           variant="ghost"
         />
 
         <RouterLink to="/upload" custom v-slot="{ navigate, isExactActive }">
-          <FwButton
+          <Button
             icon="bi:upload"
             color="secondary"
             variant="ghost"
@@ -55,10 +59,10 @@ const uploads = useUploadsStore()
                 />
               </div>
             </Transition>
-          </FwButton>
+          </Button>
         </RouterLink>
 
-        <FwButton
+        <Button
           icon="bi:inbox"
           color="secondary"
           variant="ghost"
@@ -86,7 +90,7 @@ const uploads = useUploadsStore()
       </nav>
 
       <div class="search">
-        <FwInput
+        <Input
           v-model="searchQuery"
           icon="bi-search"
           :placeholder="t('components.audio.SearchBar.placeholder.search')"
@@ -95,82 +99,82 @@ const uploads = useUploadsStore()
 
       <h3>Explore</h3>
       <nav class="button-list">
-        <FwButton
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-compass"
         >
           All Funkwhale
-        </FwButton>
-        <FwButton
+        </Button>
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-music-note-beamed"
         >
           Music
-        </FwButton>
-        <FwButton
+        </Button>
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-mic"
         >
           Podcasts
-        </FwButton>
+        </Button>
       </nav>
 
       <h3>Library</h3>
       <div class="pill-list">
-        <FwPill>Music</FwPill>
-        <FwPill outline>
+        <Pill>Music</Pill>
+        <Pill outline>
           Podcasts
-        </FwPill>
-        <FwPill outline>
+        </Pill>
+        <Pill outline>
           Sharing
-        </FwPill>
+        </Pill>
       </div>
       <nav class="button-list">
-        <FwButton
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-collection"
         >
           Collections
-        </FwButton>
-        <FwButton
+        </Button>
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-person"
         >
           Artists
-        </FwButton>
-        <FwButton
+        </Button>
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-disc"
         >
           Albums
-        </FwButton>
-        <FwButton
+        </Button>
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-music-note-list"
         >
           Playlists
-        </FwButton>
-        <FwButton
+        </Button>
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-question-diamond"
         >
           Radios
-        </FwButton>
-        <FwButton
+        </Button>
+        <Button
           color="secondary"
           variant="ghost"
           icon="bi-heart"
         >
           Favorites
-        </FwButton>
+        </Button>
       </nav>
     </div>
   </aside>

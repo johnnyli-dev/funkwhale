@@ -65,7 +65,12 @@ onKeyboardShortcut('h', () => toggleShortcutsModal())
 //       because we want to learn if we are authenticated at all
 store.dispatch('auth/fetchUser')
 
-const isUIv2 = useLocalStorage('ui-v2', false)
+// TODO:
+// Research...
+// - "What is the use case for this toggle?"
+// - "Is Local Storage (persistence on a specific browser
+//    on a specific machine) the right place?"
+const isUIv2 = useLocalStorage('ui-v2', true)
 </script>
 
 <template>
@@ -76,5 +81,7 @@ const isUIv2 = useLocalStorage('ui-v2', false)
 <style>
 html, body {
   font-size: 16px;
+
 }
+
 </style>
