@@ -749,6 +749,7 @@ def outbox_create_playlist(context):
         {
             "type": "Create",
             "actor": playlist.actor,
+            "id": playlist.fid,
             "object": serializers.PlaylistSerializer(playlist).data,
         }
     )
@@ -781,7 +782,7 @@ def outbox_delete_playlist(context):
 
 @inbox.register({"type": "Create", "object.type": "Playlist"})
 def inbox_create_playlist(payload, context):
-    serializer = serializers.PlaylistSerializer(data=payload)
+    serializer = serializers.PlaylistSerializer(data=payload["object"])
     serializer.is_valid(raise_exception=True)
     instance = serializer.save()
     return {"object": instance}
@@ -815,7 +816,7 @@ def inbox_update_playlist(payload, context):
         return
 
     serializer = serializers.PlaylistSerializer(data=payload["object"])
-    if serializer.is_valid():
+    if serializer.is_valid(raise_exception=True):
         playlist = serializer.save()
         # we trigger a scan since we use this activity to avoid sending many PlaylistTracks activities
         playlist.schedule_scan(actor)

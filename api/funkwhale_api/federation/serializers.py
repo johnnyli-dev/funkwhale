@@ -2318,13 +2318,13 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
     Used for playlist activities
     """
 
-    type = serializers.ChoiceField(choices=[contexts.FW.Playlist])
+    type = serializers.ChoiceField(choices=[contexts.FW.Playlist, contexts.AS.Create])
     id = serializers.URLField(max_length=500)
     uuid = serializers.UUIDField(required=False)
     name = serializers.CharField(required=False)
     attributedTo = serializers.URLField(max_length=500, required=False)
     published = serializers.DateTimeField(required=False)
-    modification_date = serializers.DateTimeField(required=False)
+    updated = serializers.DateTimeField(required=False)
     audience = serializers.ChoiceField(
         choices=[None, "https://www.w3.org/ns/activitystreams#Public"],
         required=False,
@@ -2341,8 +2341,9 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
         jsonld_mapping = common_utils.concat_dicts(
             MUSIC_ENTITY_JSONLD_MAPPING,
             {
-                "modification_date": jsonld.first_val(contexts.AS.published),
+                "updated": jsonld.first_val(contexts.AS.published),
                 "audience": jsonld.first_id(contexts.AS.audience),
+                "attributedTo": jsonld.first_id(contexts.AS.attributedTo),
             },
         )
 
@@ -2359,7 +2360,7 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
             contexts.AS.Public if playlist.privacy_level == "everyone" else ""
         )
         if playlist.modification_date:
-            payload["updated"]: playlist.modification_date.isoformat()
+            payload["updated"] = playlist.modification_date.isoformat()
         if self.context.get("include_ap_context", True):
             payload["@context"] = jsonld.get_default_context()
         return payload
@@ -2379,7 +2380,6 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
             "actor": actor,
             "name": validated_data["name"],
             "creation_date": validated_data["published"],
-            "modification_date": validated_data.get("updated", None),
             "privacy_level": validated_data["audience"],
         }
         playlist, created = playlists_models.Playlist.objects.update_or_create(
@@ -2387,6 +2387,17 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
             defaults=ap_to_fw_data,
         )
         return playlist
+
+    def validate(self, data):
+        validated_data = super().validate(data)
+        if validated_data["audience"] not in [
+            "https://www.w3.org/ns/activitystreams#Public",
+            "everyone",
+        ]:
+            raise serializers.ValidationError("Privacy_level must be everyone")
+
+        validated_data["audience"] = "everyone"
+        return validated_data
 
 
 class PlaylistCollectionSerializer(PaginatedCollectionSerializer):
