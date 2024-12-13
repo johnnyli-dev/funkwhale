@@ -72,14 +72,14 @@ const move = (idx: number, increment: number) => {
         :class="[{active: !isPreviewing}, 'item']"
         @click.stop.prevent="isPreviewing = false"
       >
-        {{ t('components.admin.SignupFormBuilder.Button.edit') }}
+        {{ t('components.admin.SignupFormBuilder.button.edit') }}
       </Button>
       <Button
         color="primary"
         :class="[{active: isPreviewing}, 'item']"
         @click.stop.prevent="isPreviewing = true"
       >
-        {{ t('components.admin.SignupFormBuilder.Button.preview') }}
+        {{ t('components.admin.SignupFormBuilder.button.preview') }}
       </Button>
     </div>
     <div

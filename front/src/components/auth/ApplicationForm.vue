@@ -7,6 +7,8 @@ import { computedEager } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { uniq } from 'lodash-es'
 
+import Button from '~/components/ui/Button.vue'
+
 import useScopes from '~/composables/auth/useScopes'
 
 interface Events {
@@ -198,8 +200,8 @@ const allScopes = computed(() => {
         </div>
       </div>
     </div>
-    <button
-      :class="['ui', {'loading': isLoading}, 'success', 'button']"
+    <Button
+      :is-loading="isLoading"
       type="submit"
     >
       <span v-if="app !== null">
@@ -208,6 +210,6 @@ const allScopes = computed(() => {
       <span v-else>
         {{ t('components.auth.ApplicationForm.button.create') }}
       </span>
-    </button>
+    </Button>
   </form>
 </template>

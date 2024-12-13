@@ -7,6 +7,7 @@ import { useStore } from '~/store'
 import axios from 'axios'
 
 import PasswordInput from '~/components/forms/PasswordInput.vue'
+import Button from '~/components/ui/Button.vue'
 
 const { t } = useI18n()
 const store = useStore()
@@ -147,9 +148,10 @@ fetchToken()
           :default-show="showToken"
         />
       </div>
-      <dangerous-button
+      <Button
         v-if="token"
-        :class="['ui', {'loading': isLoading}, 'button']"
+        color="destructive"
+        :is-loading="isLoading"
         :action="requestNewToken"
       >
         {{ t('components.auth.SubsonicTokenForm.button.newPassword') }}
@@ -168,18 +170,18 @@ fetchToken()
             {{ t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
           </div>
         </template>
-      </dangerous-button>
-      <button
+      </Button>
+      <Button
         v-else
-        color=""
-        :class="['ui', {'loading': isLoading}, 'button']"
+        :is-loading="isLoading"
         @click="requestNewToken"
       >
         {{ t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
-      </button>
-      <dangerous-button
+      </Button>
+      <Button
         v-if="token"
-        :class="['ui', {'loading': isLoading}, 'warning', 'button']"
+        :is-loading="isLoading"
+        color="destructive"
         :action="disable"
       >
         {{ t('components.auth.SubsonicTokenForm.button.disable') }}
@@ -198,7 +200,7 @@ fetchToken()
             {{ t('components.auth.SubsonicTokenForm.button.confirmDisable') }}
           </div>
         </template>
-      </dangerous-button>
+      </Button>
     </template>
   </form>
 </template>
