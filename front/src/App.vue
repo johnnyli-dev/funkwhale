@@ -113,5 +113,7 @@ store.dispatch('auth/fetchUser')
 <style>
 html, body {
   font-size: 16px;
+
 }
+
 </style>

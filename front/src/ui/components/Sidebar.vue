@@ -20,6 +20,10 @@ const isCollapsed = ref(true)
 const route = useRoute()
 watch(() => route.path, () => ( isCollapsed.value = true ))
 
+import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
+import Pill from '~/components/ui/Pill.vue'
+
 const searchQuery = ref('')
 
 // Hide the fake app when the real one is loaded
