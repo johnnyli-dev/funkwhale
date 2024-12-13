@@ -183,7 +183,13 @@ const uploads = useUploadsStore()
 
 <style scoped lang="scss">
 aside {
-  background: var(--fw-beige-300);
+  @include light-theme {
+    background: var(--fw-beige-300);
+  }
+  @include dark-theme {
+    background: var(--fw-blue-700);
+  }
+
   height: 100%;
 
   > .sticky-content {
@@ -288,6 +294,12 @@ aside {
       margin: 0;
       padding: 0 32px 8px;
       color: var(--fw-gray-700);
+      @include light-theme {
+        color: var(--fw-gray-700);
+      }
+      @include dark-theme {
+        color: var(--fw-blue-100);
+      }
       font-size: 14px;
       line-height: 1.2;
     }

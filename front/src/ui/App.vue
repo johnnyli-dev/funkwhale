@@ -10,7 +10,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="grid">
+  <div class="funkwhale grid">
     <Sidebar />
     <main>
       <RouterView />

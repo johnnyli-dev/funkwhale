@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { type RouterLinkProps, RouterLink } from 'vue-router';
-const { to, icon } = defineProps<RouterLinkProps & {
+import { type ColorProps, useColor } from '~/composables/colors';
+const { to, icon, color } = defineProps<RouterLinkProps & ColorProps & {
     icon?: string;
     variant?: 'solid' | 'outline' | 'ghost'
   }>()
+
+const colorClass = useColor(() => color)
 
 const isExternalLink = computed(() => {
   return typeof to === 'string' && to.startsWith('http')
@@ -12,19 +15,17 @@ const isExternalLink = computed(() => {
 </script>
 
 <template>
-  <a v-if="isExternalLink" :class="$style.external" :href="to?.toString()" target="_blank">
+  <a v-if="isExternalLink" :class="[$style.external, $style[colorClass]]" :href="to?.toString()" target="_blank">
       <slot />
   </a>
-  <RouterLink v-if="to && !isExternalLink" :to="to" v-slot="{ isActive, href, navigate }">
-     <a :href="href" @click="navigate" :class="{ [$style.active]: isActive }">
-      <slot />
+  <RouterLink v-if="to && !isExternalLink" :to="to" :class="$style[colorClass]">
+     <slot />
       <i v-if="icon" :class="['bi', icon]" />
-    </a>
   </RouterLink>
 </template>
 
 <style module lang="scss">
-  .active { background:red; }
+  .active { outline: 3px solid red; }
   .external { outline: 3px dotted blue; }
   a {
     background-color: var(--fw-bg-color);

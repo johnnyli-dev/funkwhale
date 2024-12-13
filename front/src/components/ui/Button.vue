@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, useSlots, onMounted } from 'vue'
-import { useColor, type ColorProps } from '~/composables/colors'
+import { type ColorProps, useColor } from '~/composables/colors'
 
 import Loader from '~/components/ui/Loader.vue'
 
