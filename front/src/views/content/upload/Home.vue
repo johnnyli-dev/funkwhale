@@ -68,13 +68,11 @@ fetchLibraries()
 fetchChannels()
 
 const libraryCreated = (library: Library) => {
-  router.SpEush({ name: 'library.detail', params: { id: library.uuid } })
+  router.push({ name: 'library.detail', params: { id: library.uuid } })
 }
 
 // LIBRARIES END
 
-
-const { t } = useI18n()
 
 const labels = computed(() => ({
   title: t('views.content.Home.title')

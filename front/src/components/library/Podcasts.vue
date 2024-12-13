@@ -260,7 +260,6 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     <Modal
       v-model:show="showSubscribeModal"
       title="t('components.library.Podcasts.modal.subscription.header')"
-      <!-- class="tiny" TODO: check if necessary -->
     >
       <div
         ref="modalContent"
