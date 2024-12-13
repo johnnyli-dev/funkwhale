@@ -38,7 +38,7 @@ const uploads = useUploadsStore()
           color="secondary"
           variant="ghost"
         />
-        //TODO: Replace button with link because navigate is not working on new Button
+        <!-- TODO: Replace button with link because navigate is not working on new Button -->
         <RouterLink to="/upload" custom v-slot="{ navigate, isExactActive }">
           <button
             icon="bi:upload"
