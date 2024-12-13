@@ -338,7 +338,7 @@ fetchOwnedApps()
             />
           </div>
           <Button
-            is-loading="true"
+            :is-loading="isLoading"
             type="submit"
           >
             {{ t('components.auth.Settings.button.updateSettings') }}

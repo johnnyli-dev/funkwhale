@@ -22,7 +22,7 @@ const handleClick = (event: MouseEvent) => {
       <slot name="image" />
     </div>
     <div class="pill-content">
-      <slot />
+      <slot name="pill-content" />
     </div>
   </button>
 </template>
