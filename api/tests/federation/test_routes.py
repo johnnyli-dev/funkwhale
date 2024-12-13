@@ -1174,6 +1174,7 @@ def test_outbox_create_playlist(factories, mocker):
     serializer = serializers.ActivitySerializer(
         {
             "type": "Create",
+            "id": playlist.fid,
             "actor": playlist.actor,
             "object": serializers.PlaylistSerializer(playlist).data,
         }
@@ -1186,7 +1187,9 @@ def test_outbox_create_playlist(factories, mocker):
 
 def test_inbox_create_playlist(factories, mocker):
     actor = factories["federation.Actor"]()
-    playlist = factories["playlists.Playlist"](actor=actor, local=True)
+    playlist = factories["playlists.Playlist"](
+        actor=actor, local=True, privacy_level="everyone"
+    )
     plt = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
 
     playlist_data = serializers.PlaylistSerializer(playlist).data
@@ -1211,7 +1214,7 @@ def test_inbox_create_playlist(factories, mocker):
     assert not playlists_models.PlaylistTrack.objects.filter(uuid=plt.uuid).exists()
 
     result = routes.inbox_create_playlist(
-        playlist_data,
+        {"object": playlist_data},
         context={
             "actor": playlist.actor,
             "raise_exception": True,
@@ -1220,6 +1223,7 @@ def test_inbox_create_playlist(factories, mocker):
 
     assert init.call_count == 1
     args = init.call_args
+    args[1]["data"]["updated"] = result["object"].modification_date.isoformat()
     assert args[1]["data"] == serializers.PlaylistSerializer(result["object"]).data
     assert create.call_count == 1
 
@@ -1232,7 +1236,9 @@ def test_inbox_create_playlist(factories, mocker):
 
 def test_inbox_create_playlist_tracks(factories, mocker):
     actor = factories["federation.Actor"]()
-    playlist = factories["playlists.Playlist"](actor=actor, local=True)
+    playlist = factories["playlists.Playlist"](
+        actor=actor, local=True, privacy_level="everyone"
+    )
     plt = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
     plt1 = factories["playlists.PlaylistTrack"](playlist=playlist, index=1, local=True)
     plt2 = factories["playlists.PlaylistTrack"](playlist=playlist, index=2, local=True)
@@ -1340,8 +1346,12 @@ def test_inbox_delete_playlist(factories, mocker):
 
 def test_inbox_update_playlist(factories, mocker):
     actor = factories["federation.Actor"]()
-    playlist = factories["playlists.Playlist"](actor=actor, local=True)
-    playlist_updated = factories["playlists.Playlist"](actor=actor, local=True)
+    playlist = factories["playlists.Playlist"](
+        actor=actor, local=True, privacy_level="everyone"
+    )
+    playlist_updated = factories["playlists.Playlist"](
+        actor=actor, local=True, privacy_level="everyone"
+    )
 
     plt = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
     factories["playlists.PlaylistTrack"](playlist=playlist, index=1, local=True)
@@ -1357,5 +1367,6 @@ def test_inbox_update_playlist(factories, mocker):
             "raise_exception": True,
         },
     )
-
+    playlist_data["updated"] = result.modification_date.isoformat()
     assert serializers.PlaylistSerializer(result).data == playlist_data
+    assert result.fid == playlist.fid

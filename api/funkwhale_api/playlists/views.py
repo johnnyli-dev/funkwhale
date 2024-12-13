@@ -10,9 +10,9 @@ from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 
 from funkwhale_api.common import fields, permissions
+from funkwhale_api.federation import routes
 from funkwhale_api.music import models as music_models
 from funkwhale_api.music import serializers as music_serializers
-from funkwhale_api.federation import routes
 from funkwhale_api.music import utils as music_utils
 from funkwhale_api.users.oauth import permissions as oauth_permissions
 
@@ -72,14 +72,14 @@ class PlaylistViewSet(
             pl = serializer.save()
             routes.outbox.dispatch(
                 {"type": "Update", "object": {"type": "Playlist"}},
-                context={"playlist": pl},
+                context={"playlist": pl, "actor": playlist.actor},
             )
             return Response(serializers.PlaylistSerializer(pl).data, status=201)
 
         response = super().retrieve(request, *args, **kwargs)
         routes.outbox.dispatch(
             {"type": "Update", "object": {"type": "Playlist"}},
-            context={"playlist": self.get_object()},
+            context={"playlist": self.get_object(), "actor": playlist.actor},
         )
         return response
 
@@ -106,7 +106,7 @@ class PlaylistViewSet(
         headers = self.get_success_headers(serializer.data)
         routes.outbox.dispatch(
             {"type": "Create", "object": {"type": "Playlist"}},
-            context={"playlist": playlist},
+            context={"playlist": playlist, "actor": playlist.actor},
         )
         return Response(
             serializer.data, status=status.HTTP_201_CREATED, headers=headers
@@ -117,7 +117,7 @@ class PlaylistViewSet(
         self.perform_destroy(playlist)
         routes.outbox.dispatch(
             {"type": "Delete", "object": {"type": "Playlist"}},
-            context={"playlist": playlist},
+            context={"playlist": playlist, "actor": playlist.actor},
         )
         return Response(status=status.HTTP_204_NO_CONTENT)
 
