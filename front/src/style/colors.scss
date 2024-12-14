@@ -134,13 +134,13 @@
 
         &.is-hovered,
         &:hover {
-          --fw-bg-color: var(--fw-gray-300);
+          --fw-bg-color: var(--fw-gray-200);
         }
 
         &.is-active,
         &.active,
         &:active {
-          --fw-bg-color: var(--fw-gray-400);
+          --fw-bg-color: var(--fw-gray-300);
           &.router-link-exact-active {
             --fw-bg-color: var(--fw-gray-500);
           }
