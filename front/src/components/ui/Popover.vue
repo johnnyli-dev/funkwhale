@@ -71,7 +71,7 @@ const position = computed(() => {
 })
 
 // Popover close stack
-let stack = inject(POPOVER_INJECTION_KEY)
+let stack = inject(POPOVER_INJECTION_KEY, [ref(false)])
 if (!stack) {
   provide(POPOVER_INJECTION_KEY, stack = shallowReactive([]))
 }
