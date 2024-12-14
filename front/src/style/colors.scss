@@ -98,7 +98,7 @@
 
 .funkwhale {
   @include light-theme {
-    &.is-primary {
+    .is-primary {
       --fw-bg-color: var(--fw-blue-400);
       --fw-text-color: var(--fw-blue-010);
 
@@ -116,11 +116,14 @@
         &.is-active,
         &:active {
           --fw-bg-color: var(--fw-blue-600);
+          &.router-link-exact-active {
+            --fw-bg-color: var(--fw-blue-700);
+          }
         }
       }
     }
 
-    &.is-secondary {
+    .is-secondary {
       --fw-bg-color: var(--fw-gray-200);
       --fw-text-color: var(--fw-gray-900);
 
@@ -135,13 +138,17 @@
         }
 
         &.is-active,
+        &.active,
         &:active {
           --fw-bg-color: var(--fw-gray-400);
+          &.router-link-exact-active {
+            --fw-bg-color: var(--fw-gray-500);
+          }
         }
       }
     }
 
-    &.is-destructive {
+    .is-destructive {
       --fw-bg-color: var(--fw-red-400);
       --fw-text-color: var(--fw-red-010);
 
@@ -157,15 +164,19 @@
         }
 
         &.is-active,
+        &.active,
         &:active {
           --fw-bg-color: var(--fw-red-700);
+          &.router-link-exact-active {
+            --fw-bg-color: var(--fw-red-800);
+          }
         }
       }
     }
   }
 
   @include dark-theme {
-    &.is-primary {
+    .is-primary {
       --fw-bg-color: var(--fw-blue-600);
       --fw-text-color: var(--fw-blue-010);
 
@@ -181,35 +192,42 @@
         }
 
         &.is-active,
+        &.active,
         &:active {
           --fw-bg-color: var(--fw-blue-800);
+          &.router-link-exact-active {
+            --fw-bg-color: var(--fw-blue-900);
+          }
         }
       }
     }
 
-    &.is-secondary {
+    .is-secondary {
       --fw-bg-color: var(--fw-gray-700);
       --fw-text-color: var(--fw-red-010);
 
       &.is-colored {
-        &[disabled] {
-          --fw-bg-color: var(--fw-gray-600) !important;
-          --fw-text-color: var(--fw-gray-950) !important;
-        }
-
         &.is-hovered,
         &:hover {
           --fw-bg-color: var(--fw-gray-800);
         }
 
         &.is-active,
+        &.active,
         &:active {
           --fw-bg-color: var(--fw-gray-900);
+          &.router-link-exact-active {
+            --fw-bg-color: var(--fw-gray-950);
+          }
         }
+      }
+      &[disabled] {
+        --fw-bg-color: var(--fw-gray-600)
+        --fw-text-color: var(--fw-gray-950)
       }
     }
 
-    &.is-destructive {
+    .is-destructive {
       --fw-bg-color: var(--fw-red-600);
       --fw-text-color: var(--fw-red-010);
 
@@ -225,6 +243,7 @@
         }
 
         &.is-active,
+        &.active,
         &:active {
           --fw-bg-color: var(--fw-red-800);
         }
