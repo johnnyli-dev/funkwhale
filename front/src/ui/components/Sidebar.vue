@@ -99,28 +99,29 @@ const uploads = useUploadsStore()
       </div>
 
       <h3>Explore</h3>
+
       <nav class="button-list">
-        <Link to="/content"
+        <Link to="/library"
           color="secondary"
           variant="ghost"
           icon="bi-compass"
         >
-          All Funkwhale
-      </Link>
-        <Button
+          All of Funkwhale
+        </Link>
+        <Link to="/library/music"
           color="secondary"
           variant="ghost"
           icon="bi-music-note-beamed"
         >
           Music
-        </Button>
-        <Button
+        </Link>
+        <Link to="/library/podcasts"
           color="secondary"
           variant="ghost"
           icon="bi-mic"
         >
           Podcasts
-        </Button>
+        </Link>
       </nav>
 
       <h3>Library</h3>
