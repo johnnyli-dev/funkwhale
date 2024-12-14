@@ -4,7 +4,6 @@ import { useUploadsStore } from '../stores/upload'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
-import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 import Pill from '~/components/ui/Pill.vue'
 import Link from '~/components/ui/Link.vue'
