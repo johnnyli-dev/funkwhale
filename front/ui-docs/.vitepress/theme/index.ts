@@ -3,7 +3,7 @@ import { createI18n } from 'vue-i18n'
 import DefaultTheme from 'vitepress/theme'
 import en from '../../../src/locales/en_US.json'
 
-import Layout from './Layout.vue'
+import Theme from './Theme.vue'
 
 import { createRouter, createWebHistory } from 'vue-router'
 
@@ -13,7 +13,7 @@ const routes = routesV2
 
 export default {
   ...DefaultTheme,
-  Layout: Layout,
+  Theme: Theme,
   enhanceApp({ app }) {
     const i18n = createI18n({
       legacy: false,

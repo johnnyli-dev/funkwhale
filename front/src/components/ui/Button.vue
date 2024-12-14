@@ -33,8 +33,6 @@ const isLoading = computed(() => props.isLoading || internalLoader.value)
 
 const button = ref()
 
-console.log("props.autofocus", props.autofocus)
-
 const click = async (...args: any[]) => {
   internalLoader.value = true
 
