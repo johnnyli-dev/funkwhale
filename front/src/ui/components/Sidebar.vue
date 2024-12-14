@@ -33,7 +33,7 @@ const uploads = useUploadsStore()
           >
         </Link>
 
-        <Link to="todo:settings"
+        <Link to="/settings"
           icon="bi-wrench"
           color="secondary"
           variant="ghost">
@@ -57,12 +57,12 @@ const uploads = useUploadsStore()
             </Transition>
         </Link>
 
-        <Link to="TODO/inbox"
+        <Link to="/inbox"
           icon="bi-inbox"
           color="secondary"
           variant="ghost"
         />
-        <Link to="TODO/inbox"
+        <Link to="/inbox"
           icon="bi-inbox"
           color="secondary"
           variant="ghost"
@@ -103,28 +103,28 @@ const uploads = useUploadsStore()
       </nav>
 
       <nav class="button-list">
-        <Link to="/"
+        <Link to="/library/artists"
           color="secondary"
           variant="ghost"
           icon="bi-person"
         >
           Artists
         </Link>
-        <Link to="/"
+        <Link to="/library/albums"
           color="secondary"
           variant="ghost"
           icon="bi-disc"
         >
           Albums
         </Link>
-        <Link to="/"
+        <Link to="/library/playlists"
           color="secondary"
           variant="ghost"
           icon="bi-music-note-list"
         >
           Playlists
         </Link>
-        <Link to="/"
+        <Link to="/library/radios"
           color="secondary"
           variant="ghost"
           icon="bi-question-diamond"
@@ -147,6 +147,17 @@ const uploads = useUploadsStore()
         </Link>
       </nav>
     <h3>Channels</h3>
+    <nav class="footer inline menu">
+      <Link to="/about">
+        {{ t('components.Sidebar.link.about') }}
+      </Link>
+      <Link to="/privacy">
+        Privacy
+      </Link>
+      <Link to="/legal">
+        Legal
+      </Link>
+    </nav>
     </div>
   </aside>
 </template>
