@@ -25,3 +25,7 @@ emit('internal:id', id)
     <slot name="after" />
   </div>
 </template>
+
+<style scoped>
+  div { color:var(--fw-text-color); }
+</style>

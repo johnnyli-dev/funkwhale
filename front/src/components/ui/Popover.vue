@@ -36,6 +36,12 @@ const { width: popoverWidth, height: popoverHeight } = useElementBounding(popove
 whenever(open, update, { immediate: true })
 
 const { width: screenWidth, height: screenHeight } = useScreenSize()
+
+// TODO (basic functionality):
+// - I can't operate the popup with a keyboard. Remove barrier for people not using a mouse (A11y)
+// - Switching to submenus is error-prone. When moving cursor into freshly opened submenu, it should not close if the cursor crosses another menu item
+// - Large menus disappear. When menus get big, they need to scroll.
+
 const position = computed(() => {
   if (positioning === 'vertical' || isMobile.value) {
     let offsetTop = top.value + height.value

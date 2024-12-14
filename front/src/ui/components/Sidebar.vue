@@ -7,6 +7,8 @@ import { useStore } from '~/store'
 import Input from '~/components/ui/Input.vue'
 import Pill from '~/components/ui/Pill.vue'
 import Link from '~/components/ui/Link.vue'
+import ActorAvatar from '~/components/common/ActorAvatar.vue'
+import UserMenu from './UserMenu.vue'
 
 const searchQuery = ref('')
 
@@ -57,25 +59,8 @@ const uploads = useUploadsStore()
             </Transition>
         </Link>
 
-        <Link to="/settings"
-          icon="bi-person-fill"
-          color="secondary"
-          variant="ghost"
-        >
-          <img
-            v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"
-            alt=""
-            :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.medium_square_crop)"
-          >
-          <actor-avatar
-            v-else-if="store.state.auth.authenticated"
-            :actor="{preferred_username: store.state.auth.username, full_username: store.state.auth.username,}"
-          />
-          <i
-            v-else
-            class="cog icon"
-          />
-        </Link>
+        <UserMenu />
+
       </nav>
 
       <div class="search">
