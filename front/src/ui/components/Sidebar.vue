@@ -33,7 +33,7 @@ const uploads = useUploadsStore()
           >
         </Link>
 
-        <Link to="/settings"
+        <Link to="/manage/settings"
           icon="bi-wrench"
           color="secondary"
           variant="ghost">
@@ -57,13 +57,8 @@ const uploads = useUploadsStore()
             </Transition>
         </Link>
 
-        <Link to="/inbox"
-          icon="bi-inbox"
-          color="secondary"
-          variant="ghost"
-        />
-        <Link to="/inbox"
-          icon="bi-inbox"
+        <Link to="/settings"
+          icon="bi-person-fill"
           color="secondary"
           variant="ghost"
         >
@@ -72,10 +67,10 @@ const uploads = useUploadsStore()
             alt=""
             :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.medium_square_crop)"
           >
-          <!--ActorAvatar
+          <actor-avatar
             v-else-if="store.state.auth.authenticated"
             :actor="{preferred_username: store.state.auth.username, full_username: store.state.auth.username,}"
-          /-->
+          />
           <i
             v-else
             class="cog icon"
@@ -86,6 +81,7 @@ const uploads = useUploadsStore()
       <div class="search">
         <Input
           v-model="searchQuery"
+          type="search"
           icon="bi-search"
           :placeholder="t('components.audio.SearchBar.placeholder.search')"
         />
