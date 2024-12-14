@@ -1,12 +1,13 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme'
-
-const { Layout } = DefaultTheme
+const { Theme } = DefaultTheme
 </script>
 
 <template>
-  <Layout>
-  </Layout>
+  <Theme>
+    <template>
+    </template>
+  </Theme>
 </template>
 
 <style>
