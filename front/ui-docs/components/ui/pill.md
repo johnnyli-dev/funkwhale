@@ -12,29 +12,17 @@ You can add text to pills by adding it between the `<Pill>` tags.
 | ------- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ---------------------- |
 | `color` | `primary` \| `secondary` \| `destructive` \| `blue` \| `red` \| `purple` \| `green` \| `yellow` | No        | `secondary` | Renders a colored pill |
 
-## Pill types
-
-You can assign a type to your pill to indicate what kind of information it conveys.
-
-::: details Types
-
-- Primary
-- Secondary
-- Destructive
-
-:::
-
 ### Primary
 
 Primary pills convey **positive** information.
 
 ```vue-html
-<Pill color="primary">
+<Pill primary>
   Primary pill
 </Pill>
 ```
 
-<Pill color="primary">
+<Pill primary>
   Primary pill
 </Pill>
 
@@ -61,12 +49,12 @@ This is the default type for pills. If you don't specify a type, a **secondary**
 Destructive pills convey **destructive** or **negative** information. Use these to indicate that information could cause issues such as data loss.
 
 ```vue-html
-<Pill color="destructive">
+<Pill destructive>
   Destructive pill
 </Pill>
 ```
 
-<Pill color="destructive">
+<Pill destructive>
   Destructive pill
 </Pill>
 
@@ -74,73 +62,63 @@ Destructive pills convey **destructive** or **negative** information. Use these 
 
 Funkwhale pills support a range of pastel colors to create visually appealing interfaces.
 
-::: details Colors
-
-- Red
-- Blue
-- Purple
-- Green
-- Yellow
-
-:::
-
 ### Blue
 
 ```vue-html
-<Pill color="blue">
+<Pill blue>
   Blue pill
 </Pill>
 ```
 
-<Pill color="blue">
+<Pill blue>
   Blue pill
 </Pill>
 
 ### Red
 
 ```vue-html
-<Pill color="red">
+<Pill red>
   Red pill
 </Pill>
 ```
 
-<Pill color="red">
+<Pill red>
   Red pill
 </Pill>
 
 ### Purple
 
 ```vue-html
-<Pill color="purple">
+<Pill purple>
   Purple pill
 </Pill>
 ```
 
-<Pill color="purple">
+<Pill purple>
   Purple pill
 </Pill>
 
 ### Green
 
 ```vue-html
-<Pill color="green">
+<Pill green>
   Green pill
 </Pill>
 ```
 
-<Pill color="green">
+<Pill green>
   Green pill
 </Pill>
 
 ### Yellow
 
 ```vue-html
-<Pill color="yellow">
+<Pill yellow>
   Yellow pill
 </Pill>
 ```
 
-<Pill color="yellow">
+<Pill yellow>
   Yellow pill
 </Pill>
 

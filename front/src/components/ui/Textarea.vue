@@ -186,17 +186,17 @@ const focus = () => textarea.value.focus()
       @keydown.ctrl.shift.x.exact.prevent="strikethrough" @keydown.ctrl.k.exact.prevent="link" :maxlength="max"
       :placeholder="placeholder" v-model="model" id="textarea_id" />
     <div class="textarea-buttons">
-      <Button @click="preview = !preview" icon="bi-eye" color="secondary" :is-active="preview" />
+      <Button @click="preview = !preview" icon="bi-eye" color="secondary" :aria-pressed="preview" />
 
       <div class="separator" />
 
-      <Button @click="heading1" icon="bi-type-h1" color="secondary" :is-active="isHeading1" :disabled="preview" />
-      <Button @click="heading2" icon="bi-type-h2" color="secondary" :is-active="isHeading2" :disabled="preview" />
-      <Button @click="paragraph" icon="bi-paragraph" color="secondary" :is-active="isParagraph" :disabled="preview" />
-      <Button @click="quote" icon="bi-quote" color="secondary" :is-active="isQuote" :disabled="preview" />
-      <Button @click="orderedList" icon="bi-list-ol" color="secondary" :is-active="isOrderedList"
+      <Button @click="heading1" icon="bi-type-h1" color="secondary" :aria-pressed="isHeading1" :disabled="preview" />
+      <Button @click="heading2" icon="bi-type-h2" color="secondary" :aria-pressed="isHeading2" :disabled="preview" />
+      <Button @click="paragraph" icon="bi-paragraph" color="secondary" :aria-pressed="isParagraph" :disabled="preview" />
+      <Button @click="quote" icon="bi-quote" color="secondary" :aria-pressed="isQuote" :disabled="preview" />
+      <Button @click="orderedList" icon="bi-list-ol" color="secondary" :aria-pressed="isOrderedList"
         :disabled="preview" />
-      <Button @click="unorderedList" icon="bi-list-ul" color="secondary" :is-active="isUnorderedList"
+      <Button @click="unorderedList" icon="bi-list-ul" color="secondary" :aria-pressed="isUnorderedList"
         :disabled="preview" />
 
       <div class="separator" />

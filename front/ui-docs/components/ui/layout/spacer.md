@@ -25,14 +25,14 @@ Add a 16px gap between adjacent items.
 <Layout flex>
 
 ```vue-html
-<Alert color="green">A</Alert>
-<Alert color="red">B</Alert>
+<Alert green">A</Alert>
+<Alert red">B</Alert>
 ```
 
 <div class="preview">
 
-<Alert color="green">A</Alert>
-<Alert color="red">B</Alert>
+<Alert green>A</Alert>
+<Alert purple>B</Alert>
 
 </div>
 
@@ -43,15 +43,15 @@ Add a 16px gap between adjacent items.
 <Layout flex>
 
 ```vue-html{2}
-<Alert color="green">A</Alert>
+<Alert green">A</Alert>
 <Spacer/>
-<Alert color="red">B</Alert>
+<Alert red">B</Alert>
 ```
 
 <div class="preview">
-<Alert color="green">A</Alert>
+<Alert green>A</Alert>
 <Spacer/>
-<Alert color="red">B</Alert>
+<Alert purple>B</Alert>
 </div>
 
 </Layout>
@@ -62,19 +62,19 @@ Add a 16px gap between adjacent items.
 
 ```vue-html{4}
 <Layout flex>
-  <Alert color="blue">A</Alert>
-  <Alert color="green">A</Alert>
+  <Alert blue">A</Alert>
+  <Alert yellow">B</Alert>
   <Spacer/>
-  <Alert color="red">B</Alert>
+  <Alert red">C</Alert>
 </Layout>
 ```
 
 <div class="preview">
 <Layout flex>
-<Alert color="blue">A</Alert>
-<Alert color="green">A</Alert>
+<Alert blue>A</Alert>
+<Alert yellow>B</Alert>
 <Spacer/>
-<Alert color="red">B</Alert>
+<Alert red>C</Alert>
 </Layout>
 </div>
 </Layout>
@@ -91,10 +91,9 @@ const size = ref(1);
 <template>
   <Input v-model="size" type="range" />
 
-  <Alert color="blue">A</Alert>
-  <Alert color="green">A</Alert>
+  <Alert yellow>A</Alert>
   <Spacer :size="size" />
-  <Alert color="red">B</Alert>
+  <Alert purple>B</Alert>
 </template>
 ```
 
@@ -103,9 +102,9 @@ const size = ref(1);
   {{ size }}px
 </div>
 <div class="preview">
-  <Alert color="blue">A</Alert>
+  <Alert yellow>A</Alert>
   <Spacer :size="size" />
-  <Alert color="red">B</Alert>
+  <Alert purple>B</Alert>
 </div>
 </Layout>
 
@@ -123,14 +122,14 @@ const size = ref(1);
   <Layout stack no-gap
     :style="{ height: size + '%' }"
   >
-    <Alert>A</Alert>
+    <Alert blue>A</Alert>
     <Spacer grow title="grow" />
-    <Alert>B</Alert>
-    <Alert>C</Alert>
+    <Alert red>B</Alert>
+    <Alert green>C</Alert>
     <Spacer shrink title="shrink" />
-    <Alert>D</Alert>
+    <Alert purple>D</Alert>
     <Spacer grow shrink title="grow shrink" />
-    <Alert>E</Alert>
+    <Alert yellow>E</Alert>
   </Layout>
 </Layout>
 ```
@@ -141,14 +140,14 @@ const size = ref(1);
 <Input v-model="size" type="range" style="writing-mode: vertical-lr; height:100%"><template #input-right>{{ size }}%</template></Input>
 
 <Layout stack no-gap :style="{ height: size + '%'}">
-  <Alert>A</Alert>
+  <Alert blue>A</Alert>
   <Spacer grow title="grow" />
-  <Alert>B</Alert>
-  <Alert>C</Alert>
+  <Alert red>B</Alert>
+  <Alert green>C</Alert>
   <Spacer shrink title="shrink" />
-  <Alert>D</Alert>
+  <Alert purple>D</Alert>
   <Spacer grow shrink title="grow shrink" />
-  <Alert>E</Alert>
+  <Alert yellow>E</Alert>
 </Layout>
 
 </Layout>

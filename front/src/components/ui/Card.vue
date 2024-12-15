@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { useCssModule } from 'vue'
 import { computed } from 'vue'
 
 import { type RouterLinkProps, RouterLink } from 'vue-router';
-import { type Pastel } from '~/composables/colors';
+import { type ColorProps, type PastelProps, type RaisedProps, type VariantProps, propsToColor } from '~/composables/colors';
 
 import Pill from './Pill.vue'
 import Alert from './Alert.vue'
@@ -13,12 +12,11 @@ import Spacer from './layout/Spacer.vue';
 interface Props extends Partial<RouterLinkProps> {
   title: string
   category?: true | "h1" | "h2" | "h3" | "h4" | "h5"
-  color?: Pastel
   image?: string | { src: string, style?: "withPadding" }
   tags?: string[]
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props & (PastelProps | ColorProps) & RaisedProps & VariantProps>()
 
 const image = typeof props.image === 'string' ? { src: props.image } : props.image
 
@@ -146,7 +144,11 @@ const isExternalLink = computed(() => {
 </style>
 
 <template>
-  <Layout stack :class="{ [$style.card]: true, [$style['is-category']]: category }" style="--gap:16px">
+  <Layout stack
+    :class="{ [$style.card]: true, [$style['is-category']]: category }"
+    style="--gap:16px"
+    v-bind="propsToColor({...(props.to? { interactive: true, solid: true, default: true } : {}), ...props})"
+  >
 
     <!-- Link -->
     <a v-if="props.to && isExternalLink" :class="$style.covering" :href="to?.toString()" target="_blank" />
@@ -164,7 +166,7 @@ const isExternalLink = computed(() => {
     <!-- Content -->
     <component :class="$style.title" :is="typeof category === 'string' ? category : 'h6'">{{ title }}</component>
 
-    <Alert v-if="$slots.alert" :class="$style.alert">
+    <Alert blue v-if="$slots.alert" :class="$style.alert">
       <slot name="alert" />
     </Alert>
 

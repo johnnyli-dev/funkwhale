@@ -70,7 +70,7 @@ Make sure to add `autofocus` to the preferred button.
   Modal content
 
   <template #actions>
-    <Button @click="isOpen = false" color="secondary">
+    <Button @click="isOpen = false">
       Cancel
     </Button>
 
@@ -88,7 +88,7 @@ Make sure to add `autofocus` to the preferred button.
 <Modal v-model="isOpen2" title="My modal">
   Modal content
   <template #actions>
-    <Button @click="isOpen2 = false" color="secondary">
+    <Button @click="isOpen2 = false">
       Cancel
     </Button>
     <Button autofocus @click="isOpen2 = false">
@@ -120,13 +120,13 @@ Note that confirmation dialogs interrupt the user's workflow. Consider adding a 
 :::
 
 ```vue-html
-<Button @click="isOpen = true" color="destructive">
+<Button @click="isOpen = true" destructive>
   Delete my account ...
 </Button>
 
 <Modal v-model="isOpen" title="Delete account?">
   <template #alert>
-    <Alert color="red">
+    <Alert red>
 1 082 music files that you uploaded will be deleted.<br />
 7 879 items in your collections will be unlinked.
     </Alert>
@@ -135,22 +135,22 @@ Do you want to delete your account forever?
 
 You will not be able to restore your account.
   <template #actions>
-    <Button autofocus @click="isOpen = false" color="secondary">
+    <Button autofocus @click="isOpen = false" >
       Keep my account
     </Button>
-    <Button color="destructive" @click="isOpen = false">
+    <Button destructive @click="isOpen = false">
       I understand. Delete my account now!
     </Button>
   </template>
 </Modal>
 ```
 
-<Button @click="isOpen6 = true" color="destructive">
+<Button @click="isOpen6 = true" destructive>
 Delete my account ...
 </Button>
 <Modal v-model="isOpen6" title="Delete account?">
 <template #alert>
-<Alert color="red">
+<Alert red>
 1 082 music files that you uploaded will be deleted.<br />
 7 879 items in your collections will be unlinked.
 </Alert>
@@ -159,10 +159,10 @@ Do you want to delete your account forever?
 
 You will not be able to restore your account.
 <template #actions>
-<Button autofocus @click="isOpen6 = false" color="secondary">
+<Button autofocus @click="isOpen6 = false">
 Keep my account
 </Button>
-<Button color="destructive" @click="isOpen6 = false">
+<Button destructive @click="isOpen6 = false">
 I understand. Delete my account now!
 </Button>
 </template>
@@ -239,7 +239,7 @@ You can nest [Funkwhale alerts](./alert) to visually highlight content within th
 <Modal v-model="isOpen3" title="My modal">
   Modal content
   <template #alert v-if="alertOpen">
-    <Alert>
+    <Alert blue>
       Alert content
       <template #actions>
         <Button autofocus @click="alertOpen = false">Close alert</Button>
@@ -250,7 +250,7 @@ You can nest [Funkwhale alerts](./alert) to visually highlight content within th
     <Button @click="isOpen3 = false" color="secondary">
       Cancel
     </Button>
-    <Button @click="isOpen3 = false">
+    <Button primary @click="isOpen3 = false">
       Ok
     </Button>
   </template>

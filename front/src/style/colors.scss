@@ -87,7 +87,7 @@
   --fw-pastel-yellow-3: #fed100;
   --fw-pastel-yellow-4: #efa300;
 
-  // Override Bulma
+  // Same in light and dark theme
   --fw-primary: var(--fw-blue-500);
   --fw-secondary: #ff6600;
   --fw-destructive: var(--fw-red-500);
@@ -96,82 +96,214 @@
   --fw-page-bg-color: var(--fw-gray-960);
 }
 
-.funkwhale {
+:is(.VPDoc .vp-doc, .funkwhale){
+
+  :is(button, input):focus-visible {
+    outline: 3px solid var(--fw-secondary);
+    outline-offset: 2px;
+  }
+
+    // Variants
+  .solid, .alert>.actions>button, button:not(:is(.ghost,.outline,.tabs-item)) {
+    color: var(--color);
+    background-color:var(--background-color);
+    border: 1px solid var(--background-color);
+
+    &.interactive {
+      &[aria-pressed=true] {
+        color: var(--pressed-color, var(--active-color));
+        background-color: var(--pressed-background-color, var(--active-background-color));
+        border-color: var(--pressed-background-color, var(--active-background-color));
+      }
+      &:hover{
+        color:var(--hover-color);
+        background-color:var(--hover-background-color);
+        border-color: var(--hover-background-color);
+      }
+      &:active{
+        color:var(--active-color);
+        background-color:var(--active-background-color);
+        border-color: var(--active-background-color);
+      }
+      &[disabled] {
+        color: var(--disabled-color);
+        border-color: var(--disabled-border-color);
+        background-color:var(--disabled-background-color);
+      }
+    }
+  }
+
+
+  .ghost {
+    color: var(--color);
+    border: 1px solid transparent;
+
+    &.interactive{
+      &:hover{
+        border: 1px solid var(--hover-background-color);
+      }
+      &:active{
+        border: 1px solid var(--active-background-color);
+        &.router-link-exact-active {
+          border: 1px solid var(--exact-active-background-color);
+        }
+      }
+      &[disabled] {
+        opacity:.5;
+      }
+    }
+
+  }
+
+  .outline {
+    color: var(--color);
+    border: 1px solid var(--border-color);
+
+    &.interactive{
+      &:hover{
+        border: 1px solid var(--hover-background-color);
+      }
+      &:active{
+        border: 1px solid var(--active-background-color);
+        &.router-link-exact-active {
+          background: 1px solid var(--exact-active-background-color);
+        }
+      }
+    }
+  }
+}
+:root{
   @include light-theme {
-    .is-primary {
-      --fw-bg-color: var(--fw-blue-400);
-      --fw-text-color: var(--fw-blue-010);
+    --fw-page-bg-color: var(--fw-beige-100);
 
-      &.is-colored {
-        &[disabled] {
-          --fw-bg-color: var(--fw-blue-100) !important;
-          --fw-text-color: var(--fw-blue-900) !important;
-        }
+    .default {
+      --color: var(--fw-gray-900);
+      --background-color: var(--fw-beige-100);
+      --border-color:var(--fw-gray-300);
 
-        &.is-hovered,
-        &:hover {
-          --fw-bg-color: var(--fw-blue-500);
-        }
+      --hover-color:var(--fw-gray-800);
+      --hover-background-color:var(--fw-beige-200);
+      --hover-border-color:var(--fw-gray-800);
 
-        &.is-active,
-        &:active {
-          --fw-bg-color: var(--fw-blue-600);
-          &.router-link-exact-active {
-            --fw-bg-color: var(--fw-blue-700);
-          }
-        }
+      --active-color:var(--fw-red-40);
+      --active-background-color:var(--fw-beige-400);
+      --active-border-color:var(--fw-gray-600);
+
+      --pressed-color:var(--fw-red-40);
+      --pressed-background-color:var(--fw-gray-900);
+
+      --disabled-color:var(--fw-gray-500);
+      --disabled-background-color:var(--fw-beige-100);
+      --disabled-border-color:var(--fw-beige-100);
+
+      &.raised{
+        --background-color:var(--fw-beige-300);
+        --border-color:var(--fw-beige-400);
       }
     }
 
-    .is-secondary {
-      --fw-bg-color: var(--fw-gray-200);
-      --fw-text-color: var(--fw-gray-900);
+    .primary {
+      --color: var(--fw-blue-010);
+      --background-color:var(--fw-blue-400);
+      --border-color:var(--fw-blue-010);
 
-      &.is-colored {
-        &[disabled] {
-          --fw-bg-color: var(--fw-gray-100) !important;
-        }
+      --hover-color: var(--fw-blue-010);
+      --hover-background-color:var(--fw-blue-500);
 
-        &.is-hovered,
-        &:hover {
-          --fw-bg-color: var(--fw-gray-200);
-        }
+      --active-color: var(--fw-blue-010);
+      --active-background-color:var(--fw-blue-600);
 
-        &.is-active,
-        &.active,
-        &:active {
-          --fw-bg-color: var(--fw-gray-300);
-          &.router-link-exact-active {
-            --fw-bg-color: var(--fw-gray-500);
-          }
-        }
+      --pressed-color:var(--fw-blue-010);
+      --pressed-background-color:var(--fw-blue-800);
+
+      --disabled-color:var(--fw-blue-900);
+      --disabled-background-color:var(--fw-blue-100);
+      --disabled-border-color:var(--fw-blue-100);
+
+      &.raised {
+        --background-color:var(--fw-blue-500);
+        --hover-background-color:var(--fw-blue-600);
+        --active-background-color:var(--fw-blue-700);
       }
     }
 
-    .is-destructive {
-      --fw-bg-color: var(--fw-red-400);
-      --fw-text-color: var(--fw-red-010);
+    .secondary, button {
+      --color: var(--fw-gray-700);
+      --background-color: var(--fw-gray-200);
+      --border-color:var(--fw-gray-700);
 
-      &.is-colored {
-        &[disabled] {
-          --fw-bg-color: var(--fw-red-100) !important;
-          --fw-text-color: var(--fw-blue-900) !important;
-        }
+      --hover-color:var(--fw-gray-800);
+      --hover-background-color:var(--fw-gray-300);
+      --hover-border-color:var(--fw-gray-800);
 
-        &.is-hovered,
-        &:hover {
-          --fw-bg-color: var(--fw-red-600);
-        }
+      --active-color:var(--fw-gray-970);
+      --active-background-color:var(--fw-gray-400);
+      --active-border-color:var(--fw-gray-400);
 
-        &.is-active,
-        &.active,
-        &:active {
-          --fw-bg-color: var(--fw-red-700);
-          &.router-link-exact-active {
-            --fw-bg-color: var(--fw-red-800);
-          }
-        }
+      --pressed-color:var(--fw-beige-200);
+      --pressed-background-color:var(--fw-gray-900);
+
+      --disabled-color:var(--fw-gray-500);
+      --disabled-background-color:var(--fw-gray-100);
+      --disabled-border-color:var(--fw-gray-100);
+
+      &.raised {
+        --background-color:var(--fw-gray-300);
+        --border-color:var(--fw-gray-300);
+        --hover-background-color:var(--fw-gray-400);
+        --active-background-color:var(--fw-gray-500);
       }
+    }
+
+    .destructive {
+      --color: var(--fw-red-010);
+      --background-color: var(--fw-red-500);
+      --border-color:var(--fw-red-500);
+
+      --hover-color:var(--fw-gray-100);
+      --hover-background-color:var(--fw-red-600);
+      --hover-border-color:var(--fw-red-600);
+
+      --active-color:var(--fw-gray-100);
+      --active-background-color:var(--fw-red-700);
+      --active-border-color:var(--fw-red-700);
+
+      --disabled-color:var(--fw-gray-500);
+      --disabled-background-color:var(--fw-gray-100);
+      --disabled-border-color:var(--fw-gray-100);
+    }
+
+    .blue {
+      --color: var(--fw-blue-900);
+      --background-color: var(--fw-pastel-blue-1);
+      .raised, button {
+        --background-color: var(--fw-pastel-blue-2);
+        --hover-background-color: var(--fw-pastel-blue-3);
+        --active-background-color: var(--fw-pastel-blue-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
+    }
+
+    .red {
+      --color: var(--fw-red-900);
+      --background-color: var(--fw-pastel-red-2);
+    }
+
+    .purple {
+      --color: var(--fw-gray-970);
+      --background-color: var(--fw-pastel-purple-1);
+    }
+
+    .green {
+      --color: var(--fw-gray-900);
+      --background-color: var(--fw-pastel-green-1);
+    }
+
+    .yellow {
+      --color: var(--fw-gray-900);
+      --background-color: var(--fw-pastel-yellow-1);
     }
   }
 
@@ -209,7 +341,7 @@
       &.is-colored {
         &.is-hovered,
         &:hover {
-          --fw-bg-color: var(--fw-gray-800);
+          --fw-bg-color: var(--fw-gray-950);
         }
 
         &.is-active,
@@ -217,7 +349,7 @@
         &:active {
           --fw-bg-color: var(--fw-gray-900);
           &.router-link-exact-active {
-            --fw-bg-color: var(--fw-gray-950);
+            --fw-bg-color: var(--fw-gray-850);
           }
         }
       }
@@ -251,6 +383,7 @@
     }
   }
 }
+
 
 .funkwhale {
   @each $pastel in ("blue", "red", "green", "purple", "yellow") {

@@ -8,15 +8,15 @@ const click = () => new Promise(resolve => setTimeout(resolve, 1000))
 
 Buttons are UI elements that users can interact with to perform actions. Funkwhale uses buttons in many contexts.
 
-| Prop         | Data type                                 | Required? | Default   | Description                                                        |
-| ------------ | ----------------------------------------- | --------- | --------- | ------------------------------------------------------------------ |
-| `variant`    | `solid` \| `outline` \| `ghost`           | No        | `solid`   | Whether to render the button as an solid, outline or ghost button. |
-| `shadow`     | Boolean                                   | No        | `false`   | Whether to render the button with a shadow                         |
-| `round`      | Boolean                                   | No        | `false`   | Whether to render the button as a round button                     |
-| `icon`       | String                                    | No        |           | The icon attached to the button                                    |
-| `is-active`  | Boolean                                   | No        | `false`   | Whether the button is in an active state                           |
-| `is-loading` | Boolean                                   | No        | `false`   | Whether the button is in a loading state                           |
-| `color`      | `primary` \| `secondary` \| `destructive` | No        | `primary` | Renders a colored button                                           |
+| Prop           | Data type | Required? | Default | Description                                    |
+| -------------- | --------- | --------- | ------- | ---------------------------------------------- |
+| `shadow`       | Boolean   | No        | `false` | Whether to render the button with a shadow     |
+| `round`        | Boolean   | No        | `false` | Whether to render the button as a round button |
+| `icon`         | String    | No        |         | The icon attached to the button                |
+| `aria-pressed` | Boolean   | No        | `false` | Whether the button is in an active state       |
+| `is-loading`   | Boolean   | No        | `false` | Whether the button is in a loading state       |
+
+In addition, use [Colors] and [Variants]
 
 ## Button colors
 
@@ -31,12 +31,12 @@ This is the default type. If you don't specify a type, a primary button is rende
 :::
 
 ```vue-html
-<Button>
+<Button primary>
   Primary button
 </Button>
 ```
 
-<Button>
+<Button primary>
   Primary button
 </Button>
 
@@ -45,12 +45,12 @@ This is the default type. If you don't specify a type, a primary button is rende
 Secondary buttons represent **neutral** actions such as cancelling a change or dismissing a notification.
 
 ```vue-html
-<Button color="secondary">
+<Button secondary>
   Secondary button
 </Button>
 ```
 
-<Button color="secondary">
+<Button secondary>
   Secondary button
 </Button>
 
@@ -59,12 +59,12 @@ Secondary buttons represent **neutral** actions such as cancelling a change or d
 Desctrutive buttons represent **dangerous** actions including deleting items or purging domain information.
 
 ```vue-html
-<Button color="destructive">
+<Button destructive>
   Destructive button
 </Button>
 ```
 
-<Button color="destructive">
+<Button destructive>
   Destructive button
 </Button>
 
@@ -84,10 +84,18 @@ This is the default style. If you don't specify a style, a solid button is rende
 <Button>
   Filled button
 </Button>
+
+<Button solid>
+  Also filled button
+</Button>
 ```
 
 <Button>
   Filled button
+</Button>
+
+<Button solid>
+  Also filled button
 </Button>
 
 ### Outline
@@ -95,12 +103,12 @@ This is the default style. If you don't specify a style, a solid button is rende
 Outline buttons have a transparent background. Use these to deemphasize the action the button performs.
 
 ```vue-html
-<Button variant="outline" color="secondary">
+<Button outline secondary>
   Outline button
 </Button>
 ```
 
-<Button variant="outline" color="secondary">
+<Button outline secondary>
   Outline button
 </Button>
 
@@ -109,12 +117,12 @@ Outline buttons have a transparent background. Use these to deemphasize the acti
 Ghost buttons have a transparent background and border. Use these to deemphasize the action the button performs.
 
 ```vue-html
-<Button variant="ghost" color="secondary">
+<Button ghost secondary>
   Ghost button
 </Button>
 ```
 
-<Button variant="ghost" color="secondary">
+<Button ghost secondary>
   Ghost button
 </Button>
 
@@ -176,15 +184,35 @@ You can pass a state to indicate whether a user can interact with a button.
 
 ### Active
 
-A button is active when clicked by a user. You can force an active state by passing an `is-active` prop.
+You can force an active state by passing an `aria-pressed` prop.
+
+This can be useful for toggle buttons (if you don't want to use a [Toggle component](toggle))
 
 ```vue-html
-<Button is-active>
+<Button aria-pressed>
   Active button
 </Button>
 ```
 
-<Button is-active>
+**Secondary (default):**
+
+<Button>
+  Inactive button
+</Button>
+
+<Button aria-pressed>
+  Active button
+</Button>
+
+---
+
+**Primary:**
+
+<Button primary>
+  Inactive button
+</Button>
+
+<Button primary aria-pressed>
   Active button
 </Button>
 
@@ -270,9 +298,9 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 </Button>
 ```
 
-<Button color="secondary" icon="bi-three-dots-vertical" />
-<Button color="secondary" round icon="bi-x" />
-<Button icon="bi-save">&nbsp;</Button>
-<Button color="destructive" icon="bi-trash">
+<Button icon="bi-three-dots-vertical" />
+<Button round icon="bi-x" />
+<Button primary icon="bi-save">&nbsp;</Button>
+<Button destructive icon="bi-trash">
   Delete
 </Button>

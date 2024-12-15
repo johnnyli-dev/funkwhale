@@ -1,21 +1,20 @@
 <script setup lang="ts">
-import { useColorOrPastel, type ColorProps, type PastelProps } from '~/composables/colors'
+import { type ColorProps, type PastelProps, propsToColor } from '~/composables/colors';
 
-const props = defineProps<ColorProps | PastelProps>()
-const color = useColorOrPastel(() => props.color, 'secondary')
 const emit = defineEmits<{
   click: [event: MouseEvent]
 }>()
 const handleClick = (event: MouseEvent) => {
   emit('click', event)
 }
+const props = defineProps<PastelProps | ColorProps>()
 </script>
 
 <template>
   <button
     type="button"
     class="funkwhale is-colored pill"
-    :class="[color]"
+    v-bind="propsToColor({...props, interactive:true})"
     @click.stop="handleClick"
   >
     <div v-if="!!$slots.image" class="pill-image">

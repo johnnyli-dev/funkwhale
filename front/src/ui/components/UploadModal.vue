@@ -80,7 +80,7 @@ const currentFilter = ref(filterItems[0])
     title="Upload music to library"
   >
     <template #alert="closeAlert">
-      <Alert>
+      <Alert yellow>
         Before uploading, please ensure your files are tagged properly.
         We recommend using Picard for that purpose.
 
