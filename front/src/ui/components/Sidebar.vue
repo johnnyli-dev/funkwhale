@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useUploadsStore } from '../stores/upload'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
+import { color } from '~/composables/colors'
 
 import Input from '~/components/ui/Input.vue'
 import Link from '~/components/ui/Link.vue'
@@ -23,7 +24,7 @@ const uploads = useUploadsStore()
 </script>
 
 <template>
-  <aside :class="[$style.sidebar, $style['sticky-content']]">
+  <aside :class="[$style.sidebar, $style['sticky-content']]" v-bind="color('default solid raised')">
       <nav :class="$style['quick-actions']">
         <Link to="/">
           <img
@@ -135,8 +136,6 @@ const uploads = useUploadsStore()
 
 <style module lang="scss">
 .sidebar {
-  background-color: var(--fw-bg-raised)
-
   height: 100%;
   display:flex;
   flex-direction:column;

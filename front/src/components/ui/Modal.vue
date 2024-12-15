@@ -17,7 +17,7 @@ const isOpen = defineModel<boolean>({ default:false })
         <div @click.stop class="funkwhale modal" :class="$slots.alert && 'has-alert'" >
           <h2>
             {{ title }}
-            <Button icon="bi-x-lg" color="secondary" variant="ghost" @click="isOpen = false" />
+            <Button icon="bi-x-lg" ghost @click="isOpen = false" />
           </h2>
 
           <div class="modal-content">

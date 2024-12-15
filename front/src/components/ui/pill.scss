@@ -2,14 +2,10 @@
   &.pill {
     color: var(--fw-text-color);
 
-    @include light-theme {
-      background-color: var(--fw-pastel-2, var(--fw-bg-color));
-    }
-
-    @include dark-theme {
-      --fw-darken-pastel: color-mix(in srgb, var(--fw-pastel-4) 90%, black);
-      background-color: var(--fw-darken-pastel, var(--fw-bg-color));
-    }
+    // @include dark-theme {
+    //   --fw-darken-pastel: color-mix(in srgb, var(--fw-pastel-4) 90%, black);
+    //   background-color: var(--fw-darken-pastel, var(--fw-bg-color));
+    // }
 
     position: relative;
     display: inline-flex;

@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { useColorOrPastel, type PastelProps } from '~/composables/colors'
+import { type PastelProps, propsToColor } from '~/composables/colors';
 
-const props = defineProps<PastelProps>()
-const color = useColorOrPastel(() => props.color, 'blue')
+type Props = PastelProps
+
+const props = defineProps<Props>()
 </script>
 
 <template>
   <div
-    class="funkwhale is-colored alert"
-    :class="[color]"
+    class="funkwhale is-colored solid alert"
+    v-bind="propsToColor(props)"
   >
     <slot />
 
