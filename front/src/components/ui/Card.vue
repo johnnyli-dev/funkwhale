@@ -88,6 +88,7 @@ const isExternalLink = computed(() => {
 
   &.is-category>.title {
     font-size: 1.75em;
+    padding-bottom: .25em;
   }
 
   >.alert {

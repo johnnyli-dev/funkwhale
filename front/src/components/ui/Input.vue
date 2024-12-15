@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const { icon, placeholder } = defineProps<{ icon?: string, placeholder:string }>()
+const { icon, placeholder } = defineProps<{ icon?: string, placeholder?:string }>()
 
 const model = defineModel<string|number>()
 
@@ -33,5 +33,9 @@ const input = ref()
 </template>
 
 <style lang="scss">
-@import './input.scss'
+@import './input.scss';
+
+input[type=number]::-webkit-inner-spin-button {
+    opacity: 1;
+}
 </style>

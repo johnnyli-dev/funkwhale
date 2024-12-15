@@ -2,8 +2,14 @@
 import Card from '~/components/ui/Card.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Spacer from '~/components/ui/layout/Spacer.vue'
 import Tab from '~/components/ui/Tab.vue'
 import Tabs from '~/components/ui/Tabs.vue'
+import Toggle from '~/components/ui/Toggle.vue'
+import { ref } from 'vue'
+
+const isGrowing = ref(true)
+const noGap = ref(true)
 </script>
 
 # Layout
@@ -145,3 +151,129 @@ Add space between vertically stacked items
 </Tab>
 
 </Tabs>
+
+## Common props
+
+### `no-gap`: Remove the gap between items
+
+<Layout flex>
+
+```vue
+<script setup>
+const noGap = ref(true);
+</script>
+
+<template>
+  <Toggle v-model="noGap" />
+
+  <Layout flex :no-gap="noGap || undefined">
+    <Card title="A" style="width:100px; min-width:100px" />
+    <Card title="B" />
+    <Card title="C" style="width:100px; min-width:100px" />
+    <Card title="D" />
+  </Layout>
+</template>
+```
+
+<div class="preview">
+  <Toggle v-model="noGap" /> {{ noGap ? 'no-gap' : '-' }}
+
+---
+
+  <Layout flex :no-gap="noGap || undefined">
+    <Card title="A" style="width:100px; min-width:100px" />
+    <Card title="B" />
+    <Card title="C" style="width:100px; min-width:100px" />
+    <Card title="D" />
+  </Layout>
+</div>
+
+</Layout>
+
+### Add fixed or flexible Spacers
+
+If you add a spacer with attribute `grow`, it will push the other item until the Layout fills the available space. This only works if the parent element itself grows beyond its minimal contents.
+
+<Layout flex>
+
+```vue
+<script setup>
+const isGrowing = ref(true);
+</script>
+
+<template>
+  <Toggle v-model="isGrowing" />
+
+  <div style="height:30em; /* Space to grow into */">
+    <Layout stack>
+      <Alert>A</Alert>
+      <Alert>B</Alert>
+      <Spacer :grow="isGrowing || undefined" />
+      <Alert>C (footer)</Alert>
+    </Layout>
+  </div>
+</template>
+```
+
+<div class="preview">
+<Toggle v-model="isGrowing" /> {{ isGrowing ? 'grow' : '-' }}
+
+---
+
+<div style="height:30em; background:rgba(255,250,20,.3)">
+  <Layout stack>
+    <Alert>A</Alert>
+    <Alert>B</Alert>
+      <Spacer :grow="isGrowing || undefined" />
+    <Alert>C (footer)</Alert>
+  </Layout>
+</div>
+</div>
+
+</Layout>
+
+Multiple spacers will distribute their growth evenly.
+
+Note that you can set the minimum space occupied by the `Spacer` with its `size` prop [(docs)](layout/spacer). Negative values can offset the gap of the `Layout`:
+
+<Layout flex>
+
+```vue
+<script setup>
+const isGrowing = ref(true);
+</script>
+
+<template>
+  <Toggle v-model="isGrowing" />
+
+  <div style="height:20em; /* Space to grow into */">
+    <Layout>
+      <Alert>A</Alert>
+      <Spacer :size="-32" :grow="isGrowing || undefined" />
+      <Alert>B1</Alert>
+      <Alert>B2</Alert>
+      <Spacer :size="-32" :grow="isGrowing || undefined" />
+      <Alert>C (footer)</Alert>
+    </Layout>
+  </div>
+</template>
+```
+
+<div class="preview" style="width:0">
+<Toggle v-model="isGrowing" />
+
+---
+
+<div style="height:20em;background:rgba(255,250,20,.3)">
+  <Layout>
+    <Alert>A</Alert>
+      <Spacer :size="-32" :grow="isGrowing || undefined" />
+    <Alert>B1</Alert>
+    <Alert>B2</Alert>
+      <Spacer :size="-32" :grow="isGrowing || undefined" />
+    <Alert>C (footer)</Alert>
+  </Layout>
+</div>
+</div>
+
+</Layout>

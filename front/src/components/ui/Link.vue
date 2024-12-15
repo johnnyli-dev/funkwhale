@@ -2,9 +2,9 @@
 import { computed } from 'vue';
 import { type RouterLinkProps, RouterLink } from 'vue-router';
 import { type ColorProps, useColor } from '~/composables/colors';
-const { to, icon, color } = defineProps<RouterLinkProps & ColorProps & {
+const { to, icon, color, inline } = defineProps<RouterLinkProps & ColorProps & {
     icon?: string;
-    variant?: 'solid' | 'outline' | 'ghost'
+    inline?: true
   }>()
 
 const colorClass = useColor(() => color)
@@ -15,10 +15,10 @@ const isExternalLink = computed(() => {
 </script>
 
 <template>
-  <a v-if="isExternalLink" :class="[$style.external, colorClass, 'is-colored']" :href="to?.toString()" target="_blank">
+  <a v-if="isExternalLink" :class="[$style.external, colorClass, color && 'is-colored', inline && $style.inline]" :href="to?.toString()" target="_blank">
       <slot />
   </a>
-  <RouterLink v-if="to && !isExternalLink" :to="to" :class="[colorClass, 'is-colored']">
+  <RouterLink v-if="to && !isExternalLink" :to="to" :class="[colorClass, color && 'is-colored', inline && $style.inline]">
     <i v-if="icon" :class="['bi', icon]" />
     <slot />
   </RouterLink>
@@ -27,12 +27,12 @@ const isExternalLink = computed(() => {
 <style module lang="scss">
   .active { outline: 3px solid red; }
   .external { outline: 3px dotted blue; }
+  .inline { display:inline-flex; }
   a {
     background-color: var(--fw-bg-color);
     color: var(--fw-text-color);
     border: 1px solid var(--fw-bg-color);
 
-    position: relative;
     display: flex;
     align-items: center;
     white-space: nowrap;
@@ -49,7 +49,7 @@ const isExternalLink = computed(() => {
     margin: 0 0.5ch;
 
     transform: translateX(var(--fw-translate-x)) translateY(var(--fw-translate-y)) scale(var(--fw-scale));
-    transition: all .2s ease;
+    transition:background-color .3s, border-color .2s;
 
     i {
       margin-right:1ch;
@@ -61,10 +61,5 @@ const isExternalLink = computed(() => {
       background-color:transparent;
       border-color:transparent;
     }
-
-    transition:background-color .3s, border-color .2s;
-
   }
-
-
 </style>
