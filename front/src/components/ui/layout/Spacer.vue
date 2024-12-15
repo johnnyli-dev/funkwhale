@@ -1,18 +1,54 @@
 <script setup lang="ts">
-import { useCssModule } from 'vue'
+import { ref, watchEffect } from 'vue';
 
-const classes = useCssModule()
+const { grow, shrink, title, size = 16 } = defineProps<{ grow?:true, shrink?:true, title?:string, size?:number }>()
+
+const minSize = 32
+
+const measure = ref()
+
+watchEffect(() => { measure.value = {
+    size: `${Math.max(size, minSize)}px`,
+    margin: `${Math.min(size/2-minSize/2, 0)}px`
+  }
+})
 </script>
 
 <template>
-  <div :class="classes.spacer"> 
+  <div :class="[$style.spacer, grow && 'grow', title && $style['has-title']]">
+    <slot />
   </div>
 </template>
 
-<style module>
+<style module lang="scss">
 .spacer {
-  --size: var(--size, 32px);
-  width: var(--size);
-  height: var(--size);
+  width: v-bind('measure.size');
+  height: v-bind('measure.size');
+  margin: v-bind('measure.margin');
+  flex-grow:v-bind('grow ? 1 : 0');
+  flex-shrink:v-bind('shrink ? 1 : 0');
+  transition:flex-grow .2s, flex-shrink .2s;
+
+  position: relative;
+
+  &.has-title::after {
+    position:absolute;
+    inset:calc(50% - 1em);
+    content:v-bind('`"${title}"`')
+  }
+
+  @if $docs {
+    animation: blink .7s 1;
+    @keyframes blink { 50% {
+      outline: 2px dashed var(--fw-secondary);
+      outline-offset: v-bind('measure.margin');
+    } }
+    &:hover {
+      animation-iteration-count: infinite;
+    }
+  }
+  @else {
+    pointer-events: none;
+  }
 }
 </style>
