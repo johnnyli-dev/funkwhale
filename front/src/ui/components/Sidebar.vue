@@ -5,7 +5,6 @@ import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
 import Input from '~/components/ui/Input.vue'
-import Pill from '~/components/ui/Pill.vue'
 import Link from '~/components/ui/Link.vue'
 import ActorAvatar from '~/components/common/ActorAvatar.vue'
 import UserMenu from './UserMenu.vue'
