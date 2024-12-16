@@ -3,10 +3,10 @@ $font-main: "Lato", sans-serif;
 @mixin theme($isDark) {
   $root-selectors: ();
   /* Satisfy both vitepress (docs) and funkwhale (front) convention */
-  $root-element: ":is(body.theme-dark, html.dark>body:not(.theme-light))";
+  $root-element: ":is(body.theme-dark, html.dark>body:not(.theme-light), .force-dark-theme)";
 
   @if $isDark == false {
-    $root-element: ":is(body.theme-light, html:not(.dark)>body:not(.theme-dark))";
+    $root-element: ":is(body.theme-light, html:not(.dark)>body:not(.theme-dark), .force-light-theme)";
   }
 
   // If we call `@include dark-theme {}` at the root of the file
