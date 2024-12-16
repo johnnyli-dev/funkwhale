@@ -75,78 +75,56 @@ const uploads = useUploadsStore()
 
     <nav :class="$style['button-list']">
       <Link to="/library"
-      >
-        <Button
           ghost
-          solid
           secondary
           icon="bi-compass"
         >
           {{ t('components.Sidebar.header.explore') }}
-        </Button>
       </Link>
 
-      <Link to="/library/artists">
-        <Button
+      <Link to="/library/artists"
           ghost
-          solid
           secondary
           icon="bi-person"
         >
           {{ t('components.Sidebar.link.artists') }}
-        </Button>
       </Link>
 
-      <Link to="/library/albums">
-        <Button
+      <Link to="/library/albums"
           ghost
-          solid
           secondary
           icon="bi-disc"
         >
           {{ t('components.Sidebar.link.albums') }}
-        </Button>
       </Link>
 
-      <Link to="/library/playlists">
-        <Button
+      <Link to="/library/playlists"
           ghost
-          solid
           secondary
           icon="bi-music-note-list"
         >
           {{ t('components.Sidebar.link.playlists') }}
-        </Button>
       </Link>
-      <Link to="/library/radios">
-        <Button
+      <Link to="/library/radios"
           ghost
-          solid
           secondary
           icon="bi-boombox-fill"
         >
           {{ t('components.Sidebar.link.radios') }}
-        </Button>
       </Link>
       <Link to="/library/podcasts">
-        <Button
           ghost
-          solid
           secondary
           icon="bi-mic"
         >
           {{ t('components.Sidebar.link.podcasts') }}
-        </Button>
       </Link>
-      <Link to="/">
-        <Button
+      <Link to="/"
           ghost
-          solid
           secondary
           icon="bi-heart"
         >
           {{ t('components.Sidebar.link.favorites') }}
-        </Button>
       </Link>
     </nav>
     <h3>{{ t('components.Sidebar.link.channels') }}</h3>
