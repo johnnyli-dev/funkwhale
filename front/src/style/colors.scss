@@ -22,9 +22,12 @@
   // Blue
   --fw-blue-010: #fdfdff;
   --fw-blue-100: #65a2bb;
-  --fw-blue-400: #067cae;
-  --fw-blue-500: #05719e;
-  --fw-blue-600: #00638c;
+  --fw-blue-400: #0a85ae;
+  // was --fw-blue-400: #067cae;
+  --fw-blue-500: #05769d;
+  // was --fw-blue-500: #05719e;
+  --fw-blue-600: #00658c;
+  // was --fw-blue-600: #00638c;
   --fw-blue-700: #004f70;
   --fw-blue-800: #003f5a;
   --fw-blue-900: #1f1f2d;
@@ -174,9 +177,7 @@
 }
 :root{
   @include light-theme {
-    --fw-page-bg-color: var(--fw-beige-100);
-
-    .default {
+    .default, body {
       --color: var(--fw-gray-900);
       --background-color: var(--fw-beige-100);
       --border-color:var(--fw-gray-300);
@@ -185,11 +186,11 @@
       --hover-background-color:var(--fw-beige-200);
       --hover-border-color:var(--fw-gray-800);
 
-      --active-color:var(--fw-red-40);
+      --active-color:var(--fw-red-010);
       --active-background-color:var(--fw-beige-400);
       --active-border-color:var(--fw-gray-600);
 
-      --pressed-color:var(--fw-red-40);
+      --pressed-color:var(--fw-red-010);
       --pressed-background-color:var(--fw-gray-900);
 
       --disabled-color:var(--fw-gray-500);
@@ -199,31 +200,6 @@
       &.raised{
         --background-color:var(--fw-beige-300);
         --border-color:var(--fw-beige-400);
-      }
-    }
-
-    .primary {
-      --color: var(--fw-blue-010);
-      --background-color:var(--fw-blue-400);
-      --border-color:var(--fw-blue-010);
-
-      --hover-color: var(--fw-blue-010);
-      --hover-background-color:var(--fw-blue-500);
-
-      --active-color: var(--fw-blue-010);
-      --active-background-color:var(--fw-blue-600);
-
-      --pressed-color:var(--fw-blue-010);
-      --pressed-background-color:var(--fw-blue-800);
-
-      --disabled-color:var(--fw-blue-900);
-      --disabled-background-color:var(--fw-blue-100);
-      --disabled-border-color:var(--fw-blue-100);
-
-      &.raised {
-        --background-color:var(--fw-blue-500);
-        --hover-background-color:var(--fw-blue-600);
-        --active-background-color:var(--fw-blue-700);
       }
     }
 
@@ -255,6 +231,31 @@
       }
     }
 
+    .primary {
+      --color: var(--fw-blue-010);
+      --background-color:var(--fw-blue-400);
+      --border-color:var(--fw-blue-010);
+
+      --hover-color: var(--fw-blue-010);
+      --hover-background-color:var(--fw-blue-500);
+
+      --active-color: var(--fw-blue-010);
+      --active-background-color:var(--fw-blue-600);
+
+      --pressed-color:var(--fw-blue-010);
+      --pressed-background-color:var(--fw-blue-800);
+
+      --disabled-color:var(--fw-blue-900);
+      --disabled-background-color:color-mix(in oklab, var(--fw-blue-100) 20%, var(--fw-blue-400));
+      --disabled-border-color:transparent;
+
+      &.raised {
+        --background-color:var(--fw-blue-500);
+        --hover-background-color:var(--fw-blue-600);
+        --active-background-color:var(--fw-blue-700);
+      }
+    }
+
     .destructive {
       --color: var(--fw-red-010);
       --background-color: var(--fw-red-500);
@@ -276,7 +277,7 @@
     .blue {
       --color: var(--fw-blue-900);
       --background-color: var(--fw-pastel-blue-1);
-      .raised, button {
+      &.raised, .action>button {
         --background-color: var(--fw-pastel-blue-2);
         --hover-background-color: var(--fw-pastel-blue-3);
         --active-background-color: var(--fw-pastel-blue-4);
@@ -289,109 +290,222 @@
     .red {
       --color: var(--fw-red-900);
       --background-color: var(--fw-pastel-red-2);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-red-2);
+        --hover-background-color: var(--fw-pastel-red-3);
+        --active-background-color: var(--fw-pastel-red-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
     }
 
     .purple {
       --color: var(--fw-gray-970);
       --background-color: var(--fw-pastel-purple-1);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-purple-2);
+        --hover-background-color: var(--fw-pastel-purple-3);
+        --active-background-color: var(--fw-pastel-purple-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
     }
 
     .green {
       --color: var(--fw-gray-900);
       --background-color: var(--fw-pastel-green-1);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-green-2);
+        --hover-background-color: var(--fw-pastel-green-3);
+        --active-background-color: var(--fw-pastel-green-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
     }
 
     .yellow {
       --color: var(--fw-gray-900);
       --background-color: var(--fw-pastel-yellow-1);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-yellow-2);
+        --hover-background-color: var(--fw-pastel-yellow-3);
+        --active-background-color: var(--fw-pastel-yellow-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
     }
   }
 
   @include dark-theme {
-    .is-primary {
-      --fw-bg-color: var(--fw-blue-600);
-      --fw-text-color: var(--fw-blue-010);
+    .default, body {
+      --color: var(--fw-beige-100);
+      --background-color: var(--fw-gray-970);
+      --border-color:var(--fw-gray-700);
 
-      &.is-colored {
-        &[disabled] {
-          --fw-bg-color: var(--fw-blue-100) !important;
-          --fw-text-color: var(--fw-blue-900) !important;
-        }
+      --hover-color:var(--fw-beige-400);
+      --hover-background-color:var(--fw-gray-950);
+      --hover-border-color:var(--fw-beige-400);
 
-        &.is-hovered,
-        &:hover {
-          --fw-bg-color: var(--fw-blue-700);
-        }
+      --active-color:var(--fw-gray-600);
+      --active-background-color:var(--fw-beige-400);
+      --active-border-color:var(--fw-gray-600);
 
-        &.is-active,
-        &.active,
-        &:active {
-          --fw-bg-color: var(--fw-blue-800);
-          &.router-link-exact-active {
-            --fw-bg-color: var(--fw-blue-900);
-          }
-        }
+      --pressed-color:var(--fw-red-010);
+      --pressed-background-color:var(--fw-gray-900);
+
+      --disabled-color:var(--fw-gray-500);
+      --disabled-background-color:var(--fw-gray-950);
+      --disabled-border-color:var(--fw-gray-950);
+
+      &.raised{
+        --background-color:var(--fw-gray-800);
+        --border-color:var(--fw-gray-600);
       }
     }
 
-    .is-secondary {
-      --fw-bg-color: var(--fw-gray-700);
-      --fw-text-color: var(--fw-red-010);
+    .secondary, button {
+      --color: var(--fw-gray-300);
+      --background-color: var(--fw-gray-850);
+      --border-color:var(--fw-gray-600);
 
-      &.is-colored {
-        &.is-hovered,
-        &:hover {
-          --fw-bg-color: var(--fw-gray-950);
-        }
+      --hover-color:var(--fw-gray-200);
+      --hover-background-color:var(--fw-gray-800);
+      --hover-border-color:var(--fw-gray-300);
 
-        &.is-active,
-        &.active,
-        &:active {
-          --fw-bg-color: var(--fw-gray-900);
-          &.router-link-exact-active {
-            --fw-bg-color: var(--fw-gray-850);
-          }
-        }
+      --active-color:var(--fw-gray-300);
+      --active-background-color:var(--fw-gray-970);
+      --active-border-color:var(--fw-gray-400);
+
+      --pressed-color:var(--fw-beige-200);
+      --pressed-background-color:var(--fw-gray-900);
+
+      --disabled-color:var(--fw-gray-500);
+      --disabled-background-color:color-mix(in oklab, var(--fw-gray-900) 20%, var(--fw-gray-950));
+      --disabled-border-color:transparent;
+
+      &.raised {
+        --color: var(--fw-gray-200);
+        --background-color:var(--fw-gray-700);
+        --disabled-background-color:color-mix(in oklab, var(--fw-gray-800) 80%, var(--fw-gray-700));
+        --border-color:var(--fw-gray-500);
+        --hover-background-color:color-mix(in oklab, var(--fw-gray-600) 20%, var(--fw-gray-700));
+        --active-color:var(--fw-gray-400);
+        --active-background-color:var(--fw-gray-900);
       }
-      &[disabled] {
-        --fw-bg-color: var(--fw-gray-600)
-        --fw-text-color: var(--fw-gray-950)
+    }
+
+    .primary {
+      --color: var(--fw-blue-010);
+      --background-color:var(--fw-blue-600);
+      --border-color:var(--fw-blue-010);
+
+      --hover-color: var(--fw-blue-010);
+      --hover-background-color:var(--fw-blue-500);
+
+      --active-color: var(--fw-blue-010);
+      --active-background-color:var(--fw-blue-800);
+
+      --pressed-color:var(--fw-blue-010);
+      --pressed-background-color:var(--fw-blue-700);
+
+      --disabled-color:color-mix(in oklab, var(--fw-blue-010) 10%, var(--fw-blue-100));
+      --disabled-background-color:color-mix(in oklab, var(--fw-blue-700) 50%, var(--fw-blue-600));
+      --disabled-border-color:transparent;
+
+
+      &.raised {
+        --background-color:var(--fw-blue-500);
+        --hover-background-color:var(--fw-blue-400);
+        --active-background-color:var(--fw-blue-900);
+        --disabled-background-color:color-mix(in oklab, var(--fw-blue-500) 20%, var(--fw-blue-600));
       }
     }
 
-    .is-destructive {
-      --fw-bg-color: var(--fw-red-600);
-      --fw-text-color: var(--fw-red-010);
+    .destructive {
+      --color: var(--fw-red-010);
+      --background-color: var(--fw-red-500);
+      --border-color:var(--fw-red-500);
 
-      &.is-colored {
-        &[disabled] {
-          --fw-bg-color: var(--fw-red-100) !important;
-          --fw-text-color: var(--fw-red-900) !important;
-        }
+      --hover-color:var(--fw-gray-100);
+      --hover-background-color:var(--fw-red-600);
+      --hover-border-color:var(--fw-red-600);
 
-        &.is-hovered,
-        &:hover {
-          --fw-bg-color: var(--fw-red-700);
-        }
+      --active-color:var(--fw-gray-100);
+      --active-background-color:var(--fw-red-700);
+      --active-border-color:var(--fw-red-700);
 
-        &.is-active,
-        &.active,
-        &:active {
-          --fw-bg-color: var(--fw-red-800);
-        }
+      --disabled-color:var(--fw-gray-500);
+      --disabled-background-color:var(--fw-gray-100);
+      --disabled-border-color:var(--fw-gray-100);
+    }
+
+    .blue {
+      --color: var(--fw-blue-900);
+      --background-color: var(--fw-pastel-blue-1);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-blue-2);
+        --hover-background-color: var(--fw-pastel-blue-3);
+        --active-background-color: var(--fw-pastel-blue-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
       }
     }
-  }
-}
 
+    .red {
+      --color: var(--fw-red-900);
+      --background-color: var(--fw-pastel-red-2);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-red-2);
+        --hover-background-color: var(--fw-pastel-red-3);
+        --active-background-color: var(--fw-pastel-red-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
+    }
 
-.funkwhale {
-  @each $pastel in ("blue", "red", "green", "purple", "yellow") {
-    &.is-#{$pastel} {
-      --fw-pastel-1: var(--fw-pastel-#{$pastel}-1);
-      --fw-pastel-2: var(--fw-pastel-#{$pastel}-2);
-      --fw-pastel-3: var(--fw-pastel-#{$pastel}-3);
-      --fw-pastel-4: var(--fw-pastel-#{$pastel}-4);
+    .purple {
+      --color: var(--fw-gray-970);
+      --background-color: var(--fw-pastel-purple-1);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-purple-2);
+        --hover-background-color: var(--fw-pastel-purple-3);
+        --active-background-color: var(--fw-pastel-purple-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
+    }
+
+    .green {
+      --color: var(--fw-gray-900);
+      --background-color: var(--fw-pastel-green-1);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-green-2);
+        --hover-background-color: var(--fw-pastel-green-3);
+        --active-background-color: var(--fw-pastel-green-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
+    }
+
+    .yellow {
+      --color: var(--fw-gray-900);
+      --background-color: var(--fw-pastel-yellow-1);
+      &.raised, .action>button {
+        --background-color: var(--fw-pastel-yellow-2);
+        --hover-background-color: var(--fw-pastel-yellow-3);
+        --active-background-color: var(--fw-pastel-yellow-4);
+        --disabled-color: var(--fw-gray-700);
+        --disabled-border-color: var(--fw-gray-400);
+        --disabled-background-color: transparent;
+      }
     }
   }
 }
