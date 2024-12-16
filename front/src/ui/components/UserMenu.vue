@@ -56,7 +56,10 @@ const labels = computed(() => ({
   <Popover v-model:open="openUserMenu">
     <Button
       @click="openUserMenu = !openUserMenu"
-      class="icon-only">
+      round
+      icon
+      class="is-icon-only"
+    >
       <img
         v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"
         alt=""
@@ -68,10 +71,8 @@ const labels = computed(() => ({
       <PopoverItem v-if="store.state.ui.notifications.inbox + additionalNotifications > 0">
         <Link :to="{name: 'notifications'}">
           <i class="bi bi-inbox-fill" />
-          <div :class="['ui', 'accent', 'mini', 'bottom floating', 'circular', 'label']"
           >
           {{ store.state.ui.notifications.inbox + additionalNotifications }}
-          </div>
           {{ labels.notifications }}
         </Link>
       </PopoverItem>
@@ -147,14 +148,16 @@ const labels = computed(() => ({
         </template>
       </PopoverSubmenu>
       <PopoverItem>
-        <Link
-          to="https://docs.funkwhale.audio"
-          class="item"
-          target="_blank"
-        >
-          <i class="bi bi-book" />
-          {{ labels.docs }}
-        </Link>
+        <nav class="button-list">
+          <Link
+            to="https://docs.funkwhale.audio"
+            class="item"
+            target="_blank"
+          >
+            <i class="bi bi-book" />
+            {{ labels.docs }}
+          </Link>
+        </nav>
       </PopoverItem>
       <PopoverItem
         @click.prevent="emit('show:shortcuts-modal')"
@@ -165,27 +168,43 @@ const labels = computed(() => ({
       <hr v-if="store.state.auth.authenticated"/>
       <PopoverItem v-if="store.state.auth.authenticated && route.path != '/logout'"
       >
-        <Link :to="{ name: 'logout' }">
-          <i class="bi bi-box-arrow-right" />
-          {{ labels.logout }}
-        </Link>
+        <nav class="button-list">
+          <Link :to="{ name: 'logout' }">
+            <i class="bi bi-box-arrow-right" />
+            {{ labels.logout }}
+          </Link>
+        </nav>
       </PopoverItem>
       <PopoverItem v-if="!store.state.auth.authenticated">
-        <Link
-          :to="{ name: 'login' }"
-        >
-          <i class="bi-box-arrow-in-right" />
-          {{ labels.login }}
-        </Link>
+        <nav class="button-list">
+          <Link
+            :to="{ name: 'login' }"
+          >
+            <i class="bi-box-arrow-in-right" />
+            {{ labels.login }}
+          </Link>
+        </nav>
       </PopoverItem>
       <PopoverItem v-if="!store.state.auth.authenticated && store.state.instance.settings.users.registration_enabled.value">
-        <Link
-          :to="{ name: 'signup' }"
-        >
-          <i class="bi bi-person-square" />
-          {{ labels.signup }}
-        </Link>
+        <nav class="button-list">
+          <Link
+            :to="{ name: 'signup' }"
+          >
+            <i class="bi bi-person-square" />
+            {{ labels.signup }}
+          </Link>
+        </nav>
       </PopoverItem>
     </template>
   </Popover>
 </template>
+
+<style scoped lang="scss">
+nav.button-list {
+  width: 100%;
+  a:hover {
+    background-color: transparent;
+    border: none;
+  }
+}
+</style>

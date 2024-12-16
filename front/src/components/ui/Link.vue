@@ -39,7 +39,7 @@ const isExternalLink = computed(() => {
   .active { outline: 3px solid red; }
   .external { outline: 3px dotted blue; }
   .inline { display:inline-flex; }
-  .link {
+  .button {
     background-color: var(--fw-bg-color);
     color: var(--fw-text-color);
     border: 1px solid var(--fw-bg-color);
