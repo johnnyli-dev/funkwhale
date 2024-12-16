@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type PastelProps, propsToColor } from '~/composables/colors';
+import { type PastelProps, propsToColor } from '~/composables/colors'
 
 type Props = PastelProps
 
