@@ -58,6 +58,7 @@ const labels = computed(() => ({
       @click="openUserMenu = !openUserMenu"
       round
       icon
+      ghost
       class="is-icon-only"
     >
       <img
