@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { type RouterLinkProps, RouterLink } from 'vue-router';
-import { type ColorProps, propsToColor } from '~/composables/colors';
+import { computed } from 'vue'
+import { type RouterLinkProps, RouterLink } from 'vue-router'
+import { type ColorProps, propsToColor } from '~/composables/colors'
+
 const { to, icon, inline, ...otherProps } = defineProps<RouterLinkProps
   & ColorProps
   & {
