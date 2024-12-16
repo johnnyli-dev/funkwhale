@@ -113,7 +113,7 @@ const uploads = useUploadsStore()
       <Link to="/library/radios">
         <Button
           color="secondary"
-          icon="bi-question-diamond"
+          icon="bi-boombox-fill"
         >
           {{ t('components.Sidebar.link.radios') }}
         </Button>
