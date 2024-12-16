@@ -1,6 +1,4 @@
-import { toValue, type MaybeRefOrGetter } from "@vueuse/core"
-import type { Entry, Join, KeysOfUnion, RequireExactlyOne, RequireOneOrNone, Simplify, SingleKeyObject, UnionToIntersection } from "type-fest"
-import { computed } from 'vue'
+import type { KeysOfUnion } from "type-fest"
 
 export type DefaultProps =
   | { default?: true }
