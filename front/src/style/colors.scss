@@ -152,7 +152,7 @@
         }
       }
       &[disabled] {
-        opacity:.5;
+        opacity:.9;
       }
     }
 
@@ -362,7 +362,7 @@
       --disabled-border-color:var(--fw-gray-950);
 
       &.raised{
-        --background-color:var(--fw-gray-800);
+        --background-color:var(--fw-gray-900);
         --border-color:var(--fw-gray-600);
       }
     }
