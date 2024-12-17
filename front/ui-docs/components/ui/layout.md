@@ -150,6 +150,36 @@ Add space between vertically stacked items
 
 </Tab>
 
+<Tab title="Columns" icon="𝌆">
+
+Let items flow like words on a printed newspaper, Great for very long lists of buttons or links.
+
+<Layout flex>
+
+```vue-html
+<Layout columns>
+  <Card title="A"></Card>
+  <Card title="B"></Card>
+  <Card title="C"></Card>
+  <Card title="D"></Card>
+  <Card title="E"></Card>
+</Layout>
+```
+
+<div class="preview">
+<Layout columns>
+  <Card title="A"></Card>
+  <Card title="B"></Card>
+  <Card title="C"></Card>
+  <Card title="D"></Card>
+  <Card title="E"></Card>
+</Layout>
+</div>
+
+</Layout>
+
+</Tab>
+
 </Tabs>
 
 ## Common props
