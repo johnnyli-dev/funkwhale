@@ -10,6 +10,8 @@ import Link from '~/components/ui/Link.vue'
 import ActorAvatar from '~/components/common/ActorAvatar.vue'
 import UserMenu from './UserMenu.vue'
 import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Spacer from '~/components/ui/layout/Spacer.vue'
 
 const searchQuery = ref('')
 
@@ -25,7 +27,7 @@ const uploads = useUploadsStore()
 </script>
 
 <template>
-  <aside :class="[$style.sidebar, $style['sticky-content']]">
+  <aside :class="[$style.sidebar, $style['sticky-content']]" v-bind="color('default solid raised')">
     <header :class="$style['header-wrapper']">
       <Link to="/" :class="$style['logo']">
         <img
@@ -64,16 +66,16 @@ const uploads = useUploadsStore()
 
       </nav>
     </header>
-    <div :class="$style.search">
-      <Input
-        v-model="searchQuery"
-        type="search"
-        icon="bi-search"
-        :placeholder="t('components.audio.SearchBar.placeholder.search')"
-      />
-    </div>
-
-    <nav :class="$style['button-list']">
+    <Layout no-gap stack :class="$style['button-list']">
+      <div :class="$style.search">
+        <Input
+          v-model="searchQuery"
+          type="search"
+          icon="bi-search"
+          :placeholder="t('components.audio.SearchBar.placeholder.search')"
+        />
+      </div>
+      <nav style="display:contents;">
       <Link to="/library"
           ghost
           secondary
@@ -112,7 +114,7 @@ const uploads = useUploadsStore()
         >
           {{ t('components.Sidebar.link.radios') }}
       </Link>
-      <Link to="/library/podcasts">
+      <Link to="/library/podcasts"
           ghost
           secondary
           icon="bi-mic"
@@ -127,8 +129,10 @@ const uploads = useUploadsStore()
           {{ t('components.Sidebar.link.favorites') }}
       </Link>
     </nav>
+    <Spacer grow />
     <h3>{{ t('components.Sidebar.link.channels') }}</h3>
-    <nav :class="$style['button-list']">
+    <Spacer grow />
+    <nav>
       <Link inline to="/about">
         {{ t('components.Sidebar.link.about') }}
       </Link>
@@ -139,6 +143,7 @@ const uploads = useUploadsStore()
         Legal
       </Link>
     </nav>
+    </Layout>
   </aside>
 </template>
 
@@ -153,7 +158,6 @@ const uploads = useUploadsStore()
   height: 100%;
   display:flex;
   flex-direction:column;
-  background-color: var(--fw-gray-900);
 
   &.sticky-content {
     position: sticky;
@@ -260,24 +264,11 @@ const uploads = useUploadsStore()
     > h3 {
       margin: 0;
       padding: 0 32px 8px;
-      color: var(--fw-gray-700);
-      @include light-theme {
-        color: var(--fw-gray-700);
-      }
-      @include dark-theme {
-        color: var(--fw-blue-100);
-      }
       font-size: 14px;
       line-height: 1.2;
     }
-    nav.button-list {
+    .button-list {
       padding: 0 16px 32px;
-
-      button {
-        margin: 2px 0;
-        justify-content: start;
-        width: 100%;
-      }
     }
   }
 }

@@ -118,12 +118,12 @@
         background-color: var(--pressed-background-color, var(--active-background-color));
         border-color: var(--pressed-background-color, var(--active-background-color));
       }
-      &:hover{
+      &:hover {
         color:var(--hover-color);
         background-color:var(--hover-background-color);
         border-color: var(--hover-background-color);
       }
-      &:active{
+      &:is(:active, .active) {
         color:var(--active-color);
         background-color:var(--active-background-color);
         border-color: var(--active-background-color);
@@ -142,13 +142,13 @@
     border: 1px solid transparent;
 
     &.interactive{
-      &:hover{
-        border: 1px solid var(--hover-background-color);
+      &:hover {
+        border-color: var(--hover-background-color);
       }
-      &:active{
-        border: 1px solid var(--active-background-color);
+      &:is(:active, .active) {
+        border-color: var(--active-background-color);
         &.router-link-exact-active {
-          border: 1px solid var(--exact-active-background-color);
+          border-color: var(--exact-active-background-color);
         }
       }
       &[disabled] {
@@ -164,12 +164,12 @@
 
     &.interactive{
       &:hover{
-        border: 1px solid var(--hover-background-color);
+        border-color: var(--hover-background-color);
       }
-      &:active{
-        border: 1px solid var(--active-background-color);
+      &:is(:active, .active) {
+        border-color: var(--active-background-color);
         &.router-link-exact-active {
-          background: 1px solid var(--exact-active-background-color);
+          background-color: var(--exact-active-background-color);
         }
       }
     }
@@ -201,6 +201,9 @@
         --background-color:var(--fw-beige-300);
         --border-color:var(--fw-beige-400);
       }
+
+      --link-color:var(--fw-blue-400);
+      --link-hover-color:var(--fw-blue-500);
     }
 
     .secondary, button {
@@ -229,12 +232,18 @@
         --hover-background-color:var(--fw-gray-400);
         --active-background-color:var(--fw-gray-500);
       }
+
+      --link-color:var(--fw-blue-600);
+      --link-hover-color:var(--fw-blue-700);
     }
 
     .primary {
       --color: var(--fw-blue-010);
       --background-color:var(--fw-blue-400);
-      --border-color:var(--fw-blue-010);
+      --border-color:var(--fw-blue-400);
+      &> .primary {
+        --border-color:var(--fw-blue-010);
+      }
 
       --hover-color: var(--fw-blue-010);
       --hover-background-color:var(--fw-blue-500);
@@ -254,6 +263,11 @@
         --hover-background-color:var(--fw-blue-600);
         --active-background-color:var(--fw-blue-700);
       }
+
+      &:not(:is(.ghost, .outline)) {
+        --link-color:var(--fw-blue-010);
+        --link-hover-color:white;
+      }
     }
 
     .destructive {
@@ -272,6 +286,11 @@
       --disabled-color:var(--fw-gray-500);
       --disabled-background-color:var(--fw-gray-100);
       --disabled-border-color:var(--fw-gray-100);
+
+      &:not(:is(.ghost, .outline)) {
+        --link-color:var(--fw-blue-010);
+        --link-hover-color:white;
+      }
     }
 
     .blue {
@@ -285,6 +304,9 @@
         --disabled-border-color: var(--fw-gray-400);
         --disabled-background-color: transparent;
       }
+
+      --link-color:var(--fw-blue-010);
+      --link-hover-color:white;
     }
 
     .red {
@@ -298,6 +320,9 @@
         --disabled-border-color: var(--fw-gray-400);
         --disabled-background-color: transparent;
       }
+
+      --link-color:var(--fw-blue-010);
+      --link-hover-color:white;
     }
 
     .purple {
@@ -311,6 +336,9 @@
         --disabled-border-color: var(--fw-gray-400);
         --disabled-background-color: transparent;
       }
+
+      --link-color:var(--fw-blue-010);
+      --link-hover-color:white;
     }
 
     .green {
@@ -324,6 +352,9 @@
         --disabled-border-color: var(--fw-gray-400);
         --disabled-background-color: transparent;
       }
+
+      --link-color:var(--fw-blue-010);
+      --link-hover-color:white;
     }
 
     .yellow {
@@ -337,6 +368,9 @@
         --disabled-border-color: var(--fw-gray-400);
         --disabled-background-color: transparent;
       }
+
+      --link-color:var(--fw-blue-010);
+      --link-hover-color:white;
     }
   }
 
@@ -365,6 +399,9 @@
         --background-color:var(--fw-gray-900);
         --border-color:var(--fw-gray-600);
       }
+
+      --link-color:var(--fw-gray-300);
+      --link-hover-color:var(--fw-gray-400)
     }
 
     .secondary, button {
@@ -396,6 +433,9 @@
         --active-color:var(--fw-gray-400);
         --active-background-color:var(--fw-gray-900);
       }
+
+      --link-color:var(--fw-gray-500);
+      --link-hover-color:var(--fw-gray-600)
     }
 
     .primary {

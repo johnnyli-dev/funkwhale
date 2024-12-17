@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { type RouterLinkProps, RouterLink } from 'vue-router'
-import { type ColorProps, propsToColor } from '~/composables/colors'
+import { type ColorProps, type VariantProps, propsToColor } from '~/composables/colors';
 
-const { to, icon, inline, ...otherProps } = defineProps<RouterLinkProps
-  & ColorProps
+const { to, icon, inline, round, ...otherProps } = defineProps<RouterLinkProps
   & {
     icon?: string;
+    round?: boolean
     inline?: true
-  }>()
+  } & ColorProps & VariantProps>()
 
 const isExternalLink = computed(() => {
   return typeof to === 'string' && to.startsWith('http')
@@ -17,8 +17,13 @@ const isExternalLink = computed(() => {
 
 <template>
   <a v-if="isExternalLink"
-    :v-bind="propsToColor(otherProps)"
-    :class="[$style.link, $style.external, inline && $style.inline]"
+    v-bind="propsToColor(otherProps)"
+    :class="[
+      'interactive',
+      $style.link,
+      $style.external,
+      round && $style['is-round']
+      ]"
     :href="to?.toString()"
     target="_blank"
   >
@@ -27,8 +32,12 @@ const isExternalLink = computed(() => {
   </a>
   <RouterLink v-else
     :to="to"
-    :v-bind="propsToColor(otherProps)"
-    :class="[$style.link, inline && $style.inline]"
+    v-bind="propsToColor(otherProps)"
+    :class="[
+      'interactive',
+      $style.link,
+      round && $style['is-round']
+      ]"
   >
     <i v-if="icon" :class="['bi', icon]" />
     <slot />
@@ -38,13 +47,8 @@ const isExternalLink = computed(() => {
 <style module lang="scss">
   .active { outline: 3px solid red; }
   .external { outline: 3px dotted blue; }
-  .inline { display:inline-flex; }
-  .button {
-    background-color: var(--fw-bg-color);
-    color: var(--fw-text-color);
-    border: 1px solid var(--fw-bg-color);
-
-    display: flex;
+  .link {
+    display: inline-flex;
     align-items: center;
     white-space: nowrap;
 
@@ -71,6 +75,10 @@ const isExternalLink = computed(() => {
       text-decoration:none;
       background-color:transparent;
       border-color:transparent;
+    }
+
+    &.is-round {
+      border-radius: 100vh;
     }
   }
 </style>
