@@ -24,6 +24,8 @@ import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 import Pill from '~/components/ui/Pill.vue'
 
+const { openShortcutsModal } = defineProps<{ openShortcutsModal: ()=> void }>()
+
 const searchQuery = ref('')
 
 // Hide the fake app when the real one is loaded
