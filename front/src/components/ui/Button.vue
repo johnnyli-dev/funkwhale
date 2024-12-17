@@ -4,9 +4,11 @@ import { type ColorProps, type VariantProps, type DefaultProps, propsToColor } f
 
 import Loader from '~/components/ui/Loader.vue'
 
-type Props = {
+const props = defineProps<{
   width?: 'standard' | 'auto' | 'full'
   alignText?: 'left' | 'center' | 'right'
+  alignSelf?: 'start' | 'center' | 'end'
+  thin?: true
 
   isActive?: boolean
   isLoading?: boolean
@@ -19,15 +21,15 @@ type Props = {
 
   autofocus? : boolean
   ariaPressed? : true
-} & ColorProps & VariantProps & DefaultProps
-
-const props = defineProps<Props>()
+} & (ColorProps | DefaultProps) & VariantProps>()
 
 const slots = useSlots()
 const isIconOnly = computed(() => !!props.icon && !slots.default)
 
 const internalLoader = ref(false)
 const isLoading = computed(() => props.isLoading || internalLoader.value)
+
+const fontWeight = props.thin ? 400 : 900
 
 const button = ref()
 
@@ -49,10 +51,11 @@ onMounted(() => {
   <button ref="button"
     :aria-pressed="props.ariaPressed"
     v-bind="propsToColor({...props, interactive:true})"
-    class="funkwhale is-colored button"
+    class="funkwhale button"
     :class="[
-      'is-' + (width ?? 'standard'),
-      'is-aligned-' + (alignText ?? 'center'),
+      'is-' + width,
+      'is-text-aligned-' + (alignText ?? 'center'),
+      'is-self-aligned-' + (alignSelf ?? 'start'),
       {
         'is-active': isActive,
         'is-loading': isLoading,
@@ -76,14 +79,13 @@ onMounted(() => {
 <style lang="scss">
 .funkwhale {
   &.button {
-
     position: relative;
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
 
     font-family: $font-main;
-    font-weight: 900;
+    font-weight: v-bind(fontWeight);
     font-size: 0.875em;
 
     line-height: 1em;
@@ -98,17 +100,16 @@ onMounted(() => {
 
     transform: translateX(var(--fw-translate-x)) translateY(var(--fw-translate-y)) scale(var(--fw-scale));
     transition: all .2s ease;
-
-
-    &.is-aligned-center {
-      justify-content: center;
+x
+    &.is-text-aligned-center {
+      justify-content: center
     }
 
-    &.is-aligned-left {
-      justify-content: flex-start;
+    &.is-text-aligned-left {
+      justify-content: flex-start
     }
 
-    &.is-aligned-right {
+    &.is-text-aligned-right {
       justify-content: flex-end;
     }
 
@@ -116,12 +117,26 @@ onMounted(() => {
       box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.2);
     }
 
-    &:not(.is-icon-only):not(.is-auto) {
+    &:not(.is-icon-only):not(.is-auto), &.is-standard {
       min-width: 8.5rem;
     }
 
+    align-self: start;
+
+    &.is-self-aligned-start {
+      align-self: flex-start;
+    }
+
+    &.is-self-aligned-center {
+      align-self: center;
+    }
+
+    &.is-self-aligned-end {
+      align-self: flex-end;
+    }
+
     &.is-full {
-      display: block;
+      align-self: stretch;
     }
 
     &.is-round {
