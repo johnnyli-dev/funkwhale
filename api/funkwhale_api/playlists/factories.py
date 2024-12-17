@@ -45,7 +45,7 @@ class PlaylistTrackFactory(NoUpdateOnCreate, factory.django.DjangoModelFactory):
         domain = models.Domain.objects.get_or_create(name=settings.FEDERATION_HOSTNAME)[
             0
         ]
-        self.fid = f"https://{domain}/federation/music/playlists/{self.uuid}"
+        self.fid = f"https://{domain}/federation/music/playlists-tracks/{self.uuid}"
         self.save(update_fields=["fid"])
 
 
