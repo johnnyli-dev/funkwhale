@@ -496,15 +496,15 @@
     border: 1px solid var(--background-color);
 
     &.interactive {
-      &[aria-pressed=true] {
-        color: var(--pressed-color, var(--active-color));
-        background-color: var(--pressed-background-color, var(--active-background-color));
-        border-color: var(--pressed-background-color, var(--active-background-color));
-      }
       &:hover {
         color:var(--hover-color);
         background-color:var(--hover-background-color);
         border-color: var(--hover-background-color);
+      }
+      &[aria-pressed=true] {
+        color: var(--pressed-color, var(--active-color));
+        background-color: var(--pressed-background-color, var(--active-background-color));
+        border-color: var(--pressed-background-color, var(--active-background-color));
       }
       &:is(:active, .active) {
         color:var(--active-color);
@@ -525,14 +525,14 @@
     border: 1px solid transparent;
 
     &.interactive{
+      &:hover {
+        background-color: var(--hover-background-color);
+        border-color: var(--hover-background-color);
+      }
       &[aria-pressed=true] {
         color: var(--pressed-color, var(--active-color));
         background-color: var(--pressed-background-color, var(--active-background-color));
         border-color: var(--pressed-background-color, var(--active-background-color));
-      }
-      &:hover {
-        background-color: var(--hover-background-color);
-        border-color: var(--hover-background-color);
       }
       &:active {
         background-color: var(--active-background-color);
@@ -559,13 +559,13 @@
     border: 1px solid var(--border-color);
 
     &.interactive{
+      &:hover{
+        border-color: var(--hover-background-color);
+      }
       &[aria-pressed=true] {
         color: var(--pressed-color, var(--active-color));
         background-color: var(--pressed-background-color, var(--active-background-color));
         border-color: var(--pressed-background-color, var(--active-background-color));
-      }
-      &:hover{
-        border-color: var(--hover-background-color);
       }
       &:is(:active, .active) {
         border-color: var(--active-background-color);
