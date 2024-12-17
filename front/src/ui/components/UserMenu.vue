@@ -64,9 +64,12 @@ watchEffect(()=> {
     <Button
       @click="openUserMenu = !openUserMenu"
       round
+      default
+      raised
       icon=""
       ghost
       class="is-icon-only"
+      :ariaPressed="openUserMenu ? true : undefined"
     >
       <img
         v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"

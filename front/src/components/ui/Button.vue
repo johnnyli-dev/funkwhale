@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, useSlots, onMounted } from 'vue'
-import { type ColorProps, type VariantProps, propsToColor } from '~/composables/colors';
+import { type ColorProps, type VariantProps, type DefaultProps, propsToColor } from '~/composables/colors';
 
 import Loader from '~/components/ui/Loader.vue'
 
@@ -19,7 +19,7 @@ type Props = {
 
   autofocus? : boolean
   ariaPressed? : true
-} & ColorProps & VariantProps
+} & ColorProps & VariantProps & DefaultProps
 
 const props = defineProps<Props>()
 
