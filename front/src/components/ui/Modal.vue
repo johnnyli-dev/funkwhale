@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Button from '~/components/ui/Button.vue'
 
-const { title } = defineProps<{ title:string }>()
+const { title, overPopover = false } = defineProps<{ title:string, overPopover?:true }>()
 const isOpen = defineModel<boolean>({ default:false })
 
 // TODO:
@@ -14,7 +14,7 @@ const isOpen = defineModel<boolean>({ default:false })
   <Teleport to="body">
     <Transition mode="out-in">
       <div v-if="isOpen" @click.exact.stop="isOpen = false" class="funkwhale overlay">
-        <div @click.stop class="funkwhale modal" :class="$slots.alert && 'has-alert'" >
+        <div @click.stop class="funkwhale modal" :class="[$slots.alert && 'has-alert', overPopover && 'over-popover']" >
           <h2>
             {{ title }}
             <Button icon="bi-x-lg" ghost @click="isOpen = false" />
