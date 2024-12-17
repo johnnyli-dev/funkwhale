@@ -1,5 +1,5 @@
 .funkwhale.popover-container {
-  display: contents;
+  width: max-content;
 }
 
 .funkwhale.popover-outer {
@@ -18,7 +18,7 @@
 .funkwhale {
   &.popover {
     border: 1px solid var(--fw-border-color);
-    background: var(--background-color);
+    background-color: var(--background-color);
 
     hr {
       border-bottom: 1px solid var(--fw-border-color);
@@ -71,7 +71,6 @@
       align-items: center;
       border-radius: var(--fw-border-radius);
       white-space: nowrap;
-
 
       > .bi:first-child {
         margin-right: 16px;

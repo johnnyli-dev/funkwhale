@@ -1,8 +1,13 @@
 <script setup lang="ts">
+import { type ColorProps, type DefaultProps, propsToColor } from '~/composables/colors';
+
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
 
-const { title, overPopover = false } = defineProps<{ title:string, overPopover?:true }>()
+const { title, overPopover = false, ...colorProps } = defineProps<{
+  title:string,
+  overPopover?:true
+} & (ColorProps | DefaultProps) >()
 const isOpen = defineModel<boolean>({ default:false })
 
 // TODO:
@@ -14,8 +19,15 @@ const isOpen = defineModel<boolean>({ default:false })
 <template>
   <Teleport to="body">
     <Transition mode="out-in">
-      <div v-if="isOpen" @click.exact.stop="isOpen = false" class="funkwhale overlay">
-        <div @click.stop class="funkwhale modal" :class="[$slots.alert && 'has-alert', overPopover && 'over-popover']" >
+      <div v-if="isOpen"
+        @click.exact.stop="isOpen = false"
+        class="funkwhale overlay"
+      >
+        <div @click.stop
+          class="funkwhale modal raised"
+          :class="[$slots.alert && 'has-alert', overPopover && 'over-popover']"
+          v-bind="propsToColor(colorProps)"
+        >
           <h2>
             {{ title }}
             <Button icon="bi-x-lg" ghost @click="isOpen = false" />
