@@ -63,7 +63,9 @@ def create_data(count=2, super_user_name=None):
         playlist = playlist_factories.PlaylistFactory(
             name="playlist test public",
             privacy_level="everyone",
-            actor=super_user.actor,
+            actor=(
+                super_user.actor if super_user else federation_factories.ActorFactory()
+            ),
         )
         playlist_factories.PlaylistTrackFactory(playlist=playlist, track=upload.track)
 

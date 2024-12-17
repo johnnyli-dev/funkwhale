@@ -322,12 +322,6 @@ CONTEXTS = [
                 "category": "schema:category",
                 "language": "schema:inLanguage",
                 "playlist": {"@id": "fw:playlist", "@type": "@id"},
-                "playlistTrack": {"@id": "fw:playlistTrack", "@type": "@id"},
-                "playlistTracks": {
-                    "@id": "fw:playlistTracks",
-                    "@type": "@id",
-                    "@container": "@list",
-                },
             }
         },
     },

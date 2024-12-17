@@ -76,7 +76,7 @@ class PlaylistViewSet(
             )
             return Response(serializers.PlaylistSerializer(pl).data, status=201)
 
-        response = super().retrieve(request, *args, **kwargs)
+        response = super().update(request, *args, **kwargs)
         routes.outbox.dispatch(
             {"type": "Update", "object": {"type": "Playlist"}},
             context={"playlist": self.get_object(), "actor": playlist.actor},
@@ -157,12 +157,7 @@ class PlaylistViewSet(
         )
         serializer = serializers.PlaylistTrackSerializer(plts, many=True)
         data = {"count": len(plts), "results": serializer.data}
-        # we send a create activity on PlaylistTrack because we want to allow user to receive notifications.
-        # Other playlisttrack updates (moving or removing ) will be send has a playlist update activity.
-        routes.outbox.dispatch(
-            {"type": "Create", "object": {"type": "PlaylistTracks"}},
-            context={"playlist_tracks": plts},
-        )
+        playlist.schedule_scan(playlist.actor, force=True)
         return Response(data, status=201)
 
     @extend_schema(operation_id="clear_playlist")
@@ -172,7 +167,7 @@ class PlaylistViewSet(
         playlist = self.get_object()
         playlist.playlist_tracks.all().delete()
         playlist.save(update_fields=["modification_date"])
-        playlist.schedule_scan(music_utils.get_actor_from_request(self.request))
+        playlist.schedule_scan(playlist.actor)
         return Response(status=204)
 
     def get_queryset(self):
@@ -206,7 +201,7 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         plt.delete(update_indexes=True)
-        plt.playlist.schedule_scan(music_utils.get_actor_from_request(self.request))
+        plt.playlist.schedule_scan(playlist.actor)
         return Response(status=204)
 
     @extend_schema(operation_id="reorder_track_in_playlist")
@@ -231,7 +226,7 @@ class PlaylistViewSet(
         except models.PlaylistTrack.DoesNotExist:
             return Response(status=404)
         playlist.insert(plt, to_index)
-        plt.playlist.schedule_scan(music_utils.get_actor_from_request(self.request))
+        plt.playlist.schedule_scan(playlist.actor)
         return Response(status=204)
 
     @extend_schema(operation_id="get_playlist_albums")

@@ -688,3 +688,60 @@ An `Audio` object is a custom object used to store upload information. It extend
   }
 }
 ```
+
+### Playlist
+
+`Playlist` are custom Funkwhale object. They are different from Peertube playlists.
+
+The playlist and PlaylistTracks are updated every day if a `Update` Activity is triggered. The federation endpoint to get f
+
+#### Example
+
+```{code-block} json
+{
+    "type": "Playlist",
+    "id": "https://test.federation/federation/music/playlists/85d0c11e-c24b-4d9c-a42f-9ebc3f9c00fc",
+    "name": "Jeffrey Sanders",
+    "attributedTo": "https://test.federation/actors/davidgarcia598",
+    "published": "2024-12-17T11:07:03.662228+00:00",
+    "audience": "https://www.w3.org/ns/activitystreams#Public",
+    "updated": "2024-12-17T11:07:03.689690+00:00",
+    "items": []
+    "@context": [
+        "https://www.w3.org/ns/activitystreams",
+        "https://w3id.org/security/v1",
+        "https://funkwhale.audio/ns",
+        {
+            "manuallyApprovesFollowers": "as:manuallyApprovesFollowers",
+            "Hashtag": "as:Hashtag",
+        },
+    ],
+}
+```
+
+### PlaylistTrack
+
+Is an item of [Playlist](#playlist)
+
+#### Example
+
+```{code-block} json
+{
+    "type": "PlaylistTrack",
+    "id": "https://test.federation/federation/music/playlists/81690451-b47b-4891-b92a-30cbc75f676f",
+    "track": "https://ferrell.org//bc774237-dd77-4b64-9d1e-4f0c6085b613",
+    "index": 2,
+    "attributedTo": "https://test.federation/actors/davidgarcia598",
+    "published": "2024-12-17T11:08:31.509250+00:00",
+    "@context": [
+        "https://www.w3.org/ns/activitystreams",
+        "https://w3id.org/security/v1",
+        "https://funkwhale.audio/ns",
+        {
+            "manuallyApprovesFollowers": "as:manuallyApprovesFollowers",
+            "Hashtag": "as:Hashtag",
+        },
+    ],
+    "playlist": "https://test.federation/federation/music/playlists/85d0c11e-c24b-4d9c-a42f-9ebc3f9c00fc",
+}
+```
