@@ -541,7 +541,8 @@ both for light and dark theme, and both normal and raised:
 
 - (a) Applying colors to things with no explicit Variant props, such as headings and paragraphs, simple links, focusable elements
 - (b) Applying colors to things with explicit Variant props: - solid (and default buttons) - ghost - outline
-  </Card>
+
+</Card>
 
 </Layout>
 
