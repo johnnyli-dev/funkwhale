@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { SUPPORTED_LOCALES, setI18nLanguage } from '~/init/locale'
 import { useI18n } from 'vue-i18n'
-import { computed, ref } from 'vue'
+import { computed, ref, watch, watchEffect } from 'vue'
 import { useStore } from '~/store'
 import { useRoute } from 'vue-router'
 
@@ -16,15 +16,16 @@ import PopoverRadio from '~/components/ui/popover/PopoverRadio.vue'
 import PopoverRadioItem from '~/components/ui/popover/PopoverRadioItem.vue'
 import PopoverSubmenu from '~/components/ui/popover/PopoverSubmenu.vue'
 import Link from '~/components/ui/Link.vue'
+import Modal from '~/components/ui/Modal.vue'
 
-interface Events {
-  (e: 'show:shortcuts-modal'): void
-}
+const { showShortcutsModal } = defineProps<{
+  showShortcutsModal : () => void
+}>()
+
+
 
 const route = useRoute()
 const store = useStore()
-
-const emit = defineEmits<Events>()
 
 const { t, locale } = useI18n()
 
@@ -32,6 +33,8 @@ const themes = useThemeList()
 const { theme } = useTheme()
 
 const openUserMenu = ref(false)
+
+const isLanguageModelOpen = ref(false)
 
 const labels = computed(() => ({
   profile: t('components.common.UserMenu.link.profile'),
@@ -50,6 +53,10 @@ const labels = computed(() => ({
   signup: t('components.common.UserMenu.link.signup'),
   notifications: t('components.common.UserMenu.link.notifications')
 }))
+
+watchEffect(()=> {
+  isLanguageModelOpen.value = isLanguageModelOpen.value && openUserMenu.value
+})
 </script>
 
 <template>
@@ -57,7 +64,7 @@ const labels = computed(() => ({
     <Button
       @click="openUserMenu = !openUserMenu"
       round
-      icon
+      icon=""
       ghost
       class="is-icon-only"
     >
@@ -69,11 +76,11 @@ const labels = computed(() => ({
       <i v-else class="bi bi-gear-fill" />
     </Button>
     <template #items>
-      <PopoverItem v-if="store.state.ui.notifications.inbox + additionalNotifications > 0">
+      <PopoverItem v-if="store.state.ui.notifications.inbox /* TODO: Check: + additionalNotifications */ > 0">
         <Link :to="{name: 'notifications'}">
           <i class="bi bi-inbox-fill" />
           >
-          {{ store.state.ui.notifications.inbox + additionalNotifications }}
+          {{ store.state.ui.notifications.inbox /* TODO: Check: + additionalNotifications */ }}
           {{ labels.notifications }}
         </Link>
       </PopoverItem>
@@ -94,6 +101,17 @@ const labels = computed(() => ({
         </Link>
       </PopoverItem>
       <hr v-if="store.state.auth.authenticated"/>
+      <PopoverItem @click="isLanguageModelOpen = true">
+        <i class="bi bi-translate" />
+        {{ labels.language }}...
+        <Modal v-model="isLanguageModelOpen" :title="labels.language" overPopover>
+          <Button ghost v-for="(language, key) in SUPPORTED_LOCALES"
+          :key="key"
+          @click="setI18nLanguage(key)" >
+            {{ language }}
+          </Button>
+        </Modal>
+      </PopoverItem>
       <PopoverSubmenu>
         <i class="bi bi-translate" />
         {{ labels.language }}
@@ -161,7 +179,7 @@ const labels = computed(() => ({
         </nav>
       </PopoverItem>
       <PopoverItem
-        @click.prevent="emit('show:shortcuts-modal')"
+        @click.prevent="showShortcutsModal ()"
       >
         <i class="bi bi-keyboard" />
         {{ labels.shortcuts }}
