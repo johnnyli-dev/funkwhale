@@ -449,6 +449,10 @@ const open = ref(false)
   </template>
 </Popover>
 
+## Links
+
+You can use `PopoverItem`s as Links by providing a `to` prop with the route object or and external Url (`http...`). Read more on the [Link component](./link) page.
+
 ## Menu
 
 Here is an example of a completed menu containing all supported features.
