@@ -71,6 +71,11 @@
   }
 }
 
+.funkwhale.overlay:has(.over-popover) {
+  // override z-index
+  z-index: 999999;
+}
+
 .funkwhale.overlay {
   background: rgba(#000, .2);
 
