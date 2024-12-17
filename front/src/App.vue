@@ -1,12 +1,11 @@
 <script setup lang="ts">
 // import LegacyLayout from '~/LegacyLayout.vue'
-// TODO: Check if we ever need LegacyLayout
+// TODO: see below (isUIv2)
 import UiApp from '~/ui/App.vue'
 
 import type { QueueTrack } from '~/composables/audio/queue'
 
 import { watchEffect, computed, onMounted, nextTick } from 'vue'
-import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 
 import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
@@ -24,9 +23,9 @@ const ShortcutsModal = defineAsyncComponent(() => import('~/components/Shortcuts
 const AudioPlayer = defineAsyncComponent(() => import('~/components/audio/Player.vue'))
 const Sidebar = defineAsyncComponent(() => import('~/components/Sidebar.vue'))
 const Queue = defineAsyncComponent(() => import('~/components/Queue.vue'))
-import { useLocalStorage } from '@vueuse/core'
+
 import { useLocalStorage, useStyleTag, useIntervalFn, useToggle, useWindowSize } from '@vueuse/core'
-import { useLocalStorage, useStyleTag, useIntervalFn, useToggle } from '@vueuse/core'
+
 
 const logger = useLogger()
 logger.debug('App setup()')
@@ -69,10 +68,6 @@ useIntervalFn(() => {
   // used to redraw ago dates every minute
   store.commit('ui/computeLastDate')
 }, 1000 * 60)
-
-// Shortcuts
-const [_, toggleShortcutsModal] = useToggle(false)
-onKeyboardShortcut('h', () => toggleShortcutsModal())
 
 // Fetch user data on startup
 // NOTE: We're not checking if we're authenticated in the store,

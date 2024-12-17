@@ -3,6 +3,7 @@ import Modal from '~/components/ui/Modal.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
 
 const model = defineModel<boolean>()
 
@@ -98,52 +99,57 @@ const player = computed(() => [
 
 <template>
   <Modal
+    overPopover
     :title="t('components.ShortcutsModal.header.modal')"
     v-model="model">
     <section class="scrolling content">
-      <div class="ui stackable two column grid">
-        <div class="column">
+      <Layout flex>
+        <div class="column" :class="$style.withPadding">
           <table
             v-for="section in player"
             :key="section.title"
             class="ui compact basic table"
           >
-            <caption>{{ section.title }}</caption>
+            <h3>{{ section.title }}</h3>
             <tbody>
               <tr
                 v-for="shortcut in section.shortcuts"
                 :key="shortcut.summary"
               >
-                <td>{{ shortcut.summary }}</td>
-                <td><span class="ui label">{{ shortcut.key }}</span></td>
+                <td :class="$style.description">{{ shortcut.summary }}</td>
+                <td>          <Button style="pointer-events:none;" class="is-icon-only">{{ shortcut.key }}</Button></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div class="column">
+        <div class="column" :class="$style.withPadding">
           <table
             v-for="section in general"
             :key="section.title"
             class="ui compact basic table"
           >
-            <caption>{{ section.title }}</caption>
+            <h3>{{ section.title }}</h3>
             <tbody>
               <tr
                 v-for="shortcut in section.shortcuts"
                 :key="shortcut.summary"
               >
-                <td>{{ shortcut.summary }}</td>
-                <td><span class="ui label">{{ shortcut.key }}</span></td>
+                <td :class="$style.description">{{ shortcut.summary }}</td>
+                <td>          <Button style="pointer-events:none;" class="is-icon-only">{{ shortcut.key }}</Button></td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </Layout>
     </section>
-    <footer class="actions">
-      <Button color="secondary">
-        {{ t('components.ShortcutsModal.button.close') }}
-      </Button>
-    </footer>
   </Modal>
 </template>
+
+<style module>
+  .withPadding {
+    padding:8px;
+  }
+  .description {
+    font-size: 0.875em;
+  }
+</style>

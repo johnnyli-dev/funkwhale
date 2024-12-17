@@ -13,6 +13,8 @@ import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
 
+const { openShortcutsModal } = defineProps<{ openShortcutsModal: ()=> void }>()
+
 const searchQuery = ref('')
 
 // Hide the fake app when the real one is loaded
@@ -62,7 +64,7 @@ const uploads = useUploadsStore()
           </Button>
         </Link>
 
-        <UserMenu />
+        <UserMenu :showShortcutsModal="openShortcutsModal" />
 
       </nav>
     </header>
@@ -129,7 +131,7 @@ const uploads = useUploadsStore()
           {{ t('components.Sidebar.link.favorites') }}
       </Link>
     </nav>
-    <Spacer grow />
+    <Spacer />
     <h3>{{ t('components.Sidebar.link.channels') }}</h3>
     <Spacer grow />
     <nav>
