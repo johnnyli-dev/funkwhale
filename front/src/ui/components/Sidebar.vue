@@ -148,11 +148,6 @@ const uploads = useUploadsStore()
 </template>
 
 <style module lang="scss">
-.logo {
-  height: 40px;
-  width: 40px;
-  margin: 20px;
-}
 
 .sidebar {
   height: 100%;
@@ -168,6 +163,12 @@ const uploads = useUploadsStore()
 
     > .header-wrapper {
       display: flex;
+
+      .logo {
+        height: 40px;
+        width: 40px;
+        margin: 20px;
+      }
     }
 
     .quick-actions {
@@ -228,7 +229,6 @@ const uploads = useUploadsStore()
           }
         }
       }
-
       .avatar,
       .logo {
         height: 30px;
@@ -257,8 +257,18 @@ const uploads = useUploadsStore()
       }
     }
 
-    > .search {
-      padding: 0 16px 23px;
+    .search {
+      padding: 0 4px;
+      margin-bottom: 40px;
+
+      input {
+        height: 50px;
+
+        &:focus {
+          border-color: var(--fw-gray-100);
+        }
+
+      }
     }
 
     > h3 {

@@ -7,6 +7,9 @@
       &::placeholder {
         color: var(--fw-placeholder-color);
       }
+      @include dark-theme {
+        color: var(--fw-gray-300);
+      }
     }
 
     .prefix,
@@ -39,7 +42,7 @@
       }
 
       &:focus-within {
-        --fw-border-color: var(--fw-primary);
+        --fw-border-color: var(--fw-gray-600);
         --fw-bg-color: var(--fw-gray-800);
       }
     }
