@@ -3,7 +3,7 @@ import { useCssModule } from 'vue'
 
 const props = defineProps<
   { columnWidth?: number, noGap?:true }
-  & { [P in "stack" | "grid" | "flex"]?: true }
+  & { [P in "stack" | "grid" | "flex" | "columns"]?: true }
   & { [C in "nav" | "aside" | "header" | "footer" | "main"]?:true }>()
 const classes = useCssModule()
 const columnWidth = props.columnWidth ?? 320
@@ -17,7 +17,8 @@ const columnWidth = props.columnWidth ?? 320
     noGap || classes.gap,
     props.grid ? classes.grid
       : props.flex ? classes.flex
-        : classes.stack
+        : props.columns? classes.columns
+          : classes.stack
   ]">
     <slot />
 </component>
@@ -38,6 +39,12 @@ const columnWidth = props.columnWidth ?? 320
     >:not(:global(.grow)){
       flex-grow:0;
     }
+  }
+  &.columns{
+    column-count: auto;
+    column-width: calc(v-bind(columnWidth) * 1px);
+    display: block;
+    column-rule: 1px solid var(--border-color);
   }
   &.grid {
     display: grid;
