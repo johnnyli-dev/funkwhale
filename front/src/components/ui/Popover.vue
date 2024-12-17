@@ -7,9 +7,10 @@ import { POPOVER_INJECTION_KEY, POPOVER_CONTEXT_INJECTION_KEY } from '~/injectio
 import { type ColorProps, type DefaultProps, propsToColor } from '~/composables/colors';
 
 const open = defineModel('open', { default: false })
+
 const { positioning = 'vertical', ...colorProps }  = defineProps<{
   positioning?:'horizontal' | 'vertical'
-} & ColorProps & DefaultProps>()
+} & (ColorProps | DefaultProps)>()
 
 // Template refs
 const popover = ref()
@@ -116,7 +117,6 @@ watch(open, (isOpen) => {
   <div
     ref="slot"
     class="funkwhale popover-container"
-    v-bind="propsToColor({ solid:true, ...colorProps })"
   >
     <slot
       :isOpen="open"
@@ -136,7 +136,8 @@ watch(open, (isOpen) => {
         ref="popover"
         :style="position"
         :class="{ 'is-mobile': isMobile }"
-        class="funkwhale popover"
+        class="funkwhale popover secondary"
+         v-bind="propsToColor(colorProps)"
       >
         <slot name="items" />
       </div>
