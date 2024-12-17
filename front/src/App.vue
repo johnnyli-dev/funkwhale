@@ -77,7 +77,6 @@ const isUIv2 = useLocalStorage('ui-v2', true)
 <style>
 html, body {
   font-size: 16px;
-
 }
 
 </style>

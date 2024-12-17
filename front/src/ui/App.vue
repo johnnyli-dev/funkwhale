@@ -3,6 +3,7 @@ import { onMounted, nextTick, ref, defineAsyncComponent } from 'vue'
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 import Sidebar from '~/ui/components/Sidebar.vue'
 import ShortcutsModal from '~/components/ShortcutsModal.vue'
+import { color } from '~/composables/colors.ts';
 
 // Fake content
 onMounted(async () => {
@@ -17,7 +18,7 @@ onKeyboardShortcut('h', () => isShortcutsModalOpen.value = !isShortcutsModalOpen
 <template>
   <div class="funkwhale grid">
     <Sidebar :openShortcutsModal = "() => isShortcutsModalOpen=true" />
-    <main>
+    <main v-bind="color('default solid')">
       <RouterView />
     </main>
     <ShortcutsModal v-model="isShortcutsModalOpen" />

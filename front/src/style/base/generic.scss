@@ -21,16 +21,16 @@
     }
   }
 
-  &:not(.is-raw) {
-    color: var(--link-color);
-    cursor: pointer;
-    text-decoration: underline;
+  // &:not(.is-raw) {
+  //   color: var(--link-color);
+  //   cursor: pointer;
+  //   text-decoration: underline;
 
-    &:hover,
-    &.is-hovered {
-      color: var(--link-hover-color);
-    }
-  }
+  //   &:hover,
+  //   &.is-hovered {
+  //     color: var(--link-hover-color);
+  //   }
+  // }
 }
 
 @if $docs {

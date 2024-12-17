@@ -101,7 +101,18 @@
 
 :is(.VPDoc .vp-doc, .funkwhale){
 
-  :is(button, input):focus-visible {
+  // Fallback for Links without explicit color props
+
+  a {
+    color:var(--link-color);
+    &:hover {
+      color:var(--link-hover-color);
+    }
+  }
+
+  // Fallback for focused elements without explicit focus-outline
+
+  :is(button, input, a):focus-visible {
     outline: 3px solid var(--fw-secondary);
     outline-offset: 2px;
   }
@@ -139,30 +150,49 @@
 
   .ghost {
     color: var(--color);
+    background-color: transparent;
     border: 1px solid transparent;
 
     &.interactive{
+      &[aria-pressed=true] {
+        color: var(--pressed-color, var(--active-color));
+        background-color: var(--pressed-background-color, var(--active-background-color));
+        border-color: var(--pressed-background-color, var(--active-background-color));
+      }
       &:hover {
+        background-color: var(--hover-background-color);
         border-color: var(--hover-background-color);
       }
-      &:is(:active, .active) {
-        border-color: var(--active-background-color);
-        &.router-link-exact-active {
-          border-color: var(--exact-active-background-color);
-        }
+      &:active {
+        background-color: var(--active-background-color);
       }
       &[disabled] {
-        opacity:.9;
+        color: var(--disabled-color);
+        border-color: var(--disabled-border-color);
+        background-color:var(--disabled-background-color);
+      }
+      // Link
+      &.active {
+        border-color: var(--link-active-border-color);
+      }
+      &.router-link-exact-active {
+        background-color: var(--link-exact-active-background-color, var(--active-background-color));
+        border-color: var(--link-exact-active-border-color);
       }
     }
-
   }
 
   .outline {
     color: var(--color);
+    background-color: transparent;
     border: 1px solid var(--border-color);
 
     &.interactive{
+      &[aria-pressed=true] {
+        color: var(--pressed-color, var(--active-color));
+        background-color: var(--pressed-background-color, var(--active-background-color));
+        border-color: var(--pressed-background-color, var(--active-background-color));
+      }
       &:hover{
         border-color: var(--hover-background-color);
       }
@@ -172,12 +202,22 @@
           background-color: var(--exact-active-background-color);
         }
       }
+      &[disabled] {
+        color: var(--disabled-color);
+        border-color: var(--disabled-border-color);
+        background-color:var(--disabled-background-color);
+      }
     }
   }
 }
+
+
 :root{
   @include light-theme {
-    .default, body {
+    --link-color:var(--fw-blue-400);
+    --link-hover-color:var(--fw-blue-500);
+
+    .default {
       --color: var(--fw-gray-900);
       --background-color: var(--fw-beige-100);
       --border-color:var(--fw-gray-300);
@@ -202,11 +242,12 @@
         --border-color:var(--fw-beige-400);
       }
 
-      --link-color:var(--fw-blue-400);
-      --link-hover-color:var(--fw-blue-500);
+      --link-active-border-color:var(--fw-beige-400);
+      --link-exact-active-background-color:var(--fw-beige-400);
+      --link-exact-active-border-color:transparent;
     }
 
-    .secondary, button {
+    .secondary {
       --color: var(--fw-gray-700);
       --background-color: var(--fw-gray-200);
       --border-color:var(--fw-gray-700);
@@ -375,6 +416,8 @@
   }
 
   @include dark-theme {
+    --link-color:var(--fw-gray-300);
+    --link-hover-color:var(--fw-gray-200);
     .default, body {
       --color: var(--fw-beige-100);
       --background-color: var(--fw-gray-970);
@@ -384,12 +427,12 @@
       --hover-background-color:var(--fw-gray-950);
       --hover-border-color:var(--fw-beige-400);
 
-      --active-color:var(--fw-gray-600);
-      --active-background-color:var(--fw-beige-400);
-      --active-border-color:var(--fw-gray-600);
+      --active-color:var(--fw-gray-200);
+      --active-background-color:var(--fw-gray-700);
+      --active-border-color:var(--fw-gray-700);
 
       --pressed-color:var(--fw-red-010);
-      --pressed-background-color:var(--fw-gray-900);
+      --pressed-background-color:var(--fw-secondary);
 
       --disabled-color:var(--fw-gray-500);
       --disabled-background-color:var(--fw-gray-950);
@@ -398,10 +441,13 @@
       &.raised{
         --background-color:var(--fw-gray-900);
         --border-color:var(--fw-gray-600);
+        --link-color:var(--fw-gray-400);
+        --link-hover-color:var(--fw-gray-200);
       }
 
-      --link-color:var(--fw-gray-300);
-      --link-hover-color:var(--fw-gray-400)
+      --link-active-border-color:var(--fw-gray-700);
+      --link-exact-active-background-color:var(--fw-secondary);
+      --link-exact-active-border-color:var(--fw-secondary);
     }
 
     .secondary, button {
@@ -435,7 +481,7 @@
       }
 
       --link-color:var(--fw-gray-500);
-      --link-hover-color:var(--fw-gray-600)
+      --link-hover-color:var(--fw-gray-600);
     }
 
     .primary {

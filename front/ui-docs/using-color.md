@@ -111,7 +111,7 @@ Only use for at most one call-to-action on a screen
 
 #### Secondary
 
-Use for interactive items and colatilv surfaces such as menus and modals
+Use for interactive items and non-permanent surfaces such as menus and modals
 
 <Layout flex>
   <div class="force-dark-theme">
@@ -474,7 +474,7 @@ For each semantic color, we set a foreground and a background. In addition, we n
 - solid (default for buttons)
   > affects text color, border color and background color
 
-[-> Example](#variant)
+[-> Example: #variant](#variant)
 
 **Variants can optionally be made interactive and/or raised:**
 
@@ -496,7 +496,7 @@ For each semantic color, we set a foreground and a background. In addition, we n
 - interactive-raised
   > combine `raised` and `interactive`
 
-[-> Example](#interactive-andor-raised)
+[-> Example: #interactive-and-or-raised](#interactive-and-or-raised)
 
 <style module>
     .swatch {
