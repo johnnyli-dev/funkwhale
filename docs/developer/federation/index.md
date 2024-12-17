@@ -848,8 +848,9 @@ Funkwhale uses the `attributedTo` property to denote the actor responsible for a
 Funkwhale also attributes all objects on a domain with the domain's [Service actor](#service-actor)
 
 ## Scapping Collections
-Playlists contains an [Ordered Collection](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-orderedcollection) of `PlaylistTracks` objects. 
-The `id` of the playlist is the endpoint where playlist information can be gathered. If no page is specified it will only give the playlist metadata : 
+
+Playlists objects are a custom ordered collection[Ordered Collection](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-orderedcollection) containing `PlaylistTracks` objects.
+The `id` of the playlist is the endpoint where playlist information can be gathered. If no page is specified it will only give the playlist metadata :
 
 ```{code-block} json
 {
@@ -874,7 +875,7 @@ The `id` of the playlist is the endpoint where playlist information can be gathe
 
 ```
 
-Note that a limited amount of information is send. Full [Playlist](###Playlist) objects are sent throuth Activities.
+Note that a limited amount of information is send. Full [Playlist](###Playlist) objects are sent through Activities.
 
 The [PlaylisTracks](###PlaylistTrack) will be sent in a [CollectionPage](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-collectionpage) if a page is specified in the playlist url :
 
