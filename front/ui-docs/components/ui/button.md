@@ -1,5 +1,6 @@
 <script setup>
 import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
 
 const click = () => new Promise(resolve => setTimeout(resolve, 1000))
 </script>
@@ -291,7 +292,7 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 
 <Button color="secondary" is-round icon="bi-x" />
 
-<Button icon="bi-save">&nbsp;</Button>
+<Button icon="bi-save" />
 
 <Button color="destructive" icon="bi-trash">
   Delete
@@ -300,7 +301,45 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 
 <Button icon="bi-three-dots-vertical" />
 <Button round icon="bi-x" />
-<Button primary icon="bi-save">&nbsp;</Button>
+<Button primary icon="bi-save" width="standard" />
 <Button destructive icon="bi-trash">
   Delete
 </Button>
+
+## Width and alignment
+
+<Layout flex>
+
+```vue-html
+    <Button width="auto">·</Button>
+    <Button width="standard">·</Button>
+    <Button width="full">·</Button>
+
+    <hr />
+
+    <Button alignSelf="start">·</Button>
+    <Button alignSelf="center">·</Button>
+    <Button alignSelf="end">·</Button>
+
+    <hr />
+
+    <Button alignText="left">·</Button>
+    <Button alignText="center">·</Button>
+    <Button alignText="right">·</Button>
+```
+
+  <Layout class="preview solid secondary" stack no-gap>
+    <Button width="auto">·</Button>
+    <Button width="standard">·</Button>
+    <Button width="full">·</Button>
+    <hr />
+    <Button alignSelf="start">·</Button>
+    <Button alignSelf="center">·</Button>
+    <Button alignSelf="end">·</Button>
+    <hr />
+    <Button alignText="left">·</Button>
+    <Button alignText="center">·</Button>
+    <Button alignText="right">·</Button>
+    (Text to stretch the column)
+  </Layout>
+</Layout>
