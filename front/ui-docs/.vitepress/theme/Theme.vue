@@ -15,6 +15,10 @@ const { Theme } = DefaultTheme
   --vp-sidebar-width: 250px;
 }
 
+.Layout {
+  background-color: light-dark(white, black);
+}
+
 .VPNavBarTitle .title {
   font-size: 14px;
 }
