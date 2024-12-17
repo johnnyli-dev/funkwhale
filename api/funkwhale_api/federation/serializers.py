@@ -2291,26 +2291,22 @@ class PlaylistTrackSerializer(jsonld.JsonLdSerializer):
             serializer_class=PlaylistTrackSerializer,
         )
 
+        defaults = {
+            "track": track,
+            "index": validated_data["index"],
+            "creation_date": validated_data["creation_date"],
+            "playlist": playlist,
+        }
+
         plt, created = playlists_models.PlaylistTrack.objects.update_or_create(
-            uuid=validated_data["id"].rstrip("/").split("/")[-1],
-            fid=validated_data["id"],
-            track=track,
-            index=validated_data["index"],
-            creation_date=validated_data["creation_date"],
-            playlist=playlist,
+            defaults,
+            **{
+                "uuid": validated_data["id"].rstrip("/").split("/")[-1],
+                "fid": validated_data["id"],
+            },
         )
 
         return plt
-
-    def validate(self, data):
-        validated_data = super().validate(data)
-
-        if validated_data["index"] in playlists_models.Playlist.objects.get(
-            fid=validated_data["playlist"]
-        ).playlist_tracks.all().values_list("index", flat=True):
-            raise serializers.ValidationError("Duplicated index")
-
-        return validated_data
 
 
 class PlaylistSerializer(jsonld.JsonLdSerializer):
@@ -2373,18 +2369,19 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
             serializer_class=ActorSerializer,
         )
         ap_to_fw_data = {
-            "fid": validated_data["id"],
-            "uuid": validated_data.get(
-                "uuid", validated_data["id"].rstrip("/").split("/")[-1]
-            ),
             "actor": actor,
             "name": validated_data["name"],
             "creation_date": validated_data["published"],
             "privacy_level": validated_data["audience"],
         }
         playlist, created = playlists_models.Playlist.objects.update_or_create(
-            fid=validated_data["id"],
             defaults=ap_to_fw_data,
+            **{
+                "fid": validated_data["id"],
+                "uuid": validated_data.get(
+                    "uuid", validated_data["id"].rstrip("/").split("/")[-1]
+                ),
+            },
         )
         return playlist
 
@@ -2412,7 +2409,6 @@ class PlaylistCollectionSerializer(PaginatedCollectionSerializer):
             "id": playlist.fid,
             "name": playlist.name,
             "page_size": 100,
-            "attributedTo": playlist.actor,
             "actor": playlist.actor,
             "items": playlist.playlist_tracks.order_by("index").prefetch_related(
                 "tracks",

@@ -247,17 +247,20 @@ class Playlist(federation_models.FederationMixin):
             total_files=len(self.playlist_tracks.all()), actor=actor
         )
 
-        if not actor.is_local:
+        if self.actor.is_local:
             from funkwhale_api.federation import routes
 
-            routes.outbox.dispatch({"Type": "Update"}, context={"playlist": self})
+            routes.outbox.dispatch(
+                {"type": "Update", "object": {"type": "Playlist"}},
+                context={"playlist": self, "actor": self.actor},
+            )
             scan.status = "finished"
-            return
-
-        common_utils.on_commit(
-            tasks.start_playlist_scan.delay, Playlist_scan_id=scan.pk
-        )
-        return scan
+            return scan
+        else:
+            common_utils.on_commit(
+                tasks.start_playlist_scan.delay, playlist_scan_id=scan.pk
+            )
+            return scan
 
 
 class PlaylistTrackQuerySet(models.QuerySet, common_models.LocalFromFidQuerySet):

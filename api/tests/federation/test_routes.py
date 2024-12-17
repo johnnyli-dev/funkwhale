@@ -1234,97 +1234,6 @@ def test_inbox_create_playlist(factories, mocker):
     assert serializers.PlaylistSerializer(result["object"]).data == playlist_data
 
 
-def test_inbox_create_playlist_tracks(factories, mocker):
-    actor = factories["federation.Actor"]()
-    playlist = factories["playlists.Playlist"](
-        actor=actor, local=True, privacy_level="everyone"
-    )
-    plt = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
-    plt1 = factories["playlists.PlaylistTrack"](playlist=playlist, index=1, local=True)
-    plt2 = factories["playlists.PlaylistTrack"](playlist=playlist, index=2, local=True)
-
-    plts = [plt, plt1, plt2]
-    plts_data = serializers.PlaylistTrackSerializer(plts, many=True).data
-    init = mocker.spy(serializers.PlaylistTrackSerializer, "__init__")
-    create = mocker.spy(serializers.PlaylistTrackSerializer, "create")
-
-    mock_session = Mock()
-    mock_response = Mock()
-    mock_response.raise_for_status.return_value = None
-    mock_response.json.side_effect = [
-        plt,
-    ]
-    mock_session.get.return_value = mock_response
-    mocker.patch(
-        "funkwhale_api.federation.utils.session.get_session",
-        return_value=mock_session,
-    )
-
-    plt.delete()
-    plt1.delete()
-    plt2.delete()
-
-    result = routes.inbox_create_playlist_track(
-        plts_data,
-        context={
-            "actor": plt.playlist.actor,
-            "raise_exception": True,
-        },
-    )
-    assert init.call_count == 1
-    args = init.call_args
-    assert (
-        args[1]["data"]
-        == serializers.PlaylistTrackSerializer(result["objects"], many=True).data
-    )
-    assert create.call_count == 3
-    assert (
-        serializers.PlaylistTrackSerializer(result["objects"], many=True).data
-        == plts_data
-    )
-    assert playlists_models.Playlist.objects.filter(actor=plt.playlist.actor).exists()
-
-
-def test_inbox_create_playlist_tracks_trigger_schedule_scan_if_index_duplicate(
-    factories, mocker
-):
-    actor = factories["federation.Actor"]()
-    playlist = factories["playlists.Playlist"](actor=actor, local=True)
-    plt = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
-    plt1 = factories["playlists.PlaylistTrack"](playlist=playlist, index=1, local=True)
-    plt2 = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
-
-    plts = [plt, plt1, plt2]
-    plts_data = serializers.PlaylistTrackSerializer(plts, many=True).data
-    plts_data[2]["index"] = 0
-
-    schedule_scan = mocker.spy(playlists_models.Playlist, "schedule_scan")
-
-    mock_session = Mock()
-    mock_response = Mock()
-    mock_response.raise_for_status.return_value = None
-    mock_response.json.side_effect = [
-        plt,
-    ]
-    mock_session.get.return_value = mock_response
-    mocker.patch(
-        "funkwhale_api.federation.utils.session.get_session",
-        return_value=mock_session,
-    )
-
-    plt.delete()
-    plt1.delete()
-
-    routes.inbox_create_playlist_track(
-        plts_data,
-        context={
-            "actor": plt.playlist.actor,
-            "raise_exception": True,
-        },
-    )
-    assert schedule_scan.call_count == 1
-
-
 def test_inbox_delete_playlist(factories, mocker):
     actor = factories["federation.Actor"]()
     playlist = factories["playlists.Playlist"](actor=actor, local=True)
@@ -1345,7 +1254,7 @@ def test_inbox_delete_playlist(factories, mocker):
 
 
 def test_inbox_update_playlist(factories, mocker):
-    actor = factories["federation.Actor"]()
+    actor = factories["federation.Actor"](local=True)
     playlist = factories["playlists.Playlist"](
         actor=actor, local=True, privacy_level="everyone"
     )
@@ -1353,20 +1262,21 @@ def test_inbox_update_playlist(factories, mocker):
         actor=actor, local=True, privacy_level="everyone"
     )
 
-    plt = factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
+    factories["playlists.PlaylistTrack"](playlist=playlist, index=0, local=True)
     factories["playlists.PlaylistTrack"](playlist=playlist, index=1, local=True)
     factories["playlists.PlaylistTrack"](playlist=playlist, index=2, local=True)
 
     playlist_data = serializers.PlaylistSerializer(playlist_updated).data
-    playlist_data["id"] = playlist.fid
+    playlist_data["id"] = str(playlist.fid)
 
-    result = routes.inbox_update_playlist(
+    routes.inbox_update_playlist(
         {"object": playlist_data},
         context={
-            "actor": plt.playlist.actor,
+            "actor": playlist.actor,
             "raise_exception": True,
         },
     )
-    playlist_data["updated"] = result.modification_date.isoformat()
-    assert serializers.PlaylistSerializer(result).data == playlist_data
-    assert result.fid == playlist.fid
+    should_be_updated = playlists_models.Playlist.objects.get(fid=playlist.fid)
+    expected = serializers.PlaylistSerializer(should_be_updated).data
+    playlist_data["updated"] = expected["updated"]
+    assert serializers.PlaylistSerializer(should_be_updated).data == playlist_data

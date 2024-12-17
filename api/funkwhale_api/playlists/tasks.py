@@ -1,12 +1,10 @@
 import requests
+from django.db.models import F
+from django.utils import timezone
+from requests.exceptions import RequestException
 
 from funkwhale_api.common import session
 from funkwhale_api.federation import serializers, signing
-from django.db.models import F
-from django.utils import timezone
-
-from requests.exceptions import RequestException
-
 from funkwhale_api.taskapp import celery
 
 from . import models
@@ -61,6 +59,7 @@ def get_playlist_page(playlist, page_url, actor):
     "playlist_scan",
 )
 def start_playlist_scan(playlist_scan):
+    playlist_scan.playlist.playlist_tracks.all().delete()
     try:
         data = get_playlist_data(playlist_scan.playlist.fid, actor=playlist_scan.actor)
     except Exception:
@@ -93,6 +92,7 @@ def scan_playlist_page(playlist_scan, page_url):
     data = get_playlist_page(playlist_scan.playlist, page_url, playlist_scan.actor)
     tracks = []
     for item_serializer in data["items"]:
+        print(" item_serializer is " + str(item_serializer))
         track = item_serializer.save(playlist=playlist_scan.playlist.fid)
         tracks.append(track)
 

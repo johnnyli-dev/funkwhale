@@ -2,7 +2,6 @@ import logging
 import uuid
 
 from django.db.models import Q
-from rest_framework.exceptions import ValidationError
 
 from funkwhale_api.favorites import models as favorites_models
 from funkwhale_api.history import models as history_models
@@ -807,9 +806,6 @@ def inbox_delete_playlist(payload, context):
 def inbox_update_playlist(payload, context):
     actor = context["actor"]
     playlist_id = payload["object"].get("id")
-    if not playlist_id:
-        logger.debug("Discarding update of playlist without id")
-        return
 
     if not actor.playlists.filter(fid=playlist_id).exists():
         logger.debug("Discarding update of unkwnown playlist_id %s", playlist_id)
@@ -819,8 +815,8 @@ def inbox_update_playlist(payload, context):
     if serializer.is_valid(raise_exception=True):
         playlist = serializer.save()
         # we trigger a scan since we use this activity to avoid sending many PlaylistTracks activities
-        playlist.schedule_scan(actor)
-        return playlist
+        playlist.schedule_scan(actors.get_service_actor())
+        return
     else:
         logger.debug(
             "Discarding update of playlist_id %s because of payload errors: %s",
@@ -835,51 +831,11 @@ def outbox_update_playlist(context):
     serializer = serializers.ActivitySerializer(
         {"type": "Update", "object": serializers.PlaylistSerializer(playlist).data}
     )
-
     yield {
         "type": "Update",
         "actor": playlist.actor,
         "payload": with_recipients(
             serializer.data,
-            to=[activity.PUBLIC_ADDRESS, {"type": "instances_with_followers"}],
-        ),
-    }
-
-
-@inbox.register({"type": "Create", "object.type": "PlaylistTrack"})
-def inbox_create_playlist_track(payload, context):
-    serializer = serializers.PlaylistTrackSerializer(data=payload, many=True)
-    try:
-        serializer.is_valid(raise_exception=True)
-    except ValidationError as e:
-        if (
-            e.detail[0].get("non_field_errors", False)
-            and "Duplicated index" in e.detail[0]["non_field_errors"][0]
-        ):
-            playlist = playlist_models.Playlist.objects.get(fid=payload[0]["playlist"])
-            playlist.schedule_scan(context["actor"])
-            return playlist
-        raise e
-    instances = serializer.save()
-    return {"objects": instances}
-
-
-@outbox.register({"type": "Create", "object.type": "PlaylistTrack"})
-def outbox_create_playlisttracks(context):
-    plts = context["playlist_tracks"]
-
-    serializer = serializers.ActivitySerializer(
-        {
-            "type": "Create",
-            "actor": plts[0].playlist.actor,
-            "object": {"type": "PlaylistTracks", "id": plts.fid},
-        }
-    )
-    yield {
-        "type": "Create",
-        "actor": plts[0].playlist.actor,
-        "payload": with_recipients(
-            serializer.data,
-            to=[{"type": "followers", "target": plts[0].playlist.actor}],
+            to=[{"type": "followers", "target": playlist.actor}],
         ),
     }
