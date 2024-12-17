@@ -5,6 +5,8 @@ import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 import { computed } from 'vue'
 
+import Button from '~/components/ui/Button.vue'
+
 interface Props {
   customRadioId?: number | null
   type?: string
@@ -76,7 +78,7 @@ const toggleRadio = () => {
 <template>
   <Button
     :is-active="running"
-    color="primary"
+    solid primary
     icon="bi-broadcast"
     @click="toggleRadio"
   >
