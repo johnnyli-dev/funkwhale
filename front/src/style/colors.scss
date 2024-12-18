@@ -106,7 +106,7 @@
 
     &.raised {
       --background-color:var(--fw-beige-300);
-      --border-color:var(--fw-beige-400);
+      --border-color:color-mix(in oklab, var(--fw-beige-400) 90%, currentcolor);
     }
 
     --link-active-border-color:var(--fw-beige-400);
@@ -301,7 +301,7 @@
     --active-border-color:var(--fw-gray-700);
 
     --pressed-color:var(--fw-red-010);
-    --pressed-background-color:var(--fw-secondary);
+    --pressed-background-color:var(--fw-gray-950);
 
     --disabled-color:var(--fw-gray-500);
     --disabled-background-color:var(--fw-gray-950);
@@ -312,11 +312,12 @@
       --border-color:var(--fw-gray-600);
       --link-color:var(--fw-gray-400);
       --link-hover-color:var(--fw-gray-200);
+      --link-exact-active-background-color:var(--fw-gray-800);
     }
 
     --link-active-border-color:var(--fw-gray-700);
-    --link-exact-active-background-color:var(--fw-secondary);
-    --link-exact-active-border-color:var(--fw-secondary);
+    --link-exact-active-background-color:var(--fw-gray-950);
+    --link-exact-active-border-color:transparent;
   }
 
   .secondary {

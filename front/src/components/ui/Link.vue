@@ -16,7 +16,7 @@ const isExternalLink = computed(() => {
 const fontWeight = thin ? 400 : 900
 
 const isIconOnly = computed(() => !!icon)
-const isSimple = Object.keys(colorProps).length === 0
+const isSimple = propsToColor(colorProps).class === ''
 </script>
 
 <template>
@@ -85,10 +85,10 @@ const isSimple = Object.keys(colorProps).length === 0
       margin-left: 1ch;
     }
 
-    &:not(:hover, .force-underline) {
-      text-decoration:none;
-      background-color:transparent;
-      border-color:transparent;
+    &:not(.force-underline) {
+      text-decoration: none;
+      background-color: transparent;
+      border-color: transparent;
     }
 
     &.is-round {

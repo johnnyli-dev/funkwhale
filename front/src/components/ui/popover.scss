@@ -18,7 +18,10 @@
 .funkwhale {
   &.popover {
     border: 1px solid var(--fw-border-color);
-    background-color: var(--background-color);
+    background-color: color-mix(in oklab, var(--background-color) 98%, var(--color));
+    .popover-item:hover {
+      background-color: color-mix(in oklab, var(--hover-background-color) 98%, var(--color));
+    }
 
     hr {
       border-bottom: 1px solid var(--fw-border-color);
@@ -27,16 +30,13 @@
     @include light-theme {
       --fw-border-color: var(--fw-gray-500);
 
-      .popover-item:hover {
-        background-color: var(--fw-gray-100);
-      }
     }
 
     @include dark-theme {
       --fw-border-color: var(--fw-gray-800);
 
       .popover-item:hover {
-        background-color: var(--fw-gray-800);
+        background-color: var(--hover-background-color);
       }
     }
 

@@ -4,13 +4,13 @@ import { whenever, useElementBounding, onClickOutside } from '@vueuse/core'
 
 import { isMobileView, useScreenSize } from '~/composables/screen'
 import { POPOVER_INJECTION_KEY, POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys'
-import { type ColorProps, type DefaultProps, propsToColor } from '~/composables/colors';
+import { type ColorProps, type DefaultProps, type RaisedProps, propsToColor } from '~/composables/colors';
 
 const open = defineModel('open', { default: false })
 
 const { positioning = 'vertical', ...colorProps }  = defineProps<{
   positioning?:'horizontal' | 'vertical'
-} & (ColorProps | DefaultProps)>()
+} & (ColorProps | DefaultProps) & RaisedProps>()
 
 // Template refs
 const popover = ref()
@@ -136,7 +136,7 @@ watch(open, (isOpen) => {
         ref="popover"
         :style="position"
         :class="{ 'is-mobile': isMobile }"
-        class="funkwhale popover secondary"
+        class="funkwhale popover"
          v-bind="propsToColor(colorProps)"
       >
         <slot name="items" />
