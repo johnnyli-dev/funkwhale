@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import { useCssModule } from 'vue'
-
 const props = defineProps<
   { columnWidth?: number, noGap?:true }
   & { [P in "stack" | "grid" | "flex" | "columns"]?: true }
   & { [C in "nav" | "aside" | "header" | "footer" | "main"]?:true }>()
-const classes = useCssModule()
 const columnWidth = props.columnWidth ?? 320
 </script>
 
@@ -13,12 +10,12 @@ const columnWidth = props.columnWidth ?? 320
   <component
     :is="props.nav ? 'nav' : props.aside ? 'aside' : props.header ? 'header' : props.footer ? 'footer' : props.main ? 'main' : 'div'"
     :class="[
-    classes.layout,
-    noGap || classes.gap,
-    props.grid ? classes.grid
-      : props.flex ? classes.flex
-        : props.columns? classes.columns
-          : classes.stack
+    $style.layout,
+    noGap || $style.gap,
+    props.grid ? $style.grid
+      : props.flex ? $style.flex
+        : props.columns? $style.columns
+          : $style.stack
   ]">
     <slot />
 </component>
@@ -93,7 +90,6 @@ const columnWidth = props.columnWidth ?? 320
   &.stack {
     display: flex;
     flex-direction: column;
-    height:100%;
   }
 
   &.flex {
