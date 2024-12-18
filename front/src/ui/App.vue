@@ -28,7 +28,13 @@ onKeyboardShortcut('h', () => isShortcutsModalOpen.value = !isShortcutsModalOpen
 <style scoped lang="scss">
 .grid {
   display: grid !important;
-  grid-template-columns: 300px 5fr;
+  grid-template-columns: 100%;
+  grid-template-rows: min-content;
   min-height: 100vh;
+
+  @media screen and (min-width: 1024px) {
+    grid-template-columns: 300px 5fr;
+    grid-template-rows: 100%;
+  }
 }
 </style>
