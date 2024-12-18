@@ -30,7 +30,7 @@ const uploads = useUploadsStore()
 
 <template>
   <aside :class="[$style.sidebar, $style['sticky-content']]" v-bind="color('default solid raised')">
-    <Layout header flex>
+    <Layout flex no-gap header style="justify-content:space-between; padding-right:8px;">
       <Link to="/"
         :class="$style['logo']"
       >
@@ -41,8 +41,6 @@ const uploads = useUploadsStore()
           height="40px"
         >
       </Link>
-
-      <Spacer grow />
 
       <Layout nav no-gap flex style="align-items: center;">
         <Link to="/manage/settings"
@@ -123,7 +121,7 @@ const uploads = useUploadsStore()
         >
           {{ t('components.Sidebar.link.podcasts') }}
       </Link>
-      <Link to="/"
+      <Link to="/favorites"
           ghost
           icon="bi-heart"
         >

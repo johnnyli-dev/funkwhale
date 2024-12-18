@@ -61,7 +61,7 @@ watchEffect(()=> {
 </script>
 
 <template>
-  <Popover v-model:open="openUserMenu">
+  <Popover raised v-model:open="openUserMenu">
     <Button
       @click="openUserMenu = !openUserMenu"
       round
