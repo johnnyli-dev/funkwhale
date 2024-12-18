@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
+import { useRoute } from 'vue-router';
 
 const { t } = useI18n()
+const route = useRoute()
 
 const labels = computed(() => ({
   secondaryMenu: t('views.content.Base.menu.secondary'),
@@ -33,6 +35,6 @@ const labels = computed(() => ({
         {{ t('views.content.Base.link.tracks') }}
       </router-link>
     </nav>
-    <router-view :key="$route.fullPath" />
+    <router-view :key="route.fullPath" />
   </main>
 </template>
