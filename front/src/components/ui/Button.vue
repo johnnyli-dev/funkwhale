@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, useSlots, onMounted } from 'vue'
-import { type ColorProps, type VariantProps, type DefaultProps, propsToColor } from '~/composables/colors';
+import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, propsToColor } from '~/composables/colors';
 
 import Loader from '~/components/ui/Loader.vue'
 
@@ -21,7 +21,7 @@ const props = defineProps<{
 
   autofocus? : boolean
   ariaPressed? : true
-} & (ColorProps | DefaultProps) & VariantProps>()
+} & (ColorProps | DefaultProps) & VariantProps & RaisedProps>()
 
 const slots = useSlots()
 const isIconOnly = computed(() => !!props.icon && !slots.default)
