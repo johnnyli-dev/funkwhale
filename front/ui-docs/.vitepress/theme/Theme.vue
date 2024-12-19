@@ -24,7 +24,10 @@ const { Theme } = DefaultTheme
 }
 
 .language-template:has(~.preview){
-  flex-grow:1000;
+  flex-grow:1;
+  &~.preview{
+    flex-grow:0;
+  }
 }
 
 .preview,
@@ -36,8 +39,8 @@ const { Theme } = DefaultTheme
   &:not(.transparent){
     background-color:var(--background-color);
     box-shadow: 0px 0px 16px 16px var(--background-color);
-    margin-top:16px;
-    padding-top:0;
+    margin:16px 0;
+    padding:0;
 
   }
 

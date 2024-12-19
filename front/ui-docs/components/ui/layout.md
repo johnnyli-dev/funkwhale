@@ -18,7 +18,7 @@ const noGap = ref(true)
 
 The following containers are responsive. Change your window's size or select a device preset from your browser's dev tools to see how layouts are affected by available space.
 
-<Tabs>
+<Tabs class="solid" style="border: 32px solid var(--background-color);border-radius: 8px;outline: 1px solid var(--border-color);margin: 0 -32px;">
 <Tab title="Flex (default)" icon="⠖">
 
 Items are laid out in a row and wrapped as they overflow the container.
@@ -49,10 +49,10 @@ Find a list of all styles here: [Flexbox guide on css-tricks.com](https://css-tr
 <Layout flex>
   <div class="preview" style="font-size:11px; font-weight:bold; mix-blend-mode:luminosity;">
     <Layout flex style="--gap: 4px;"> --gap: 4px
-      <Alert style="align-self: flex-end">align-self: flex-end</Alert>
-      <Alert style="flex-grow: 1">flex-grow: 1</Alert>
-      <Alert style="height: 5rem;">height: 5rem</Alert>
-      <Alert style="width: 100%">width: 100%</Alert>
+      <Alert red style="align-self: flex-end">align-self: flex-end</Alert>
+      <Alert red style="flex-grow: 1">flex-grow: 1</Alert>
+      <Alert red style="height: 5rem;">height: 5rem</Alert>
+      <Alert red style="width: 100%">width: 100%</Alert>
     </Layout>
   </div>
 </Layout>
@@ -76,8 +76,7 @@ Align items both vertically and horizontally
 </Layout>
 ```
 
-<div class="preview">
-<Layout grid :column-width=90>
+<Layout grid :column-width="90" class="preview" :style="`width:${2 * 90 + 32}px`">
   <Alert>A</Alert>
   <Alert>B</Alert>
   <Alert>C</Alert>
@@ -86,7 +85,6 @@ Align items both vertically and horizontally
   <Alert>F</Alert>
   <Alert>G</Alert>
 </Layout>
-</div>
 
 </Layout>
 
@@ -156,7 +154,7 @@ Add space between vertically stacked items
 
 Let items flow like words on a printed newspaper, Great for very long lists of buttons or links.
 
-<Layout stack>
+<Layout stack no-gap>
 
 ```vue-html
 <Layout columns :column-width="120">
@@ -198,6 +196,32 @@ Normal paragraph. Text flows like in a newspaper. Set the column width in px. Co
 
 </Layout>
 
+### `no-rule`: Remove the rule (thin line) between columns
+
+<Layout grid>
+
+```vue-html
+<Layout columns colummn-width>
+  <div>Lorem ipsum dolor sit amet.</div>
+</Layout>
+
+<Layout columns no-rule>
+  <div>Lorem ipsum dolor sit amet.</div>
+</Layout>
+```
+
+<Layout class="preview">
+  <Layout columns :column-width="120">
+    <div>Lorem ipsum dolor sit amet.</div>
+  </Layout>
+
+  <Layout columns no-rule :column-width="120">
+    <div>Lorem ipsum dolor sit amet.</div>
+  </Layout>
+</Layout>
+
+</Layout>
+
 </Tab>
 
 </Tabs>
@@ -217,30 +241,37 @@ const noGap = ref(true);
   <Toggle v-model="noGap" />
 
   <Layout flex :no-gap="noGap || undefined">
-    <Card title="A" style="width:100px; min-width:100px" />
-    <Card title="B" />
-    <Card title="C" style="width:100px; min-width:100px" />
-    <Card title="D" />
+    <Card title="A" small />
+    <Card title="B" small />
+    <Card title="C" small />
+    <Card title="D" small />
   </Layout>
 </template>
 ```
 
-<div class="preview">
+<div class="preview" style="width:0">
   <Toggle v-model="noGap" /> {{ noGap ? 'no-gap' : '-' }}
 
 ---
 
   <Layout flex :no-gap="noGap || undefined">
-    <Card title="A" style="width:100px; min-width:100px" />
-    <Card title="B" />
-    <Card title="C" style="width:100px; min-width:100px" />
-    <Card title="D" />
+    <Card title="A" small />
+    <Card title="B" small />
+    <Card title="C" small />
+    <Card title="D" small />
   </Layout>
 </div>
 
 </Layout>
 
 ### Add fixed or flexible Spacers
+
+::: info Only available on:
+
+- **stack**
+- **flex**
+
+:::
 
 If you add a spacer with attribute `grow`, it will push the other item until the Layout fills the available space. This only works if the parent element itself grows beyond its minimal contents.
 
@@ -254,11 +285,11 @@ const isGrowing = ref(true);
 <template>
   <Toggle v-model="isGrowing" />
 
-  <Layout stack style="height:30em;">
-    <Alert>A</Alert>
-    <Alert>B</Alert>
+  <Layout stack style="height:20em;">
+    <Alert red />
+    <Alert purple />
     <Spacer :grow="isGrowing || undefined" />
-    <Alert>C (footer)</Alert>
+    <Alert blue />
   </Layout>
 </template>
 ```
@@ -268,11 +299,11 @@ const isGrowing = ref(true);
 
 ---
 
-<Layout stack style="height:30em; background:rgba(155,200,20,.3)">
-  <Alert>A</Alert>
-  <Alert>B</Alert>
-    <Spacer :grow="isGrowing || undefined" />
-  <Alert>C (footer)</Alert>
+<Layout stack style="height:20em">
+  <Alert red />
+  <Alert purple />
+  <Spacer :grow="isGrowing || undefined" />
+  <Alert blue />
 </Layout>
 </div>
 
@@ -280,7 +311,7 @@ const isGrowing = ref(true);
 
 Multiple spacers will distribute their growth evenly.
 
-Note that you can set the minimum space occupied by the `Spacer` with its `size` prop [(docs)](layout/spacer). Negative values can offset the gap of the `Layout`:
+Note that you can set the minimum space occupied by the `Spacer` with its `size` prop [(docs)](layout/spacer). Negative values can offset the gap of the `Layout` (but, due to a limitation of flexbox, not eat into the space occupied by adjacent items):
 
 <Layout flex>
 
@@ -289,12 +320,12 @@ Note that you can set the minimum space occupied by the `Spacer` with its `size`
   <Toggle v-model="isGrowing" />
 
   <Layout stack style="height:25em;">
-    <Alert>A</Alert>
+    <Alert blue />
     <Spacer :size="-32" :grow="isGrowing || undefined" />
-    <Alert>B1</Alert>
-    <Alert>B2</Alert>
+    <Alert green />
+    <Alert yellow />
     <Spacer :size="-32" :grow="isGrowing || undefined" />
-    <Alert>C (footer)</Alert>
+    <Alert red />
   </Layout>
 </template>
 ```
@@ -304,13 +335,13 @@ Note that you can set the minimum space occupied by the `Spacer` with its `size`
 
 ---
 
-<Layout stack style="height:25em; background:rgba(155,200,20,.3)">
-    <Alert>A</Alert>
+<Layout stack style="height:25em;">
+    <Alert blue />
     <Spacer :size="-32" :grow="isGrowing || undefined" />
-    <Alert>B1</Alert>
-    <Alert>B2</Alert>
+    <Alert green />
+    <Alert yellow />
     <Spacer :size="-32" :grow="isGrowing || undefined" />
-    <Alert>C (footer)</Alert>
+    <Alert red />
   </Layout>
 </div>
 

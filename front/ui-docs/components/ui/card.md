@@ -59,12 +59,6 @@ You have to set a title for the card by passing a `title` prop.
 
 ## Card as a Link
 
-::: warning
-
-TODO: Test if it works. Set up a mock router in vitest.
-
-:::
-
 Add a `:to` prop, either containing an external link (`"https://..."`) or a Vue Router destination:
 
 <Layout flex>
@@ -103,7 +97,7 @@ Category cards are basic cards that contain only a title. To create a category c
 
 ## Add an Image
 
-Pass an image source to the `image` prop or set `image.src` and `image.style`.
+Pass an image source to the `image` prop or set both `image.src` and `image.style` by passing an object.
 
 <Layout :columnWidth="200" grid>
 
@@ -112,30 +106,55 @@ Pass an image source to the `image` prop or set `image.src` and `image.style`.
   style="--width:208px"
   title="For music lovers"
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb">
-</Card>
+/>
 
 
 <Card
   style="--width:208px"
   title="For music lovers"
   :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
-            style:'withPadding' }">
-</Card>
+            style:'withPadding' }"
+/>
 ```
 
 <Layout stack class="preview">
   <Card
+    title="For music lovers"
     style="--width:208px"
-  title="For music lovers"
-    image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb" />
+    image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
+  />
 
 <Card
+    title="For music lovers"
     style="--width:208px"
-  title="For music lovers"
-  :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
-            style:'withPadding' }" />
+    :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
+              style:'withPadding' }"
+  />
 </Layout>
 </Layout>
+
+## Add an Icon
+
+<Layout columns>
+
+```vue-html{4}
+<Card
+  title="Uploading..."
+  image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
+  icon="bi-cloud-arrow-up-fill"
+/>
+```
+
+<Layout class="preview">
+<Card
+  title="Uploading..."
+  image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
+  icon="bi-cloud-arrow-up-fill"
+/>
+</Layout>
+</Layout>
+
+You can combine this prop with any other prop configuration. If you combine it with an image, keep an eye on the contrast ratio between the icon color and the image.
 
 ## Add an Alert
 

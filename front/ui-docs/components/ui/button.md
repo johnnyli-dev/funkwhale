@@ -301,17 +301,14 @@ You can override the promise state by passing a false `is-loading` prop.
 You can use [Bootstrap Icons](https://icons.getbootstrap.com/) in your button component
 
 ::: info
-Icon buttons shrink down to the icon size if you don't pass any content. If you want to keep the button at full width with just an icon, add `&nbsp;` into the slot.
+Icon buttons shrink down to the icon size if you don't pass any content. If you want to keep the button at full width with just an icon, add `width=standard`
 :::
 
 ```vue-html
-<Button color="secondary" icon="bi-three-dots-vertical" />
-
-<Button color="secondary" is-round icon="bi-x" />
-
-<Button icon="bi-save" />
-
-<Button color="destructive" icon="bi-trash">
+<Button icon="bi-three-dots-vertical" />
+<Button round icon="bi-x" />
+<Button primary icon="bi-save" width="standard" />
+<Button destructive icon="bi-trash">
   Delete
 </Button>
 ```

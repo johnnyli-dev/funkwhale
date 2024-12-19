@@ -9,15 +9,15 @@ import Alert from './Alert.vue'
 import Layout from './Layout.vue';
 import Spacer from './layout/Spacer.vue';
 
-interface Props extends Partial<RouterLinkProps> {
+const props = defineProps<{
   title: string
   category?: true | "h1" | "h2" | "h3" | "h4" | "h5"
-  image?: string | { src: string, style?: "withPadding" }
-  tags?: string[]
   small?: true
-}
 
-const props = defineProps<Props & (PastelProps | ColorProps | DefaultProps) & RaisedProps & VariantProps>()
+  tags?: string[]
+  image?: string | { src: string, style?: "withPadding" }
+  icon?: string
+} & Partial<RouterLinkProps> & (PastelProps | ColorProps | DefaultProps) & RaisedProps & VariantProps>()
 
 const image = typeof props.image === 'string' ? { src: props.image } : props.image
 
@@ -27,6 +27,65 @@ const isExternalLink = computed(() => {
 
 // const fallbackWidth =
 </script>
+
+<template>
+  <Layout stack
+    :class="{ [$style.card]: true, [$style['is-category']]: category }"
+    style="--gap:16px"
+    v-bind="propsToColor({...(props.to? { interactive: true, solid: true, default: true } : {}), ...props})"
+  >
+
+    <!-- Link -->
+
+    <a v-if="props.to && isExternalLink" :class="$style.covering" :href="to?.toString()" target="_blank" />
+    <RouterLink v-if="props.to && !isExternalLink" :class="$style.covering" :to="props.to" />
+
+    <!-- Image -->
+
+    <div v-if="$slots.image" :class="$style.image">
+      <slot name="image" :src="image" />
+    </div>
+    <img v-else-if="image" :src="image?.src"
+      :class="{ [$style.image]: true, [$style['with-padding']]: image?.style === 'withPadding' }" />
+    <Spacer v-else :size="props.small? 4 : 12" />
+
+    <!-- Icon -->
+
+    <i v-if="props.icon" :class="[$style.icon, 'bi', icon]" />
+
+    <!-- Title -->
+
+    <component :class="$style.title" :is="typeof category === 'string' ? category : 'h6'">{{ title }}</component>
+
+    <!-- Content -->
+
+    <Alert blue v-if="$slots.alert" :class="$style.alert">
+      <slot name="alert" />
+    </Alert>
+
+    <div v-if="tags" :class="$style.tags">
+      <Pill v-for="tag in tags" :key="tag">
+        #{{ tag }}
+      </Pill>
+    </div>
+
+    <Layout no-gap v-if="$slots.default" :class="$style.content">
+      <slot />
+    </Layout>
+
+    <!-- Footer and Action -->
+    <div v-if="$slots.footer" :class="$style.footer">
+      <slot name="footer" />
+    </div>
+
+    <div v-if="$slots.action" :class="$style.action">
+      <slot name="action" />
+    </div>
+
+    <Spacer v-if="!$slots.footer && !$slots.action" :size="props.small? 8 : 16" />
+
+  </Layout>
+</template>
 
 <style module>
 .card {
@@ -74,6 +133,14 @@ const isExternalLink = computed(() => {
       width: calc(100% - 2 * var(--fw-card-padding));
       border-radius: var(--fw-border-radius);
     }
+  }
+
+  >.icon {
+    position: absolute;
+    top: var(--fw-card-padding);
+    right: var(--fw-card-padding);
+
+    font-size: 1.2rem;
   }
 
   >.title {
@@ -146,54 +213,3 @@ const isExternalLink = computed(() => {
   }
 }
 </style>
-
-<template>
-  <Layout stack
-    :class="{ [$style.card]: true, [$style['is-category']]: category }"
-    style="--gap:16px"
-    v-bind="propsToColor({...(props.to? { interactive: true, solid: true, default: true } : {}), ...props})"
-  >
-
-    <!-- Link -->
-    <a v-if="props.to && isExternalLink" :class="$style.covering" :href="to?.toString()" target="_blank" />
-    <RouterLink v-if="props.to && !isExternalLink" :class="$style.covering" :to="props.to"
-    />
-
-    <!-- Image -->
-    <div v-if="$slots.image" :class="$style.image">
-      <slot name="image" :src="image" />
-    </div>
-    <img v-else-if="image" :src="image?.src"
-      :class="{ [$style.image]: true, [$style['with-padding']]: image?.style === 'withPadding' }" />
-    <Spacer v-else :size="props.small? 4 : 12" />
-
-    <!-- Content -->
-    <component :class="$style.title" :is="typeof category === 'string' ? category : 'h6'">{{ title }}</component>
-
-    <Alert blue v-if="$slots.alert" :class="$style.alert">
-      <slot name="alert" />
-    </Alert>
-
-    <div v-if="tags" :class="$style.tags">
-      <Pill v-for="tag in tags" :key="tag">
-        #{{ tag }}
-      </Pill>
-    </div>
-
-    <Layout no-gap v-if="$slots.default" :class="$style.content">
-      <slot />
-    </Layout>
-
-    <!-- Footer and Action -->
-    <div v-if="$slots.footer" :class="$style.footer">
-      <slot name="footer" />
-    </div>
-
-    <div v-if="$slots.action" :class="$style.action">
-      <slot name="action" />
-    </div>
-
-    <Spacer v-if="!$slots.footer && !$slots.action" :size="props.small? 8 : 16" />
-
-  </Layout>
-</template>

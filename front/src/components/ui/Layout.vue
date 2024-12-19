@@ -1,6 +1,9 @@
 <script setup lang="ts">
-const props = defineProps<
-  { columnWidth?: number, noGap?:true }
+const props = defineProps<{
+  columnWidth?: number,
+  noGap?:true,
+  noRule?:true
+}
   & { [P in "stack" | "grid" | "flex" | "columns"]?: true }
   & { [C in "nav" | "aside" | "header" | "footer" | "main"]?:true }>()
 const columnWidth = props.columnWidth ?? 320
@@ -41,7 +44,7 @@ const columnWidth = props.columnWidth ?? 320
     column-count: auto;
     column-width: calc(v-bind(columnWidth) * 1px);
     display: block;
-    column-rule: 1px solid var(--border-color);
+    column-rule: 1px solid v-bind("noRule ? 'transparent' : 'var(--border-color)'");
   }
   &.grid {
     display: grid;
