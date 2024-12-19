@@ -93,7 +93,7 @@
     --hover-background-color:var(--fw-beige-200);
     --hover-border-color:var(--fw-gray-800);
 
-    --active-color:var(--fw-red-010);
+    --active-color:var(--fw-gray-900);
     --active-background-color:var(--fw-beige-400);
     --active-border-color:var(--fw-gray-600);
 
@@ -481,6 +481,18 @@
     &:hover {
       color:var(--link-hover-color);
     }
+  }
+
+  // Fallback for `active` indicators
+
+  [aria-pressed=true] {
+    background-color: var(--pressed-background-color, var(--active-background-color));
+  }
+
+  // Fallback for decorative elements without explicit color props
+
+  hr {
+    border-color: var(--border-color);
   }
 
   // Fallback for focused elements without explicit focus-outline
