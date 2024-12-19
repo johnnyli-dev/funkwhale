@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { SUPPORTED_LOCALES, setI18nLanguage } from '~/init/locale'
 import { useI18n } from 'vue-i18n'
-import { computed, ref, watch, watchEffect } from 'vue'
+import { computed, ref} from 'vue'
 import { useStore } from '~/store'
 import { useRoute } from 'vue-router'
 
@@ -10,32 +9,19 @@ import useTheme from '~/composables/useTheme'
 
 import Button from '~/components/ui/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
-import PopoverCheckbox from '~/components/ui/popover/PopoverCheckbox.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
-import PopoverRadio from '~/components/ui/popover/PopoverRadio.vue'
-import PopoverRadioItem from '~/components/ui/popover/PopoverRadioItem.vue'
 import PopoverSubmenu from '~/components/ui/popover/PopoverSubmenu.vue'
 import Link from '~/components/ui/Link.vue'
-import Modal from '~/components/ui/Modal.vue'
-import Layout from '~/components/ui/Layout.vue'
-
-const { showShortcutsModal } = defineProps<{
-  showShortcutsModal : () => void
-}>()
-
-
 
 const route = useRoute()
 const store = useStore()
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 
 const themes = useThemeList()
 const { theme } = useTheme()
 
-const openUserMenu = ref(false)
-
-const isLanguageModelOpen = ref(false)
+const isOpen = ref(false)
 
 const labels = computed(() => ({
   profile: t('components.common.UserMenu.link.profile'),
@@ -54,23 +40,19 @@ const labels = computed(() => ({
   signup: t('components.common.UserMenu.link.signup'),
   notifications: t('components.common.UserMenu.link.notifications')
 }))
-
-watchEffect(()=> {
-  isLanguageModelOpen.value = isLanguageModelOpen.value && openUserMenu.value
-})
 </script>
 
 <template>
-  <Popover raised v-model:open="openUserMenu">
+  <Popover raised v-model:open="isOpen">
     <Button
-      @click="openUserMenu = !openUserMenu"
+      @click="isOpen = !isOpen"
       round
       default
       raised
       icon=""
       ghost
       class="is-icon-only"
-      :ariaPressed="openUserMenu ? true : undefined"
+      :ariaPressed="isOpen ? true : undefined"
     >
       <img
         v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"
@@ -105,26 +87,11 @@ watchEffect(()=> {
         </Link>
       </PopoverItem>
       <hr v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"/>
-      <PopoverItem @click="isLanguageModelOpen = true"
-        :aria-pressed="isLanguageModelOpen"
-        class="solid interactive"
+      <PopoverItem @click="store.commit('ui/toggleModal', 'languages')"
+        :aria-pressed="store.state.ui.modalsOpen.has('languages')"
       >
         <i class="bi bi-translate" />
         {{ labels.language }}...
-        <Modal v-model="isLanguageModelOpen" :title="labels.language" overPopover>
-          <Layout columns :column-width="140">
-            <Button ghost v-for="(language, key) in SUPPORTED_LOCALES"
-              thin
-              width="full"
-              align-text="left"
-              :aria-pressed="key===locale"
-              :key="key"
-              @click="setI18nLanguage(key)"
-            >
-              {{ language }}
-            </Button>
-          </Layout>
-        </Modal>
       </PopoverItem>
       <PopoverSubmenu>
         <i class="bi bi-palette-fill" />
@@ -161,7 +128,9 @@ watchEffect(()=> {
           <i class="bi bi-book" />
           {{ labels.docs }}
       </PopoverItem>
-      <PopoverItem @click.prevent="showShortcutsModal ()">
+      <PopoverItem @click="store.commit('ui/toggleModal', 'shortcuts')"
+        :aria-pressed="store.state.ui.modalsOpen.has('shortcuts')"
+        >
         <i class="bi bi-keyboard" />
         {{ labels.shortcuts }}
       </PopoverItem>

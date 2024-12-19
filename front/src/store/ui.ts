@@ -47,6 +47,7 @@ export interface State {
     width: number
   }
   pageTitle: null
+  modalsOpen: Set<string>
 
   notifications: Record<NotificationsKey, number>
   websocketEventsHandlers: Record<WebSocketEventName, WebSocketHandlers>
@@ -85,7 +86,8 @@ const store: Module<State, RootState> = {
       'user_request.created': {},
       Listen: {}
     },
-    pageTitle: null
+    pageTitle: null,
+    modalsOpen: new Set([])
   },
   getters: {
     showInstanceSupportMessage: (state, getters, rootState) => {
@@ -149,7 +151,9 @@ const store: Module<State, RootState> = {
       } else {
         return 'large'
       }
-    }
+    },
+    modalShown: (state, key) =>
+      state.modalsOpen.has(key)
   },
   mutations: {
     addWebsocketEventHandler: (state, { eventName, id, handler }: { eventName: WebSocketEventName, id: string, handler: (event: any) => void}) => {
@@ -190,6 +194,25 @@ const store: Module<State, RootState> = {
     removeMessage (state, key) {
       state.messages.splice(state.messages.findIndex(message => message.key === key), 1)
     },
+
+    addModal (state, key) {
+      state.modalsOpen.add(key)
+      console.log("Added", key, "->", state.modalsOpen)
+    },
+    removeModal (state, key) {
+      state.modalsOpen.delete(key)
+      console.log("Removed", key, "->", state.modalsOpen)
+    },
+    toggleModal (state, key) {
+      state.modalsOpen.has(key) ? state.modalsOpen.delete(key) : state.modalsOpen.add(key)
+      console.log("Toggled", key, "->", state.modalsOpen)
+    },
+    setModal (state, [key, isOpen]:[string, boolean]) {
+      console.log("Set", key, "was:", state.modalsOpen.has(key) )
+      isOpen ? state.modalsOpen.add(key) : state.modalsOpen.delete(key)
+      console.log("Set", key, isOpen, "->", state.modalsOpen)
+    },
+
     notifications (state, { type, count }: { type: NotificationsKey, count: number }) {
       state.notifications[type] = count
     },
