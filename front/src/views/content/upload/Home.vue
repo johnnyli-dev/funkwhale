@@ -80,8 +80,6 @@ const labels = computed(() => ({
 
 const store = useStore()
 
-console.log(store.state)
-
 const quota = computed(() => store.state.instance.settings.users.upload_quota.value)
 const defaultQuota = computed(() => humanSize(quota.value * 1e6))
 
