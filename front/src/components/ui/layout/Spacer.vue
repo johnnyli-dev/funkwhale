@@ -7,15 +7,11 @@ const minSize = 32
 
 const measure = ref()
 
-console.log("SIZE", size)
-
 watchEffect(() => { measure.value = {
     size: `${Math.max(size, minSize)}px`,
     margin: `${(size-Math.max(size, minSize))/2}px`
   }
 })
-
-console.log("MEASURE", measure)
 </script>
 
 <template>
