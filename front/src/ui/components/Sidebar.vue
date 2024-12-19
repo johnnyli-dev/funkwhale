@@ -125,6 +125,7 @@ const uploads = useUploadsStore()
       <Link to="/library"
           ghost
           icon="bi-compass"
+          thickWhenActive
         >
           {{ t('components.Sidebar.header.explore') }}
       </Link>
@@ -132,6 +133,7 @@ const uploads = useUploadsStore()
       <Link to="/library/artists"
           ghost
           icon="bi-person"
+          thickWhenActive
         >
           {{ t('components.Sidebar.link.artists') }}
       </Link>
@@ -139,6 +141,7 @@ const uploads = useUploadsStore()
       <Link to="/library/albums"
           ghost
           icon="bi-disc"
+          thickWhenActive
         >
           {{ t('components.Sidebar.link.albums') }}
       </Link>
@@ -146,24 +149,28 @@ const uploads = useUploadsStore()
       <Link to="/library/playlists"
           ghost
           icon="bi-music-note-list"
+          thickWhenActive
         >
           {{ t('components.Sidebar.link.playlists') }}
       </Link>
       <Link to="/library/radios"
           ghost
           icon="bi-boombox-fill"
+          thickWhenActive
         >
           {{ t('components.Sidebar.link.radios') }}
       </Link>
       <Link to="/library/podcasts"
           ghost
           icon="bi-mic"
+          thickWhenActive
         >
           {{ t('components.Sidebar.link.podcasts') }}
       </Link>
       <Link to="/favorites"
           ghost
           icon="bi-heart"
+          thickWhenActive
         >
           {{ t('components.Sidebar.link.favorites') }}
       </Link>
@@ -193,6 +200,10 @@ const uploads = useUploadsStore()
 .sidebar {
   display:flex;
   flex-direction:column;
+
+  .logo {
+    margin: 16px;
+  }
 
   &.sticky-content {
     max-height: 100vh;

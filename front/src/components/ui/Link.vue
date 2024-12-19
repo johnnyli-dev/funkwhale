@@ -3,11 +3,11 @@ import { computed } from 'vue'
 import { type RouterLinkProps, RouterLink } from 'vue-router'
 import { type ColorProps, type DefaultProps, type VariantProps, propsToColor } from '~/composables/colors';
 
-const { to, icon, thin, round, ...colorProps } = defineProps<{
+const { to, icon, thickWhenActive, round, ...colorProps } = defineProps<{
     width?: 'standard' | 'auto' | 'full'
     alignText?: 'left' | 'center' | 'right'
     alignSelf?: 'start' | 'center' | 'end'
-    thin?: true
+    thickWhenActive?: true
 
     icon?: string;
     round?: true;
@@ -17,7 +17,7 @@ const isExternalLink = computed(() => {
   return typeof to === 'string' && to.startsWith('http')
 })
 
-const fontWeight = thin ? 400 : 900
+const [fontWeight, activeFontWeight] = thickWhenActive ? [600, 900] : [400, 400]
 
 const isIconOnly = computed(() => !!icon)
 const isSimple = propsToColor(colorProps).class === ''
@@ -71,6 +71,11 @@ const isSimple = propsToColor(colorProps).class === ''
 
     font-family: $font-main;
     font-weight: v-bind(fontWeight);
+
+    &:global(.router-link-exact-active) {
+      font-weight: v-bind(activeFontWeight);
+    }
+
     font-size: 0.875em;
 
     line-height: 1em;
