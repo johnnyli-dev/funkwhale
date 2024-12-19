@@ -304,7 +304,7 @@ const uploads = useUploadsStore()
     height: 100%;
 
     :global(.hide-on-desktop){
-      display: none;
+      display: none !important;
     }
 
     :global(.hide-on-mobile){

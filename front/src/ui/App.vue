@@ -38,3 +38,8 @@ onKeyboardShortcut('h', () => isShortcutsModalOpen.value = !isShortcutsModalOpen
   }
 }
 </style>
+<style>
+  body:has(#app[inert="true"]) {
+    overflow:hidden;
+  }
+</style>
