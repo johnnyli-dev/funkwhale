@@ -12,25 +12,12 @@ import UserMenu from './UserMenu.vue'
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 
-
-/*
-
-Sidebar on slim screen
-
-- While screen is slim, sidebar is drawn on top of screen
-- While screen is slim, When new route is loaded, top-sidebar is auto-collapsed: `watch(() => route.path, () => (isCollapsed.value = true))`
-- While screen is slim, top-sidebar can be expanded and collapsed with additional hamburger button on top-right
-
-*/
 const isCollapsed = ref(false)
 
 const route = useRoute()
-
 watch(() => route.path, () => ( isCollapsed.value = true ))
-
-const { openShortcutsModal } = defineProps<{ openShortcutsModal: ()=> void }>()
 
 const searchQuery = ref('')
 
@@ -86,7 +73,7 @@ const uploads = useUploadsStore()
           </Transition>
         </Link>
 
-        <UserMenu :showShortcutsModal="openShortcutsModal"/>
+        <UserMenu/>
 
         <Button round ghost icon="bi-list large" class="hide-on-desktop" @click="isCollapsed=!isCollapsed"/>
       </Layout>

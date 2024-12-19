@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { onMounted, nextTick, ref, defineAsyncComponent } from 'vue'
-import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
-import Sidebar from '~/ui/components/Sidebar.vue'
-import ShortcutsModal from '~/components/ShortcutsModal.vue'
+import { onMounted, nextTick } from 'vue'
 import { color } from '~/composables/colors.ts';
+
+import Sidebar from '~/ui/components/Sidebar.vue'
+import ShortcutsModal from './modals/Shortcuts.vue'
+import LanguagesModal from './modals/Languages.vue'
 
 // Fake content
 onMounted(async () => {
@@ -11,17 +12,16 @@ onMounted(async () => {
   document.getElementById('fake-app')?.remove()
 })
 
-const isShortcutsModalOpen = ref(false)
-onKeyboardShortcut('h', () => isShortcutsModalOpen.value = !isShortcutsModalOpen.value)
 </script>
 
 <template>
   <div class="funkwhale grid">
-    <Sidebar :openShortcutsModal = "() => isShortcutsModalOpen=true" />
+    <Sidebar/>
     <main v-bind="color('default solid')">
       <RouterView />
     </main>
-    <ShortcutsModal v-model="isShortcutsModalOpen" />
+    <LanguagesModal />
+    <ShortcutsModal />
   </div>
 </template>
 

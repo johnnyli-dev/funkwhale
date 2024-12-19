@@ -1,14 +1,30 @@
 <script setup lang="ts">
-import Modal from '~/components/ui/Modal.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
+import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
+
+import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
 
-const model = defineModel<boolean>()
-
 const { t } = useI18n()
+const store = useStore()
+
+const modalName = 'shortcuts'
+
+const isOpen = computed({
+  get() {
+    return store.state.ui.modalsOpen.has(modalName);
+  },
+  set(value) {
+    store.commit('ui/setModal', [modalName, value]);
+  }
+})
+
+onKeyboardShortcut('h', () => store.commit('ui/toggleModal', modalName))
+
 const general = computed(() => [
   {
     title: t('components.ShortcutsModal.shortcut.general.label'),
@@ -99,62 +115,55 @@ const player = computed(() => [
 </script>
 
 <template>
-  <Modal
-    overPopover
+  <Modal overPopover
     :title="t('components.ShortcutsModal.header.modal')"
-    v-model="model">
-    <section class="scrolling content">
-      <Layout columns style="column-gap: 64px; column-rule: none;">
-        <div class="column">
-          <div
-            v-for="section in player"
-            :key="section.title"
-            style="break-inside: avoid;"
+    v-model="isOpen"
+  >
+    <Layout columns style="column-gap: 64px; column-rule: none;">
+      <div
+        v-for="section in player"
+        :key="section.title"
+        style="break-inside: avoid;"
+      >
+        <h3 style="margin-top: 0px;">{{ section.title }}</h3>
+        <layout stack no-gap>
+          <template
+            v-for="shortcut in section.shortcuts"
+            :key="shortcut.summary"
           >
-            <h3 style="margin-top: 0px;">{{ section.title }}</h3>
-            <layout stack no-gap>
-              <div
-                v-for="shortcut in section.shortcuts"
-                :key="shortcut.summary"
-              >
-                <layout flex>
-                  <span :class="$style.description" style="align-self: center;">{{ shortcut.summary }}</span>
-                  <Spacer grow />
-                  <Button style="pointer-events:none;" class="is-icon-only">{{ shortcut.key }}</Button>
-                </layout>
-                <hr />
-              </div>
+            <layout flex>
+              <span :class="$style.description" style="align-self: center;">{{ shortcut.summary }}</span>
+              <Spacer grow />
+              <Button style="pointer-events:none;" width="auto">{{ shortcut.key }}</Button>
             </layout>
-          </div>
+            <hr />
+          </template>
+        </layout>
+      </div>
+      <div
+        v-for="section in general"
+        :key="section.title"
+      >
+        <h3>{{ section.title }}</h3>
+        <layout stack no-gap>
           <div
-            v-for="section in general"
-            :key="section.title"
+            v-for="shortcut in section.shortcuts"
+            :key="shortcut.summary"
           >
-            <h3>{{ section.title }}</h3>
-            <layout stack no-gap>
-              <div
-                v-for="shortcut in section.shortcuts"
-                :key="shortcut.summary"
-              >
-                <layout flex>
-                  <span :class="$style.description" style="align-self: center;">{{ shortcut.summary }}</span>
-                  <Spacer grow />
-                  <Button style="pointer-events:none;" class="is-icon-only">{{ shortcut.key }}</Button>
-                </layout>
-                <hr />
-              </div>
+            <layout flex>
+              <span :class="$style.description" style="align-self: center;">{{ shortcut.summary }}</span>
+              <Spacer grow />
+              <Button style="pointer-events:none;" width="auto">{{ shortcut.key }}</Button>
             </layout>
+            <hr />
           </div>
-        </div>
-      </Layout>
-    </section>
+        </layout>
+      </div>
+    </Layout>
   </Modal>
 </template>
 
 <style module>
-  .withPadding {
-    padding:8px;
-  }
   .description {
     font-size: 0.875em;
   }
