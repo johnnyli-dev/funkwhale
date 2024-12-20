@@ -4,7 +4,7 @@ const props = defineProps<{
   noGap?:true,
   noRule?:true
 }
-  & { [P in "stack" | "grid" | "flex" | "columns"]?: true }
+  & { [P in "stack" | "grid" | "flex" | "columns"]?: true | string }
   & { [C in "nav" | "aside" | "header" | "footer" | "main"]?:true }>()
 const columnWidth = props.columnWidth ?? 320
 </script>
@@ -15,7 +15,7 @@ const columnWidth = props.columnWidth ?? 320
     :class="[
     $style.layout,
     noGap || $style.gap,
-    props.grid ? $style.grid
+    props.grid ? $style[props.grid===true ? 'grid' : 'grid-custom']
       : props.flex ? $style.flex
         : props.columns? $style.columns
           : $style.stack
@@ -26,68 +26,47 @@ const columnWidth = props.columnWidth ?? 320
 
 <style module>
 .layout{
-  transition:gap .15s;
+  transition:all .15s;
+
   /* Override --gap with your preferred value */
+
   &.gap {
     gap: var(--gap, 32px);
   }
   &:not(.gap) {
     gap: 0;
   }
+
   /* Growth */
+
   &:has(:global(>.grow)){
     >:not(:global(.grow)){
       flex-grow:0;
     }
   }
+
+  /* Layout strategy */
+
   &.columns{
     column-count: auto;
     column-width: calc(v-bind(columnWidth) * 1px);
     display: block;
     column-rule: 1px solid v-bind("noRule ? 'transparent' : 'var(--border-color)'");
   }
+
   &.grid {
     display: grid;
     grid-template-columns:
-      repeat(auto-fit, minmax(calc(v-bind(columnWidth) * 1px), min-content));
+      repeat(auto-fit, minmax(min-content, calc(v-bind(columnWidth) * 1px)));
     grid-auto-flow: row dense;
+    place-content: center; /* If the grid has a fixed size smaller than its container, center it */
+  }
 
-    :global(>.span-2-rows) {
-      grid-row: span 2;
-      height: auto;
-      --height: auto;
-    }
-
-    :global(>.span-3-rows) {
-      grid-row: span 3;
-      height: auto;
-      --height: auto;
-    }
-
-    :global(>.span-4-rows) {
-      grid-row: span 4;
-      height: auto;
-      --height: auto;
-
-    }
-
-    :global(>.span-2-columns) {
-      grid-column: span 2;
-      width: auto;
-      --width: auto;
-    }
-
-    :global(>.span-3-columns) {
-      grid-column: span 3;
-      width: auto;
-      --width: auto;
-    }
-
-    :global(>.span-4-columns) {
-      grid-column: span 4;
-      width: auto;
-      --width: auto;
-    }
+  &.grid-custom {
+    display: grid;
+    grid: v-bind("props.grid");
+    grid-auto-flow: row dense;
+    place-content: center; /* If the grid has a fixed size smaller than its container, center it */
   }
 
   &.stack {

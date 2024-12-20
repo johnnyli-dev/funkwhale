@@ -12,11 +12,12 @@ import Spacer from './layout/Spacer.vue';
 const props = defineProps<{
   title: string
   category?: true | "h1" | "h2" | "h3" | "h4" | "h5"
-  small?: true
 
   tags?: string[]
   image?: string | { src: string, style?: "withPadding" }
   icon?: string
+} & {
+  [Size in 'small' | 'auto']?: true
 } & Partial<RouterLinkProps> & (PastelProps | ColorProps | DefaultProps) & RaisedProps & VariantProps>()
 
 const image = typeof props.image === 'string' ? { src: props.image } : props.image
@@ -90,7 +91,7 @@ const isExternalLink = computed(() => {
 <style module>
 .card {
   /* Override --width with your preferred value */
-  --fw-card-width: var(--width, v-bind("props.small ? 'min-content' : '320px'"));
+  --fw-card-width: var(--width, v-bind("props.small ? 'min-content' : props.auto ? 'auto' : '320px'"));
   --fw-card-padding: v-bind("props.small ? '16px' : '24px'");
 
   position: relative;
