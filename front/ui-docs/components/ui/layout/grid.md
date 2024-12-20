@@ -43,7 +43,7 @@ You can either specify the column width (default: 320px) or set the desired num
 
 </Layout>
 
-### Let elements span multiple rows or columns:
+### Let elements span multiple rows, columns, or areas:
 
 ```vue-html{1,2}
   <Alert purple style="grid-column: span 2;" />
@@ -59,12 +59,44 @@ You can either specify the column width (default: 320px) or set the desired num
   <Card title="1" />
 </Layout>
 
-### Custom grid configuration
-
-You can pass any valid CSS `grid` value to the `grid` prop:
+You can also span an element to a rectangle of multiple columns and rows, in the format `<row-start> / <column-start> / <row-end> / <column-end>`:
 
 ```vue-html
-<Layout grid="auto / repeat(auto-fit, minmax(min-content, 100px))">
+<Layout grid="auto / repeat(3, min-content)">
+  <Card auto title="A" />
+  <Card auto title="B" />
+  <Card auto title="C" />
+  <Card auto title="D" style="grid-area: 2 / 1 / 4 / 5;" />
+  <Card auto title="E" />
+  <Card auto title="F" />
+  <Card auto title="G" />
+  <Card auto title="H" />
+  <Card auto title="I" />
+</Layout>
+```
+
+<Layout grid="auto / repeat(5, min-content)">
+  <Card auto title="A" />
+  <Card auto title="B" />
+  <Card auto title="C" />
+  <Card auto title="D" style="grid-area: 2 / 1 / 4 / 5;" />
+  <Card auto title="E" />
+  <Card auto title="F" />
+  <Card auto title="G" />
+  <Card auto title="H" />
+  <Card auto title="I" />
+</Layout>
+
+### Custom grid configuration
+
+You can pass any valid CSS `grid` value to the `grid` prop.
+
+#### Minimal width, fit as many as possible on one row:
+
+```vue-html
+<Layout
+  grid="auto / repeat(auto-fit, minmax(min-content, 100px))"
+>
   <Alert red />
   <Alert green />
   <Alert blue />
@@ -76,3 +108,76 @@ You can pass any valid CSS `grid` value to the `grid` prop:
   <Alert green />
   <Alert blue />
 </Layout>
+
+#### Up to 2 in a row, between 230-x and 300px:
+
+```vue-html
+<Layout no-gap
+  grid="auto / repeat(auto-fit, minmax(230px, min(50%, 300px)))"
+```
+
+<Layout class="preview" no-gap grid="auto / repeat(auto-fit, minmax(230px, min(50%, 300px)))">
+  <Alert red />
+  <Alert yellow />
+  <Alert blue />
+</Layout>
+
+#### Up to 5 in a row, between 230-x and 300px:
+
+```vue-html
+<Layout no-gap
+  grid="auto / repeat(auto-fit, minmax(120px, min(20%, 130px)))"
+
+```
+
+<Layout class="preview" no-gap grid="auto / repeat(auto-fit, minmax(120px, min(20%, 130px)))">
+  <Alert red />
+  <Alert yellow />
+  <Alert blue />
+  <Alert red />
+  <Alert yellow />
+  <Alert blue />
+</Layout>
+
+#### As many as fit, at least 100px, stretch them if necessary:
+
+```vue-html
+<Layout
+  grid="auto / repeat(auto-fit, minmax(100px, 2fr))"
+```
+
+<Layout class="preview" grid="auto / repeat(auto-fit, minmax(100px, 2fr))">
+  <Alert red />
+  <Alert yellow />
+  <Alert blue />
+  <Alert red />
+  <Alert yellow />
+  <Alert blue />
+</Layout>
+
+#### Three columns of different widths, stretch gaps if necessary:
+
+```vue-html
+<Layout
+  grid="auto / 100px 200px 100px"
+  style="justify-content: space-between"
+```
+
+<Layout class="preview" grid="auto / 100px 200px 100px" style="justify-content:space-between">
+  <Alert red />
+  <Alert yellow />
+  <Alert blue />
+  <Alert red />
+  <Alert yellow />
+  <Alert blue />
+</Layout>
+
+Note that on slim screens, the content will overflow here because the grid has no way to shrink under 464px.
+
+### Debugging Layouts
+
+The browser's devtools can visualize the components of a grid.
+
+![alt text](image.png)
+
+And read [the illustrated overview of all grid properties on css-tricks.com](https://css-tricks.com/snippets/css/complete-guide-grid/).
