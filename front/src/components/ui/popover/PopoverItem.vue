@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, ref } from 'vue'
+import { inject, ref } from 'vue'
 import { type RouterLinkProps, RouterLink } from 'vue-router'
 import { POPOVER_CONTEXT_INJECTION_KEY, type PopoverContext } from '~/injection-keys'
 
@@ -39,15 +39,15 @@ emit('internal:id', id)
     <div class="after" />
     <slot name="after" />
   </RouterLink>
-  <div v-else
+  <button v-else
     @mouseover="hoveredItem = id"
-    class="popover-item"
+    class="popover-item ghost"
   >
     <slot />
 
     <div class="after" />
     <slot name="after" />
-  </div>
+  </button>
 </template>
 
 <style scoped>
