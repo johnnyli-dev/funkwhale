@@ -6,6 +6,12 @@ import { isMobileView, useScreenSize } from '~/composables/screen'
 import { POPOVER_INJECTION_KEY, POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys'
 import { type ColorProps, type DefaultProps, type RaisedProps, propsToColor } from '~/composables/colors';
 
+/* TODO: Basic accessibility
+
+-> See ui-docs
+
+*/
+
 const open = defineModel('open', { default: false })
 
 const { positioning = 'vertical', ...colorProps }  = defineProps<{
@@ -117,6 +123,7 @@ watch(open, (isOpen) => {
   <div
     ref="slot"
     class="funkwhale popover-container"
+    style="display:contents;"
   >
     <slot
       :isOpen="open"
@@ -137,7 +144,8 @@ watch(open, (isOpen) => {
         :style="position"
         :class="{ 'is-mobile': isMobile }"
         class="funkwhale popover"
-         v-bind="propsToColor(colorProps)"
+        v-bind="propsToColor(colorProps)"
+        style="display:flex; flex-direction:column;"
       >
         <slot name="items" />
       </div>
