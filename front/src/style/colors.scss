@@ -486,6 +486,7 @@
   // Fallback for `active` indicators
 
   [aria-pressed=true] {
+    color: var(--pressed-color, var(--active-color));
     background-color: var(--pressed-background-color, var(--active-background-color));
   }
 
