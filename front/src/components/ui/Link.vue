@@ -5,7 +5,7 @@ import { type ColorProps, type DefaultProps, type VariantProps, propsToColor } f
 
 const { to, icon, thickWhenActive, round, ...colorProps } = defineProps<{
     width?: 'standard' | 'auto' | 'full'
-    alignText?: 'left' | 'center' | 'right'
+    alignText?: 'left' | 'center' | 'right' | 'stretch'
     alignSelf?: 'start' | 'center' | 'end'
     thickWhenActive?: true
 
@@ -30,7 +30,7 @@ const isSimple = propsToColor(colorProps).class === ''
       $style.link,
       'is-' + width,
       'is-text-aligned-' + (alignText ?? 'center'),
-      'is-self-aligned-' + (alignSelf ?? 'center'),
+      'is-self-aligned-' + (alignSelf ?? 'left'),
       round && $style['is-round'],
       isIconOnly && $style['is-icon-only'],
       isSimple && $style['force-underline'],
@@ -49,9 +49,9 @@ const isSimple = propsToColor(colorProps).class === ''
     v-bind="propsToColor({ ...colorProps, interactive: true })"
     :class="[
       $style.link,
-      'is-' + width,
-      'is-text-aligned-' + (alignText ?? 'center'),
-      'is-self-aligned-' + (alignSelf ?? 'center'),
+      $style['is-' + width],
+      $style['is-text-aligned-' + (alignText ?? 'center')],
+      $style['is-self-aligned-' + (alignSelf ?? 'start')],
       round && $style['is-round'],
       isIconOnly && $style['is-icon-only'],
       isSimple && $style['no-spacing'],
@@ -137,6 +137,12 @@ const isSimple = propsToColor(colorProps).class === ''
 
     &.is-text-aligned-right {
       justify-content: flex-end;
+    }
+
+    &.is-text-aligned-stretch {
+      justify-content: stretch;
+      align-content: stretch;
+      > span { width:100%; }
     }
 
     &.is-self-aligned-start {
