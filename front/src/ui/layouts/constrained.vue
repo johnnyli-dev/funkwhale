@@ -3,9 +3,7 @@
 </script>
 
 <template>
-  <main class="main pusher">
-    <RouterView />
-  </main>
+  <RouterView />
 </template>
 
 <style scoped lang="scss">
