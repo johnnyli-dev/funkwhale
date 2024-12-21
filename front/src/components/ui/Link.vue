@@ -28,9 +28,9 @@ const isSimple = propsToColor(colorProps).class === ''
     v-bind="propsToColor({ ...colorProps, interactive: true })"
     :class="[
       $style.link,
-      'is-' + width,
-      'is-text-aligned-' + (alignText ?? 'center'),
-      'is-self-aligned-' + (alignSelf ?? 'left'),
+      $style['is-' + width],
+      $style['is-text-aligned-' + (alignText ?? 'left')],
+      $style['is-self-aligned-' + (alignSelf ?? 'auto')],
       round && $style['is-round'],
       isIconOnly && $style['is-icon-only'],
       isSimple && $style['force-underline'],
@@ -50,8 +50,8 @@ const isSimple = propsToColor(colorProps).class === ''
     :class="[
       $style.link,
       $style['is-' + width],
-      $style['is-text-aligned-' + (alignText ?? 'center')],
-      $style['is-self-aligned-' + (alignSelf ?? 'start')],
+      $style['is-text-aligned-' + (alignText ?? 'left')],
+      $style['is-self-aligned-' + (alignSelf ?? 'auto')],
       round && $style['is-round'],
       isIconOnly && $style['is-icon-only'],
       isSimple && $style['no-spacing'],
@@ -68,6 +68,7 @@ const isSimple = propsToColor(colorProps).class === ''
 <style module lang="scss">
   .link {
     white-space: nowrap;
+    justify-content: space-between;
 
     font-family: $font-main;
     font-weight: v-bind(fontWeight);
@@ -151,6 +152,10 @@ const isSimple = propsToColor(colorProps).class === ''
 
     &.is-self-aligned-center {
       align-self: center;
+    }
+
+    &.is-self-aligned-auto {
+      align-self: auto;
     }
 
     &.is-self-aligned-end {

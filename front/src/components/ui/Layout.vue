@@ -47,7 +47,7 @@ const columnWidth = props.columnWidth ?? 320
 
   /* Layout strategy */
 
-  &.columns{
+  &.columns {
     column-count: auto;
     column-width: calc(v-bind(columnWidth) * 1px);
     display: block;
