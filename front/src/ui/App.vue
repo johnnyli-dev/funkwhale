@@ -17,9 +17,7 @@ onMounted(async () => {
 <template>
   <div class="funkwhale grid">
     <Sidebar/>
-    <main v-bind="color('default solid')">
-      <RouterView />
-    </main>
+    <RouterView v-bind="color('default solid')" />
     <LanguagesModal />
     <ShortcutsModal />
   </div>

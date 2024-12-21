@@ -539,7 +539,7 @@
     background-color: transparent;
     border: 1px solid transparent;
 
-    &.interactive{
+    &:is(button, .interactive) {
       &:hover {
         background-color: var(--hover-background-color);
         border-color: var(--hover-background-color);
