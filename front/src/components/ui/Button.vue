@@ -167,16 +167,23 @@ onMounted(() => {
     }
 
     i.bi {
-      font-size: 1.2rem;/* Must not increase the height of the button */
-      margin: -0.1rem;
+      font-size: 18px;
+      margin: -2px 0;
       &.large {
-        font-size:2rem;
-        margin: -0.1rem;
+        font-size: 32px;
+        margin: -8px 0;
       }
     }
 
     i.bi + span:not(:empty) {
       margin-left: 10px;
+    }
+
+    &.is-icon-only i.bi {
+      margin: -2px;
+      &.large {
+        margin: -8px;
+      }
     }
   }
 }
