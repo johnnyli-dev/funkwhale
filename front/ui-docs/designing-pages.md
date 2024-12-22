@@ -127,18 +127,15 @@ The page grid consists of 46px wide tracks, separated by 32px wide gaps.
 Resize the window to observe how the items move.
 
 <Layout flex>
-<Toggle v-model="alignLeft" />
-Click Toggle to left-align the layout.
+<Toggle v-model="alignLeft" title="Left-align the layout"/> 
 </Layout>
 
 ---
 
 <Layout
-grid="auto / repeat(auto-fit, calc(46px _ 3 + 32px _ 2))"
-v-bind="attributes"
-
+    grid="auto / repeat(auto-fit, calc(46px * 3 + 32px * 2))"
+    v-bind="attributes"
 >
-
     <!-- The title row's width is a multiple of 3 rows -->
     <Layout flex no-gap
         style="grid-column: 1 / -1; align-self: baseline;"
@@ -160,7 +157,6 @@ v-bind="attributes"
             Show all
         </Button>
     </Layout>
-
 </Layout>
 <Layout solid default
     style="position:relative;"
@@ -190,11 +186,9 @@ v-bind="attributes"
 </Layout>
 
 <Layout
-grid="auto / repeat(auto-fit, calc(46px _ 4 + 32px _ 3))"
-v-bind="attributes"
-
+    grid="auto / repeat(auto-fit, calc(46px * 4 + 32px * 3))"
+    v-bind="attributes"
 >
-
     <Layout flex no-gap
         style="grid-column: 1 / -1; align-self: baseline;"
     >

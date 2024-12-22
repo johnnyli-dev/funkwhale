@@ -134,7 +134,7 @@ const size = ref(1);
 </Layout>
 ```
 
-<div class="preview" style="flex-wrap:no-wrap">
+<div class="preview" style="flex-wrap:nowrap">
 <Layout flex style="height:30em">
 
 <Input v-model="size" type="range" style="writing-mode: vertical-lr; height:100%"><template #input-right>{{ size }}%</template></Input>

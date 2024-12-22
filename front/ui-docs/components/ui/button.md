@@ -1,9 +1,8 @@
-<script setup>
+<script setup lang="ts">
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
-import { color } from '~/composables/colors.ts';
 
-const click = () => new Promise(resolve => setTimeout(resolve, 1000))
+const click = ():Promise<void> => new Promise(resolve => setTimeout(resolve, 1000))
 </script>
 
 # Button
@@ -363,7 +362,7 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 
 ```vue-html
 <Button icon="bi-three-dots-vertical" />
-<Button round icon="bi-x" />
+<Button round icon="bi-x large" />
 <Button primary icon="bi-save" buttonWidth/>
 <Button destructive icon="bi-trash">
   Delete
@@ -404,18 +403,18 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 ```
 
   <Layout class="preview solid primary" stack no-gap>
-    <Button min-content>·</Button>
-    <Button tiny>·</Button>
-    <Button buttonWidth>·</Button>
-    <Button small>·</Button>
-    <Button auto>·</Button>
+    <Button min-content>🐌</Button>
+    <Button tiny>🐌</Button>
+    <Button buttonWidth>🐌</Button>
+    <Button small>🐌</Button>
+    <Button auto>🐌</Button>
     <hr />
-    <Button alignSelf="start">·</Button>
-    <Button alignSelf="center">·</Button>
-    <Button alignSelf="end">·</Button>
+    <Button alignSelf="start">🐌</Button>
+    <Button alignSelf="center">🐌</Button>
+    <Button alignSelf="end">🐌</Button>
     <hr />
-    <Button alignText="left">·</Button>
-    <Button alignText="center">·</Button>
-    <Button alignText="right">·</Button>
+    <Button alignText="left">🐌</Button>
+    <Button alignText="center">🐌</Button>
+    <Button alignText="right">🐌</Button>
   </Layout>
 </Layout>
