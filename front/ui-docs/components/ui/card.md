@@ -99,34 +99,34 @@ Category cards are basic cards that contain only a title. To create a category c
 
 Pass an image source to the `image` prop or set both `image.src` and `image.style` by passing an object.
 
-<Layout :columnWidth="200" grid>
+<Layout grid>
+
+<div style="max-width: 320px;">
 
 ```vue-html{4,11-12}
-<Card
-  style="--width:208px"
+<Card medium
   title="For music lovers"
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb">
 />
 
 
-<Card
-  style="--width:208px"
+<Card medium
   title="For music lovers"
   :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
             style:'withPadding' }"
 />
 ```
 
+</div>
+
 <Layout stack class="preview">
-  <Card
+  <Card medium
     title="For music lovers"
-    style="--width:208px"
     image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
   />
 
-<Card
+<Card medium
     title="For music lovers"
-    style="--width:208px"
     :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
               style:'withPadding' }"
   />
@@ -212,7 +212,7 @@ Large Buttons or links at the bottom edge of the card serve as Call-to-Actions (
 <Card title="Join an existing pod">
   The easiest way to get started with Funkwhale is to register an account on a public pod.
   <template #action>
-    <Button @click="alert('Open the pod picker')">Action!
+    <Button secondary @click="alert('Open the pod picker')">Action!
     </Button>
   </template>
 </Card>
@@ -222,7 +222,7 @@ Large Buttons or links at the bottom edge of the card serve as Call-to-Actions (
   <Card title="Join an existing pod">
     The easiest way to get started with Funkwhale is to register an account on a public pod.
     <template #action>
-      <Button @click="alert('Open the pod picker')">Action!
+      <Button secondary @click="alert('Open the pod picker')">Action!
       </Button>
     </template>
   </Card>
@@ -231,28 +231,28 @@ Large Buttons or links at the bottom edge of the card serve as Call-to-Actions (
 If there are multiple actions, they will be presented in a row:
 
 ```vue-html{4,7}
-<Card title="Delete this pod?">
-  You cannot undo this action.
+<Card title="Creating a new playlist...">
+  All items have been assimilated. Ready to go!
   <template #action>
-    <Button style="justify-content: flex-start;" icon="bi-chevron-left" color="secondary" variant="ghost">
+    <Button secondary ghost style="justify-content: flex-start;" icon="bi-chevron-left">
       Back
     </Button>
-    <Button style="flex-grow:0;" color="destructive" @click="alert('Deleted')">
-      Delete
+    <Button style="flex-grow:0;" primary @click="alert('Yay')">
+      Create
     </Button>
   </template>
 </Card>
 ```
 
 <div class="preview">
-  <Card title="Delete this pod?">
-    You cannot undo this action.
+  <Card title="Creating a new playlist...">
+    All items have been assimilated. Ready to go!
     <template #action>
-      <Button style="width:50%; justify-content: flex-start;" icon="bi-chevron-left" color="secondary" variant="ghost">
+      <Button secondary ghost style="width:50%; justify-content: flex-start;" icon="bi-chevron-left">
         Back
       </Button>
-      <Button style="width:50%" color="destructive" @click="alert('Deleted')">
-        Delete
+      <Button style="width:50%" primary @click="alert('Yay')">
+        Next: Pick a color
       </Button>
     </template>
   </Card>

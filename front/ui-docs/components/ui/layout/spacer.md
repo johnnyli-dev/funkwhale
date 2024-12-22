@@ -108,7 +108,7 @@ const size = ref(1);
 </div>
 </Layout>
 
-## Make the Spacer elastic
+## Make the Spacer elastic (responsive)
 
 <Layout flex>
 
@@ -153,4 +153,16 @@ const size = ref(1);
 </Layout>
 
 </div>
+</Layout>
+
+## Use the Spacer to vary an element's dimensions
+
+<Layout flex style="align-items:flex-start">
+<Input v-model="size" type="range" />
+<Card small title="h">
+  <Spacer h :size="size * 4" style="border:5px dashed;" />
+</Card>
+<Card small title="v">
+  <Spacer v :size="size * 4" style="border:5px dashed;" />
+</Card>
 </Layout>

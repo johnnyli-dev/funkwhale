@@ -91,7 +91,7 @@
 
     --hover-color:var(--fw-gray-800);
     --hover-background-color:var(--fw-beige-200);
-    --hover-border-color:var(--fw-gray-800);
+    --hover-border-color:var(--fw-gray-500);
 
     --active-color:var(--fw-gray-900);
     --active-background-color:var(--fw-beige-400);
@@ -573,9 +573,9 @@
     background-color: transparent;
     border: 1px solid var(--border-color);
 
-    &.interactive{
-      &:hover{
-        border-color: var(--hover-background-color);
+    &.interactive, button {
+      &:hover {
+        border-color: var(--hover-border-color);
       }
       &[aria-pressed=true] {
         color: var(--pressed-color, var(--active-color));
