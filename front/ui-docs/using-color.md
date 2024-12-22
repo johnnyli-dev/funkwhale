@@ -22,8 +22,8 @@ Want to fix colors?
 <Link solid primary to="#choose-a-different-style-for-a-specific-variant">Modify a specific variant</Link>
 </Layout>
 </Alert>
-
 <Spacer />
+
 # Using Color
 
 ## Add color via props
@@ -445,40 +445,6 @@ Many browsers automatically turn on "night mode" to lower the light emission of 
 
 In both "dark mode" and "light mode", the colors must provide adequate contrast and consistency.
 
-All colors added through the `color` or the `propsToColor` function in `composable/colors.ts` respect this setting. If you need to define new colors, use the following syntax in your `scss`:
-
-```scss
-@include light-theme {
-  --my-new-color: var(--fw-blue-400);
-}
-@include dark-theme {
-  --my-new-color: var(--fw-blue-800);
-}
-```
-
-It's good practice to limit the scope of a variable to the module that needs it:
-
-```vue
-<template>
-  <div :class="$style.newColor" />
-</template>
-
-<style module lang="scss">
-@include light-theme {
-  --foreground-color: var(--fw-blue-400);
-  --background-color: var(--fw-beige-100);
-}
-@include dark-theme {
-  --foreground-color: var(--fw-pastel-blue-1);
-  --background-color: var(--fw-gray-960);
-}
-.new-color {
-  color: var(--foreground-color);
-  background-color: var(--background-color);
-}
-</style>
-```
-
 Read more about [style modules in the corresponding vue docs](https://vuejs.org/api/sfc-css-features.html#css-modules).
 
 For testing purposes and side-by-side comparisons, you can add the classes `force-dark-theme` and `force-light-theme`.
@@ -650,7 +616,7 @@ Here is the meaning the styles should convey:
 <Button ghost> Button ghost </Button>
 <Button outline> Button outline </Button>
 <Button solid> Button solid </Button>
-<Button solid aria-pressed="true"> Button active </Button>
+<Button solid aria-pressed > Button active </Button>
 <Button disabled> Button disabled </Button>
 <Button primary> Button primary </Button>
 
@@ -692,7 +658,7 @@ Here is the meaning the styles should convey:
 <Button ghost> Button ghost </Button>
 <Button outline> Button outline </Button>
 <Button solid> Button solid </Button>
-<Button aria-pressed="true"> Button active </Button>
+<Button aria-pressed > Button active </Button>
 <Button disabled> Button disabled </Button>
 <Button primary> Button primary </Button>
 
@@ -734,7 +700,7 @@ Here is the meaning the styles should convey:
 <Button ghost> Button ghost </Button>
 <Button outline> Button outline </Button>
 <Button solid> Button solid </Button>
-<Button aria-pressed="true"> Button active </Button>
+<Button aria-pressed > Button active </Button>
 <Button disabled> Button disabled </Button>
 <Button primary> Button primary </Button>
 
@@ -776,7 +742,7 @@ Here is the meaning the styles should convey:
 <Button ghost> Button ghost </Button>
 <Button outline> Button outline </Button>
 <Button solid> Button solid </Button>
-<Button solid aria-pressed="true"> Button active </Button>
+<Button solid aria-pressed > Button active </Button>
 <Button disabled> Button disabled </Button>
 <Button primary> Button primary </Button>
 
@@ -786,7 +752,7 @@ Here is the meaning the styles should convey:
 <Button raised ghost> Button raised ghost </Button>
 <Button raised outline> Button raised outline </Button>
 <Button raised solid> Button raised solid </Button>
-<Button raised aria-pressed="true"> Button active </Button>
+<Button raised aria-pressed > Button active </Button>
 <Button raised disabled> Button raised disabled </Button>
 </Card>
 

@@ -41,7 +41,9 @@ Find [a complete overview of recommended styles on the color page](../../using-c
 
 ### Default
 
-<Layout flex>
+<Layout grid class="preview transparent">
+
+<div style="grid-column: span 3">
 
 ```vue-html
 <Button>
@@ -49,17 +51,21 @@ Find [a complete overview of recommended styles on the color page](../../using-c
 </Button>
 ```
 
-<Layout class="preview">
-  <Button>
-    Default button
-  </Button>
-</Layout>
+</div>
+
+<Button>
+  Default button
+</Button>
 
 </Layout>
 
 ### Primary
 
-Primary buttons represent **positive** actions such as uploading, confirming, and accepting changes.
+The primary button represents the **single positive** action on a page or modal, such as uploading, confirming, and accepting changes.
+
+<Layout grid class="preview">
+
+<div style="grid-column: span 3">
 
 ```vue-html
 <Button primary>
@@ -67,37 +73,59 @@ Primary buttons represent **positive** actions such as uploading, confirming, an
 </Button>
 ```
 
+</div>
+
 <Button primary>
   Primary button
 </Button>
+
+</Layout>
 
 ### Secondary
 
 Secondary buttons represent **neutral** actions such as cancelling a change or dismissing a notification.
 
+<Layout grid class="preview secondary">
+
+<div style="grid-column: span 3">
+
 ```vue-html
-<Button secondary>
+<Button secondary raised>
   Secondary button
 </Button>
 ```
 
-<Button secondary>
+</div>
+
+<Button secondary raised>
   Secondary button
 </Button>
+
+</Layout>
+
+Note that on a secondary background, the button needs to be `raised` to make it stand out.
 
 ### Destructive
 
 Desctrutive buttons represent **dangerous** actions including deleting items or purging domain information.
 
+<Layout grid class="preview">
+
+<div style="grid-column: span 3">
+
 ```vue-html
 <Button destructive>
   Destructive button
 </Button>
 ```
 
+</div>
+
 <Button destructive>
   Destructive button
 </Button>
+
+</Layout>
 
 ## Button variants
 
@@ -225,13 +253,25 @@ This can be useful for toggle buttons (if you don't want to use a [Toggle compo
 </Button>
 ```
 
-**Secondary (default):**
+**Default:**
 
 <Button>
   Inactive button
 </Button>
 
 <Button aria-pressed>
+  Active button
+</Button>
+
+---
+
+**Secondary:**
+
+<Button secondary>
+  Inactive button
+</Button>
+
+<Button secondary aria-pressed>
   Active button
 </Button>
 
@@ -272,6 +312,10 @@ If a user can't interact with a button until something has finished loading, you
 ```
 
 <Button is-loading>
+  Loading button
+</Button>
+
+<Button primary is-loading>
   Loading button
 </Button>
 
