@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import Toggle from '~/components/ui/Toggle.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Button from '~/components/ui/Button.vue' // needs to be imported so that we can use colors...
 
 import { ref } from 'vue'
 
 const toggle = ref(false)
-const toggle2 = ref(false)
 </script>
 
 # Toggle
@@ -20,15 +21,29 @@ Toggles are basic form inputs that visually represent a boolean value. Toggles c
 
 Link your toggle to an input using the `v-model` directive.
 
+<Layout flex class="preview">
+
 ```vue-html
 <Toggle v-model="toggle" />
 ```
 
 <Toggle v-model="toggle" />
 
+</Layout>
+
+## Add title
+
+<Layout flex class="preview">
+
+<Toggle v-model="toggle" title="Option 358" />
+
+</Layout>
+
 ## Big toggle
 
 Pass a `big` prop to create a larger toggle.
+
+<Layout flex class="preview">
 
 ```vue-html{2}
 <Toggle
@@ -37,4 +52,6 @@ Pass a `big` prop to create a larger toggle.
 />
 ```
 
-<Toggle big v-model="toggle2" />
+<Toggle big v-model="toggle" />
+
+</Layout>
