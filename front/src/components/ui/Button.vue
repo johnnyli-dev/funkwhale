@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref, computed, useSlots, onMounted } from 'vue'
-import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, propsToColor } from '~/composables/colors';
+
+import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, color } from '~/composables/colors';
+import { type WidthProps, width } from '~/composables/widths'
 
 import Loader from '~/components/ui/Loader.vue'
 
 const props = defineProps<{
-  width?: 'standard' | 'auto' | 'full'
   alignText?: 'left' | 'center' | 'right'
-  alignSelf?: 'start' | 'center' | 'end'
+  alignSelf?: 'start' | 'center' | 'end' | 'baseline'
   thin?: true
 
   isActive?: boolean
@@ -21,7 +22,14 @@ const props = defineProps<{
 
   autofocus? : boolean
   ariaPressed? : true
-} & (ColorProps | DefaultProps) & VariantProps & RaisedProps>()
+} & (ColorProps | DefaultProps)
+  & VariantProps
+  & RaisedProps
+  & WidthProps>()
+
+if ('minContent' in props) {
+  console.log("MIN CONTENT")
+}
 
 const slots = useSlots()
 const isIconOnly = computed(() => !!props.icon && !slots.default)
@@ -32,6 +40,11 @@ const isLoading = computed(() => props.isLoading || internalLoader.value)
 const fontWeight = props.thin ? 400 : 900
 
 const button = ref()
+
+const attributes = computed(() => ({
+  ...color(props, ['interactive']),
+  ...width(props, [isIconOnly.value ? 'minContent' : 'buttonWidth'])
+}))
 
 const click = async (...args: any[]) => {
   internalLoader.value = true
@@ -50,10 +63,9 @@ onMounted(() => {
 <template>
   <button ref="button"
     :aria-pressed="props.ariaPressed"
-    v-bind="propsToColor({...props, interactive:true})"
+    v-bind="attributes"
     class="funkwhale button"
     :class="[
-      'is-' + width,
       'is-text-aligned-' + (alignText ?? 'center'),
       'is-self-aligned-' + (alignSelf ?? 'center'),
       {
@@ -79,6 +91,8 @@ onMounted(() => {
 <style lang="scss">
 .funkwhale {
   &.button {
+    --padding: 10px;
+
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -86,11 +100,11 @@ onMounted(() => {
 
     font-family: $font-main;
     font-weight: v-bind(fontWeight);
-    font-size: 0.875em;
+    font-size: 14px;
 
     line-height: 1em;
 
-    padding: 9px 10px 11px 10px;
+    padding: 9px var(--padding) 11px var(--padding);
     &.is-icon-only {
       padding: 10px;
     }
@@ -117,10 +131,6 @@ onMounted(() => {
       box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.2);
     }
 
-    &:not(.is-icon-only):not(.is-auto), &.is-standard {
-      min-width: 8.5rem;
-    }
-
     align-self: start;
 
     &.is-self-aligned-start {
@@ -133,6 +143,10 @@ onMounted(() => {
 
     &.is-self-aligned-end {
       align-self: flex-end;
+    }
+
+    &.is-self-aligned-baseline {
+      align-self: baseline;
     }
 
     &.is-full {
@@ -157,16 +171,16 @@ onMounted(() => {
     }
 
     i.bi {
-      font-size: 1.2rem;
+      font-size: 1.2rem;/* Must not increase the height of the button */
+      margin: -0.1rem;
       &.large {
         font-size:2rem;
+        margin: -0.1rem;
       }
-      /* Must not increase the height of the button */
-      margin: -0.5rem 0;
     }
 
     i.bi + span:not(:empty) {
-      margin-left: 1ch;
+      margin-left: 10px;
     }
   }
 }

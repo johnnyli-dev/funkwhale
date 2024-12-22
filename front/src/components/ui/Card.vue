@@ -2,7 +2,8 @@
 import { computed } from 'vue'
 
 import { type RouterLinkProps, RouterLink } from 'vue-router';
-import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, propsToColor } from '~/composables/colors'
+import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, color } from '~/composables/colors'
+import { type WidthProps, width } from '~/composables/widths'
 
 import Pill from './Pill.vue'
 import Alert from './Alert.vue'
@@ -16,36 +17,29 @@ const props = defineProps<{
   tags?: string[]
   image?: string | { src: string, style?: "withPadding" }
   icon?: string
-} & (
-  { [Width in 'large' | 'medium' | 'small' | 'auto']?: true } | { width?: string }
-) & Partial<RouterLinkProps> & (PastelProps | ColorProps | DefaultProps) & RaisedProps & VariantProps>()
+} & Partial<RouterLinkProps>
+  & (PastelProps | ColorProps | DefaultProps)
+  & RaisedProps
+  & VariantProps
+  & WidthProps
+  >()
 
 const image = typeof props.image === 'string' ? { src: props.image } : props.image
-
-const width =
-  'width' in props && props.width
-    ? props.width
-    : 'auto' in props && props.auto
-      ? 'auto'
-      : 'large' in props && props.large ?
-        '304px'
-      : 'medium' in props && props.medium ?
-        '208px'
-      : 'small' in props && props.small ?
-        'min-content'
-        : '304px'
-
-console.log("WIDTH", width, props)
 
 const isExternalLink = computed(() => {
   return typeof props.to === 'string' && props.to.startsWith('http')
 })
+
+const attributes = computed(() => ({
+  ...color(props, props.to ? ['interactive', 'solid'] : []),
+  ...width(props, ['medium'])
+}))
 </script>
 
 <template>
   <Layout stack no-gap
     :class="{ [$style.card]: true, [$style['is-category']]: category }"
-    v-bind="propsToColor({...(props.to? { interactive: true, solid: true, default: true } : {}), ...props})"
+    v-bind="attributes"
   >
 
     <!-- Link -->
@@ -68,7 +62,11 @@ const isExternalLink = computed(() => {
 
     <!-- Title -->
 
-    <component :class="$style.title" :is="typeof category === 'string' ? category : 'h6'">{{ title }}</component>
+    <component :is="typeof category === 'string' ? category : 'h6'"
+       :class="$style.title"
+    >
+      {{ title }}
+    </component>
 
     <!-- Content -->
 
@@ -86,9 +84,10 @@ const isExternalLink = computed(() => {
       <slot />
     </Layout>
 
-    <Spacer grow :size="0" />
+    <Spacer grow :size=0 />
 
     <!-- Footer and Action -->
+
     <div v-if="$slots.footer" :class="$style.footer">
       <slot name="footer" />
     </div>
@@ -104,7 +103,6 @@ const isExternalLink = computed(() => {
 
 <style module>
 .card {
-  --fw-card-width: v-bind(width);
   --fw-card-padding: v-bind("props.small ? '16px' : '24px'");
 
   position: relative;
@@ -116,8 +114,6 @@ const isExternalLink = computed(() => {
   border-radius: var(--fw-border-radius);
   font-size: 1rem;
 
-  width: var(--fw-card-width);
-
   >.covering {
     position: absolute;
     inset: 0;
@@ -125,7 +121,6 @@ const isExternalLink = computed(() => {
     &~:is(.title, .content) {
       pointer-events:none;
     }
-
     &:hover~:is(.content) {
       text-decoration: underline
     }
@@ -151,10 +146,12 @@ const isExternalLink = computed(() => {
 
   >.icon {
     position: absolute;
-    top: 22px;
-    right: 22px;
+    top: 20px;
+    right: 20px;
 
     font-size: 1rem;
+
+    pointer-events: none;
   }
   &:has(>.image)>.icon {
     top: var(--fw-card-padding);
@@ -175,7 +172,7 @@ const isExternalLink = computed(() => {
     overflow: hidden;
     flex-shrink: 0;
   }
-  &:has(>.icon)>.title {
+  &:has(>.icon):not(:has(.image))>.title {
     padding-right:calc(var(--fw-card-padding) + 22px);
   }
   &.is-category>.title {
@@ -189,6 +186,7 @@ const isExternalLink = computed(() => {
   >.alert {
     padding-left: var(--fw-card-padding);
     padding-right: var(--fw-card-padding);
+    margin-top: 8px;
   }
 
   >.tags {
@@ -229,12 +227,9 @@ const isExternalLink = computed(() => {
       border-top-left-radius: 0;
       border-top-right-radius: 0;
       border: 8px solid transparent;
-
       &:not(:first-child) {
         border-bottom-left-radius: 0;
-
       }
-
       &:not(:last-child) {
         border-bottom-right-radius: 0;
       }

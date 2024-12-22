@@ -1,5 +1,5 @@
 <script setup>
-import { color } from "~/composables/colors.ts"
+import { color, setColors } from "~/composables/colors.ts"
 import { useRoute } from "vue-router"
 
 import Button from "~/components/ui/Button.vue"
@@ -59,15 +59,36 @@ import { color } from "~/composables/colors.ts";
 </script>
 
 <template>
-  <div v-bind="color('primary solid interactive raised')" />
+  <div v-bind="setColors('primary solid interactive raised')" />
 </template>
 ```
 
 <div class="preview">
-  <div :class="$style.swatch" v-bind="color('primary solid interactive raised')" />
+  <div :class="$style.swatch" v-bind="setColors('primary solid interactive raised')" />
 </div>
 
 </Layout>
+
+## Make your component accept color props
+
+`color` accepts two parameters. The first is your props object, the second is a list of defaults.
+
+In this case, if the user of your component doesn't specify any color, it will be 'primary'.
+Since the user cannot specify the variant, it will always be 'default'.
+
+```vue
+<script setup>
+import { type ColorProps, color } from "~/composables/colors.ts";
+
+const props = defineProps<{
+  ...
+  } & ColorProps>()
+</script>
+
+<template>
+  <div v-bind="color(props, ['primary', 'solid'])" />
+</template>
+```
 
 ## Base colors
 
@@ -79,22 +100,22 @@ Use neutral colors for non-interactive surfaces
 
 <Layout flex>
   <div class="force-dark-theme">
-    <div v-bind="color('default solid')">
-      <div :class="$style.swatch" v-bind="color('default solid')" />
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('default solid interactive')" />
-    </div><div v-bind="color('default solid raised')">
-      <div :class="$style.swatch" v-bind="color('default solid raised')" />
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('default solid raised interactive')" />
+    <div v-bind="setColors('default solid')">
+      <div :class="$style.swatch" v-bind="setColors('default solid')" />
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('default solid interactive')" />
+    </div><div v-bind="setColors('default solid raised')">
+      <div :class="$style.swatch" v-bind="setColors('default solid raised')" />
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('default solid raised interactive')" />
     </div>
   </div>
 
   <div class="force-light-theme">
-    <div v-bind="color('default solid')">
-      <div :class="$style.swatch" v-bind="color('default solid')" />
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('default solid interactive')" />
-    </div><div v-bind="color('default solid raised')">
-      <div :class="$style.swatch" v-bind="color('default solid raised')" />
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('default solid raised interactive')" />
+    <div v-bind="setColors('default solid')">
+      <div :class="$style.swatch" v-bind="setColors('default solid')" />
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('default solid interactive')" />
+    </div><div v-bind="setColors('default solid raised')">
+      <div :class="$style.swatch" v-bind="setColors('default solid raised')" />
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('default solid raised interactive')" />
     </div>
   </div>
 </Layout>
@@ -107,22 +128,22 @@ Only use for at most one call-to-action on a screen
 
 <Layout flex>
   <div class="force-dark-theme">
-    <div v-bind="color('default solid')">
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('primary solid')" />
-      <div :class="[$style.swatch]" v-bind="color('primary solid interactive')" />
-    </div><div v-bind="color('default solid raised')">
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('primary solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('primary solid raised interactive')" />
+    <div v-bind="setColors('default solid')">
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('primary solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('primary solid interactive')" />
+    </div><div v-bind="setColors('default solid raised')">
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('primary solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('primary solid raised interactive')" />
     </div>
   </div>
 
   <div class="force-light-theme">
-    <div v-bind="color('default solid')">
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('primary solid')" />
-      <div :class="[$style.swatch]" v-bind="color('primary solid interactive')" />
-    </div><div v-bind="color('default solid raised')">
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('primary solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('primary solid raised interactive')" />
+    <div v-bind="setColors('default solid')">
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('primary solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('primary solid interactive')" />
+    </div><div v-bind="setColors('default solid raised')">
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('primary solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('primary solid raised interactive')" />
     </div>
   </div>
 </Layout>
@@ -133,22 +154,22 @@ Use for interactive items and non-permanent surfaces such as menus and modals
 
 <Layout flex>
   <div class="force-dark-theme">
-    <div v-bind="color('default solid')">
-      <div :class="$style.swatch" v-bind="color('secondary solid')" />
-      <div :class="[$style.swatch]" v-bind="color('secondary solid interactive')" />
-    </div><div v-bind="color('default solid raised')">
-      <div :class="$style.swatch" v-bind="color('secondary solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('secondary solid raised interactive')" />
+    <div v-bind="setColors('default solid')">
+      <div :class="$style.swatch" v-bind="setColors('secondary solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('secondary solid interactive')" />
+    </div><div v-bind="setColors('default solid raised')">
+      <div :class="$style.swatch" v-bind="setColors('secondary solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('secondary solid raised interactive')" />
     </div>
   </div>
 
   <div class="force-light-theme">
-    <div v-bind="color('default solid')">
-      <div :class="$style.swatch" v-bind="color('secondary solid')" />
-      <div :class="[$style.swatch]" v-bind="color('secondary solid interactive')" />
-    </div><div v-bind="color('default solid raised')">
-      <div :class="$style.swatch" v-bind="color('secondary solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('secondary solid raised interactive')" />
+    <div v-bind="setColors('default solid')">
+      <div :class="$style.swatch" v-bind="setColors('secondary solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('secondary solid interactive')" />
+    </div><div v-bind="setColors('default solid raised')">
+      <div :class="$style.swatch" v-bind="setColors('secondary solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('secondary solid raised interactive')" />
     </div>
   </div>
 </Layout>
@@ -159,22 +180,22 @@ Use for dangerous actions
 
 <Layout flex>
   <div class="force-dark-theme">
-    <div v-bind="color('default solid')">
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('destructive solid')" />
-      <div :class="[$style.swatch]" v-bind="color('destructive solid interactive')" />
-    </div><div v-bind="color('default solid raised')">
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('destructive solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('destructive solid raised interactive')" />
+    <div v-bind="setColors('default solid')">
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('destructive solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('destructive solid interactive')" />
+    </div><div v-bind="setColors('default solid raised')">
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('destructive solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('destructive solid raised interactive')" />
     </div>
   </div>
 
   <div class="force-light-theme">
-    <div v-bind="color('default solid')">
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('destructive solid')" />
-      <div :class="[$style.swatch]" v-bind="color('destructive solid interactive')" />
-    </div><div v-bind="color('default solid raised')">
-      <div :class="[$style.swatch, $style.deemphasized]" v-bind="color('destructive solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('destructive solid raised interactive')" />
+    <div v-bind="setColors('default solid')">
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('destructive solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('destructive solid interactive')" />
+    </div><div v-bind="setColors('default solid raised')">
+      <div :class="[$style.swatch, $style.deemphasized]" v-bind="setColors('destructive solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('destructive solid raised interactive')" />
     </div>
   </div>
 </Layout>
@@ -184,11 +205,11 @@ Use for dangerous actions
 Use `Blue`, `Red`, `Purple`, `Green`, `Yellow` for user-defined tags and for friendly messages such as
 Alerts
 
-<div :class="$style.swatch" v-bind="color('blue solid interactive')" />
-<div :class="$style.swatch" v-bind="color('red solid interactive')" />
-<div :class="$style.swatch" v-bind="color('purple solid interactive')" />
-<div :class="$style.swatch" v-bind="color('green solid interactive')" />
-<div :class="$style.swatch" v-bind="color('yellow solid interactive')" />
+<div :class="$style.swatch" v-bind="setColors('blue solid interactive')" />
+<div :class="$style.swatch" v-bind="setColors('red solid interactive')" />
+<div :class="$style.swatch" v-bind="setColors('purple solid interactive')" />
+<div :class="$style.swatch" v-bind="setColors('green solid interactive')" />
+<div :class="$style.swatch" v-bind="setColors('yellow solid interactive')" />
 
 ### Variant
 
@@ -198,7 +219,7 @@ You can de-emphasize interactive elements by hiding their background and/or outl
 
 <Button round shadow icon="bi-x" solid />
 
-<div :class="$style.swatch" v-bind="color('solid raised')">
+<div :class="$style.swatch" v-bind="setColors('solid raised')">
   <Button round icon="bi-x" ghost />
   <Spacer />
   <Button round icon="bi-x" outline />
@@ -208,7 +229,7 @@ You can de-emphasize interactive elements by hiding their background and/or outl
 
 <Button round shadow icon="bi-x" primary solid />
 
-<div :class="$style.swatch" v-bind="color('primary solid')">
+<div :class="$style.swatch" v-bind="setColors('primary solid')">
   <Button round icon="bi-x" primary ghost />
   <Spacer />
   <Button round icon="bi-x" primary outline />
@@ -223,91 +244,88 @@ Space out interactive surfaces.
 <Layout>
 
 <div class="force-light-theme">
-
 <Layout flex>
   <div>
-    <div v-bind="color('default solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" aria-pressed="true"/>
+    <div v-bind="setColors('default solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" aria-pressed />
     </div>
-    <div v-bind="color('secondary solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" aria-pressed="true"/>
+    <div v-bind="setColors('secondary solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" aria-pressed />
     </div>
-    <div v-bind="color('primary solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" aria-pressed="true"/>
+    <div v-bind="setColors('primary solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" aria-pressed />
     </div>
   </div><div>
-    <div v-bind="color('default raised solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" aria-pressed="true"/>
+    <div v-bind="setColors('default raised solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" aria-pressed />
     </div>
-    <div v-bind="color('secondary raised solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" aria-pressed="true"/>
+    <div v-bind="setColors('secondary raised solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" aria-pressed />
     </div>
-    <div v-bind="color('primary raised solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" aria-pressed="true"/>
+    <div v-bind="setColors('primary raised solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" aria-pressed />
     </div>
   </div>
 </Layout>
-
 </div>
 
 <div class="force-dark-theme">
-
 <Layout flex>
   <div>
-    <div v-bind="color('default solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" aria-pressed="true"/>
+    <div v-bind="setColors('default solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" aria-pressed />
     </div>
-    <div v-bind="color('secondary solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" aria-pressed="true"/>
+    <div v-bind="setColors('secondary solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" aria-pressed />
     </div>
-    <div v-bind="color('primary solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive')" aria-pressed="true"/>
+    <div v-bind="setColors('primary solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive')" aria-pressed />
     </div><br/>Normal
   </div><div>
-    <div v-bind="color('default raised solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" aria-pressed="true"/>
+    <div v-bind="setColors('default raised solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" aria-pressed />
     </div>
-    <div v-bind="color('secondary raised solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" aria-pressed="true"/>
+    <div v-bind="setColors('secondary raised solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" aria-pressed />
     </div>
-    <div v-bind="color('primary raised solid')">
-      <div :class="[$style.swatch]" v-bind="color('solid raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" />
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" disabled/>
-      <div :class="[$style.swatch]" v-bind="color('solid interactive raised')" aria-pressed="true"/>
+    <div v-bind="setColors('primary raised solid')">
+      <div :class="[$style.swatch]" v-bind="setColors('solid raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" />
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" disabled/>
+      <div :class="[$style.swatch]" v-bind="setColors('solid interactive raised')" aria-pressed />
     </div><br/><strong>Raised</strong>
   </div>
 </Layout>
@@ -604,7 +622,7 @@ Here is the meaning the styles should convey:
 
 <Layout flex>
 
-<Card small title="Default" solid default>
+<Card min-content title="Default" solid default>
   <span>
     Inline <Link to=""> Link </Link> and <Link to=""> Link </Link>
   </span>
@@ -642,11 +660,11 @@ Here is the meaning the styles should convey:
 <Button raised ghost> Button raised ghost </Button>
 <Button raised outline> Button raised outline </Button>
 <Button raised solid> Button raised solid </Button>
-<Button raised aria-pressed="true"> Button active </Button>
+<Button raised aria-pressed > Button active </Button>
 <Button raised disabled> Button disabled </Button>
 </Card>
 
-<Card small title="Default raised" solid default raised>
+<Card min-content title="Default raised" solid default raised>
   <span>
     Inline <Link to=""> Link </Link> and <Link to=""> Link </Link>
   </span>
@@ -684,11 +702,11 @@ Here is the meaning the styles should convey:
 <Button raised ghost> Button raised ghost </Button>
 <Button raised outline> Button raised outline </Button>
 <Button raised solid> Button raised solid </Button>
-<Button raised aria-pressed="true"> Button active </Button>
+<Button raised aria-pressed > Button active </Button>
 <Button raised disabled> Button disabled </Button>
 </Card>
 
-<Card small title="Secondary" solid secondary>
+<Card min-content title="Secondary" solid secondary>
   <span>
     Inline <Link to=""> Link </Link> and <Link to=""> Link </Link>
   </span>
@@ -726,11 +744,11 @@ Here is the meaning the styles should convey:
 <Button raised ghost> Button raised ghost </Button>
 <Button raised outline> Button raised outline </Button>
 <Button raised solid> Button raised solid </Button>
-<Button raised aria-pressed="true"> Button raised active </Button>
+<Button raised aria-pressed > Button raised active </Button>
 <Button raised disabled> Button raised disabled </Button>
 </Card>
 
-<Card small title="Secondary raised" solid secondary raised>
+<Card min-content title="Secondary raised" solid secondary raised>
   <span>
     Inline <Link to=""> Link </Link> and <Link to=""> Link </Link>
   </span>

@@ -33,7 +33,7 @@ const uploads = useUploadsStore()
 </script>
 
 <template>
-  <Layout aside :class="[$style.sidebar, $style['sticky-content']]" v-bind="color('default solid raised')">
+  <Layout aside :class="[$style.sidebar, $style['sticky-content']]" v-bind="color({}, ['default', 'solid', 'raised'])">
     <Layout flex no-gap header style="justify-content:space-between; padding-right:8px;">
       <Link to="/"
         :class="$style['logo']"

@@ -30,7 +30,7 @@ Let items flow like words on a printed newspaper, Great for very long lists of b
 
 Normal paragraph. Text flows like in a newspaper. Set the column width in px. Columns will be equally distributed over the width of the container.
 
-  <Card small title="Cards...">...break over columns...</Card>
+  <Card min-content title="Cards...">...break over columns...</Card>
 
   <Button icon="bi-star"/>
   <Button icon="bi-star"/>
@@ -50,7 +50,7 @@ Normal paragraph. Text flows like in a newspaper. Set the column width in px. Co
 
 ---
 
-<Card small title="Cards...">...break over columns...</Card>
+<Card min-content title="Cards...">...break over columns...</Card>
 
 ---
 
