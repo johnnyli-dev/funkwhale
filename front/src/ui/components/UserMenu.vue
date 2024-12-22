@@ -87,7 +87,7 @@ const labels = computed(() => ({
       </PopoverItem>
       <hr v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"/>
       <PopoverItem @click="store.commit('ui/toggleModal', 'languages')"
-        :aria-pressed="store.state.ui.modalsOpen.has('languages')"
+        :aria-pressed="store.state.ui.modalsOpen.has('languages') || undefined"
       >
         <i class="bi bi-translate" />
         {{ labels.language }}...
@@ -128,7 +128,7 @@ const labels = computed(() => ({
           {{ labels.docs }}
       </PopoverItem>
       <PopoverItem @click="store.commit('ui/toggleModal', 'shortcuts')"
-        :aria-pressed="store.state.ui.modalsOpen.has('shortcuts')"
+        :aria-pressed="store.state.ui.modalsOpen.has('shortcuts') || undefined"
         >
         <i class="bi bi-keyboard" />
         {{ labels.shortcuts }}
