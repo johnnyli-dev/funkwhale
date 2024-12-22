@@ -27,10 +27,6 @@ const props = defineProps<{
   & RaisedProps
   & WidthProps>()
 
-if ('minContent' in props) {
-  console.log("MIN CONTENT")
-}
-
 const slots = useSlots()
 const isIconOnly = computed(() => !!props.icon && !slots.default)
 

@@ -16,8 +16,6 @@ watchEffect(() => measure.value = {
   size: `${Math.max(size, minSize)}px`,
   margin: `${(size-Math.max(size, minSize))/2}px`
 })
-
-console.log(size)
 </script>
 
 <template>
