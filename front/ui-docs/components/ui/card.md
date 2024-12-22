@@ -111,11 +111,11 @@ Pass an image source to the `image` prop or set both `image.src` and `image.styl
 
 ```vue-html{3,8-9}
 <Card
-  title="For music lovers"
+  title=" smallFor music lovers"
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb">
 />
 
-<Card
+<Card small
   title="For music lovers"
   :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
             style:'withPadding' }"
@@ -123,12 +123,12 @@ Pass an image source to the `image` prop or set both `image.src` and `image.styl
 ```
 
 </div>
-<Card
+<Card small
   title="For music lovers"
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
 />
 
-<Card
+<Card small
     title="For music lovers"
     :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
               style:'withPadding' }"
@@ -142,14 +142,14 @@ Pass an image source to the `image` prop or set both `image.src` and `image.styl
 <div style="grid-column: span 5; grid-row: span 2;">
 
 ```vue-html{4,10}
-<Card large
+<Card
   title="Uploading..."
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
   icon="bi-cloud-arrow-up-fill"
 />
 
 
-<Card large
+<Card
   to="./"
   title="Find out more"
   icon="bi-box-arrow-up-right"
@@ -160,13 +160,13 @@ Visit the Docs and learn more about developing Funkwhale
 
 </div>
 
-<Card medium
+<Card
   title="Uploading..."
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
   icon="bi-cloud-arrow-up-fill"
 />
 
-<Card medium
+<Card
   to="./"
   title="Find out more"
   icon="bi-box-arrow-up-right">
@@ -280,7 +280,7 @@ If there are multiple actions, they will be presented in a row:
       >
         Items
       </Button>
-      <Spacer h />
+      <Spacer h grow />
       <Button primary @click="alert('Yay')">
         OK
       </Button>

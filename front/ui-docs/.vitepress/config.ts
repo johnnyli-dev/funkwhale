@@ -15,6 +15,9 @@ export default defineConfig({
         text: 'Using Color', link: '/using-color'
       },
       {
+        text: 'Using Widths', link: '/using-widths'
+      },
+      {
         text: 'Using Components', link: '/using-components'
       },
       {

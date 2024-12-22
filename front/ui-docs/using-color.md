@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { color, setColors } from "~/composables/colors.ts"
 import { useRoute } from "vue-router"
 
@@ -59,12 +59,12 @@ import { color } from "~/composables/colors.ts";
 </script>
 
 <template>
-  <div v-bind="setColors('primary solid interactive raised')" />
+  <div v-bind="color({}, ['primary', 'solid', 'interactive', 'raised'])" />
 </template>
 ```
 
 <div class="preview">
-  <div :class="$style.swatch" v-bind="setColors('primary solid interactive raised')" />
+  <div :class="$style.swatch" v-bind="color({}, ['primary', 'solid', 'interactive', 'raised'])" />
 </div>
 
 </Layout>
