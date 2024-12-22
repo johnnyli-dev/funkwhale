@@ -18,6 +18,9 @@ export default defineConfig({
         text: 'Using Components', link: '/using-components'
       },
       {
+        text: 'Designing Pages', link: '/designing-pages'
+      },
+      {
         items: [
           { text: 'Activity', link: '/components/ui/activity' },
           { text: 'Alert', link: '/components/ui/alert' },

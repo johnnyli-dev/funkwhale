@@ -29,4 +29,9 @@ import Spacer from '../src/components/ui/layout/Spacer.vue'
 Check out the design system on our Penpot.
 </Card>
 
+<Card to="designing-pages"
+  title="Page design"
+  style="width:min-content"
+  />
+
 </Layout>
