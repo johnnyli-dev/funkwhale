@@ -166,7 +166,7 @@ const federationEnabled = computed(() => {
         </p>
 
         <template #action>
-          <Button disabled>
+          <Button full disabled>
             {{ t('components.About.message.loggedIn') }}
           </Button>
         </template>
@@ -220,14 +220,15 @@ const federationEnabled = computed(() => {
               </div>
             </div>
           </template>
+        </div>
 
-          <router-link
+        <template #action>
+          <Link alignText="center"
             to="/about/pod"
-            class="ui fluid basic secondary button"
           >
             {{ t('components.About.link.learnMore') }}
-          </router-link>
-        </div>
+          </Link>
+        </template>
       </Card>
 
     </Layout>

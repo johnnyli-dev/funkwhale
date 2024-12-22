@@ -166,7 +166,7 @@ const uploads = useUploadsStore()
     <Spacer />
     <h3>{{ t('components.Sidebar.link.channels') }}</h3>
     <Spacer grow />
-    <Layout nav flex no-gap>
+    <Layout nav flex no-gap style="justify-content: center">
       <Link thin to="/about">
         {{ t('components.Sidebar.link.about') }}
       </Link>
@@ -186,15 +186,13 @@ const uploads = useUploadsStore()
 <style module lang="scss">
 
 .sidebar {
-  display:flex;
-  flex-direction:column;
-
   .logo {
-    margin: 16px;
+    padding-left: 16px;
+    padding-top: 8px;
   }
 
   &.sticky-content {
-    max-height: 100vh;
+    max-height: 100dvh;
     overflow: auto;
     top: 0;
 
