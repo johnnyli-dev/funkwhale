@@ -159,10 +159,10 @@ const size = ref(1);
 
 <Layout flex style="align-items:flex-start">
 <Input v-model="size" type="range" />
-<Card small title="h">
+<Card min-content title="h">
   <Spacer h :size="size * 4" style="border:5px dashed;" />
 </Card>
-<Card small title="v">
+<Card min-content title="v">
   <Spacer v :size="size * 4" style="border:5px dashed;" />
 </Card>
 </Layout>

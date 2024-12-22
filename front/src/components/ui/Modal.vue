@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type ColorProps, type DefaultProps, propsToColor } from '~/composables/colors';
+import { type ColorProps, type DefaultProps, color } from '~/composables/colors';
 import { watchEffect } from 'vue';
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 
@@ -34,7 +34,7 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
         <div @click.stop
           class="funkwhale modal raised"
           :class="[$slots.alert && 'has-alert', overPopover && 'over-popover']"
-          v-bind="propsToColor(colorProps)"
+          v-bind="color(colorProps)"
         >
           <h2>
             {{ title }}

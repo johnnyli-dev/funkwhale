@@ -14,32 +14,33 @@
 
 Funkwhale cards are used to contain textual information, links, and interactive buttons. You can use these to create visually pleasing links to content or to present information.
 
-::: details Parameters
-
-#### Props
+::: details Props
 
 ```ts
-interface Props extends Partial<RouterLinkProps> {
-  title: string;
-  category?: true | "h1" | "h2" | "h3" | "h4" | "h5";
-  color?: Pastel;
-  image?: string | { src: string; style?: "withPadding" };
-  tags?: string[];
-}
+{
+  title: string
+  category?: true | "h1" | "h2" | "h3" | "h4" | "h5"
+
+  tags?: string[]
+  image?: string | { src: string, style?: "withPadding" }
+  icon?: string
+} & Partial<RouterLinkProps>
+  & (PastelProps | ColorProps | DefaultProps)
+  & RaisedProps
+  & VariantProps
+  & WidthProps
 ```
-
-You have to set a title for the card by passing a `title` prop.
-
-#### Style
-
-- Set `--width` on the element to override the default Card width.
 
 :::
 
-<Layout grid :column-width=290>
+<Layout grid class="preview">
+
+<div style="grid-column: span 5; grid-row: span 2;">
 
 ```vue-html
-<Card title="For music lovers">
+<Card large
+  title="For music lovers"
+>
   Access your personal music
   collection from anywhere.
   Funkwhale gives you access to
@@ -49,11 +50,11 @@ You have to set a title for the card by passing a `title` prop.
 </Card>
 ```
 
-<div class="preview">
-<Card title="For music lovers">
+</div>
+
+<Card medium title="For music lovers">
   Access your personal music collection from anywhere. Funkwhale gives you access to publication and sharing tools that you can use to promote your content across the web.
 </Card>
-</div>
 
 </Layout>
 
@@ -61,56 +62,60 @@ You have to set a title for the card by passing a `title` prop.
 
 Add a `:to` prop, either containing an external link (`"https://..."`) or a Vue Router destination:
 
-<Layout flex>
+<Layout flex class="preview">
 
 ```ts
-<Card small title="Link"
+<Card min-content title="Link"
   :to="{name: 'library.albums.detail', params: {id: album.id}}"
 />
 ```
 
-<Layout class="preview">
-<Card small title="Link"
+<Card min-content title="Link"
   :to="{name: 'library.albums.detail', params: {id: 1}}"
 />
-</Layout>
 </Layout>
 
 ## Card as a Category header
 
 Category cards are basic cards that contain only a title. To create a category card, pass a `category` prop.
 
-<Layout flex>
+<Layout flex class="preview">
 
-```vue-html{1}
+```vue-html{1,5}
+<Card category min-content
+  title="Good Translations"
+/>
+
 <Card category
-  title="Example Translations"
+  title="Bad Translations"
 />
 ```
 
-<div class="preview">
-  <Card category
-  title="Example Translations"
+<Layout stack>
+  <Card category min-content
+  title="Good Translations"
   />
-</div>
+  <Card category
+  title="Bad Translations"
+  />
+</Layout>
 </Layout>
 
 ## Add an Image
 
 Pass an image source to the `image` prop or set both `image.src` and `image.style` by passing an object.
 
-<Layout grid>
+<Layout grid class="preview">
 
-<div style="max-width: 320px;">
+<div style="grid-column: span 5; grid-row: span 2">
 
-```vue-html{4,11-12}
-<Card medium
+```vue-html{3,8-9}
+<Card
   title="For music lovers"
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb">
 />
 
-
-<Card medium
+<Card
   title="For music lovers"
   :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
             style:'withPadding' }"
@@ -118,40 +123,57 @@ Pass an image source to the `image` prop or set both `image.src` and `image.styl
 ```
 
 </div>
+<Card
+  title="For music lovers"
+  image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
+/>
 
-<Layout stack class="preview">
-  <Card medium
-    title="For music lovers"
-    image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
-  />
-
-<Card medium
+<Card
     title="For music lovers"
     :image="{ src:'https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb',
               style:'withPadding' }"
   />
 </Layout>
-</Layout>
 
 ## Add an Icon
 
-<Layout columns>
+<Layout grid class="preview">
 
-```vue-html{4}
-<Card
+<div style="grid-column: span 5; grid-row: span 2;">
+
+```vue-html{4,10}
+<Card large
   title="Uploading..."
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
   icon="bi-cloud-arrow-up-fill"
 />
+
+
+<Card large
+  to="./"
+  title="Find out more"
+  icon="bi-box-arrow-up-right"
+>
+Visit the Docs and learn more about developing Funkwhale
+</Card>
 ```
 
-<Layout class="preview">
-<Card
+</div>
+
+<Card medium
   title="Uploading..."
   image="https://images.unsplash.com/photo-1524650359799-842906ca1c06?ixlib=rb-1.2.1&dl=te-nguyen-Wt7XT1R6sjU-unsplash.jpg&w=640&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
   icon="bi-cloud-arrow-up-fill"
 />
-</Layout>
+
+<Card medium
+  to="./"
+  title="Find out more"
+  icon="bi-box-arrow-up-right">
+
+Visit the Docs and learn more about developing Funkwhale
+
+</Card>
 </Layout>
 
 You can combine this prop with any other prop configuration. If you combine it with an image, keep an eye on the contrast ratio between the icon color and the image.
@@ -177,10 +199,10 @@ You can combine this prop with any other prop configuration. If you combine it w
 Items in this region are secondary and will be displayed smaller than the main content.
 
 ```vue-html{3-9}
-<Card title="My items">
+<Card large title="My items">
   <template #alert> There are no items in this list </template>
   <template #footer>
-    <Button variant="outline" icon="bi-upload" @click="alert('Uploaded. Press OK!')">
+    <Button outline icon="bi-upload" @click="alert('Uploaded. Press OK!')">
       Upload
     </Button>
     <Spacer style="flex-grow: 1" />
@@ -190,13 +212,13 @@ Items in this region are secondary and will be displayed smaller than the main c
 ```
 
 <div class="preview">
-<Card title="My items">
+<Card medium title="My items">
 
 <template #alert>There are no items in this list
 </template>
 
 <template #footer>
-<Button variant="outline" icon="bi-upload" @click="alert('Uploaded. Press OK!')">Upload</Button>
+<Button outline icon="bi-upload" @click="alert('Uploaded. Press OK!')">Upload</Button>
 <Spacer style="flex-grow: 1" />
 <OptionsButton />
 </template>
@@ -209,20 +231,24 @@ Items in this region are secondary and will be displayed smaller than the main c
 Large Buttons or links at the bottom edge of the card serve as Call-to-Actions (CTA).
 
 ```vue-html{3-6}
-<Card title="Join an existing pod">
+<Card large
+  title="Join an existing pod"
+>
   The easiest way to get started with Funkwhale is to register an account on a public pod.
   <template #action>
-    <Button secondary @click="alert('Open the pod picker')">Action!
+    <Button secondary full @click="alert('Open the pod picker')">Action!
     </Button>
   </template>
 </Card>
 ```
 
 <div class="preview">
-  <Card title="Join an existing pod">
+  <Card medium
+    title="Join an existing pod"
+  >
     The easiest way to get started with Funkwhale is to register an account on a public pod.
     <template #action>
-      <Button secondary @click="alert('Open the pod picker')">Action!
+      <Button secondary full @click="alert('Open the pod picker')">Action!
       </Button>
     </template>
   </Card>
@@ -245,14 +271,21 @@ If there are multiple actions, they will be presented in a row:
 ```
 
 <div class="preview">
-  <Card title="Creating a new playlist...">
+  <Card full  title="Creating a new playlist...">
     All items have been assimilated. Ready to go!
     <template #action>
-      <Button secondary ghost style="width:50%; justify-content: flex-start;" icon="bi-chevron-left">
-        Back
+      <Button secondary ghost min-content
+        alignText="left"
+        icon="bi-chevron-left"
+      >
+        Items
       </Button>
-      <Button style="width:50%" primary @click="alert('Yay')">
-        Next: Pick a color
+      <Spacer h />
+      <Button primary @click="alert('Yay')">
+        OK
+      </Button>
+      <Button destructive  @click="alert('Yay')">
+        Cancel
       </Button>
     </template>
   </Card>
@@ -272,8 +305,12 @@ You can include tags on a card by adding a list of `tags`. These are rendered as
 ```
 
 <div class="preview">
-<Card
+<Card medium
 title="For music lovers"
 :tags="['rock', 'folk', 'punk']">
 Access your personal music collection from anywhere. Funkwhale gives you access to publication and sharing tools that you can use to promote your content across the web.
 </Card></div>
+
+### Sizes
+
+`large` (304px), `medium` (208px), `auto`, `small`

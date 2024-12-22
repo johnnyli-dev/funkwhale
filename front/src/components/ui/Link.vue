@@ -1,31 +1,42 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+
 import { type RouterLinkProps, RouterLink } from 'vue-router'
-import { type ColorProps, type DefaultProps, type VariantProps, propsToColor } from '~/composables/colors';
+import { type ColorProps, type DefaultProps, type VariantProps, color, isNoColors } from '~/composables/colors';
+import { type WidthProps, width } from '~/composables/widths'
 
-const { to, icon, thickWhenActive, round, ...colorProps } = defineProps<{
-    width?: 'standard' | 'auto' | 'full'
-    alignText?: 'left' | 'center' | 'right' | 'stretch'
-    alignSelf?: 'start' | 'center' | 'end'
-    thickWhenActive?: true
+const props = defineProps<{
+  alignText?: 'left' | 'center' | 'right' | 'stretch'
+  alignSelf?: 'start' | 'center' | 'end'
+  thickWhenActive?: true
 
-    icon?: string;
-    round?: true;
-  } & RouterLinkProps & (ColorProps | DefaultProps) & VariantProps>()
+  thin?: true
+
+  icon?: string;
+  round?: true;
+} & RouterLinkProps
+  & (ColorProps | DefaultProps)
+  & VariantProps
+  & WidthProps>()
 
 const isExternalLink = computed(() => {
-  return typeof to === 'string' && to.startsWith('http')
+  return typeof props.to === 'string' && props.to.startsWith('http')
 })
 
-const [fontWeight, activeFontWeight] = thickWhenActive ? [600, 900] : [400, 400]
+const [fontWeight, activeFontWeight] = props.thickWhenActive ? [600, 900] : [400, 400]
 
-const isIconOnly = computed(() => !!icon)
-const isSimple = propsToColor(colorProps).class === ''
+const isIconOnly = computed(() => !!props.icon)
+const isSimple = isNoColors(props)
+
+const attributes = computed(() => ({
+  ...color(props, ['interactive']),
+  ...width(props, ['auto'])
+}))
 </script>
 
 <template>
   <a v-if="isExternalLink"
-    v-bind="propsToColor({ ...colorProps, interactive: true })"
+    v-bind="attributes"
     :class="[
       $style.link,
       $style['is-' + width],
@@ -46,7 +57,7 @@ const isSimple = propsToColor(colorProps).class === ''
   </a>
   <RouterLink v-else
     :to="to"
-    v-bind="propsToColor({ ...colorProps, interactive: true })"
+    v-bind="color(props, ['interactive'])"
     :class="[
       $style.link,
       $style['is-' + width],

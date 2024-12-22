@@ -4,7 +4,7 @@ import { whenever, useElementBounding, onClickOutside } from '@vueuse/core'
 
 import { isMobileView, useScreenSize } from '~/composables/screen'
 import { POPOVER_INJECTION_KEY, POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys'
-import { type ColorProps, type DefaultProps, type RaisedProps, propsToColor } from '~/composables/colors';
+import { type ColorProps, type DefaultProps, type RaisedProps, color } from '~/composables/colors';
 
 /* TODO: Basic accessibility
 
@@ -144,7 +144,7 @@ watch(open, (isOpen) => {
         :style="position"
         :class="{ 'is-mobile': isMobile }"
         class="funkwhale popover"
-        v-bind="propsToColor(colorProps)"
+        v-bind="color(colorProps)"
         style="display:flex; flex-direction:column;"
       >
         <slot name="items" />

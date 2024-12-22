@@ -10,15 +10,28 @@ const click = () => new Promise(resolve => setTimeout(resolve, 1000))
 
 Buttons are UI elements that users can interact with to perform actions. Funkwhale uses buttons in many contexts.
 
-| Prop           | Data type | Required? | Default | Description                                    |
-| -------------- | --------- | --------- | ------- | ---------------------------------------------- |
-| `shadow`       | Boolean   | No        | `false` | Whether to render the button with a shadow     |
-| `round`        | Boolean   | No        | `false` | Whether to render the button as a round button |
-| `icon`         | String    | No        |         | The icon attached to the button                |
-| `aria-pressed` | Boolean   | No        | `false` | Whether the button is in an active state       |
-| `is-loading`   | Boolean   | No        | `false` | Whether the button is in a loading state       |
+```ts
+{
+  alignText?: 'left' | 'center' | 'right'
+  alignSelf?: 'start' | 'center' | 'end'
+  thin?: true
 
-In addition, use [Colors] and [Variants]
+  isActive?: boolean
+  isLoading?: boolean
+
+  shadow?: boolean
+  round?: boolean
+  icon?: string
+
+  onClick?: (...args: any[]) => void | Promise<void>
+
+  autofocus? : boolean
+  ariaPressed? : true
+} & (ColorProps | DefaultProps)
+  & VariantProps
+  & RaisedProps
+  & WidthProps
+```
 
 ## Button colors
 
@@ -307,27 +320,31 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 ```vue-html
 <Button icon="bi-three-dots-vertical" />
 <Button round icon="bi-x" />
-<Button primary icon="bi-save" width="standard" />
+<Button primary icon="bi-save" buttonWidth/>
 <Button destructive icon="bi-trash">
   Delete
 </Button>
 ```
 
+<Layout flex>
 <Button icon="bi-three-dots-vertical" />
-<Button round icon="bi-x" />
-<Button primary icon="bi-save" width="standard" />
+<Button round secondary icon="bi-x large" />
+<Button primary icon="bi-save" buttonWidth/>
 <Button destructive icon="bi-trash">
   Delete
 </Button>
+</Layout>
 
 ## Width and alignment
 
 <Layout flex>
 
 ```vue-html
-    <Button width="auto">·</Button>
-    <Button width="standard">·</Button>
-    <Button width="full">·</Button>
+    <Button min-content>·</Button>
+    <Button small>·</Button>
+    <Button buttonWidth>·</Button>
+    <Button medium>·</Button>
+    <Button auto>·</Button>
 
     <hr />
 
@@ -342,10 +359,12 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
     <Button alignText="right">·</Button>
 ```
 
-  <Layout class="preview solid secondary" stack no-gap>
-    <Button width="auto">·</Button>
-    <Button width="standard">·</Button>
-    <Button width="full">·</Button>
+  <Layout class="preview solid primary" stack no-gap>
+    <Button min-content>·</Button>
+    <Button tiny>·</Button>
+    <Button buttonWidth>·</Button>
+    <Button small>·</Button>
+    <Button auto>·</Button>
     <hr />
     <Button alignSelf="start">·</Button>
     <Button alignSelf="center">·</Button>
@@ -354,6 +373,5 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
     <Button alignText="left">·</Button>
     <Button alignText="center">·</Button>
     <Button alignText="right">·</Button>
-    (Text to stretch the column)
   </Layout>
 </Layout>

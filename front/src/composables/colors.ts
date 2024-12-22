@@ -5,55 +5,98 @@ export type DefaultProps =
 export type Default = KeysOfUnion<DefaultProps>
 
 export type ColorProps =
-  | { primary?: true}
+  | { primary?: true }
   | { secondary?: true }
   | { destructive?: true }
 export type Color = KeysOfUnion<ColorProps>
 
 export type PastelProps =
-  | { red?:true }
-  | { blue?:true }
-  | { purple?:true }
+  | { red?: true }
+  | { blue?: true }
+  | { purple?: true }
   | { green?: true }
-  | { yellow?:true }
+  | { yellow?: true }
 export type Pastel = KeysOfUnion<PastelProps>
 
 export type VariantProps =
-  | { solid?:true }
-  | { outline?:true }
-  | { ghost?:true }
+  | { solid?: true }
+  | { outline?: true }
+  | { ghost?: true }
 export type Variant = KeysOfUnion<VariantProps>
 
 export type InteractiveProps =
-| { interactive?: true }
+  | { interactive?: true }
 export type Interactive = KeysOfUnion<DefaultProps>
 
 export type RaisedProps =
-| { raised?: true }
+  | { raised?: true }
 export type Raised = KeysOfUnion<RaisedProps>
 
-export type Props =
-  DefaultProps & ColorProps & PastelProps & VariantProps & InteractiveProps & RaisedProps
+/* Props to Classes */
 
-export type ColorSelector =
-  `${Color | Pastel | Default}${'' | ` ${Variant}${'' | ' interactive'}${'' | ' raised'}`}`
+export type Props =
+  (DefaultProps | ColorProps | PastelProps) & VariantProps & InteractiveProps & RaisedProps
+
+export type Key =
+  KeysOfUnion<Props>
+
+// You can only have one color
+const conflicts: Set<Key>[] = [
+  new Set(['default', 'primary', 'secondary', 'destructive', 'red', 'blue', 'purple', 'green', 'yellow']),
+  new Set(['solid', 'outline', 'ghost'])
+]
+
+const classes = {
+  default: "default",
+  primary: "primary",
+  secondary: "secondary",
+  destructive: "destructive",
+  red: "red",
+  blue: "blue",
+  purple: "purple",
+  green: "green",
+  yellow: "yellow",
+  solid: "solid",
+  outline: "outline",
+  ghost: "ghost",
+  raised: "raised",
+  interactive: "interactive"
+} satisfies Record<Key, string>
 
 /**
- * Apply a color class for setting `color`, `background-color` and `border` styles.
- * You can override it with `style="..."`.
- *
- * @param color Choose a semantic color or the default page background.
- * This will affect the text color.
- * To add an outline or filled background, add a `Variant`: `'solid' | 'outline'`.
- * If the surface should stand out, add `raised`.
- * If the surface reacts to mouse input, add `interactive`.
- * @returns the corresponding `class` object
- *
- * Note: Make sure to implement the necessary classes in `colors.scss`!
+ * @param props A superset of `{ Key? : true }`
+ * @returns the number of actually applied classes (if there are no defaults)
  */
-export const color = (color: ColorSelector) =>
-  ({ class: color })
+export const isNoColors = (props: Partial<Props>) =>
+  color(props).class===''
 
-// Color from Props
-export const propsToColor = (props: Partial<Props>) =>
-  ({ class: Object.entries(props).filter(([key, value])=>value && key).map(([key,_])=>key).join(" ") })
+/**
+ * Add color classes to your component.
+ * Color classes are defined in `colors.scss`. Make sure to implement the correct style there!
+ *
+ * (1) Add a subset of `& (DefaultProps | ColorProps | PastelProps) & VariantProps & InteractiveProps & RaisedProps` to your `Props` type
+ * (2) Call `v-bind="propsToColor(props)"` on your component template
+ * (3) Now your component accepts color props such as `secondary outline raised`.
+ *
+ * @param props Your component's props (or ...rest props if you have destructured them already)
+ * @returns the corresponding `class` object
+ */
+export const color = (props: Partial<Props>, defaults?: Key[]) => ({
+  class:
+    Object.entries(props).reduce(
+      ((acc, [key, value]) =>
+        value && key in classes ?
+          acc.filter(accKey => !conflicts.find(set => set.has(accKey) && set.has(key as Key)))
+            .concat([key as Key])
+          : acc
+      ),
+      defaults || []
+    ).join(' ')
+})
+
+type ColorSelector =
+  `${Color | Pastel | Default}${'' | ` ${Variant}${'' | ' interactive'}${'' | ' raised'}`}`
+
+// Convenience function for applying default colors. Prefer using `color`
+export const setColors = (color: ColorSelector) =>
+  ({ class: color })

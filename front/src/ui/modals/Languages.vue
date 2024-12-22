@@ -29,12 +29,11 @@ const isOpen = computed({
     :title="t('components.common.UserMenu.label.language')"
     v-model="isOpen"
   >
-    <Layout columns :column-width="140">
-      <Button ghost thin
+    <Layout columns :column-width="200">
+      <Button ghost thin small
         v-for="(language, key) in SUPPORTED_LOCALES"
-        width="full"
         align-text="left"
-        :aria-pressed="key===locale"
+        :aria-pressed="key===locale || undefined"
         :key="key"
         @click="setI18nLanguage(key)"
       >

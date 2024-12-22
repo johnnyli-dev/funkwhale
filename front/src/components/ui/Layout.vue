@@ -6,13 +6,13 @@ const props = defineProps<{
   noWrap?:true
 }
   & { [P in "stack" | "grid" | "flex" | "columns"]?: true | string }
-  & { [C in "nav" | "aside" | "header" | "footer" | "main"]?:true }>()
-const columnWidth = props.columnWidth ?? 320
+  & { [C in "nav" | "aside" | "header" | "footer" | "main" | "h1" | "h2" | "h3" | "h4" | "h5"]?:true }>()
+const columnWidth = props.columnWidth ?? 46
 </script>
 
 <template>
   <component
-    :is="props.nav ? 'nav' : props.aside ? 'aside' : props.header ? 'header' : props.footer ? 'footer' : props.main ? 'main' : 'div'"
+    :is="props.nav ? 'nav' : props.aside ? 'aside' : props.header ? 'header' : props.footer ? 'footer' : props.main ? 'main' : props.h1? 'h1' : props.h2? 'h2' : props.h3? 'h3' : props.h4? 'h4' : props.h5? 'h5' : 'div'"
     :class="[
     $style.layout,
     noGap || $style.gap,
@@ -59,7 +59,7 @@ const columnWidth = props.columnWidth ?? 320
   &.grid {
     display: grid;
     grid-template-columns:
-      repeat(auto-fit, minmax(min-content, calc(v-bind(columnWidth) * 1px)));
+      repeat(auto-fit, calc(v-bind(columnWidth) * 1px));
     grid-auto-flow: row dense;
     place-content: center; /* If the grid has a fixed size smaller than its container, center it */
   }

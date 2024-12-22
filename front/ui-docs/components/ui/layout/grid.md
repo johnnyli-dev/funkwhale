@@ -30,14 +30,14 @@ You can either specify the column width (default: 320px) or set the desired num
   :style="`width:${2 * 90 + 32}px`"
 >
   <Alert yellow />
-  <Card small title="brown" />
+  <Card min-content title="brown" />
   <Alert blue />
 </Layout>
 ```
 
 <Layout grid :column-width="90" class="preview" :style="`width:${2 * 90 + 32}px`">
   <Alert yellow />
-  <Card small title="brown" />
+  <Card min-content title="brown" />
   <Alert blue />
 </Layout>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type PastelProps, propsToColor } from '~/composables/colors'
+import { type PastelProps, color } from '~/composables/colors'
 
 type Props = PastelProps
 
@@ -9,7 +9,7 @@ const props = defineProps<Props>()
 <template>
   <div
     class="funkwhale is-colored solid alert"
-    v-bind="propsToColor(props)"
+    v-bind="color(props)"
   >
     <slot />
 

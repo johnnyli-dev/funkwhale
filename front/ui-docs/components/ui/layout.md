@@ -76,10 +76,10 @@ const noGap = ref(true);
 ---
 
   <Layout flex :no-gap="noGap || undefined">
-    <Card title="A" small />
-    <Card title="B" small />
-    <Card title="C" small />
-    <Card title="D" small />
+    <Card title="A" tiny />
+    <Card title="B" tiny />
+    <Card title="C" tiny />
+    <Card title="D" tiny />
   </Layout>
 </div>
 
