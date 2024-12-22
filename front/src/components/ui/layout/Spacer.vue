@@ -1,17 +1,23 @@
 <script setup lang="ts">
 import { ref, watchEffect } from 'vue';
 
-const { grow, shrink, title, size = 16 } = defineProps<{ grow?:true, shrink?:true, title?:string, size?:number }>()
+const { grow, shrink, title, size = 16, ...direction } = defineProps<{
+  grow?:true;
+  shrink?:true;
+  title?:string;
+  size?:number;
+} & { [Direction in 'h' | 'v']? : true }>()
 
-const minSize = 32
+const minSize = 0;
 
 const measure = ref()
 
-watchEffect(() => { measure.value = {
-    size: `${Math.max(size, minSize)}px`,
-    margin: `${(size-Math.max(size, minSize))/2}px`
-  }
+watchEffect(() => measure.value = {
+  size: `${Math.max(size, minSize)}px`,
+  margin: `${(size-Math.max(size, minSize))/2}px`
 })
+
+console.log(size)
 </script>
 
 <template>
@@ -22,8 +28,8 @@ watchEffect(() => { measure.value = {
 
 <style module lang="scss">
 .spacer {
-  width: v-bind('measure.size');
-  height: v-bind('measure.size');
+  width: v-bind('direction.v ? 0 : measure.size');
+  height: v-bind('direction.h ? 0 : measure.size');
   margin: v-bind('measure.margin');
   flex-grow:v-bind('grow ? 1 : 0');
   flex-shrink:v-bind('shrink ? 1 : 0');

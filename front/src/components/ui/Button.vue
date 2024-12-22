@@ -90,9 +90,9 @@ onMounted(() => {
 
     line-height: 1em;
 
-    padding: 0.642857142857em 0.714em 0.714em 0.714em;
+    padding: 9px 10px 11px 10px;
     &.is-icon-only {
-      padding: 0.675em 0.714em 0.678em 0.714em;
+      padding: 10px;
     }
 
     border-radius: var(--fw-border-radius);
@@ -161,6 +161,8 @@ onMounted(() => {
       &.large {
         font-size:2rem;
       }
+      /* Must not increase the height of the button */
+      margin: -0.5rem 0;
     }
 
     i.bi + span:not(:empty) {

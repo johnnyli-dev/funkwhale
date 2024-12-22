@@ -12,8 +12,7 @@ const props = defineProps<PastelProps | ColorProps>()
 
 <template>
   <button
-    type="button"
-    class="funkwhale is-colored pill"
+    class="funkwhale pill outline"
     v-bind="propsToColor({...props, interactive:true})"
     @click.stop="handleClick"
   >

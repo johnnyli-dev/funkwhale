@@ -18,28 +18,28 @@ const noGap = ref(true)
 
 The following containers are responsive. Change your window's size or select a device preset from your browser's dev tools to see how layouts are affected by available space.
 
-<Layout grid="auto / repeat(auto-fit, minmax(min-content, 163px))" style="--gap:8px">
-  <Card auto title="flex" to="./layout/flex" >
+<Layout flex style="--gap:8px">
+  <Card width="163px" title="flex" to="./layout/flex" >
     <Layout flex>
       <Button primary icon="bi-eye" />
       <Button secondary icon="bi-eye" />
       <Button destructive icon="bi-eye" />
     </Layout>
   </Card>
-  <Card auto title="grid" to="./layout/grid" >
+  <Card width="163px" title="grid" to="./layout/grid" >
     <Layout grid column-width="40">
       <Button primary icon="bi-eye" />
       <Button secondary icon="bi-eye" style="grid-row: span 2; height: 100%;"  />
       <Button destructive icon="bi-eye" />
     </Layout>
   </Card>
-  <Card auto title="stack" to="./layout/stack" >
+  <Card width="163px" title="stack" to="./layout/stack" >
     <Layout stack style="--gap:0; margin:-8px;">
       <Button primary icon="bi-eye" />
       <Button secondary icon="bi-eye" />
       <Button destructive icon="bi-eye" />
     </Layout></Card>
-  <Card auto title="columns" to="./layout/columns" >
+  <Card width="163px" title="columns" to="./layout/columns" >
     <Layout columns column-width="40">
       <Button primary icon="bi-eye" />
       <Button secondary icon="bi-eye" />

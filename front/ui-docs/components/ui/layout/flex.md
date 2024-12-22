@@ -30,22 +30,18 @@ By default, all items in a row assume the same (maximum) height.
 </Layout>
 ```
 
-<div class="preview">
-<Layout flex>
+<Layout flex class="preview">
   <Card title="A" style="width:100px; min-width:100px"></Card>
   <Card title="B" :tags="['funk', 'dunk', 'punk']"></Card>
   <Card title="C" style="width:100px; min-width:100px"></Card>
   <Card title="D"></Card>
 </Layout>
-</div>
 
 ## Use additional `flexbox` properties
 
 <Layout flex
 class="preview"
-style="font-size:11px; font-weight:bold; --gap: 4px;"
-
->
+style="font-size:11px; font-weight:bold; --gap: 4px;">
 
 --gap: 4px
 

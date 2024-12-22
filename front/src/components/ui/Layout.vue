@@ -2,7 +2,8 @@
 const props = defineProps<{
   columnWidth?: number,
   noGap?:true,
-  noRule?:true
+  noRule?:true,
+  noWrap?:true
 }
   & { [P in "stack" | "grid" | "flex" | "columns"]?: true | string }
   & { [C in "nav" | "aside" | "header" | "footer" | "main"]?:true }>()
@@ -15,6 +16,7 @@ const columnWidth = props.columnWidth ?? 320
     :class="[
     $style.layout,
     noGap || $style.gap,
+    noWrap || $style.wrap,
     props.grid ? $style[props.grid===true ? 'grid' : 'grid-custom']
       : props.flex ? $style.flex
         : props.columns? $style.columns
@@ -77,7 +79,7 @@ const columnWidth = props.columnWidth ?? 320
   &.flex {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: v-bind('props.noWrap ? "no-wrap" : "wrap"');
   }
 
 }

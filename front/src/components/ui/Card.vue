@@ -16,11 +16,26 @@ const props = defineProps<{
   tags?: string[]
   image?: string | { src: string, style?: "withPadding" }
   icon?: string
-} & ({
-  [Width in 'small' | 'auto']?: true
-} | { width: string }) & Partial<RouterLinkProps> & (PastelProps | ColorProps | DefaultProps) & RaisedProps & VariantProps>()
+} & (
+  { [Width in 'large' | 'medium' | 'small' | 'auto']?: true } | { width?: string }
+) & Partial<RouterLinkProps> & (PastelProps | ColorProps | DefaultProps) & RaisedProps & VariantProps>()
 
 const image = typeof props.image === 'string' ? { src: props.image } : props.image
+
+const width =
+  'width' in props && props.width
+    ? props.width
+    : 'auto' in props && props.auto
+      ? 'auto'
+      : 'large' in props && props.large ?
+        '304px'
+      : 'medium' in props && props.medium ?
+        '208px'
+      : 'small' in props && props.small ?
+        'min-content'
+        : '304px'
+
+console.log("WIDTH", width, props)
 
 const isExternalLink = computed(() => {
   return typeof props.to === 'string' && props.to.startsWith('http')
@@ -28,9 +43,8 @@ const isExternalLink = computed(() => {
 </script>
 
 <template>
-  <Layout stack
+  <Layout stack no-gap
     :class="{ [$style.card]: true, [$style['is-category']]: category }"
-    style="--gap:16px"
     v-bind="propsToColor({...(props.to? { interactive: true, solid: true, default: true } : {}), ...props})"
   >
 
@@ -46,7 +60,7 @@ const isExternalLink = computed(() => {
     </div>
     <img v-else-if="image" :src="image?.src"
       :class="{ [$style.image]: true, [$style['with-padding']]: image?.style === 'withPadding' }" />
-    <Spacer v-else :size="'small' in props ? 4 : 12" />
+    <Spacer v-else :size="'small' in props ? 20 : 28" />
 
     <!-- Icon -->
 
@@ -83,15 +97,14 @@ const isExternalLink = computed(() => {
       <slot name="action" />
     </div>
 
-    <Spacer v-if="!$slots.footer && !$slots.action" :size="'small' in props? 8 : 16" />
+    <Spacer v-if="!$slots.footer && !$slots.action" :size="'small' in props? 24 : 32" />
 
   </Layout>
 </template>
 
 <style module>
 .card {
-  /* Override --width with your preferred value */
-  --fw-card-width: var(--width, v-bind("'small' in props ? 'min-content' : 'auto' in props ? 'auto' : props.width || '320px'"));
+  --fw-card-width: v-bind(width);
   --fw-card-padding: v-bind("props.small ? '16px' : '24px'");
 
   position: relative;
@@ -169,6 +182,9 @@ const isExternalLink = computed(() => {
     font-size: 1.75em;
     padding-bottom: .125em;
   }
+  &:has(>.image:not(.with-padding))>.title {
+    margin-top:16px;
+  }
 
   >.alert {
     padding-left: var(--fw-card-padding);
@@ -178,6 +194,7 @@ const isExternalLink = computed(() => {
   >.tags {
     /* Tags have an inherent padding which we offset here: */
     padding: 0 calc(var(--fw-card-padding) - 12px);
+    margin-top: 8px;
   }
 
   >.content {
@@ -185,6 +202,7 @@ const isExternalLink = computed(() => {
     /* Consider making all line height, vertical paddings, margins and borders,
     a multiple of a global vertical rhythm so that side-by-side lines coincide */
     line-height: 24px;
+    margin-top: 16px;
   }
 
   >.footer {
@@ -203,6 +221,7 @@ const isExternalLink = computed(() => {
     background: color-mix(in oklab, var(--fw-bg-color) 80%, var(--fw-gray-500));
     border-bottom-left-radius: var(--fw-border-radius);
     border-bottom-right-radius: var(--fw-border-radius);
+    margin-top:16px;
 
     >*:not(.with-padding) {
       margin: 0;

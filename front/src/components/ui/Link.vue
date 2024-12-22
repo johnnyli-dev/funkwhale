@@ -108,9 +108,9 @@ const isSimple = propsToColor(colorProps).class === ''
     border-radius: var(--fw-border-radius);
     margin: 0 0.5ch;
 
-    padding: 0.642857142857em 0.714em 0.714em 0.714em;
+    padding: 9px 10px 11px 10px;
     &.is-icon-only {
-      padding: 0.675em 0.714em 0.678em 0.714em;
+      padding: 10px;
     }
     &.no-spacing{
       padding: 0;
