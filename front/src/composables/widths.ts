@@ -17,7 +17,7 @@ const styles : Record<Key, string> = {
   small: "width: 202px; grid-column: span 3;",
   medium: "width: 280px; grid-column: span 4;",
   auto: "width: auto;",
-  full: "width: auto; grid-column: 1 / -1; align-self: auto;",
+  full: "width: auto; grid-column: 1 / -1; align-self: auto; flex-grow:1;",
 };
 
 // All keys are exclusive

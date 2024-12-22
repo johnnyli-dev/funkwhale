@@ -79,7 +79,7 @@ const columnWidth = props.columnWidth ?? 46
   &.flex {
     display: flex;
     flex-direction: row;
-    flex-wrap: v-bind('props.noWrap ? "no-wrap" : "wrap"');
+    flex-wrap: v-bind('props.noWrap ? "nowrap" : "wrap"');
   }
 
 }

@@ -35,7 +35,7 @@ const { Theme } = DefaultTheme
   padding: 16px 0;
   flex-grow: 1;
   border-radius: 8px;
-  justify-content: center;
+  justify-content: start;
   --vp-code-block-bg: transparent;
 
   &:not(.transparent){

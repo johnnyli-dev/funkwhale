@@ -223,7 +223,6 @@ const attributes = computed(() => ({
 
     >*:not(.with-padding) {
       margin: 0;
-      flex-grow: 1;
       border-top-left-radius: 0;
       border-top-right-radius: 0;
       border: 8px solid transparent;
