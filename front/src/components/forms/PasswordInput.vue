@@ -5,6 +5,7 @@ import { useClipboard, useVModel } from '@vueuse/core'
 import { useStore } from '~/store'
 
 import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
 
 interface Events {
   (e: 'update:modelValue', value: string): void
@@ -47,28 +48,41 @@ const copyPassword = () => {
 </script>
 
 <template>
-  <div class="ui fluid action input">
-    <input
+  <div>
+    <Input
       :id="fieldId"
       v-model="value"
       required
       name="password"
       :type="passwordInputType"
     >
-    <Button
-      type="button"
-      :title="labels.title"
-      icon="bi-eye"
-      @click.prevent="showPassword = !showPassword"
-    >
-    </Button>
-    <Button
-      v-if="copyButton && canCopy"
-      type="button"
-      icon="bi-copy"
-      :title="labels.copy"
-      @click.prevent="copyPassword"
-    >
-    </Button>
+    <template #input-right>
+      <Button
+        :title="labels.title"
+        icon="bi-eye"
+        @click.prevent="showPassword = !showPassword"
+      >
+      </Button>
+      <Button
+        v-if="copyButton && canCopy"
+        icon="bi-copy"
+        :title="labels.copy"
+        @click.prevent="copyPassword"
+      >
+      </Button>
+      </template>
+    </Input>
   </div>
 </template>
+
+<style>
+input#password-field {
+  outline: none;
+}
+
+label#password-field .input-right .button,
+label#password-field .input-right .button:hover {
+  background-color: transparent !important;
+  border: none !important;
+}
+</style>
