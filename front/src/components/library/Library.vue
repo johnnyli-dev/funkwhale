@@ -1,5 +1,5 @@
 <template>
-  <div class="main pusher page-library">
+  <div class="main page-library">
     <router-view />
   </div>
 </template>

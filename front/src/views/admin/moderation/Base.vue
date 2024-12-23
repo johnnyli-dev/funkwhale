@@ -28,7 +28,7 @@ fetchNodeInfo()
 <template>
   <div
     v-title="labels.moderation"
-    class="main pusher"
+    class="main"
   >
     <nav
       class="ui secondary pointing menu"

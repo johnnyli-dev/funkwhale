@@ -115,7 +115,7 @@ whenever(() => props.clientId, fetchApplication, { immediate: true })
 <template>
   <main
     v-title="labels.title"
-    class="main pusher"
+    class="main"
   >
     <section class="ui vertical stripe segment">
       <div class="ui small text container">

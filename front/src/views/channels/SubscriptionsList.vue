@@ -59,7 +59,7 @@ const showSubscribeModal = ref(false)
 <template>
   <main
     v-title="labels.title"
-    class="main pusher"
+    class="main"
   >
     <section class="ui head vertical stripe segment container">
       <h1 class="ui with-actions header">

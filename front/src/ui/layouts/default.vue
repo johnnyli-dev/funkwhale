@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <main class="main pusher">
+  <main class="main">
     <RouterView />
   </main>
 </template>

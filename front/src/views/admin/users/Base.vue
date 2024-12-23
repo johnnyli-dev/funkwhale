@@ -13,7 +13,7 @@ const labels = computed(() => ({
 <template>
   <div
     v-title="labels.manageUsers"
-    class="main pusher"
+    class="main"
   >
     <nav
       class="ui secondary pointing menu"

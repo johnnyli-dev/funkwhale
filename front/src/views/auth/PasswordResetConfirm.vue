@@ -52,7 +52,7 @@ const submit = async () => {
 <template>
   <main
     v-title="labels.changePassword"
-    class="main pusher"
+    class="main"
   >
     <section class="ui vertical stripe segment">
       <div class="ui small text container">

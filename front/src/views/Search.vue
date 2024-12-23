@@ -223,7 +223,7 @@ const radioConfig = computed(() => {
 <template>
   <main
     v-title="labels.title"
-    class="main pusher"
+    class="main"
   >
     <section class="ui vertical stripe segment">
     /front/src/components/audio/Search.vue

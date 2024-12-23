@@ -184,7 +184,7 @@ await nextTick()
 <template>
   <main
     v-title="labels.settings"
-    class="main pusher"
+    class="main"
   >
     <div class="ui vertical stripe segment">
       <div class="ui text container">

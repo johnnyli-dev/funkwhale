@@ -15,7 +15,7 @@ const labels = computed(() => ({
 <template>
   <main
     v-title="labels.title"
-    class="main pusher"
+    class="main"
   >
     <nav
       class="ui secondary pointing menu"

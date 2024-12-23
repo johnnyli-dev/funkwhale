@@ -20,7 +20,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <main class="main pusher">
+  <main class="main">
     <section class="ui vertical stripe segment">
       <div class="ui small text container">
         <div class="ui hidden divider" />

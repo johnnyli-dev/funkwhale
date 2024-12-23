@@ -60,7 +60,7 @@ store.state.auth.applicationSecret = undefined
 <template>
   <main
     v-title="labels.title"
-    class="main pusher"
+    class="main"
   >
     <div class="ui vertical stripe segment">
       <section class="ui text container">

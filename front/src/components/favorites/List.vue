@@ -107,7 +107,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
 <template>
   <main
     v-title="labels.title"
-    class="main pusher"
+    class="main"
   >
     <section class="ui vertical center aligned stripe segment">
       <div :class="['ui', { 'active': isLoading }, 'inverted', 'dimmer']">
