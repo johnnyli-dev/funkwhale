@@ -162,14 +162,3 @@ const submit = async () => {
     </Button>
   </form>
 </template>
-
-<style>
-  label {
-    display: block;
-    margin: 0 0 .28571429rem 0;
-    color: var(--form-label-color);
-    font-size: .92857143em;
-    font-weight: 700;
-    text-transform: none;
-  }
-</style>
