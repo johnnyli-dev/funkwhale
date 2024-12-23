@@ -1,4 +1,14 @@
 .funkwhale {
+
+form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--form-label-color);
+  font-size: .92857143em;
+  font-weight: 700;
+  text-transform: none;
+}
+
   &.input {
     background-color: var(--fw-bg-color);
     box-shadow: inset 0 0 0 4px var(--fw-border-color);
