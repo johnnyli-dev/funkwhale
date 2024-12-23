@@ -72,7 +72,7 @@ const headerStyle = computed(() => {
 <template>
   <main
     v-title="labels.title"
-    class="main pusher page-about"
+    class="main page-about"
   >
     <div
       class="ui"

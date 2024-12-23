@@ -12,7 +12,7 @@ const labels = computed(() => ({
 
 <template>
   <main
-    class="main pusher"
+    class="main"
     :v-title="labels.title"
   >
     <section class="ui vertical stripe segment">

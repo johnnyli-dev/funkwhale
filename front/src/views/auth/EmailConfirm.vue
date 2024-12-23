@@ -44,7 +44,7 @@ onMounted(() => {
 <template>
   <main
     v-title="labels.confirm"
-    class="main pusher"
+    class="main"
   >
     <section class="ui vertical stripe segment">
       <div class="ui small text container">

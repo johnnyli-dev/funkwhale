@@ -130,7 +130,7 @@ const updateSubscriptionCount = (delta: number) => {
 <template>
   <main
     v-title="labels.title"
-    class="main pusher"
+    class="main"
   >
     <div
       v-if="isLoading"

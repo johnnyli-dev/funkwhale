@@ -92,7 +92,7 @@ const markAllAsRead = async () => {
 <template>
   <main
     v-title="labels.title"
-    class="main pusher page-notifications"
+    class="main page-notifications"
   >
     <section class="ui vertical aligned stripe segment">
       <div class="ui container">

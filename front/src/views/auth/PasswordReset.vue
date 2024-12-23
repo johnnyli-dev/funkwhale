@@ -46,7 +46,7 @@ onMounted(() => emailInput.value.focus())
 <template>
   <main
     v-title="labels.reset"
-    class="main pusher"
+    class="main"
   >
     <section class="ui vertical stripe segment">
       <div class="ui small text container">

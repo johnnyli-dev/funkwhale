@@ -64,7 +64,7 @@ whenever(() => store.state.auth.authenticated, () => {
 <template>
   <main
     v-title="labels.title"
-    class="main pusher page-home"
+    class="main page-home"
   >
     <section
       :class="['ui', 'head', {'with-background': banner}, 'vertical', 'center', 'aligned', 'stripe', 'segment']"

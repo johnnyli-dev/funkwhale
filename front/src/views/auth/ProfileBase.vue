@@ -71,7 +71,7 @@ watch(props, fetchData, { immediate: true })
 <template>
   <main
     v-title="labels.usernameProfile"
-    class="main pusher page-profile"
+    class="main page-profile"
   >
     <div
       v-if="isLoading"
