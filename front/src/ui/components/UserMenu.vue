@@ -140,10 +140,10 @@ const labels = computed(() => ({
         <i class="bi bi-box-arrow-right" />
         {{ labels.logout }}
       </PopoverItem>
-      <PopoverItem v-if="!store.state.auth.authenticated"
+      <PopoverItem v-if="!store.state.auth.authenticated && route.path != '/login'"
         :to="{ name: 'login' }"
       >
-        <i class="bi-box-arrow-in-right" />
+        <i class="bi bi-box-arrow-in-right" />
         {{ labels.login }}
       </PopoverItem>
       <PopoverItem v-if="!store.state.auth.authenticated && store.state.instance.settings.users.registration_enabled.value"
