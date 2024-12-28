@@ -51,7 +51,7 @@ SWAGGER_BUILD_DIR = swagger
 
 swagger:
 	mkdir "$(BUILD_DIR)/$(SWAGGER_BUILD_DIR)"
-	curl -sSL "$(BUILD_DIR)/$(SWAGGER_RELEASE_URL)" | \
+	curl -sSL "$(SWAGGER_RELEASE_URL)" | \
 		tar --extract \
 			--gzip \
 			--directory="$(BUILD_DIR)/$(SWAGGER_BUILD_DIR)" \
@@ -62,7 +62,7 @@ swagger:
 		"s#https://petstore.swagger.io/v2/swagger.json#schema.yml#g" \
 		"$(BUILD_DIR)/$(SWAGGER_BUILD_DIR)/swagger-initializer.js"
 
-	cp schema.yml "$(SWAGGER_BUILD_DIR)/schema.yml"
+	cp schema.yml "$(BUILD_DIR)/$(SWAGGER_BUILD_DIR)/schema.yml"
 
 # Releases
 $(BUILD_DIR)/releases.json: $(BUILD_DIR)
