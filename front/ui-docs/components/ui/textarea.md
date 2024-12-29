@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Textarea from '~/components/ui/Textarea.vue'
+
 import { ref } from 'vue'
 
 const text1 = ref('# Funk\nwhale')
@@ -27,12 +28,12 @@ Create a textarea and attach its input to a value using a `v-model` directive.
 
 ```vue-html{2}
 <Textarea
-  v-model="text"
+  v-model="text" label="My Area"
 />
 ```
 
 <ClientOnly>
-  <Textarea v-model="text1" />
+  <Textarea v-model="text1" label="My Area"/>
 </ClientOnly>
 
 ## Textarea max length
@@ -64,3 +65,27 @@ Add a placeholder to a textarea to guide users on what they should enter by pass
 <ClientOnly>
   <Textarea v-model="text3" placeholder="Describe this track here…" />
 </ClientOnly>
+
+## Label slot
+
+```vue-html{2-4}
+<Textarea>
+  <template #label>
+    About my music
+  </template>
+</Textarea>
+```
+
+<Textarea>
+  <template #label>
+    About my music <span style="color:red; float:right;">*required</span>
+  </template>
+</Textarea>
+
+If you just have a string, we have a convenience prop, so instead you can write:
+
+```vue-html
+<Textarea label="About my music" />
+```
+
+<Textarea label="About my music" />
