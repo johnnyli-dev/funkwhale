@@ -10,10 +10,10 @@ import LogoText from '~/components/LogoText.vue'
 import type { NodeInfo } from '~/store/instance'
 import useMarkdown from '~/composables/useMarkdown'
 
-import Link from './ui/Link.vue'
-import Card from './ui/Card.vue'
-import Button from './ui/Button.vue'
-import Layout from './ui/Layout.vue'
+import Link from '~/components/ui/Link.vue'
+import Card from '~/components/ui/Card.vue'
+import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
 
 const store = useStore()
 const nodeinfo = computed(() => store.state.instance.nodeinfo)
@@ -117,7 +117,7 @@ const federationEnabled = computed(() => {
           </p>
           <signup-form
             button-classes="success"
-            :show-login="false"
+            :show-login="true"
           />
         </template>
 
