@@ -5,6 +5,7 @@ import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
 import TagsList from '~/components/tags/List.vue'
+import Card from '~/components/ui/Card.vue'
 
 import type { Artist } from '~/types'
 
@@ -43,7 +44,7 @@ const imageUrl = computed(() => cover.value?.urls.original
 <template>
   <span style="position:absolute; font-size:.7em">/front/src/components/artist/Card.vue</span>
 
-  <fw-card
+  <Card
     :title="artist.name"
     :image="imageUrl"
     :tags="artist.tags"
@@ -75,7 +76,7 @@ const imageUrl = computed(() => cover.value?.urls.original
       Go to artist
     </router-link>
 
-  </fw-card>
+  </Card>
 </template>
 
 <style scoped>
