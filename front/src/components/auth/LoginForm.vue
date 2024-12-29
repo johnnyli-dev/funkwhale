@@ -7,7 +7,6 @@ import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
-import PasswordInput from '~/components/forms/PasswordInput.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Input from '~/components/ui/Input.vue'
 import Button from '~/components/ui/Button.vue'
@@ -140,7 +139,7 @@ const submit = async () => {
             {{ t('components.auth.LoginForm.link.resetPassword') }}
           </router-link>
         </label>
-        <password-input
+        <Input password
           v-model="credentials.password"
           field-id="password-field"
           required

@@ -9,7 +9,6 @@ import { useStore } from '~/store'
 import axios from 'axios'
 
 import LoginForm from '~/components/auth/LoginForm.vue'
-import PasswordInput from '~/components/forms/PasswordInput.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Input from '~/components/ui/Input.vue'
 import Textarea from '~/components/ui/Textarea.vue'
@@ -148,9 +147,9 @@ fetchInstanceSettings()
       </ul>
     </Alert>
     <div class="required field">
-      <label for="username-field">{{ t('components.auth.SignupForm.label.username') }}</label>
       <Input
         id="username-field"
+        label = "t('components.auth.SignupForm.label.username')"
         ref="username"
         v-model="payload.username"
         name="username"
@@ -161,8 +160,8 @@ fetchInstanceSettings()
       />
     </div>
     <div class="required field">
-      <label for="email-field">{{ t('components.auth.SignupForm.label.email') }}</label>
       <Input
+        label="t('components.auth.SignupForm.label.email')"
         id="email-field"
         ref="email"
         v-model="payload.email"
@@ -173,8 +172,8 @@ fetchInstanceSettings()
       />
     </div>
     <div class="required field">
-      <label for="password-field">{{ t('components.auth.SignupForm.label.password') }}</label>
-      <password-input
+      <Input password
+        label="t('components.auth.SignupForm.label.password')"
         v-model="payload.password1"
         field-id="password-field"
       />
@@ -183,8 +182,8 @@ fetchInstanceSettings()
       v-if="!store.state.instance.settings.users.registration_enabled.value"
       class="required field"
     >
-      <label for="invitation-code">{{ t('components.auth.SignupForm.label.invitation') }}</label>
       <Input
+        label="t('components.auth.SignupForm.label.invitation')"
         id="invitation-code"
         v-model="payload.invitation"
         required
@@ -199,8 +198,8 @@ fetchInstanceSettings()
         :key="idx"
         :class="[{required: field.required}, 'field']"
       >
-        <label :for="`custom-field-${idx}`">{{ field.label }}</label>
         <Textarea
+          label="field.label"
           v-if="field.input_type === 'long_text'"
           :id="`custom-field-${idx}`"
           v-model="payload.request_fields[field.label]"
@@ -210,6 +209,7 @@ fetchInstanceSettings()
         <Input
           v-else
           :id="`custom-field-${idx}`"
+          label="field.label"
           v-model="payload.request_fields[field.label]"
           type="text"
           :required="field.required"
