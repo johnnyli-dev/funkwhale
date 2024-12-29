@@ -81,7 +81,7 @@ onMounted(() => emailInput.value.focus())
       </p>
       <div class="field">
         <Input
-          label="t('views.auth.PasswordReset.label.email')"
+          :label="t('views.auth.PasswordReset.label.email')"
           id="account-email"
           ref="emailInput"
           v-model="email"
