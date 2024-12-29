@@ -100,13 +100,20 @@ onMounted(() => {
 
     line-height: 1em;
 
+    // Padding
+
     padding: 9px var(--padding) 11px var(--padding);
     &.is-icon-only {
       padding: 10px;
     }
 
+    // Margin
+
+    &+.button {
+      margin-left: 8px;
+    }
+
     border-radius: var(--fw-border-radius);
-    margin: 0 0.5ch;
 
     transform: translateX(var(--fw-translate-x)) translateY(var(--fw-translate-y)) scale(var(--fw-scale));
     transition: all .2s ease;
