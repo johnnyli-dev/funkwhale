@@ -1,13 +1,7 @@
-.funkwhale {
+.funkwhale.input {
 
-form label {
-  display: flex;
-  margin-bottom: 8px;
-  color: var(--form-label-color);
-  font-size: .92857143em;
-  font-weight: 700;
-  text-transform: none;
-}
+  position: relative;
+  flex-grow: 1;
 
   > input {
     background-color: var(--fw-bg-color);
@@ -60,37 +54,73 @@ form label {
         --fw-bg-color: var(--fw-gray-800);
       }
     }
-
-    &.has-icon {
-      input {
-        padding-left: 36px;
-      }
-    }
   }
 
-  .prefix,
-  .input-right {
-    display: flex;
+  &.has-icon > input {
+    padding-left: 36px;
+  }
+
+  > .label {
+    padding-bottom: 4px;
+    font-size:14px;
+    font-weight:600;
+  }
+
+  > .prefix,
+  > .input-right {
     align-items: center;
     font-size: 14px;
-    writing-mode: horizontal-tb;
     color: var(--fw-placeholder-color);
+  }
 
-    & .button,
-    & .button:hover {
-      background-color: transparent !important;
-      border: none !important;
+  > .prefix {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    height: 40px;
+    min-width: 44px;
+    display: flex;
+
+    > i {
+      font-size:18px;
+      margin: auto;
     }
   }
 
-  .prefix {
-    width: 32px;
-    justify-content: center;
+  &:has(>.prefix)>input {
+    padding-left: 40px;
+  }
+
+  > .input-right {
     position: absolute;
-    top: 0;
-    left: 4px;
-    bottom: 0;
-    width: 32px;
-    justify-content: center;
+    right: 0px;
+    bottom: 0px;
+
+    height: 40px;
+    min-width: 44px;
+    display: flex;
+  }
+
+  > .search {
+    > i {
+      font-size:18px;
+    }
+    &.button {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  > .show-password {
+    justify-content:center;
+  }
+
+  &:has(>.show-password)>input {
+    padding-right: 40px;
+  }
+
+  &:has(>.search)>input {
+    padding-right: 140px;
   }
 }
