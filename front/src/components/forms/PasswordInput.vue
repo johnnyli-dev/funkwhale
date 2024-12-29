@@ -56,33 +56,21 @@ const copyPassword = () => {
       name="password"
       :type="passwordInputType"
     >
-    <template #input-right>
-      <Button
-        :title="labels.title"
-        icon="bi-eye"
-        @click.prevent="showPassword = !showPassword"
-      >
-      </Button>
-      <Button
-        v-if="copyButton && canCopy"
-        icon="bi-copy"
-        :title="labels.copy"
-        @click.prevent="copyPassword"
-      >
-      </Button>
+      <template #input-right>
+        <Button
+          :title="labels.title"
+          icon="bi-eye"
+          @click.prevent="showPassword = !showPassword"
+        >
+        </Button>
+        <Button
+          v-if="copyButton && canCopy"
+          icon="bi-copy"
+          :title="labels.copy"
+          @click.prevent="copyPassword"
+        >
+        </Button>
       </template>
     </Input>
   </div>
 </template>
-
-<style>
-input#password-field {
-  outline: none;
-}
-
-label#password-field .input-right .button,
-label#password-field .input-right .button:hover {
-  background-color: transparent !important;
-  border: none !important;
-}
-</style>
