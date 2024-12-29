@@ -149,7 +149,7 @@ fetchInstanceSettings()
     <div class="required field">
       <Input
         id="username-field"
-        label = "t('components.auth.SignupForm.label.username')"
+        :label = "t('components.auth.SignupForm.label.username')"
         ref="username"
         v-model="payload.username"
         name="username"
@@ -161,7 +161,7 @@ fetchInstanceSettings()
     </div>
     <div class="required field">
       <Input
-        label="t('components.auth.SignupForm.label.email')"
+        :label="t('components.auth.SignupForm.label.email')"
         id="email-field"
         ref="email"
         v-model="payload.email"
@@ -173,7 +173,7 @@ fetchInstanceSettings()
     </div>
     <div class="required field">
       <Input password
-        label="t('components.auth.SignupForm.label.password')"
+        :label="t('components.auth.SignupForm.label.password')"
         v-model="payload.password1"
         field-id="password-field"
       />
@@ -183,7 +183,7 @@ fetchInstanceSettings()
       class="required field"
     >
       <Input
-        label="t('components.auth.SignupForm.label.invitation')"
+        :label="t('components.auth.SignupForm.label.invitation')"
         id="invitation-code"
         v-model="payload.invitation"
         required
@@ -198,8 +198,9 @@ fetchInstanceSettings()
         :key="idx"
         :class="[{required: field.required}, 'field']"
       >
+        <!-- TODO: Add `label` prop to `Textarea` component -->
         <Textarea
-          label="field.label"
+          :label="field.label"
           v-if="field.input_type === 'long_text'"
           :id="`custom-field-${idx}`"
           v-model="payload.request_fields[field.label]"
@@ -209,7 +210,7 @@ fetchInstanceSettings()
         <Input
           v-else
           :id="`custom-field-${idx}`"
-          label="field.label"
+          :label="field.label"
           v-model="payload.request_fields[field.label]"
           type="text"
           :required="field.required"
