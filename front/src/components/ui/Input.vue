@@ -94,6 +94,7 @@ const model = defineModel<string|number>()
     <!-- Search -->
     <Button
       solid primary
+      type="submit"
       v-if="restProps.search"
       class="input-right search"
     >
