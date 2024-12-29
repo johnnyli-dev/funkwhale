@@ -6,7 +6,6 @@ import { computed, ref } from 'vue'
 
 import axios from 'axios'
 
-import PasswordInput from '~/components/forms/PasswordInput.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
 
@@ -81,10 +80,9 @@ const submit = async () => {
       </Alert>
       <template v-if="token && uid">
         <div class="field">
-          <label for="password-field">{{ t('views.auth.PasswordResetConfirm.label.newPassword') }}</label>
-          <password-input
+          <Input password
+            label = "t('views.auth.PasswordResetConfirm.label.newPassword')"
             v-model="newPassword"
-            field-id="password-field"
           />
         </div>
         <router-link :to="{path: '/login'}">

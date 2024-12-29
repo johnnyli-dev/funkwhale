@@ -80,8 +80,8 @@ onMounted(() => emailInput.value.focus())
         {{ t('views.auth.PasswordReset.help.form') }}
       </p>
       <div class="field">
-        <label for="account-email">{{ t('views.auth.PasswordReset.label.email') }}</label>
         <Input
+          label="t('views.auth.PasswordReset.label.email')"
           id="account-email"
           ref="emailInput"
           v-model="email"
