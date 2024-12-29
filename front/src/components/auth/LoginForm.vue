@@ -108,15 +108,6 @@ const submit = async () => {
     <Spacer v-if="errors.length > 0" />
     <template v-if="domain === store.getters['instance/domain']">
       <div style="margin-bottom: 16px">
-        <label for="username-field">
-          {{ t('components.auth.LoginForm.label.username') }}
-          <template v-if="showSignup">
-            <span class="middle pipe symbol" />
-            <router-link :to="{ path: '/signup' }">
-              {{ t('components.auth.LoginForm.link.createAccount') }}
-            </router-link>
-          </template>
-        </label>
         <Input
           id="username-field"
           ref="username"
@@ -126,24 +117,35 @@ const submit = async () => {
           type="text"
           autofocus
           :placeholder="labels.usernamePlaceholder"
-        />
+        >
+          <template #label>
+            {{ t('components.auth.LoginForm.label.username') }}
+            <template v-if="showSignup">
+              <span class="middle pipe symbol" />
+              <router-link :to="{ path: '/signup' }">
+                {{ t('components.auth.LoginForm.link.createAccount') }}
+              </router-link>
+            </template>
+          </template>
+        </Input>
       </div>
       <div style="margin-bottom: 16px">
-        <label for="password-field">
-          {{ t('components.auth.LoginForm.label.password') }}
-          <span class="middle pipe symbol" />
-          <router-link
-            tabindex="1"
-            :to="{ name: 'auth.password-reset', query: { email: credentials.username } }"
-          >
-            {{ t('components.auth.LoginForm.link.resetPassword') }}
-          </router-link>
-        </label>
         <Input password
           v-model="credentials.password"
           field-id="password-field"
           required
-        />
+        >
+          <template #label>
+            {{ t('components.auth.LoginForm.label.password') }}
+            <span class="middle pipe symbol" />
+            <router-link
+              tabindex="1"
+              :to="{ name: 'auth.password-reset', query: { email: credentials.username } }"
+            >
+              {{ t('components.auth.LoginForm.link.resetPassword') }}
+            </router-link>
+          </template>
+        </Input>
       </div>
     </template>
     <template v-else>
