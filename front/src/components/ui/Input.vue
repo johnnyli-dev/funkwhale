@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useAttrs } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n';
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 
@@ -14,12 +14,16 @@ const { icon, placeholder, ...restProps } = defineProps<{
   numeric?:true,
 }>()
 
-const isNumeric = restProps.numeric
+// TODO(A11y): Add `inputmode="numeric" pattern="[0-9]*"` to input if model type is number:
+// https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/
+// const isNumeric = restProps.numeric
 
 const showPassword = ref(false)
 onKeyboardShortcut('escape', () => showPassword.value = false)
 
 // TODO: Accept fallback $attrs:  `const fallthroughAttrs = useAttrs()`
+
+// TODO: Implement `copy password` button?
 
 const attributes = computed(() => ({
   ...(restProps.password && !showPassword.value? {type:'password'} : {}),
@@ -30,12 +34,6 @@ const attributes = computed(() => ({
 const { t } = useI18n()
 
 const model = defineModel<string|number>()
-
-const input = ref()
-
-
-// TODO(A11y): Add `inputmode="numeric" pattern="[0-9]*"` to input if model type is number:
-// https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/
 </script>
 
 <template>
@@ -48,7 +46,7 @@ const input = ref()
     </span>
 
     <input
-    v-bind="attributes"
+    v-bind="{...$attrs, ...attributes}"
     v-model="model"
     ref="input"
     :placeholder="placeholder"
@@ -82,7 +80,7 @@ const input = ref()
       role="switch"
       type="button"
       @click="showPassword = !showPassword"
-      @blur="showPassword = false"
+      @blur="(e) => { console.log(e.relatedTarget); if (e.relatedTarget && 'value' in e.relatedTarget && e.relatedTarget.value === model) showPassword = showPassword; else showPassword = false; }"
       class="input-right show-password" title="toggle visibility"
     >
       <i class="bi bi-eye" />
