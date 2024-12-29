@@ -35,6 +35,30 @@ Add a [Bootstrap icon](https://icons.getbootstrap.com/) to an input to make its 
 
 <Input icon="bi-search" placeholder="Search" />
 
+## Label slot
+
+```vue-html{2-4}
+<Input>
+  <template #label>
+    User name
+  </template>
+</Input>
+```
+
+<Input>
+  <template #label>
+    User name
+  </template>
+</Input>
+
+If you just have a string, we have a convenience prop, so instead you can write:
+
+```vue-html
+<Input label="User name" />
+```
+
+<Input label="User name" />
+
 ## Input-right slot
 
 You can add a template on the right-hand side of the input to guide the user's input.

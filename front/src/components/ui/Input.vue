@@ -8,10 +8,11 @@ import Layout from "~/components/ui/Layout.vue"
 
 const { icon, placeholder, ...restProps } = defineProps<{
   icon?: string,
-  placeholder?:string,
-  password?:true,
-  search?:true,
-  numeric?:true,
+  placeholder?: string,
+  password?: true,
+  search?: true,
+  numeric?: true,
+  label?: string,
 }>()
 
 // TODO(A11y): Add `inputmode="numeric" pattern="[0-9]*"` to input if model type is number:
@@ -43,6 +44,10 @@ const model = defineModel<string|number>()
     >
     <span v-if="$slots['label']" class="label">
       <slot name="label" />
+    </span>
+
+    <span v-if="restProps.label" class="label">
+      {{ restProps.label }}
     </span>
 
     <input
