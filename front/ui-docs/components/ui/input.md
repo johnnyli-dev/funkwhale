@@ -1,5 +1,8 @@
 <script setup>
 import Input from "~/components/ui/Input.vue"
+import Button from "~/components/ui/Button.vue"
+import Layout from "~/components/ui/Layout.vue"
+import Spacer from "~/components/ui/layout/Spacer.vue"
 </script>
 
 # Input
@@ -49,3 +52,34 @@ You can add a template on the right-hand side of the input to guide the user's i
     suffix
   </template>
 </Input>
+
+## Presets
+
+### Search
+
+<Input search />
+
+### Password
+
+<Layout flex no-gap style="align-items:flex-end">
+  <Spacer v
+    :size="80"
+    style="outline:1px solid red; align-self: baseline;"
+  />
+  <Input>
+    <template #label>
+      User name
+    </template>
+  </Input>
+</Layout>
+<Layout flex no-gap style="align-items:flex-end">
+  <Spacer v
+    :size="80"
+    style="outline:1px solid red; align-self: baseline;"
+  />
+  <Input password>
+    <template #label>
+      Password
+    </template>
+  </Input>
+</Layout>
