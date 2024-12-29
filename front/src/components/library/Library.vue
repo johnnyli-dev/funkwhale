@@ -1,5 +1,12 @@
 <template>
   <div class="main page-library">
-    <router-view />
+    <RouterView />
   </div>
 </template>
+
+<style scoped lang="scss">
+main {
+  padding: 56px 48px;
+}
+
+</style>
