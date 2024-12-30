@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Link from '~/components/ui/Link.vue'
 import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
 </script>
 
 # Link
@@ -76,3 +77,44 @@ Instead of a route, you can set the prop `to` to any web address starting with `
 <Link primary solid round to="/">
   Home
 </Link>
+
+## Width and alignment
+
+<Layout flex>
+
+```vue-html
+    <Link solid primary min-content to="/">min-content</Link>
+    <Link solid primary tiny to="/">tiny</Link>
+    <Link solid primary buttonWidth to="/">buttonWidth</Link>
+    <Link solid primary small to="/">small</Link>
+    <Link solid primary medium to="/">medium</Link>
+    <Link solid primary full to="/">full</Link>
+    <Link solid primary auto to="/">auto</Link>
+    <hr />
+    <Link solid primary alignSelf="start" to="/">🐌</Link>
+    <Link solid primary alignSelf="center" to="/">🐌</Link>
+    <Link solid primary alignSelf="end" to="/">🐌</Link>
+    <hr />
+    <Link solid primary alignText="left" to="/">🐌</Link>
+    <Link solid primary alignText="center" to="/">🐌</Link>
+    <Link solid primary alignText="right" to="/">🐌</Link>
+```
+
+  <Layout class="preview" stack style="--gap:4px;">
+    <Link solid primary min-content to="/">min-content</Link>
+    <Link solid primary tiny to="/">tiny</Link>
+    <Link solid primary buttonWidth to="/">buttonWidth</Link>
+    <Link solid primary small to="/">small</Link>
+    <Link solid primary medium to="/">medium</Link>
+    <Link solid primary full to="/">full</Link>
+    <Link solid primary auto to="/">auto</Link>
+    <hr />
+    <Link solid primary alignSelf="start" to="/">🐌</Link>
+    <Link solid primary alignSelf="center" to="/">🐌</Link>
+    <Link solid primary alignSelf="end" to="/">🐌</Link>
+    <hr />
+    <Link solid primary alignText="left" to="/">🐌</Link>
+    <Link solid primary alignText="center" to="/">🐌</Link>
+    <Link solid primary alignText="right" to="/">🐌</Link>
+  </Layout>
+</Layout>

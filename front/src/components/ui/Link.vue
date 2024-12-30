@@ -35,7 +35,7 @@ const attributes = computed(() => ({
 </script>
 
 <template>
-  <a v-if="isExternalLink"
+  <component :is="isExternalLink ? 'a' : 'RouterLink'"
     v-bind="attributes"
     :class="[
       $style.link,
@@ -47,33 +47,15 @@ const attributes = computed(() => ({
       isSimple && $style['force-underline'],
       isSimple && $style['no-spacing'],
     ]"
-    :href="to.toString()"
-    target="_blank"
+    :href="isExternalLink ? to.toString() : undefined"
+    :to="isExternalLink ? undefined : to"
+    :target="isExternalLink ? '_blank' : undefined"
   >
     <i v-if="icon" :class="['bi', icon]" />
     <span>
       <slot />
     </span>
-  </a>
-  <RouterLink v-else
-    :to="to"
-    v-bind="color(props, ['interactive'])"
-    :class="[
-      $style.link,
-      $style['is-' + width],
-      $style['is-text-aligned-' + (alignText ?? 'left')],
-      $style['is-self-aligned-' + (alignSelf ?? 'auto')],
-      round && $style['is-round'],
-      isIconOnly && $style['is-icon-only'],
-      isSimple && $style['no-spacing'],
-      isSimple && $style['force-underline']
-    ]"
-  >
-    <i v-if="icon" :class="['bi', icon]" />
-    <span>
-      <slot />
-    </span>
-  </RouterLink>
+  </component>
 </template>
 
 <style module lang="scss">
