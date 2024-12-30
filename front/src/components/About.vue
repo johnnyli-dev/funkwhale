@@ -105,7 +105,7 @@ const federationEnabled = computed(() => {
 
       <Card :title="t('components.About.header.signup')"
         v-if="!store.state.auth.authenticated"
-        style="--width:256px"
+        width="256px"
       >
 
         <template v-if="openRegistrations">
@@ -156,7 +156,7 @@ const federationEnabled = computed(() => {
 
       <Card :title="t('components.About.message.greeting', {username: store.state.auth.username})"
         v-else
-        style="--width:256px"
+        width= "256px"
       >
 
         <p v-if="defaultUploadQuota">
@@ -171,7 +171,7 @@ const federationEnabled = computed(() => {
         </Card>
 
       <Card :title="podName"
-        style="--width:256px"
+        width="256px"
       >
         <section
           :class="['ui', 'head', {'with-background': banner}, 'vertical', 'center', 'aligned', 'stripe', 'segment']"
@@ -234,7 +234,7 @@ const federationEnabled = computed(() => {
 
     <Layout flex style="justify-content: center;">
 
-      <Card style="--width:256px"
+      <Card width="256px"
         to="/"
         :title="t('components.About.header.publicContent')"
         icon="bi-box-arrow-up-right"
@@ -243,7 +243,7 @@ const federationEnabled = computed(() => {
         {{ t('components.About.description.publicContent') }}
       </Card>
 
-      <Card style="--width:256px"
+      <Card width="256px"
         :title="t('components.About.link.findOtherPod')"
         to="https://funkwhale.audio/#get-started"
         icon="bi-box-arrow-up-right"
@@ -251,7 +251,7 @@ const federationEnabled = computed(() => {
           {{ t('components.About.description.publicContent') }}
       </Card>
 
-      <Card style="--width:256px"
+      <Card width="256px"
         :title="t('components.About.header.findApp')"
         to="https://funkwhale.audio/apps"
         icon="bi-box-arrow-up-right"

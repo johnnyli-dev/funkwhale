@@ -1,4 +1,4 @@
-import type { KeysOfUnion } from "type-fest"
+import type { Entries, KeysOfUnion } from "type-fest"
 
 export type WidthProps =
   | { minContent?: true }
@@ -8,9 +8,10 @@ export type WidthProps =
   | { medium?: true }
   | { auto?: true }
   | { full?: true }
+  | { width?: string }
 export type Key = KeysOfUnion<WidthProps>
 
-const styles : Record<Key, string> = {
+const styles = {
   minContent: 'width: min-content;',
   tiny: "width: 124px; grid-column: span 2;",
   buttonWidth: "width: 136px; grid-column: span 2; flex-grow:0;",
@@ -18,7 +19,19 @@ const styles : Record<Key, string> = {
   medium: "width: 280px; grid-column: span 4;",
   auto: "width: auto;",
   full: "width: auto; grid-column: 1 / -1; align-self: auto; flex-grow:1;",
-};
+  width: (w:string)=>`width: ${w}; flex-grow:0;`,
+} as const satisfies Record<Key, string|((w:string)=>string)>;
+
+const getStyle = (props : Partial<WidthProps>) => (key : Key) =>
+  (typeof styles[key] !== 'string' && key in props) ?
+    styles[key](
+      // TODO: Make the typescript compiler understand `key in props`
+      // @ts-ignore
+      props[key]
+  )
+  : styles[key]
+
+
 
 // All keys are exclusive
 const conflicts: Set<Key>[] = [
@@ -30,22 +43,25 @@ const conflicts: Set<Key>[] = [
  * Widths are designed to work both in a page-grid context and in a flex or normal context.
  *
  * (1) Add `& WidthProps` to your `Props` type
- * (2) Call `v-bind="propsToWidth(props)"` on your component template
+ * (2) Call `v-bind="width(props)"` on your component template
  * (3) Now your component accepts width props such as `small`, `medium`, `stretch`.
  *
  * @param props Your component's props (or ...rest props if you have destructured them already)
- * @returns the corresponding `style` object
+ * @returns the corresponding `{ style }` object
  */
-export const width = (props: Partial<WidthProps>, defaults: Key[] = []) => ({
+export const width = <TProps extends Partial<WidthProps>>(
+  props: TProps,
+  defaults: Key[] = []
+) => ({
   style:
-    Object.entries(props).reduce(
+    (Object.entries(props) as Entries<TProps>).reduce(
       ((acc, [key, value]) =>
         value && key in styles ?
-          acc.filter(accKey => !conflicts.find(set => set.has(accKey) && set.has(key as Key)))
-            .concat([key as Key])
+          acc.filter(accKey => !conflicts.find(set => set.has(accKey) && set.has(key)))
+            .concat([key])
           : acc
       ),
       defaults
-    ).map(key => styles[key])
+    ).map(getStyle(props))
      .join(' ')
 })
