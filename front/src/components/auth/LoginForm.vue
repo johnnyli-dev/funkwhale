@@ -80,7 +80,7 @@ const submit = async () => {
 </script>
 
 <template>
-  <form
+  <Layout form stack
     style="max-width: 600px"
     @submit.prevent="submit()"
   >
@@ -107,7 +107,6 @@ const submit = async () => {
     </Alert>
     <Spacer v-if="errors.length > 0" />
     <template v-if="domain === store.getters['instance/domain']">
-      <div style="margin-bottom: 16px">
         <Input
           id="username-field"
           ref="username"
@@ -128,8 +127,6 @@ const submit = async () => {
             </template>
           </template>
         </Input>
-      </div>
-      <div style="margin-bottom: 16px">
         <Input password
           v-model="credentials.password"
           field-id="password-field"
@@ -146,7 +143,6 @@ const submit = async () => {
             </router-link>
           </template>
         </Input>
-      </div>
     </template>
     <template v-else>
       <p>
@@ -161,5 +157,5 @@ const submit = async () => {
     >
       {{ t('components.auth.LoginForm.button.login') }}
     </Button>
-  </form>
+  </Layout>
 </template>

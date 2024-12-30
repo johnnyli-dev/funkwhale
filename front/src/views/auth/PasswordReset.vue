@@ -8,6 +8,7 @@ import { useRouter } from 'vue-router'
 import Input from '~/components/ui/Input.vue'
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
+import Layout from '~/components/ui/Layout.vue'
 
 import axios from 'axios'
 
@@ -55,7 +56,7 @@ onMounted(() => emailInput.value.focus())
     <h2>
       {{ t('views.auth.PasswordReset.header.reset') }}
     </h2>
-    <form
+    <Layout form stack
       @submit.prevent="submit()"
       style="max-width: 600px"
     >
@@ -79,35 +80,34 @@ onMounted(() => emailInput.value.focus())
       <p>
         {{ t('views.auth.PasswordReset.help.form') }}
       </p>
-      <div class="field">
-        <Input
-          :label="t('views.auth.PasswordReset.label.email')"
-          id="account-email"
-          ref="emailInput"
-          v-model="email"
-          required
-          type="email"
-          name="email"
-          autofocus
-          :placeholder="labels.placeholder"
-        />
-      </div>
-      <Spacer />
-      <Button
-        :class="['ui', {'loading': isLoading}, 'success', 'button']"
-        type="submit"
-        primary
-        auto
-      >
-        {{ t('views.auth.PasswordReset.button.requestReset') }}
-      </Button>
-      <Button
-        :to="{path: '/login'}"
-        ghost
-        auto
-      >
-        {{ t('views.auth.PasswordReset.link.back') }}
-      </Button>
-    </form>
+      <Input
+        :label="t('views.auth.PasswordReset.label.email')"
+        id="account-email"
+        ref="emailInput"
+        v-model="email"
+        required
+        type="email"
+        name="email"
+        autofocus
+        :placeholder="labels.placeholder"
+      />
+      <Layout flex>
+        <Button
+          :class="['ui', {'loading': isLoading}, 'success', 'button']"
+          type="submit"
+          primary
+          auto
+        >
+          {{ t('views.auth.PasswordReset.button.requestReset') }}
+        </Button>
+        <Button
+          :to="{path: '/login'}"
+          ghost
+          auto
+        >
+          {{ t('views.auth.PasswordReset.link.back') }}
+        </Button>
+      </Layout>
+    </Layout>
   </main>
 </template>

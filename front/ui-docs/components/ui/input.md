@@ -3,6 +3,7 @@ import Input from "~/components/ui/Input.vue"
 import Button from "~/components/ui/Button.vue"
 import Layout from "~/components/ui/Layout.vue"
 import Spacer from "~/components/ui/layout/Spacer.vue"
+import Alert from "~/components/ui/Alert.vue"
 </script>
 
 # Input
@@ -90,54 +91,32 @@ You can add a template on the right-hand side of the input to guide the user's i
 ### Password
 
 ```vue-html
-<Layout flex no-gap style="align-items:flex-end">
-  <Spacer v
-    :size="80"
-    style="align-self: baseline;"
-  />
-  <Input>
-    <template #label>
-      User name
-    </template>
-  </Input>
-</Layout>
-<Layout flex no-gap style="align-items:flex-end">
-  <Spacer v
-    :size="80"
-    style="align-self: baseline;"
-  />
-  <Input password>
-    <template #label>
-      Password
-    </template>
-  </Input>
+<Spacer :size="64" />
+<Layout form stack>
+  <Input label="User name" />
+  <Input password label="Password" />
+  <Layout flex>
+    <Button primary> Submit </Button>
+    <Button> Cancel </Button>
+  </Layout>
 </Layout>
 ```
 
-<!-- Implement a component for baseline alignments like this -->
+<Spacer :size="64" />
+<Layout form stack>
+  <Input label="User name" />
+  <Input password label="Password" />
+  <Layout flex>
+    <Button primary> Submit </Button>
+    <Button> Cancel </Button>
+  </Layout>
+</Layout>
 
-<Layout flex no-gap style="align-items:flex-end">
-  <Spacer v
-    :size="80"
-    style="align-self: baseline;"
-  />
-  <Input>
-    <template #label>
-      User name
-    </template>
-  </Input>
-</Layout>
-<Layout flex no-gap style="align-items:flex-end">
-  <Spacer v
-    :size="80"
-    style="align-self: baseline;"
-  />
-  <Input password>
-    <template #label>
-      Password
-    </template>
-  </Input>
-</Layout>
+::: tip
+
+We use the spacer to simulate the baseline alignment on page layouts (64px between sections)
+
+:::
 
 ## Fallthrough attributes
 
