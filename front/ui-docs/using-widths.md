@@ -26,6 +26,7 @@ const here = route.path
 <Card small title='small' />
 <Card medium title='medium' />
 <Card auto title='auto' />
+<Card width="170.5px" title='width=170.5px' />
 <Card full title='full' />
 ```
 
@@ -35,5 +36,16 @@ const here = route.path
   <Card small title='small' />
   <Card medium title='medium' />
   <Card auto title='auto' />
+  <Card width="170.5px" title='width=170.5px' />
   <Card full title='full' />
 </Layout>
+
+## Widths in the grid
+
+::: details Default widths
+
+![alt text](image-1.png)
+
+:::
+
+[Designing Pages — The grid](designing-pages#grid)
