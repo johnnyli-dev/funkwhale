@@ -17,7 +17,7 @@ const diameter = big? '28px' : '20px'
     :checked = "isOn || undefined"
   >
     <input type="checkbox" v-model="isOn"
-      style="visibility: hidden; /* Hide even before stylesheet is loaded */"
+      style="opacity: 0; /* Hide even before stylesheet is loaded */"
     />
     <span v-if="label">{{ label }}</span>
 </label>
@@ -48,7 +48,7 @@ const diameter = big? '28px' : '20px'
     }
   }
 
-  &:hover {
+  &:hover, &:has(:focus-visible) {
     --void-color: var(--void-off-hover-background-color);
     --pin-color: var(--void-off-hover-pin-color);
     &[checked] {
@@ -79,10 +79,6 @@ const diameter = big? '28px' : '20px'
 
   > span {
     padding-left: calc(var(--diameter) + 8px);
-  }
-
-  > input {
-    visibility: hidden;
   }
 }
 </style>
