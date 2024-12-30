@@ -109,13 +109,7 @@ const user: User = {
 
 ## Grid
 
-::: details Default widths
-
-![alt text](image-1.png)
-
-:::
-
-The page grid consists of 46px wide tracks, separated by 32px wide gaps.
+The page grid consists of 46px wide tracks, separated by 32px wide gaps. [See examples on design.funkwhale.audio](https://design.funkwhale.audio/#/workspace/582e7be1-0cc7-11ed-87a1-ae44a720651d/e3a00150-0f5e-11ed-adb9-fff9e854a67c?page-id=e7a90671-0f5e-11ed-adb9-fff9e854a67c)
 
 ### Responsivity
 
@@ -127,11 +121,12 @@ The page grid consists of 46px wide tracks, separated by 32px wide gaps.
 Resize the window to observe how the items move.
 
 <Layout flex>
-<Toggle v-model="alignLeft" title="Left-align the layout"/> 
+<Toggle v-model="alignLeft" title="Left-align the layout"/>
 </Layout>
 
 ---
 
+<div class="preview" style="margin: 0 -40px; padding: 0 25px;">
 <Layout
     grid="auto / repeat(auto-fit, calc(46px * 3 + 32px * 2))"
     v-bind="attributes"
@@ -186,9 +181,11 @@ Resize the window to observe how the items move.
 </Layout>
 
 <Layout
-    grid="auto / repeat(auto-fit, calc(46px * 4 + 32px * 3))"
-    v-bind="attributes"
+grid="auto / repeat(auto-fit, calc(46px _ 4 + 32px _ 3))"
+v-bind="attributes"
+
 >
+
     <Layout flex no-gap
         style="grid-column: 1 / -1; align-self: baseline;"
     >
@@ -220,6 +217,7 @@ Resize the window to observe how the items move.
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
 </Layout>
+</div>
 
 ## Navigation
 

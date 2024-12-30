@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { color } from "~/composables/colors.ts";
 
-import Layout from './Layout.vue';
-
 const { big } = defineProps<{
   big?: boolean
   title?: string
@@ -18,7 +16,9 @@ const diameter = big? '28px' : '20px'
     v-bind="color({}, ['interactive', 'raised'])"
     :checked = "isOn || undefined"
   >
-    <input type="checkbox" v-model="isOn" />
+    <input type="checkbox" v-model="isOn"
+      style="visibility: hidden; /* Hide even before stylesheet is loaded */"
+    />
     <span v-if="title">{{ title }}</span>
 </label>
 </template>
