@@ -104,6 +104,15 @@
     --disabled-background-color:var(--fw-beige-100);
     --disabled-border-color:var(--fw-beige-100);
 
+    &.raised {
+      --background-color:var(--fw-beige-300);
+      --border-color:color-mix(in oklab, var(--fw-beige-400) 90%, currentcolor);
+    }
+
+    --link-active-border-color:var(--fw-beige-400);
+    --link-exact-active-background-color:var(--fw-beige-400);
+    --link-exact-active-border-color:transparent;
+
     --void-off-background-color: var(--fw-gray-500);
     --void-off-pin-color: var(--fw-beige-100);
     --void-on-background-color: var(--fw-blue-100);
@@ -113,15 +122,6 @@
     --void-off-hover-pin-color: var(--fw-beige-200);
     --void-on-hover-background-color: var(--fw-blue-400);
     --void-on-hover-pin-color: var(--fw-blue-010);
-
-    &.raised {
-      --background-color:var(--fw-beige-300);
-      --border-color:color-mix(in oklab, var(--fw-beige-400) 90%, currentcolor);
-    }
-
-    --link-active-border-color:var(--fw-beige-400);
-    --link-exact-active-background-color:var(--fw-beige-400);
-    --link-exact-active-border-color:transparent;
   }
 
   .secondary {
@@ -329,6 +329,16 @@
     --link-active-border-color:var(--fw-gray-700);
     --link-exact-active-background-color:var(--fw-gray-950);
     --link-exact-active-border-color:transparent;
+
+    --void-off-background-color: var(--fw-gray-800);
+    --void-off-pin-color: var(--fw-beige-100);
+    --void-on-background-color: var(--fw-blue-400);
+    --void-on-pin-color: var(--fw-beige-100);
+
+    --void-off-hover-background-color: var(--fw-gray-700);
+    --void-off-hover-pin-color: var(--fw-beige-200);
+    --void-on-hover-background-color: var(--fw-blue-400);
+    --void-on-hover-pin-color: var(--fw-blue-010);
   }
 
   .secondary {

@@ -508,13 +508,13 @@ Its structure is as follows:
 
 <Layout stack style="--width:100%; background:#0002;">
 
-<Card solid purple title="(1) Palette">
+<Card full solid purple title="(1) Palette">
 
 Defining [all funkwhale color values](#palette)
 
 </Card>
 
-<Card solid blue title="(2) Choosing the semantic colors from the palette">
+<Card full solid blue title="(2) Choosing the semantic colors from the palette">
 
 both for light and dark theme, and both normal and raised:
 
@@ -530,7 +530,7 @@ both for light and dark theme, and both normal and raised:
 
 </Card>
 
-<Card solid green title="(3) Applying colors">
+<Card full solid green title="(3) Applying colors">
 
 (for all elements not managed by vitepress)
 
@@ -586,7 +586,7 @@ Here is the meaning the styles should convey:
 
 ---
 
-<Layout flex>
+<Layout flex style="--gap:4px; margin: 0 -50px;">
 
 <Card min-content title="Default" solid default>
   <span>
@@ -595,14 +595,14 @@ Here is the meaning the styles should convey:
 
 ---
 
-  <Layout flex no-gap style="margin: 0 -22px; justify-content:space-evenly;">
-    <Layout no-gap>
+  <Layout flex  style="margin: 0 -22px; justify-content:space-evenly;">
+    <Layout >
       Here
       <Link ghost :to="here"> ghost </Link>
       <Link outline :to="here"> outline </Link>
       <Link solid raised :to="here"> solid raised </Link>
     </Layout>
-    <Layout no-gap>
+    <Layout >
       Elsewhere
       <Link ghost to="-"> ghost </Link>
       <Link outline to="-"> outline </Link>
@@ -637,14 +637,14 @@ Here is the meaning the styles should convey:
 
 ---
 
-  <Layout flex no-gap style="margin: 0 -22px; justify-content:space-evenly;">
-    <Layout no-gap>
+  <Layout flex  style="margin: 0 -22px; justify-content:space-evenly;">
+    <Layout >
       Here
       <Link ghost :to="here"> ghost </Link>
       <Link outline :to="here"> outline </Link>
       <Link solid raised :to="here"> solid raised </Link>
     </Layout>
-    <Layout no-gap>
+    <Layout >
       Elsewhere
       <Link ghost to="-"> ghost </Link>
       <Link outline to="-"> outline </Link>
@@ -679,14 +679,14 @@ Here is the meaning the styles should convey:
 
 ---
 
-  <Layout flex no-gap style="margin: 0 -22px; justify-content:space-evenly;">
-    <Layout no-gap>
+  <Layout flex  style="margin: 0 -22px; justify-content:space-evenly;">
+    <Layout >
       Here
       <Link ghost :to="here"> ghost </Link>
       <Link outline :to="here"> outline </Link>
       <Link solid raised :to="here"> solid raised </Link>
     </Layout>
-    <Layout no-gap>
+    <Layout >
       Elsewhere
       <Link ghost to="-"> ghost </Link>
       <Link outline to="-"> outline </Link>
@@ -721,14 +721,14 @@ Here is the meaning the styles should convey:
 
 ---
 
-  <Layout flex no-gap style="margin: 0 -22px; justify-content:space-evenly;">
-    <Layout no-gap>
+  <Layout flex  style="margin: 0 -22px; justify-content:space-evenly;">
+    <Layout >
       Here
       <Link ghost :to="here"> ghost </Link>
       <Link outline :to="here"> outline </Link>
       <Link solid raised :to="here"> solid raised </Link>
     </Layout>
-    <Layout no-gap>
+    <Layout >
       Elsewhere
       <Link ghost to="-"> ghost </Link>
       <Link outline to="-"> outline </Link>
