@@ -49,6 +49,7 @@ const labels = computed(() => ({
       @click="isOpen = !isOpen"
       round
       default
+      align-self="center"
       raised
       ghost
       :ariaPressed="isOpen ? true : undefined"
