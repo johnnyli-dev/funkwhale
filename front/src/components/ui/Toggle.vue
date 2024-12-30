@@ -26,6 +26,7 @@ const diameter = big? '28px' : '20px'
 <style module lang="scss">
 .toggle {
   font-size: 14px;
+  font-weight: 600;
   line-height: 1em;
   position: relative;
   padding: calc(var(--padding) - 1px) 0 calc(var(--padding) + 1px) 0;
