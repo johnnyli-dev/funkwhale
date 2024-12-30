@@ -3,7 +3,7 @@ import { color } from "~/composables/colors.ts";
 
 const { big } = defineProps<{
   big?: boolean
-  title?: string
+  label?: string
 }>()
 
 const isOn = defineModel<boolean>()
@@ -19,7 +19,7 @@ const diameter = big? '28px' : '20px'
     <input type="checkbox" v-model="isOn"
       style="visibility: hidden; /* Hide even before stylesheet is loaded */"
     />
-    <span v-if="title">{{ title }}</span>
+    <span v-if="label">{{ label }}</span>
 </label>
 </template>
 
