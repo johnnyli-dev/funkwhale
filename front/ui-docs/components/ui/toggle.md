@@ -31,11 +31,11 @@ Link your toggle to an input using the `v-model` directive.
 
 </Layout>
 
-## Add title
+## Add label
 
 <Layout flex class="preview">
 
-<Toggle v-model="toggle" title="Option 358" />
+<Toggle v-model="toggle" label="Option 358" />
 
 </Layout>
 
