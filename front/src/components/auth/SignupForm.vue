@@ -106,7 +106,7 @@ fetchInstanceSettings()
       :show-signup="false"
     />
   </div>
-  <form
+  <Layout form stack
     v-else
     style="max-width: 600px"
     @submit.prevent="submit()"
@@ -116,20 +116,17 @@ fetchInstanceSettings()
     >
       {{ t('components.auth.SignupForm.message.registrationClosed') }}
     </Alert>
-    <Spacer v-if="!store.state.instance.settings.users.registration_enabled.value"/>
     <Alert yellow
       v-else-if="signupRequiresApproval"
     >
       {{ t('components.auth.SignupForm.message.requiresReview') }}
     </Alert>
-    <Spacer v-else-if="signupRequiresApproval" />
     <template v-if="formCustomization?.help_text">
       <rendered-description
         :content="formCustomization.help_text"
         :fetch-html="fetchDescriptionHtml"
         :permissive="true"
       />
-      <div class="ui hidden divider" />
     </template>
     <Alert red
       v-if="errors.length > 0"
@@ -146,7 +143,6 @@ fetchInstanceSettings()
         </li>
       </ul>
     </Alert>
-    <div class="required field">
       <Input
         id="username-field"
         :label = "t('components.auth.SignupForm.label.username')"
@@ -158,8 +154,6 @@ fetchInstanceSettings()
         autofocus
         :placeholder="labels.usernamePlaceholder"
       />
-    </div>
-    <div class="required field">
       <Input
         :label="t('components.auth.SignupForm.label.email')"
         id="email-field"
@@ -170,19 +164,12 @@ fetchInstanceSettings()
         type="email"
         :placeholder="labels.emailPlaceholder"
       />
-    </div>
-    <div class="required field">
       <Input password
         :label="t('components.auth.SignupForm.label.password')"
         v-model="payload.password1"
         field-id="password-field"
       />
-    </div>
-    <div
-      v-if="!store.state.instance.settings.users.registration_enabled.value"
-      class="required field"
-    >
-      <Input
+      <Input v-if="!store.state.instance.settings.users.registration_enabled.value"
         :label="t('components.auth.SignupForm.label.invitation')"
         id="invitation-code"
         v-model="payload.invitation"
@@ -191,14 +178,11 @@ fetchInstanceSettings()
         name="invitation"
         :placeholder="labels.placeholder"
       />
-    </div>
-    <template v-if="signupRequiresApproval && (formCustomization?.fields.length ?? 0) > 0">
-      <div
+      <div v-if="signupRequiresApproval && (formCustomization?.fields.length ?? 0) > 0"
         v-for="(field, idx) in formCustomization?.fields"
         :key="idx"
         :class="[{required: field.required}, 'field']"
       >
-        <!-- TODO: Add `label` prop to `Textarea` component -->
         <Textarea
           :label="field.label"
           v-if="field.input_type === 'long_text'"
@@ -216,8 +200,6 @@ fetchInstanceSettings()
           :required="field.required"
         />
       </div>
-    </template>
-    <Spacer />
     <Button
       primary
       auto
@@ -225,5 +207,5 @@ fetchInstanceSettings()
     >
       {{ t('components.auth.SignupForm.button.create') }}
     </Button>
-  </form>
+  </Layout>
 </template>

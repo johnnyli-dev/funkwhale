@@ -107,12 +107,6 @@ onMounted(() => {
       padding: 10px;
     }
 
-    // Margin
-
-    &+.button {
-      margin-left: 8px;
-    }
-
     border-radius: var(--fw-border-radius);
 
     transform: translateX(var(--fw-translate-x)) translateY(var(--fw-translate-y)) scale(var(--fw-scale));
