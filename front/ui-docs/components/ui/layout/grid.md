@@ -21,23 +21,26 @@ const noGap = ref(true)
 Align items both vertically and horizontally.
 You can either specify the column width (default: 320px) or set the desired number of columns.
 
-### Override the `:column-width` (in px):
+### Override the `column-width` (in px)
+
+_Note that we set the width to match 2 columns plus one gap._
 
 <Layout flex>
 
-```vue-html{1}
-<Layout grid :column-width="90"
-  :style="`width:${2 * 90 + 32}px`"
+```vue-html{2}
+<Layout grid
+  column-width="90px"
+  :width="`${2 * 90 + 32}px`"
 >
   <Alert yellow />
-  <Card min-content title="brown" />
+  <Card auto title="90px" />
   <Alert blue />
 </Layout>
 ```
 
-<Layout grid :column-width="90" class="preview" :style="`width:${2 * 90 + 32}px`">
+<Layout grid column-width="90px" class="preview" :width="`${2 * 90 + 32}px`">
   <Alert yellow />
-  <Card min-content title="brown" />
+  <Card auto title="90px" />
   <Alert blue />
 </Layout>
 
@@ -46,23 +49,23 @@ You can either specify the column width (default: 320px) or set the desired num
 ### Let elements span multiple rows, columns, or areas:
 
 ```vue-html{1,2}
-  <Alert purple style="grid-column: span 2;" />
-  <Card title="2" style="grid-row: span 2;" />
-  <Alert green />
+  <Alert purple style="grid-column: span 5;" />
+  <Alert green style="grid-row: span 2;" />
+  <Card title="2"/>
   <Card title="1" />
 ```
 
 <Layout grid>
-  <Alert purple style="grid-column: span 2;" />
-  <Card title="2" style="grid-row: span 2;" />
-  <Alert green />
+  <Alert purple style="grid-column: span 5;" />
+  <Alert green style="grid-row: span 2;" />
+  <Card title="2"/>
   <Card title="1" />
 </Layout>
 
 You can also span an element to a rectangle of multiple columns and rows, in the format `<row-start> / <column-start> / <row-end> / <column-end>`:
 
 ```vue-html
-<Layout grid="auto / repeat(3, min-content)">
+<Layout grid="auto / repeat(5, min-content)">
   <Card auto title="A" />
   <Card auto title="B" />
   <Card auto title="C" />
@@ -94,19 +97,21 @@ You can pass any valid CSS `grid` value to the `grid` prop.
 #### Minimal width, fit as many as possible on one row:
 
 ```vue-html
-<Layout
-  grid="auto / repeat(auto-fit, minmax(min-content, 100px))"
->
-  <Alert red />
+<Layout grid="auto / repeat(auto-fit, minmax(max-content, 200px))">
   <Alert green />
+  <Alert red>Very long text that will force other items to wrap</Alert>
   <Alert blue />
+  <Alert yellow />
+  <Alert purple />
 </Layout>
 ```
 
-<Layout class="preview" grid="auto / repeat(auto-fit, minmax(min-content, 100px))">
-  <Alert red />
+<Layout class="preview" grid="auto / repeat(auto-fit, minmax(max-content, 200px))">
   <Alert green />
+  <Alert red>Very long text that will force other items to wrap</Alert>
   <Alert blue />
+  <Alert yellow />
+  <Alert purple />
 </Layout>
 
 #### Up to 2 in a row, between 230-x and 300px:

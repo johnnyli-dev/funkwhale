@@ -24,17 +24,17 @@ You can link a user's input to form data by referencing the data in a `v-model` 
 <Input v-model="value" placeholder="Search" />
 ```
 
-<Input placeholder="Search" />
+<Input placeholder="Your favorite animal" />
 
 ## Input icons
 
 Add a [Bootstrap icon](https://icons.getbootstrap.com/) to an input to make its purpose more visually clear.
 
 ```vue-html{3}
-<Input v-model="value" icon="bi-search" placeholder="Search" />
+<Input v-model="value" icon="bi-search" />
 ```
 
-<Input icon="bi-search" placeholder="Search" />
+<Input v-model="value" icon="bi-search" />
 
 ## Label slot
 
