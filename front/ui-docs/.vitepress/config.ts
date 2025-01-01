@@ -10,33 +10,17 @@ export default defineConfig({
       { text: 'Gitlab', link: 'https://dev.funkwhale.audio/funkwhale/ui' },
     ],
     sidebar: [
-      {text:'Contributing', link:'/contributing'},
-      {
-        text: 'Using Color', link: '/using-color'
-      },
-      {
-        text: 'Using Widths', link: '/using-widths'
-      },
-      {
-        text: 'Using Components', link: '/using-components'
-      },
-      {
-        text: 'Designing Pages', link: '/designing-pages'
-      },
+      { text: 'Designing Pages', link: '/designing-pages' },
+      { text: 'Using Color', link: '/using-color' },
+      { text: 'Using Width', link: '/using-width' },
+      { text: 'Using Alignment', link: '/using-alignment' },
+      { text: 'Using Components', link: '/using-components' },
+      { text: 'Contributing', link: '/contributing' },
       {
         items: [
           { text: 'Activity', link: '/components/ui/activity' },
           { text: 'Alert', link: '/components/ui/alert' },
-          {
-            text: 'Card', link: '/components/ui/card',
-            items: [
-              { text: 'Album Card', link: '/components/ui/card/album' },
-              { text: 'Artist Card', link: '/components/ui/card/artist' },
-              { text: 'Playlist Card', link: '/components/ui/card/playlist' },
-              { text: 'Podcast Card', link: '/components/ui/card/podcast' },
-              { text: 'Radio Card', link: '/components/ui/card/radio' },
-            ],
-          },
+          { text: 'Card', link: '/components/ui/card' },
           {
             text: 'Content Navigation',
             items: [
@@ -44,9 +28,6 @@ export default defineConfig({
               { text: 'Table of Contents', link: '/components/ui/toc' },
               { text: 'Tabs', link: '/components/ui/tabs' },
             ],
-          },
-          { text: 'Link',
-            link: 'components/ui/link'
           },
           {
             text: 'Form',
@@ -66,8 +47,15 @@ export default defineConfig({
           },
           {
             text: 'Layout', link: '/components/ui/layout/',
-            items: [{ text: "Spacer", link: "/components/ui/layout/spacer" }]
+            items: [
+              { text: "Spacer", link: "/components/ui/layout/spacer" },
+              { text: "Using `flex`", link: "/components/ui/layout/flex" },
+              { text: "Using `stack`", link: "/components/ui/layout/stack" },
+              { text: "Using `grid`", link: "/components/ui/layout/grid" },
+              { text: "Using `columns`", link: "/components/ui/layout/columns" },
+            ]
           },
+          { text: 'Link', link: 'components/ui/link' },
           { text: 'Loader', link: '/components/ui/loader' },
           { text: 'Modal', link: '/components/ui/modal' },
           { text: 'Pill', link: '/components/ui/pill' },

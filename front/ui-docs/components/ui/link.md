@@ -2,13 +2,15 @@
 import Link from '~/components/ui/Link.vue'
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Card from '~/components/ui/Card.vue'
+import Alert from '~/components/ui/Alert.vue'
 </script>
 
 # Link
 
-Will render an `<a href...>` element.
+Users can navigate by following Links. They expect that in contrast to clicking a [button](button), following a link does not manipulate items or trigger any action.
 
-This component only adds some styles to a `<RouterLink>`.
+This component will render as [an `<a>` element [MDN]](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a).
 
 ```vue-html
 
@@ -26,59 +28,98 @@ Instead of a route, you can set the prop `to` to any web address starting with `
 
 ## Colors and Variants
 
-###### Solid:
+See [Using color](/using-color)
 
-<Link primary solid to="/">
-  Home
-</Link>
+<Layout grid solid default style="place-items: baseline;">
 
-<Link secondary solid to="/">
-  Home
-</Link>
+<Card full title="">
 
-<Link destructive solid to="/">
-  Home
-</Link>
+<p>
+  A paragraph of text with an inline (uncolored) link: <Link to="/"> no color </Link>
+</p>
 
-###### Outline:
+<Layout flex>
+  <Link default to="/">
+    default
+  </Link>
+  <Link primary to="/">
+    primary
+  </Link>
+  <Link secondary to="/">
+    secondary
+  </Link>
+  <Link destructive to="/">
+    destructive
+  </Link>
+</Layout>
 
-<Link primary outline to="/">
-  Home
-</Link>
+</Card>
 
-<Link secondary outline to="/">
-  Home
-</Link>
+<Card default solid raised title="Solid" style="grid-row: span 3;">
 
-<Link destructive outline to="/">
-  Home
-</Link>
+<Layout stack>
+  <Link default solid to="/">
+    default solid
+  </Link>
+  <Link primary solid to="/">
+    primary solid
+  </Link>
+  <Link secondary solid to="/">
+    secondary solid
+  </Link>
+  <Link destructive solid to="/">
+    destructive solid
+  </Link>
+</Layout>
 
-###### Ghost:
+</Card>
 
-<Link primary ghost to="/">
-  Home
-</Link>
+<Card default solid raised title="Outline" style="grid-row: span 4;">
 
-<Link secondary ghost to="/">
-  Home
-</Link>
+_Only use on top of solid surfaces, else the text may be unreadable!_
 
-<Link destructive ghost to="/">
-  Home
-</Link>
+<Alert v-for="color in ['default', 'primary', 'secondary', 'destructive']" :class="color">
+  <Link outline to="/">
+    {{ color }} outline
+  </Link>
+</Alert>
 
-<Button>
-  I'm a button
-</Button>
+</Card>
+
+<Card default solid raised title="Ghost">
+<Layout stack>
+  <Link default ghost to="/">
+    default ghost
+  </Link>
+  <Link primary ghost to="/">
+    primary ghost
+  </Link>
+  <Link secondary ghost to="/">
+    secondary ghost
+  </Link>
+  <Link destructive ghost to="/">
+    destructive ghost
+  </Link>
+</Layout>
+</Card>
+
+</Layout>
 
 ## Shapes
+
+```vue-html
+<Link primary solid round to="/">
+  Home
+</Link>
+```
 
 <Link primary solid round to="/">
   Home
 </Link>
 
-## Width and alignment
+## Set width and alignment
+
+See [Using width](/using-width) and [Using alignment](/using-alignment)
 
 <Layout flex>
 

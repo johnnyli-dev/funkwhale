@@ -16,24 +16,28 @@ const noGap = ref(true)
 
 # Layout
 
+CSS provides [four methods to arrange items in a container](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods): Flow, Columns, Flex and Grid. To make typical alignment tasks in the Funkwhale Ui easier, we have created a few useful presets.
+
+## Apply presets
+
 The following containers are responsive. Change your window's size or select a device preset from your browser's dev tools to see how layouts are affected by available space.
 
 <Layout flex style="--gap:8px">
-  <Card width="163px" title="flex" to="./layout/flex" >
+  <Card width="163px" title="flex" to="/components/ui/layout/flex" >
     <Layout flex>
       <Button primary icon="bi-eye" />
       <Button secondary icon="bi-eye" />
       <Button destructive icon="bi-eye" />
     </Layout>
   </Card>
-  <Card width="163px" title="grid" to="./layout/grid" >
+  <Card width="163px" title="grid" to="/components/ui/layout/grid" >
     <Layout grid column-width="40">
       <Button primary icon="bi-eye" />
       <Button secondary icon="bi-eye" style="grid-row: span 2; height: 100%;"  />
       <Button destructive icon="bi-eye" />
     </Layout>
   </Card>
-  <Card width="163px" title="stack" to="./layout/stack" >
+  <Card width="163px" title="stack" to="/components/ui/layout/stack" >
     <Layout stack style="--gap:0; margin:-8px;">
       <Button primary icon="bi-eye" />
       <Button secondary icon="bi-eye" />
@@ -46,6 +50,16 @@ The following containers are responsive. Change your window's size or select a d
       <Button destructive icon="bi-eye" />
     </Layout></Card>
 </Layout>
+
+## Add semantics
+
+Add one of these props to your `Layout` component to turn them into semantic containers (without affecting their presentation):
+
+**Headings:** [`"h1" | "h2" | "h3" | "h4" | "h5"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements#usage_notes)
+
+**Sectioning:** [`"nav" | "aside" | "header" | "footer" | "main"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section#usage_notes)
+
+**Forms:** [`"label" | "form"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element#forms)
 
 ## Common props
 
@@ -175,14 +189,14 @@ Note that you can set the minimum space occupied by the `Spacer` with its `size`
 
 Items are laid out in a row and wrapped as they overflow the container
 
-[Layout flex](./layout/flex)
+[Layout flex](/components/ui/layout/flex)
 
 </Tab>
 <Tab title="Grid" icon="ꖛ">
 
 Align items both vertically and horizontally
 
-[Layout grid](./layout/grid)
+[Layout grid](/components/ui/layout/grid)
 
 </Tab>
 
@@ -190,7 +204,7 @@ Align items both vertically and horizontally
 
 Add space between vertically stacked items
 
-[Layout stack](./layout/stack)
+[Layout stack](/components/ui/layout/stack)
 
 </Tab>
 
@@ -198,7 +212,7 @@ Add space between vertically stacked items
 
 Let text and items flow like on a printed newspaper
 
-[Layout columns](./layout/columns)
+[Layout columns](/components/ui/layout/columns)
 
 </Tab>
 

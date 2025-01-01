@@ -18,7 +18,7 @@ const noGap = ref(true)
 
 # Layout `columns`
 
-Let items flow like words on a printed newspaper, Great for very long lists of buttons or links.
+Let items flow like words on a printed newspaper. Works for long, text-heavy content. Consider using `stack`, `flex` and `grid` instead if you want a homogeneous list of items to flow into multiple responsive columns.
 
 <Layout stack no-gap>
 
