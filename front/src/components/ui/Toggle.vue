@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { color } from "~/composables/colors.ts";
+import { color } from "~/composables/color";
 
 const { big } = defineProps<{
   big?: boolean

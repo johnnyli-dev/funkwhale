@@ -1,4 +1,5 @@
 import type { KeysOfUnion } from "type-fest"
+import type { HTMLAttributes } from "vue"
 
 export type DefaultProps =
   | { default?: true }
@@ -68,7 +69,13 @@ const classes = {
  * @returns the number of actually applied classes (if there are no defaults)
  */
 export const isNoColors = (props: Partial<Props>) =>
-  color(props).class===''
+  !color(props)().class
+
+const merge = (classes: string[]) => (attributes: HTMLAttributes = {}) =>
+  classes.length === 0 ? attributes : ({
+    ...attributes,
+    class: classes.join(' ') + ('class' in attributes ? attributes.class + ' ' : '')
+  })
 
 /**
  * Add color classes to your component.
@@ -79,10 +86,12 @@ export const isNoColors = (props: Partial<Props>) =>
  * (3) Now your component accepts color props such as `secondary outline raised`.
  *
  * @param props Your component's props (or ...rest props if you have destructured them already)
+ * @param defaults These props are applied immediately and can be overridden by the user
+ * @param attributes Optional: To compose width, color, alignment, etc.
  * @returns the corresponding `class` object
  */
-export const color = (props: Partial<Props>, defaults?: Key[]) => ({
-  class:
+export const color = (props: Partial<Props>, defaults?: Key[]) =>
+  merge(
     Object.entries(props).reduce(
       ((acc, [key, value]) =>
         value && key in classes ?
@@ -91,8 +100,8 @@ export const color = (props: Partial<Props>, defaults?: Key[]) => ({
           : acc
       ),
       defaults || []
-    ).join(' ')
-})
+    )
+  )
 
 type ColorSelector =
   `${Color | Pastel | Default}${'' | ` ${Variant}${'' | ' interactive'}${'' | ' raised'}`}`

@@ -2,8 +2,8 @@
 import { computed } from 'vue'
 
 import { type RouterLinkProps, RouterLink } from 'vue-router';
-import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, color } from '~/composables/colors'
-import { type WidthProps, width } from '~/composables/widths'
+import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, color } from '~/composables/color'
+import { type WidthProps, width } from '~/composables/width'
 
 import Pill from './Pill.vue'
 import Alert from './Alert.vue'
@@ -30,10 +30,10 @@ const isExternalLink = computed(() => {
   return typeof props.to === 'string' && props.to.startsWith('http')
 })
 
-const attributes = computed(() => ({
-  ...color(props, props.to ? ['interactive', 'solid'] : []),
-  ...width(props, ['medium'])
-}))
+const attributes = computed(() =>
+  color(props, props.to ? ['interactive', 'solid'] : [])(
+  width(props, ['medium'])()
+))
 </script>
 
 <template>
@@ -103,7 +103,7 @@ const attributes = computed(() => ({
 
 <style module>
 .card {
-  --fw-card-padding: v-bind("props.small ? '16px' : '24px'");
+  --fw-card-padding: v-bind("'small' in props ? '16px' : '24px'");
 
   position: relative;
 

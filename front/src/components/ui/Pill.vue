@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type ColorProps, type PastelProps, color } from '~/composables/colors'
+import { type ColorProps, type PastelProps, color } from '~/composables/color'
 
 const emit = defineEmits<{
   click: [event: MouseEvent]
@@ -13,7 +13,7 @@ const props = defineProps<PastelProps | ColorProps>()
 <template>
   <button
     class="funkwhale pill outline"
-    v-bind="color(props, ['interactive'])"
+    v-bind="color(props, ['interactive'])()"
     @click.stop="handleClick"
   >
     <div v-if="!!$slots.image" class="pill-image">
