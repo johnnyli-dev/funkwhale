@@ -158,7 +158,7 @@
   .primary {
     --color: var(--fw-blue-010);
     --background-color:var(--fw-blue-400);
-    --border-color:var(--fw-blue-400);
+    --border-color:var(--fw-blue-010);
     &> .primary {
       --border-color:var(--fw-blue-010);
     }
@@ -191,7 +191,7 @@
   .destructive {
     --color: var(--fw-red-010);
     --background-color: var(--fw-red-500);
-    --border-color:var(--fw-red-500);
+    --border-color:var(--fw-red-010);
 
     --hover-color:var(--fw-gray-100);
     --hover-background-color:var(--fw-red-600);
@@ -378,7 +378,7 @@
   .primary {
     --color: var(--fw-blue-010);
     --background-color:var(--fw-blue-600);
-    --border-color:var(--fw-blue-010);
+    --border-color:var(--fw-blue-100);
 
     --hover-color: var(--fw-blue-010);
     --hover-background-color:var(--fw-blue-500);
@@ -405,7 +405,7 @@
   .destructive {
     --color: var(--fw-red-010);
     --background-color: var(--fw-red-500);
-    --border-color:var(--fw-red-500);
+    --border-color:var(--fw-red-100);
 
     --hover-color:var(--fw-gray-100);
     --hover-background-color:var(--fw-red-600);
