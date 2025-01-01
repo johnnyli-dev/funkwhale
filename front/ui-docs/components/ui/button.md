@@ -7,12 +7,10 @@ const click = ():Promise<void> => new Promise(resolve => setTimeout(resolve, 100
 
 # Button
 
-Buttons are UI elements that users can interact with to perform actions. Funkwhale uses buttons in many contexts.
+Buttons are UI elements that users can interact with to perform actions and manipulate objects. They are distinct from [Links](link) and will not change the user's position.
 
 ```ts
 {
-  alignText?: 'left' | 'center' | 'right'
-  alignSelf?: 'start' | 'center' | 'end'
   thin?: true
 
   isActive?: boolean
@@ -30,6 +28,7 @@ Buttons are UI elements that users can interact with to perform actions. Funkwha
   & VariantProps
   & RaisedProps
   & WidthProps
+  & AlignmentProps
 ```
 
 ## Button colors
@@ -240,26 +239,30 @@ Round buttons have fully rounded edges.
 
 You can pass a state to indicate whether a user can interact with a button.
 
-### Active
+### On/Off
 
 You can force an active state by passing an `aria-pressed` prop.
 
 This can be useful for toggle buttons (if you don't want to use a [Toggle component](toggle))
 
 ```vue-html
+<Button>
+  Off
+</Button>
+
 <Button aria-pressed>
-  Active button
+  On
 </Button>
 ```
 
 **Default:**
 
 <Button>
-  Inactive button
+  Off
 </Button>
 
 <Button aria-pressed>
-  Active button
+  On
 </Button>
 
 ---
@@ -267,11 +270,11 @@ This can be useful for toggle buttons (if you don't want to use a [Toggle compo
 **Secondary:**
 
 <Button secondary>
-  Inactive button
+  Off
 </Button>
 
 <Button secondary aria-pressed>
-  Active button
+  On
 </Button>
 
 ---
@@ -279,16 +282,24 @@ This can be useful for toggle buttons (if you don't want to use a [Toggle compo
 **Primary:**
 
 <Button primary>
-  Inactive button
+  Off
 </Button>
 
 <Button primary aria-pressed>
-  Active button
+  On
 </Button>
 
 ### Disabled
 
 Disabled buttons are non-interactive and inherit a less bold color than the one provided. You can apply a disabled state by passing a `disabled` prop.
+
+::: tip When should I use `disabled`?
+
+Use the `disabled` property for buttons that the user expects at a certain position, for example in a toolbar or in a row of action buttons.
+
+If there is just one button in a form and its action is disabled, you may instead just remove it.
+
+:::
 
 ```vue-html
 <Button disabled>
@@ -311,10 +322,6 @@ If a user can't interact with a button until something has finished loading, you
 ```
 
 <Button is-loading>
-  Loading button
-</Button>
-
-<Button primary is-loading>
   Loading button
 </Button>
 
@@ -352,7 +359,7 @@ You can override the promise state by passing a false `is-loading` prop.
   Click me
 </Button>
 
-## Icons
+## Add an icon
 
 You can use [Bootstrap Icons](https://icons.getbootstrap.com/) in your button component
 
@@ -378,7 +385,9 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 </Button>
 </Layout>
 
-## Width and alignment
+## Set width and alignment
+
+See [Using width](/using-width) and [Using alignment](/using-alignment)
 
 <Layout flex>
 

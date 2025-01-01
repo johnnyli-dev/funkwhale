@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, nextTick } from 'vue'
-import { color } from '~/composables/colors.ts';
+import { color } from '~/composables/color';
 
 import Sidebar from '~/ui/components/Sidebar.vue'
 import ShortcutsModal from './modals/Shortcuts.vue'

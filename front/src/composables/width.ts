@@ -1,4 +1,5 @@
 import type { Entries, KeysOfUnion } from "type-fest"
+import type { HTMLAttributes } from "vue";
 
 export type WidthProps =
   | { minContent?: true }
@@ -14,16 +15,17 @@ export type Key = KeysOfUnion<WidthProps>
 const styles = {
   minContent: 'width: min-content;',
   tiny: "width: 124px; grid-column: span 2;",
-  buttonWidth: "width: 136px; grid-column: span 2; flex-grow: 0; align-self: start;",
+  buttonWidth: "width: max(136px, min-content); grid-column: span 2; flex-grow: 0; align-self: start;",
   small: "width: 202px; grid-column: span 3;",
   medium: "width: 280px; grid-column: span 4;",
   auto: "width: auto;",
-  full: "width: auto; grid-column: 1 / -1; align-self: auto; flex-grow:1;",
+  full: "width: auto; grid-column: 1 / -1; place-self: stretch; flex-grow: 1;",
   width: (w:string)=>`width: ${w}; flex-grow:0;`,
 } as const satisfies Record<Key, string|((w:string)=>string)>;
 
-const getStyle = (props : Partial<WidthProps>) => (key : Key) =>
-  (typeof styles[key] !== 'string' && key in props) ?
+const getStyle = (props : Partial<WidthProps>) => (key : Key):string =>
+  // @ts-ignore
+  (typeof styles[key] === 'function' && key in props) ?
     styles[key](
       // TODO: Make the typescript compiler understand `key in props`
       // @ts-ignore
@@ -31,12 +33,16 @@ const getStyle = (props : Partial<WidthProps>) => (key : Key) =>
   )
   : styles[key]
 
-
-
 // All keys are exclusive
 const conflicts: Set<Key>[] = [
   new Set(Object.keys(styles) as Key[])
 ]
+
+const merge = (rules: string[]) => (attributes: HTMLAttributes = {}) =>
+  rules.length === 0 ? attributes : ({
+    ...attributes,
+    style: rules.join(' ') + ('style' in attributes ? attributes.style + ' ' : '')
+  })
 
 /**
  * Add a width style to your component.
@@ -47,21 +53,21 @@ const conflicts: Set<Key>[] = [
  * (3) Now your component accepts width props such as `small`, `medium`, `stretch`.
  *
  * @param props Your component's props (or ...rest props if you have destructured them already)
+ * @param defaults These props are applied immediately and can be overridden by the user
+ * @param attributes Optional: To compose width, color, alignment, etc.
  * @returns the corresponding `{ style }` object
  */
 export const width = <TProps extends Partial<WidthProps>>(
   props: TProps,
   defaults: Key[] = []
-) => ({
-  style:
-    (Object.entries(props) as Entries<TProps>).reduce(
-      ((acc, [key, value]) =>
-        value && key in styles ?
-          acc.filter(accKey => !conflicts.find(set => set.has(accKey) && set.has(key)))
-            .concat([key])
-          : acc
-      ),
-      defaults
-    ).map(getStyle(props))
-     .join(' ')
-})
+) => merge (
+  (Object.entries(props) as Entries<TProps>).reduce(
+    ((acc, [key, value]) =>
+      value && key in styles ?
+        acc.filter(accKey => !conflicts.find(set => set.has(accKey) && set.has(key)))
+          .concat([key])
+        : acc
+    ),
+    defaults
+  ).map(getStyle(props))
+)

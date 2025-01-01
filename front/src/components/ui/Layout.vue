@@ -1,84 +1,97 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, color } from '~/composables/color'
+import { type WidthProps, width } from '~/composables/width'
+
 const props = defineProps<{
-  columnWidth?: number,
-  noGap?:true,
-  noRule?:true,
-  noWrap?:true
+  columnWidth?: string,
+  noGap?: true,
+  noRule?: true,
+  noWrap?: true
 }
   & { [P in "stack" | "grid" | "flex" | "columns" | "row" | "page"]?: true | string }
-  & { [C in "nav" | "aside" | "header" | "footer" | "main" | "label" | "form" | "h1" | "h2" | "h3" | "h4" | "h5"]?:true }>()
+  & { [C in "nav" | "aside" | "header" | "footer" | "main" | "label" | "form" | "h1" | "h2" | "h3" | "h4" | "h5"]?: true }
+  & (PastelProps | ColorProps | DefaultProps)
+  & RaisedProps
+  & VariantProps
+  & WidthProps>()
 
-  const columnWidth = props.columnWidth ?? 46
+const columnWidth = props.columnWidth ?? '46px'
 
+const attributes = computed(() => ({
+  ...color(props)(width(props)()),
+  layout:
+    props.grid === true ? 'grid' :
+      props.grid ? 'grid-custom' :
+        props.flex ? 'flex' :
+          props.columns ? 'columns' :
+            'stack'
+}))
 </script>
 
 <template>
-<component
-  :is="props.nav ? 'nav' : props.aside ? 'aside' : props.header ? 'header' : props.footer ? 'footer' : props.main ? 'main' : props.label ? 'label' : props.form ? 'form' : props.h1? 'h1' : props.h2? 'h2' : props.h3? 'h3' : props.h4? 'h4' : props.h5? 'h5' : 'div'"
-  :class="[
-  $style.layout,
-  noGap || $style.gap,
-  noWrap || $style.wrap,
-  props.grid ? $style[props.grid===true ? 'grid' : 'grid-custom']
-    : props.flex ? $style.flex
-      : props.columns? $style.columns
-        : $style.stack
-]">
-  <slot />
-</component>
+  <component
+    :is="props.nav ? 'nav' : props.aside ? 'aside' : props.header ? 'header' : props.footer ? 'footer' : props.main ? 'main' : props.label ? 'label' : props.form ? 'form' : props.h1 ? 'h1' : props.h2 ? 'h2' : props.h3 ? 'h3' : props.h4 ? 'h4' : props.h5 ? 'h5' : 'div'"
+    :class="[
+      $style.layout,
+      noGap || $style.gap,
+      noWrap || $style.wrap,
+    ]" v-bind="attributes">
+    <slot />
+  </component>
 </template>
 
 <style module>
-.layout{
-  transition:all .15s;
+.layout {
+  transition: all .15s;
 
   /* Override --gap with your preferred value */
 
-  &.gap {
-    gap: var(--gap, 32px);
-  }
+  gap: var(--gap, 32px);
   &:not(.gap) {
     gap: 0;
   }
 
   /* Growth */
 
-  &:has(:global(>.grow)){
-    >:not(:global(.grow)){
-      flex-grow:0;
+  &:has(:global(>.grow)) {
+    >:not(:global(.grow)) {
+      flex-grow: 0;
     }
   }
 
   /* Layout strategy */
 
-  &.columns {
+  &[layout=columns] {
     column-count: auto;
-    column-width: calc(v-bind(columnWidth) * 1px);
+    column-width: v-bind(columnWidth);
     display: block;
     column-rule: 1px solid v-bind("noRule ? 'transparent' : 'var(--border-color)'");
   }
 
-  &.grid {
+  &[layout=grid] {
     display: grid;
     grid-template-columns:
-      repeat(auto-fit, calc(v-bind(columnWidth) * 1px));
+      repeat(auto-fit, v-bind(columnWidth));
     grid-auto-flow: row dense;
-    place-content: center; /* If the grid has a fixed size smaller than its container, center it */
+    place-content: center;
+    /* If the grid has a fixed size smaller than its container, center it */
   }
 
-  &.grid-custom {
+  &[layout=grid-custom] {
     display: grid;
-    grid: v-bind("props.grid");
+    grid: v-bind(grid);
     grid-auto-flow: row dense;
-    place-content: center; /* If the grid has a fixed size smaller than its container, center it */
+    place-content: center;
+    /* If the grid has a fixed size smaller than its container, center it */
   }
 
-  &.stack {
+  &[layout=stack] {
     display: flex;
     flex-direction: column;
   }
 
-  &.flex {
+  &[layout=flex] {
     display: flex;
     flex-direction: row;
     flex-wrap: v-bind('props.noWrap ? "nowrap" : "wrap"');

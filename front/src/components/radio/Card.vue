@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { usePastel } from '~/composables/colors'
+import { usePastel } from '~/composables/color'
 import { FwCard, FwPlayButton } from '~/components'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'

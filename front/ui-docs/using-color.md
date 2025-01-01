@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { color, setColors } from "~/composables/colors.ts"
+import { color, setColors } from "~/composables/color"
 import { useRoute } from "vue-router"
 
 import Button from "~/components/ui/Button.vue"
@@ -59,12 +59,12 @@ import { color } from "~/composables/colors.ts";
 </script>
 
 <template>
-  <div v-bind="color({}, ['primary', 'solid', 'interactive', 'raised'])" />
+  <div v-bind="color({}, ['primary', 'solid', 'interactive', 'raised'])()" />
 </template>
 ```
 
 <div class="preview">
-  <div :class="$style.swatch" v-bind="color({}, ['primary', 'solid', 'interactive', 'raised'])" />
+  <div :class="$style.swatch" v-bind="color({}, ['primary', 'solid', 'interactive', 'raised'])()" />
 </div>
 
 </Layout>
@@ -86,7 +86,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div v-bind="color(props, ['primary', 'solid'])" />
+  <div v-bind="color(props, ['primary', 'solid'])()" />
 </template>
 ```
 

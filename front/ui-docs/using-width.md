@@ -1,16 +1,6 @@
 <script setup>
-import { color, setColors } from "~/composables/colors.ts"
-import { useRoute } from "vue-router"
-
-import Button from "~/components/ui/Button.vue"
 import Card from "~/components/ui/Card.vue"
-import Link from "~/components/ui/Link.vue"
 import Layout from "~/components/ui/Layout.vue"
-import Alert from "~/components/ui/Alert.vue"
-import Spacer from "~/components/ui/layout/Spacer.vue"
-
-const route = useRoute();
-const here = route.path
 </script>
 
 # Using widths

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type ColorProps, type DefaultProps, color } from '~/composables/colors';
+import { type ColorProps, type DefaultProps, color } from '~/composables/color';
 import { watchEffect } from 'vue';
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 
