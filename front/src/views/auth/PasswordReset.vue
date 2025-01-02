@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BackendError } from '~/types'
 
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, onMounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -44,9 +44,6 @@ const submit = async () => {
 
   isLoading.value = false
 }
-
-const emailInput = ref()
-onMounted(() => emailInput.value.focus())
 </script>
 
 <template>

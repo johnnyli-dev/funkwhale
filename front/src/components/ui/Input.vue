@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n';
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 
@@ -13,6 +13,8 @@ const { icon, placeholder, ...restProps } = defineProps<{
   search?: true,
   numeric?: true,
   label?: string,
+
+  autofocus? : boolean
 }>()
 
 // TODO(A11y): Add `inputmode="numeric" pattern="[0-9]*"` to input if model type is number:
@@ -33,6 +35,12 @@ const attributes = computed(() => ({
 }))
 
 const { t } = useI18n()
+
+const input = ref()
+
+onMounted(() => {
+  if (restProps.autofocus) input.value.focus();
+})
 
 const model = defineModel<string|number>()
 </script>

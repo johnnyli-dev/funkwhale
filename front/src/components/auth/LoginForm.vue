@@ -48,12 +48,6 @@ const labels = computed(() => ({
   usernamePlaceholder: t('components.auth.LoginForm.placeholder.username')
 }))
 
-const username = ref()
-onMounted(async () => {
-  await nextTick()
-  username.value?.focus()
-})
-
 const isLoading = ref(false)
 const errors = ref([] as string[])
 const submit = async () => {

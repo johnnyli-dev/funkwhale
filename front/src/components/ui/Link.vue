@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 import { type RouterLinkProps } from 'vue-router'
 import { type ColorProps, type DefaultProps, type VariantProps, color, isNoColors } from '~/composables/color';
@@ -13,6 +13,8 @@ const props = defineProps<{
 
   icon?: string;
   round?: true;
+
+  autofocus? : boolean
 } & RouterLinkProps
   & (ColorProps | DefaultProps)
   & VariantProps
@@ -26,6 +28,12 @@ const isExternalLink = computed(() =>
 const [fontWeight, activeFontWeight] = props.thickWhenActive ? [600, 900] : [400, 400]
 
 const isIconOnly = computed(() => !!props.icon)
+
+const button = ref()
+
+onMounted(() => {
+  if (props.autofocus) button.value.focus();
+})
 </script>
 
 <template>
@@ -34,6 +42,7 @@ const isIconOnly = computed(() => !!props.icon)
             width(props)(
             align(props)(
             )))"
+    ref="button"
     :class="[
       $style.link,
       round && $style['is-round'],
