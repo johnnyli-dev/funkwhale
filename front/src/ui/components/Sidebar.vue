@@ -91,7 +91,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 
 <!-- Sign up, Log in -->
       <div style="display:contents;" v-if="!store.state.auth.authenticated">
-        <Layout flex grow no-gap>
+        <Layout flex grow style="--gap:16px;">
           <Link :to="{ name: 'login' }"
             solid
             icon="bi-box-arrow-in-right"

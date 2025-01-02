@@ -31,13 +31,13 @@ const styles = {
 } as const;
 
 const getStyle = (props : Partial<AlignmentProps>) => ([key, value]: Entry<AlignmentProps>) =>
-  (trace(`getStyle: key=${key}, value=${value}`),
+  (
   typeof styles[key] === 'function' ?
-    (trace(`getStyle: key=${key}, value=${value}`), styles[key](
+    (styles[key](
       // We know that props[key] is a value accepted by styles[key]. The ts compiler is not so smart.
       // @ts-ignore
       (key in props && props[key]) ?
-        props[(trace(props[key]), trace(key))]
+        props[((props[key]), (key))]
       : value
     ))
   : styles[key]
@@ -73,14 +73,14 @@ export const align = <TProps extends Partial<AlignmentProps>>(
   props: TProps,
   defaults: Partial<AlignmentProps> = {}
 ) => merge (
-  trace((Object.entries(props) as Entries<TProps>).reduce(
+  ((Object.entries(props) as Entries<TProps>).reduce(
     ((acc, [key, value]) =>
       value && key in styles ?
         acc.filter(([accKey, _]) => !conflicts.find(set => set.has(accKey) && set.has(key)))
           .concat([[key, value]])
         : acc
     ),
-    trace(Object.entries(defaults)) as Entries<Partial<AlignmentProps>>
+    (Object.entries(defaults)) as Entries<Partial<AlignmentProps>>
   )).map(getStyle(props))
 )
 
