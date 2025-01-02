@@ -31,9 +31,9 @@ const isIconOnly = computed(() => !!props.icon)
 <template>
   <component :is="isExternalLink ? 'a' : 'RouterLink'"
     v-bind="color(props, ['interactive'])(
-            width(props, ['auto'])(
-            align(props, { alignText:'center' })
-            ()))"
+            width(props)(
+            align(props)(
+            )))"
     :class="[
       $style.link,
       round && $style['is-round'],
@@ -63,7 +63,6 @@ const isIconOnly = computed(() => !!props.icon)
     position: relative;
     display: inline-flex;
     white-space: nowrap;
-    justify-content: space-between;
 
     padding: 9px 10px 11px 10px;
     &.is-icon-only {
