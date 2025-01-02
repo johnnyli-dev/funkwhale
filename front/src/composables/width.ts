@@ -15,23 +15,23 @@ export type Key = KeysOfUnion<WidthProps>
 const styles = {
   minContent: 'width: min-content;',
   tiny: "width: 124px; grid-column: span 2;",
-  buttonWidth: "width: max(136px, min-content); grid-column: span 2; flex-grow: 0; align-self: start;",
+  buttonWidth: "width: 136px; grid-column: span 2; flex-grow: 0; min-width: min-content;",
   small: "width: 202px; grid-column: span 3;",
   medium: "width: 280px; grid-column: span 4;",
   auto: "width: auto;",
   full: "width: auto; grid-column: 1 / -1; place-self: stretch; flex-grow: 1;",
-  width: (w:string)=>`width: ${w}; flex-grow:0;`,
-} as const satisfies Record<Key, string|((w:string)=>string)>;
+  width: (w: string) => `width: ${w}; flex-grow:0;`,
+} as const satisfies Record<Key, string | ((w: string) => string)>;
 
-const getStyle = (props : Partial<WidthProps>) => (key : Key):string =>
+const getStyle = (props: Partial<WidthProps>) => (key: Key): string =>
   // @ts-ignore
-  (typeof styles[key] === 'function' && key in props) ?
+  typeof styles[key] === 'function' && key in props ?
     styles[key](
       // TODO: Make the typescript compiler understand `key in props`
       // @ts-ignore
       props[key]
-  )
-  : styles[key]
+    )
+    : styles[key]
 
 // All keys are exclusive
 const conflicts: Set<Key>[] = [
@@ -41,7 +41,7 @@ const conflicts: Set<Key>[] = [
 const merge = (rules: string[]) => (attributes: HTMLAttributes = {}) =>
   rules.length === 0 ? attributes : ({
     ...attributes,
-    style: rules.join(' ') + ('style' in attributes ? attributes.style + ' ' : '')
+    style: rules.join(' ') + ('style' in attributes ? ' ' + attributes.style : '')
   })
 
 /**
@@ -60,7 +60,7 @@ const merge = (rules: string[]) => (attributes: HTMLAttributes = {}) =>
 export const width = <TProps extends Partial<WidthProps>>(
   props: TProps,
   defaults: Key[] = []
-) => merge (
+) => merge(
   (Object.entries(props) as Entries<TProps>).reduce(
     ((acc, [key, value]) =>
       value && key in styles ?

@@ -91,6 +91,12 @@ onMounted(() => {
 
     line-height: 1em;
 
+    // Content
+
+    > span {
+      line-height: initial;
+    }
+
     // Decoration
 
     cursor: pointer;
