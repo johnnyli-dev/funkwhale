@@ -76,7 +76,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 
         <UserMenu/>
 
-        <Button round ghost icon="bi-list large" class="hide-on-desktop" @click="isCollapsed=!isCollapsed"/>
+        <Button round ghost icon="bi-list large" align-self="center" class="hide-on-desktop" @click="isCollapsed=!isCollapsed"/>
       </Layout>
     </Layout>
     <Layout no-gap stack :class="[$style['menu-links'], isCollapsed && 'hide-on-mobile']">
