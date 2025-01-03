@@ -5,6 +5,7 @@ import { color } from '~/composables/color';
 import Sidebar from '~/ui/components/Sidebar.vue'
 import ShortcutsModal from './modals/Shortcuts.vue'
 import LanguagesModal from './modals/Languages.vue'
+import UploadModal from './modals/Upload.vue';
 
 // Fake content
 onMounted(async () => {
@@ -17,9 +18,10 @@ onMounted(async () => {
 <template>
   <div class="funkwhale grid">
     <Sidebar/>
-    <RouterView v-bind="color({}, ['default', 'solid'])()" />
+    <RouterView v-bind="color({}, ['default', 'solid'])" />
     <LanguagesModal />
     <ShortcutsModal />
+    <UploadModal />
   </div>
 </template>
 
