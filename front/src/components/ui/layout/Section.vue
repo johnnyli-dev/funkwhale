@@ -12,6 +12,7 @@ import Activity from '~/components/ui/Activity.vue'
 
 const props = defineProps<{
   [M in 'tiny-items' | 'small-items' | 'medium-items']?: true }
+  & { alignLeft?: boolean;}
   & { [H in 'h1' | 'h2' | 'h3']?: string }
   & { action?: { text: string } & (RouterLinkProps | { onClick: (...args: any[]) => void | Promise<void> }) }>()
 
@@ -20,15 +21,18 @@ const [headingLevel, title] =
     : props.h2 ? ['h2', props.h2]
       : ['h3', props.h3]
 
-const headerGrid =
-  `auto / repeat(auto-fit, calc(46px * ${props['tiny-items'] ? 2 : props['small-items'] ? 3 : 4} + 32px * 2))`
+const numberOfColumnsPerItem =
+  'tinyItems' in props && props.tinyItems ? 2 : 'smallItems' in props && props['smallItems'] ? 3 : 4
 
-console.log(headerGrid);
+const headerGrid =
+  `auto / repeat(auto-fit, calc(46px * ${numberOfColumnsPerItem} + 32px * ${numberOfColumnsPerItem - 1}))`
 </script>
 
 <template>
   <section>
-    <Layout header :grid="headerGrid">
+    <Layout header :grid="headerGrid"
+     :style="'alignLeft' in props && props.alignLeft  ? 'justify-content: start' : ''"
+    >
 
       <!-- The title row's width is a multiple of the expected items' column span -->
       <Layout flex no-gap
@@ -37,7 +41,7 @@ console.log(headerGrid);
         <!-- Set distance between baseline and previous row -->
         <Spacer v
             :size="64"
-            style="outline:1px solid red; align-self: baseline;"
+            style="align-self: baseline;"
         />
         <!-- Flexible row content -->
         <!-- Note that the `h3` uses its padding to create the 24px bottom gap -->
@@ -62,69 +66,11 @@ console.log(headerGrid);
       </Layout>
     </Layout>
     <Layout main
+      style="position:relative;"
+     :style="'alignLeft' in props && props.alignLeft  ? 'justify-content: start' : ''"
       grid="auto / repeat(auto-fit, 46px)"
     >
       <slot />
     </Layout>
   </section>
 </template>
-
-<style module>
-.layout {
-  transition: all .15s;
-
-  /* Override --gap with your preferred value */
-
-  gap: var(--gap, v-bind(gapWidth));
-
-  &:not(.gap) {
-    gap: 0;
-  }
-
-  /* Growth */
-
-  &:has(:global(>.grow)) {
-    >:not(:global(.grow)) {
-      flex-grow: 0;
-    }
-  }
-
-  /* Layout strategy */
-
-  &[layout=columns] {
-    column-count: auto;
-    column-width: v-bind(columnWidth);
-    display: block;
-    column-rule: 1px solid v-bind("noRule ? 'transparent' : 'var(--border-color)'");
-  }
-
-  &[layout=grid] {
-    display: grid;
-    grid-template-columns:
-      repeat(auto-fit, v-bind(columnWidth));
-    grid-auto-flow: row dense;
-    place-content: center;
-    /* If the grid has a fixed size smaller than its container, center it */
-  }
-
-  &[layout=grid-custom] {
-    display: grid;
-    grid: v-bind(grid);
-    grid-auto-flow: row dense;
-    place-content: center;
-    /* If the grid has a fixed size smaller than its container, center it */
-  }
-
-  &[layout=stack] {
-    display: flex;
-    flex-direction: column;
-  }
-
-  &[layout=flex] {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: v-bind('props.noWrap ? "nowrap" : "wrap"');
-  }
-
-}
-</style>
