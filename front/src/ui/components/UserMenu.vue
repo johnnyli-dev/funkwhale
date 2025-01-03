@@ -70,21 +70,18 @@ const labels = computed(() => ({
           {{ labels.notifications }}
         </Link>
       </PopoverItem>
-      <PopoverItem v-if="store.state.auth.authenticated">
-        <Link
-          :to="{name: 'profile.overview', params: { username: store.state.auth.username },}"
-          icon="bi-person-fill"
-          >
-          {{ labels.profile }}
-        </Link>
-      </PopoverItem>
-      <PopoverItem v-if="store.state.auth.authenticated">
-        <Link
-          :to="{ path: '/settings' }"
-          icon="bi-gear-fill"
+      <PopoverItem
+        v-if="store.state.auth.authenticated"
+        :to="{name: 'profile.overview', params: { username: store.state.auth.username },}"
         >
+        <i class="bi bi-person-fill"/>
+        {{ labels.profile }}
+      </PopoverItem>
+      <PopoverItem v-if="store.state.auth.authenticated"
+        :to="{ path: '/settings' }"
+        >
+          <i class="bi bi-gear-fill" />
           {{ labels.settings }}
-        </Link>
       </PopoverItem>
       <hr v-if="store.state.auth.authenticated"/>
       <PopoverItem @click="store.commit('ui/toggleModal', 'languages')"
