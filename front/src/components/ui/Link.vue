@@ -15,6 +15,7 @@ const props = defineProps<{
   round?: true;
 
   autofocus? : boolean
+  forceUnderline? : true
 } & RouterLinkProps
   & (ColorProps | DefaultProps)
   & VariantProps
@@ -47,7 +48,7 @@ onMounted(() => {
       $style.link,
       round && $style['is-round'],
       isIconOnly && $style['is-icon-only'],
-      isNoColors(props) && $style['force-underline'],
+      (isNoColors(props) || props.forceUnderline) && $style['force-underline'],
       isNoColors(props) && $style['no-spacing'],
     ]"
     :href="isExternalLink ? to.toString() : undefined"
