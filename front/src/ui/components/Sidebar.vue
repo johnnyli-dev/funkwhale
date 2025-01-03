@@ -15,7 +15,7 @@ import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
 import { useRoute } from 'vue-router'
 
-const isCollapsed = ref(false)
+const isCollapsed = ref(true)
 
 const route = useRoute()
 watch(() => route.path, () => ( isCollapsed.value = true ))
