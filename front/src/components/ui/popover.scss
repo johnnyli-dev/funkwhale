@@ -65,6 +65,8 @@
 
     .popover-item {
       cursor: pointer;
+      color: var(--color) !important;
+      text-decoration: none;
       padding-left: 8px;
       height: 32px;
       display: flex;
