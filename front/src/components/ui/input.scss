@@ -25,7 +25,7 @@
     }
 
     @include light-theme {
-      --fw-bg-color: var(--fw-gray-100);
+      --fw-bg-color: var(--fw-gray-200);
       --fw-border-color: var(--fw-bg-color);
       --fw-placeholder-color: var(--fw-gray-600);
 
@@ -128,4 +128,55 @@
   &:has(>.search)>input {
     padding-right: 140px;
   }
+}
+
+form.ui.form {
+  select.dropdown {
+    /* display: none !important; */
+  }
+  select.dropdown {
+    display: block;
+    height: 44px;
+    margin-top: 7px;
+    border-radius: var(--fw-border-radius);
+    font-size: 14px;
+    font-family: $font-main;
+    line-height: 28px;
+    border: 12px solid transparent;
+    padding: 0px 12px;
+    color: var(--input-color);
+    -webkit-transition: color .1s ease, border-color .1s ease;
+    transition: color .1s ease, border-color .1s ease;
+
+    @include light-theme {
+      color: var(--fw-gray-800);
+      background-color: var(--fw-gray-200);
+      border-color: transparent;
+
+      &:hover {
+        outline: 4px solid var(--fw-gray-300);
+      }
+
+      &:focus-within {
+        outline: 4px solid var(--fw-primary);
+      }
+    }
+
+    @include dark-theme {
+      color: var(--fw-gray-300);
+      background-color: var(--fw-gray-850);
+      border-color: var(--fw-gray-850);
+
+      &:hover,
+      &:focus-visible {
+        outline: 4px solid var(--fw-gray-700);
+        outline-offset: -4px;
+      }
+    }
+
+    & option {
+      color: red;
+    }
+  }
+  .selection.active.dropdown, .ui.selection.active.dropdown .menu {}
 }

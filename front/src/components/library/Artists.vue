@@ -145,12 +145,13 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         <Input
           v-model="tags"
           :label="t('components.library.Artists.label.tags')"
+          style="max-width: 150px;"
         />
         <select
           id="artist-ordering"
           :label="t('components.library.Artists.ordering.label')"
           v-model="ordering"
-          class="ui dropdown"
+          class="dropdown"
         >
           <option
             v-for="(option, key) in orderingOptions"
