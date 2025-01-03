@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import type { RouterLinkProps } from 'vue-router';
+import type { RouterLinkProps } from 'vue-router'
 
-import Card from '~/components/ui/Card.vue'
 import Layout from '~/components/ui/Layout.vue'
-import Toggle from '~/components/ui/Toggle.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
 import Button from '~/components/ui/Button.vue'
 import Link from '~/components/ui/Link.vue'
-import Activity from '~/components/ui/Activity.vue'
 
 const props = defineProps<{
   [M in 'tiny-items' | 'small-items' | 'medium-items']?: true }
