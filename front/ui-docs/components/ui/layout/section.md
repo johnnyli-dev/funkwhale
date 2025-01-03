@@ -9,7 +9,7 @@ import Toggle from '~/components/ui/Toggle.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
 import Button from '~/components/ui/Button.vue'
 import Activity from '~/components/ui/Activity.vue'
-import LayoutSection from '~/components/ui/layout/Section.vue'
+import Section from '~/components/ui/layout/Section.vue'
 
 const alignLeft = ref(false)
 
@@ -108,13 +108,19 @@ const user: User = {
 
 # Layout section
 
-## Alignment
+Sections divide the page vertically. Choose an appropriate heading level for each section: `h1` or `h2` or `h3`.
+
+```vue-html
+<Section h3="My title" />
+```
+
+### Align the section to the page
 
 ```vue-html
 <Section alignLeft />
 ```
 
-## Item width
+### Make the section header align with the section contents
 
 Do you want to align the header to tiny, small or medium items?
 
@@ -122,29 +128,28 @@ Do you want to align the header to tiny, small or medium items?
 <Section medium-items />
 ```
 
-## Heading
+### Provide an action
 
-`h1` or `h2` or `h3` `="title"`
-
-```vue-html
-<Section h3="My title" />
-```
-
-## Action
-
-Will be shown on the right side of the header
-
-### (a) Add a link:
+The link or button will be shown on the right side of the header.
 
 ```vue-html
-<Section :action="{ text:'more...', to:'/' }" />
+<Section h3="With a link" :action="{ text:'My library', to:'/' }" />
+
+<Section h3="With a button" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 ```
 
-### (b) Or a button:
+<Section h3="With a link" :action="{ text:'My library', to:'/' }" />
+<Section h3="With a button" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 
-```vue-html
-<Section :action="{ text:'more...', onClick:'loadMore' }" />
+You can add props to the Link or Button, for example to make them `primary` or add an icon:
+
+```vue-html{1}
+<Section solid primary icon="bi-star"
+    h3="Do it!" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 ```
+
+<Section solid primary icon="bi-star"
+    h3="Do it!" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 
 ## Example
 
@@ -153,24 +158,17 @@ Will be shown on the right side of the header
 <Toggle v-model="alignLeft" label="Left-align the layout"/>
 </Layout>
 
----
-
-<div class="preview" style="margin: 0 -40px; padding: 0 25px;">
-
-<LayoutSection :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'more...', to:'/' }">
+<Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'more...', to:'/' }">
     <Card small title="Relatively Long Album Name">
         Artist Name
-        13 tracks
     </Card>
     <Card small title="Relatively Long Album Name">
         Artist Name
-        13 tracks
     </Card>
     <Card small title="Relatively Long Album Name">
         Artist Name
-        13 tracks
     </Card>
-</LayoutSection>
+</Section>
 
 <LayoutSection
     :alignLeft="alignLeft"
@@ -182,8 +180,6 @@ Will be shown on the right side of the header
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
 </LayoutSection>
-
-</div>
 ```
 
 <Layout flex>
@@ -194,25 +190,31 @@ Will be shown on the right side of the header
 
 <div class="preview" style="margin: 0 -40px; padding: 0 25px;">
 
-<LayoutSection :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'more...', to:'/' }">
+<Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'Go to library', to:'/' }">
     <Card small title="Relatively Long Album Name">
         Artist Name
-        13 tracks
     </Card>
     <Card small title="Relatively Long Album Name">
         Artist Name
-        13 tracks
     </Card>
     <Card small title="Relatively Long Album Name">
         Artist Name
-        13 tracks
     </Card>
-</LayoutSection>
+</Section>
 
-<LayoutSection :alignLeft="alignLeft" medium-items h3="Activities (medium items)" :action="{ text:'more...', to:'/' }">
+<Section :alignLeft="alignLeft" medium-items h3="Activities (medium items)" :action="{ text:'Delete selected items', onClick:()=>console.log('Deleted :-)') }">
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
-</LayoutSection>
+</Section>
 
 </div>
+
+## Responsivity
+
+- Cards and Activities snap to the grid columns. They have intrinsic widths, expressed in the number of columns they span. For Card, it is 3 and for Activity, it is 4.
+- On a typical laptop screen, you will have 4 albums or 3 activities side-by-side. On a typical mobile screen, you will have 1 medium card or 2 small ones in a row.
+- The remaining space is evenly distributed.
+- Title rows align with the content below them.
+
+Resize the window to observe how the items move.
