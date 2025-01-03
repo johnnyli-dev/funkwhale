@@ -35,8 +35,8 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 </script>
 
 <template>
-  <Layout aside :class="[$style.sidebar, $style['sticky-content']]" default solid raised>
-    <Layout flex no-gap header style="justify-content:space-between; padding-right:8px;">
+  <Layout aside default solid raised gap-12 :class="[$style.sidebar, $style['sticky-content']]">
+    <Layout header flex no-gap style="justify-content:space-between; padding-right:8px;">
       <Link
         :to="{name: logoUrl}"
         :class="$style['logo']"
@@ -55,10 +55,13 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         >
         </Link>
 
-        <Link to="/upload"
+        <Button
+          align-self="center"
           round icon="bi-upload"
           class="is-icon-only"
           ghost
+          @click="store.commit('ui/toggleModal', 'upload')"
+          :aria-pressed="store.state.ui.modalsOpen.has('languages') || undefined"
         >
           <Transition>
             <div
@@ -72,7 +75,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
               />
             </div>
           </Transition>
-        </Link>
+        </Button>
 
         <UserMenu/>
 

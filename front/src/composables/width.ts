@@ -26,11 +26,13 @@ const styles = {
 const getStyle = (props: Partial<WidthProps>) => (key: Key): string =>
   // @ts-ignore
   typeof styles[key] === 'function' && key in props ?
+    // @ts-ignore
     styles[key](
       // TODO: Make the typescript compiler understand `key in props`
       // @ts-ignore
       props[key]
     )
+
     : styles[key]
 
 // All keys are exclusive

@@ -158,6 +158,16 @@ const sortedFiles = computed(() => {
 
 const hasActiveUploads = computed(() => files.value.some(file => file.active))
 
+// const isOpen = computed({
+//   get() {
+//     return store.state.ui.modalsOpen.has(modalName);
+//   },
+//   set(value) {
+//     store.commit('ui/setModal', [modalName, value]);
+//   }
+// })
+
+
 //
 // Quota status
 //

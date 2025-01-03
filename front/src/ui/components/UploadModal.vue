@@ -3,10 +3,13 @@ import { computed, ref, reactive } from 'vue'
 import { useUploadsStore } from '~/ui/stores/upload'
 import { bytesToHumanSize } from '~/ui/composables/bytes'
 import { useRouter } from 'vue-router'
+import { useStore } from '~/store'
 import UploadList from '~/ui/components/UploadList.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
 import Modal from '~/components/ui/Modal.vue'
+import Input from '~/components/ui/Input.vue'
+import FileUploadWidget from '~/components/library/FileUploadWidget.vue'
 
 const uploads = useUploadsStore()
 
@@ -67,23 +70,35 @@ const sortItems = reactive([
 ])
 const currentSort = ref(sortItems[0])
 
+const store = useStore()
+
 // Filtering
 const filterItems = reactive([
   { label: 'All', value: 'all' }
 ])
 const currentFilter = ref(filterItems[0])
+
+const modalName = 'upload'
+
+const isOpen = computed({
+  get() {
+    return store.state.ui.modalsOpen.has(modalName);
+  },
+  set(value) {
+    store.commit('ui/setModal', [modalName, value]);
+  }
+})
 </script>
 
 <template>
   <Modal
-    v-model="libraryOpen"
-    title="Upload music to library"
+    v-model="isOpen"
+    title="Upload..."
   >
     <template #alert="closeAlert">
       <Alert yellow>
         Before uploading, please ensure your files are tagged properly.
         We recommend using Picard for that purpose.
-
         <template #actions>
           <Button @click="closeAlert">
             Got it
@@ -92,8 +107,9 @@ const currentFilter = ref(filterItems[0])
       </Alert>
     </template>
 
-    <FwFileInput
-      :accept="['.flac', '.ogg', '.opus', '.mp3', '.aac', '.aif', '.aiff', '.m4a']"
+    <Input
+      type="file"
+      :accept="['.flac', '.ogg', '.opus', '.mp3', '.aac', '.aif', '.aiff', '.m4a'].join(', ')"
       multiple
       auto-reset
       @files="processFiles"

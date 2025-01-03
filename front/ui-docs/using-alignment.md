@@ -14,23 +14,21 @@ You can align items inside `flex` and `grid` layouts.
 
 <template
 v-for="alignment in ['start', 'center', 'end', 'auto', 'baseline', 'stretch']"
-:key="alignment"
+:key="alignment">
 
->
-
-<div style="position:relative;place-self:stretch; grid-area: span 2 / span 2; min-height: 72px; border:.5px solid red; display:grid; grid: 1fr / 1fr; grid-auto-flow: column;"
->
-<Button auto primary :align-self="alignment">🐌</Button>
+  <div style="position:relative;place-self:stretch; grid-area: span 2 / span 2; min-height: 72px; border:.5px solid red; display:grid; grid: 1fr / 1fr; grid-auto-flow: column;"
+  >
+  <Button auto primary :align-self="alignment">🐌</Button>
 _
+
 <span style="position:absolute; right: 0; margin-left:-20px; bottom:0;">align-self={{ alignment }}</span>
-</div>
+
+  </div>
 </template>
 
 <template
 v-for="alignment in ['center', 'stretch']"
-:key="alignment"
-
->
+:key="alignment">
 
 <div style="position:relative;place-self:stretch; grid-area: span 2 / span 2; min-height: 72px; border:.5px solid red; display:grid; grid: 1fr / 1fr; grid-auto-flow: column;"
 >
