@@ -50,12 +50,14 @@ const headerGrid =
           ghost thin auto align-self="baseline"
           style="grid-column:-1;"
           :onClick="props.action.onClick"
-        >
+          v-bind="$attrs"
+          >
           {{ props.action.text }}
         </Button>
         <Link v-if="props.action && 'to' in props.action"
-          ghost thin auto align-self="baseline"
+          ghost force-underline thin align-self="baseline"
           :to="props.action.to"
+          v-bind="$attrs"
         >
           {{ props.action.text }}
         </Link>
