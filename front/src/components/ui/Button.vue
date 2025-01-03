@@ -8,8 +8,6 @@ import { type AlignmentProps, align } from '~/composables/alignment'
 import Loader from '~/components/ui/Loader.vue'
 
 const props = defineProps<{
-  alignText?: 'left' | 'center' | 'right'
-  alignSelf?: 'start' | 'center' | 'end' | 'baseline'
   thin?: true
 
   isActive?: boolean
