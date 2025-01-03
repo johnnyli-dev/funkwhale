@@ -9,7 +9,7 @@ import Toggle from '~/components/ui/Toggle.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
 import Button from '~/components/ui/Button.vue'
 import Activity from '~/components/ui/Activity.vue'
-import Section from '~/components/ui/layout/Section.vue'
+import LayoutSection from '~/components/ui/layout/Section.vue'
 
 const alignLeft = ref(false)
 
@@ -116,7 +116,7 @@ const user: User = {
 
 <div class="preview" style="margin: 0 -40px; padding: 0 25px;">
 
-<Section small-items h1="Hello" :action="{ text:'more...', to:'/' }">
+<LayoutSection :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'more...', to:'/' }">
     <Card small title="Relatively Long Album Name">
         Artist Name
         13 tracks
@@ -129,99 +129,12 @@ const user: User = {
         Artist Name
         13 tracks
     </Card>
-</Section>
+</LayoutSection>
 
-<Layout
-grid="auto / repeat(auto-fit, calc(46px _ 3 + 32px _ 2))"
-v-bind="attributes"
-
->
-
-    <!-- The title row's width is a multiple of 3 rows -->
-    <Layout flex no-gap
-        style="grid-column: 1 / -1; align-self: baseline;"
-    >
-        <!-- Set distance between baseline and previous row -->
-        <Spacer v
-            :size="64"
-            style="outline:1px solid red; align-self: baseline;"
-        />
-        <!-- Flexible row content -->
-        <!-- Note that the `h3` uses its padding to create the 24px bottom gap -->
-        <h3 style="align-self: baseline; padding:0  0 24px 10px; margin:0;">
-            Albums
-        </h3>
-        <Spacer grow />
-        <Button ghost thin auto align-self="baseline"
-            style="grid-column:-1;"
-        >
-            Show all
-        </Button>
-    </Layout>
-
-</Layout>
-<Layout solid default
-    style="position:relative;"
-    grid="auto / repeat(auto-fit, 46px)"
-    v-bind="attributes"
->
-    <Card small title="Relatively Long Album Name">
-        Artist Name
-        13 tracks
-    </Card>
-    <Card small title="Relatively Long Album Name">
-        Artist Name
-        13 tracks
-    </Card>
-    <Card small title="Relatively Long Album Name">
-        Artist Name
-        13 tracks
-    </Card>
-    <Card small title="Relatively Long Album Name">
-        Artist Name
-        13 tracks
-    </Card>
-    <Card small title="Relatively Long Album Name">
-        Artist Name
-        13 tracks
-    </Card>
-</Layout>
-
-<Layout
-grid="auto / repeat(auto-fit, calc(46px _ 4 + 32px _ 3))"
-v-bind="attributes"
-
->
-
-    <Layout flex no-gap
-        style="grid-column: 1 / -1; align-self: baseline;"
-    >
-        <!-- Set distance between baseline and previous row -->
-        <Spacer v
-            :size="64"
-            style="outline:1px solid red; align-self: baseline;"
-        />
-        <!-- Flexible row content -->
-        <!-- Note that the `h3` uses its padding to create the 24px bottom gap -->
-        <h3 style="align-self: baseline; padding:0  0 24px 10px; margin:0;">
-            Tracks
-        </h3>
-        <Spacer grow />
-        <Button ghost thin auto align-self="baseline"
-            style="grid-column:-1;"
-        >
-            Show all
-        </Button>
-    </Layout>
-
-</Layout>
-<Layout solid default
-    style="position:relative;"
-    grid="auto / repeat(auto-fit, 46px)"
-    v-bind="attributes"
->
+<LayoutSection :alignLeft="alignLeft" medium-items h3="Activities (medium items)" :action="{ text:'more...', to:'/' }">
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
-</Layout>
+</LayoutSection>
+
 </div>

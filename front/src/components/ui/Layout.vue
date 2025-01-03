@@ -31,8 +31,6 @@ const attributes = computed(() => ({
           props.columns ? 'columns' :
             'stack'
 }))
-
-console.log("GRID", props.grid, props.grid ? 'grid-custom' : 'none')
 </script>
 
 <template>
