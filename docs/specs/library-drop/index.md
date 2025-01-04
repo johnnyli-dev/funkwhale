@@ -15,4 +15,6 @@ A new endpoint to move upload from one library to another : `PATCH` on `api/v2/u
 New `description` field on playlist, to inherit from the `description` field of Library
 
 Library Follows will be transformed to user follow.
-The schedule_scan function of the library
+The schedule_scan function of the library still exist and allow federation of audio content
+
+During user creation, built-in libraries are generated automatically by `create_user_libraries`
