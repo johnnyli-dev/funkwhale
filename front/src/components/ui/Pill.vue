@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type ColorProps, type PastelProps, color } from '~/composables/color'
+import { type ColorProps, type PastelProps, type VariantProps, color } from '~/composables/color'
 
 const emit = defineEmits<{
   click: [event: MouseEvent]
@@ -7,13 +7,14 @@ const emit = defineEmits<{
 const handleClick = (event: MouseEvent) => {
   emit('click', event)
 }
-const props = defineProps<PastelProps | ColorProps>()
+const props = defineProps<{ noUnderline?:true } & (PastelProps | ColorProps) & VariantProps>()
 </script>
 
 <template>
   <button
-    class="funkwhale pill outline"
-    v-bind="color(props, ['interactive'])()"
+    class="funkwhale pill"
+    :class="props.noUnderline && 'no-underline'"
+    v-bind="color(props, ['interactive', 'outline'])()"
     @click.stop="handleClick"
   >
     <div v-if="!!$slots.image" class="pill-image">

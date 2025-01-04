@@ -16,7 +16,6 @@
     font-size: small;
 
     border-radius: 100vh;
-    margin: 0 0.5ch;
 
     > .pill-content {
       padding: 0.5em 0.75em;
@@ -45,7 +44,7 @@
       }
     }
 
-    &:hover {
+    &:hover:not(.no-underline) {
       text-decoration: underline;
     }
 

@@ -60,6 +60,7 @@ export default defineConfig({
           { text: 'Loader', link: '/components/ui/loader' },
           { text: 'Modal', link: '/components/ui/modal' },
           { text: 'Pill', link: '/components/ui/pill' },
+          { text: 'List of pills', link: '/components/ui/pills' },
         ],
       },
     ],
