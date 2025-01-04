@@ -304,7 +304,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
       flex-grow: 1;
 
       nav > a {
-        padding-left: 20px;
 
         &:global(.active) {
           border: none;
