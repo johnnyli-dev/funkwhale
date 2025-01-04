@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "vue";
 
 export type WidthProps =
   | { minContent?: true }
+  | { iconWidth?: true }
   | { tiny?: true }
   | { buttonWidth?: true }
   | { small?: true }
@@ -14,6 +15,7 @@ export type Key = KeysOfUnion<WidthProps>
 
 const styles = {
   minContent: 'width: min-content;',
+  iconWidth: 'width: 40px;',
   tiny: "width: 124px; grid-column: span 2;",
   buttonWidth: "width: 136px; grid-column: span 2; flex-grow: 0; min-width: min-content;",
   small: "width: 202px; grid-column: span 3;",

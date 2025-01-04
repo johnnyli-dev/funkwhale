@@ -58,7 +58,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         <Button
           align-self="center"
           round icon="bi-upload"
-          class="is-icon-only"
+          icon-width
           ghost
           @click="store.commit('ui/toggleModal', 'upload')"
           :aria-pressed="store.state.ui.modalsOpen.has('languages') || undefined"
