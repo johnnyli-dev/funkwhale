@@ -9,3 +9,10 @@ We now have playlist, use complained about library not being clearly defined.
 ## Backend
 
 A new endpoint to move upload from one library to another : `PATCH` on `api/v2/uploads/bulk-update` with `[{"uuid": "uuid1", "privacy_level": "public"}]`
+
+### Migration from Libraries to Playlist
+
+New `description` field on playlist, to inherit from the `description` field of Library
+
+Library Follows will be transformed to user follow.
+The schedule_scan function of the library
