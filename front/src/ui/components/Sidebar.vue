@@ -35,7 +35,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 </script>
 
 <template>
-  <Layout aside default solid raised gap-12 :class="[$style.sidebar, $style['sticky-content']]">
+  <Layout aside default solid gap-12 :class="[$style.sidebar, $style['sticky-content']]">
     <Layout header flex no-gap style="justify-content:space-between; padding-right:8px;">
       <Link
         :to="{name: logoUrl}"
@@ -57,8 +57,10 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 
         <Button
           align-self="center"
-          round icon="bi-upload"
+          round
+          icon="bi-upload"
           icon-width
+          :class="[$style.button]"
           ghost
           @click="store.commit('ui/toggleModal', 'upload')"
           :aria-pressed="store.state.ui.modalsOpen.has('languages') || undefined"
@@ -86,6 +88,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
       <div :class="$style.search">
         <Input
           v-model="searchQuery"
+          raised
           type="search"
           icon="bi-search"
           :placeholder="t('components.audio.SearchBar.placeholder.search')"
@@ -189,13 +192,27 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 </template>
 
 <style module lang="scss">
-
 .sidebar {
+  @include dark-theme {
+    background-color: var(--fw-gray-950);
+    /* TODO: Fix */
+  }
   .logo {
     display: block;
     width: 40px;
     height: 40px;
     margin: 16px;
+  }
+
+  header {
+    & > nav {
+      a,
+      button.button {
+        height: 40px;
+        width: 40px;
+        padding: 10px;
+      }
+    }
   }
 
   &.sticky-content {
@@ -284,7 +301,17 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
     }
     .menu-links {
       padding: 0 16px 32px;
-      flex-grow: 1
+      flex-grow: 1;
+
+      nav > a {
+        padding-left: 20px;
+
+        &:global(.active) {
+          border: none;
+        }
+
+      }
+
     }
   }
 
