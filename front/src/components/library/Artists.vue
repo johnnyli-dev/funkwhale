@@ -30,7 +30,6 @@ import useOrdering from '~/composables/navigation/useOrdering'
 import useErrorHandler from '~/composables/useErrorHandler'
 import usePage from '~/composables/navigation/usePage'
 import useLogger from '~/composables/useLogger'
-import Section from '../ui/layout/Section.vue'
 
 interface Props extends OrderingProps {
   scope?: 'me' | 'all'
@@ -127,9 +126,6 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 </script>
 
 <template>
-  <Section h1="">
-
-  </Section>
     <Layout stack main v-title="labels.title">
       <h2>
         {{ t('components.library.Artists.header.browse') }}

@@ -16,9 +16,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="funkwhale grid">
+  <div class="funkwhale responsive">
     <Sidebar/>
-    <RouterView v-bind="color({}, ['default', 'solid'])" />
+    <RouterView v-bind="color({}, ['default', 'solid'])()" />
     <LanguagesModal />
     <ShortcutsModal />
     <UploadModal />
@@ -26,7 +26,7 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
-.grid {
+.responsive {
   display: grid !important;
   grid-template-columns: 100%;
   grid-template-rows: min-content;
