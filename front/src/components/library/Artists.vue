@@ -24,6 +24,7 @@ import Input from '~/components/ui/Input.vue'
 import Toggle from '~/components/ui/Toggle.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
+import Pills from '~/components/ui/Pills.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -122,6 +123,11 @@ const labels = computed(() => ({
   title: t('components.library.Artists.title')
 }))
 
+const tagList = computed(() => ({
+  current: tags.value,
+  others: []
+}))
+
 const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value].sort((a, b) => a - b)))
 </script>
 
@@ -143,8 +149,8 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           :placeholder="labels.searchPlaceholder"
         >
         </Input>
-        <Input
-          v-model="tags"
+        <Pills
+          v-model="tagList"
           :label="t('components.library.Artists.label.tags')"
           style="max-width: 150px;"
         />
