@@ -55,7 +55,7 @@ Want to fix colors?
 
 ```vue
 <script setup>
-import { color } from "~/composables/colors.ts";
+import { color } from "~/composables/color.ts";
 </script>
 
 <template>

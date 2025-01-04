@@ -88,14 +88,15 @@ onMounted(() => {
 
     // Layout
 
-    --padding: 10px;
+    --padding: 16px;
+    --shift-by: 0.5px;
 
     position: relative;
     display: inline-flex;
     white-space: nowrap;
     justify-content: space-between;
 
-    padding: 9px var(--padding) 11px var(--padding);
+    padding: calc(var(--padding) - var(--shift-by)) var(--padding) calc(var(--padding) + var(--shift-by)) var(--padding);
     &.is-icon-only {
       padding: var(--padding);
     }

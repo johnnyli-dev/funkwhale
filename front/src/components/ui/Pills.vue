@@ -66,28 +66,35 @@ const deselectPill = (value:string) =>
     <!-- List of Pills -->
 
     <Layout flex gap-8
-      style="padding:4px; border-radius: 18px;"
       v-bind="color({}, ['solid', 'default', 'raised'])()"
       :class="$style.list"
     >
-      <Pill solid v-for="value in model.current" v-if="!model.others">
+      <Pill outline raised
+        v-for="value in model.current"
+        v-if="!model.others"
+        :class="$style.pill"
+      >
         <span>{{ value }}</span>
       </Pill>
-      <Pill solid no-underline @click="deselectPill(value)" v-for="value in model.current" v-if="model.others">
+      <Pill outline raised
+        no-underline @click="deselectPill(value)"
+        v-for="value in model.current"
+        v-if="model.others"
+        :class="$style.pill"
+      >
         <span :class="$style['pill-content']">{{ value }}</span>   ×
       </Pill>
 
-      <Spacer h grow />
-
       <!-- Add more pills -->
 
-      <select v-if="model.others"
+      <select
+        v-if="model.others"
         name="dropdown"
         v-model="selectedLabel"
         :class="$style.dropdown"
         @change="e => e.target.value='+'"
       >
-        <option value="+">+</option>
+        <option value="+"></option>
         <option v-for="value in model.others" :value="value">
           {{ value }}
         </option>
@@ -96,28 +103,47 @@ const deselectPill = (value:string) =>
   </Layout>
 </template>
 
-<style module>
+<style module lang="scss">
   .pills {
     >.label {
       margin-top: -18px;
       padding-bottom: 8px;
-      font-size:14px;
-      font-weight:600;
+      font-size: 14px;
+      font-weight: 600;
     }
-    >.list{
+    >.list {
+      padding:4px;
+      border-radius: 24px;
+
+      min-height: 48px;
+      min-width: 160px;
+
       >:is(:hover, :focus-visible) .pill-content {
         text-decoration: line-through !important;
+      }
+      > .pill {
+        margin: 4px;
+        padding: 2px;
       }
       >.dropdown{
         border-radius: 15px;
         padding: 2px 11.25px;
-        width:30px;
-      }
-      >.dropdown:focus-visible {
-        outline: 3px solid var(--fw-secondary);
-        outline-offset: 2px;
+        flex-grow: 1;
+        text-align: right;
+        background: transparent;
+        appearance: auto;
+        margin-right: 12px;
+
+        // From vitepress default, needed for app
+        border: 0;
+        color: inherit;
       }
     }
-
+    &:hover>.list {
+      box-shadow: inset 0 0 0 4px var(--border-color)
+    }
+    :has(>.dropdown:focus) {
+      box-shadow: inset 0 0 0 4px var(--focus-ring-color)
+    }
   }
 </style>

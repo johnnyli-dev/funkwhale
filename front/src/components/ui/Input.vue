@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n';
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
+import { color } from "~/composables/color.ts";
 
 import Button from "~/components/ui/Button.vue"
 import Layout from "~/components/ui/Layout.vue"
@@ -59,7 +60,7 @@ const model = defineModel<string|number>()
     </span>
 
     <input
-    v-bind="{...$attrs, ...attributes}"
+    v-bind="{...$attrs, ...attributes, ...color({}, ['default', 'raised', 'solid'])()}"
     v-model="model"
     ref="input"
     :placeholder="placeholder"
@@ -81,7 +82,7 @@ const model = defineModel<string|number>()
     <!-- Right side -->
 
     <div v-if="$slots['input-right']" class="input-right">
-      <span>
+      <span class="span-right">
         <slot name="input-right" />
       </span>
     </div>

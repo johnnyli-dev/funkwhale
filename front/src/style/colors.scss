@@ -82,6 +82,8 @@
 // Light theme
 
 :is(body.theme-light, html:not(.dark)>body:not(.theme-dark)), .force-light-theme.force-light-theme.force-light-theme {
+  --focus-ring-color: var(--fw-primary);
+
   .default, .funkwhale, .VPDoc {
     --link-color:var(--fw-blue-400);
     --link-hover-color:var(--fw-blue-500);
@@ -296,6 +298,8 @@
 // Dark theme
 
 :is(body.theme-dark, html.dark>body:not(.theme-light)), .force-dark-theme.force-dark-theme.force-dark-theme {
+  --focus-ring-color: var(--fw-gray-600);
+
   .default, .funkwhale, .VPDoc {
     --link-color:var(--fw-gray-300);
     --link-hover-color:var(--fw-gray-200);
@@ -320,7 +324,7 @@
     --disabled-border-color:var(--fw-gray-950);
 
     &.raised{
-      --background-color:var(--fw-gray-900);
+      --background-color:var(--fw-gray-850);
       --border-color:var(--fw-gray-600);
       --link-color:var(--fw-gray-400);
       --link-hover-color:var(--fw-gray-200);
@@ -520,7 +524,7 @@
   // Fallback for focused elements without explicit focus-outline
 
   :is(button, input, a):focus-visible {
-    outline: 3px solid var(--fw-secondary);
+    outline: 3px solid var(--focus-ring-color);
     outline-offset: 2px;
   }
 
