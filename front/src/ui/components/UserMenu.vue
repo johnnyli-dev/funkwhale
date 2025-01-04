@@ -155,6 +155,9 @@ const labels = computed(() => ({
 </template>
 
 <style scoped lang="scss">
+header > nav button.button {
+  padding: 10px;
+}
 nav.button-list {
   width: 100%;
   a:hover {
