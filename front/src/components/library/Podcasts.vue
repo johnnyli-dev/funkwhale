@@ -16,6 +16,7 @@ import axios from 'axios'
 import TagsSelector from '~/components/library/TagsSelector.vue'
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
 import Modal from '~/components/ui/Modal.vue'
+import Card from '~/components/ui/Card.vue'
 import ArtistCard from '~/components/artist/Card.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import Layout from '~/components/ui/Layout.vue'
@@ -129,6 +130,17 @@ const labels = computed(() => ({
 }))
 
 const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value].sort((a, b) => a - b)))
+
+const modalName = 'subscribe'
+
+const isOpen = computed({
+  get() {
+    return store.state.ui.modalsOpen.has(modalName);
+  },
+  set(value) {
+    store.commit('ui/setModal', [modalName, value]);
+  }
+})
 </script>
 
 <template>
@@ -213,22 +225,32 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         {{ t('components.library.Podcasts.empty.noResults') }}
       </Alert>
       <Layout flex>
-        <Button
+        <Card
           v-if="store.state.auth.authenticated"
-          icon="bi-plus"
+          :title="t('components.library.Podcasts.button.feed')"
+          solid
+          small
           primary
-          @click.stop.prevent="showSubscribeModal = true"
+          @click="store.commit('ui/toggleModal', 'subscribe')"
+          :aria-pressed="store.state.ui.modalsOpen.has('subscribe') || undefine"
         >
-          {{ t('components.library.Podcasts.button.feed') }}
-        </Button>
-        <Button
-          primary
+          <template #image>
+            <i class="bi bi-plus" style="font-size: 100px; position: relative; top: 50px;" />
+          </template>
+        </Card>
+        <Card
           v-if="store.state.auth.authenticated"
-          icon="bi-upload"
-          :to="{name: 'content.index'}"
+          :title="t('components.library.Podcasts.button.channel')"
+          solid
+          small
+          primary
+          @click="store.commit('ui/toggleModal', 'upload')"
+          :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefine"
         >
-        {{ t('components.library.Podcasts.button.channel') }}
-        </Button>
+          <template #image>
+            <i class="bi bi-upload" style="font-size: 100px; position: relative; top: 50px;" />
+          </template>
+        </Card>
       </Layout>
     </Layout>
     <Spacer grow />
@@ -238,8 +260,8 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       :pages="Math.ceil((result?.results.length || 0)/paginateBy)"
     />
   <Modal
-    v-model:show="showSubscribeModal"
-    title="t('components.library.Podcasts.modal.subscription.header')"
+    v-model="isOpen"
+    :title="t('components.library.Podcasts.modal.subscription.header')"
   >
     <div
       ref="modalContent"
@@ -250,21 +272,25 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         :show-submit="false"
         :standalone="false"
         :redirect="true"
-        @subscribed="showSubscribeModal = false; fetchData()"
+        @subscribed="isOpen = false; fetchData()"
       />
     </div>
-    <div class="actions">
-      <Button color="secondary">
+    <template #actions>
+      <Button
+        secondary
+        @click="isOpen = false"
+      >
         {{ t('components.library.Podcasts.button.cancel') }}
       </Button>
       <Button
+        primary
         form="remote-search"
         type="submit"
       >
         <i class="bookmark icon" />
         {{ t('components.library.Podcasts.button.subscribe') }}
       </Button>
-    </div>
+    </template>
   </Modal>
 
   </Layout>

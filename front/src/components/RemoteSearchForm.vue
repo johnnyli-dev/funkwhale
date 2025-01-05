@@ -8,6 +8,13 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
+import Layout from '~/components/ui/Layout.vue'
+import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Tabs from '~/components/ui/Tabs.vue'
+import Tab from '~/components/ui/Tab.vue'
+
 import updateQueryString from '~/composables/updateQueryString'
 import useLogger from '~/composables/useLogger'
 
@@ -165,40 +172,52 @@ watch(() => props.initialId, () => {
 </script>
 
 <template>
-  <div
+  <Tabs
     v-if="type === 'both'"
     class="two ui buttons"
   >
-    <button
-      class="ui left floated labeled icon button"
+    <Tab
+      icon="bi-feed"
+      title="t('components.RemoteSearchForm.button.rss')"
       @click.prevent="type = 'rss'"
     >
-      <i class="feed icon" />
-      {{ t('components.RemoteSearchForm.button.rss') }}
-    </button>
-    <div class="or" />
-    <button
-      class="ui right floated right labeled icon button"
+      {{ t('components.RemoteSearchForm.description.rss') }}
+      <Input
+        id="object-id"
+        v-model="id"
+        type="text"
+        name="object-id"
+        :placeholder="labels.fieldPlaceholder"
+        required
+      />
+    </Tab>
+    <Tab
+      icon="bi-globe"
+      title="t('components.RemoteSearchForm.button.fediverse')"
       @click.prevent="type = 'artists'"
     >
-      <i class="globe icon" />
-      {{ t('components.RemoteSearchForm.button.fediverse') }}
-    </button>
-  </div>
+      {{ t('components.RemoteSearchForm.description.fediverse') }}
+      <Input
+        id="object-id"
+        v-model="id"
+        type="text"
+        name="object-id"
+        :placeholder="labels.fieldPlaceholder"
+        required
+      />
+    </Tab>
+  </Tabs>
   <div v-else>
-    <form
+    <Layout form
       id="remote-search"
       :class="['ui', {loading: isLoading}, 'form']"
       @submit.stop.prevent="submit"
     >
-      <div
+      <Alert red
         v-if="errors.length > 0"
         role="alert"
-        class="ui negative message"
+        title="t('components.RemoteSearchForm.header.fetchFailed')"
       >
-        <h3 class="header">
-          {{ t('components.RemoteSearchForm.header.fetchFailed') }}
-        </h3>
         <ul class="list">
           <li
             v-for="(error, key) in errors"
@@ -207,43 +226,21 @@ watch(() => props.initialId, () => {
             {{ error }}
           </li>
         </ul>
-      </div>
-      <div class="ui required field">
-        <label for="object-id">
-          {{ labels.fieldLabel }}
-        </label>
-        <p v-if="type === 'rss'">
-          {{ t('components.RemoteSearchForm.description.rss') }}
-        </p>
-        <p v-else-if="type === 'artists'">
-          {{ t('components.RemoteSearchForm.description.fediverse') }}
-        </p>
-        <input
-          id="object-id"
-          v-model="id"
-          type="text"
-          name="object-id"
-          :placeholder="labels.fieldPlaceholder"
-          required
-        >
-      </div>
-      <button
+      </Alert>
+      <Button
         v-if="showSubmit"
+        primary
         type="submit"
-        :class="['ui', 'primary', {loading: isLoading}, 'button']"
+        :class="{loading: isLoading}"
         :disabled="isLoading || !id || id.length === 0"
       >
         {{ t('components.RemoteSearchForm.button.search') }}
-      </button>
-    </form>
-    <div
+      </Button>
+    </Layout>
+    <Alert
       v-if="!isLoading && obj?.status === 'finished' && !redirectRoute"
-      role="alert"
-      class="ui warning message"
     >
-      <p>
-        {{ t('components.RemoteSearchForm.warning.unsupported') }}
-      </p>
-    </div>
+      {{ t('components.RemoteSearchForm.warning.unsupported') }}
+    </Alert>
   </div>
 </template>

@@ -67,7 +67,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           :class="[$style.button]"
           ghost
           @click="store.commit('ui/toggleModal', 'upload')"
-          :aria-pressed="store.state.ui.modalsOpen.has('languages') || undefined"
+          :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
         >
           <Transition>
             <div
