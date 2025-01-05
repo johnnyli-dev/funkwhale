@@ -6,6 +6,9 @@ import { useI18n } from 'vue-i18n'
 
 import useLogger from '~/composables/useLogger'
 
+import Textarea from '~/components/ui/Textarea.vue'
+import Button from '~/components/ui/Button.vue'
+
 interface Events {
   (e: 'update:modelValue', value: string): void
 }
@@ -83,22 +86,20 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="content-form ui segments">
-    <div class="ui segment">
-      <div class="ui tiny secondary pointing menu">
-        <button
-          :class="[{active: !isPreviewing}, 'item']"
+        <Button
           @click.prevent="isPreviewing = false"
+          :class="[{active: !isPreviewing}, 'item']"
+          title="write"
         >
           {{ t('components.common.ContentForm.button.write') }}
-        </button>
-        <button
-          :class="[{active: isPreviewing}, 'item']"
+        </Button>
+        <Button
           @click.prevent="isPreviewing = true"
+          :class="[{active: isPreviewing}, 'item']"
+          title="preview"
         >
           {{ t('components.common.ContentForm.button.preview') }}
-        </button>
-      </div>
+        </Button>
       <template v-if="isPreviewing">
         <div
           v-if="isLoadingPreview"
@@ -121,17 +122,14 @@ onMounted(async () => {
       </template>
       <template v-else>
         <div class="ui transparent input">
-          <textarea
+          <Textarea
             ref="textarea"
             v-model="value"
             :required="required"
             :placeholder="labels.placeholder"
           />
         </div>
-        <div class="ui very small hidden divider" />
       </template>
-    </div>
-    <div class="ui bottom attached segment">
       <span
         v-if="charLimit"
         :class="['right', 'floated', {'ui danger text': remainingChars < 0}]"
@@ -141,6 +139,4 @@ onMounted(async () => {
       <p>
         {{ t('components.common.ContentForm.help.markdown') }}
       </p>
-    </div>
-  </div>
 </template>
