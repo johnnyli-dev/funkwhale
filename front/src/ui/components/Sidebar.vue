@@ -211,6 +211,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         height: 40px;
         width: 40px;
         padding: 10px;
+        margin-left: 4px;
       }
     }
   }
