@@ -58,6 +58,7 @@ const labels = computed(() => ({
         v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"
         alt=""
         :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.medium_square_crop)"
+        class="avatar"
       >
       <i v-else class="bi bi-gear-fill" />
     </Button>
@@ -157,6 +158,11 @@ const labels = computed(() => ({
 <style scoped lang="scss">
 header > nav button.button {
   padding: 10px;
+
+  &:has(img) {
+    padding: 4px;
+    height: 40px;
+  }
 }
 nav.button-list {
   width: 100%;
@@ -164,5 +170,10 @@ nav.button-list {
     background-color: transparent;
     border: none;
   }
+}
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
 }
 </style>
