@@ -261,10 +261,6 @@ const changeEmail = async () => {
   isChangingEmail.value = false
 }
 
-onMounted(() => {
-  $('select.dropdown').dropdown()
-})
-
 fetchApps()
 fetchOwnedApps()
 </script>

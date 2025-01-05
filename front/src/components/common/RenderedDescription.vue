@@ -8,6 +8,9 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 import clip from 'text-clipper'
 
+import Button from '~/components/ui/Button.vue'
+import Alert from '~/components/ui/Alert.vue'
+
 interface Events {
   (e: 'updated', data: unknown): void
 }
@@ -88,9 +91,10 @@ const submit = async () => {
     <template v-if="content && !isUpdating">
       <sanitized-html :html="html" />
       <template v-if="isTruncated">
-        <div class="ui small hidden divider" />
         <a
           v-if="showMore === false"
+          class="more"
+          style="float: right; margin-top: -32px; color: var(--fw-primary);"
           href=""
           @click.stop.prevent="showMore = true"
         >
@@ -98,6 +102,8 @@ const submit = async () => {
         </a>
         <a
           v-else
+          class="more"
+          style="float: right; margin-top: -32px; color: var(--fw-primary);"
           href=""
           @click.stop.prevent="showMore = false"
         >
@@ -109,28 +115,23 @@ const submit = async () => {
       {{ t('components.common.RenderedDescription.empty.noDescription') }}
     </p>
     <template v-if="!isUpdating && canUpdate && updateUrl">
-      <div class="ui hidden divider" />
-      <span
+      <Button
         role="button"
+        icon="bi-pencil"
         @click="isUpdating = true"
       >
-        <i class="pencil icon" />
         {{ t('components.common.RenderedDescription.button.edit') }}
-      </span>
+      </Button>
     </template>
     <form
       v-if="isUpdating"
-      class="ui form"
       @submit.prevent="submit()"
     >
-      <div
+      <Alert red
         v-if="errors.length > 0"
+        title="{{ t('components.common.RenderedDescription.header.failure') }}"
         role="alert"
-        class="ui negative message"
       >
-        <h4 class="header">
-          {{ t('components.common.RenderedDescription.header.failure') }}
-        </h4>
         <ul class="list">
           <li
             v-for="(error, key) in errors"
@@ -139,25 +140,28 @@ const submit = async () => {
             {{ error }}
           </li>
         </ul>
-      </div>
+      </Alert>
       <content-form
         v-model="text"
         :autofocus="true"
       />
-      <a
+      <Button
         class="left floated"
         @click.prevent="isUpdating = false"
+        solid
+        secondary
       >
         {{ t('components.common.RenderedDescription.button.cancel') }}
-      </a>
-      <button
+      </Button>
+      <Button
         :class="['ui', {'loading': isLoading}, 'right', 'floated', 'button']"
         type="submit"
         :disabled="isLoading"
+        solid
+        primary
       >
         {{ t('components.common.RenderedDescription.button.update') }}
-      </button>
-      <div class="ui clearing hidden divider" />
+      </Button>
     </form>
   </div>
 </template>
