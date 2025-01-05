@@ -21,7 +21,7 @@ Loaders visually indicate when an operation is loading. This makes it visually c
 
 ```vue-html
 <div style="width: 50%">
-  <fw-loader />
+  <Loader />
 </div>
 ```
 
