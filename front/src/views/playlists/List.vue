@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import ArtistCard from '~/components/artist/Card.vue'
 import type { OrderingProps } from '~/composables/navigation/useOrdering'
-import type { Artist, BackendResponse } from '~/types'
+import type { Playlist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
 
@@ -14,6 +13,7 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
+import PlaylistCardList from '~/components/playlists/CardList.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
@@ -188,34 +188,28 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       v-if="result && result.results.length > 0"
       style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
     >
-      <div
-        v-if="isLoading"
-        class="ui inverted active dimmer"
-      >
-        <div class="ui loader" />
-      </div>
+      <Loader v-if="isLoading"/>
       <playlist-card-list
         v-if="result && result.results.length > 0"
         :playlists="result.results"
       />
-      <div
+      </Layout>
+      <Layout
+        stack
         v-else-if="result && result.results.length === 0"
-        class="ui placeholder segment sixteen wide column"
-        style="text-align: center; display: flex; align-items: center"
       >
-        <div class="ui icon header">
-          <i class="list icon" />
+        <Alert yellow>
           {{ t('views.playlists.List.empty.noResults') }}
-        </div>
+        </Alert>
         <Button
           v-if="store.state.auth.authenticated"
           icon="bi-list"
+          primary
           @click="store.commit('playlists/showModal', true)"
         >
           {{ t('views.playlists.List.button.create') }}
         </Button>
-      </div>
-    </Layout>
+      </Layout>
     <Spacer grow />
     <Pagination
       v-if="result && result.count > paginateBy"

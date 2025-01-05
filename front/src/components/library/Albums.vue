@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { OrderingProps } from '~/composables/navigation/useOrdering'
-import type { Album, BackendResponse } from '~/types'
+import type { Artist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
 
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
 import { useI18n } from 'vue-i18n'
 import { syncRef } from '@vueuse/core'
@@ -12,12 +12,19 @@ import { sortedUniq } from 'lodash-es'
 import { useStore } from '~/store'
 
 import axios from 'axios'
-import $ from 'jquery'
 
 import TagsSelector from '~/components/library/TagsSelector.vue'
-import AlbumCard from '~/components/album/Card.vue'
-import Pagination from '~/components/vui/Pagination.vue'
+import Pagination from '~/components/ui/Pagination.vue'
+import Link from '~/components/ui/Link.vue'
+import Card from '~/components/ui/Card.vue'
+import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
+import Toggle from '~/components/ui/Toggle.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Spacer from '~/components/ui/layout/Spacer.vue'
+import Pills from '~/components/ui/Pills.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -40,6 +47,11 @@ const props = withDefaults(defineProps<Props>(), {
 const page = usePage()
 
 const tags = useRouteQuery<string[]>('tag', [])
+
+const tagList = computed(() => ({
+  current: tags.value,
+  others: []
+}))
 
 const q = useRouteQuery('query', '')
 const query = ref(q.value)
@@ -107,7 +119,7 @@ onOrderingUpdate(() => {
   fetchData()
 })
 
-onMounted(() => $('.ui.dropdown').dropdown())
+// onMounted(() => $('.ui.dropdown').dropdown())
 
 const { t } = useI18n()
 const labels = computed(() => ({
@@ -115,139 +127,109 @@ const labels = computed(() => ({
   title: t('components.library.Albums.title')
 }))
 
-const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value].sort((a, b) => a - b)))
+const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value].sort((a, b) => a - b)))
 </script>
 
 <template>
-  <main v-title="labels.title">
-    <section class="ui vertical stripe segment">
-    /front/src/components/library/Albums.vue
-      <h2 class="ui header">
-        {{ t('components.library.Albums.header.browse') }}
-      </h2>
-      <form
+    <Layout stack main v-title="labels.title">
+      <h2>{{ t('components.library.Albums.header.browse') }}</h2>
+      <Layout form flex
         :class="['ui', {'loading': isLoading}, 'form']"
         @submit.prevent="search"
       >
-        <div class="fields">
-          <div class="field">
-            <label for="albums-search">
-              {{ t('components.library.Albums.label.search') }}
-            </label>
-            <div class="ui action input">
-              <input
-                id="albums-search"
-                v-model="query"
-                type="text"
-                name="search"
-                :placeholder="labels.searchPlaceholder"
-              >
-              <Button
-                type="submit"
-                :aria-label="t('components.library.Albums.button.search')"
-              >
-                <i class="search icon" />
-              </Button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="tags-search">{{ t('components.library.Albums.label.tags') }}</label>
-            <tags-selector v-model="tags" />
-          </div>
-          <div class="field">
-            <label for="album-ordering">{{ t('components.library.Albums.ordering.label') }}</label>
-            <select
-              id="album-ordering"
-              v-model="ordering"
-              class="ui dropdown"
-            >
-              <option
-                v-for="(option, key) in orderingOptions"
-                :key="key"
-                :value="option[0]"
-              >
-                {{ sharedLabels.filters[option[1]] }}
-              </option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="album-ordering-direction">{{ t('components.library.Albums.ordering.direction.label') }}</label>
-            <select
-              id="album-ordering-direction"
-              v-model="orderingDirection"
-              class="ui dropdown"
-            >
-              <option value="+">
-                {{ t('components.library.Albums.ordering.direction.ascending') }}
-              </option>
-              <option value="-">
-                {{ t('components.library.Albums.ordering.direction.descending') }}
-              </option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="album-results">{{ t('components.library.Albums.pagination.results') }}</label>
-            <select
-              id="album-results"
-              v-model="paginateBy"
-              class="ui dropdown"
-            >
-              <option
-                v-for="opt in paginateOptions"
-                :key="opt"
-                :value="opt"
-              >
-                {{ opt }}
-              </option>
-            </select>
-          </div>
-        </div>
-      </form>
-      <div
-        v-if="result"
-        transition-duration="0"
-        item-selector=".column"
-        percent-position="true"
-        stagger="0"
-        class=""
-      >
-        <div
-          v-if="result.results.length > 0"
-          style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
+        <Input search
+          id="album-search"
+          v-model="query"
+          name="search"
+          :label="t('components.library.Albums.label.search')"
+          autofocus
+          :placeholder="labels.searchPlaceholder"
         >
-          <album-card
-            v-for="album in result.results"
-            :key="album.id"
-            :album="album"
-          />
-        </div>
-        <div
-          v-else
-          class="ui placeholder segment sixteen wide column"
-          style="text-align: center; display: flex; align-items: center"
-        >
-          <div class="ui icon header">
-            <i class="compact disc icon" />
-            {{ t('components.library.Albums.empty.noResults') }}
-          </div>
-          <router-link
-            v-if="store.state.auth.authenticated"
-            :to="{name: 'content.index'}"
-            class="ui success button labeled icon"
-          >
-            <i class="upload icon" />
-            {{ t('components.library.Albums.link.addMusic') }}
-          </router-link>
-        </div>
-      </div>
-      <div class="ui center aligned basic segment">
-        <pagination
-          v-if="result && result.count > paginateBy"
-          v-model:current="page"
-          :paginate-by="paginateBy"
-          :total="result.count"
+        </Input>
+        <Pills
+          v-model="tagList"
+          :label="t('components.library.Albums.label.tags')"
+          style="max-width: 150px;"
         />
-      </div>
-    </section>
-  </main>
+        <select
+          id="album-ordering"
+          :label="t('components.library.Albums.ordering.label')"
+          v-model="ordering"
+          class="dropdown"
+        >
+          <option
+            v-for="(option, key) in orderingOptions"
+            :key="key"
+            :value="option[0]"
+          >
+            {{ sharedLabels.filters[option[1]] }}
+          </option>
+        </select>
+        <select
+          :label="t('components.library.Albums.ordering.direction.label')"
+          id="album-ordering-direction"
+          v-model="orderingDirection"
+          class="ui dropdown"
+        >
+          <option value="+">
+            {{ t('components.library.Albums.ordering.direction.ascending') }}
+          </option>
+          <option value="-">
+            {{ t('components.library.Albums.ordering.direction.descending') }}
+          </option>
+        </select>
+        <select
+          :label="t('components.library.Albums.pagination.results')"
+          id="album-results"
+          v-model="paginateBy"
+          class="ui dropdown"
+        >
+          <option
+            v-for="opt in paginateOptions"
+            :key="opt"
+            :value="opt"
+          >
+            {{ opt }}
+          </option>
+        </select>
+      </Layout>
+      <Layout grid
+        v-if="result && result.results.length > 0"
+        style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
+      >
+      <Loader v-if="isLoading"/>
+      <album-card
+        v-for="album in result.results"
+        :key="album.id"
+        :album="album"
+      />
+      </Layout>
+      <Layout
+        stack
+        v-else-if="result && result.results.length === 0"
+      >
+        <Alert yellow>
+          <i class="compact disc icon" />
+          {{ t('components.library.Albums.empty.noResults') }}
+        </Alert>
+        <Card
+          v-if="store.state.auth.authenticated"
+          :title="t('components.library.Albums.link.addMusic')"
+          solid
+          small
+          primary
+          :to="{name: 'content.index'}"
+        >
+          <template #image>
+            <i class="bi bi-upload" style="font-size: 100px; position: relative; top: 50px;" />
+          </template>
+        </Card>
+      </Layout>
+      <Spacer grow />
+        <Pagination
+          v-if="result && result.count > paginateBy"
+          :page="page"
+          :pages="Math.ceil((result?.results.length || 0)/paginateBy)"
+        />
+    </Layout>
 </template>

@@ -4,7 +4,7 @@ import type { Artist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
 
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
 import { useI18n } from 'vue-i18n'
 import { syncRef } from '@vueuse/core'
@@ -17,10 +17,13 @@ import TagsSelector from '~/components/library/TagsSelector.vue'
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
 import Modal from '~/components/ui/Modal.vue'
 import ArtistCard from '~/components/artist/Card.vue'
-import Pagination from '~/components/vui/Pagination.vue'
-import Popover from "~/components/ui/Popover.vue"
-import PopoverItem from "~/components/ui/popover/PopoverItem.vue"
+import Pagination from '~/components/ui/Pagination.vue'
+import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Spacer from '~/components/ui/layout/Spacer.vue'
+import Pills from '~/components/ui/Pills.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -44,11 +47,16 @@ const page = usePage()
 
 const tags = useRouteQuery<string[]>('tag', [])
 
+const tagList = computed(() => ({
+  current: tags.value,
+  others: []
+}))
+
 const q = useRouteQuery('query', '')
 const query = ref(q.value)
 syncRef(q, query, { direction: 'ltr' })
 
-const result = ref<BackendResponse<Artist>>()
+const result = ref<BackendResponse<Playlist>>()
 const showSubscribeModal = ref(false)
 
 const orderingOptions: [OrderingField, keyof typeof sharedLabels.filters][] = [
@@ -112,6 +120,8 @@ onOrderingUpdate(() => {
   fetchData()
 })
 
+// onMounted(() => $('.ui.dropdown').dropdown())
+
 const { t } = useI18n()
 const labels = computed(() => ({
   searchPlaceholder: t('components.library.Podcasts.placeholder.search'),
@@ -122,169 +132,141 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 </script>
 
 <template>
-  <main v-title="labels.title">
-    <section class="ui vertical stripe segment">
-      <h2 class="ui header">
-        {{ t('components.library.Podcasts.header.browse') }}
-      </h2>
-      <form
-        :class="['ui', {'loading': isLoading}, 'form']"
-        @submit.prevent="search"
-      >
-        <div class="fields">
-          <div class="field">
-            <label for="artist-search">
-              {{ t('components.library.Podcasts.label.search') }}
-            </label>
-            <div class="ui action input">
-              <input
-                id="artist-search"
-                v-model="query"
-                type="text"
-                name="search"
-                :placeholder="labels.searchPlaceholder"
-              >
-              <Button
-                icon="bi-search"
-                type="submit"
-                :aria-label="t('components.library.Podcasts.button.search')"
-              >
-              </Button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="tags-search">{{ t('components.library.Podcasts.label.tags') }}</label>
-            <tags-selector v-model="tags" />
-          </div>
-          <div class="field">
-            <label for="artist-ordering">{{ t('components.library.Podcasts.ordering.label') }}</label>
-            <Popover v-model:open="artistOrdering">
-              <OptionsButton @click="artistOrdering = !artistOrdering" id="artist-ordering" v-model="ordering"/>
-              <PopoverItem
-                v-for="(option, key) in orderingOptions"
-                :key="key"
-                :value="option[0]"
-              >
-                {{ sharedLabels.filters[option[1]] }}
-              </PopoverItem>
-            </Popover>
-          </div>
-          <div class="field">
-            <label for="artist-ordering-direction">{{ t('components.library.Podcasts.ordering.direction.label') }}</label>
-            <select
-              id="artist-ordering-direction"
-              v-model="orderingDirection"
-              class="ui dropdown"
-            >
-              <option value="+">
-                {{ t('components.library.Podcasts.ordering.direction.ascending') }}
-              </option>
-              <option value="-">
-                {{ t('components.library.Podcasts.ordering.direction.descending') }}
-              </option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="artist-results">{{ t('components.library.Podcasts.pagination.results') }}</label>
-            <select
-              id="artist-results"
-              v-model="paginateBy"
-              class="ui dropdown"
-            >
-              <option
-                v-for="opt in paginateOptions"
-                :key="opt"
-                :value="opt"
-              >
-                {{ opt }}
-              </option>
-            </select>
-          </div>
-        </div>
-      </form>
-      <div class="ui hidden divider" />
-      <div
-        v-if="result && result.results.length > 0"
-        class="ui five app-cards cards"
-      >
-        <div
-          v-if="isLoading"
-          class="ui inverted active dimmer"
-        >
-          <div class="ui loader" />
-        </div>
-        <artist-card
-          v-for="artist in result.results"
-          :key="artist.id"
-          :artist="artist"
-        />
-      </div>
-      <div
-        v-else-if="!isLoading"
-        class="ui placeholder segment sixteen wide column"
-        style="text-align: center; display: flex; align-items: center"
-      >
-        <div class="ui icon header">
-          <i class="podcast icon" />
-          {{ t('components.library.Podcasts.empty.noResults') }}
-        </div>
-        <router-link
-          v-if="store.state.auth.authenticated"
-          :to="{name: 'content.index'}"
-          class="ui success button labeled icon"
-        >
-          <i class="upload icon" />
-          {{ t('components.library.Podcasts.button.channel') }}
-        </router-link>
-        <h1
-          v-if="store.state.auth.authenticated"
-          class="ui with-actions header"
-        >
-          <div class="actions">
-            <a @click.stop.prevent="showSubscribeModal = true">
-              <i class="plus icon" />
-              {{ t('components.library.Podcasts.button.feed') }}
-            </a>
-          </div>
-        </h1>
-      </div>
-      <div class="ui center aligned basic segment">
-        <pagination
-          v-if="result && result.count > paginateBy"
-          v-model:current="page"
-          :paginate-by="paginateBy"
-          :total="result.count"
-        />
-      </div>
-    </section>
-    <Modal
-      v-model:show="showSubscribeModal"
-      title="t('components.library.Podcasts.modal.subscription.header')"
+  <Layout stack main>
+    <h1>{{ t('components.library.Podcasts.header.browse') }}</h1>
+    <Layout form flex
+      :class="['ui', {'loading': isLoading}, 'form']"
+      @submit.prevent="search"
     >
-      <div
-        ref="modalContent"
-        class="scrolling content"
+      <Input search
+        id="artist-search"
+        v-model="query"
+        name="search"
+        :label="t('components.library.Podcasts.label.search')"
+        autofocus
+        :placeholder="labels.searchPlaceholder"
       >
-        <remote-search-form
-          initial-type="both"
-          :show-submit="false"
-          :standalone="false"
-          :redirect="true"
-          @subscribed="showSubscribeModal = false; fetchData()"
-        />
-      </div>
-      <div class="actions">
-        <Button color="secondary">
-          {{ t('components.library.Podcasts.button.cancel') }}
+      </Input>
+      <Pills
+        v-model="tagList"
+        :label="t('components.library.Podcasts.label.tags')"
+        style="max-width: 150px;"
+      />
+      <select
+        id="artist-ordering"
+        :label="t('components.library.Podcasts.ordering.label')"
+        v-model="ordering"
+        class="dropdown"
+      >
+        <option
+          v-for="(option, key) in orderingOptions"
+          :key="key"
+          :value="option[0]"
+        >
+          {{ sharedLabels.filters[option[1]] }}
+        </option>
+      </select>
+      <select
+        :label="t('components.library.Podcasts.ordering.direction.label')"
+        id="artist-ordering-direction"
+        v-model="orderingDirection"
+        class="ui dropdown"
+      >
+        <option value="+">
+          {{ t('components.library.Podcasts.ordering.direction.ascending') }}
+        </option>
+        <option value="-">
+          {{ t('components.library.Podcasts.ordering.direction.descending') }}
+        </option>
+      </select>
+      <select
+        :label="t('components.library.Podcasts.pagination.results')"
+        id="artist-results"
+        v-model="paginateBy"
+        class="ui dropdown"
+      >
+        <option
+          v-for="opt in paginateOptions"
+          :key="opt"
+          :value="opt"
+        >
+          {{ opt }}
+        </option>
+      </select>
+    </Layout>
+    <Layout grid
+      v-if="result && result.results.length > 0"
+      style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
+    >
+    <Loader v-if="isLoading"/>
+      <artist-card
+        v-for="artist in result.results"
+        :key="artist.id"
+        :artist="artist"
+      />
+    </Layout>
+    <Layout
+      stack
+      v-else-if="result && result.results.length === 0"
+    >
+      <Alert yellow>
+        {{ t('components.library.Podcasts.empty.noResults') }}
+      </Alert>
+      <Layout flex>
+        <Button
+          v-if="store.state.auth.authenticated"
+          icon="bi-plus"
+          primary
+          @click.stop.prevent="showSubscribeModal = true"
+        >
+          {{ t('components.library.Podcasts.button.feed') }}
         </Button>
         <Button
-          form="remote-search"
-          type="submit"
+          primary
+          v-if="store.state.auth.authenticated"
+          icon="bi-upload"
+          :to="{name: 'content.index'}"
         >
-          <i class="bookmark icon" />
-          {{ t('components.library.Podcasts.button.subscribe') }}
+        {{ t('components.library.Podcasts.button.channel') }}
         </Button>
-      </div>
-    </Modal>
-  </main>
+      </Layout>
+    </Layout>
+    <Spacer grow />
+    <Pagination
+      v-if="result && result.count > paginateBy"
+      :page="page"
+      :pages="Math.ceil((result?.results.length || 0)/paginateBy)"
+    />
+  <Modal
+    v-model:show="showSubscribeModal"
+    title="t('components.library.Podcasts.modal.subscription.header')"
+  >
+    <div
+      ref="modalContent"
+      class="scrolling content"
+    >
+      <remote-search-form
+        initial-type="both"
+        :show-submit="false"
+        :standalone="false"
+        :redirect="true"
+        @subscribed="showSubscribeModal = false; fetchData()"
+      />
+    </div>
+    <div class="actions">
+      <Button color="secondary">
+        {{ t('components.library.Podcasts.button.cancel') }}
+      </Button>
+      <Button
+        form="remote-search"
+        type="submit"
+      >
+        <i class="bookmark icon" />
+        {{ t('components.library.Podcasts.button.subscribe') }}
+      </Button>
+    </div>
+  </Modal>
+
+  </Layout>
+
 </template>
