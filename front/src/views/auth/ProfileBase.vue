@@ -254,6 +254,49 @@ watch(props, fetchData, { immediate: true })
       </div>
     </div>
   </main>
+      <Layout stack noGap style="flex-grow: 2;">
+        <Layout flex style="justify-content: space-between;">
+        <!-- <Section h1="{{ displayName }}" :action="{ text: 'Edit profile', to:'/settings' }" /> -->
+        <h1>{{ displayName }}</h1>
+          <Link ghost alignSelf="center" minContent forceUnderline primary style="color: var(--fw-primary);" to="/settings">Edit profile</Link>
+        </Layout>
+        <span>{{ object?.full_username }}<i class="bi bi-copy" style="margin-left: 8px;"/></span>
+        <rendered-description
+          :content="object?.summary"
+          :field-name="'summary'"
+          :update-url="`users/${store.state.auth.username}/`"
+          :can-update="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
+          @updated="emit('updated', $event)"
+        />
+      </Layout>
+    </Layout>
+    <!-- TODO: Make routerlinks work for tabs -->
+    <Tabs>
+      <Tab title="Overview" :to="{name: 'profile.overview', params: routerParams}">
+        {{ t('views.auth.ProfileBase.link.overview') }}
+        <router-view
+          :object="object"
+          @updated="fetchData"
+        />
+      </Tab>
+
+      <Tab title="Collections">
+        {{ t('views.auth.ProfileBase.link.collections') }}
+      </Tab>
+
+      <Tab title="Channels">
+        {{ t('views.auth.ProfileBase.link.channels') }}
+      </Tab>
+
+      <Tab title="Activity" :to="{name: 'profile.activity', params: routerParams}">
+        {{ t('views.auth.ProfileBase.link.activity') }}
+        <router-view
+          :object="object"
+          @updated="fetchData"
+        />
+      </Tab>
+    </Tabs>
+  </Layout>
 </template>
 
 <style scoped lang="scss">
