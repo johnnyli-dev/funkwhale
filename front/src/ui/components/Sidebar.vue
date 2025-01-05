@@ -35,7 +35,8 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 </script>
 
 <template>
-  <Layout aside default solid no-gap :class="[$style.sidebar, $style['sticky-content']]">
+  <Layout aside default solid no-gap :class="[$style.sidebar, $style['sticky-content']]" style="background-color: var(--fw-gray-950);">
+  <!-- TODO: Fit working sidebar background color  -->
     <Layout header flex no-gap style="justify-content:space-between; padding-right:8px;">
       <Link
         :to="{name: logoUrl}"
@@ -193,10 +194,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 
 <style module lang="scss">
 .sidebar {
-  @include dark-theme {
-    background-color: var(--fw-gray-950);
-    /* TODO: Fix */
-  }
   .logo {
     display: block;
     width: 40px;
