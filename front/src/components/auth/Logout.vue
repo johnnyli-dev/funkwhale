@@ -48,7 +48,7 @@ const labels = computed(() => ({
       </h2>
       <Link
         solid
-        primary
+        secondary
         buttonWidth
         to="/login"
       >
