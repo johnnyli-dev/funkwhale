@@ -25,6 +25,7 @@ import Toggle from '~/components/ui/Toggle.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
 import Pills from '~/components/ui/Pills.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -47,6 +48,11 @@ const props = withDefaults(defineProps<Props>(), {
 const page = usePage()
 
 const tags = useRouteQuery<string[]>('tag', [])
+
+const tagList = computed(() => ({
+  current: tags.value,
+  others: []
+}))
 
 const q = useRouteQuery('query', '')
 const query = ref(q.value)
@@ -121,11 +127,6 @@ const { t } = useI18n()
 const labels = computed(() => ({
   searchPlaceholder: t('components.library.Artists.placeholder.search'),
   title: t('components.library.Artists.title')
-}))
-
-const tagList = computed(() => ({
-  current: tags.value,
-  others: []
 }))
 
 const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value].sort((a, b) => a - b)))
@@ -208,20 +209,16 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         v-if="result && result.results.length > 0"
         style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
       >
-        <div
-          v-if="isLoading"
-          class="ui inverted active dimmer"
-        >
-          <div class="ui loader" />
-        </div>
+      <Loader v-if="isLoading"/>
         <ArtistCard
           v-for="artist in result.results"
           :key="artist.id"
           :artist="artist"
         />
       </Layout>
-      <Layout stack
-        v-else-if="!isLoading"
+      <Layout
+        stack
+        v-else-if="result && result.results.length === 0"
       >
         <Alert yellow>
           <i class="compact disc icon" />
