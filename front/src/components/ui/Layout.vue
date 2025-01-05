@@ -101,5 +101,8 @@ const attributes = computed(() => ({
     flex-wrap: v-bind('props.noWrap ? "nowrap" : "wrap"');
   }
 
+  > h1, > h2, > h3, > h4, > h5 {
+    margin-top: 0px;
+  }
 }
 </style>
