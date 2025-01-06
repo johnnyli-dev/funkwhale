@@ -437,8 +437,8 @@ const open = ref(false)
           <PopoverCheckbox v-model="share">
             Share by link
             <template #after>
-              <Button @click.stop="alert('Link copied to clipboard')" color="secondary" round icon="bi-link" />
-              <Button @click.stop="alert('Here is your code')" color="secondary" round icon="bi-code" />
+              <Button ghost @click.stop="alert('Link copied to clipboard')" round icon="bi-link" />
+              <Button ghost @click.stop="alert('Here is your code')" round icon="bi-code" />
             </template>
           </PopoverCheckbox>
         </template>
@@ -622,8 +622,8 @@ const privacyChoices = ["private", "pod", "public"];
           <PopoverCheckbox v-model="share">
             Share by link
             <template #after>
-              <Button @click.stop color="secondary" round icon="bi-link" />
-              <Button @click.stop color="secondary" round icon="bi-code" />
+              <Button @click.stop ghost round icon="bi-link" />
+              <Button @click.stop ghost round icon="bi-code" />
             </template>
           </PopoverCheckbox>
         </template>
@@ -727,8 +727,8 @@ const privacyChoices = ["private", "pod", "public"];
         <PopoverCheckbox v-model="share">
           Share by link
           <template #after>
-            <Button @click.stop color="secondary" round icon="bi-link" />
-            <Button @click.stop color="secondary" round icon="bi-code" />
+            <Button @click.stop ghost round icon="bi-link" />
+            <Button @click.stop ghost round icon="bi-code" />
           </template>
         </PopoverCheckbox>
       </template>

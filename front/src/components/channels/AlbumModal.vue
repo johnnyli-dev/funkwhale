@@ -58,7 +58,7 @@ defineExpose({
       />
     </div>
     <div class="actions">
-      <Button color="secondary">
+      <Button secondary>
         {{ t('components.channels.AlbumModal.button.cancel') }}
       </Button>
       <Button
