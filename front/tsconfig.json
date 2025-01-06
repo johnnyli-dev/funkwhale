@@ -9,7 +9,6 @@
     "types": [
       "vitest/globals",
       "vite/client",
-      "vue/ref-macros",
       "vite-plugin-pwa/client",
       "unplugin-vue-macros/macros-global"
     ],
@@ -26,7 +25,8 @@
     "vite.config.ts",
     "test/**/*.ts",
     "src/docs/vite.config.ts",
-    "src/docs/**/*.ts"
+    "src/docs/**/*.ts",
+    "ui-docs/**/*.md"
   ],
   "vueCompilerOptions": {
     "vitePressExtensions": [".md"],
