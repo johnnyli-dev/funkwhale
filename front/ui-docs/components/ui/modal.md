@@ -247,7 +247,7 @@ You can nest [Funkwhale alerts](./alert) to visually highlight content within th
     </Alert>
   </template>
   <template #actions>
-    <Button @click="isOpen3 = false" color="secondary">
+    <Button @click="isOpen3 = false" secondary>
       Cancel
     </Button>
     <Button primary @click="isOpen3 = false">
