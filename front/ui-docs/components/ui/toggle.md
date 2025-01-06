@@ -10,7 +10,7 @@ const toggle = ref(false)
 
 # Toggle
 
-Toggles are basic form inputs that visually represent a boolean value. Toggles can be **on** (`true`) or **off** (`false`).
+Toggles are basic form inputs that visually represent a boolean value. Toggles can be **on** (`true`) or **off** (`false`). For actions with more than 2 states or delayed, fallible, or effectful actions, [consider using a Button with `aria-pressed` logic instead](button#on-off).
 
 | Prop            | Data type | Required? | Description                              |
 | --------------- | --------- | --------- | ---------------------------------------- |
