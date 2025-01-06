@@ -10,7 +10,7 @@ const props = defineProps<{
   noWrap?: true,
 } & { [P in "stack" | "grid" | "flex" | "columns" | "row" | "page"]?: true | string }
   & { [C in "nav" | "aside" | "header" | "footer" | "main" | "label" | "form" | "h1" | "h2" | "h3" | "h4" | "h5"]?: true }
-  & { [G in 'no-gap' | 'gap-16' | 'gap-12' | 'gap-8' | 'gap-auto' ]?: true }
+  & { [G in 'no-gap' | 'gap-4' | 'gap-8' | 'gap-16' | 'gap-12' | 'gap-auto' ]?: true }
   & (PastelProps | ColorProps | DefaultProps)
   & RaisedProps
   & VariantProps
@@ -99,10 +99,6 @@ const attributes = computed(() => ({
     display: flex;
     flex-direction: row;
     flex-wrap: v-bind('props.noWrap ? "nowrap" : "wrap"');
-  }
-
-  > h1, > h2, > h3, > h4, > h5 {
-    margin-top: 0px;
   }
 }
 </style>

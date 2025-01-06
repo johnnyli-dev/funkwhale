@@ -35,8 +35,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 </script>
 
 <template>
-  <Layout aside default solid gap-12 :class="[$style.sidebar, $style['sticky-content']]" style="background-color: var(--fw-gray-950);">
-  <!-- TODO: Fit working sidebar background color  -->
+  <Layout aside default raised solid gap-12 :class="[$style.sidebar, $style['sticky-content']]">
     <Layout header flex no-gap style="justify-content:space-between; padding-right:8px;">
       <Link
         :to="{name: logoUrl}"
@@ -48,7 +47,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         </i>
       </Link>
 
-      <Layout nav no-gap flex style="align-items: center;">
+      <Layout nav gap-4 flex style="align-items: center;">
         <Link
           v-if="store.state.auth.availablePermissions['settings'] || store.state.auth.availablePermissions['moderation']"
           to="/manage/settings"
@@ -186,15 +185,15 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
     <h3>{{ t('components.Sidebar.link.channels') }}</h3>
     <Spacer grow />
     <Layout nav flex no-gap style="justify-content: center">
-      <Link thin to="/about">
+      <Link thinFont to="/about">
         {{ t('components.Sidebar.link.about') }}
       </Link>
       <Spacer shrink />
-      <Link thin to="/privacy">
+      <Link thinFont to="/privacy">
         Privacy
       </Link>
       <Spacer shrink />
-      <Link thin to="/legal">
+      <Link thinFont to="/legal">
         Legal
       </Link>
     </Layout>
@@ -216,10 +215,8 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
       a,
       button.button {
         height: 40px;
-        width: 40px;
         padding: 10px;
         margin-left: 4px;
-
       }
 
       .menu {
@@ -305,15 +302,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
     .search {
       padding: 0 4px;
       margin-bottom: 28px;
-
-      input {
-        height: 48px;
-
-        &:focus {
-          border-color: var(--fw-gray-100);
-        }
-
-      }
     }
 
     > h3 {
@@ -325,15 +313,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
     .menu-links {
       padding: 0 16px 32px;
       flex-grow: 1;
-
-      nav > a {
-
-        &:global(.active) {
-          border: none;
-        }
-
-      }
-
     }
   }
 

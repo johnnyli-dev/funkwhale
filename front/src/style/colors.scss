@@ -324,7 +324,7 @@
     --disabled-border-color:var(--fw-gray-950);
 
     &.raised{
-      --background-color:var(--fw-gray-850);
+      --background-color:var(--fw-gray-950);
       --border-color:var(--fw-gray-600);
       --link-color:var(--fw-gray-400);
       --link-hover-color:var(--fw-gray-200);
@@ -583,9 +583,9 @@
         background-color:var(--disabled-background-color);
       }
       // Link
-      &.active {
+      /* &.active {
         border-color: var(--link-active-border-color);
-      }
+      } */
       &.router-link-exact-active {
         background-color: var(--link-exact-active-background-color, var(--active-background-color));
         border-color: var(--link-exact-active-border-color);

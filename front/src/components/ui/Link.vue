@@ -65,10 +65,6 @@ onMounted(() => {
 
 <style module lang="scss">
 
-  .force-underline {
-    text-decoration: underline;
-  }
-
   .link {
 
     // Layout

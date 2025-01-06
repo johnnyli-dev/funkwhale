@@ -30,7 +30,7 @@ const isOpen = computed({
     v-model="isOpen"
   >
     <Layout columns :column-width="200">
-      <Button ghost thin small
+      <Button ghost thinFont small
         v-for="(language, key) in SUPPORTED_LOCALES"
         align-text="left"
         :aria-pressed="key===locale || undefined"

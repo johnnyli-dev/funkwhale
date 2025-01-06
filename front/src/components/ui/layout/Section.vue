@@ -47,7 +47,7 @@ const headerGrid =
         <Spacer grow />
         <!-- Action! You can either specify `to` or `onClick`. -->
         <Button v-if="props.action && 'onClick' in props.action"
-          ghost thin auto align-self="baseline"
+          ghost thinFont auto align-self="baseline"
           style="grid-column:-1;"
           :onClick="props.action.onClick"
           v-bind="$attrs"
@@ -55,7 +55,7 @@ const headerGrid =
           {{ props.action.text }}
         </Button>
         <Link v-if="props.action && 'to' in props.action"
-          ghost force-underline thin align-self="baseline"
+          ghost force-underline thinFont align-self="baseline"
           :to="props.action.to"
           v-bind="$attrs"
         >
