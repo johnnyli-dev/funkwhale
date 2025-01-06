@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { RouterLinkProps } from 'vue-router';
 import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, color } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'
 
@@ -78,16 +77,17 @@ const attributes = computed(() => ({
     grid-template-columns:
       repeat(auto-fit, v-bind(columnWidth));
     grid-auto-flow: row dense;
-    place-content: center;
     /* If the grid has a fixed size smaller than its container, center it */
+    place-content: center;
+    align-items: baseline;
   }
 
   &[layout=grid-custom] {
     display: grid;
     grid: v-bind("props.grid");
     grid-auto-flow: row dense;
-    place-content: center;
     /* If the grid has a fixed size smaller than its container, center it */
+    place-content: center;
   }
 
   &[layout=stack] {

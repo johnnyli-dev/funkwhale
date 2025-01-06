@@ -40,7 +40,7 @@ onMounted(() => {
 <template>
   <component :is="isExternalLink ? 'a' : 'RouterLink'"
     v-bind="color(props, ['interactive'])(
-            width(props)(
+            width(props, isNoColors(props) ? [] : ['normalHeight', 'auto'])(
             align(props)(
             )))"
     ref="button"
@@ -75,13 +75,11 @@ onMounted(() => {
     position: relative;
     display: inline-flex;
     white-space: nowrap;
+    align-items: center;
 
-    padding: calc(var(--padding) - var(--shift-by)) var(--padding) calc(var(--padding) + var(--shift-by)) var(--padding);
+    padding: calc(var(--padding) / 2 - var(--shift-by)) var(--padding) calc(var(--padding) / 2 + var(--shift-by)) var(--padding);
     &.is-icon-only {
       padding: var(--padding);
-    }
-    .is-low-height {
-      --padding: 12px;
     }
     &.no-spacing{
       padding: 0;
@@ -100,7 +98,8 @@ onMounted(() => {
     // Content
 
     > span {
-      line-height: initial;
+      position: relative;
+      top: calc(0px - var(--shift-by));
     }
 
     // Decoration

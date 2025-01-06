@@ -11,9 +11,13 @@ export type WidthProps =
   | { auto?: true }
   | { full?: true }
   | { width?: string }
+  | { square?: true }
+  | { squareSmall?: true }
+  | { lowHeight?: true }
+  | { normalHeight?: true }
 export type Key = KeysOfUnion<WidthProps>
 
-const styles = {
+const widths = {
   minContent: 'width: min-content;',
   iconWidth: 'width: 40px;',
   tiny: "width: 124px; grid-column: span 2;",
@@ -23,6 +27,17 @@ const styles = {
   auto: "width: auto;",
   full: "width: auto; grid-column: 1 / -1; place-self: stretch; flex-grow: 1;",
   width: (w: string) => `width: ${w}; flex-grow:0;`,
+} as const
+
+const sizes = {
+  squareSmall: 'height: 40px; width: 40px; padding: 4px; grid-column: span 1; justify-content: center;',
+  square: 'height: 48px; width: 48px; grid-column: span 1; justify-content: center;',
+  lowHeight: 'height: 40px;',
+  normalHeight: 'height: 48px;',
+} as const
+
+const styles = {
+  ...widths, ...sizes
 } as const satisfies Record<Key, string | ((w: string) => string)>;
 
 const getStyle = (props: Partial<WidthProps>) => (key: Key): string =>
@@ -39,7 +54,8 @@ const getStyle = (props: Partial<WidthProps>) => (key: Key): string =>
 
 // All keys are exclusive
 const conflicts: Set<Key>[] = [
-  new Set(Object.keys(styles) as Key[])
+  new Set(Object.keys(widths) as Key[]),
+  new Set(Object.keys(sizes) as Key[]),
 ]
 
 const merge = (rules: string[]) => (attributes: HTMLAttributes = {}) =>
