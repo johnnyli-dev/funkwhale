@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 
 import Button from '~/components/ui/Button.vue'
+import Alert from '~/components/ui/Alert.vue'
 
 interface Events {
   (e: 'refresh'): void
@@ -20,11 +21,11 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <div class="ui small placeholder segment component-placeholder component-empty-state">
+  <Alert blue style="text-align: center;">
     <h4 class="ui header">
       <div class="content">
         <slot name="title">
-          <i class="search icon" />
+          <i class="bi bi-search" style="margin-right: 8px;" />
           {{ t('components.common.EmptyState.header.noResults') }}
         </slot>
       </div>
@@ -32,11 +33,12 @@ withDefaults(defineProps<Props>(), {
     <div class="inline center aligned text">
       <slot />
       <Button
+        primary
         v-if="refresh"
         @click="emit('refresh')"
       >
         {{ t('components.common.EmptyState.button.refresh') }}
       </Button>
     </div>
-  </div>
+  </Alert>
 </template>

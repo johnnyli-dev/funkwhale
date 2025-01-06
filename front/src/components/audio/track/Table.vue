@@ -12,6 +12,8 @@ import axios from 'axios'
 import TrackMobileRow from '~/components/audio/track/MobileRow.vue'
 import Pagination from '~/components/vui/Pagination.vue'
 import TrackRow from '~/components/audio/track/Row.vue'
+import Input from '~/components/ui/Input.vue'
+import Spacer from '~/components/ui/layout/Spacer.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -91,7 +93,8 @@ const store = useStore()
 const labels = computed(() => ({
   title: t('components.audio.track.Table.table.header.title'),
   album: t('components.audio.track.Table.table.header.album'),
-  artist: t('components.audio.track.Table.table.header.artist')
+  artist: t('components.audio.track.Table.table.header.artist'),
+  searchPlaceholder: t('components.library.Podcasts.placeholder.search'),
 }))
 
 const isLoading = ref(false)
@@ -144,11 +147,14 @@ const updatePage = (page: number) => {
 <template>
   <div>
     <!-- Show the search bar if search is true -->
-    <inline-search-bar
+    <Input search
       v-if="search"
       v-model="query"
       @search="performSearch"
+      autofocus
+      :placeholder="labels.searchPlaceholder"
     />
+    <Spacer v-if="search" />
 
     <!-- Add a header if needed -->
 
