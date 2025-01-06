@@ -119,8 +119,6 @@ onOrderingUpdate(() => {
   fetchData()
 })
 
-// onMounted(() => $('.ui.dropdown').dropdown())
-
 const { t } = useI18n()
 const labels = computed(() => ({
   searchPlaceholder: t('components.library.Albums.placeholder.search'),
@@ -169,7 +167,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           :label="t('components.library.Albums.ordering.direction.label')"
           id="album-ordering-direction"
           v-model="orderingDirection"
-          class="ui dropdown"
+          class="dropdown"
         >
           <option value="+">
             {{ t('components.library.Albums.ordering.direction.ascending') }}
@@ -182,7 +180,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           :label="t('components.library.Albums.pagination.results')"
           id="album-results"
           v-model="paginateBy"
-          class="ui dropdown"
+          class="dropdown"
         >
           <option
             v-for="opt in paginateOptions"
