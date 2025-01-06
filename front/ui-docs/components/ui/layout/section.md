@@ -122,7 +122,9 @@ Sections divide the page vertically. Choose an appropriate heading level for eac
 
 ### Make the section header align with the section contents
 
-Do you want to align the header to tiny, small or medium items?
+Do you want to align the header to no, tiny, small or medium items?
+
+If all items stretch all columns (`style=grid-column: 1 / -1`), use `no-items`.
 
 ```vue-html
 <Section medium-items />
@@ -177,6 +179,12 @@ You can add spacers (negatice or positive) if you want to manually make one dist
   <Section h3="Section 1"></Section>
   <Section h3="Section 2"></Section>
 </Layout>
+
+:::
+
+::: tip Let items cover the whole grid width
+
+To prevent items from being put on a grid, add `style="grid-column: 1 / -1"` which means that they span "all existing columns".
 
 :::
 
