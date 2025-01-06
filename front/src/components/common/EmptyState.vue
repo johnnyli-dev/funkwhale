@@ -25,7 +25,7 @@ withDefaults(defineProps<Props>(), {
     <h4 class="ui header">
       <div class="content">
         <slot name="title">
-          <i class="bi bi-search" style="margin-right: 8px;" />
+          <i class="bi bi-search" />
           {{ t('components.common.EmptyState.header.noResults') }}
         </slot>
       </div>

@@ -94,7 +94,7 @@ const labels = computed(() => ({
   title: t('components.audio.track.Table.table.header.title'),
   album: t('components.audio.track.Table.table.header.album'),
   artist: t('components.audio.track.Table.table.header.artist'),
-  searchPlaceholder: t('components.library.Podcasts.placeholder.search'),
+  searchPlaceholder: t('views.Search.header.search')
 }))
 
 const isLoading = ref(false)
