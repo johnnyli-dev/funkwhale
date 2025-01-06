@@ -10,11 +10,17 @@ import { sortedUniq } from 'lodash-es'
 import { useStore } from '~/store'
 
 import axios from 'axios'
-import $ from 'jquery'
 
 import TrackTable from '~/components/audio/track/Table.vue'
 import RadioButton from '~/components/radios/Button.vue'
-import Pagination from '~/components/vui/Pagination.vue'
+import Pagination from '~/components/ui/Pagination.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Section from '~/components/ui/layout/Section.vue'
+import Spacer from '~/components/ui/layout/Spacer.vue'
+import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -94,8 +100,6 @@ onOrderingUpdate(() => {
   fetchFavorites()
 })
 
-onMounted(() => $('.ui.dropdown').dropdown())
-
 const { t } = useI18n()
 const labels = computed(() => ({
   title: t('components.favorites.List.title')
@@ -105,119 +109,105 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
 </script>
 
 <template>
-  <main
+  <Layout main stack
     v-title="labels.title"
-    class="main"
   >
-    <section class="ui vertical center aligned stripe segment">
-      <div :class="['ui', { 'active': isLoading }, 'inverted', 'dimmer']">
-        <div class="ui text loader">
-          {{ t('components.favorites.List.loader.loading') }}
-        </div>
-      </div>
-      <h2
-        v-if="results"
-        class="ui center aligned icon header"
-      >
-        <i class="circular inverted heart pink icon" />
-        {{ t('components.favorites.List.header.favorites', store.state.favorites.count) }}
-      </h2>
-      <radio-button
+    <Section
+      v-if="results"
+      :h1="t('components.favorites.List.title', store.state.favorites.count)"
+    >
+      <RadioButton
         v-if="store.state.favorites.count > 0"
         type="favorites"
       />
-    </section>
-    <section
-      v-if="store.state.favorites.count > 0"
-      class="ui vertical stripe segment"
-    >
-      <div :class="['ui', { 'loading': isLoading }, 'form']">
-        <div class="fields">
-          <div class="field">
-            <label for="favorites-ordering">
-              {{ t('components.favorites.List.ordering.label') }}
-            </label>
-            <select
-              id="favorites-ordering"
-              v-model="ordering"
-              class="ui dropdown"
-            >
-              <option
-                v-for="option in orderingOptions"
-                :key="option[0]"
-                :value="option[0]"
-              >
-                {{ sharedLabels.filters[option[1]] }}
-              </option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="favorites-ordering-direction">
-              {{ t('components.favorites.List.ordering.direction.label') }}
-            </label>
-            <select
-              id="favorites-ordering-direction"
-              v-model="orderingDirection"
-              class="ui dropdown"
-            >
-              <option value="+">
-                {{ t('components.favorites.List.ordering.direction.ascending') }}
-              </option>
-              <option value="-">
-                {{ t('components.favorites.List.ordering.direction.descending') }}
-              </option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="favorites-results">
-              {{ t('components.favorites.List.pagination.results') }}
-            </label>
-            <select
-              id="favorites-results"
-              v-model="paginateBy"
-              class="ui dropdown"
-            >
-              <option
-                v-for="opt in paginateOptions"
-                :key="opt"
-                :value="opt"
-              >
-                {{ opt }}
-              </option>
-            </select>
-          </div>
+    </Section>
+    <section class="center">
+      <div :class="['ui', { 'active': isLoading }, 'inverted', 'dimmer']">
+        <div v-if="isLoading" class="ui text loader">
+          {{ t('components.favorites.List.loader.loading') }}
         </div>
+        <Loader v-if="isLoading"/>
       </div>
-      <track-table
+    </section>
+    <Layout
+      v-if="store.state.favorites.count > 0"
+      form
+      stack
+      :class="['ui', { 'loading': isLoading }, 'form']"
+    >
+    <Layout flex style="justify-content: flex-end;">
+      <select
+        id="favorites-ordering"
+        v-model="ordering"
+        :label="t('components.favorites.List.ordering.label')"
+        class="dropdown"
+      >
+        <option
+          v-for="option in orderingOptions"
+          :key="option[0]"
+          :value="option[0]"
+        >
+          {{ sharedLabels.filters[option[1]] }}
+        </option>
+      </select>
+      <select
+        id="favorites-ordering-direction"
+        :label="t('components.favorites.List.ordering.direction.label')"
+        v-model="orderingDirection"
+        class="dropdown"
+      >
+        <option value="+">
+          {{ t('components.favorites.List.ordering.direction.ascending') }}
+        </option>
+        <option value="-">
+          {{ t('components.favorites.List.ordering.direction.descending') }}
+        </option>
+      </select>
+      <select
+        id="favorites-results"
+        v-model="paginateBy"
+        :label="t('components.favorites.List.pagination.results')"
+        class="dropdown"
+      >
+        <option
+          v-for="opt in paginateOptions"
+          :key="opt"
+          :value="opt"
+        >
+          {{ opt }}
+        </option>
+      </select>
+    </Layout>
+      <TrackTable
         v-if="results"
+        :search="true"
         :show-artist="true"
         :show-album="true"
         :tracks="results"
       />
-      <div class="ui center aligned basic segment">
-        <pagination
-          v-if="results && count > paginateBy"
-          v-model:current="page"
-          :paginate-by="paginateBy"
-          :total="count"
-        />
-      </div>
-    </section>
-    <div
+      <Spacer grow />
+      <Pagination
+        v-if="result && result.count > paginateBy"
+        :page="page"
+        :pages="Math.ceil((result?.results.length || 0)/paginateBy)"
+      />
+    </Layout>
+    <Alert blue style="text-align: center;"
       v-else
-      class="ui placeholder segment"
     >
-      <div class="ui icon header">
-        <i class="broken heart icon" />
-        {{ t('components.favorites.List.empty.noFavorites') }}
-      </div>
-      <router-link
-        :to="'/library'"
-        class="ui success labeled icon button"
+      <i class="bi bi-heartbreak-fill" style="font-size: 100px;" />
+      <Spacer />
+      {{ t('components.favorites.List.empty.noFavorites') }}
+      <Spacer size="40"/>
+      <Link
+        to="/library"
+        solid
+        primary
+        icon="bi-headphones"
+        align-self="center"
       >
-        <i class="headphones icon" />
         {{ t('components.favorites.List.link.library') }}
-      </router-link>
-    </div>
-  </main>
+      </Link>
+    </Alert>
+  </Layout>
 </template>
