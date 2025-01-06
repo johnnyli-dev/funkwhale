@@ -115,15 +115,6 @@ const submit = async () => {
     <p v-else-if="!isUpdating">
       {{ t('components.common.RenderedDescription.empty.noDescription') }}
     </p>
-    <template v-if="!isUpdating && canUpdate && updateUrl">
-      <Button
-        role="button"
-        icon="bi-pencil"
-        @click="isUpdating = true"
-      >
-        {{ t('components.common.RenderedDescription.button.edit') }}
-      </Button>
-    </template>
     <form
       v-if="isUpdating"
       @submit.prevent="submit()"
