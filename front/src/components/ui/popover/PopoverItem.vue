@@ -45,8 +45,9 @@ emit('internal:id', id)
   >
     <slot />
 
-    <div class="after" />
-    <slot name="after" />
+    <div class="after">
+      <slot name="after" />
+    </div>
   </button>
 </template>
 
