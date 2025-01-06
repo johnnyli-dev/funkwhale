@@ -121,8 +121,6 @@ onOrderingUpdate(() => {
   fetchData()
 })
 
-// onMounted(() => $('.ui.dropdown').dropdown())
-
 const { t } = useI18n()
 const labels = computed(() => ({
   searchPlaceholder: t('components.library.Podcasts.placeholder.search'),
@@ -182,7 +180,7 @@ const isOpen = computed({
         :label="t('components.library.Podcasts.ordering.direction.label')"
         id="artist-ordering-direction"
         v-model="orderingDirection"
-        class="ui dropdown"
+        class="dropdown"
       >
         <option value="+">
           {{ t('components.library.Podcasts.ordering.direction.ascending') }}
@@ -195,7 +193,7 @@ const isOpen = computed({
         :label="t('components.library.Podcasts.pagination.results')"
         id="artist-results"
         v-model="paginateBy"
-        class="ui dropdown"
+        class="dropdown"
       >
         <option
           v-for="opt in paginateOptions"
