@@ -10,6 +10,7 @@ import clip from 'text-clipper'
 
 import Button from '~/components/ui/Button.vue'
 import Alert from '~/components/ui/Alert.vue'
+import Link from '~/components/ui/Link.vue'
 
 interface Events {
   (e: 'updated', data: unknown): void

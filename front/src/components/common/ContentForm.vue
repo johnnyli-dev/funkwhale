@@ -88,14 +88,14 @@ onMounted(async () => {
 <template>
         <Button
           @click.prevent="isPreviewing = false"
-          :class="[{active: !isPreviewing}, 'item']"
+          :aria-pressed="!isPreviewing"
           title="write"
         >
           {{ t('components.common.ContentForm.button.write') }}
         </Button>
         <Button
           @click.prevent="isPreviewing = true"
-          :class="[{active: isPreviewing}, 'item']"
+          :aria-pressed="!isPreviewing"
           title="preview"
         >
           {{ t('components.common.ContentForm.button.preview') }}

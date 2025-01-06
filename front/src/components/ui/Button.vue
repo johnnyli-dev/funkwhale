@@ -8,7 +8,8 @@ import { type AlignmentProps, align } from '~/composables/alignment'
 import Loader from '~/components/ui/Loader.vue'
 
 const props = defineProps<{
-  thin?: true
+  thinFont?: true
+  lowHeight? : true
 
   isActive?: boolean
   isLoading?: boolean
@@ -33,7 +34,7 @@ const isIconOnly = computed(() => !!props.icon && !slots.default)
 const internalLoader = ref(false)
 const isLoading = computed(() => props.isLoading || internalLoader.value)
 
-const fontWeight = props.thin ? 400 : 900
+const fontWeight = props.thinFont ? 400 : 900
 
 const button = ref()
 
@@ -68,7 +69,8 @@ onMounted(() => {
         'is-icon-only': isIconOnly,
         'has-icon': !!icon,
         'is-round': round,
-        'is-shadow': shadow
+        'is-shadow': shadow,
+        'is-low-height': lowHeight
     }"
     @click="click"
   >
@@ -99,6 +101,10 @@ onMounted(() => {
     padding: calc(var(--padding) - var(--shift-by)) var(--padding) calc(var(--padding) + var(--shift-by)) var(--padding);
     &.is-icon-only {
       padding: var(--padding);
+    }
+
+    .is-low-height {
+      --padding: 12px;
     }
 
     // Font
