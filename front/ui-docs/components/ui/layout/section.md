@@ -154,7 +154,7 @@ You can add props to the Link or Button, for example to make them `primary` or a
     h3="Do it!" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 ```
 
-<Spacer size="40"/>
+<Spacer :size="40"/>
 
 <Section solid primary icon="bi-star"
     h3="Do it!" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />

@@ -8,7 +8,7 @@
 
 <style scoped lang="scss">
 main {
-  padding: 32px 48px;
+  padding: 32px;
 }
 
 </style>

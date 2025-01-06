@@ -47,7 +47,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         </i>
       </Link>
 
-      <Layout nav gap-4 flex style="align-items: center;">
+      <Layout nav gap-8 flex style="align-items: center;">
         <Link
           v-if="store.state.auth.availablePermissions['settings'] || store.state.auth.availablePermissions['moderation']"
           to="/manage/settings"
@@ -218,7 +218,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
       button.button {
         height: 40px;
         padding: 10px;
-        margin-left: 4px;
       }
 
       .menu {
@@ -227,7 +226,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         padding: 8px !important;
         height: 40px;
         width: 40px !important;
-        margin-left: 4px;
 
         i {
           font-size: 24px !important;
