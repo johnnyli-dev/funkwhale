@@ -45,12 +45,9 @@ const labels = computed(() => ({
 <template>
   <Popover raised v-model:open="isOpen">
     <Button
-      min-content
       @click="isOpen = !isOpen"
       round
-      default
-      align-self="center"
-      raised
+      square-small
       ghost
       :ariaPressed="isOpen ? true : undefined"
     >

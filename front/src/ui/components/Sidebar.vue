@@ -36,7 +36,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 
 <template>
   <Layout aside default raised solid gap-12 :class="[$style.sidebar, $style['sticky-content']]">
-    <Layout header flex no-gap style="justify-content:space-between; padding-right:8px;">
+    <Layout header flex no-gap style="justify-content:space-between; align-items:center; padding-right:8px;">
       <Link
         :to="{name: logoUrl}"
         :class="$style['logo']"
@@ -52,17 +52,16 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           v-if="store.state.auth.availablePermissions['settings'] || store.state.auth.availablePermissions['moderation']"
           to="/manage/settings"
           round
+          square-small
           icon="bi-wrench"
           ghost
-        >
-        </Link>
+        />
 
         <Button
           v-if="store.state.auth.authenticated"
-          align-self="center"
           round
+          square-small
           icon="bi-upload"
-          icon-width
           :class="[$style.button]"
           ghost
           @click="store.commit('ui/toggleModal', 'upload')"
@@ -87,8 +86,8 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         <Button
           round
           ghost
+          square-small
           icon="bi-list large"
-          align-self="center"
           class="hide-on-desktop"
           :class="$style.menu"
           @click="isCollapsed=!isCollapsed"/>
@@ -210,29 +209,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
     width: 40px;
     height: 40px;
     margin: 16px;
-  }
-
-  header {
-    & > nav {
-      a,
-      button.button {
-        height: 40px;
-        padding: 10px;
-      }
-
-      .menu {
-        /* TODO: Fix important */
-        color: red;
-        padding: 8px !important;
-        height: 40px;
-        width: 40px !important;
-
-        i {
-          font-size: 24px !important;
-          margin: -1px !important;
-        }
-      }
-    }
   }
 
   &.sticky-content {

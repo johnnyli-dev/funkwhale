@@ -38,11 +38,6 @@ const fontWeight = props.thinFont ? 400 : 900
 
 const button = ref()
 
-const attributes = computed(() =>
-  color(props, ['interactive'])(
-  width(props, [isIconOnly.value ? 'minContent' : 'buttonWidth'])(
-  align(props, { alignSelf:'start', alignText:'center' })()
-)))
 
 const click = async (...args: any[]) => {
   internalLoader.value = true
@@ -60,17 +55,18 @@ onMounted(() => {
 
 <template>
   <button ref="button"
-    v-bind="attributes"
+    v-bind="color(props, ['interactive'])(
+            width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
+            align(props, { alignSelf:'start', alignText:'center' })(
+            )))"
     class="funkwhale button"
     :aria-pressed="props.ariaPressed"
     :class="{
-        'is-active': isActive,
         'is-loading': isLoading,
         'is-icon-only': isIconOnly,
         'has-icon': !!icon,
         'is-round': round,
         'is-shadow': shadow,
-        'is-low-height': lowHeight
     }"
     @click="click"
   >
@@ -97,14 +93,11 @@ onMounted(() => {
     display: inline-flex;
     white-space: nowrap;
     justify-content: space-between;
+    align-items: center;
 
-    padding: calc(var(--padding) - var(--shift-by)) var(--padding) calc(var(--padding) + var(--shift-by)) var(--padding);
+    padding: calc(var(--padding) / 2 - var(--shift-by)) var(--padding) calc(var(--padding) / 2 + var(--shift-by)) var(--padding);
     &.is-icon-only {
       padding: var(--padding);
-    }
-
-    .is-low-height {
-      --padding: 12px;
     }
 
     // Font
@@ -113,7 +106,7 @@ onMounted(() => {
     font-weight: v-bind(fontWeight);
     font-size: 14px;
 
-    line-height: 1em;
+    line-height: 14px;
 
     // Decoration
 
@@ -144,6 +137,13 @@ onMounted(() => {
       }
     }
 
+    // Content
+
+    > span {
+      position: relative;
+      top: calc(0px - var(--shift-by));
+    }
+
     // Icon
 
     i.bi {
@@ -160,7 +160,7 @@ onMounted(() => {
     }
 
     &.is-icon-only i.bi {
-      margin: -2px;
+      margin: -6px;
       &.large {
         margin: -8px;
       }
