@@ -27,7 +27,7 @@ const headerGrid =
 <template>
   <section>
     <Layout header :grid="headerGrid"
-     :style="'alignLeft' in props && props.alignLeft  ? 'justify-content: start' : ''"
+     :style="`${'alignLeft' in props && props.alignLeft  ? 'justify-content: start' : ''}; margin-top: -64px;`"
     >
 
       <!-- The title row's width is a multiple of the expected items' column span -->
