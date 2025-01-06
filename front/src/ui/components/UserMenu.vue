@@ -158,7 +158,6 @@ const labels = computed(() => ({
 <style scoped lang="scss">
 header > nav button.button {
   padding: 10px;
-  margin-left: 4px;
 
   &:has(img) {
     padding: 4px;
