@@ -133,13 +133,19 @@ Do you want to align the header to tiny, small or medium items?
 The link or button will be shown on the right side of the header.
 
 ```vue-html
-<Section h3="With a link" :action="{ text:'My library', to:'/' }" />
+<Layout stack gap-64>
+  <Spacer />
+  <Section h3="With a link" :action="{ text:'My library', to:'/' }" />
 
-<Section h3="With a button" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+  <Section h3="With a button" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+</Layout>
 ```
 
+<Layout stack gap-64>
+  <Spacer />
 <Section h3="With a link" :action="{ text:'My library', to:'/' }" />
 <Section h3="With a button" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+</Layout>
 
 You can add props to the Link or Button, for example to make them `primary` or add an icon:
 
@@ -148,8 +154,31 @@ You can add props to the Link or Button, for example to make them `primary` or a
     h3="Do it!" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 ```
 
+<Spacer size="40"/>
+
 <Section solid primary icon="bi-star"
     h3="Do it!" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+
+::: tip Gaps between consecutive sections
+
+Place consecutive sections into a `<Layout stack gap-64></Layout>` to space them out.
+You can add spacers (negatice or positive) if you want to manually make one distance smaller or larger.
+
+```vue-html
+<Layout stack gap-64>
+  <Spacer />
+  <Section h3="Section 1"></Section>
+  <Section h3="Section 2"></Section>
+</Layout>
+```
+
+<Layout stack gap-64>
+  <Spacer />
+  <Section h3="Section 1"></Section>
+  <Section h3="Section 2"></Section>
+</Layout>
+
+:::
 
 ## Example
 
@@ -157,6 +186,10 @@ You can add props to the Link or Button, for example to make them `primary` or a
 <Layout flex>
 <Toggle v-model="alignLeft" label="Left-align the layout"/>
 </Layout>
+
+<Spacer />
+
+<Layout stack gap-64>
 
 <Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'more...', to:'/' }">
     <Card small title="Relatively Long Album Name">
@@ -170,7 +203,7 @@ You can add props to the Link or Button, for example to make them `primary` or a
     </Card>
 </Section>
 
-<LayoutSection
+<Section
     :alignLeft="alignLeft"
     medium-items
     h3="Activities (medium items)"
@@ -179,16 +212,19 @@ You can add props to the Link or Button, for example to make them `primary` or a
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
-</LayoutSection>
+</Section>
+</Layout>
 ```
 
 <Layout flex>
 <Toggle v-model="alignLeft" label="Left-align the layout"/>
 </Layout>
 
+<Spacer />
+
 ---
 
-<div class="preview" style="margin: 0 -40px; padding: 0 25px;">
+<Layout stack gap-64 class="preview" style="margin: 0 -40px; padding: 0 25px;">
 
 <Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'Go to library', to:'/' }">
     <Card small title="Relatively Long Album Name">
@@ -208,7 +244,7 @@ You can add props to the Link or Button, for example to make them `primary` or a
     <Activity :track="track" :user="user" />
 </Section>
 
-</div>
+</Layout>
 
 ## Responsivity
 
