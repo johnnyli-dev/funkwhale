@@ -262,13 +262,25 @@ watch(props, fetchData, { immediate: true })
         </Layout>
         <span>{{ object?.full_username }}<i class="bi bi-copy" style="margin-left: 8px;"/></span>
         <rendered-description
+      <!-- Profile description -->
+      <Section no-items
+        :h1="store.state.auth.username"
+        :action="{ text:'Edit profile', to:'/settings' }"
+        style="flex-grow:1"
+      >
+        <span style="grid-column: 1 / -1">
+          {{ object?.full_username }}
+          <i class="bi bi-copy" style="margin-left: 8px;"/>
+        </span>
+        <RenderedDescription
+          style="grid-column: 1 / -1"
           :content="object?.summary"
           :field-name="'summary'"
           :update-url="`users/${store.state.auth.username}/`"
           :can-update="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
           @updated="emit('updated', $event)"
         />
-      </Layout>
+      </Section>
     </Layout>
     <!-- TODO: Make routerlinks work for tabs -->
     <Tabs>
