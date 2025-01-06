@@ -105,6 +105,7 @@ const submit = async () => {
         <Input
           id="username-field"
           ref="username"
+          autocomplete="username"
           v-model="credentials.username"
           required
           name="username"
@@ -123,6 +124,8 @@ const submit = async () => {
           </template>
         </Input>
         <Input password
+          name="password-field"
+          autocomplete="current-password"
           v-model="credentials.password"
           field-id="password-field"
           required

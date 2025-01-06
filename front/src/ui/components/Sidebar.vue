@@ -95,15 +95,17 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
       </Layout>
     </Layout>
     <Layout no-gap stack :class="[$style['menu-links'], isCollapsed && 'hide-on-mobile']">
-      <div :class="$style.search">
+      <form :class="$style.search">
         <Input
+          name="search"
           v-model="searchQuery"
           raised
+          autocomplete="search"
           type="search"
           icon="bi-search"
           :placeholder="t('components.audio.SearchBar.placeholder.search')"
         />
-      </div>
+      </form>
 
 <!-- Sign up, Log in -->
       <div style="display:contents;" v-if="!store.state.auth.authenticated">

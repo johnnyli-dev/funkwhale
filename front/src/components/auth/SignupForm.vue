@@ -158,6 +158,7 @@ fetchInstanceSettings()
       <Input
         :label="t('components.auth.SignupForm.label.email')"
         id="email-field"
+        autocomplete="email"
         ref="email"
         v-model="payload.email"
         name="email"
@@ -166,6 +167,7 @@ fetchInstanceSettings()
         :placeholder="labels.emailPlaceholder"
       />
       <Input password
+        autocomplete="new-password"
         :label="t('components.auth.SignupForm.label.password')"
         v-model="payload.password1"
         field-id="password-field"
