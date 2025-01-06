@@ -1,6 +1,6 @@
 .funkwhale {
   &.activity {
-    padding: 12px 6px;
+    padding: 12px 0;
 
     @include light-theme {
       color: var(--fw-gray-500);
