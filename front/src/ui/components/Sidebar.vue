@@ -24,6 +24,8 @@ const isCollapsed = ref(true)
 watch(() => route.path, () => ( isCollapsed.value = true ))
 
 // Search
+const { openShortcutsModal } = defineProps<{ openShortcutsModal: ()=> void }>()
+
 const searchQuery = ref('')
 
 // Hide the fake app when the real one is loaded

@@ -143,125 +143,114 @@ watch(props, fetchData, { immediate: true })
       </Tab>
     </Tabs>
   </Layout>
-        <div class="ui five wide column">
-          <button
-            ref="dropdown"
-            v-dropdown="{direction: 'downward'}"
-            class="ui pointing dropdown icon small basic right floated button"
-            style="position: absolute; right: 1em; top: 1em;"
-          >
-            <i class="ellipsis vertical icon" />
-            <div class="menu">
-              <a
-                v-if="object.domain != store.getters['instance/domain']"
-                :href="object.fid"
-                target="_blank"
-                class="basic item"
-              >
-                <i class="external icon" />
-                {{ t('views.auth.ProfileBase.link.domainView', {domain: object.domain}) }}
-              </a>
-              <div
-                v-for="obj in getReportableObjects({account: object})"
-                :key="obj.target.type + obj.target.id"
-                role="button"
-                class="basic item"
-                @click.stop.prevent="report(obj)"
-              >
-                <i class="share icon" /> {{ obj.label }}
-              </div>
-
-              <div class="divider" />
-              <router-link
-                v-if="store.state.auth.availablePermissions['moderation']"
-                class="basic item"
-                :to="{name: 'manage.moderation.accounts.detail', params: {id: object.full_username}}"
-              >
-                <i class="wrench icon" />
-                {{ t('views.auth.ProfileBase.link.moderation') }}
-              </router-link>
-            </div>
-          </button>
-          <user-follow-button
-            v-if="$store.state.auth.authenticated && object && object.full_username !== $store.state.auth.fullUsername"
-            :actor="object"
-          />
-          <h1 class="ui center aligned icon header">
-            <i
-              v-if="!object.icon"
-              class="circular inverted user success icon"
-            />
-            <img
-              v-else
-              v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.medium_square_crop)"
-              alt=""
-              class="ui big circular image"
-            >
-            <div class="ellispsis content">
-              <div class="ui very small hidden divider" />
-              <span>{{ displayName }}</span>
-              <div class="ui very small hidden divider" />
-              <div
-                class="sub header ellipsis"
-                :title="object.full_username"
-              >
-                {{ object.full_username }}
-              </div>
-            </div>
-            <template v-if="object.full_username === store.state.auth.fullUsername">
-              <div class="ui very small hidden divider" />
-              <div class="ui basic success label">
-                {{ t('views.auth.ProfileBase.label.self') }}
-              </div>
-            </template>
-          </h1>
-          <div class="ui small hidden divider" />
-          <div v-if="store.getters['ui/layoutVersion'] === 'large'">
-            <rendered-description
-              :content="object.summary"
-              :field-name="'summary'"
-              :update-url="`users/${store.state.auth.username}/`"
-              :can-update="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
-              @updated="emit('updated', $event)"
-            />
-          </div>
+  <div class="ui five wide column">
+    <button
+      ref="dropdown"
+      v-dropdown="{direction: 'downward'}"
+      class="ui pointing dropdown icon small basic right floated button"
+      style="position: absolute; right: 1em; top: 1em;"
+    >
+      <i class="ellipsis vertical icon" />
+      <div class="menu">
+        <a
+          v-if="object.domain != store.getters['instance/domain']"
+          :href="object.fid"
+          target="_blank"
+          class="basic item"
+        >
+          <i class="external icon" />
+          {{ t('views.auth.ProfileBase.link.domainView', {domain: object.domain}) }}
+        </a>
+        <div
+          v-for="obj in getReportableObjects({account: object})"
+          :key="obj.target.type + obj.target.id"
+          role="button"
+          class="basic item"
+          @click.stop.prevent="report(obj)"
+        >
+          <i class="share icon" /> {{ obj.label }}
         </div>
-        <div class="ui eleven wide column">
-          <div class="ui head vertical stripe segment">
-            <div class="ui container">
-              <div class="ui secondary pointing center aligned menu">
-                <router-link
-                  class="item"
-                  :to="{name: 'profile.overview', params: routerParams}"
-                >
-                  {{ t('views.auth.ProfileBase.link.overview') }}
-                </router-link>
-                <router-link
-                  class="item"
-                  :to="{name: 'profile.activity', params: routerParams}"
-                >
-                  {{ t('views.auth.ProfileBase.link.activity') }}
-                </router-link>
-              </div>
-              <div class="ui hidden divider" />
-              <router-view
-                :object="object"
-                @updated="fetchData"
-              />
-            </div>
-          </div>
+
+        <div class="divider" />
+        <router-link
+          v-if="store.state.auth.availablePermissions['moderation']"
+          class="basic item"
+          :to="{name: 'manage.moderation.accounts.detail', params: {id: object.full_username}}"
+        >
+          <i class="wrench icon" />
+          {{ t('views.auth.ProfileBase.link.moderation') }}
+        </router-link>
+      </div>
+    </button>
+    <user-follow-button
+      v-if="$store.state.auth.authenticated && object && object.full_username !== $store.state.auth.fullUsername"
+      :actor="object"
+    />
+    <h1 class="ui center aligned icon header">
+      <i
+        v-if="!object.icon"
+        class="circular inverted user success icon"
+      />
+      <img
+        v-else
+        v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.medium_square_crop)"
+        alt=""
+        class="ui big circular image"
+      >
+      <div class="ellispsis content">
+        <div class="ui very small hidden divider" />
+        <span>{{ displayName }}</span>
+        <div class="ui very small hidden divider" />
+        <div
+          class="sub header ellipsis"
+          :title="object.full_username"
+        >
+          {{ object.full_username }}
         </div>
       </div>
+      <template v-if="object.full_username === store.state.auth.fullUsername">
+        <div class="ui very small hidden divider" />
+        <div class="ui basic success label">
+          {{ t('views.auth.ProfileBase.label.self') }}
+        </div>
+      </template>
+    </h1>
+    <div class="ui small hidden divider" />
+    <div v-if="store.getters['ui/layoutVersion'] === 'large'">
+      <rendered-description
+        :content="object.summary"
+        :field-name="'summary'"
+        :update-url="`users/${store.state.auth.username}/`"
+        :can-update="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
+        @updated="emit('updated', $event)"
+      />
     </div>
-  </main>
-      <Layout stack noGap style="flex-grow: 2;">
-        <Layout flex style="justify-content: space-between;">
-        <!-- <Section h1="{{ displayName }}" :action="{ text: 'Edit profile', to:'/settings' }" /> -->
-        <h1>{{ displayName }}</h1>
-          <Link ghost alignSelf="center" minContent forceUnderline primary style="color: var(--fw-primary);" to="/settings">Edit profile</Link>
-        </Layout>
-        <span>{{ object?.full_username }}<i class="bi bi-copy" style="margin-left: 8px;"/></span>
-        <rendered-description
+  </div>
+  <div class="ui eleven wide column">
+    <div class="ui head vertical stripe segment">
+      <div class="ui container">
+        <div class="ui secondary pointing center aligned menu">
+          <router-link
+            class="item"
+            :to="{name: 'profile.overview', params: routerParams}"
+          >
+            {{ t('views.auth.ProfileBase.link.overview') }}
+          </router-link>
+          <router-link
+            class="item"
+            :to="{name: 'profile.activity', params: routerParams}"
+          >
+            {{ t('views.auth.ProfileBase.link.activity') }}
+          </router-link>
+        </div>
+        <div class="ui hidden divider" />
+        <router-view
+          :object="object"
+          @updated="fetchData"
+        />
+      </div>
+    </div>
+  </div>
       <!-- Profile description -->
       <Section no-items
         :h1="store.state.auth.username"
@@ -281,7 +270,6 @@ watch(props, fetchData, { immediate: true })
           @updated="emit('updated', $event)"
         />
       </Section>
-    </Layout>
     <!-- TODO: Make routerlinks work for tabs -->
     <Tabs>
       <Tab title="Overview" :to="{name: 'profile.overview', params: routerParams}">
@@ -308,7 +296,6 @@ watch(props, fetchData, { immediate: true })
         />
       </Tab>
     </Tabs>
-  </Layout>
 </template>
 
 <style scoped lang="scss">
