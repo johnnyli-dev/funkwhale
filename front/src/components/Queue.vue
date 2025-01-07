@@ -53,7 +53,6 @@ const { currentSound } = useTracks()
 const queueModal = ref()
 const { activate, deactivate } = useFocusTrap(queueModal, { allowOutsideClick: true, preventScroll: true })
 
-const { t } = useI18n()
 const scrollLock = useScrollLock(document.body)
 const store = useStore()
 
