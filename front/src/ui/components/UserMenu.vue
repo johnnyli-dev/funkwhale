@@ -12,12 +12,6 @@ import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import PopoverSubmenu from '~/components/ui/popover/PopoverSubmenu.vue'
 import Link from '~/components/ui/Link.vue'
-import Modal from '~/components/ui/Modal.vue'
-
-const { showShortcutsModal } = defineProps<{
-  showShortcutsModal : () => void
-}>()
-
 
 const route = useRoute()
 const store = useStore()
@@ -28,8 +22,6 @@ const themes = useThemeList()
 const { theme } = useTheme()
 
 const isOpen = ref(false)
-
-const isLanguageModelOpen = ref(false)
 
 const labels = computed(() => ({
   profile: t('components.common.UserMenu.link.profile'),
@@ -49,9 +41,6 @@ const labels = computed(() => ({
   notifications: t('components.common.UserMenu.link.notifications')
 }))
 
-watchEffect(()=> {
-  isLanguageModelOpen.value = isLanguageModelOpen.value && openUserMenu.value
-})
 </script>
 
 <template>

@@ -3,41 +3,33 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { useUploadsStore } from '../stores/upload'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
-import { color } from '~/composables/color'
+import { useRoute } from 'vue-router'
 
 import Logo from '~/components/Logo.vue'
 import Input from '~/components/ui/Input.vue'
 import Link from '~/components/ui/Link.vue'
-import ActorAvatar from '~/components/common/ActorAvatar.vue'
 import UserMenu from './UserMenu.vue'
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
-import { useRoute } from 'vue-router'
-
-const isCollapsed = ref(true)
 
 const route = useRoute()
+const { t } = useI18n()
+const store = useStore()
+const uploads = useUploadsStore()
+const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' : 'index')
+
+// Auto-collapse mobile hamburger menu after each navigation
+const isCollapsed = ref(true)
 watch(() => route.path, () => ( isCollapsed.value = true ))
 
-import Button from '~/components/ui/Button.vue'
-import Input from '~/components/ui/Input.vue'
-import Pill from '~/components/ui/Pill.vue'
-
-const { openShortcutsModal } = defineProps<{ openShortcutsModal: ()=> void }>()
-
+// Search
 const searchQuery = ref('')
 
 // Hide the fake app when the real one is loaded
 onMounted(() => {
   document.getElementById('fake-app')?.remove()
 })
-
-const { t } = useI18n()
-
-const store = useStore()
-const uploads = useUploadsStore()
-const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' : 'index')
 </script>
 
 <template>
@@ -75,13 +67,13 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         >
           <Transition>
             <div
-              v-if="uploads.currentIndex < uploads.queue.length"
+              v-if="uploads.isUploading"
               :class="$style['upload-progress']"
             >
               <div :class="[$style.progress, $style.fake]" />
               <div
                 :class="$style.progress"
-                :style="{ maxWidth: `${uploads.progress}%` }"
+                :style="{ maxWidth: `${uploads.queue.length}%` }"
               />
             </div>
           </Transition>

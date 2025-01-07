@@ -1,36 +1,28 @@
 <script setup lang="ts">
-// import LegacyLayout from '~/LegacyLayout.vue'
-// TODO: see below (isUIv2)
-import UiApp from '~/ui/App.vue'
-
 import { watchEffect, computed, onMounted, nextTick } from 'vue'
 
 import { generateTrackCreditStringFromQueue } from '~/utils/utils'
+import { QueueTrack } from '~/composables/audio/queue'
+import { color } from '~/composables/color';
 
-import LegacyLayout from '~/LegacyLayout.vue'
-import UiApp from '~/ui/App.vue'
-
-import type { QueueTrack } from '~/composables/audio/queue'
-
+import Sidebar from '~/ui/components/Sidebar.vue'
+import ShortcutsModal from './modals/Shortcuts.vue'
+import LanguagesModal from './modals/Languages.vue'
+import UploadModal from './modals/Upload.vue';
 import ChannelUploadModal from '~/components/channels/UploadModal.vue'
 import PlaylistModal from '~/components/playlists/PlaylistModal.vue'
 import FilterModal from '~/components/moderation/FilterModal.vue'
 import ReportModal from '~/components/moderation/ReportModal.vue'
 import ServiceMessages from '~/components/ServiceMessages.vue'
 import AudioPlayer from '~/components/audio/Player.vue'
-import Sidebar from '~/components/Sidebar.vue'
 import Queue from '~/components/Queue.vue'
-
 
 import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
 
 import useLogger from '~/composables/useLogger'
 
-import { useLocalStorage, useStyleTag, useIntervalFn } from '@vueuse/core'
-import { useRoute } from 'vue-router'
-
-const route = useRoute()
+import { useStyleTag, useIntervalFn } from '@vueuse/core'
 
 const logger = useLogger()
 logger.debug('App setup()')
@@ -46,6 +38,12 @@ const getTrackInformationText = (track: QueueTrack | undefined) => {
 
   return `♫ ${track.title} – ${generateTrackCreditStringFromQueue(track)} ♫`
 }
+
+// Fake content
+onMounted(async () => {
+  await nextTick()
+  document.getElementById('fake-app')?.remove()
+})
 
 // Update title
 const initialTitle = document.title
@@ -82,32 +80,21 @@ store.dispatch('auth/fetchUser')
 </script>
 
 <template>
-  <!-- here, we display custom stylesheets, if any -->
-  <link
-    v-for="url in customStylesheets"
-    :key="url"
-    rel="stylesheet"
-    property="stylesheet"
-    :href="url"
-  >
-  <UiApp/>
-  <div
-    :key="store.state.instance.instanceUrl"
-    :class="{
-      'has-bottom-player': tracks.length > 0,
-      'queue-focused': store.state.ui.queueFocused
-    }"
-  >
-    <service-messages />
-    <transition name="queue">
-      <queue v-show="store.state.ui.queueFocused" />
-    </transition>
-    <audio-player />
-    <playlist-modal v-if="store.state.auth.authenticated" />
-    <channel-upload-modal v-if="store.state.auth.authenticated" />
-    <filter-modal v-if="store.state.auth.authenticated" />
-    <report-modal />
+  <div class="funkwhale responsive">
+    <Sidebar/>
+    <RouterView v-bind="color({}, ['default', 'solid'])()" />
+    <LanguagesModal />
+    <ShortcutsModal />
+    <UploadModal />
+    <PlaylistModal v-if="store.state.auth.authenticated" />
+    <FilterModal v-if="store.state.auth.authenticated" />
+    <ReportModal />
   </div>
+  <ServicesMessages />
+  <Transition name="queue">
+    <queue v-show="store.state.ui.queueFocused" />
+  </Transition>
+  <AudioPlayer />
 </template>
 
 <style>
@@ -116,4 +103,24 @@ html, body {
 
 }
 
+</style>
+
+<style scoped lang="scss">
+.responsive {
+  display: grid !important;
+  grid-template-columns: 100%;
+  grid-template-rows: min-content;
+  min-height: 100vh;
+
+  @media screen and (min-width: 1024px) {
+    grid-template-columns: 300px 5fr;
+    grid-template-rows: 100%;
+  }
+}
+</style>
+<style>
+  /* Disable scrolling when a modal or other overlay has set the 'intert' attribute: */
+  body:has(#app[inert="true"]) {
+    overflow:hidden;
+  }
 </style>
