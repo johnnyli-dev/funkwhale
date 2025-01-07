@@ -2,13 +2,13 @@
 import { watchEffect, computed, onMounted, nextTick } from 'vue'
 
 import { generateTrackCreditStringFromQueue } from '~/utils/utils'
-import { QueueTrack } from '~/composables/audio/queue'
+import { type QueueTrack } from '~/composables/audio/queue'
 import { color } from '~/composables/color';
 
 import Sidebar from '~/ui/components/Sidebar.vue'
-import ShortcutsModal from './modals/Shortcuts.vue'
-import LanguagesModal from './modals/Languages.vue'
-import UploadModal from './modals/Upload.vue';
+import ShortcutsModal from '~/ui/modals/Shortcuts.vue'
+import LanguagesModal from '~/ui/modals/Languages.vue'
+import UploadModal from '~/ui/modals/Upload.vue';
 import ChannelUploadModal from '~/components/channels/UploadModal.vue'
 import PlaylistModal from '~/components/playlists/PlaylistModal.vue'
 import FilterModal from '~/components/moderation/FilterModal.vue'
