@@ -109,10 +109,12 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
 </script>
 
 <template>
-  <Layout main stack
+  <Layout main stack no-gap align-left
     v-title="labels.title"
   >
+    <Spacer/>
     <Section
+      no-items
       v-if="results"
       :h1="t('components.favorites.List.title', store.state.favorites.count)"
     >
