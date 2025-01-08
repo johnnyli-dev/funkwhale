@@ -231,7 +231,7 @@ const isOpen = computed({
           small
           primary
           @click="store.commit('ui/toggleModal', 'subscribe')"
-          :aria-pressed="store.state.ui.modalsOpen.has('subscribe') || undefine"
+          :aria-pressed="store.state.ui.modalsOpen.has('subscribe') || undefined"
         >
           <template #image>
             <i class="bi bi-plus" style="font-size: 100px; position: relative; top: 50px;" />
@@ -244,7 +244,7 @@ const isOpen = computed({
           small
           primary
           @click="store.commit('ui/toggleModal', 'upload')"
-          :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefine"
+          :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
         >
           <template #image>
             <i class="bi bi-upload" style="font-size: 100px; position: relative; top: 50px;" />
