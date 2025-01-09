@@ -16,7 +16,14 @@ const { Theme } = DefaultTheme
 }
 
 .Layout {
-  background-color: light-dark(white, black);
+  --vp-code-block-bg: light-dark(var(--fw-beige-200), var(--fw-gray-900));
+  --vp-c-bg-alt: light-dark(var(--fw-beige-300), var(--fw-gray-850));
+  --vp-c-divider: light-dark(var(--fw-beige-300), var(--fw-gray-850));
+  --vp-code-line-highlight-color: light-dark(var(--fw-beige-300), var(--fw-gray-850));
+  --vp-custom-block-details-bg: light-dark(var(--fw-beige-400), var(--fw-gray-800));
+  --vp-nav-bg-color: light-dark(var(--fw-beige-100), var(--fw-gray-960));
+  --vp-sidebar-bg-color: light-dark(var(--fw-beige-100), var(--fw-gray-960));
+  background-color: light-dark(var(--fw-beige-100), var(--fw-gray-960));
 }
 
 .VPNavBarTitle .title {

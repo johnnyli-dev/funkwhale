@@ -24,29 +24,29 @@ The following containers are responsive. Change your window's size or select a d
 
 <Layout flex style="--gap:8px">
   <Card width="163px" title="flex" to="/components/ui/layout/flex" >
-    <Layout flex>
+    <Layout flex style="outline: 4px dashed var(--border-color)">
       <Button primary icon="bi-eye" />
-      <Button secondary icon="bi-eye" />
+      <Button outline icon="bi-eye" />
       <Button destructive icon="bi-eye" />
     </Layout>
   </Card>
   <Card width="163px" title="grid" to="/components/ui/layout/grid" >
-    <Layout grid column-width="40">
+    <Layout grid column-width="40" style="outline: 4px dashed var(--border-color)">
       <Button primary icon="bi-eye" />
-      <Button secondary icon="bi-eye" style="grid-row: span 2; height: 100%;"  />
+      <Button outline icon="bi-eye" style="grid-row: span 2; height: 100%;"  />
       <Button destructive icon="bi-eye" />
     </Layout>
   </Card>
-  <Card width="163px" title="stack" to="/components/ui/layout/stack" >
-    <Layout stack style="--gap:0; margin:-8px;">
+  <Card width="163px" title="stack" to="/components/ui/layout/stack">
+    <Layout stack style="--gap:0; margin:-8px; outline: 4px dashed var(--border-color)">
       <Button primary icon="bi-eye" />
-      <Button secondary icon="bi-eye" />
+      <Button outline icon="bi-eye" />
       <Button destructive icon="bi-eye" />
     </Layout></Card>
   <Card width="163px" title="columns" to="./layout/columns" >
-    <Layout columns column-width="40">
+    <Layout columns column-width="40" style="outline: 4px dashed var(--border-color)">
       <Button primary icon="bi-eye" />
-      <Button secondary icon="bi-eye" />
+      <Button outline icon="bi-eye" />
       <Button destructive icon="bi-eye" />
     </Layout></Card>
 </Layout>
