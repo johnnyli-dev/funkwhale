@@ -13,7 +13,7 @@ import Alert from '~/components/ui/Alert.vue'
 import Input from '~/components/ui/Input.vue'
 import Textarea from '~/components/ui/Textarea.vue'
 import Button from '~/components/ui/Button.vue'
-import Spacer from '~/components/ui/layout/Spacer.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import Layout from '~/components/ui/Layout.vue'
 
 import useLogger from '~/composables/useLogger'

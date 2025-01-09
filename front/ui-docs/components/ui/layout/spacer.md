@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import Alert from '~/components/ui/Alert.vue'
+import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
-import Spacer from '~/components/ui/layout/Spacer.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import Input from '~/components/ui/Input.vue'
 import Card from '~/components/ui/Card.vue'
 

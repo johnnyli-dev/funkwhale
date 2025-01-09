@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
 import Button from '~/components/ui/Button.vue'
-import Spacer from '~/components/ui/layout/Spacer.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Link from '~/components/ui/Link.vue'
 

@@ -15,7 +15,7 @@ import axios from 'axios'
 import $ from 'jquery'
 
 import Layout from '~/components/ui/Layout.vue'
-import Section from '~/components/ui/layout/Section.vue'
+import Section from '~/components/ui/Section.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import RadioCard from '~/components/radios/Card.vue'
 import Button from '~/components/ui/Button.vue'

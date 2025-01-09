@@ -1,21 +1,32 @@
 <script setup lang="ts">
 import { ref, watchEffect } from 'vue';
 
-const { grow, shrink, title, size = 16, ...direction } = defineProps<{
+type Size = 'no-size' | `size-${ '4' | '8' | '12' | '16' | '32' | '46' | '64'}`
+
+const props = defineProps<{
   grow?:true;
   shrink?:true;
   title?:string;
-  size?:number;
-} & { [Direction in 'h' | 'v']? : true }>()
+} & { [Direction in 'h' | 'v']? : true }
+  & ({ [S in Size]? : true } | {size?:number})>()
 
 const minSize = 0;
 
 const measure = ref()
 
-watchEffect(() => measure.value = {
-  size: `${Math.max(size, minSize)}px`,
-  margin: `${(size-Math.max(size, minSize))/2}px`
-})
+watchEffect(() => {
+  const maybeSize = Object.entries(props).find(
+    ([key, value]) => value===true && key.startsWith('size'))
+  const size =
+    maybeSize ?
+      +(maybeSize[0].replace('size', ''))
+      : 'size' in props && props.size ? props.size
+      : 'noSize' in props && props.noSize ? 0
+      : 32
+  measure.value = {
+    size: `${Math.max(size, minSize)}px`,
+    margin: `${(size-Math.max(size, minSize))/2}px`
+}})
 </script>
 
 <template>
@@ -26,8 +37,8 @@ watchEffect(() => measure.value = {
 
 <style module lang="scss">
 .spacer {
-  width: v-bind('direction.v ? 0 : measure.size');
-  height: v-bind('direction.h ? 0 : measure.size');
+  width: v-bind('props.v ? 0 : measure.size');
+  height: v-bind('props.h ? 0 : measure.size');
   margin: v-bind('measure.margin');
   flex-grow:v-bind('grow ? 1 : 0');
   flex-shrink:v-bind('shrink ? 1 : 0');

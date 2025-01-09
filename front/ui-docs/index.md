@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Layout from '../src/components/ui/Layout.vue'
 import Card from '../src/components/ui/Card.vue'
-import Spacer from '../src/components/ui/layout/Spacer.vue'
+import Spacer from '../src/components/ui/Spacer.vue'
 </script>
 
 # Funkwhale design component library
@@ -10,13 +10,13 @@ import Spacer from '../src/components/ui/layout/Spacer.vue'
 
 <Layout flex>
 
-<Card to="designing-pages"
+<Card default raised to="/designing-pages"
     title="Designing pages"
-    style="width:min-content"
+    min-content
   />
 
-<Card to="https://design.funkwhale.audio"
-      title="Ui designs" style="width:max-content">
+<Card default raised to="https://design.funkwhale.audio"
+      title="Ui designs" >
 Check out the design system on our Penpot.
 </Card>
 

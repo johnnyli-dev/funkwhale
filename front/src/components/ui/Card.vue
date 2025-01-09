@@ -8,7 +8,7 @@ import { type WidthProps, width } from '~/composables/width'
 import Pill from './Pill.vue'
 import Alert from './Alert.vue'
 import Layout from './Layout.vue';
-import Spacer from './layout/Spacer.vue';
+import Spacer from './Spacer.vue';
 
 const props = defineProps<{
   title: string

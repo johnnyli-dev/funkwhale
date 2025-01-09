@@ -6,16 +6,11 @@ import { type Track, type User } from '~/types'
 import Card from '~/components/ui/Card.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Toggle from '~/components/ui/Toggle.vue'
-import Spacer from '~/components/ui/layout/Spacer.vue'
-import Button from '~/components/ui/Button.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import Activity from '~/components/ui/Activity.vue'
-import Section from '~/components/ui/layout/Section.vue'
+import Section from '~/components/ui/Section.vue'
 
-const alignLeft = ref(false)
-
-const attributes = computed(() => ({
-  style: alignLeft.value ? 'justify-content: start' : ''
-}))
+const alignLeft = ref(true)
 
 const track: Track = {
   id: 0,

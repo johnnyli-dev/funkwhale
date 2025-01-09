@@ -10,7 +10,7 @@ import Link from '~/components/ui/Link.vue'
 import UserMenu from './UserMenu.vue'
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
-import Spacer from '~/components/ui/layout/Spacer.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import { useRoute } from 'vue-router'
 
 const isCollapsed = ref(true)
