@@ -43,7 +43,7 @@ The following containers are responsive. Change your window's size or select a d
       <Button outline icon="bi-eye" />
       <Button destructive icon="bi-eye" />
     </Layout></Card>
-  <Card width="163px" title="columns" to="./layout/columns" >
+  <Card width="163px" title="columns" to="/components/ui/layout/columns" >
     <Layout columns column-width="40" style="outline: 4px dashed var(--border-color)">
       <Button primary icon="bi-eye" />
       <Button outline icon="bi-eye" />

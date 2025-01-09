@@ -25,9 +25,9 @@ const attributes = computed(() => ({
   ...color(props)(width(props)()),
   layout:
     props.grid === true ? 'grid' :
-      props.grid ? 'grid-custom' :
-        props.flex ? 'flex' :
-          props.columns ? 'columns' :
+      typeof props.grid === 'string' ? 'grid-custom' :
+        props.flex === true ? 'flex' :
+          props.columns=== true  ? 'columns' :
             'stack'
 }))
 </script>

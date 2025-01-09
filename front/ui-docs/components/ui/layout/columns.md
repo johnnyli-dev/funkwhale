@@ -39,7 +39,7 @@ Normal paragraph. Text flows like in a newspaper. Set the column width in px. Co
 ```
 
 <div class="preview">
-<Layout columns :column-width="120">
+<Layout columns column-width="120px">
   <Button icon="bi-star"/>
   <Button icon="bi-star"/>
   <Button icon="bi-star"/>
@@ -50,7 +50,7 @@ Normal paragraph. Text flows like in a newspaper. Set the column width in px. Co
 
 ---
 
-<Card min-content title="Cards...">...break over columns...</Card>
+<Card auto title="Cards...">...break over columns...</Card>
 
 ---
 
@@ -66,24 +66,24 @@ Make sure that all elements fit the column width, else they will leak into the n
 
 ### `no-rule`: Remove the rule (thin line) between columns
 
-<Layout grid>
+<Layout columns column-width="300px">
 
 ```vue-html
-<Layout columns :colummn-width="50">
+<Layout columns column-width="40px">
   <div>Lorem ipsum dolor sit amet.</div>
 </Layout>
 
-<Layout columns :colummn-width="50" no-rule>
+<Layout columns no-rule column-width="40px">
   <div>Lorem ipsum dolor sit amet.</div>
 </Layout>
 ```
 
 <Layout class="preview">
-  <Layout columns :column-width="40">
+  <Layout columns column-width="40px">
     <div>Lorem ipsum dolor sit amet.</div>
   </Layout>
 
-  <Layout columns no-rule :column-width="40">
+  <Layout columns no-rule column-width="40px">
     <div>Lorem ipsum dolor sit amet.</div>
   </Layout>
 </Layout>
