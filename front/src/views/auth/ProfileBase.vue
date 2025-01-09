@@ -36,6 +36,7 @@ const props = withDefaults(defineProps<Props>(), {
 const { report, getReportableObjects } = useReport()
 const store = useStore()
 
+// We are working either with an Actor or null
 const object = ref<Actor | null>(null)
 
 const displayName = computed(() => object.value?.name ?? object.value?.preferred_username)
@@ -79,7 +80,6 @@ watch(props, fetchData, { immediate: true })
 <template>
   <Layout stack main
     v-title="labels.usernameProfile"
-    class="page-profile"
   >
     <Layout flex>
       <!-- Profile Picture -->
@@ -136,7 +136,7 @@ watch(props, fetchData, { immediate: true })
           </div>
         </button>
         <user-follow-button
-          v-if="$store.state.auth.authenticated && object && object.full_username !== $store.state.auth.fullUsername"
+          v-if="store.state.auth.authenticated && object && object.full_username !== store.state.auth.fullUsername"
           :actor="object"
         />
         <h1 class="ui center aligned icon header">
@@ -204,21 +204,11 @@ watch(props, fetchData, { immediate: true })
           </div>
         </div>
       </div> -->
-    </Layout>
-      <Layout stack noGap style="flex-grow: 2;">
-        <Layout flex style="justify-content: space-between;">
-        <!-- <Section h1="{{ displayName }}" :action="{ text: 'Edit profile', to:'/settings' }" /> -->
-        <h1>{{ displayName }}</h1>
-          <Link ghost alignSelf="center" minContent forceUnderline primary style="color: var(--fw-primary);" to="/settings">Edit profile</Link>
-        </Layout>
-        <span>{{ object?.full_username }}<i class="bi bi-copy" style="margin-left: 8px;"/></span>
-        <rendered-description
-      >
       <!-- Profile description -->
       <Section no-items
         :h1="store.state.auth.username"
         :action="{ text:'Edit profile', to:'/settings' }"
-        style="flex-grow:1"
+        style="flex-grow: 1; margin-top: 58px;"
       >
         <span style="grid-column: 1 / -1">
           {{ object?.full_username }}
@@ -226,11 +216,15 @@ watch(props, fetchData, { immediate: true })
         </span>
         <RenderedDescription
           style="grid-column: 1 / -1"
-          :content="object?.summary"
+          :content="object?.summary? {text: object.summary} : null"
           :field-name="'summary'"
           :update-url="`users/${store.state.auth.username}/`"
           :can-update="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
           @updated="emit('updated', $event)"
+        />
+        <UserFollowButton
+          v-if="store.state.auth.authenticated && object && object.full_username !== store.state.auth.fullUsername"
+          :actor="object"
         />
       </Section>
     </Layout>

@@ -18,7 +18,7 @@ export type WidthProps =
 export type Key = KeysOfUnion<WidthProps>
 
 const widths = {
-  minContent: 'width: min-content;',
+  minContent: 'width: min-content; flex-grow: 0;',
   iconWidth: 'width: 40px;',
   tiny: "width: 124px; grid-column: span 2;",
   buttonWidth: "width: 136px; grid-column: span 2; flex-grow: 0; min-width: min-content;",

@@ -1,31 +1,33 @@
 <script setup lang="ts">
-// import LegacyLayout from '~/LegacyLayout.vue'
-// TODO: see below (isUIv2)
-import UiApp from '~/ui/App.vue'
-
-import type { QueueTrack } from '~/composables/audio/queue'
-
 import { watchEffect, computed, onMounted, nextTick } from 'vue'
 
-import { useQueue } from '~/composables/audio/queue'
+import { type QueueTrack, useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
-
 import useLogger from '~/composables/useLogger'
+import { useLocalStorage, useStyleTag, useIntervalFn} from '@vueuse/core'
+import { color } from '~/composables/color';
 
 import { generateTrackCreditStringFromQueue } from '~/utils/utils'
 
-const ChannelUploadModal = defineAsyncComponent(() => import('~/components/channels/UploadModal.vue'))
-const PlaylistModal = defineAsyncComponent(() => import('~/components/playlists/PlaylistModal.vue'))
-const FilterModal = defineAsyncComponent(() => import('~/components/moderation/FilterModal.vue'))
-const ReportModal = defineAsyncComponent(() => import('~/components/moderation/ReportModal.vue'))
-const ServiceMessages = defineAsyncComponent(() => import('~/components/ServiceMessages.vue'))
-const ShortcutsModal = defineAsyncComponent(() => import('~/components/ShortcutsModal.vue'))
-const AudioPlayer = defineAsyncComponent(() => import('~/components/audio/Player.vue'))
-const Sidebar = defineAsyncComponent(() => import('~/components/Sidebar.vue'))
-const Queue = defineAsyncComponent(() => import('~/components/Queue.vue'))
+// TODO: Check if these modals are still needed:
+// import ChannelUploadModal from '~/components/channels/UploadModal.vue'
+// import PlaylistModal from '~/components/playlists/PlaylistModal.vue'
+// import FilterModal from '~/components/moderation/FilterModal.vue'
+// import ReportModal from '~/components/moderation/ReportModal.vue'
+// import ServiceMessages from '~/components/ServiceMessages.vue'
+// TODO: Modernise and add player/queue:
+// import AudioPlayer from '~/components/audio/Player.vue'
+// import Queue from '~/components/Queue.vue'
+import Sidebar from '~/ui/components/Sidebar.vue'
+import ShortcutsModal from '~/ui/modals/Shortcuts.vue'
+import LanguagesModal from '~/ui/modals/Languages.vue'
+import UploadModal from '~/ui/modals/Upload.vue';
 
-import { useLocalStorage, useStyleTag, useIntervalFn, useToggle, useWindowSize } from '@vueuse/core'
-
+// Fake content
+onMounted(async () => {
+  await nextTick()
+  document.getElementById('fake-app')?.remove()
+})
 
 const logger = useLogger()
 logger.debug('App setup()')
@@ -74,22 +76,34 @@ useIntervalFn(() => {
 //       because we want to learn if we are authenticated at all
 store.dispatch('auth/fetchUser')
 
-// TODO:
-// Research...
-// - "What is the use case for this toggle?"
-// - "Is Local Storage (persistence on a specific browser
-//    on a specific machine) the right place?"
-const isUIv2 = useLocalStorage('ui-v2', true)
 </script>
 
 <template>
-  <UiApp/>
-  <!-- <LegacyLayout v-else /> -->
+  <div class="funkwhale responsive">
+    <Sidebar/>
+    <RouterView v-bind="color({}, ['default', 'solid'])()" />
+    <LanguagesModal />
+    <ShortcutsModal />
+    <UploadModal />
+  </div>
 </template>
 
-<style>
-html, body {
-  font-size: 16px;
-}
+<style scoped lang="scss">
+.responsive {
+  display: grid !important;
+  grid-template-columns: 100%;
+  grid-template-rows: min-content;
+  min-height: 100vh;
 
+  @media screen and (min-width: 1024px) {
+    grid-template-columns: 300px 5fr;
+    grid-template-rows: 100%;
+  }
+}
+</style>
+<style>
+  /* Make inert pages (behind modals) unscrollable */
+  body:has(#app[inert="true"]) {
+    overflow:hidden;
+  }
 </style>

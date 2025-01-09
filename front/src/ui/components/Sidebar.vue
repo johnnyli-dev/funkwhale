@@ -3,12 +3,10 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { useUploadsStore } from '../stores/upload'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
-import { color } from '~/composables/color'
 
 import Logo from '~/components/Logo.vue'
 import Input from '~/components/ui/Input.vue'
 import Link from '~/components/ui/Link.vue'
-import ActorAvatar from '~/components/common/ActorAvatar.vue'
 import UserMenu from './UserMenu.vue'
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
@@ -62,7 +60,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           round
           square-small
           icon="bi-upload"
-          :class="[$style.button]"
           ghost
           @click="store.commit('ui/toggleModal', 'upload')"
           :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
@@ -106,7 +103,9 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         />
       </form>
 
-<!-- Sign up, Log in -->
+      <Spacer />
+
+      <!-- Sign up, Log in -->
       <div style="display:contents;" v-if="!store.state.auth.authenticated">
         <Layout flex grow style="--gap:16px;">
           <Link :to="{ name: 'login' }"
@@ -273,11 +272,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         margin: 0 !important;
         border-radius: 100vh;
       }
-    }
-
-    .search {
-      padding: 0 4px;
-      margin-bottom: 28px;
     }
 
     > h3 {

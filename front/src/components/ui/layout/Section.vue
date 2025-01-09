@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { RouterLinkProps } from 'vue-router'
+import { useAttrs } from 'vue'
 
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/layout/Spacer.vue'
@@ -20,13 +21,14 @@ const [headingLevel, title] =
 const numberOfColumnsPerItem =
   'noItems' in props && props.noItems ? 1 : 'tinyItems' in props && props.tinyItems ? 2 : 'smallItems' in props && props['smallItems'] ? 3 : 4
 
+const { style, ...fallthroughProps } = useAttrs()
 
 const headerGrid =
   `auto / repeat(auto-fit, calc(46px * ${numberOfColumnsPerItem} + 32px * ${numberOfColumnsPerItem - 1}))`
 </script>
 
 <template>
-  <section>
+  <section style="flex-grow: 1;">
     <Layout header :grid="headerGrid"
      :style="`${'alignLeft' in props && props.alignLeft  ? 'justify-content: start' : ''};
      margin-top: -64px;`"
@@ -49,10 +51,10 @@ const headerGrid =
         <Spacer grow />
         <!-- Action! You can either specify `to` or `onClick`. -->
         <Button v-if="props.action && 'onClick' in props.action"
-          ghost thin-font minWidth align-self="baseline"
+          ghost thin-font min-content align-self="baseline"
           :style="`margin-right: ${('primary' in props || 'secondary' in props || 'destructive' in props) ? '0px' : '-16px'}`"
           :onClick="props.action.onClick"
-          v-bind="$attrs"
+          v-bind="fallthroughProps"
           >
           {{ props.action.text }}
         </Button>
@@ -60,7 +62,7 @@ const headerGrid =
           ghost force-underline thinFont align-self="baseline"
           :style="`margin-right: ${('primary' in props || 'secondary' in props || 'destructive' in props) ? '0px' : '-16px'}`"
           :to="props.action.to"
-          v-bind="$attrs"
+          v-bind="fallthroughProps"
         >
           {{ props.action.text }}
         </Link>
