@@ -24,18 +24,27 @@ The page grid consists of 46px wide tracks, separated by 32px wide gaps. [See ex
 
 Use the [Layout Section component](/components/ui/layout/section) to structure the page into separate sections, each with a heading. Make sure the heading level hierarchy makes sense.
 
+```vue-html
+<Section :alignLeft="alignLeft" small-items h3="My albums" :action="{ text:'Go to library', to:'/' }">
+    <Card small solid yellow title="Album 1" />
+    <Card small solid green title="Album 2" />
+    <Card small solid blue title="Album 3" />
+</Section>
+```
+
+<Spacer :size="32" />
+
 <Section :alignLeft="alignLeft" small-items h3="My albums" :action="{ text:'Go to library', to:'/' }">
     <Card small solid yellow title="Album 1" />
     <Card small solid green title="Album 2" />
     <Card small solid blue title="Album 3" />
 </Section>
 
-Sections and their contentsare automatically aligned to the default grid.
+Sections and their contents are automatically aligned to the default grid.
 
-## Navigation
+---
 
-When most of the screen changes, users perceive it as a page navigation. They will expect the "back" button to bring them to the precious screen. In addition, they may expect the URL to contain the current page for sharing.
-
-This makes a component a "page". In this sense, modals are pages.
-
-Not everything we want to share with the Url replaces most of the screen. What about switching a filter?
+<Card to="navigation"
+    title="Designing user navigation and routes"
+    min-content
+  />

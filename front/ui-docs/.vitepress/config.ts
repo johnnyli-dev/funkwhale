@@ -22,8 +22,10 @@ export default defineConfig({
           { text: 'Alert', link: '/components/ui/alert' },
           { text: 'Card', link: '/components/ui/card' },
           {
-            text: 'Content Navigation',
+            text: 'Navigation',
+            link: '/navigation',
             items: [
+              { text: 'Link', link: 'components/ui/link' },
               { text: 'Pagination', link: '/components/ui/pagination' },
               { text: 'Table of Contents', link: '/components/ui/toc' },
               { text: 'Tabs', link: '/components/ui/tabs' },
@@ -57,11 +59,14 @@ export default defineConfig({
               { text: "Using `columns`", link: "/components/ui/layout/columns" },
             ]
           },
-          { text: 'Link', link: 'components/ui/link' },
           { text: 'Loader', link: '/components/ui/loader' },
           { text: 'Modal', link: '/components/ui/modal' },
-          { text: 'Pill', link: '/components/ui/pill' },
-          { text: 'List of pills', link: '/components/ui/pills' },
+          { text: 'Pill',
+            link: '/components/ui/pill',
+            items: [
+              { text: 'List of pills', link: '/components/ui/pills' }
+            ]
+          },
         ],
       },
     ],

@@ -26,24 +26,24 @@ Check out the design system on our Penpot.
 
 <Layout flex>
 
-<Card to='/using-components'
+<Card default raised to='/using-components'
   title="Using components"
-  style="width:min-content"
+  min-content
   />
 
-<Card to="/using-color"
-  title="Using color"
-  style="width:min-content"
+<Card default raised to="/using-color"
+  title="Adding Color"
+  min-content
   />
 
-<Card to="/using-width"
-  title="Using width"
-  style="width:min-content"
+<Card default raised to="/using-width"
+  title="Setting width and height"
+  min-content
   />
 
-<Card to="/using-alignment"
-  title="Using alignment"
-  style="width:min-content"
+<Card default raised to="/using-alignment"
+  title="Aligning elements"
+  min-content
   />
 
 </Layout>
