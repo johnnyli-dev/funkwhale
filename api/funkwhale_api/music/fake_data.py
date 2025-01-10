@@ -5,8 +5,8 @@ Populates the database with fake data
 import logging
 import random
 
-from funkwhale_api.cli import users
 from funkwhale_api.audio import factories as audio_factories
+from funkwhale_api.cli import users
 from funkwhale_api.favorites import factories as favorites_factories
 from funkwhale_api.federation import factories as federation_factories
 from funkwhale_api.history import factories as history_factories
