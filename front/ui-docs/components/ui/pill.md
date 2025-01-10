@@ -2,6 +2,10 @@
 import Pill from '~/components/ui/Pill.vue'
 </script>
 
+```ts
+import Pill from "~/components/ui/Pill.vue"
+```
+
 # Pill
 
 Pills are decorative elements that display information about content they attach to. They can be links to other content or simple colored labels.

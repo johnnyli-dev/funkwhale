@@ -2,6 +2,10 @@
 import Toc from '~/components/ui/Toc.vue'
 </script>
 
+```ts
+import Toc from "~/components/ui/Toc.vue"
+```
+
 # Table of Contents
 
 The table of contents component renders a navigation bar on the right of the screen. Users can click on the items in the contents bar to skip to specific headers.

@@ -42,6 +42,10 @@ const fullMenu= ref(false)
 const isOpen = ref(false)
 </script>
 
+```ts
+import Popover from "~/components/ui/Popover.vue"
+```
+
 # Popover (Dropdown Menu)
 
 Popovers (`Popover`) are dropdown menus activated by a button. Use popovers to create dropdown menus ranging from simple lists to complex nested menus.

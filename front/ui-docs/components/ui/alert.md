@@ -3,6 +3,10 @@ import Alert from "~/components/ui/Alert.vue"
 import Button from "~/components/ui/Button.vue"
 </script>
 
+```ts
+import Alert from "~/components/ui/Alert.vue"
+```
+
 # Alert
 
 | Prop    | Data type                                          | Required? | Default     | Description                      |

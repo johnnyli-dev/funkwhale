@@ -92,6 +92,10 @@ const user: User = {
 }
 </script>
 
+```ts
+import Activity from "~/components/ui/Activity.vue"
+```
+
 # Activity
 
 Activities display history entries for a Funkwhale pod. Each item contains the following information:

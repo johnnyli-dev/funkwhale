@@ -23,6 +23,10 @@ const isOpen6 = ref(false)
 
 </script>
 
+```ts
+import Modal from "~/components/ui/Modal.vue"
+```
+
 # Modal
 
 | Prop      | Data type         | Required? | Default | Description                        |

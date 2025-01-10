@@ -5,6 +5,10 @@ import Layout from '~/components/ui/Layout.vue'
 const click = ():Promise<void> => new Promise(resolve => setTimeout(resolve, 1000))
 </script>
 
+```ts
+import Button from "~/components/ui/Button.vue"
+```
+
 # Button
 
 Buttons are UI elements that users can interact with to perform actions and manipulate objects. They are distinct from [Links](link) and will not change the user's position.

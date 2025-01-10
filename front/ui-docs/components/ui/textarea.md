@@ -8,6 +8,10 @@ const text2 = ref('# Funk\nwhale')
 const text3 = ref('')
 </script>
 
+```ts
+import Textarea from "~/components/ui/Textarea.vue"
+```
+
 # Textarea
 
 Textareas are input blocks that enable users to write in textual information. These blocks are used throughout the Funkwhale interface for entering item descriptions, moderation notes, and custom notifications.

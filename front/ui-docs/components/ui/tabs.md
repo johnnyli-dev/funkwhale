@@ -4,6 +4,10 @@ import Tabs from '~/components/ui/Tabs.vue'
 import Tab from '~/components/ui/Tab.vue'
 </script>
 
+```ts
+import Tabs from "~/components/ui/Tabs.vue"
+```
+
 # Tabs
 
 Tabs are used to hide information until a user chooses to see it. You can use tabs to show two sets of information on the same page without the user needing to navigate away.

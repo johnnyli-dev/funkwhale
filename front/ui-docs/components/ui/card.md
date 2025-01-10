@@ -3,12 +3,16 @@
   import Card from '~/components/ui/Card.vue'
   import Layout from '~/components/ui/Layout.vue'
   import OptionsButton from '~/components/ui/button/Options.vue'
-  import Spacer from '~/components/ui/layout/Spacer.vue'
+  import Spacer from '~/components/ui/Spacer.vue'
   // import { useRoute } from 'vue-router'
 
   const alert = ( message: string ) => window.alert(message)
   // const router = useRouter()
 </script>
+
+```ts
+import Card from "~/components/ui/Card.vue"
+```
 
 # Card
 

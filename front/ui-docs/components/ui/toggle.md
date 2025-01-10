@@ -8,6 +8,10 @@ import { ref } from 'vue'
 const toggle = ref(false)
 </script>
 
+```ts
+import Toggle from "~/components/ui/Toggle.vue"
+```
+
 # Toggle
 
 Toggles are basic form inputs that visually represent a boolean value. Toggles can be **on** (`true`) or **off** (`false`). For actions with more than 2 states or delayed, fallible, or effectful actions, [consider using a Button with `aria-pressed` logic instead](button#on-off).

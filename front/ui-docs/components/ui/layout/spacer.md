@@ -17,6 +17,10 @@ const size = ref(32)
   }
 </style>
 
+```ts
+import Spacer from "~/components/ui/Spacer.vue"
+```
+
 # Spacer
 
 Add a 16px gap between adjacent items.

@@ -14,6 +14,9 @@ const isGrowing = ref(true)
 const noGap = ref(true)
 </script>
 
+```ts
+import Layout from "~/components/ui/Layout.vue"
+```
 # Layout
 
 CSS provides [four methods to arrange items in a container](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods): Flow, Columns, Flex and Grid. To make typical alignment tasks in the Funkwhale Ui easier, we have created a few useful presets.

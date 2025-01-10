@@ -6,22 +6,24 @@ import Spacer from "~/components/ui/Spacer.vue"
 import Alert from "~/components/ui/Alert.vue"
 </script>
 
+```ts
+import Input from "~/components/ui/Input.vue"
+```
+
 # Input
 
 Inputs are areas in which users can enter information. In Funkwhale, these mostly take the form of search fields.
 
-| Prop            | Data type | Required? | Description                                                                 |
-| --------------- | --------- | --------- | --------------------------------------------------------------------------- |
-| `placeholder`   | String    | No        | The placeholder text that appears when the input is empty.                  |
-| `icon`          | String    | No        | The [Bootstrap icon](https://icons.getbootstrap.com/) to show on the input. |
-| `v-model:value` | String    | Yes       | The text entered in the input.                                              |
-
-## Input model
+| Prop          | Data type | Required? | Description                                                                 |
+| ------------- | --------- | --------- | --------------------------------------------------------------------------- |
+| `placeholder` | String    | No        | The placeholder text that appears when the input is empty.                  |
+| `icon`        | String    | No        | The [Bootstrap icon](https://icons.getbootstrap.com/) to show on the input. |
+| `v-model`     | String    | Yes       | The text entered in the input.                                              |
 
 You can link a user's input to form data by referencing the data in a `v-model` directive.
 
 ```vue-html{2}
-<Input v-model="value" placeholder="Search" />
+<Input v-model="value" placeholder="Your favorite animal" />
 ```
 
 <Input placeholder="Your favorite animal" />

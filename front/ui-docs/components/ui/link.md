@@ -6,6 +6,9 @@ import Card from '~/components/ui/Card.vue'
 import Alert from '~/components/ui/Alert.vue'
 </script>
 
+```ts
+import Link from "~/components/ui/Link.vue"
+```
 # Link
 
 Users can navigate by following Links. They expect that in contrast to clicking a [button](button), following a link does not manipulate items or trigger any action.

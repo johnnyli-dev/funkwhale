@@ -9,6 +9,10 @@ import Loader from '~/components/ui/Loader.vue'
 }
 </style>
 
+```ts
+import Loader from "~/components/ui/Loader.vue"
+```
+
 # Loader
 
 Loaders visually indicate when an operation is loading. This makes it visually clear that the user can't interact with the element until the loading process is complete.

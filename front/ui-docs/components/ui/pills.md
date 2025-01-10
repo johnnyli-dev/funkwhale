@@ -20,6 +20,10 @@ const interactiveModel = ref({
 });
 </script>
 
+```ts
+import Pills from "~/components/ui/Pills.vue"
+```
+
 # Pills
 
 <Layout class="preview" style="padding:16px">
