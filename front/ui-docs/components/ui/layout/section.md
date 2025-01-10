@@ -101,6 +101,10 @@ const user: User = {
 }
 </script>
 
+```ts
+import Section from "~/components/ui/Section.vue"
+```
+
 # Layout section
 
 Sections divide the page vertically. Choose an appropriate heading level for each section: `h1` or `h2` or `h3`.
@@ -112,7 +116,7 @@ Sections divide the page vertically. Choose an appropriate heading level for eac
 ### Align the section to the page
 
 ```vue-html
-<Section alignLeft />
+<Section h3="My title" alignLeft />
 ```
 
 ### Make the section header align with the section contents
@@ -132,14 +136,16 @@ The link or button will be shown on the right side of the header.
 ```vue-html
 <Layout stack gap-64>
   <Spacer />
-  <Section h3="With a link" :action="{ text:'My library', to:'/' }" />
+  <Section h3="With a link" 
+    :action="{ text:'My library', to:'/' }" />
 
-  <Section h3="With a button" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+  <Section h3="With a button" 
+    :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 </Layout>
 ```
 
+<Spacer />
 <Layout stack gap-64>
-  <Spacer />
 <Section h3="With a link" :action="{ text:'My library', to:'/' }" />
 <Section h3="With a button" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 </Layout>
@@ -148,32 +154,34 @@ You can add props to the Link or Button, for example to make them `primary` or a
 
 ```vue-html{1}
 <Section solid primary icon="bi-star"
-    h3="Do it!" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+    h3="Example" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 ```
 
 <Spacer :size="40"/>
 
 <Section solid primary icon="bi-star"
-    h3="Do it!" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+    h3="Example" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
 
 ::: tip Gaps between consecutive sections
 
-Place consecutive sections into a `<Layout stack gap-64></Layout>` to space them out.
-You can add spacers (negatice or positive) if you want to manually make one distance smaller or larger.
+Place consecutive sections into a [Layout stack](../layout) width a size of 64px give them a regular vertical rhythm. Use different sizes for very small or very large headings.
+You can add spacers with negative or positive size if you want to manually make a specific distance smaller or larger than the others.
 
 ```vue-html
 <Layout stack gap-64>
   <Spacer />
-  <Section h3="Section 1"></Section>
-  <Section h3="Section 2"></Section>
+  <Section h3="Section 1" />
+  <Section h3="Section 2" />
 </Layout>
 ```
 
 <Layout stack gap-64>
-  <Spacer />
-  <Section h3="Section 1"></Section>
-  <Section h3="Section 2"></Section>
+  <Spacer no-size />
+  <Section h3="Section 1" />
+  <Section h3="Section 2" />
 </Layout>
+
+<Spacer />
 
 :::
 
@@ -223,13 +231,13 @@ To prevent items from being put on a grid, add `style="grid-column: 1 / -1"` whi
 <Toggle v-model="alignLeft" label="Left-align the layout"/>
 </Layout>
 
-<Spacer />
-
 ---
+
+<Spacer />
 
 <Layout stack gap-64 class="preview" style="margin: 0 -40px; padding: 0 25px;">
 
-<Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'Go to library', to:'/' }">
+<Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'Documentation on Cards', to:'../card' }">
     <Card small title="Relatively Long Album Name">
         Artist Name
     </Card>

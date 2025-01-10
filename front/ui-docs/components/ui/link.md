@@ -9,6 +9,7 @@ import Alert from '~/components/ui/Alert.vue'
 ```ts
 import Link from "~/components/ui/Link.vue"
 ```
+
 # Link
 
 Users can navigate by following Links. They expect that in contrast to clicking a [button](button), following a link does not manipulate items or trigger any action.
@@ -122,26 +123,26 @@ _Only use on top of solid surfaces, else the text may be unreadable!_
 
 ## Set width and alignment
 
-See [Using width](/using-width) and [Using alignment](/using-alignment)
+See [Using width](/using-width) and [Using alignment](/using-alignment).
 
 <Layout flex>
 
 ```vue-html
-    <Link solid primary min-content to="/">min-content</Link>
-    <Link solid primary tiny to="/">tiny</Link>
-    <Link solid primary buttonWidth to="/">buttonWidth</Link>
-    <Link solid primary small to="/">small</Link>
-    <Link solid primary medium to="/">medium</Link>
-    <Link solid primary full to="/">full</Link>
-    <Link solid primary auto to="/">auto</Link>
-    <hr />
-    <Link solid primary alignSelf="start" to="/">🐌</Link>
-    <Link solid primary alignSelf="center" to="/">🐌</Link>
-    <Link solid primary alignSelf="end" to="/">🐌</Link>
-    <hr />
-    <Link solid primary alignText="left" to="/">🐌</Link>
-    <Link solid primary alignText="center" to="/">🐌</Link>
-    <Link solid primary alignText="right" to="/">🐌</Link>
+  <Link solid primary min-content to="/">min-content</Link>
+  <Link solid primary tiny to="/">tiny</Link>
+  <Link solid primary buttonWidth to="/">buttonWidth</Link>
+  <Link solid primary small to="/">small</Link>
+  <Link solid primary medium to="/">medium</Link>
+  <Link solid primary full to="/">full</Link>
+  <Link solid primary auto to="/">auto</Link>
+  <hr />
+  <Link solid primary alignSelf="start" to="/">🐌</Link>
+  <Link solid primary alignSelf="center" to="/">🐌</Link>
+  <Link solid primary alignSelf="end" to="/">🐌</Link>
+  <hr />
+  <Link solid primary alignText="left" to="/">🐌</Link>
+  <Link solid primary alignText="center" to="/">🐌</Link>
+  <Link solid primary alignText="right" to="/">🐌</Link>
 ```
 
   <Layout class="preview" stack style="--gap:4px;">

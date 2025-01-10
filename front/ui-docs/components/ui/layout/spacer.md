@@ -18,7 +18,7 @@ const size = ref(32)
 </style>
 
 ```ts
-import Spacer from "~/components/ui/Spacer.vue"
+import Spacer from "~/components/ui/Spacer.vue";
 ```
 
 # Spacer
@@ -97,7 +97,7 @@ const size = ref(1);
   <Input v-model="size" type="range" />
 
   <Alert yellow>A</Alert>
-  <Spacer :size="size" />
+  <Spacer :size="+size" />
   <Alert purple>B</Alert>
 </template>
 ```
@@ -108,36 +108,35 @@ const size = ref(1);
 </div>
 <div class="preview">
   <Alert yellow>A</Alert>
-  <Spacer :size="size" />
+  <Spacer :size="+size" />
   <Alert purple>B</Alert>
 </div>
 </Layout>
+
+Note the `+` before `size`. Some browsers will output a string for the `Input` value, and the JavaScript `+` prefix parses it into a number. Spacers need numeric `size` values because positive size values affect the dimensions of the element while negative sizes cause negative margins.
 
 ## Make the Spacer elastic (responsive)
 
 <Layout flex>
 
-```vue-html
-<Layout flex style="height:30em;">
-  <Input v-model="size"
-    type="range"
-    style="writing-mode: vertical-lr; height:100%"
-  />
+<div style="width: min-content;">
 
-  <Layout stack no-gap
-    :style="{ height: size + '%' }"
-  >
-    <Alert blue>A</Alert>
-    <Spacer grow title="grow" />
-    <Alert red>B</Alert>
-    <Alert green>C</Alert>
-    <Spacer shrink title="shrink" />
-    <Alert purple>D</Alert>
-    <Spacer grow shrink title="grow shrink" />
-    <Alert yellow>E</Alert>
-  </Layout>
+```vue-html
+<Layout stack no-gap
+  :style="{ height: size + '%' }"
+>
+  <Button min-content outline>A</Button>
+  <Spacer grow title="grow" />
+  <Button min-content outline>B</Button>
+  <Button min-content outline>C</Button>
+  <Spacer shrink title="shrink" />
+  <Button min-content outline>D</Button>
+  <Spacer grow shrink title="grow shrink" />
+  <Button min-content outline>E</Button>
 </Layout>
 ```
+
+</div>
 
 <div class="preview" style="flex-wrap:nowrap">
 <Layout flex style="height:30em">
@@ -145,14 +144,14 @@ const size = ref(1);
 <Input v-model="size" type="range" style="writing-mode: vertical-lr; height:100%"><template #input-right>{{ size }}%</template></Input>
 
 <Layout stack no-gap :style="{ height: size + '%'}">
-  <Alert blue>A</Alert>
+  <Button min-content outline>A</Button>
   <Spacer grow title="grow" />
-  <Alert red>B</Alert>
-  <Alert green>C</Alert>
+  <Button min-content outline>B</Button>
+  <Button min-content outline>C</Button>
   <Spacer shrink title="shrink" />
-  <Alert purple>D</Alert>
+  <Button min-content outline>D</Button>
   <Spacer grow shrink title="grow shrink" />
-  <Alert yellow>E</Alert>
+  <Button min-content outline>E</Button>
 </Layout>
 
 </Layout>
