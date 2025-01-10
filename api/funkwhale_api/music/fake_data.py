@@ -88,7 +88,7 @@ def create_data(super_user_name=None):
     my_podcast_channel_serie = music_factories.AlbumFactory(
         artist_credit__artist=my_podcast_channel.artist
     )
-    podcast_channel_episode = music_factories.TrackFactory.create_batch(
+    music_factories.TrackFactory.create_batch(
         size=random.randint(3, 6),
         artist_credit__artist=my_podcast_channel.artist,
         album=my_podcast_channel_serie,
@@ -99,7 +99,7 @@ def create_data(super_user_name=None):
     podcast_channel_serie = music_factories.AlbumFactory(
         artist_credit__artist=podcast_channel.artist
     )
-    podcast_channel_episode = music_factories.TrackFactory.create_batch(
+    music_factories.TrackFactory.create_batch(
         size=random.randint(3, 6),
         artist_credit__artist=podcast_channel.artist,
         album=podcast_channel_serie,
@@ -122,7 +122,7 @@ def create_data(super_user_name=None):
     my_artist_channel_serie = music_factories.AlbumFactory(
         artist_credit__artist=my_artist_channel.artist
     )
-    artist_channel_episode = music_factories.TrackFactory.create_batch(
+    music_factories.TrackFactory.create_batch(
         size=random.randint(3, 6),
         artist_credit__artist=my_artist_channel.artist,
         album=my_artist_channel_serie,
@@ -133,7 +133,7 @@ def create_data(super_user_name=None):
     artist_channel_serie = music_factories.AlbumFactory(
         artist_credit__artist=artist_channel.artist
     )
-    artist_channel_episode = music_factories.TrackFactory.create_batch(
+    music_factories.TrackFactory.create_batch(
         size=random.randint(3, 6),
         artist_credit__artist=artist_channel.artist,
         album=artist_channel_serie,
