@@ -45,6 +45,7 @@ export default defineConfig({
               { text: 'Toggle', link: '/components/ui/toggle' },
             ],
           },
+          { text: 'Heading', link: '/components/ui/heading' },
           {
             text: 'Layout', link: '/components/ui/layout/',
             items: [
