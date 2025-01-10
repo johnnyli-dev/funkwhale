@@ -5,7 +5,7 @@ import { color } from '~/composables/color';
 
 import Pill from './Pill.vue'
 import Layout from './Layout.vue';
-import Spacer from './layout/Spacer.vue';
+import Spacer from './Spacer.vue';
 
 const props = defineProps<{
   icon?: string,
