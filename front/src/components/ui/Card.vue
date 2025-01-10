@@ -84,7 +84,7 @@ const attributes = computed(() =>
       <slot />
     </Layout>
 
-    <Spacer grow :size=0 />
+    <Spacer grow no-size />
 
     <!-- Footer and Action -->
 
