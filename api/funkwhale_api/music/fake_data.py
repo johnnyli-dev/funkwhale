@@ -15,7 +15,7 @@ from funkwhale_api.users import models, serializers
 logger = logging.getLogger(__name__)
 
 
-def create_data(count=2, super_user_name=None):
+def create_data(super_user_name=None):
     super_user = None
     if super_user_name:
         try:
@@ -35,7 +35,7 @@ def create_data(count=2, super_user_name=None):
                     in errors[0]
                 ):
                     print(
-                        f"Superuser {super_user_name} already in db. Skipping fake-data creation"
+                        f"Superuser {super_user_name} already in db. Skipping superuser creation"
                     )
                     super_user = models.User.objects.get(username=super_user_name)
                     continue
