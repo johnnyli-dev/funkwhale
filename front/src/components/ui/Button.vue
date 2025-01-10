@@ -16,7 +16,7 @@ const props = defineProps<{
 
   shadow?: boolean
   round?: boolean
-  icon?: string
+  icon?: string | `right ${string}`
 
   onClick?: (...args: any[]) => void | Promise<void>
 
@@ -37,7 +37,6 @@ const isLoading = computed(() => props.isLoading || internalLoader.value)
 const fontWeight = props.thinFont ? 400 : 900
 
 const button = ref()
-
 
 const click = async (...args: any[]) => {
   internalLoader.value = true
@@ -70,11 +69,13 @@ onMounted(() => {
     }"
     @click="click"
   >
-    <i v-if="icon" :class="['bi', icon]" />
+    <i v-if="icon && !icon.startsWith('right ')" :class="['bi', icon]" />
 
     <span>
       <slot />
     </span>
+
+    <i v-if="icon && icon.startsWith('right ')" :class="['bi', icon.replace('right ', '')]" />
 
     <Loader v-if="isLoading" :container="false" />
   </button>
@@ -94,6 +95,7 @@ onMounted(() => {
     white-space: nowrap;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 
     padding: calc(var(--padding) / 2 - var(--shift-by)) var(--padding) calc(var(--padding) / 2 + var(--shift-by)) var(--padding);
     &.is-icon-only {
@@ -155,9 +157,6 @@ onMounted(() => {
       }
     }
 
-    i.bi + span:not(:empty) {
-      margin-left: 10px;
-    }
 
     &.is-icon-only i.bi {
       margin: -6px;

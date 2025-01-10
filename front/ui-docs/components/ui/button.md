@@ -386,10 +386,13 @@ You can override the promise state by passing a false `is-loading` prop.
 
 ## Add an icon
 
-You can use [Bootstrap Icons](https://icons.getbootstrap.com/) in your button component
+You can use [Bootstrap Icons](https://icons.getbootstrap.com/) in your button component.
 
 ::: info
-Icon buttons shrink down to the icon size if you don't pass any content. If you want to keep the button at full width with just an icon, add `width=standard`
+
+- Icon buttons shrink down to the icon size if you don't pass any content. If you want to keep the button at full width with just an icon, add `button-width` as a prop.
+- When combining icons with other content, prefix the icon prop with `right ` to place it after the content.
+
 :::
 
 ```vue-html
@@ -399,6 +402,9 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 <Button destructive icon="bi-trash">
   Delete
 </Button>
+<Button low-height icon="right bi-chevron-right">
+  Next
+</Button>
 ```
 
 <Layout flex>
@@ -407,6 +413,9 @@ Icon buttons shrink down to the icon size if you don't pass any content. If you 
 <Button primary icon="bi-save" buttonWidth/>
 <Button destructive icon="bi-trash">
   Delete
+</Button>
+<Button low-height icon="right bi-chevron-right">
+  Next
 </Button>
 </Layout>
 

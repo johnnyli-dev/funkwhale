@@ -6,6 +6,10 @@ import Pagination from "~/components/ui/Pagination.vue"
 const page = ref(1)
 </script>
 
+```ts
+import Pagination from "~/components/ui/Pagination.vue"
+```
+
 # Pagination
 
 The pagination component helps users navigate through large lists of results by splitting them up into pages.

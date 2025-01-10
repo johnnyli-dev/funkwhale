@@ -57,28 +57,25 @@ const setPage = () => {
     class="funkwhale pagination" role="navigation">
     <ul class="pages">
       <li>
-        <Button @click="page -= 1" :disabled="page <= 1" :aria-label="t('vui.aria.pagination.gotoPrevious')"
-          color="secondary" outline>
-          <i class="bi bi-chevron-left" />
+        <Button low-height min-content @click="page -= 1" :disabled="page <= 1" :aria-label="t('vui.aria.pagination.gotoPrevious')"
+          outline icon="bi-chevron-left">
           <span v-if="!isSmall">{{ t('vui.pagination.previous') }}</span>
         </Button>
       </li>
 
-      <template v-if="!isSmall">
-        <template v-for="(i, index) in renderPages" :key="i">
-          <li>
-            <Button v-if="i <= pages && i > 0 && pages > 3" @click="page = i" color="secondary"
-              :aria-label="page !== i ? t('vui.aria.pagination.gotoPage', i) : t('vui.aria.pagination.currentPage', page)"
-              :outline="page !== i">
-              {{ i }}
-            </Button>
-          </li>
-          <li v-if="i + 1 < renderPages[index + 1]">…</li>
-        </template>
+      <template v-if="!isSmall" v-for="(i, index) in renderPages" :key="i">
+        <li>
+          <Button square-small v-if="i <= pages && i > 0 && pages > 3" @click="page = i"
+            :aria-label="page !== i ? t('vui.aria.pagination.gotoPage', i) : t('vui.aria.pagination.currentPage', page)"
+            :outline="page !== i">
+            {{ i }}
+          </Button>
+        </li>
+        <li v-if="i + 1 < renderPages[index + 1]">…</li>
       </template>
       <template v-else>
         <li>
-          <Button @click="page = 1" color="secondary"
+          <Button square-small @click="page = 1"
             :aria-label="page !== 1 ? t('vui.aria.pagination.gotoPage', page) : t('vui.aria.pagination.currentPage', page)"
             :outline="page !== 1">
             1
@@ -86,12 +83,12 @@ const setPage = () => {
         </li>
         <li v-if="page === 1 || page === pages">…</li>
         <li v-else>
-          <Button color="secondary" :aria-label="t('vui.aria.pagination.currentPage', page)" aria-current="true">
+          <Button square-small :aria-label="t('vui.aria.pagination.currentPage', page)" aria-current="true">
             {{ page }}
           </Button>
         </li>
         <li>
-          <Button @click="page = pages" color="secondary"
+          <Button square-small @click="page = pages"
             :aria-label="page !== pages ? t('vui.aria.pagination.gotoPage', page) : t('vui.aria.pagination.currentPage', page)"
             :outline="page !== pages">
             {{ pages }}
@@ -100,10 +97,10 @@ const setPage = () => {
       </template>
 
       <li>
-        <Button @click="page += 1" :disabled="page >= pages" :aria-label="t('vui.aria.pagination.gotoNext')"
-          color="secondary" outline>
+        <Button low-height min-content @click="page += 1" :disabled="page >= pages" :aria-label="t('vui.aria.pagination.gotoNext')"
+           outline icon="right bi-chevron-right">
           <span v-if="!isSmall">{{ t('vui.pagination.next') }}</span>
-          <i class="bi bi-chevron-right" />
+
         </Button>
       </li>
     </ul>
@@ -112,7 +109,7 @@ const setPage = () => {
       {{ t('vui.go-to') }}
       <Input :placeholder="page.toString()" @keyup.enter="setPage" @keydown="preventNonNumeric"
         inputmode="numeric" pattern="[0-9]* // TODO: Move number input functionality into `Input` component"
-        v-model.number="goTo" />
+        v-model="goTo" />
     </div>
   </nav>
 </template>
