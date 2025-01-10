@@ -16,7 +16,7 @@ import { generateTrackCreditStringFromQueue } from '~/utils/utils'
 // import ReportModal from '~/components/moderation/ReportModal.vue'
 // import ServiceMessages from '~/components/ServiceMessages.vue'
 // TODO: Modernise and add player/queue:
-// import AudioPlayer from '~/components/audio/Player.vue'
+import AudioPlayer from '~/components/audio/Player.vue'
 // import Queue from '~/components/Queue.vue'
 import Sidebar from '~/ui/components/Sidebar.vue'
 import ShortcutsModal from '~/ui/modals/Shortcuts.vue'
@@ -80,8 +80,9 @@ store.dispatch('auth/fetchUser')
 
 <template>
   <div class="funkwhale responsive">
-    <Sidebar/>
+    <Sidebar />
     <RouterView v-bind="color({}, ['default', 'solid'])()" />
+    <AudioPlayer />
     <LanguagesModal />
     <ShortcutsModal />
     <UploadModal />
