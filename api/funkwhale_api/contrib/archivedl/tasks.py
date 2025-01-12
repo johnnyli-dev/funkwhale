@@ -129,6 +129,7 @@ def download_file(path, url, session, checksum, upload, to_download):
     with open(path, "rb") as f:
         upload.audio_file.save(f"{to_download['name']}", File(f))
         upload.import_status = "finished"
+        upload.url = url
         upload.save()
         return upload
 
