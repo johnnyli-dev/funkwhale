@@ -527,17 +527,14 @@ class TrackQuerySet(common_models.LocalFromFidQuerySet, models.QuerySet):
             models.Prefetch("uploads", queryset=uploads, to_attr="playable_uploads")
         )
 
-        if queryset[0].uploads.count() > 0:
+        if queryset and queryset[0].uploads.count() > 0:
             return queryset
         else:
             plugins.trigger_hook(
                 plugins.TRIGGER_THIRD_PARTY_UPLOAD,
                 track=self.first(),
             )
-            uploads = Upload.objects.playable_by(actor)
-            return self.prefetch_related(
-                models.Prefetch("uploads", queryset=uploads, to_attr="playable_uploads")
-            )
+            return queryset
 
     def order_for_album(self):
         """
