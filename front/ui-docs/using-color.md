@@ -7,7 +7,7 @@ import Card from "~/components/ui/Card.vue"
 import Link from "~/components/ui/Link.vue"
 import Layout from "~/components/ui/Layout.vue"
 import Alert from "~/components/ui/Alert.vue"
-import Spacer from "~/components/ui/layout/Spacer.vue"
+import Spacer from "~/components/ui/Spacer.vue"
 
 const route = useRoute();
 const here = route.path
@@ -586,7 +586,7 @@ Here is the meaning the styles should convey:
 
 ---
 
-<Layout flex style="--gap:4px; margin: 0 -50px;">
+<Layout flex style="--gap:4px;">
 
 <Card min-content title="Default" solid default>
   <span>

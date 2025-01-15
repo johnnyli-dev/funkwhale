@@ -26,11 +26,24 @@ import Pills from "~/components/ui/Pills.vue"
 
 # Pills
 
+```vue-html
+<Layout class="preview" style="padding:16px">
+  <Pills v-model="staticModel" label="Tags" />
+</Layout>
+```
+
 <Layout class="preview" style="padding:16px">
   <Pills v-model="staticModel" label="Tags" />
 </Layout>
 
 Select a set of pills from presets, and add and remove custom ones
+
+```vue-html
+<Layout class="preview" style="padding:16px">
+  <Pills v-model="interactiveModel" label="Tags" />
+  <Input label="Label" placeholder="Placeholder"></Input>
+</Layout>
+```
 
 <Layout class="preview" style="padding:16px">
   <Pills v-model="interactiveModel" label="Tags" />
@@ -38,6 +51,12 @@ Select a set of pills from presets, and add and remove custom ones
 </Layout>
 
 ## No pills
+
+```vue-html
+<Layout class="preview" style="padding:16px">
+  <Pills v-model="nullModel"  />
+</Layout>
+```
 
 <Layout class="preview" style="padding:16px">
   <Pills v-model="nullModel"  />

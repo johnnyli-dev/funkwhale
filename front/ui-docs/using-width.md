@@ -3,7 +3,7 @@ import Card from "~/components/ui/Card.vue"
 import Button from "~/components/ui/Button.vue"
 import Link from "~/components/ui/Link.vue"
 import Layout from "~/components/ui/Layout.vue"
-import Spacer from "~/components/ui/layout/Spacer.vue";
+import Spacer from "~/components/ui/Spacer.vue";
 </script>
 
 # Using widths
