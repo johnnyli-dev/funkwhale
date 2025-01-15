@@ -86,57 +86,55 @@ onMounted(async () => {
 </script>
 
 <template>
-        <Button
-          @click.prevent="isPreviewing = false"
-          :aria-pressed="!isPreviewing"
-          title="write"
-        >
-          {{ t('components.common.ContentForm.button.write') }}
-        </Button>
-        <Button
-          @click.prevent="isPreviewing = true"
-          :aria-pressed="!isPreviewing"
-          title="preview"
-        >
-          {{ t('components.common.ContentForm.button.preview') }}
-        </Button>
-      <template v-if="isPreviewing">
-        <div
-          v-if="isLoadingPreview"
-          class="ui placeholder"
-        >
-          <div class="paragraph">
-            <div class="line" />
-            <div class="line" />
-            <div class="line" />
-            <div class="line" />
-          </div>
-        </div>
-        <p v-else-if="!preview">
-          {{ t('components.common.ContentForm.empty.noContent') }}
-        </p>
-        <sanitized-html
-          v-else
-          :html="preview"
-        />
-      </template>
-      <template v-else>
-        <div class="ui transparent input">
-          <Textarea
-            ref="textarea"
-            v-model="value"
-            :required="required"
-            :placeholder="labels.placeholder"
-          />
-        </div>
-      </template>
-      <span
-        v-if="charLimit"
-        :class="['right', 'floated', {'ui danger text': remainingChars < 0}]"
-      >
-        {{ remainingChars }}
-      </span>
-      <p>
-        {{ t('components.common.ContentForm.help.markdown') }}
-      </p>
+  <Button
+    @click.prevent="isPreviewing = false"
+    :aria-pressed="!isPreviewing"
+    title="write"
+  >
+    {{ t('components.common.ContentForm.button.write') }}
+  </Button>
+  <Button
+    @click.prevent="isPreviewing = true"
+    :aria-pressed="!isPreviewing"
+    title="preview"
+  >
+    {{ t('components.common.ContentForm.button.preview') }}
+  </Button>
+  <template v-if="isPreviewing">
+    <div
+      v-if="isLoadingPreview"
+      class="ui placeholder"
+    >
+      <div class="paragraph">
+        <div class="line" />
+        <div class="line" />
+        <div class="line" />
+        <div class="line" />
+      </div>
+    </div>
+    <p v-else-if="!preview">
+      {{ t('components.common.ContentForm.empty.noContent') }}
+    </p>
+    <sanitized-html
+      v-else
+      :html="preview"
+    />
+  </template>
+  <template v-else>
+    <Textarea
+      ref="textarea"
+      v-model="value"
+      :required="required"
+      :placeholder="labels.placeholder"
+    />
+  </template>
+  <span
+    v-if="charLimit"
+    :class="['right', 'floated', {'ui danger text': remainingChars < 0}]"
+  >
+    {{ remainingChars }}
+  </span>
+  <p>
+    {{ t('components.common.ContentForm.help.markdown') }}
+  </p>
 </template>

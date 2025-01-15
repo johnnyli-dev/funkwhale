@@ -9,6 +9,11 @@ import { useStore } from '~/store'
 import axios from 'axios'
 
 import RadioButton from '~/components/radios/Button.vue'
+import Card from '~/components/ui/Card.vue'
+import OptionsButton from '~/components/ui/button/Options.vue'
+import Popover from '~/components/ui/Popover.vue'
+import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import useReport from '~/composables/moderation/useReport'
@@ -142,58 +147,63 @@ watch(showScan, (shouldShow) => {
 
   stopFetching()
 })
+
+const isOpen = ref(false)
 </script>
 
 <template>
-  <div class="ui card">
+  <Card
+    :title="library.name"
+  >
     <div class="content">
       <h4 class="header">
         <router-link :to="{name: 'library.detail', params: {id: library.uuid}}">
           {{ library.name }}
         </router-link>
-        <div
-          v-dropdown
-          class="ui right floated dropdown"
-        >
-          <i class="ellipsis vertical large icon nomargin" />
-          <div class="menu">
-            <button
+
+        <Popover v-model:open="isOpen">
+          <template #default="{ toggleOpen }">
+            <OptionsButton
+              @click="toggleOpen"
+            />
+          </template>
+          <template #items>
+            <PopoverItem
               v-for="obj in getReportableObjects({library, account: library.actor})"
               :key="obj.target.type + obj.target.id"
-              class="item basic"
               @click.stop.prevent="report(obj)"
             >
-              <i class="share icon" /> {{ obj.label }}
-            </button>
-          </div>
-        </div>
+              <i class="bi bi-share" /> {{ obj.label }}
+            </PopoverItem>
+          </template>
+        </Popover>
         <span
           v-if="library.privacy_level === 'me'"
           class="right floated"
           :data-tooltip="labels.tooltips.me"
         >
-          <i class="small lock icon" />
+          <i class="bi bi-lock" />
         </span>
         <span
           v-else-if="library.privacy_level === 'everyone'"
           class="right floated"
           :data-tooltip="labels.tooltips.everyone"
         >
-          <i class="small globe icon" />
+          <i class="bi bi-globe" />
         </span>
       </h4>
       <div class="meta">
         <span>
-          <i class="small outline clock icon" />
+          <i class="bi bi-clock" />
           <human-date :date="library.creation_date" />
         </span>
       </div>
       <div class="description">
         {{ library.description }}
-        <div class="ui hidden divider" />
       </div>
+      <Spacer :size="8" />
       <div class="meta">
-        <i class="music icon" />
+        <i class="bi bi-music-note" />
         {{ t('views.content.remote.Card.meta.tracks', library.uploads_count) }}
       </div>
       <div
@@ -201,7 +211,7 @@ watch(showScan, (shouldShow) => {
         class="meta"
       >
         <template v-if="latestScan.status === 'pending'">
-          <i class="hourglass icon" />
+          <i class="bi bi-hourglass" />
           {{ t('views.content.remote.Card.label.scanPending') }}
         </template>
         <template v-if="latestScan.status === 'scanning'">
@@ -209,15 +219,15 @@ watch(showScan, (shouldShow) => {
           {{ t('views.content.remote.Card.label.scanProgress', {progress: scanProgress}) }}
         </template>
         <template v-else-if="latestScan.status === 'errored'">
-          <i class="dangerdownload icon" />
+          <i class="bi bi-exclamation-triangle" />
           {{ t('views.content.remote.Card.label.scanFailure') }}
         </template>
         <template v-else-if="latestScan.status === 'finished' && latestScan.errored_files === 0">
-          <i class="success download icon" />
+          <i class="bi bi-check-circle" />
           {{ t('views.content.remote.Card.label.scanSuccess') }}
         </template>
         <template v-else-if="latestScan.status === 'finished' && latestScan.errored_files > 0">
-          <i class="warning download icon" />
+          <i class="bi bi-exclamation-circle" />
           {{ t('views.content.remote.Card.label.scanPartialSuccess') }}
         </template>
         <a
@@ -228,11 +238,11 @@ watch(showScan, (shouldShow) => {
           {{ t('views.content.remote.Card.link.scanDetails') }}
           <i
             v-if="showScan"
-            class="angle down icon"
+            class="bi bi-chevron-down"
           />
           <i
             v-else
-            class="angle right icon"
+            class="bi bi-chevron-right"
           />
         </a>
         <div v-if="showScan">
@@ -251,16 +261,19 @@ watch(showScan, (shouldShow) => {
           class="right floated link"
           @click.prevent="launchScan"
         >
-          {{ t('views.content.remote.Card.link.scan') }}<i class="paper plane icon" />
+          {{ t('views.content.remote.Card.link.scan') }}
+          <i class="bi bi-send" />
         </a>
       </div>
     </div>
+    <Spacer :size="8" />
     <div class="extra content">
       <actor-link
         style="color: var(--link-color)"
         :actor="library.actor"
       />
     </div>
+    <Spacer :size="8" />
     <div
       v-if="displayCopyFid"
       class="extra content"
@@ -334,5 +347,5 @@ watch(showScan, (shouldShow) => {
         </template>
       </template>
     </div>
-  </div>
+  </Card>
 </template>

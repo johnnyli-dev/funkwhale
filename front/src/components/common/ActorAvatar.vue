@@ -27,3 +27,16 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.val
     class="ui avatar circular label"
   >{{ actor.preferred_username?.[0] || "" }}</span>
 </template>
+
+<style lang="scss">
+.ui.circular.avatar {
+  float: left;
+  margin-right: 8px;
+  text-align: center;
+  border-radius: 50%;
+
+  &.label {
+    align-content: center;
+  }
+}
+</style>

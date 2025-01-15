@@ -2,6 +2,10 @@
 import { toRefs, useClipboard } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
+import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
+import Alert from '~/components/ui/Alert.vue'
+
 interface Props {
   value: string
   buttonClasses?: string
@@ -20,27 +24,53 @@ const { copy, isSupported: canCopy, copied } = useClipboard({ source: value, cop
 </script>
 
 <template>
-  <div class="ui fluid action input component-copy-input">
     <p
       v-if="copied"
       class="message"
     >
       {{ t('components.common.CopyInput.message.success') }}
     </p>
-    <input
+    <Input
       :id="id"
       :value="value"
+      readonly
       :name="id"
       type="text"
-      readonly
     >
-    <button
-      :class="['ui', buttonClasses, 'right', 'labeled', 'icon', 'button']"
-      :disabled="!canCopy || undefined"
-      @click="copy()"
-    >
-      <i class="copy icon" />
-      {{ t('components.common.CopyInput.button.copy') }}
-    </button>
-  </div>
+      <template #input-right>
+        <Button
+          :class="['ui', buttonClasses, 'input-right']"
+          min-content
+          secondary
+          :disabled="!canCopy || undefined"
+          @click="copy()"
+        >
+        <i class="bi bi-copy" />
+          {{ t('components.common.CopyInput.button.copy') }}
+        </Button>
+      </template>
+    </Input>
 </template>
+
+<style scoped>
+.input-right {
+  position: absolute;
+  right: 0px;
+  bottom: 0px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+
+  .button {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+p.message {
+  background-color: var(--hover-background-color);
+  padding: 8px;
+  position: absolute;
+  bottom: -32px;
+  right: 0px;
+}
+</style>

@@ -14,6 +14,9 @@ import ArtistCreditLabel from '~/components/audio/ArtistCreditLabel.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
 import AlbumDropdown from './AlbumDropdown.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import useLogger from '~/composables/useLogger'
@@ -136,19 +139,15 @@ const remove = async () => {
 </script>
 
 <template>
-  <main>
-    <div
+  <Layout stack main>
+    <Loader
       v-if="isLoading"
       v-title="labels.title"
-      class="ui vertical segment"
-    >
-      <div :class="['ui', 'centered', 'active', 'inline', 'loader']" />
-    </div>
+    />
     <template v-if="object">
-      <section class="ui vertical stripe segment channel-serie">
-        <div class="ui stackable grid container">
-          <div class="ui seven wide column">
-          /front/src/components/library/AlbumBase.vue
+      <section class="segment channel-serie">
+        <Layout flex gap-64 style="align-content: stretch;">
+          <div style="flex: 2;">
             <div
               v-if="isSerie"
               class="padded basic segment"
@@ -204,8 +203,7 @@ const remove = async () => {
                       {{ t('components.library.AlbumBase.meta.tracks', totalTracks) }}
                     </span>
                   </template>
-                  <div class="ui small hidden divider" />
-                  <play-button
+                  <PlayButton
                     class="vibrant"
                     :tracks="object.tracks"
                     :is-playable="object.is_playable"
@@ -223,7 +221,6 @@ const remove = async () => {
                   />
                 </div>
               </div>
-              <div class="ui small hidden divider" />
               <header>
                 <h2
                   class="ui header"
@@ -266,6 +263,7 @@ const remove = async () => {
                   :artist-credit="artistCredit"
                 />
               </header>
+              <Spacer :size="16"/>
               <div
                 v-if="object.release_date || (totalTracks > 0)"
                 class="ui small hidden divider"
@@ -342,7 +340,7 @@ const remove = async () => {
               </router-link>
             </template>
           </div>
-          <div class="nine wide column">
+          <div style="flex 1;">
             <router-view
               v-if="object"
               :key="route.fullPath"
@@ -356,8 +354,8 @@ const remove = async () => {
               @libraries-loaded="libraries = $event"
             />
           </div>
-        </div>
+        </Layout>
       </section>
     </template>
-  </main>
+  </Layout>
 </template>

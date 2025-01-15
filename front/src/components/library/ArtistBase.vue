@@ -13,7 +13,9 @@ import useLogger from '~/composables/useLogger'
 
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import SemanticModal from '~/components/semantic/Modal.vue'
+import Loader from '~/components/ui/Loader.vue'
 import Button from '~/components/ui/Button.vue'
+import OptionsButton from '~/components/ui/button/Options.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import RadioButton from '~/components/radios/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
@@ -98,16 +100,11 @@ watch(() => props.id, fetchData, { immediate: true })
 
 <template>
   <main v-title="labels.title">
-    <div
-      v-if="isLoading"
-      class="ui vertical segment"
-    >
-      <div :class="['ui', 'centered', 'active', 'inline', 'loader']" />
-    </div>
+    <Loader v-if="isLoading" />
     <template v-if="object && !isLoading">
       <section
         v-title="object.name"
-        :class="['ui', 'head', {'with-background': cover}, 'vertical', 'center', 'aligned', 'stripe', 'segment']"
+        :class="['ui', 'head', {'with-background': cover}, 'vertical', 'center', 'aligned']"
         :style="headerStyle"
       >
         <div class="segment-content">
@@ -167,104 +164,99 @@ watch(() => props.id, fetchData, { immediate: true })
                 </Button>
               </div>
             </semantic-modal>
-            <div class="ui buttons">
-              <Popover>
-                <template #default="{ toggleOpen }">
-                  <Button
-                    @click="toggleOpen"
-                    icon="caret-down-fill"
-                  >
-                    {{ t('components.library.ArtistBase.button.more') }}
-                  </Button>
-                </template>
+            <Popover>
+              <template #default="{ toggleOpen }">
+                <OptionsButton
+                  @click="toggleOpen"
+                />
+              </template>
 
-                <template #items>
-                  <PopoverItem
-                    v-if="domain != store.getters['instance/domain']"
-                    :href="object.fid"
-                    target="_blank"
-                    class="funkwhale item"
-                  >
-                    <i class="external icon" />
-                    {{ t('components.library.ArtistBase.link.domain', {domain: domain}) }}
-                  </PopoverItem>
+              <template #items>
+                <PopoverItem
+                  v-if="domain != store.getters['instance/domain']"
+                  :href="object.fid"
+                  target="_blank"
+                  class="funkwhale item"
+                >
+                  <i class="bi bi-box-arrow-up-right" />
+                  {{ t('components.library.ArtistBase.link.domain', {domain: domain}) }}
+                </PopoverItem>
 
-                  <PopoverItem
-                    v-if="publicLibraries.length > 0"
-                    @click="showEmbedModal = !showEmbedModal"
-                  >
-                    <i class="code icon" />
-                    {{ t('components.library.ArtistBase.button.embed') }}
-                  </PopoverItem>
+                <PopoverItem
+                  v-if="publicLibraries.length > 0"
+                  @click="showEmbedModal = !showEmbedModal"
+                >
+                  <i class="bi bi-code-square" />
+                  {{ t('components.library.ArtistBase.button.embed') }}
+                </PopoverItem>
 
-                  <PopoverItem
-                    :href="wikipediaUrl"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    <i class="wikipedia w icon" />
-                    {{ t('components.library.ArtistBase.link.wikipedia') }}
-                  </PopoverItem>
+                <PopoverItem
+                  :href="wikipediaUrl"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <i class="bi bi-wikipedia" />
+                  {{ t('components.library.ArtistBase.link.wikipedia') }}
+                </PopoverItem>
 
-                  <PopoverItem
-                    v-if="musicbrainzUrl"
-                    :href="musicbrainzUrl"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    <i class="external icon" />
-                    {{ t('components.library.ArtistBase.link.musicbrainz') }}
-                  </PopoverItem>
+                <PopoverItem
+                  v-if="musicbrainzUrl"
+                  :href="musicbrainzUrl"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <i class="bi bi-box-arrow-up-right" />
+                  {{ t('components.library.ArtistBase.link.musicbrainz') }}
+                </PopoverItem>
 
-                  <PopoverItem
-                    :href="discogsUrl"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    <i class="external icon" />
-                    {{ t('components.library.ArtistBase.link.discogs') }}
-                  </PopoverItem>
+                <PopoverItem
+                  :href="discogsUrl"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <i class="bi bi-box-arrow-up-right" />
+                  {{ t('components.library.ArtistBase.link.discogs') }}
+                </PopoverItem>
 
-                  <PopoverItem
-                    v-if="object.is_local"
-                    :to="{name: 'library.artists.edit', params: {id: object.id }}"
-                  >
-                    <i class="edit icon" />
-                    {{ t('components.library.ArtistBase.button.edit') }}
-                  </PopoverItem>
+                <PopoverItem
+                  v-if="object.is_local"
+                  :to="{name: 'library.artists.edit', params: {id: object.id }}"
+                >
+                  <i class="bi bi-pencil-fill" />
+                  {{ t('components.library.ArtistBase.button.edit') }}
+                </PopoverItem>
 
-                  <hr>
+                <hr v-for="obj in getReportableObjects({artist: object})">
 
-                  <PopoverItem
-                    v-for="obj in getReportableObjects({artist: object})"
-                    :key="obj.target.type + obj.target.id"
-                    @click="report(obj)"
-                  >
-                    <i class="share icon" /> {{ obj.label }}
-                  </PopoverItem>
+                <PopoverItem
+                  v-for="obj in getReportableObjects({artist: object})"
+                  :key="obj.target.type + obj.target.id"
+                  @click="report(obj)"
+                >
+                  <i class="bi bi-share-fill" /> {{ obj.label }}
+                </PopoverItem>
 
-                  <hr>
+                <hr>
 
-                  <PopoverItem
-                    v-if="store.state.auth.availablePermissions['library']"
-                    :to="{name: 'manage.library.artists.detail', params: {id: object.id}}"
-                  >
-                    <i class="wrench icon" />
-                    {{ t('components.library.ArtistBase.link.moderation') }}
-                  </PopoverItem>
+                <PopoverItem
+                  v-if="store.state.auth.availablePermissions['library']"
+                  :to="{name: 'manage.library.artists.detail', params: {id: object.id}}"
+                >
+                  <i class="bi bi-wrench" />
+                  {{ t('components.library.ArtistBase.link.moderation') }}
+                </PopoverItem>
 
-                  <PopoverItem
-                    v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
-                    :href="store.getters['instance/absoluteUrl'](`/api/admin/music/artist/${object.id}`)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <i class="wrench icon" />
-                    {{ t('components.library.ArtistBase.link.django') }}
-                  </PopoverItem>
-                </template>
-              </Popover>
-            </div>
+                <PopoverItem
+                  v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
+                  :href="store.getters['instance/absoluteUrl'](`/api/admin/music/artist/${object.id}`)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="bi bi-wrench" />
+                  {{ t('components.library.ArtistBase.link.django') }}
+                </PopoverItem>
+              </template>
+            </Popover>
           </div>
         </div>
       </section>

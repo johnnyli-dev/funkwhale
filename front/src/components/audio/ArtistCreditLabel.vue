@@ -2,6 +2,8 @@
 import type { ArtistCredit } from '~/types'
 import { useStore } from '~/store'
 
+import Link from '~/components/ui/Link.vue'
+
 const store = useStore()
 
 interface Props {
@@ -26,7 +28,7 @@ const getRoute = (ac: ArtistCredit) => {
       v-for="ac in props.artistCredit"
       :key="ac.artist.id"
     >
-      <router-link
+      <Link solid secondary round min-content
         :to="getRoute(ac)"
       >
         <img
@@ -37,10 +39,10 @@ const getRoute = (ac: ArtistCredit) => {
         >
         <i
           v-else-if="ac.index === 0"
-          :class="[ac.artist.content_category != 'podcast' ? 'circular' : 'bordered', 'inverted violet users icon']"
+          :class="[ac.artist.content_category != 'podcast' ? 'circular' : 'bordered', 'inverted violet bi bi-users icon']"
         />
         {{ ac.credit }}
-      </router-link>
+      </Link>
       <span>{{ ac.joinphrase }}</span>
     </template>
   </div>

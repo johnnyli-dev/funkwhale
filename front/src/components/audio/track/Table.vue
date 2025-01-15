@@ -10,10 +10,11 @@ import { useStore } from '~/store'
 import axios from 'axios'
 
 import TrackMobileRow from '~/components/audio/track/MobileRow.vue'
-import Pagination from '~/components/vui/Pagination.vue'
+import Pagination from '~/components/ui/Pagination.vue'
 import TrackRow from '~/components/audio/track/Row.vue'
 import Input from '~/components/ui/Input.vue'
 import Spacer from '~/components/ui/Spacer.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -175,18 +176,13 @@ const updatePage = (page: number) => {
       <div
         :class="['track-table', 'ui', 'unstackable', 'grid', 'tablet-and-up']"
       >
-        <div
-          v-if="isLoading"
-          class="ui inverted active dimmer"
-        >
-          <div class="ui loader" />
-        </div>
+        <Loader v-if="isLoading" />
         <div class="track-table row">
           <div
             v-if="showPosition"
             class="actions left floated column"
           >
-            <i class="hashtag icon" />
+            <i class="bi bi-hash" />
           </div>
           <div
             v-else
@@ -220,7 +216,7 @@ const updatePage = (page: number) => {
             class="meta right floated column"
           >
             <i
-              class="clock outline icon"
+              class="bi bi-clock"
               style="padding: 0.5rem"
             />
           </div>
@@ -263,12 +259,7 @@ const updatePage = (page: number) => {
     <div
       :class="['track-table', 'ui', 'unstackable', 'grid', 'tablet-and-below']"
     >
-      <div
-        v-if="isLoading"
-        class="ui inverted active dimmer"
-      >
-        <div class="ui loader" />
-      </div>
+      <Loader v-if="isLoading" />
 
       <!-- For each item, build a row -->
 
@@ -289,7 +280,7 @@ const updatePage = (page: number) => {
         v-if="tracks && paginateResults && totalTracks > paginateBy"
         class="ui center aligned basic segment tablet-and-below"
       >
-        <pagination
+        <Pagination
           v-if="paginateResults && totalTracks > paginateBy"
           :paginate-by="paginateBy"
           :total="totalTracks"

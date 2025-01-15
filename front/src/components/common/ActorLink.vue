@@ -5,6 +5,8 @@ import { toRefs } from '@vueuse/core'
 import { computed } from 'vue'
 import { truncate } from '~/utils/filters'
 
+import Link from '~/components/ui/Link.vue'
+
 interface Props {
   actor: Actor
   avatar?: boolean
@@ -50,15 +52,18 @@ const url = computed(() => {
 </script>
 
 <template>
-  <router-link
+  <Link
     :to="url"
     :title="actor.full_username"
+    class="username"
+    solid
+    secondary
+    round
   >
     <actor-avatar
       v-if="avatar"
       :actor="actor"
     />
-    <span>&nbsp;</span>
     <slot>{{ repr }}</slot>
-  </router-link>
+  </Link>
 </template>

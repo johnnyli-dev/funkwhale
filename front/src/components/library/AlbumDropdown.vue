@@ -15,6 +15,7 @@ import Button from '~/components/ui/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import DangerousButton from '~/components/common/DangerousButton.vue'
+import OptionsButton from "~/components/ui/button/Options.vue"
 
 interface Events {
   (e: 'remove'): void
@@ -55,7 +56,6 @@ const open = ref(false)
 
 <template>
   <span>
-
     <semantic-modal
       v-if="isEmbedable"
       v-model:show="showEmbedModal"
@@ -84,11 +84,7 @@ const open = ref(false)
     </semantic-modal>
     <Popover v-model:open="open">
       <template #default="{ toggleOpen }">
-        <Button
-          variant="ghost"
-          color="secondary"
-          round
-          icon="bi-three-dots-vertical"
+        <OptionsButton
           :title="labels.more"
           @click="toggleOpen()"
         />

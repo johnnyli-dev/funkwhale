@@ -56,7 +56,6 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
 <template>
   <div
     v-if="!isLoadingTracks"
-    class="ui vertical segment"
   >
     <h2 class="ui header">
       <span v-if="isSerie">
@@ -82,7 +81,7 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
         >
           <template v-if="tracks.length > 0">
             <div class="ui hidden divider" />
-            <play-button
+            <PlayButton
               class="right floated mini inverted vibrant"
               :tracks="discs[index]"
             />

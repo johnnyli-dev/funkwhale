@@ -2,19 +2,27 @@
 import type { EditObject, EditObjectType } from '~/composables/moderation/useEditConfigs'
 import type { BackendError, License, ReviewState } from '~/types'
 
-import { computed, onMounted, reactive, ref, watchEffect } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { isEqual, clone } from 'lodash-es'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
 import axios from 'axios'
-import $ from 'jquery'
 
 import AttachmentInput from '~/components/common/AttachmentInput.vue'
 import useEditConfigs from '~/composables/moderation/useEditConfigs'
 import TagsSelector from '~/components/library/TagsSelector.vue'
 import EditList from '~/components/library/EditList.vue'
 import EditCard from '~/components/library/EditCard.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
+import Section from '~/components/ui/Section.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+import Input from '~/components/ui/Input.vue'
+import Textarea from "~/components/ui/Textarea.vue"
+import Pills from "~/components/ui/Pills.vue"
+import Alert from "~/components/ui/Alert.vue"
 
 interface Props {
   objectType: EditObjectType
@@ -93,20 +101,6 @@ for (const { id, getValue } of config.value.fields) {
   initialValues[id] = clone(values[id])
 }
 
-const license = ref()
-watchEffect(() => {
-  if (values.license === null) {
-    $(license.value).dropdown('clear')
-    return
-  }
-
-  $(license.value).dropdown('set selected', values.license)
-})
-
-onMounted(() => {
-  $('.ui.dropdown').dropdown({ fullTextSearch: true })
-})
-
 const submittedMutation = ref()
 const summary = ref('')
 
@@ -145,23 +139,21 @@ const resetField = (fieldId: string) => {
 </script>
 
 <template>
-  <div v-if="submittedMutation">
-    <div class="ui positive message">
+  <Alert green v-if="submittedMutation">
       <h4 class="header">
         {{ t('components.library.EditForm.header.success') }}
       </h4>
-    </div>
     <edit-card
       :obj="submittedMutation"
       :current-state="currentState"
     />
-    <button
-      class="ui button"
+    <Link
+      solid primary
       @click.prevent="submittedMutation = null"
     >
       {{ t('components.library.EditForm.button.new') }}
-    </button>
-  </div>
+    </Link>
+  </Alert>
   <div v-else>
     <edit-list
       :filters="editListFilters"
@@ -170,6 +162,7 @@ const resetField = (fieldId: string) => {
       :current-state="currentState"
     >
       <div>
+      <!--TODO: Use Section component with conditional headlines and action buttons-->
         <template v-if="showPendingReview">
           {{ t('components.library.EditForm.header.unreviewed') }}
           <button
@@ -195,15 +188,13 @@ const resetField = (fieldId: string) => {
         </empty-state>
       </template>
     </edit-list>
-    <form
-      class="ui form"
+    <Layout form
       @submit.prevent="submit()"
     >
       <div class="ui hidden divider" />
-      <div
+      <Alert red
         v-if="errors.length > 0"
         role="alert"
-        class="ui negative message"
       >
         <h4 class="header">
           {{ t('components.library.EditForm.header.failure') }}
@@ -216,13 +207,12 @@ const resetField = (fieldId: string) => {
             {{ error }}
           </li>
         </ul>
-      </div>
-      <div
+      </Alert>
+      <Alert red
         v-if="!canEdit"
-        class="ui message"
       >
         {{ t('components.library.EditForm.message.noPermission') }}
-      </div>
+      </Alert>
       <template v-if="values">
         <div
           v-for="fieldConfig in config.fields"
@@ -230,14 +220,15 @@ const resetField = (fieldId: string) => {
           class="ui field"
         >
           <template v-if="fieldConfig.type === 'text'">
-            <label :for="fieldConfig.id">{{ fieldConfig.label }}</label>
-            <input
+            <Spacer :size="64"/>
+            <Input
               :id="fieldConfig.id"
               v-model="values[fieldConfig.id]"
               :type="fieldConfig.inputType || 'text'"
               :required="fieldConfig.required"
               :name="fieldConfig.id"
-            >
+              :label="fieldConfig.label"
+            />
           </template>
           <template v-else-if="fieldConfig.type === 'license'">
             <label :for="fieldConfig.id">{{ fieldConfig.label }}</label>
@@ -260,14 +251,14 @@ const resetField = (fieldId: string) => {
                 {{ name }}
               </option>
             </select>
-            <button
-              class="ui tiny basic left floated button"
+            <Button
+              tiny
+              icon="bi-x"
               form="noop"
               @click.prevent="values[fieldConfig.id] = null"
             >
-              <i class="x icon" />
               {{ t('components.library.EditForm.button.clear') }}
-            </button>
+            </Button>
           </template>
           <template v-else-if="fieldConfig.type === 'content'">
             <label :for="fieldConfig.id">{{ fieldConfig.label }}</label>
@@ -277,7 +268,9 @@ const resetField = (fieldId: string) => {
               :rows="3"
             />
           </template>
+          <!-- TODO: Style Attachment Input -->
           <template v-else-if="fieldConfig.type === 'attachment'">
+            <Spacer />
             <attachment-input
               :id="fieldConfig.id"
               v-model="values[fieldConfig.id]"
@@ -290,53 +283,56 @@ const resetField = (fieldId: string) => {
             </attachment-input>
           </template>
           <template v-else-if="fieldConfig.type === 'tags'">
-            <label :for="fieldConfig.id">{{ fieldConfig.label }}</label>
-            <tags-selector
+          <Spacer/>
+            <Pills
               :id="fieldConfig.id"
+              :label="fieldConfig.label"
               ref="tags"
               v-model="values[fieldConfig.id]"
               required="fieldConfig.required"
-            />
-            <button
+            >
+            <Button
               class="ui tiny basic left floated button"
+              icon="bi-x"
               form="noop"
               @click.prevent="values[fieldConfig.id] = []"
             >
-              <i class="x icon" />
               {{ t('components.library.EditForm.button.clear') }}
-            </button>
+            </Button>
+          </Pills>
           </template>
           <div v-if="fieldValuesChanged(fieldConfig.id)">
-            <button
-              class="ui tiny basic right floated reset button"
+            <Button
+              tiny
+              alignSelf="end"
+              icon="bi-arrow-counterclockwise"
               form="noop"
               @click.prevent="resetField(fieldConfig.id)"
             >
-              <i class="undo icon" />
               {{ t('components.library.EditForm.button.reset') }}
-            </button>
+            </Button>
           </div>
         </div>
       </template>
-      <div class="field">
-        <label for="summary">{{ t('components.library.EditForm.label.summary') }}</label>
-        <textarea
-          id="change-summary"
-          v-model="summary"
-          name="change-summary"
-          rows="3"
-          :placeholder="labels.summaryPlaceholder"
-        />
-      </div>
-      <router-link
+      <Spacer/>
+      <Textarea
+        id="change-summary"
+        v-model="summary"
+        name="change-summary"
+        rows="3"
+        :label="t('components.library.EditForm.label.summary')"
+        :placeholder="labels.summaryPlaceholder"
+      />
+      <Button
         v-if="objectType === 'track'"
-        class="ui left floated button"
         :to="{name: 'library.tracks.detail', params: {id: object.id }}"
       >
         {{ t('components.library.EditForm.button.cancel') }}
-      </router-link>
-      <button
-        :class="['ui', {'loading': isLoading}, 'right', 'floated', 'success', 'button']"
+      </Button>
+      <Button
+        :class="['ui', 'right', 'floated', 'success', 'button']"
+        :isLoading="isLoading"
+        primary
         type="submit"
         :disabled="isLoading || !mutationPayload"
       >
@@ -346,7 +342,7 @@ const resetField = (fieldId: string) => {
         <span v-else>
           {{ t('components.library.EditForm.button.suggest') }}
         </span>
-      </button>
-    </form>
+      </Button>
+    </Layout>
   </div>
 </template>

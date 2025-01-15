@@ -8,6 +8,9 @@ import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 import useFormData from '~/composables/useFormData'
 
+import Button from '~/components/ui/Button.vue'
+import Alert from '~/components/ui/Alert.vue'
+
 interface Events {
   (e: 'update:modelValue', value: string | null): void
   (e: 'delete'): void
@@ -104,10 +107,9 @@ const getAttachmentUrl = (uuid: string) => {
 
 <template>
   <div class="ui form">
-    <div
+    <Alert red
       v-if="errors.length > 0"
       role="alert"
-      class="ui negative message"
     >
       <h4 class="header">
         {{ t('components.common.AttachmentInput.header.failure') }}
@@ -120,7 +122,7 @@ const getAttachmentUrl = (uuid: string) => {
           {{ error }}
         </li>
       </ul>
-    </div>
+    </Alert>
     <div class="ui field">
       <span id="avatarLabel">
         <slot />
@@ -158,19 +160,19 @@ const getAttachmentUrl = (uuid: string) => {
               type="file"
               accept="image/png,image/jpeg"
               @change="submit"
-            >
+            />
           </div>
           <div class="ui very small hidden divider" />
           <p>
             {{ t('components.common.AttachmentInput.help.upload') }}
           </p>
-          <button
+          <Button
             v-if="value"
             class="ui basic tiny button"
             @click.stop.prevent="remove(value as string)"
           >
             {{ t('components.common.AttachmentInput.button.remove') }}
-          </button>
+          </Button>
           <div
             v-if="isLoading"
             class="ui active inverted dimmer"

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import SemanticModal from '~/components/semantic/Modal.vue'
-import Button from '~/components/ui/Button.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+
+import SemanticModal from '~/components/semantic/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface Events {
   (e: 'confirm'): void
@@ -33,16 +34,17 @@ const confirm = () => {
 </script>
 
 <template>
-  <button
-    class="funkwhale dangerous-button"
+  <Button
+    destructive
     :class="{ 'is-disabled': disabled }"
     :disabled="disabled"
     @click.prevent.stop="showModal = true"
   >
     <slot />
 
-    <semantic-modal
+    <SemanticModal
       v-model:show="showModal"
+      :title="t('components.common.DangerousButton.header.confirm')"
       class="small"
     >
       <h4 class="header">
@@ -55,10 +57,10 @@ const confirm = () => {
           <slot name="modal-content" />
         </div>
       </div>
-      <div class="actions">
+      <template #actions>
         <Button
-          color="secondary"
-          variant="outline"
+          secondary
+          outline
           @click="showModal = false"
         >
           {{ t('components.common.DangerousButton.button.cancel') }}
@@ -71,7 +73,7 @@ const confirm = () => {
             {{ t('components.common.DangerousButton.button.confirm') }}
           </slot>
         </Button>
-      </div>
-    </semantic-modal>
-  </button>
+      </template>
+    </SemanticModal>
+  </Button>
 </template>
