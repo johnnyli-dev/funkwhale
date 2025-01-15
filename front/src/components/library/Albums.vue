@@ -194,7 +194,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
       >
       <Loader v-if="isLoading"/>
-      <album-card
+      <AlbumCard
         v-for="album in result.results"
         :key="album.id"
         :album="album"

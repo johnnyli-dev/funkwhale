@@ -204,7 +204,7 @@ watch(props, fetchData, { immediate: true })
           </div>
         </div>
       </div> -->
-      <!-- Profile description -->
+      <!-- TODO: Translate Edit Link -->
       <Section no-items
         :h1="store.state.auth.username"
         :action="{ text:'Edit profile', to:'/settings' }"

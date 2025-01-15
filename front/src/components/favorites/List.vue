@@ -200,7 +200,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       <i class="bi bi-heartbreak-fill" style="font-size: 100px;" />
       <Spacer />
       {{ t('components.favorites.List.empty.noFavorites') }}
-      <Spacer size="40"/>
+      <Spacer :size="32"/>
       <Link
         to="/library"
         solid
