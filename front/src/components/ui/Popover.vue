@@ -122,8 +122,8 @@ watch(open, (isOpen) => {
 <template>
   <div
     ref="slot"
-    class="funkwhale popover-container"
-    style="display:contents;"
+    :class="['funkwhale popover-container', { 'split-button': $slots.default?.$el?.classList?.contains('button-group') }]"
+    :style="$slots.default?.$el?.classList?.contains('button-group') ? 'display: inline-flex' : 'display: contents'"
   >
     <slot
       :isOpen="open"

@@ -20,6 +20,11 @@ const props = defineProps<{
 
   onClick?: (...args: any[]) => void | Promise<void>
 
+  split?: boolean  // Add this prop for split button support
+  splitIcon?: string  // Add this prop for the split button icon
+  splitTitle?: string  // Add this prop
+  onSplitClick?: (...args: any[]) => void | Promise<void>  // Add click handler for split part
+
   autofocus? : boolean
   ariaPressed? : true
 } & (ColorProps | DefaultProps)
@@ -53,12 +58,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <button ref="button"
+<div v-if="split" class="funkwhale button-group">
+  <button
+    ref="button"
     v-bind="color(props, ['interactive'])(
             width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
             align(props, { alignSelf:'start', alignText:'center' })(
             )))"
-    class="funkwhale button"
+    class="funkwhale button split-main"
     :aria-pressed="props.ariaPressed"
     :class="{
         'is-loading': isLoading,
@@ -69,6 +76,8 @@ onMounted(() => {
     }"
     @click="click"
   >
+
+  <slot name="main">
     <i v-if="icon && !icon.startsWith('right ')" :class="['bi', icon]" />
 
     <span>
@@ -76,13 +85,72 @@ onMounted(() => {
     </span>
 
     <i v-if="icon && icon.startsWith('right ')" :class="['bi', icon.replace('right ', '')]" />
-
-    <Loader v-if="isLoading" :container="false" />
+  </slot>
+  <Loader v-if="isLoading" :container="false" />
   </button>
+  <button
+    v-bind="color(props, ['interactive'])(
+      width(props, ['square'])(
+        align(props, { alignSelf:'start', alignText:'center' })(
+    )))"
+    class="funkwhale button split-toggle"
+    :title="splitTitle"
+    @click="onSplitClick"
+  >
+    <i :class="['bi', splitIcon]" />
+  </button>
+</div>
+<button
+  v-else
+  ref="button"
+  v-bind="color(props, ['interactive'])(
+    width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
+      align(props, { alignSelf:'start', alignText:'center' })(
+  )))"
+  class="funkwhale button"
+  :aria-pressed="props.ariaPressed"
+  :class="{
+    'is-loading': isLoading,
+    'is-icon-only': isIconOnly,
+    'has-icon': !!icon,
+    'is-round': round,
+    'is-shadow': shadow,
+  }"
+  @click="click"
+>
+  <i v-if="icon && !icon.startsWith('right ')" :class="['bi', icon]" />
+  <span>
+    <slot />
+  </span>
+  <i v-if="icon && icon.startsWith('right ')" :class="['bi', icon.replace('right ', '')]" />
+  <Loader v-if="isLoading" :container="false" />
+</button>
 </template>
 
 <style lang="scss">
 .funkwhale {
+  &.button-group {
+    display: inline-flex;
+
+    .button {
+      display: inline-flex; // Ensure consistent display
+      align-items: center;
+      &.split-main {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-right: 1px solid var(--fw-color);
+        flex: 0 0 auto;
+      }
+
+      &.split-toggle {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        padding: 8px;
+        flex: 0 0 auto;
+      }
+    }
+  }
+
   &.button {
 
     // Layout

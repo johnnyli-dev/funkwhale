@@ -1,5 +1,10 @@
 .funkwhale.popover-container {
   width: max-content;
+
+  &.split-button {
+     display: inline-flex;
+     gap: 0;
+   }
 }
 
 .funkwhale.popover-outer {
@@ -19,9 +24,6 @@
   &.popover {
     border: 1px solid var(--fw-border-color);
     background-color: color-mix(in oklab, var(--background-color) 98%, var(--color));
-    .popover-item:hover {
-      background-color: color-mix(in oklab, var(--hover-background-color) 98%, var(--color));
-    }
 
     hr {
       border-bottom: 1px solid var(--fw-border-color);
@@ -61,30 +63,6 @@
     hr {
       padding-top: 12px;
       margin-bottom: 12px;
-    }
-
-    .popover-item {
-      cursor: pointer;
-      color: var(--color) !important;
-      text-decoration: none;
-      padding-left: 8px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      border-radius: var(--fw-border-radius);
-      white-space: nowrap;
-
-      > .bi:first-child {
-        margin-right: 16px;
-      }
-
-      > .bi:last-child {
-        margin-right: 8px;
-      }
-
-      > .after {
-        margin-left: auto;
-      }
     }
   }
 }

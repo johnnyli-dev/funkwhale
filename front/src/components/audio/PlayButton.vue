@@ -2,14 +2,17 @@
 import type { Track, Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
 import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
 
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import usePlayOptions from '~/composables/audio/usePlayOptions'
 import useReport from '~/composables/moderation/useReport'
-// import { useCurrentElement } from '@vueuse/core'
-// import { setupDropdown } from '~/utils/fomantic'
 import { useStore } from '~/store'
 import { useRouter, useRoute } from 'vue-router'
+import { color } from "~/composables/color.ts";
+
+import Button from '~/components/ui/Button.vue'
+import Popover from '~/components/ui/Popover.vue'
+import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 
 
 interface Props extends PlayOptionsProps {
@@ -43,8 +46,8 @@ const props = withDefaults(defineProps<Props>(), {
   library: null,
   channel: null,
   account: null,
-  dropdownIconClasses: () => ['dropdown'],
-  playIconClass: () => 'play icon',
+  dropdownIconClasses: () => ['bi-caret-down-fill'],
+  playIconClass: () => 'bi bi-play-fill',
   buttonClasses: () => ['button'],
   discrete: () => false,
   dropdownOnly: () => false,
@@ -102,141 +105,118 @@ const title = computed(() => {
   return ''
 })
 
-// const el = useCurrentElement()
-// const dropdown = ref()
-// onMounted(() => {
-//   dropdown.value = setupDropdown('.ui.dropdown', el.value)
-// })
+const isOpen = ref(false)
 
-const openMenu = () => {
-  // little magic to ensure the menu is always visible in the viewport
-  // By default, try to display it on the right if there is enough room
-
-  // TODO: Re-implement with `Popover` component instead of fomantic dropdown
-
-  // const menu = dropdown.value.find('.menu')
-
-  // if (menu.hasClass('visible')) return
-  // const viewportOffset = menu.get(0)?.getBoundingClientRect() ?? { right: 0, left: 0 }
-  // const viewportWidth = document.documentElement.clientWidth
-  // const rightOverflow = viewportOffset.right - viewportWidth
-  // const leftOverflow = -viewportOffset.left
-
-  // menu.css({
-  //   cssText: rightOverflow > 0
-  //     ? `left: ${-rightOverflow - 5}px !important;`
-  //     : `right: ${-leftOverflow + 5}px !important;`
-  // })
-}
 </script>
 
 <template>
-  <span
-    :title="title"
-    :class="['ui', {'tiny': discrete, 'icon': !discrete, 'buttons': !dropdownOnly && !iconOnly}, 'play-button component-play-button']"
-  >
-    <button
+  <Popover v-if="!discrete && !iconOnly" v-model:open="isOpen">
+    <Button
       v-if="!dropdownOnly"
-      :disabled="!playable"
+      v-bind="{outline: playable, disabled: !playable, solid: !playable}"
+      split
+      splitIcon="bi-caret-down-fill"
       :aria-label="labels.replacePlay"
-      :class="[...buttonClasses, 'ui', {loading: isLoading, 'mini': discrete, disabled: !playable}]"
+      :class="[...buttonClasses, 'ui', {loading: isLoading, 'mini': discrete}]"
       @click.stop.prevent="replacePlay()"
+      @split-click="isOpen = !isOpen"
+      :split-title="title"
     >
-      <i
-        v-if="playing"
-        class="pause icon"
-      />
-      <i
-        v-else
-        :class="[playIconClass, 'icon']"
-      />
-      <template v-if="!discrete && !iconOnly">&nbsp;<slot>{{ t('components.audio.PlayButton.button.discretePlay') }}</slot></template>
-    </button>
-    <button
-      v-if="!discrete && !iconOnly"
-      :class="['ui', {disabled: !playable && !filterableArtist}, 'floating', 'dropdown', {'icon': !dropdownOnly}, {'button': !dropdownOnly}]"
-      @click.stop.prevent="openMenu"
-    >
-      <i
-        :class="dropdownIconClasses.concat(['icon'])"
-        :title="title"
-      />
-      <div class="menu">
-        <button
-          class="item basic"
-          :disabled="!playable"
-          :title="labels.addToQueue"
-          @click.stop.prevent="enqueue"
-        >
-          <i class="plus icon" />{{ labels.addToQueue }}
-        </button>
-        <button
-          class="item basic"
-          :disabled="!playable"
-          :title="labels.playNext"
-          @click.stop.prevent="enqueueNext()"
-        >
-          <i class="step forward icon" />{{ labels.playNext }}
-        </button>
-        <button
-          class="item basic"
-          :disabled="!playable"
-          :title="labels.playNow"
-          @click.stop.prevent="enqueueNext(true)"
-        >
-          <i class="play icon" />{{ labels.playNow }}
-        </button>
-        <button
-          v-if="track"
-          class="item basic"
-          :disabled="!playable"
-          :title="labels.startRadio"
-          @click.stop.prevent="store.dispatch('radios/start', {type: 'similar', objectId: track?.id})"
-        >
-          <i class="feed icon" />{{ labels.startRadio }}
-        </button>
-        <button
-          v-if="track"
-          class="item basic"
-          :disabled="!playable"
-          @click.stop="store.commit('playlists/chooseTrack', track)"
-        >
-          <i class="list icon" />
-          {{ labels.addToPlaylist }}
-        </button>
-        <button
-          v-if="track && route.name !== 'library.tracks.detail'"
-          class="item basic"
-          @click.stop.prevent="router.push(`/library/tracks/${track?.id}/`)"
-        >
-          <i class="info icon" />
-          <span v-if="track.artist_credit?.some(ac => ac.artist.content_category === 'podcast')">
-            {{ t('components.audio.PlayButton.button.episodeDetails') }}
-          </span>
-          <span v-else>
-            {{ t('components.audio.PlayButton.button.trackDetails') }}
-          </span>
-        </button>
-        <div class="divider" />
-        <button
-          v-if="filterableArtist"
-          class="item basic"
-          :disabled="!filterableArtist"
-          :title="labels.hideArtist"
-          @click.stop.prevent="filterArtist"
-        >
-          <i class="eye slash outline icon" />
-          {{ labels.hideArtist }}
-        </button>
-        <button
-          v-for="obj in getReportableObjects({track, album, artist, playlist, account, channel})"
-          :key="obj.target.type + obj.target.id"
-          class="item basic"
-          @click.stop.prevent="report(obj)"
-        >
-          <i class="share icon" /> {{ obj.label }}
-        </button>
-      </div>
-    </button>
-  </span>
+      <template #main>
+        <i
+          v-if="playing"
+          class="bi bi-pause-fill"
+        />
+        <i
+          v-else
+          :class="[playIconClass, 'icon']"
+        />
+        <template v-if="!discrete && !iconOnly">&nbsp;<slot>{{ t('components.audio.PlayButton.button.discretePlay') }}</slot></template>
+      </template>
+    </Button>
+
+    <template #items>
+      <PopoverItem
+        :disabled="!playable"
+        :title="labels.addToQueue"
+        @click.stop.prevent="enqueue"
+      >
+        <i class="bi bi-plus" />{{ labels.addToQueue }}
+      </PopoverItem>
+
+      <PopoverItem
+        class="item basic"
+        :disabled="!playable"
+        :title="labels.playNext"
+        @click.stop.prevent="enqueueNext()"
+      >
+        <i class="bi bi-skip-forward-fill" />{{ labels.playNext }}
+      </PopoverItem>
+
+      <PopoverItem
+        class="item basic"
+        :disabled="!playable"
+        :title="labels.playNow"
+        @click.stop.prevent="enqueueNext(true)"
+      >
+        <i class="bi bi-play-fill" />{{ labels.playNow }}
+      </PopoverItem>
+
+      <PopoverItem
+        v-if="track"
+        class="item basic"
+        :disabled="!playable"
+        :title="labels.startRadio"
+        @click.stop.prevent="store.dispatch('radios/start', {type: 'similar', objectId: track?.id})"
+      >
+        <i class="bi bi-broadcast" />{{ labels.startRadio }}
+      </PopoverItem>
+
+      <PopoverItem
+        v-if="track"
+        class="item basic"
+        :disabled="!playable"
+        @click.stop="store.commit('playlists/chooseTrack', track)"
+      >
+        <i class="bi bi-list" />
+        {{ labels.addToPlaylist }}
+      </PopoverItem>
+
+      <PopoverItem
+        v-if="track && route.name !== 'library.tracks.detail'"
+        class="item basic"
+        @click.stop.prevent="router.push(`/library/tracks/${track?.id}/`)"
+      >
+        <i class="bi bi-info-circle" />
+        <span v-if="track.artist_credit?.some(ac => ac.artist.content_category === 'podcast')">
+          {{ t('components.audio.PlayButton.button.episodeDetails') }}
+        </span>
+        <span v-else>
+          {{ t('components.audio.PlayButton.button.trackDetails') }}
+        </span>
+      </PopoverItem>
+
+      <hr>
+
+      <PopoverItem
+        v-if="filterableArtist"
+        class="item basic"
+        :disabled="!filterableArtist"
+        :title="labels.hideArtist"
+        @click.stop.prevent="filterArtist"
+      >
+        <i class="bi bi-eye-slash" />
+        {{ labels.hideArtist }}
+      </PopoverItem>
+
+      <PopoverItem
+        v-for="obj in getReportableObjects({track, album, artist, playlist, account, channel})"
+        :key="obj.target.type + obj.target.id"
+        class="item basic"
+        @click.stop.prevent="report(obj)"
+      >
+        <i class="bi bi-share" /> {{ obj.label }}
+      </PopoverItem>
+    </template>
+  </Popover>
 </template>
