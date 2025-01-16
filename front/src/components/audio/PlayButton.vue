@@ -11,6 +11,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { color } from "~/composables/color.ts";
 
 import Button from '~/components/ui/Button.vue'
+import OptionsButton from '~/components/ui/button/Options.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 
@@ -111,16 +112,26 @@ const isOpen = ref(false)
 
 <template>
   <Popover v-if="!discrete && !iconOnly" v-model:open="isOpen">
+    <OptionsButton
+      v-if="dropdownOnly"
+      @click="isOpen = !isOpen"
+    />
     <Button
-      v-if="!dropdownOnly"
-      v-bind="{disabled: !playable, primary: playable}"
-      split
-      splitIcon="bi-caret-down-fill"
+      v-else
+      v-bind="{
+        disabled: !playable,
+        primary: playable,
+        split: true,
+        splitIcon: 'bi-caret-down-fill',
+        splitTitle: title
+      }"
       :aria-label="labels.replacePlay"
-      :class="[...buttonClasses, 'ui', {loading: isLoading, 'mini': discrete}]"
+      :class="[...buttonClasses]"
+      :isloading="isLoading"
+      :dropdownOnly="dropdownOnly"
+      :tiny="discrete"
       @click.stop.prevent="replacePlay()"
       @split-click="isOpen = !isOpen"
-      :split-title="title"
     >
       <template #main>
         <i

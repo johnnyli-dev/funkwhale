@@ -9,6 +9,7 @@ import usePlayOptions from '~/composables/audio/usePlayOptions'
 import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import PlayIndicator from '~/components/audio/track/PlayIndicator.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
+import Button from '~/components/ui/Button.vue'
 import { usePlayer } from '~/composables/audio/player'
 import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
@@ -90,7 +91,7 @@ const hover = ref(false)
         "
         class="ui really tiny basic icon button play-button paused"
       >
-        <i class="play icon" />
+        <i class="bi bi-play-fill" />
       </button>
       <button
         v-else-if="
@@ -100,13 +101,13 @@ const hover = ref(false)
         "
         class="ui really tiny basic icon button play-button"
       >
-        <i class="pause icon" />
+        <i class="bi bi-pause-fill" />
       </button>
       <button
         v-else-if="hover"
         class="ui really tiny basic icon button play-button"
       >
-        <i class="play icon" />
+        <i class="bi bi-play-fill" />
       </button>
       <span
         v-else-if="showPosition"
@@ -209,18 +210,16 @@ const hover = ref(false)
       v-if="displayActions"
       class="meta right floated column"
     >
-      <play-button
+      <PlayButton
         id="playmenu"
-        class="play-button basic icon"
         :dropdown-only="true"
         :is-playable="track.is_playable"
-        :dropdown-icon-classes="[
-          'ellipsis',
-          'vertical',
-          'large really discrete',
-        ]"
         :track="track"
       />
     </div>
   </div>
 </template>
+
+<style scoped>
+
+</style>

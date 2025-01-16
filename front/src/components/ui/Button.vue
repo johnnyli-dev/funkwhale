@@ -24,6 +24,7 @@ const props = defineProps<{
   splitIcon?: string  // Add this prop for the split button icon
   splitTitle?: string  // Add this prop
   onSplitClick?: (...args: any[]) => void | Promise<void>  // Add click handler for split part
+  dropdownOnly?: boolean
 
   disabled?: boolean
 
@@ -62,6 +63,7 @@ onMounted(() => {
 <template>
 <div v-if="split" class="funkwhale split-button">
   <button
+    v-if="!dropdownOnly"
     ref="button"
     v-bind="{
       ...$attrs,
@@ -85,7 +87,7 @@ onMounted(() => {
   <slot name="main">
     <i v-if="icon && !icon.startsWith('right ')" :class="['bi', icon]" />
 
-    <span>
+    <span v-if="!isIconOnly">
       <slot />
     </span>
 
@@ -100,7 +102,7 @@ onMounted(() => {
          width(props, ['square'])(
          align(props, { alignSelf:'start', alignText:'center' })(
     )))}"
-    class="funkwhale button split-toggle"
+    :class="['funkwhale', 'button', {'split-toggle': !dropdownOnly}]"
     :title="splitTitle"
     @click="onSplitClick"
   >
