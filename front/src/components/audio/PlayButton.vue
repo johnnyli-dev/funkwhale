@@ -113,7 +113,7 @@ const isOpen = ref(false)
   <Popover v-if="!discrete && !iconOnly" v-model:open="isOpen">
     <Button
       v-if="!dropdownOnly"
-      v-bind="{outline: playable, disabled: !playable, solid: !playable}"
+      v-bind="{disabled: !playable, primary: playable}"
       split
       splitIcon="bi-caret-down-fill"
       :aria-label="labels.replacePlay"

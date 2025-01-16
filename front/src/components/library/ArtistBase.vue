@@ -134,13 +134,13 @@ watch(() => props.id, fetchData, { immediate: true })
               />
             </div>
             <div class="ui buttons">
-              <play-button
+              <PlayButton
                 :is-playable="isPlayable"
                 class="vibrant"
                 :artist="object"
               >
                 {{ t('components.library.ArtistBase.button.play') }}
-              </play-button>
+              </PlayButton>
             </div>
 
             <semantic-modal
