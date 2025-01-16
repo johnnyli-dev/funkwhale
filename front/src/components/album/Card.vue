@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 import { momentFormat } from '~/utils/filters'
 
@@ -35,23 +37,21 @@ if (import.meta.env.PROD) {
     ? router.push({ name: 'library.albums.detail', params: { id: album.id } })
     : router.push({ name: 'library.artists.detail', params: { id: firstArtist?.id } })
 }
+
+const store = useStore()
+const imageUrl = computed(() => props.album.cover?.urls.original
+  ? store.getters['instance/absoluteUrl'](props.album.cover?.urls.medium_square_crop)
+  : `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
+)
 </script>
 
 <template>
   <Card
     :title="album.title"
-    :image="album.cover?.urls.original"
+    :image="imageUrl"
+    :tags="album.tags"
     :to="{name: 'library.albums.detail', params: {id: album.id}}"
   >
-    <template #image
-      v-if="!album.cover || !album.cover.urls.original"
-    >
-      <div
-        :class="[{'default-cover': !album.cover || !album.cover.urls.original}]"
-        style="height: 200px; background-repeat: no-repeat; margin: 39px;"
-      >
-      </div>
-    </template>
 
     <template
       v-for="ac in album.artist_credit"
@@ -74,6 +74,7 @@ if (import.meta.env.PROD) {
     />
 
     <template #action>
+      <Spacer :size="8" />
       <span v-if="album.release_date">
         {{ momentFormat(new Date(album.release_date), 'Y') }}
       </span>

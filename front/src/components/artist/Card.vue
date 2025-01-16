@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
+import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
 import Card from '~/components/ui/Card.vue'
 
@@ -42,15 +43,12 @@ const imageUrl = computed(() => cover.value?.urls.original
 </script>
 
 <template>
-  <span style="position:absolute; font-size:.7em">/front/src/components/artist/Card.vue</span>
-
   <Card
     :title="artist.name"
     :image="imageUrl"
     :tags="artist.tags"
-    class="artist-card"
+    :to="{name: 'library.artists.detail', params: {id: artist.id}}"
   >
-    <fw-play-button @play="play(artist)" />
 
     <TagsList
       label-classes="tiny"
@@ -60,21 +58,23 @@ const imageUrl = computed(() => cover.value?.urls.original
       :tags="artist.tags"
     />
 
-    <template #footer>
-        <span v-if="artist.content_category === 'music'">
-            {{ t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
-        </span>
-        <span v-else>
-            {{ t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
-        </span>
+    <template #action>
+      <Spacer :size="8" />
+      <i class="bi bi-music-note-list" />
+      <span v-if="artist.content_category === 'music'">
+        {{ t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
+      </span>
+      <span v-else>
+        {{ t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
+      </span>
+      <Spacer style="flex-grow: 1" />
+      <PlayButton
+        id="playmenu"
+        :dropdown-only="true"
+        :is-playable="artist.is_playable"
+        :artist="artist"
+      />
     </template>
-
-    <router-link
-        class="discrete link"
-        :to="{name: 'library.artists.detail', params: {id: artist.id}}"
-      >
-      Go to artist
-    </router-link>
 
   </Card>
 </template>
