@@ -68,6 +68,12 @@ const attributes = computed(() =>
       {{ title }}
     </component>
 
+    <!-- Topright action -->
+
+    <div v-if="$slots.topright" :class="$style.topright">
+      <slot name="topright" />
+    </div>
+
     <!-- Content -->
 
     <Alert blue v-if="$slots.alert" :class="$style.alert">
@@ -182,6 +188,13 @@ const attributes = computed(() =>
   }
   &:has(>.image:not(.with-padding))>.title {
     margin-top:16px;
+  }
+
+  >.topright {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 14px;
   }
 
   >.alert {

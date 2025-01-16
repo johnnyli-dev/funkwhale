@@ -30,9 +30,9 @@ onKeyboardShortcut('escape', () => showPassword.value = false)
 // TODO: Implement `copy password` button?
 
 const attributes = computed(() => ({
-  ...(restProps.password && !showPassword.value? {type:'password'} : {}),
-  ...(restProps.search? {type:'search'} : {}),
-  ...(restProps.numeric? {type:'numeric'} : {}),
+  ...(restProps.password && !showPassword.value? {type: 'password'} : {}),
+  ...(restProps.search? {type: 'search'} : {}),
+  ...(restProps.numeric? {type: 'numeric'} : {}),
 }))
 
 const { t } = useI18n()

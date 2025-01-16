@@ -198,6 +198,22 @@ You can combine this prop with any other prop configuration. If you combine it w
 </Card>
 </div>
 
+## Add a topright action
+
+```vue-html
+<Card title="Topright action">
+  <template #topright>
+    <OptionsButton square-small />
+  </template>
+</Card>
+```
+
+<Card title="Topright action">
+  <template #topright>
+    <OptionsButton square-small />
+  </template>
+</Card>
+
 ## Add a Footer
 
 Items in this region are secondary and will be displayed smaller than the main content.
