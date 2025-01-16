@@ -61,10 +61,12 @@ onMounted(() => {
 <div v-if="split" class="funkwhale button-group">
   <button
     ref="button"
-    v-bind="color(props, ['interactive'])(
-            width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
-            align(props, { alignSelf:'start', alignText:'center' })(
-            )))"
+    v-bind="{
+      ...$attrs,
+      ...color(props, ['interactive'])(
+         width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
+         align(props, { alignSelf:'start', alignText:'center' })(
+    )))}"
     class="funkwhale button split-main"
     :aria-pressed="props.ariaPressed"
     :class="{
@@ -89,10 +91,12 @@ onMounted(() => {
   <Loader v-if="isLoading" :container="false" />
   </button>
   <button
-    v-bind="color(props, ['interactive'])(
-      width(props, ['square'])(
-        align(props, { alignSelf:'start', alignText:'center' })(
-    )))"
+    v-bind="{
+      ...$attrs,
+      ...color(props, ['interactive'])(
+         width(props, ['square'])(
+         align(props, { alignSelf:'start', alignText:'center' })(
+    )))}"
     class="funkwhale button split-toggle"
     :title="splitTitle"
     @click="onSplitClick"
