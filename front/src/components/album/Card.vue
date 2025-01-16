@@ -5,11 +5,8 @@ import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 import { momentFormat } from '~/utils/filters'
 
-import Play from '~/components/ui/button/Play.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
-import OptionsButton from '~/components/ui/button/Options.vue'
 import Card from '~/components/ui/Card.vue'
-import Link from '~/components/ui/Link.vue'
 import TagsList from '~/components/tags/List.vue'
 
 import type { Album } from '~/types'
