@@ -1,9 +1,13 @@
 <script setup>
+import { ref } from 'vue'
+
 import Input from "~/components/ui/Input.vue"
 import Button from "~/components/ui/Button.vue"
 import Layout from "~/components/ui/Layout.vue"
 import Spacer from "~/components/ui/Spacer.vue"
 import Alert from "~/components/ui/Alert.vue"
+
+const value = ref("Value")
 </script>
 
 ```ts
@@ -119,6 +123,18 @@ You can add a template on the right-hand side of the input to guide the user's i
 We use the spacer to simulate the baseline alignment on page layouts (64px between sections)
 
 :::
+
+## Value
+
+```vue-html
+<Input v-model="value"/>
+<Input v-model="value"/>
+```
+
+<Layout flex>
+  <Input auto v-model="value"/>
+  <Input auto v-model="value"/>
+</Layout>
 
 ## Fallthrough attributes
 
