@@ -266,11 +266,12 @@ const isOpen = ref(false)
     >
       <div class="ui form">
         <div class="field">
-          <label :for="library.fid">{{ t('views.content.remote.Card.label.sharingLink') }}</label>
+          <Spacer />
           <copy-input
             :id="library.fid"
             :button-classes="'basic'"
             :value="library.fid"
+            :label="t('views.content.remote.Card.label.sharingLink')"
           />
         </div>
       </div>

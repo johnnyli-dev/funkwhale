@@ -10,11 +10,13 @@ interface Props {
   value: string
   buttonClasses?: string
   id?: string
+  label: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   buttonClasses: 'accent',
-  id: 'copy-input'
+  id: 'copy-input',
+  label: 'label'
 })
 
 const { t } = useI18n()
@@ -36,6 +38,7 @@ const { copy, isSupported: canCopy, copied } = useClipboard({ source: value, cop
       readonly
       :name="id"
       type="text"
+      :label="label"
     >
       <template #input-right>
         <Button
