@@ -31,7 +31,6 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.val
 <style lang="scss">
 .ui.circular.avatar {
   float: left;
-  margin-right: 8px;
   text-align: center;
   border-radius: 50%;
 

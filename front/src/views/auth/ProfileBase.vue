@@ -5,6 +5,8 @@ import { onBeforeRouteUpdate } from 'vue-router'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
+import { hashCode, intToRGB } from '~/utils/color'
+
 import UserFollowButton from '~/components/federation/UserFollowButton.vue'
 import axios from 'axios'
 
@@ -38,6 +40,9 @@ const store = useStore()
 
 // We are working either with an Actor or null
 const object = ref<Actor | null>(null)
+
+const actorColor = computed(() => intToRGB(hashCode(object.full_username)))
+const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.value}` }))
 
 const displayName = computed(() => object.value?.name ?? object.value?.preferred_username)
 const fullUsername = computed(() => props.domain
@@ -83,19 +88,19 @@ watch(props, fetchData, { immediate: true })
   >
     <Layout flex>
       <!-- Profile Picture -->
-      <i
-        v-if="!object?.icon"
-        class="avatar icon"
-      >
-        <!-- TODO: Get User Initials -->
-        TU
-      </i>
       <img
-        v-else
+      v-if="object?.icon"
         v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.medium_square_crop)"
         alt=""
         class="avatar"
       />
+      <span
+        v-else
+        :style="defaultAvatarStyle"
+        class="ui avatar circular label"
+      >
+        {{ store.state.auth.profile?.full_username?.[0] || "" }}
+      </span>
       <!-- <div class="ui five wide column">
         <button
           ref="dropdown"
@@ -264,11 +269,10 @@ watch(props, fetchData, { immediate: true })
     border-radius: 50%;
   }
 
-  i.avatar {
+  span.avatar {
     font-size: 100px;
     font-style: normal;
     font-weight: 800;
-    padding: 26px 0px 0px 26px;
     background-color: var(--fw-gray-500);
     border-radius: 50%;
     width: 176px;

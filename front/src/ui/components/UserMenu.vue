@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { computed, ref} from 'vue'
 import { useStore } from '~/store'
 import { useRoute } from 'vue-router'
+import { hashCode, intToRGB } from '~/utils/color'
 
 import useThemeList from '~/composables/useThemeList'
 import useTheme from '~/composables/useTheme'
@@ -22,6 +23,9 @@ const themes = useThemeList()
 const { theme } = useTheme()
 
 const isOpen = ref(false)
+
+const actorColor = computed(() => intToRGB(hashCode(store.state.auth.profile.full_username)))
+const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.value}` }))
 
 const labels = computed(() => ({
   profile: t('components.common.UserMenu.link.profile'),
@@ -57,6 +61,13 @@ const labels = computed(() => ({
         :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.medium_square_crop)"
         class="avatar"
       >
+      <span
+        v-else-if="store.state.auth.authenticated"
+        :style="defaultAvatarStyle"
+        class="ui avatar circular label"
+      >
+        {{ store.state.auth.profile?.full_username?.[0] || "" }}
+      </span>
       <i v-else class="bi bi-gear-fill" />
     </Button>
     <template #items>
