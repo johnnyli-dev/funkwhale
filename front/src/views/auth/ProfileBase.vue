@@ -208,7 +208,7 @@ watch(props, fetchData, { immediate: true })
       <Section no-items
         :h1="store.state.auth.username"
         :action="{ text:'Edit profile', to:'/settings' }"
-        style="flex-grow: 1; margin-top: 58px;"
+        style="margin-top: 58px;"
       >
         <span style="grid-column: 1 / -1">
           {{ object?.full_username }}
