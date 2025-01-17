@@ -163,6 +163,7 @@ onMounted(() => {
 
     --padding: 16px;
     --shift-by: 0.5px;
+    gap: 8px;
 
     position: relative;
     display: inline-flex;
