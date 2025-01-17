@@ -44,13 +44,15 @@ const title = computed(() => isFavorite.value
       {{ t('components.favorites.TrackFavoriteIcon.button.add') }}
     </span>
   </Button>
-  <button
+  <Button
     v-else
+    round
+    outline
+    icon="bi-heart-fill"
     :class="['ui', 'favorite-icon', {'pink': isFavorite}, {'favorited': isFavorite}, 'basic', 'circular', 'icon', {'really': !border}, 'button']"
     :aria-label="title"
     :title="title"
     @click.stop="store.dispatch('favorites/toggle', track.id)"
   >
-    <i :class="['bi', 'bi-heart-fill', {'pink': isFavorite}, 'basic', 'icon']" />
-  </button>
+  </Button>
 </template>
