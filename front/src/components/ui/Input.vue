@@ -7,16 +7,23 @@ import { color } from "~/composables/color.ts";
 import Button from "~/components/ui/Button.vue"
 import Layout from "~/components/ui/Layout.vue"
 
-const { icon, placeholder, ...restProps } = defineProps<{
-  icon?: string,
-  placeholder?: string,
-  password?: true,
-  search?: true,
-  numeric?: true,
-  label?: string,
+const props = withDefaults(
+  defineProps<{
+    icon?: string;
+    placeholder?: string;
+    password?: true;
+    search?: true;
+    numeric?: true;
+    label?: string;
+    autofocus?: boolean;
+    raised?: boolean;
+  }>(),
+  {
+    raised: false, // Default value
+  }
+);
 
-  autofocus? : boolean
-}>()
+const { icon, placeholder, ...restProps } = props;
 
 // TODO(A11y): Add `inputmode="numeric" pattern="[0-9]*"` to input if model type is number:
 // https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/
@@ -60,7 +67,7 @@ const model = defineModel<string|number>()
     </span>
 
     <input
-    v-bind="{...$attrs, ...attributes, ...color({}, ['default', 'raised', 'solid', 'secondary'])()}"
+    v-bind="{...$attrs, ...attributes, ...color(props, ['solid', 'default', 'secondary'])()}"
     v-model="model"
     ref="input"
     :placeholder="placeholder"

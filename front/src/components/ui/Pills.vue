@@ -65,7 +65,7 @@ const deselectPill = (value:string) =>
     <!-- List of Pills -->
 
     <Layout flex gap-8
-      v-bind="color({}, ['solid', 'default', 'raised'])()"
+      v-bind="color({}, ['solid', 'default', 'secondary'])()"
       :class="$style.list"
     >
       <Pill outline raised

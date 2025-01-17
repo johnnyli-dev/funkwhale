@@ -7,7 +7,6 @@ import Button from '../Button.vue'
     icon="bi-three-dots-vertical"
     class="options-button"
     secondary
-    raised
     round
   />
 </template>
