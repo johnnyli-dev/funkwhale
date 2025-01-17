@@ -29,7 +29,7 @@ const isOpen = computed({
     :title="t('components.common.UserMenu.label.language')"
     v-model="isOpen"
   >
-    <Layout columns :column-width="200">
+    <Layout columns column-width="200px">
       <Button ghost thinFont small
         v-for="(language, key) in SUPPORTED_LOCALES"
         align-text="left"
