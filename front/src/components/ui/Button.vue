@@ -128,7 +128,7 @@ onMounted(() => {
   @click="click"
 >
   <i v-if="icon && !icon.startsWith('right ')" :class="['bi', icon]" />
-  <span>
+  <span v-if="!isIconOnly">
     <slot />
   </span>
   <i v-if="icon && icon.startsWith('right ')" :class="['bi', icon.replace('right ', '')]" />
