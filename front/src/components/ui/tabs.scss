@@ -22,13 +22,31 @@
         outline:1px dotted currentColor;
       }
 
-      > .tabs-item {
+      > button.tabs-item {
         font-size: 1rem;
         padding: 8px;
         min-width: 96px;
         text-align: center;
         cursor: pointer;
         position: relative;
+        font-weight: normal;
+        border: none;
+
+        &:hover {
+          background-color: transparent;
+
+          &::after {
+            content: '';
+            display: block;
+            height: 4px;
+            background-color: var(--fw-secondary);
+            margin: 0 auto;
+            width: calc(10% + 2rem);
+            position: absolute;
+            inset: auto 0 0px 0;
+            border-radius: 100vh;
+          }
+        }
 
         .is-spacing {
             height: 0;
@@ -53,7 +71,7 @@
             margin: 0 auto;
             width: calc(10% + 2rem);
             position: absolute;
-            inset: auto 0 -2.5px 0;
+            inset: auto 0 0px 0;
             border-radius: 100vh;
           }
         }
