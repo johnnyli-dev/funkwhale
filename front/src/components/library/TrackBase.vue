@@ -196,6 +196,7 @@ const open = ref(false)
                   </Button>
                 </div>
               </semantic-modal>
+
               <Popover v-model:open="open">
                 <template #default="{ toggleOpen }">
                   <OptionsButton @click="toggleOpen" />

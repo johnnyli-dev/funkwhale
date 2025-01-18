@@ -86,6 +86,7 @@ const open = ref(false)
       <template #default="{ toggleOpen }">
         <OptionsButton
           :title="labels.more"
+          isSquare
           @click="toggleOpen()"
         />
       </template>

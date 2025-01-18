@@ -1,5 +1,13 @@
 <script setup lang="ts">
 import Button from '../Button.vue'
+
+interface Props {
+  isSquare?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  isSquare: false
+})
 </script>
 
 <template>
@@ -7,7 +15,7 @@ import Button from '../Button.vue'
     icon="bi-three-dots-vertical"
     class="options-button"
     secondary
-    round
+    :round="!isSquare"
   />
 </template>
 

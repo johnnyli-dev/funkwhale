@@ -177,14 +177,14 @@ const remove = async () => {
         >
         <!-- ({target}) => target -->
         <!-- Header (TODO: Put into Header component) -->
-        <Section no-items :h1="object.title" style="margin-top: 58px">
-          <Layout stack style="grid-column: 1 / -1">
+          <Layout stack style="flex: 1; gap: 8px;">
+            <h1>{{ object.title }}</h1>
             <artist-credit-label
               v-if="artistCredit"
               :artist-credit="artistCredit"
             />
             <!-- Metadata: -->
-            <div>
+            <div class="meta">
               <template v-if="object.release_date">
                 {{ momentFormat(new Date(object.release_date ?? '1970-01-01'), 'Y') }}
                 <i class="bi bi-dot" />
@@ -213,7 +213,7 @@ const remove = async () => {
               <rendered-description
                 v-if="object.description"
                 :content="object.description"
-                :can-update="false"
+                :can-update="true"
               />
             </Layout>
             <Layout flex>
@@ -246,15 +246,6 @@ const remove = async () => {
               />
             </Layout>
           </Layout>
-        </Section>
-      </Layout>
-
-      <Layout flex>
-        <!-- Toolbar: -->
-         <!-- Organize in playlist -->
-          <!-- <Options... -->
-           <Spacer h grow />
-           <!-- 1 selected -->
       </Layout>
 
     <div style="flex 1;">
@@ -274,3 +265,14 @@ const remove = async () => {
     </template>
   </Layout>
 </template>
+
+<style scopen>
+  .channel-image {
+    width: 300px;
+    height: 300px;
+    border: none;
+  }
+  .meta {
+    line-height: 48px;
+  }
+</style>

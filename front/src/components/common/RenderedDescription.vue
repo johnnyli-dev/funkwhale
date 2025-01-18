@@ -36,7 +36,7 @@ const props = withDefaults(defineProps<Props>(), {
   canUpdate: true,
   fetchHtml: false,
   permissive: false,
-  truncateLength: 500
+  truncateLength: 150
 })
 
 const preview = ref('')
@@ -112,9 +112,9 @@ const submit = async () => {
         </a>
       </template>
     </template>
-    <p v-else-if="!isUpdating">
+    <span v-else-if="!isUpdating">
       {{ t('components.common.RenderedDescription.empty.noDescription') }}
-    </p>
+    </span>
     <form
       v-if="isUpdating"
       @submit.prevent="submit()"

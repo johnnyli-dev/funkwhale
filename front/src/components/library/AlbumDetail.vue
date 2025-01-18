@@ -57,14 +57,14 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
   <div
     v-if="!isLoadingTracks"
   >
-    <h2 class="ui header">
+    <!-- <h2 class="ui header">
       <span v-if="isSerie">
         {{ t('components.library.AlbumDetail.header.episodes') }}
       </span>
       <span v-else>
         {{ t('components.library.AlbumDetail.header.tracks') }}
       </span>
-    </h2>
+    </h2> -->
 
     <channel-entries
       v-if="artistCredit && artistCredit[0].artist.channel && isSerie"
