@@ -60,10 +60,25 @@ const url = computed(() => {
     secondary
     round
   >
-    <actor-avatar
-      v-if="avatar"
-      :actor="actor"
-    />
-    <slot>{{ repr }}</slot>
+    <span class="center">
+      <actor-avatar
+        v-if="avatar"
+        :actor="actor"
+      />
+      <slot>{{ repr }}</slot>
+    </span>
   </Link>
 </template>
+
+<style lang="scss" scoped>
+a.username {
+  span.center {
+    display: flex;
+    align-items: center;
+  }
+  i.label {
+    padding: 4px 8px;
+    margin-right: 8px;
+  }
+}
+</style>
