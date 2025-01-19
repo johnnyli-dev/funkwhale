@@ -20,6 +20,11 @@ import Spacer from '~/components/ui/Spacer.vue'
 import Link from '~/components/ui/Link.vue'
 import Tabs from '~/components/ui/Tabs.vue'
 import Tab from '~/components/ui/Tab.vue'
+import LibraryWidget from '~/components/federation/LibraryWidget.vue'
+import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
+import PlaylistWidget from '~/components/playlists/Widget.vue'
+import AlbumWidget from '~/components/album/Widget.vue'
+import TrackWidget from '~/components/audio/track/Widget.vue'
 
 interface Events {
   (e: 'updated', value: Actor): void
@@ -101,114 +106,6 @@ watch(props, fetchData, { immediate: true })
       >
         {{ store.state.auth.profile?.full_username?.[0] || "" }}
       </span>
-      <!-- <div class="ui five wide column">
-        <button
-          ref="dropdown"
-          v-dropdown="{direction: 'downward'}"
-          class="ui pointing dropdown icon small basic right floated button"
-          style="position: absolute; right: 1em; top: 1em;"
-        >
-          <i class="ellipsis vertical icon" />
-          <div class="menu">
-            <a
-              v-if="object.domain != store.getters['instance/domain']"
-              :href="object.fid"
-              target="_blank"
-              class="basic item"
-            >
-              <i class="external icon" />
-              {{ t('views.auth.ProfileBase.link.domainView', {domain: object.domain}) }}
-            </a>
-            <div
-              v-for="obj in getReportableObjects({account: object})"
-              :key="obj.target.type + obj.target.id"
-              role="button"
-              class="basic item"
-              @click.stop.prevent="report(obj)"
-            >
-              <i class="share icon" /> {{ obj.label }}
-            </div>
-
-            <div class="divider" />
-            <router-link
-              v-if="store.state.auth.availablePermissions['moderation']"
-              class="basic item"
-              :to="{name: 'manage.moderation.accounts.detail', params: {id: object.full_username}}"
-            >
-              <i class="wrench icon" />
-              {{ t('views.auth.ProfileBase.link.moderation') }}
-            </router-link>
-          </div>
-        </button>
-        <user-follow-button
-          v-if="store.state.auth.authenticated && object && object.full_username !== store.state.auth.fullUsername"
-          :actor="object"
-        />
-        <h1 class="ui center aligned icon header">
-          <i
-            v-if="!object.icon"
-            class="circular inverted user success icon"
-          />
-          <img
-            v-else
-            v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.medium_square_crop)"
-            alt=""
-            class="ui big circular image"
-          >
-          <div class="ellispsis content">
-            <div class="ui very small hidden divider" />
-            <span>{{ displayName }}</span>
-            <div class="ui very small hidden divider" />
-            <div
-              class="sub header ellipsis"
-              :title="object.full_username"
-            >
-              {{ object.full_username }}
-            </div>
-          </div>
-          <template v-if="object.full_username === store.state.auth.fullUsername">
-            <div class="ui very small hidden divider" />
-            <div class="ui basic success label">
-              {{ t('views.auth.ProfileBase.label.self') }}
-            </div>
-          </template>
-        </h1>
-        <div class="ui small hidden divider" />
-        <div v-if="store.getters['ui/layoutVersion'] === 'large'">
-          <rendered-description
-            :content="object.summary"
-            :field-name="'summary'"
-            :update-url="`users/${store.state.auth.username}/`"
-            :can-update="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
-            @updated="emit('updated', $event)"
-          />
-        </div>
-      </div>
-      <div class="ui eleven wide column">
-        <div class="ui head vertical stripe segment">
-          <div class="ui container">
-            <div class="ui secondary pointing center aligned menu">
-              <router-link
-                class="item"
-                :to="{name: 'profile.overview', params: routerParams}"
-              >
-                {{ t('views.auth.ProfileBase.link.overview') }}
-              </router-link>
-              <router-link
-                class="item"
-                :to="{name: 'profile.activity', params: routerParams}"
-              >
-                {{ t('views.auth.ProfileBase.link.activity') }}
-              </router-link>
-            </div>
-            <div class="ui hidden divider" />
-            <router-view
-              :object="object"
-              @updated="fetchData"
-            />
-          </div>
-        </div>
-      </div> -->
       <!-- TODO: Translate Edit Link -->
       <Section no-items
         :h1="store.state.auth.username"
@@ -235,28 +132,72 @@ watch(props, fetchData, { immediate: true })
     </Layout>
     <!-- TODO: Make routerlinks work for tabs -->
     <Tabs>
-      <Tab title="Overview" :to="{name: 'profile.overview', params: routerParams}">
-        {{ t('views.auth.ProfileBase.link.overview') }}
-        <router-view
-          :object="object"
-          @updated="fetchData"
-        />
+      <Tab :title="t('views.auth.ProfileBase.link.overview')" :to="{name: 'profile.overview', params: routerParams}">
+        <h2>{{ t('views.auth.ProfileBase.link.overview') }}</h2>
       </Tab>
 
-      <Tab title="Collections">
-        {{ t('views.auth.ProfileBase.link.collections') }}
+      <Tab :title="t('views.auth.ProfileOverview.header.libraries')">
+        <h2 class="ui with-actions header">
+          {{ t('views.auth.ProfileOverview.header.libraries') }}
+          <div
+            v-if="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
+            class="actions"
+          >
+          </div>
+        </h2>
+        <library-widget :url="`federation/actors/${object.full_username}/libraries/`">
+          <template #title>
+            {{ t('views.auth.ProfileOverview.header.sharedLibraries') }}
+          </template>
+        </library-widget>
       </Tab>
 
-      <Tab title="Channels">
-        {{ t('views.auth.ProfileBase.link.channels') }}
+      <Tab :title="t('views.auth.ProfileOverview.header.channels')">
+        <h2 class="ui with-actions header">
+          {{ t('views.auth.ProfileOverview.header.channels') }}
+          <div
+            v-if="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
+            class="actions"
+          >
+            <a
+              href=""
+              @click.stop.prevent="showUploadModal = true"
+            >
+              <i class="bi bi-plus" />
+              {{ t('views.auth.ProfileOverview.link.addNew') }}
+            </a>
+          </div>
+        </h2>
+        <channels-widget :filters="{scope: `actor:${object.full_username}`}" />
       </Tab>
 
-      <Tab title="Activity" :to="{name: 'profile.activity', params: routerParams}">
-        {{ t('views.auth.ProfileBase.link.activity') }}
-        <router-view
-          :object="object"
-          @updated="fetchData"
-        />
+      <Tab :title="t('views.auth.ProfileBase.link.activity')" :to="{name: 'profile.activity', params: routerParams}">
+
+        <track-widget
+          :url="'history/listenings/'"
+          :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
+          :websocket-handlers="['Listen']"
+        >
+          <template #title>
+            {{ t('components.library.Home.header.recentlyListened') }}
+          </template>
+        </track-widget>
+
+        <track-widget
+          :url="'favorites/tracks/'"
+          :filters="{scope: scope, ordering: '-creation_date'}"
+        >
+          <template #title>
+            {{ t('components.library.Home.header.recentlyFavorited') }}
+          </template>
+        </track-widget>
+
+        <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
+          <template #title>
+            {{ t('components.library.Home.header.recentlyAdded') }}
+          </template>
+        </album-widget>
+
       </Tab>
     </Tabs>
   </Layout>

@@ -12,6 +12,8 @@ import useWebSocketHandler from '~/composables/useWebSocketHandler'
 import Button from '~/components/ui/Button.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -101,16 +103,23 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         class="ui tiny circular label"
       >{{ count }}</span>
     </h3>
+    <Alert
+      v-if="count === 0"
+    >
+      <i class="bi bi-music-note-list" />
+      {{ t('components.audio.track.Widget.empty.noResults') }}
+      <Loader v-if="isLoading" />
+    </Alert>
     <div
       v-if="count > 0"
-      class="ui divided unstackable items"
     >
-      <div
+      <div class="funkwhale activity"
         v-for="object in objects"
         :key="object.id"
         :class="['item', itemClasses]"
+        @click="navigate('track')"
       >
-        <div class="ui tiny image">
+        <div class="activity-image">
           <img
             v-if="object.track.album && object.track.album.cover"
             v-lazy="store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
@@ -129,26 +138,26 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
           <img
             v-else
             alt=""
-            src="../../../assets/audio/default-cover.png"
+            src="../../../../public/embed-default-cover.jpeg"
           >
-          <play-button
+          <PlayButton
             class="play-overlay"
             :icon-only="true"
-            :button-classes="['ui', 'circular', 'tiny', 'vibrant', 'icon', 'button']"
             :track="object.track"
           />
         </div>
-        <div class="middle aligned content">
-          <div class="ui unstackable grid">
-            <div class="thirteen wide stretched column">
-              <div class="ellipsis">
-                <router-link :to="{name: 'library.tracks.detail', params: {id: object.track.id}}">
-                  {{ object.track.title }}
-                </router-link>
-              </div>
+        <div class="activity-content">
+          <div class="track-title">
+            <router-link
+              class="funkwhale link artist"
+              :to="{name: 'library.tracks.detail', params: {id: object.track.id}}"
+            >
+              {{ object.track.title }}
+            </router-link>
+          </div>
               <div
                 v-if="object.track.artist_credit"
-                class="meta ellipsis"
+                class="funkwhale link artist"
               >
                 <span
                   v-for="ac in object.track.artist_credit"
@@ -176,7 +185,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
                 class="extra"
               >
                 <router-link
-                  class="left floated"
+                  class="funkwhale link user"
                   :to="{name: 'profile.overview', params: {username: object.actor.name}}"
                 >
                   <span class="at symbol" />{{ object.actor.name }}
@@ -184,47 +193,130 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
                 <span class="right floated"><human-date :date="object.creation_date" /></span>
               </div>
             </div>
-            <div class="one wide stretched column">
-              <play-button
-                class="basic icon"
-                :account="object.actor"
-                :dropdown-only="true"
-                :dropdown-icon-classes="['ellipsis', 'vertical', 'large really discrete']"
-                :track="object.track"
-              />
-            </div>
+            <play-button
+              class="basic icon"
+              :account="object.actor"
+              :dropdown-only="true"
+              :dropdown-icon-classes="['ellipsis', 'vertical', 'large really discrete']"
+              :track="object.track"
+            />
           </div>
         </div>
       </div>
-      <div
-        v-if="isLoading"
-        class="ui inverted active dimmer"
-      >
-        <div class="ui loader" />
-      </div>
-    </div>
-    <div
-      v-else
-      class="ui placeholder segment"
-    >
-      <div class="ui icon header">
-        <i class="music icon" />
-        {{ t('components.audio.track.Widget.empty.noResults') }}
-      </div>
-      <div
-        v-if="isLoading"
-        class="ui inverted active dimmer"
-      >
-        <div class="ui loader" />
-      </div>
-    </div>
+    <Loader v-if="isLoading" />
     <template v-if="nextPage">
-      <div class="ui hidden divider" />
+      <Spacer :size="16"/>
       <Button
+        secondary
         @click="fetchData(nextPage as string)"
       >
         {{ t('components.audio.track.Widget.button.more') }}
       </Button>
     </template>
-  </div>
 </template>
+
+
+<style lang="scss" scoped>
+.funkwhale {
+  &.activity {
+    padding: 12px 0;
+    border-top: 1px solid;
+    @include light-theme {
+      border-color: var(--fw-gray-300);
+    }
+    @include dark-theme {
+      border-color: var(--fw-gray-800);
+    }
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    grid-column: span 4;
+
+    &:last-child {
+      border-bottom: 1px solid;
+    }
+
+    > .activity-image {
+
+      width: 40px;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--fw-border-radius);
+
+      > img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+      }
+
+      > .play-button {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 0 !important;
+        width: 100%;
+        aspect-ratio: 1;
+        margin: 0;
+        border: 0 !important;
+        opacity: 0;
+      }
+    }
+
+    &:hover {
+      .play-button {
+        opacity: 1;
+      }
+    }
+
+    > .activity-content {
+
+      a {
+        text-decoration: none;
+        color: var(--color);
+      }
+
+      > .track-title {
+        font-weight: 700;
+        line-height: 1.5em;
+        @include dark-theme {
+          color: var(--fw-gray-300);
+        }
+      }
+
+      .artist {
+        font-size: 15px;
+      }
+
+      .user, time {
+        line-height: 1.5em;
+        font-size: 0.8125rem;
+        color: var(--fw-gray-500);
+      }
+    }
+  }
+}
+
+@include light-theme {
+
+  .play-button {
+    background: rgba(255, 255, 255, .5);
+
+    &:hover {
+      --fw-text-color: var(--fw-gray-800) !important;
+    }
+  }
+}
+
+@include dark-theme {
+
+  .play-button {
+    background: rgba(0, 0, 0, .2);
+
+    &:hover {
+      background: rgba(0, 0, 0, .8);
+      --fw-text-color: var(--fw-gray-200) !important;
+    }
+  }
+}
+</style>
