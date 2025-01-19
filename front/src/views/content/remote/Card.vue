@@ -173,6 +173,7 @@ const isOpen = ref(false)
         <template #default="{ toggleOpen }">
           <OptionsButton
             @click="toggleOpen"
+            ghost
           />
         </template>
         <template #items>

@@ -118,6 +118,7 @@ const isOpen = ref(false)
     <OptionsButton
       v-if="dropdownOnly"
       @click="isOpen = !isOpen"
+      ghost
     />
     <Button
       v-else
