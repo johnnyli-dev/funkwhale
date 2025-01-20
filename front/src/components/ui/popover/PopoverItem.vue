@@ -36,9 +36,9 @@ emit('internal:id', id)
   <RouterLink v-else-if="to"
     :to="to"
     class="popover-item"
-    :icon="icon"
     @mouseover="hoveredItem = id"
   >
+    <i v-if="icon" :class="['bi', icon]" />
     <slot />
 
     <div class="after" />
