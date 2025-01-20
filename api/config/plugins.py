@@ -286,7 +286,7 @@ def install_dependencies(deps):
         return
     logger.info("Installing plugins dependencies %s", deps)
     pip_path = os.path.join(os.path.dirname(sys.executable), "pip")
-    subprocess.check_call([pip_path, "install"] + deps)
+    subprocess.check_call([pip_path, "install", "--upgrade"] + deps)
 
 
 def background_task(name):

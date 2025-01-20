@@ -11,6 +11,7 @@ from funkwhale_api.favorites import factories as favorites_factories
 from funkwhale_api.federation import factories as federation_factories
 from funkwhale_api.history import factories as history_factories
 from funkwhale_api.music import factories as music_factories
+from funkwhale_api.music import models as music_models
 from funkwhale_api.playlists import factories as playlist_factories
 from funkwhale_api.users import models, serializers
 
@@ -63,7 +64,12 @@ def create_data(super_user_name=None):
             track=upload.track, actor=upload.library.actor
         )
 
-    print("Created fid", upload.track.fid)
+    if artist_credit := music_models.ArtistCredit.objects.filter(artist__name="vald"):
+        artist_credit = artist_credit[0]
+    else:
+        artist_credit = music_factories.ArtistCreditFactory(artist__name="vald")
+
+    music_factories.TrackFactory(title="shoot un ministre", artist_credit=artist_credit)
 
     playlist = playlist_factories.PlaylistFactory(
         name="playlist test public",

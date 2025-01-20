@@ -31,4 +31,4 @@ def pip_install(deps, target):
     if not deps:
         return
     pip_path = os.path.join(os.path.dirname(sys.executable), "pip")
-    subprocess.check_call([pip_path, "install", "-t", target] + deps)
+    subprocess.check_call([pip_path, "install", "--upgrade", "-t", target] + deps)
