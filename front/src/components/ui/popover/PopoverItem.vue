@@ -10,6 +10,7 @@ const emit = defineEmits<{'internal:id': [value: number]}>()
 const { parentPopoverContext, to } = defineProps<{
   parentPopoverContext?: PopoverContext;
   to?:RouterLinkProps['to'];
+  icon?: string;
 }>()
 const { items, hoveredItem } = parentPopoverContext ?? inject(POPOVER_CONTEXT_INJECTION_KEY, {
   items: ref(0),
@@ -26,6 +27,7 @@ emit('internal:id', id)
     class="popover-item"
     target="_blank"
   >
+    <i v-if="icon" :class="['bi', icon]" />
     <slot />
 
     <div class="after" />
@@ -34,6 +36,7 @@ emit('internal:id', id)
   <RouterLink v-else-if="to"
     :to="to"
     class="popover-item"
+    :icon="icon"
     @mouseover="hoveredItem = id"
   >
     <slot />
@@ -49,6 +52,7 @@ emit('internal:id', id)
       textAlign: left;
       gap: 8px;
     "
+    :icon="icon"
     @mouseover="hoveredItem = id"
     class="popover-item"
   >

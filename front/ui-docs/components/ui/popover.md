@@ -359,6 +359,37 @@ const open = ref(false)
   </template>
 </Popover>
 
+### Icon Prop
+
+PopoverItem supports an `icon` prop to easily add icons to menu items. The icon prop accepts standard Bootstrap icon classes.
+
+| Prop   | Data type | Required? | Description                                     |
+|--------|-----------|-----------|------------------------------------------------|
+| `icon` | String    | No        | Bootstrap icon class to display before the item |
+
+```vue-html
+<PopoverItem icon="bi-music-note-list">
+  Play next
+</PopoverItem>
+
+<PopoverItem icon="right bi-share">
+  Share
+</PopoverItem>
+```
+
+<Popover v-model:open="isOpen">
+  <OptionsButton @click="isOpen = !isOpen" />
+  <template #items>
+    <PopoverItem icon="bi-music-note-list">
+      Play next
+    </PopoverItem>
+    <PopoverItem icon="right bi-share">
+      Share
+    </PopoverItem>
+  </template>
+</Popover>
+```
+
 ## Submenus
 
 To create more complex menus, you can use submenus (`PopoverSubmenu`). Submenus are menu items which contain other menu items.

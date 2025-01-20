@@ -92,59 +92,62 @@ const open = ref(false)
       </template>
 
       <template #items>
-        <PopoverItem
+      <PopoverItem
           v-if="domain != store.getters['instance/domain']"
-          :href="object.fid"
+          :to="object.fid"
+          icon="bi-box-arrow-up-right"
           target="_blank"
         >
-          <i class="bi bi-box-arrow-up-right" />
           {{ t('components.library.AlbumDropdown.link.domain') }}
         </PopoverItem>
 
         <PopoverItem
           v-if="isEmbedable"
           @click="showEmbedModal = !showEmbedModal"
+          icon="bi-code"
         >
-          <i class="bi bi-code" />
           {{ t('components.library.AlbumDropdown.button.embed') }}
         </PopoverItem>
 
         <PopoverItem
           v-if="isAlbum && musicbrainzUrl"
-          :href="musicbrainzUrl"
+          :to="musicbrainzUrl"
+          icon="bi-box-arrow-up-right"
           target="_blank"
           rel="noreferrer noopener"
         >
-          <i class="bi bi-box-arrow-up-right" />
           {{ t('components.library.AlbumDropdown.link.musicbrainz') }}
         </PopoverItem>
 
         <PopoverItem
           v-if="!isChannel && isAlbum"
-          :href="discogsUrl"
+          :to="discogsUrl"
+          icon="bi-box-arrow-up-right"
           target="_blank"
           rel="noreferrer noopener"
         >
-          <i class="bi bi-box-arrow-up-right" />
           {{ t('components.library.AlbumDropdown.link.discogs') }}
         </PopoverItem>
 
         <PopoverItem
           v-if="object.is_local"
-          :to="{name: 'library.albums.edit', params: {id: object.id }}"
+          :to="{ name: 'library.albums.edit', params: { id: object.id } }"
+          icon="bi-pencil"
         >
-          <i class="bi bi-pencil" />
           {{ t('components.library.AlbumDropdown.button.edit') }}
         </PopoverItem>
 
         <PopoverItem
-          v-if="artistCredit[0] && store.state.auth.authenticated && artistCredit[0].artist.channel && artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername"
+          v-if="artistCredit[0] &&
+                 store.state.auth.authenticated &&
+                 artistCredit[0].artist.channel &&
+                 artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername"
         >
           <DangerousButton
             :is-loading="isLoading"
             @confirm="remove()"
+            icon="bi-trash"
           >
-            <i class="bi bi-trash" />
             {{ t('components.library.AlbumDropdown.button.delete') }}
           </DangerousButton>
         </PopoverItem>
@@ -152,11 +155,14 @@ const open = ref(false)
         <hr>
 
         <PopoverItem
-          v-for="obj in getReportableObjects({album: object, channel: artistCredit[0]?.artist.channel})"
+          v-for="obj in getReportableObjects({
+            album: object,
+            channel: artistCredit[0]?.artist.channel
+          })"
           :key="obj.target.type + obj.target.id"
           @click="report(obj)"
+          icon="bi-flag"
         >
-          <i class="bi bi-flag" />
           {{ obj.label }}
         </PopoverItem>
 
@@ -164,19 +170,22 @@ const open = ref(false)
 
         <PopoverItem
           v-if="store.state.auth.availablePermissions['library']"
-          :to="{name: 'manage.library.albums.detail', params: {id: object.id}}"
+          :to="{
+            name: 'manage.library.albums.detail',
+            params: { id: object.id }
+          }"
+          icon="bi-wrench"
         >
-          <i class="bi bi-wrench" />
           {{ t('components.library.AlbumDropdown.link.moderation') }}
         </PopoverItem>
 
         <PopoverItem
-          v-if="store.state.auth.profile && store.state.auth.profile?.is_superuser"
-          :href="store.getters['instance/absoluteUrl'](`/api/admin/music/album/${object.id}`)"
+          v-if="store.state.auth.profile?.is_superuser"
+          :to="store.getters['instance/absoluteUrl'](`/api/admin/music/album/${object.id}`)"
+          icon="bi-wrench"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <i class="bi bi-wrench" />
           {{ t('components.library.AlbumDropdown.link.django') }}
         </PopoverItem>
       </template>
