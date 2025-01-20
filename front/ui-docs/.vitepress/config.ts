@@ -52,6 +52,7 @@ export default defineConfig({
             text: 'Layout', link: '/components/ui/layout/',
             items: [
               { text: "Spacer", link: "/components/ui/layout/spacer" },
+              { text: "Header", link: "/components/ui/layout/header" },
               { text: "Section", link: "/components/ui/layout/section" },
               { text: "Using `flex`", link: "/components/ui/layout/flex" },
               { text: "Using `stack`", link: "/components/ui/layout/stack" },
