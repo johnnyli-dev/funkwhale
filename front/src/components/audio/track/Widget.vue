@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { Track, Listening } from '~/types'
 
-import { ref, reactive, watch } from 'vue'
+import { ref, reactive, watch, computed } from 'vue'
 import { useStore } from '~/store'
 import { clone } from 'lodash-es'
 import { useI18n } from 'vue-i18n'
+import { getArtistCoverUrl } from '~/utils/utils'
 
 import axios from 'axios'
 
@@ -14,10 +15,10 @@ import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/Spacer.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
-import { getArtistCoverUrl } from '~/utils/utils'
 
 interface Events {
   (e: 'count', count: number): void
@@ -84,14 +85,48 @@ watch(
 watch(count, (to) => emit('count', to))
 
 watch(() => props.websocketHandlers.includes('Listen'), (to) => {
-  useWebSocketHandler('Listen', (event) => {
-    // TODO (wvffle): Add reactivity to recently listened / favorited / added (#1316, #1534)
-    // count.value += 1
+  if (to) {
+    useWebSocketHandler('Listen', (event) => {
+      // Handle WebSocket events for "Listen"
 
-    // objects.unshift(event as Listening)
-    // objects.pop()
-  })
-})
+      // Add the event to `objects` reactively
+      objects.unshift(event as Listening);
+
+      // Keep the array size within limits (e.g., remove the last item if needed)
+      if (objects.length > props.limit) {
+        objects.pop();
+      }
+
+      // Recompute coverUrl for the updated `objects`
+      console.log('WebSocket event received:', event);
+      console.log('Updated cover URL:', coverUrl.value);
+    });
+  }
+});
+
+watch(
+  objects,
+  (newObjects) => {
+    // Process each object to attach a `coverUrl`
+    newObjects.forEach((object) => {
+      const track = object.track;
+      if (!("coverUrl" in object)) {
+        object.coverUrl = undefined; // Initial value for clarity
+      }
+
+      if (track?.album?.cover) {
+        object.coverUrl = store.getters["instance/absoluteUrl"](track.album.cover.urls.medium_square_crop);
+      } else if (track?.cover) {
+        object.coverUrl = store.getters["instance/absoluteUrl"](track.cover.urls.medium_square_crop);
+      } else if (track?.artist_credit?.length > 0) {
+        object.coverUrl = getArtistCoverUrl(track.artist_credit) || false;
+      } else {
+        object.coverUrl = false; // Fallback if no cover is found
+      }
+    });
+  },
+  { deep: true }
+);
 </script>
 
 <template>
@@ -120,26 +155,15 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         @click="navigate('track')"
       >
         <div class="activity-image">
-          <img
-            v-if="object.track.album && object.track.album.cover"
-            v-lazy="store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
-            alt=""
-          >
-          <img
-            v-else-if="object.track.cover"
-            v-lazy="store.getters['instance/absoluteUrl'](object.track.cover.urls.medium_square_crop)"
-            alt=""
-          >
-          <img
-            v-else-if="object.track.artist_credit && object.track.artist_credit.length > 0"
-            v-lazy="getArtistCoverUrl(object.track.artist_credit)"
-            alt=""
-          >
-          <img
+        <img
+            v-if="object.coverUrl"
+            v-lazy="object.coverUrl"
+            alt="Cover"
+          />
+          <i
             v-else
-            alt=""
-            src="../../../../public/embed-default-cover.jpeg"
-          >
+            class="bi bi-vinyl-fill"
+          />
           <PlayButton
             class="play-overlay"
             :icon-only="true"
@@ -248,6 +272,10 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         width: 100%;
         aspect-ratio: 1;
         object-fit: cover;
+      }
+
+      > i {
+        font-size: 36px;
       }
 
       > .play-button {

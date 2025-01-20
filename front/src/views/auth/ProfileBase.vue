@@ -85,6 +85,7 @@ const fetchData = async () => {
 }
 
 watch(props, fetchData, { immediate: true })
+const recentActivity = ref(0)
 </script>
 
 <template>
@@ -140,12 +141,12 @@ watch(props, fetchData, { immediate: true })
         <h2 class="ui with-actions header">
           {{ t('views.auth.ProfileOverview.header.libraries') }}
           <div
-            v-if="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
+            v-if="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
             class="actions"
           >
           </div>
         </h2>
-        <library-widget :url="`federation/actors/${object.full_username}/libraries/`">
+        <library-widget :url="`federation/actors/${object?.full_username}/libraries/`">
           <template #title>
             {{ t('views.auth.ProfileOverview.header.sharedLibraries') }}
           </template>
@@ -156,7 +157,7 @@ watch(props, fetchData, { immediate: true })
         <h2 class="ui with-actions header">
           {{ t('views.auth.ProfileOverview.header.channels') }}
           <div
-            v-if="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
+            v-if="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
             class="actions"
           >
             <a
@@ -168,15 +169,16 @@ watch(props, fetchData, { immediate: true })
             </a>
           </div>
         </h2>
-        <channels-widget :filters="{scope: `actor:${object.full_username}`}" />
+        <channels-widget :filters="{scope: `actor:${object?.full_username}`}" />
       </Tab>
 
       <Tab :title="t('views.auth.ProfileBase.link.activity')" :to="{name: 'profile.activity', params: routerParams}">
 
         <track-widget
           :url="'history/listenings/'"
-          :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
+          :filters="{ scope: `actor:${object.full_username}`, ordering: '-creation_date', ...qualityFilters}"
           :websocket-handlers="['Listen']"
+          @count="recentActivity = $event"
         >
           <template #title>
             {{ t('components.library.Home.header.recentlyListened') }}
@@ -185,14 +187,14 @@ watch(props, fetchData, { immediate: true })
 
         <track-widget
           :url="'favorites/tracks/'"
-          :filters="{scope: scope, ordering: '-creation_date'}"
+          :filters="{scope: 'actor:${object.full_username}', ordering: '-creation_date'}"
         >
           <template #title>
             {{ t('components.library.Home.header.recentlyFavorited') }}
           </template>
         </track-widget>
 
-        <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
+        <album-widget :filters="{scope: `actor:${object.full_username}`, playable: true, ordering: '-creation_date', ...qualityFilters}">
           <template #title>
             {{ t('components.library.Home.header.recentlyAdded') }}
           </template>
