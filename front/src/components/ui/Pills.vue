@@ -31,7 +31,6 @@ whenInteractive(()=>
   watchEffect(() => {
     if (!model.value.others) return
     const newLabel = selectedLabel.value;
-    console.log("newLabel", newLabel);
     selectedLabel.value = '+'
     if (!newLabel || newLabel==='+') return;
     if (!model.value.current.includes(newLabel) ){

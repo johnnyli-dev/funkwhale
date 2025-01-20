@@ -22,8 +22,6 @@ const heading =
     : props.h2 ? ({ h2: props.h2 }) as const
       : ({ h3: props.h3 }) as const
 
-console.log("HEADING", heading)
-
 const numberOfColumnsPerItem =
   'noItems' in props && props.noItems ? 1 : 'tinyItems' in props && props.tinyItems ? 2 : 'smallItems' in props && props['smallItems'] ? 3 : 4
 
