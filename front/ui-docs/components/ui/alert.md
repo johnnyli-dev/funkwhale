@@ -4,7 +4,7 @@ import Button from "~/components/ui/Button.vue"
 </script>
 
 ```ts
-import Alert from "~/components/ui/Alert.vue"
+import Alert from "~/components/ui/Alert.vue";
 ```
 
 # Alert
@@ -79,10 +79,9 @@ Funkwhale alerts support a range of pastel colors for visual appeal.
 
 ## Alert actions
 
-```vue-html{2-4}
+```vue-html{3-6}
 <Alert blue>
   Awesome artist
-
   <template #actions>
     <Button disabled>Deny</Button>
     <Button>Got it</Button>
