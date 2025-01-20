@@ -223,7 +223,7 @@ onMounted(() => {
 
     // Icon
 
-    i.bi {
+    > i.bi {
       font-size: 18px;
       margin: -2px 0;
       &.large {
@@ -231,13 +231,14 @@ onMounted(() => {
         margin: -8px 0;
       }
     }
-
-
     &.is-icon-only i.bi {
       margin: -6px;
       &.large {
         margin: -8px;
       }
+    }
+    &:has(>i){
+      gap: 10px;
     }
   }
 }
