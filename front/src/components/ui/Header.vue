@@ -21,16 +21,11 @@ const heading =
     : props.h2 ? ({ h2: props.h2 }) as const
       : ({ h3: props.h3 }) as const
 
-console.log("HEADING", heading)
-
-const numberOfColumnsPerItem =
-  'noItems' in props && props.noItems ? 1 : 'tinyItems' in props && props.tinyItems ? 2 : 'smallItems' in props && props['smallItems'] ? 3 : 4
-
 const { style, ...fallthroughProps } = useAttrs()
 </script>
 
 <template>
-  <Layout header flex>
+  <Layout header flex gap-24>
     <div v-if="$slots.image">
       <slot name="image" />
     </div>
@@ -40,7 +35,7 @@ const { style, ...fallthroughProps } = useAttrs()
       >
         <!-- Set distance between baseline and previous row -->
         <Spacer v
-            :size="64"
+            :size="68"
             style="align-self: baseline;"
         />
         <Heading v-bind="heading" style="align-self: baseline; padding:0  0 24px 0; margin:0;"/>

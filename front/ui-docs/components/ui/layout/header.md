@@ -67,6 +67,14 @@ Make sure to keep the minimum width of the title and the content area narrow to 
 
 :::
 
+::: tip Spacing:
+
+The distance between the image and the content area is 24px (`gap-24`). The title baseline is at 68px below top.
+
+[-> Reference design (Penpot)](https://design.funkwhale.audio/#/workspace/a4e0101a-252c-80ef-8003-918b4c2c3927/e3a187f0-0f5e-11ed-adb9-fff9e854a67c?page-id=6ca536f0-0f5f-11ed-adb9-fff9e854a67c)
+
+:::
+
 ### Add an action to the right of the heading
 
 -> Use the `action` prop [which is the same as in the `Section` component](/components/ui/layout/section#provide-an-action).
