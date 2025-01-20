@@ -364,7 +364,7 @@ const open = ref(false)
 PopoverItem supports an `icon` prop to easily add icons to menu items. The icon prop accepts standard Bootstrap icon classes.
 
 | Prop   | Data type | Required? | Description                                     |
-|--------|-----------|-----------|------------------------------------------------|
+| ------ | --------- | --------- | ----------------------------------------------- |
 | `icon` | String    | No        | Bootstrap icon class to display before the item |
 
 ```vue-html
