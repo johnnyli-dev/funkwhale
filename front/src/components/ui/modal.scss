@@ -10,6 +10,16 @@
   max-height: 90vh;
   grid-template-rows: auto 1fr auto;
 
+  &.is-destructive {
+    border: 2px solid var(--fw-red-500);
+
+    > h2 {
+      &.destructive-header {
+        color: var(--fw-red-400);
+      }
+    }
+  }
+
   > h2 {
     font-size: 1.25em;
     padding: 1.625rem 4.5rem;

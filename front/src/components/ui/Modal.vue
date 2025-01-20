@@ -1,16 +1,25 @@
 <script setup lang="ts">
 import { type ColorProps, type DefaultProps, color } from '~/composables/color';
-import { watchEffect } from 'vue';
+import { watchEffect, computed, useSlots } from 'vue';
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
-const { title, overPopover = false, ...colorProps } = defineProps<{
-  title:string,
-  overPopover?:true
-} & (ColorProps | DefaultProps) >()
+const props = defineProps<{
+  title: string,
+  overPopover?: true,
+  destructive?: true
+} & (ColorProps | DefaultProps)>()
+
+const slots = useSlots()
 const isOpen = defineModel<boolean>({ default:false })
+
+const modalClasses = computed(() => ({
+  'is-destructive': props.destructive,
+  'has-alert': !!slots.alert,
+  'over-popover': props.overPopover
+}))
 
 watchEffect(() =>
   isOpen.value ?
@@ -33,10 +42,17 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
       >
         <div @click.stop
           class="funkwhale modal raised"
-          :class="[$slots.alert && 'has-alert', overPopover && 'over-popover']"
-          v-bind="color(colorProps)"
+          :class="[
+            modalClasses,
+            { 'destructive': destructive }
+          ]"
+          v-bind="color(props)"
         >
-          <h2>
+          <h2
+          :class="{
+            'destructive-header': destructive
+          }"
+          >
             {{ title }}
             <Button icon="bi-x-lg" ghost @click="isOpen = false" />
           </h2>
