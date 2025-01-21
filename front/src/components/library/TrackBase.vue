@@ -13,11 +13,17 @@ import axios from 'axios'
 import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Loader from '~/components/ui/Loader.vue'
+import Modal from '~/components/ui/Modal.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
+import OptionsButton from '~/components/ui/button/Options.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import updateQueryString from '~/composables/updateQueryString'
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -40,6 +46,7 @@ const { report, getReportableObjects } = useReport()
 const track = ref<Track | null>(null)
 const artist = ref<Artist | null>(null)
 const showEmbedModal = ref(false)
+const showDeleteModal = ref(false)
 const libraries = ref([] as Library[])
 
 const logger = useLogger()
@@ -106,215 +113,252 @@ const remove = async () => {
 }
 
 const open = ref(false)
+
+watch(showDeleteModal, (newValue) => {
+  if (newValue) {
+    // NOTE: Explicitly close the popover when delete modal opens
+    open.value = false
+  }
+})
 </script>
 
 <template>
-  <main>
-    <div
-      v-if="isLoading"
-      v-title="labels.title"
-      class="ui vertical segment"
-    >
-      <div :class="['ui', 'centered', 'active', 'inline', 'loader']" />
-    </div>
-    <template v-if="track">
-      <section
-        v-title="track.title"
-        :class="['ui', 'head', 'vertical', 'center', 'aligned', 'stripe', 'segment']"
+<Layout stack main>
+  <Loader
+    v-if="isLoading"
+    v-title="labels.title"
+  />
+  <template v-if="track">
+    <Layout flex>
+      <img
+        v-if="track.album && track.album.cover"
+        v-lazy="store.getters['instance/absoluteUrl'](track.album.cover.urls.medium_square_crop)"
+        alt=""
+        class="channel-image"
       >
-        <div class="ui basic padded segment">
-          <div class="ui stackable grid row container">
-            <div class="eight wide left aligned column">
-              <h1 class="ui header">
-                {{ track.title }}
-              </h1>
-              <span class="ui header">
-                <i18n-t
-                  v-if="track.attributed_to"
-                  keypath="components.library.TrackBase.subtitle.with-uploader"
-                >
-                  <a
-                    class="internal"
-                    :href="attributedToUrl"
-                  >
-                    <span class="symbol at" />{{ track.attributed_to.full_username }}
-                  </a>
-                  <time
-                    :title="track.creation_date"
-                    :datetime="track.creation_date"
-                  >
-                    {{ momentFormat(new Date(track.creation_date), 'LL') }}
-                  </time>
-                </i18n-t>
-                <i18n-t
-                  v-else
-                  keypath="components.library.TrackBase.subtitle.without-uploader"
-                >
-                  <time
-                    :title="track.creation_date"
-                    :datetime="track.creation_date"
-                  >
-                    {{ momentFormat(new Date(track.creation_date), 'LL') }}
-                  </time>
-                </i18n-t>
-              </span>
-            </div>
-            <div class="eight wide right aligned column button-group">
-              <PlayButton :track="track" />
-              <TrackFavoriteIcon v-if="store.state.auth.authenticated" :track="track" />
-              <TrackPlaylistIcon v-if="store.state.auth.authenticated" :track="track" />
+      <img
+        v-else
+        alt=""
+        class="channel-image"
+        src="../../assets/audio/default-cover.png"
+      >
 
-              <a
-                v-if="upload"
-                role="button"
-                :aria-label="labels.download"
-                :href="downloadUrl"
-                target="_blank"
-                class="ui basic circular icon button"
-                :title="labels.download"
-              >
-                <i class="download icon" />
-              </a>
-              <semantic-modal
-                v-if="isEmbedable"
-                v-model:show="showEmbedModal"
-              >
-                <h4 class="header">
-                  {{ t('components.library.TrackBase.modal.embed.header') }}
-                </h4>
-                <div class="scrolling content">
-                  <div class="description">
-                    <embed-wizard
-                      :id="track.id"
-                      type="track"
-                    />
-                  </div>
-                </div>
-                <div class="actions">
-                  <Button color="secondary">
-                    {{ t('components.library.TrackBase.button.cancel') }}
-                  </Button>
-                </div>
-              </semantic-modal>
+      <Layout stack style="flex: 1; gap: 8px;">
+        <Layout flex no-gap style="align-items: baseline; margin-bottom: 24px;">
+          <h1>{{ track.title }}</h1>
+          <Spacer grow />
+          <Button
+            v-if="upload"
+            :aria-label="labels.download"
+            :to="downloadUrl"
+            target="_blank"
+            primary
+            icon="bi-download"
+            :title="labels.download"
+          >
+            {{ labels.download }}
+          </Button>
+        </Layout>
+        <div class="meta">
+          <template v-if="track.attributed_to">
+            <Link
+              :to="attributedToUrl"
+            >
+              <i class="bi bi-at" />
+              {{ track.attributed_to.full_username }}
+            </Link>
+            <i class="bi bi-dot" />
+          </template>
 
-              <Popover v-model:open="open">
-                <template #default="{ toggleOpen }">
-                  <OptionsButton @click="toggleOpen" />
-                </template>
-                <template #items>
-                  <PopoverItem>
-                    <Button v-if="domain != store.getters['instance/domain']" :href="track.fid" target="_blank" variant="outline" icon="bi-external-link">
-                      {{ t('components.library.TrackBase.link.domain', {domain: domain}) }}
-                    </Button>
-                  </PopoverItem>
-                  <PopoverItem>
-                    <Button v-if="isEmbedable" @click="showEmbedModal = !showEmbedModal" variant="outline" icon="bi-code">
-                      {{ t('components.library.TrackBase.button.embed') }}
-                    </Button>
-                  </PopoverItem>
-                  <PopoverItem>
-                    <Button
-                      :href="wikipediaUrl"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      variant="outline"
-                      icon="bi-wikipedia"
-                    >
-                      {{ t('components.library.TrackBase.link.wikipedia') }}
-                    </Button>
-                  </PopoverItem>
-                  <PopoverItem>
-                    <Button v-if="discogsUrl"
-                      :href="discogsUrl"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      variant="outline"
-                      icon="bi-box-arrow-up-right"
-                    >
-                      {{ t('components.library.TrackBase.link.discogs') }}
-                    </Button>
-                  </PopoverItem>
+          <time
+            :title="track.creation_date"
+            :datetime="track.creation_date"
+          >
+            {{ momentFormat(new Date(track.creation_date), 'LL') }}
+          </time>
 
-                  <PopoverItem>
-                    <RouterLink
-                    v-if="track.is_local"
-                    :to="{name: 'library.tracks.edit', params: {id: track.id }}"
-                    class="basic item"
-                    >
-                      <Button v-if="track.is_local" :to="{ name: 'library.tracks.edit', params: { id: track.id } }" tag="router-link" variant="outline" icon="bi-pencil">
-                        {{ t('components.library.TrackBase.button.edit') }}
-                      </Button>
-                    </RouterLink>
-                  </PopoverItem>
-                  <!-- TODO: Make  the following button dangerous. Btw, it's actually a modal triggered by a button! -->
-                  <Button
-                    v-if="artist && store.state.auth.authenticated && artist.channel && artist.attributed_to.full_username === store.state.auth.fullUsername"
-                    :class="['ui', {loading: isLoading}, 'item']"
-                    @confirm="remove()"
-                  >
-                    <i class="ui trash icon" />
-                    {{ t('components.library.TrackBase.button.delete') }}
-                    <template #modal-header>
-                      <p>
-                        {{ t('components.library.TrackBase.modal.delete.header') }}
-                      </p>
-                    </template>
-                    <template #modal-content>
-                      <div>
-                        <p>
-                          {{ t('components.library.TrackBase.modal.delete.content.warning') }}
-                        </p>
-                      </div>
-                    </template>
-                    <template #modal-confirm>
-                      <p>
-                        {{ t('components.library.TrackBase.button.delete') }}
-                      </p>
-                    </template>
-                  </Button>
-                  <div class="divider" />
-                  <div
-                    v-for="obj in getReportableObjects({track})"
-                    :key="obj.target.type + obj.target.id"
-                    role="button"
-                    class="basic item"
-                    @click.stop.prevent="report(obj)"
-                  >
-                    <i class="share icon" /> {{ obj.label }}
-                  </div>
-                  <div class="divider" />
-                  <router-link
-                    v-if="store.state.auth.availablePermissions['library']"
-                    class="basic item"
-                    :to="{name: 'manage.library.tracks.detail', params: {id: track.id}}"
-                  >
-                    <i class="wrench icon" />
-                    {{ t('components.library.TrackBase.link.moderation') }}
-                  </router-link>
-                  <a
-                    v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
-                    class="basic item"
-                    :href="store.getters['instance/absoluteUrl'](`/api/admin/music/track/${track.id}`)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <i class="wrench icon" />
-                    {{ t('components.library.TrackBase.link.django') }}
-                  </a>
-                </template>
-              </Popover>
-            </div>
-          </div>
+          <template v-if="track.album">
+            <i class="bi bi-dot" />
+            <span>{{ track.album.title }}</span>
+          </template>
         </div>
-      </section>
-      <router-view
-        v-if="track"
-        :key="route.fullPath"
-        :track="track"
-        :object="track"
-        object-type="track"
-        @libraries-loaded="libraries = $event"
+
+        <Layout flex>
+          <PlayButton
+            class="vibrant"
+            split
+            :track="track"
+          />
+
+          <Spacer h grow />
+
+          <TrackFavoriteIcon v-if="store.state.auth.authenticated" :track="track" />
+          <TrackPlaylistIcon v-if="store.state.auth.authenticated" :track="track" />
+          <Popover v-model:open="open">
+            <template #default="{ toggleOpen }">
+              <OptionsButton @click="toggleOpen" />
+            </template>
+            <template #items>
+              <PopoverItem
+                v-if="domain != store.getters['instance/domain']"
+                :to="track.fid"
+                target="_blank"
+                icon="bi-box-arrow-up-right"
+              >
+                {{ t('components.library.TrackBase.link.domain', { domain }) }}
+              </PopoverItem>
+
+              <PopoverItem
+                v-if="isEmbedable"
+                @click="showEmbedModal = !showEmbedModal"
+                icon="bi-code"
+              >
+                {{ t('components.library.TrackBase.button.embed') }}
+              </PopoverItem>
+
+              <PopoverItem
+                :to="wikipediaUrl"
+                target="_blank"
+                rel="noreferrer noopener"
+                icon="bi-wikipedia"
+              >
+                {{ t('components.library.TrackBase.link.wikipedia') }}
+              </PopoverItem>
+
+              <PopoverItem
+                v-if="discogsUrl"
+                :to="discogsUrl"
+                target="_blank"
+                rel="noreferrer noopener"
+                icon="bi-box-arrow-up-right"
+              >
+                {{ t('components.library.TrackBase.link.discogs') }}
+              </PopoverItem>
+
+              <PopoverItem
+                v-if="track.is_local"
+                icon="bi-pencil-fill"
+                :to="{ name: 'library.tracks.edit', params: { id: track.id } }"
+              >
+                {{ t('components.library.TrackBase.button.edit') }}
+              </PopoverItem>
+
+              <PopoverItem
+                v-if="artist &&
+                        store.state.auth.authenticated &&
+                        artist.channel &&
+                        artist.attributed_to.full_username === store.state.auth.fullUsername"
+                @click="showDeleteModal = true"
+                icon="bi-trash"
+              >
+                {{ t('components.library.TrackBase.button.delete') }}
+              </PopoverItem>
+
+              <hr>
+
+              <PopoverItem
+                v-for="obj in getReportableObjects({ track })"
+                :key="obj.target.type + obj.target.id"
+                @click="report(obj)"
+                icon="bi-flag"
+              >
+                {{ obj.label }}
+              </PopoverItem>
+
+              <hr>
+
+              <PopoverItem
+                v-if="store.state.auth.availablePermissions['library']"
+                :to="{
+                  name: 'manage.library.tracks.detail',
+                  params: { id: track.id }
+                }"
+                icon="bi-wrench"
+              >
+                {{ t('components.library.TrackBase.link.moderation') }}
+              </PopoverItem>
+
+              <PopoverItem
+                v-if="store.state.auth.profile?.is_superuser"
+                :to="store.getters['instance/absoluteUrl'](`/api/admin/music/track/${track.id}`)"
+                target="_blank"
+                rel="noopener noreferrer"
+                icon="bi-wrench"
+              >
+                {{ t('components.library.TrackBase.link.django') }}
+              </PopoverItem>
+            </template>
+          </Popover>
+        </Layout>
+      </Layout>
+    </Layout>
+
+    <Modal
+      v-if="isEmbedable"
+      v-model="showEmbedModal"
+      :title="t('components.library.TrackBase.modal.embed.header')"
+    >
+      <embed-wizard
+        :id="track.id"
+        type="track"
       />
+
+      <template #actions>
+        <Button
+          secondary
+          @click="showEmbedModal = false"
+        >
+          {{ t('components.library.TrackBase.button.cancel') }}
+        </Button>
+      </template>
+    </Modal>
+    <router-view
+      v-if="track"
+      :key="route.fullPath"
+      :track="track"
+      :object="track"
+      object-type="track"
+      @libraries-loaded="libraries = $event"
+    />
     </template>
-  </main>
+
+    <Modal
+      v-model="showDeleteModal"
+      :title="t('components.library.TrackBase.modal.delete.header')"
+      destructive
+    >
+      <template #alert>
+        <Alert red>
+          {{ t('components.library.TrackBase.modal.delete.content.warning') }}
+        </Alert>
+      </template>
+
+      <template #actions>
+        <Button
+          secondary
+          @click="showDeleteModal = false"
+        >
+          {{ t('components.library.TrackBase.button.cancel') }}
+        </Button>
+        <Button
+          destructive
+          :is-loading="isLoading"
+          @click="remove()"
+        >
+          {{ t('components.library.TrackBase.button.delete') }}
+        </Button>
+      </template>
+    </Modal>
+  </Layout>
 </template>
+
+<style scoped>
+.channel-image {
+  width: 300px;
+  height: 300px;
+  border: none;
+}
+.meta {
+  line-height: 48px;
+}
+</style>

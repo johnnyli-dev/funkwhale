@@ -12,6 +12,10 @@ import useErrorHandler from '~/composables/useErrorHandler'
 
 import PlaylistCard from '~/components/playlists/Card.vue'
 import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 interface Props {
   filters: Record<string, unknown>
@@ -54,53 +58,53 @@ watch(
 </script>
 
 <template>
-  <div>
-    <h3
-      v-if="!!$slots.title"
-      class="ui header"
-    >
+  <Layout stack>
+    <h3 v-if="!!$slots.title">
       <slot name="title" />
     </h3>
-    <div
-      v-if="isLoading"
-      class="ui inverted active dimmer"
+
+    <Loader v-if="isLoading"/>
+
+    <Layout
+      v-else-if="objects.length > 0"
+      flex
+      style="gap: 16px; flex-wrap: wrap;"
     >
-      <div class="ui loader" />
-    </div>
-    <div
-      v-if="objects.length > 0"
-      class="ui cards app-cards"
-    >
-      <playlist-card
+      <PlaylistCard
         v-for="playlist in objects"
         :key="playlist.id"
         :playlist="playlist"
       />
-    </div>
-    <div
+    </Layout>
+
+    <Alert
       v-else
-      class="ui placeholder segment"
+      blue
     >
-      <div class="ui icon header">
-        <i class="list icon" />
+      <div>
+        <i class="bi bi-list" />
         {{ t('components.playlists.Widget.placeholder.noPlaylists') }}
       </div>
+      <Spacer />
       <Button
         v-if="store.state.auth.authenticated"
         icon="bi-card-list"
+        primary
         @click="store.commit('playlists/chooseTrack', null)"
       >
         {{ t('components.playlists.Widget.button.create') }}
       </Button>
-    </div>
+    </Alert>
+
     <template v-if="nextPage">
-      <div class="ui hidden divider" />
+      <Spacer v grow/>
       <Button
         v-if="nextPage"
+        primary
         @click="fetchData(nextPage)"
       >
         {{ t('components.playlists.Widget.button.more') }}
       </Button>
     </template>
-  </div>
+  </Layout>
 </template>

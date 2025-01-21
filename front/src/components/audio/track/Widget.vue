@@ -130,6 +130,7 @@ watch(
 </script>
 
 <template>
+<!-- TODO: Use activity.vue -->
   <div class="component-track-widget">
     <h3 v-if="!!$slots.title">
       <slot name="title" />
@@ -164,11 +165,7 @@ watch(
             v-else
             class="bi bi-vinyl-fill"
           />
-          <PlayButton
-            class="play-overlay"
-            :icon-only="true"
-            :track="object.track"
-          />
+          <!-- TODO: Add Playbutton overlay -->
         </div>
         <div class="activity-content">
           <div class="track-title">

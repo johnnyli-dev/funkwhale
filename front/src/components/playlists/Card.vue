@@ -7,6 +7,8 @@ import { computed } from 'vue'
 import { useStore } from '~/store'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import Card from '~/components/ui/Card.vue'
+import ActorLink from '~/components/common/ActorLink.vue'
 
 interface Props {
   playlist: Playlist
@@ -26,53 +28,82 @@ const images = computed(() => {
 
   return urls
 })
+
+const goToPlaylist = () => {
+  router.push({name: 'library.playlists.detail', params: {id: props.playlist.id}})
+}
 </script>
 
 <template>
-  <div class="ui app-card card">
-    <div
-      :class="['ui', 'head-image', 'squares']"
-      @click="router.push({name: 'library.playlists.detail', params: {id: playlist.id }})"
-    >
-      <img
-        v-for="(url, idx) in images"
-        :key="idx"
-        v-lazy="url"
-        alt=""
-      >
-      <play-button
-        :icon-only="true"
-        :is-playable="playlist.is_playable"
-        :button-classes="['ui', 'circular', 'large', 'vibrant', 'icon', 'button']"
-        :playlist="playlist"
-      />
-    </div>
-    <div class="content">
-      <strong>
-        <router-link
-          class="discrete link"
-          :to="{name: 'library.playlists.detail', params: {id: playlist.id }}"
-        >
-          {{ playlist.name }}
-        </router-link>
-      </strong>
-      <div class="description">
-        <actor-link
-          :actor="playlist.actor"
-          :avatar="false"
-          class="left floated"
+  <Card
+    :title="playlist.name"
+    :to="{ name: 'library.playlists.detail', params: { id: playlist.id } }"
+  >
+    <template #image>
+      <div class="playlist-grid">
+        <img
+          v-for="(url, idx) in images"
+          :key="idx"
+          v-lazy="url"
+          alt=""
         />
       </div>
-    </div>
-    <div class="extra content">
-      {{ t('components.playlists.Card.meta.tracks', playlist.tracks_count) }}
-      <play-button
-        class="right floated basic icon"
-        :dropdown-only="true"
+    </template>
+
+    <template #topright>
+      <PlayButton
+        iconOnly
         :is-playable="playlist.is_playable"
-        :dropdown-icon-classes="['ellipsis', 'horizontal', 'large really discrete']"
         :playlist="playlist"
       />
-    </div>
-  </div>
+    </template>
+
+    <template #default>
+      <div class="playlist-meta">
+        <ActorLink
+          :actor="playlist.actor"
+          :avatar="false"
+        />
+      </div>
+    </template>
+
+    <template #action>
+      <div class="playlist-action">
+        <span>{{ t('components.playlists.Card.meta.tracks', playlist.tracks_count) }}</span>
+        <PlayButton
+          dropdown-only
+          :is-playable="playlist.is_playable"
+          :playlist="playlist"
+        />
+      </div>
+    </template>
+  </Card>
 </template>
+
+<style scoped>
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.playlist-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlist-meta {
+  display: flex;
+  align-items: center;
+}
+
+.playlist-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 8px;
+}
+</style>

@@ -10,6 +10,7 @@ import axios from 'axios'
 
 import AlbumCard from '~/components/album/Card.vue'
 import Button from '~/components/ui/Button.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -70,54 +71,52 @@ watch(
 </script>
 
 <template>
-  <div class="wrapper">
-  front/src/components/album/Widget.vue
-    <h3
-      v-if="!!$slots.title"
-      class="ui header"
+  <h3
+    v-if="!!$slots.title"
+    class="ui header"
+  >
+    <slot name="title" />
+    <span
+      v-if="showCount"
+      class="ui tiny circular label"
+    >{{ count }}</span>
+  </h3>
+  <slot />
+  <inline-search-bar
+    v-if="search"
+    v-model="query"
+    @search="performSearch"
+  />
+  <div style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;">
+    <div
+      v-if="isLoading"
+      class="ui inverted active dimmer"
     >
-      <slot name="title" />
-      <span
-        v-if="showCount"
-        class="ui tiny circular label"
-      >{{ count }}</span>
-    </h3>
-    <slot />
-    <inline-search-bar
-      v-if="search"
-      v-model="query"
-      @search="performSearch"
-    />
-    <div style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;">
-      <div
-        v-if="isLoading"
-        class="ui inverted active dimmer"
-      >
-        <div class="ui loader" />
-      </div>
-      <album-card
-        v-for="album in albums"
-        :key="album.id"
-        :album="album"
-      />
+      <div class="ui loader" />
     </div>
-    <slot
-      v-if="!isLoading && albums.length === 0"
-      name="empty-state"
-    >
-      <empty-state
-        :refresh="true"
-        @refresh="fetchData"
-      />
-    </slot>
-    <template v-if="nextPage">
-      <div class="ui hidden divider" />
-      <Button
-        v-if="nextPage"
-        @click="fetchData(nextPage)"
-      >
-        {{ t('components.audio.album.Widget.button.more') }}
-      </Button>
-    </template>
+    <album-card
+      v-for="album in albums"
+      :key="album.id"
+      :album="album"
+    />
   </div>
+  <slot
+    v-if="!isLoading && albums.length === 0"
+    name="empty-state"
+  >
+    <empty-state
+      :refresh="true"
+      @refresh="fetchData"
+    />
+  </slot>
+  <template v-if="nextPage">
+    <Spacer />
+    <Button
+      v-if="nextPage"
+      primary
+      @click="fetchData(nextPage)"
+    >
+      {{ t('components.audio.album.Widget.button.more') }}
+    </Button>
+  </template>
 </template>
