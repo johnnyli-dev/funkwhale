@@ -353,11 +353,6 @@ watch(showDeleteModal, (newValue) => {
 </template>
 
 <style scoped>
-.channel-image {
-  width: 300px;
-  height: 300px;
-  border: none;
-}
 .meta {
   line-height: 48px;
 }

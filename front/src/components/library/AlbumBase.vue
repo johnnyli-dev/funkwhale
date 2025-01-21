@@ -268,11 +268,6 @@ const remove = async () => {
 </template>
 
 <style scopen>
-  .channel-image {
-    width: 300px;
-    height: 300px;
-    border: none;
-  }
   .meta {
     line-height: 48px;
   }
