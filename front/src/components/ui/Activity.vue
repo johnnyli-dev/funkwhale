@@ -1,59 +1,93 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
+import Link from '~/components/ui/Link.vue'
+import Layout from '~/components/ui/Layout.vue'
 
-import { type Track, type User } from '~/types'
+interface Props {
+  label?: string
+  value?: string | number
+  link?: {
+    name: string
+    params: Record<string, string | number>
+  }
+  truncate?: number
+  isFirst?: boolean
+  isLast?: boolean
+  pointer?: boolean
+  customContent?: boolean
+  columns?: number
+}
 
-import OptionsButton from '~/components/ui/button/Options.vue'
-import PlayButton from '~/components/ui/button/Play.vue'
-
-
-const { t } = useI18n()
-
-const emit = defineEmits<{ play: [track: Track] }>()
-
-const { track, user } = defineProps<{ track: Track, user: User }>()
-
-const artist_credit = track.artist_credit || []
-const firstArtist = artist_credit.length > 0 ? artist_credit[0].artist : null
-
-const profileParams = computed(() => {
-  const [username, domain] = user.full_username.split('@')
-  return { username, domain }
+const props = withDefaults(defineProps<Props>(), {
+  truncate: 0,
+  isFirst: false,
+  isLast: false,
+  link: () => undefined,
+  pointer: false,
+  customContent: false,
+  label: '',
+  value: '',
+  columns: 1
 })
 
-let navigate = (to: 'track' | 'artist' | 'user') => { }
-
-if (import.meta.env.PROD) {
-  const router = useRouter()
-  navigate = (to: 'track' | 'artist' | 'user') => to === 'track'
-    ? router.push({ name: 'library.tracks.detail', params: { id: track.id } })
-    : to === 'artist'
-      ? router.push({ name: 'library.artists.detail', params: { id: firstArtist?.id } /* TODO: Multi-Artist! */ })
-      : router.push({ name: 'profile.full', params: profileParams.value })
-}
+const displayValue = computed(() => {
+  const val = String(props.value)
+  return props.truncate && val.length > props.truncate
+    ? val.slice(0, props.truncate) + '...'
+    : val
+})
 </script>
 
 <template>
-  <div class="funkwhale activity" @click="navigate('track')">
-    <div class="activity-image">
-      <img :src="track.cover?.urls.original" />
-      <PlayButton @play="emit('play', track)" :round="false" :shadow="false" />
+  <Layout
+    v-for="columnIndex in columns"
+    :key="columnIndex"
+    stack
+    style="flex: 1;"
+    class="activity-column"
+  >
+    <div
+      class="funkwhale activity"
+      :class="{
+        'first-item': isFirst,
+        'last-item': isLast,
+        'with-pointer': pointer
+      }"
+    >
+      <div class="activity-content">
+        <!-- Default content -->
+        <template v-if="!customContent">
+          <div class="detail-row">
+            <div
+              v-if="label"
+              class="detail-label"
+            >
+              {{ label }}
+            </div>
+            <div class="detail-value">
+              <template v-if="link">
+                <Link
+                  :to="link"
+                  force-underline
+                >
+                  {{ displayValue }}
+                </Link>
+              </template>
+              <template v-else>
+                {{ displayValue }}
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <!-- Custom content slot -->
+        <slot
+          v-else
+          :columnIndex="columnIndex - 1"
+        />
+      </div>
     </div>
-    <div class="activity-content">
-      <div class="track-title">{{ track.title }}</div>
-      <a @click.stop="navigate('artist')" class="funkwhale link artist">
-        {{ firstArtist?.name /* TODO: Multi-Artist! */ }}
-      </a>
-      <a @click.stop="navigate('user')" class="funkwhale link user">
-        {{ t('vui.by-user', { username: user.username }) }}
-      </a>
-    </div>
-    <div>
-      <OptionsButton />
-    </div>
-  </div>
+  </Layout>
 </template>
 
 <style lang="scss">
