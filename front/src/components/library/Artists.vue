@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import ArtistCard from '~/components/artist/Card.vue'
 import type { OrderingProps } from '~/composables/navigation/useOrdering'
 import type { Artist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
@@ -14,7 +13,9 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
+import ArtistCard from '~/components/artist/Card.vue'
 import Pagination from '~/components/ui/Pagination.vue'
+import Card from '~/components/ui/Card.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Input from '~/components/ui/Input.vue'
 import Toggle from '~/components/ui/Toggle.vue'
@@ -199,11 +200,11 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         type="checkbox"
       />
     </Layout>
+    <Loader v-if="isLoading"/>
     <Layout grid
       v-if="result && result.results.length > 0"
       style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
     >
-    <Loader v-if="isLoading"/>
       <ArtistCard
         v-for="artist in result.results"
         :key="artist.id"

@@ -11,8 +11,16 @@ import axios from 'axios'
 
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 import TrackTable from '~/components/audio/track/Table.vue'
+import TagsList from '~/components/tags/List.vue'
 import AlbumCard from '~/components/album/Card.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Section from '~/components/ui/Section.vue'
+import Heading from "~/components/ui/Heading.vue";
+import Loader from '~/components/ui/Loader.vue'
+import Link from '~/components/ui/Link.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import Button from '~/components/ui/Button.vue'
+import Alert from '~/components/ui/Alert.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -62,87 +70,71 @@ const loadMoreAlbums = async () => {
 </script>
 
 <template>
-  <div v-if="object">
-    <div
+  <Layout stack v-if="object">
+    <TagsList
+      v-if="object.tags && object.tags.length > 0"
+      :tags="object.tags"
+    />
+    <Alert blue
       v-if="contentFilter"
-      class="ui small text container"
     >
-      <div class="ui hidden divider" />
-      <div class="ui message">
-        <p>
-          {{ t('components.library.ArtistDetail.message.filter') }}
-        </p>
-        <router-link
-          class="right floated"
-          :to="{name: 'settings'}"
-        >
-          {{ t('components.library.ArtistDetail.link.filter') }}
-        </router-link>
-        <Button
-          class="tiny"
-          @click="store.dispatch('moderation/deleteContentFilter', contentFilter.uuid)"
-        >
-          {{ t('components.library.ArtistDetail.button.filter') }}
-        </Button>
-      </div>
-    </div>
-    <section
-      v-if="isLoadingAlbums"
-      class="ui vertical stripe segment"
-    >
-      <div :class="['ui', 'centered', 'active', 'inline', 'loader']" />
-    </section>
-    <section
-      v-else-if="albums && albums.length > 0"
-      class="ui vertical stripe segment"
-    >
-      <h2>
+      <p>
+        {{ t('components.library.ArtistDetail.message.filter') }}
+      </p>
+      <Link
+        class="right floated"
+        :to="{name: 'settings'}"
+      >
+        {{ t('components.library.ArtistDetail.link.filter') }}
+      </Link>
+      <Button
+        class="tiny"
+        @click="store.dispatch('moderation/deleteContentFilter', contentFilter.uuid)"
+      >
+        {{ t('components.library.ArtistDetail.button.filter') }}
+      </Button>
+    </Alert>
+    <Loader v-if="isLoadingAlbums" />
+    <template v-else-if="albums && albums.length > 0">
+      <Heading h2 section-heading>
         {{ t('components.library.ArtistDetail.header.album') }}
-      </h2>
-      <div class="ui cards app-cards">
+      </Heading>
+      <Layout flex>
         <album-card
           v-for="album in allAlbums"
           :key="album.id"
           :album="album"
         />
-      </div>
-      <div class="ui hidden divider" />
-      <Button
-        v-if="loadMoreAlbumsUrl !== null"
-        :is-loading="isLoadingMoreAlbums"
-        @click="loadMoreAlbums()"
-      >
-        {{ t('components.library.ArtistDetail.button.more') }}
-      </Button>
-    </section>
-    <section
-      v-if="tracks.length > 0"
-      class="ui vertical stripe segment"
-    >
-      <track-table
+        <Spacer h grow />
+        <Button
+          v-if="loadMoreAlbumsUrl !== null"
+          primary
+          :is-loading="isLoadingMoreAlbums"
+          @click="loadMoreAlbums()"
+        >
+          {{ t('components.library.ArtistDetail.button.more') }}
+        </Button>
+      </Layout>
+    </template>
+    <template v-if="tracks.length > 0">
+      <Heading h2 section-heading>
+        {{ t('components.library.ArtistDetail.header.track') }}
+      </Heading>
+      <TrackTable
         :is-artist="true"
         :show-position="false"
         :track-only="true"
         :tracks="tracks.slice(0,5)"
-      >
-        <template #header>
-          <h2>
-            {{ t('components.library.ArtistDetail.header.track') }}
-          </h2>
-          <div class="ui hidden divider" />
-        </template>
-      </track-table>
-    </section>
-    <section class="ui vertical stripe segment">
-      <h2>
-        {{ t('components.library.ArtistDetail.header.library') }}
-      </h2>
-      <library-widget
-        :url="'artists/' + object.id + '/libraries/'"
-        @loaded="emit('libraries-loaded', $event)"
-      >
-        {{ t('components.library.ArtistDetail.description.library') }}
-      </library-widget>
-    </section>
-  </div>
+      />
+    </template>
+    <Heading h2 section-heading>
+      {{ t('components.library.ArtistDetail.header.library') }}
+    </Heading>
+    <LibraryWidget
+      :url="'artists/' + object.id + '/libraries/'"
+      @loaded="emit('libraries-loaded', $event)"
+    >
+      {{ t('components.library.ArtistDetail.description.library') }}
+    </LibraryWidget>
+  </Layout>
 </template>
