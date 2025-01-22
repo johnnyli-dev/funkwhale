@@ -96,7 +96,7 @@ const recentActivity = ref(0)
       <!-- Profile Picture -->
       <img
       v-if="object?.icon"
-        v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.medium_square_crop)"
+        v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.large_square_crop)"
         alt=""
         class="avatar"
       />

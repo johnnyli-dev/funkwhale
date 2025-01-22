@@ -159,7 +159,7 @@ const remove = async () => {
       <Layout flex>
         <img
           v-if="object.cover && object.cover.urls.original"
-          v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.medium_square_crop)"
+          v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.large_square_crop)"
           alt=""
           class="channel-image"
         >
@@ -167,7 +167,7 @@ const remove = async () => {
           v-else-if="object.artist_credit && object.artist_credit[0] && object.artist_credit[0].artist.cover"
           alt=""
           class="channel-image"
-          :src="object.artist_credit[0].artist.cover.urls.medium_square_crop"
+          :src="object.artist_credit[0].artist.cover.urls.large_square_crop"
           />
         <img
           v-else

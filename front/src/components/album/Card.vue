@@ -38,7 +38,7 @@ if (import.meta.env.PROD) {
 
 const store = useStore()
 const imageUrl = computed(() => props.album.cover?.urls.original
-  ? store.getters['instance/absoluteUrl'](props.album.cover?.urls.medium_square_crop)
+  ? store.getters['instance/absoluteUrl'](props.album.cover?.urls.large_square_crop)
   : `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
 )
 </script>

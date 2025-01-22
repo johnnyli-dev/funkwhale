@@ -31,14 +31,14 @@ if (import.meta.env.PROD) {
     router.push({ name: 'library.artists.detail', params: { id: artist.id } })
 }
 
-const cover = computed(() => !props.artist.cover?.urls.original
-  ? props.artist.albums.find(album => !!album.cover?.urls.original)?.cover
+const cover = computed(() => !props.artist.cover?.urls.large_square_crop
+  ? props.artist.albums.find(album => !!album.cover?.urls.large_square_crop)?.cover
   : props.artist.cover
 )
 
 const store = useStore()
 const imageUrl = computed(() => cover.value?.urls.original
-  ? store.getters['instance/absoluteUrl'](cover.value.urls.medium_square_crop)
+  ? store.getters['instance/absoluteUrl'](cover.value.urls.large_square_crop)
   : `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
 )
 </script>

@@ -57,13 +57,13 @@ const wikipediaUrl = computed(() => `https://en.wikipedia.org/w/index.php?search
 const musicbrainzUrl = computed(() => object.value?.mbid ? `https://musicbrainz.org/artist/${object.value.mbid}` : null)
 const discogsUrl = computed(() => `https://discogs.com/search/?type=artist&title=${encodeURI(object.value?.name ?? '')}`)
 const publicLibraries = computed(() => libraries.value?.filter(library => library.privacy_level === 'everyone') ?? [])
-const cover = computed(() => object.value?.cover?.urls.original
+const cover = computed(() => object.value?.cover?.urls.large_square_crop
   ? object.value.cover
-  : object.value?.albums.find(album => album.cover?.urls.original)?.cover
+  : object.value?.albums.find(album => album.cover?.urls.large_square_crop)?.cover || `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
 )
-const imageUrl = computed(() => cover.value?.urls.original
+const imageUrl = computed(() => cover.value?.urls.large_square_crop
   ? store.getters['instance/absoluteUrl']
-    (cover.value.urls.original)
+    (cover.value.urls.large_square_crop)
   : `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
 )
 
@@ -280,3 +280,9 @@ watch(() => props.id, fetchData, { immediate: true })
     </template>
   </Layout>
 </template>
+
+<style scoped>
+  .channel-image {
+    border-radius: 50%;
+  }
+</style>

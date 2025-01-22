@@ -137,7 +137,7 @@ watch(showDeleteModal, (newValue) => {
     <Layout flex>
       <img
         v-if="track.album && track.album.cover"
-        v-lazy="store.getters['instance/absoluteUrl'](track.album.cover.urls.medium_square_crop)"
+        v-lazy="store.getters['instance/absoluteUrl'](track.album.cover.urls.large_square_crop)"
         alt=""
         class="channel-image"
       >
