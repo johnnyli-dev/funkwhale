@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { clone, uniqBy } from 'lodash-es'
 import { ref, computed } from 'vue'
 import { useStore } from '~/store'
+import { sortedUniq } from 'lodash-es'
 
 
 import axios from 'axios'
@@ -67,7 +68,7 @@ const props = withDefaults(defineProps<Props>(), {
   filters: () => ({}),
   nextUrl: null,
 
-  paginateResults: true,
+  paginateResults: false,
   total: 0,
   page: 1,
   paginateBy: 25,
@@ -87,6 +88,8 @@ const allTracks = computed(() => {
     ? uniqBy(tracks, 'id')
     : tracks
 })
+
+const paginateResults = computed(() => props.paginateResults && allTracks.value.length < props.paginateBy)
 
 const { t } = useI18n()
 const store = useStore()
@@ -243,17 +246,13 @@ const updatePage = (page: number) => {
           :is-podcast="isPodcast"
         />
       </div>
-      <div
-        v-if="tracks && paginateResults"
-        class="ui center aligned basic segment desktop-and-up"
-      >
-        <pagination
-          :total="totalTracks"
-          :current="tracks !== undefined ? page : currentPage"
-          :paginate-by="paginateBy"
-          @update:current="updatePage"
-        />
-      </div>
+      <Pagination
+        v-if="paginateResults && totalTracks > paginateBy"
+        :paginate-by="paginateBy"
+        :total="totalTracks"
+        :current="tracks !== undefined ? page : currentPage"
+        @update:current="updatePage"
+      />
     </div>
 
     <div
