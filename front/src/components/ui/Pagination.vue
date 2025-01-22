@@ -107,7 +107,7 @@ const setPage = () => {
 
     <div class="goto">
       {{ t('vui.go-to') }}
-      <Input :placeholder="page.toString()" @keyup.enter="setPage" @keydown="preventNonNumeric"
+      <Input :placeholder="page?.toString()" @keyup.enter="setPage" @keydown="preventNonNumeric"
         inputmode="numeric" pattern="[0-9]* // TODO: Move number input functionality into `Input` component"
         v-model="goTo" />
     </div>
