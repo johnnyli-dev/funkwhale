@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
 import Card from '~/components/ui/Card.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import type { Artist } from '~/types'
 
@@ -46,6 +47,7 @@ const imageUrl = computed(() => cover.value?.urls.original
   <Card
     :title="artist.name"
     :image="imageUrl"
+    class="card artist-card"
     :tags="artist.tags"
     :to="{name: 'library.artists.detail', params: {id: artist.id}}"
   >
@@ -79,32 +81,19 @@ const imageUrl = computed(() => cover.value?.urls.original
   </Card>
 </template>
 
-<style scoped>
+<style lang="scss">
+
 .funkwhale {
-  &.card.artist-card {
-    --fw-border-radius: 12px;
-    --fw-card-width: 208px;
-    --fw-card-image-width: calc(var(--fw-card-width) - 16px);
-    --fw-card-padding: 16px;
+  .card.artist-card {
 
     > .card-image {
-      border-radius: 50% !important;
-      width: var(--fw-card-image-width);
-      margin: calc(-1 * var(--fw-card-padding) + 8px) calc(-1 * var(--fw-card-padding) + 8px) 0;
+      border-radius: 50%;
+      width: 248px;
+      margin: 16px;
     }
 
     .play-button {
       top: calc(var(--fw-card-width) - 44px - 8px) !important;
-    }
-
-    > .card-title {
-      font-size: 1rem;
-      text-align: left !important;
-    }
-
-    > .card-content {
-      padding-top: 6px !important;
-      text-align: left !important;
     }
   }
 }

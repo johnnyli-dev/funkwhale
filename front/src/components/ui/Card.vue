@@ -49,11 +49,11 @@ const attributes = computed(() =>
 
     <!-- Image -->
 
-    <div v-if="$slots.image" :class="$style.image">
+    <div v-if="$slots.image" :class="[$style.image, 'card-image']">
       <slot name="image" :src="image" />
     </div>
     <img v-else-if="image" :src="image?.src"
-      :class="{ [$style.image]: true, [$style['with-padding']]: image?.style === 'withPadding' }" />
+      :class="[{ [$style.image]: true, [$style['with-padding']]: image?.style === 'withPadding' }, 'card-image']" />
     <Spacer v-else :size="'small' in props ? 20 : 28" />
 
     <!-- Icon -->
