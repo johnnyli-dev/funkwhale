@@ -12,6 +12,11 @@ import $ from 'jquery'
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useLogger from '~/composables/useLogger'
 
+import Layout from '~/components/ui/Layout.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
+
 interface Events {
   (e: 'update:playlist', value: Playlist): void
 }
@@ -103,19 +108,17 @@ const submit = async () => {
 </script>
 
 <template>
-  <form
-    class="ui form"
+  <Layout form
     @submit.prevent="submit()"
   >
     <h4
       v-if="title"
-      class="ui header"
     >
       {{ t('components.playlists.Form.header.createPlaylist') }}
     </h4>
-    <div
+    <Alert
       v-if="success"
-      class="ui positive message"
+      green
     >
       <h4 class="header">
         <template v-if="playlist">
@@ -125,11 +128,11 @@ const submit = async () => {
           {{ t('components.playlists.Form.header.createSuccess') }}
         </template>
       </h4>
-    </div>
-    <div
+    </Alert>
+    <Alert
       v-if="errors.length > 0"
+      red
       role="alert"
-      class="ui negative message"
     >
       <h4 class="header">
         {{ t('components.playlists.Form.header.createFailure') }}
@@ -142,18 +145,18 @@ const submit = async () => {
           {{ error }}
         </li>
       </ul>
-    </div>
+    </Alert>
     <div class="three fields">
       <div class="field">
         <label for="playlist-name">{{ t('components.playlists.Form.label.name') }}</label>
-        <input
+        <Input
           id="playlist-name"
           v-model="name"
           name="name"
           required
           type="text"
           :placeholder="labels.placeholder"
-        >
+        />
       </div>
       <div class="field">
         <label for="playlist-visibility">{{ t('components.playlists.Form.label.visibility') }}</label>
@@ -173,7 +176,8 @@ const submit = async () => {
       </div>
       <div class="field">
         <span id="updatePlaylistLabel" />
-        <button
+        <Button
+          primary
           :class="['ui', 'fluid', {'loading': isLoading}, 'button']"
           type="submit"
         >
@@ -183,8 +187,8 @@ const submit = async () => {
           <template v-else>
             {{ t('components.playlists.Form.button.create') }}
           </template>
-        </button>
+        </Button>
       </div>
     </div>
-  </form>
+  </Layout>
 </template>
