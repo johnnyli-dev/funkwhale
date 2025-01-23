@@ -59,6 +59,7 @@ watchEffect(() => fetchData())
     <Button
       v-if="nextPage || previousPage"
       :disabled="!previousPage"
+      primary
       round
       alignSelf="center"
       icon="bi-chevron-left"
@@ -78,6 +79,7 @@ watchEffect(() => fetchData())
       v-if="nextPage || previousPage"
       :disabled="!nextPage"
       alignSelf="center"
+      primary
       round
       icon="bi-chevron-right"
       @click="fetchData(nextPage)"
