@@ -46,7 +46,7 @@ const title = computed(() => isFavorite.value
   </Button>
   <Button
     v-else
-    secondary
+    ghost
     icon="bi-heart-fill"
     :class="['ui', 'favorite-icon', {'pink': isFavorite}, {'favorited': isFavorite}, 'basic', 'circular', 'icon', {'really': !border}, 'button']"
     :aria-label="title"

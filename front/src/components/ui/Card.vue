@@ -76,6 +76,7 @@ const attributes = computed(() =>
 
     <!-- Content -->
 
+    <!--TODO: Pass Alert colors through to card.vue -->
     <Alert blue v-if="$slots.alert" :class="$style.alert">
       <slot name="alert" />
     </Alert>

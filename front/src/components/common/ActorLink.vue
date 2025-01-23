@@ -13,13 +13,15 @@ interface Props {
   admin?: boolean
   displayName?: boolean
   truncateLength?: number
+  discrete?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   avatar: true,
   admin: false,
   displayName: false,
-  truncateLength: 30
+  truncateLength: 30,
+  discrete: false
 })
 
 const { displayName, actor, truncateLength, admin, avatar } = toRefs(props)
@@ -56,9 +58,9 @@ const url = computed(() => {
     :to="url"
     :title="actor.full_username"
     class="username"
-    solid
-    secondary
-    round
+    :solid="!discrete"
+    :secondary="!discrete"
+    :round="!discrete"
   >
     <span class="center">
       <actor-avatar

@@ -3,7 +3,7 @@ import type { Playlist } from '~/types'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
 import defaultCover from '~/assets/audio/default-cover.png'
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useStore } from '~/store'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -29,6 +29,28 @@ const images = computed(() => {
   return urls
 })
 
+
+const bgcolors = ref([
+  '#f2efef',
+  '#eee9e9',
+  '#ddd9d9',
+  '#cfcaca',
+  '#b3afaf',
+  '#908888',
+  '#605656',
+  '#4d4547',
+  '#292525',
+  '#403a3b',
+  '#322f2f'
+]);
+
+function shuffleArray(array: string[]): string[] {
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+const randomizedColors = computed(() => shuffleArray(bgcolors.value));
+
+
 const goToPlaylist = () => {
   router.push({name: 'library.playlists.detail', params: {id: props.playlist.id}})
 }
@@ -45,7 +67,8 @@ const goToPlaylist = () => {
           v-for="(url, idx) in images"
           :key="idx"
           v-lazy="url"
-          alt=""
+          :alt="playlist.name"
+          :style="{ backgroundColor: randomizedColors[idx % randomizedColors.length] }"
         />
       </div>
     </template>

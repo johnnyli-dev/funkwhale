@@ -182,7 +182,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         </option>
       </select>
     </Layout>
-    <Layout grid
+    <template
       v-if="result && result.results.length > 0"
       style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
     >
@@ -191,7 +191,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         v-if="result && result.results.length > 0"
         :playlists="result.results"
       />
-      </Layout>
+      </template>
       <Layout
         stack
         v-else-if="result && result.results.length === 0"
