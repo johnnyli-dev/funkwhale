@@ -247,10 +247,9 @@ const updatePage = (page: number) => {
         />
       </div>
       <Pagination
-        v-if="paginateResults && totalTracks > paginateBy"
-        :paginate-by="paginateBy"
-        :total="totalTracks"
-        :current="tracks !== undefined ? page : currentPage"
+        v-if="paginateResults"
+        :pages="paginateBy"
+        v-model:page="page"
         @update:current="updatePage"
       />
     </div>
@@ -275,19 +274,12 @@ const updatePage = (page: number) => {
         :is-album="isAlbum"
         :is-podcast="isPodcast"
       />
-      <div
-        v-if="tracks && paginateResults && totalTracks > paginateBy"
-        class="ui center aligned basic segment tablet-and-below"
-      >
-        <Pagination
-          v-if="paginateResults && totalTracks > paginateBy"
-          :paginate-by="paginateBy"
-          :total="totalTracks"
-          :current="tracks !== undefined ? page : currentPage"
-          :compact="true"
-          @update:current="updatePage"
-        />
-      </div>
+      <Pagination
+        v-if="paginateResults"
+        :pages="paginateBy"
+        v-model:page="page"
+        @update:current="updatePage"
+      />
     </div>
   </div>
 </template>
