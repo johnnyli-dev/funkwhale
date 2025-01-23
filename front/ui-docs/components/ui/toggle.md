@@ -39,6 +39,10 @@ Link your toggle to an input using the `v-model` directive.
 
 <Layout flex class="preview">
 
+```vue-html{2}
+<Toggle v-model="toggle" label="Option 358" />
+```
+
 <Toggle v-model="toggle" label="Option 358" />
 
 </Layout>
