@@ -219,7 +219,3 @@ const hover = ref(false)
     </div>
   </div>
 </template>
-
-<style scoped>
-
-</style>
