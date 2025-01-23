@@ -129,9 +129,9 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 
 <template>
   <Layout stack main v-title="labels.title">
-    <h2>
+    <h1>
       {{ t('components.library.Artists.header.browse') }}
-    </h2>
+    </h1>
     <Layout form flex
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
