@@ -12,16 +12,15 @@ import { sortedUniq } from 'lodash-es'
 import { useStore } from '~/store'
 
 import axios from 'axios'
-import $ from 'jquery'
 
 import Layout from '~/components/ui/Layout.vue'
 import Section from '~/components/ui/Section.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import RadioCard from '~/components/radios/Card.vue'
 import Button from '~/components/ui/Button.vue'
-import Link from '~/components/ui/Link.vue'
-import Card from '~/components/ui/Card.vue'
+import Alert from '~/components/ui/Alert.vue'
 import Input from '~/components/ui/Input.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -103,8 +102,6 @@ onOrderingUpdate(() => {
   fetchData()
 })
 
-onMounted(() => $('.ui.dropdown').dropdown())
-
 const { t } = useI18n()
 const labels = computed(() => ({
   searchPlaceholder: t('components.library.Radios.placeholder.search'),
@@ -165,7 +162,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           id="radios-ordering"
           :label="t('components.library.Radios.ordering.label')"
           v-model="ordering"
-          class="ui dropdown"
+          class="dropdown"
         >
           <option
             v-for="(option, key) in orderingOptions"
@@ -179,7 +176,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           id="radios-ordering-direction"
           :label="t('components.library.Radios.ordering.direction.label')"
           v-model="orderingDirection"
-          class="ui dropdown"
+          class="dropdown"
         >
           <option value="+">
             {{ t('components.library.Radios.ordering.direction.ascending') }}
@@ -192,7 +189,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           id="radios-results"
           :label="t('components.library.Radios.pagination.results')"
           v-model="paginateBy"
-          class="ui dropdown"
+          class="dropdown"
         >
           <option
             v-for="opt in paginateOptions"
@@ -204,23 +201,25 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         </select>
       </Layout>
       <div class="ui hidden divider" />
-      <div
+      <Alert
+        blue
+        style="align-items: center;"
         v-if="result && result.results.length === 0"
-        class="ui placeholder segment"
       >
-        <div class="ui icon header">
-          <i class="feed icon" />
-          {{ t('components.library.Radios.empty.noResults') }}
-        </div>
-        <router-link
+        <i class="bi bi-broadcast-pin" style="font-size: 80px" />
+        <Spacer />
+        {{ t('components.library.Radios.empty.noResults') }}
+        <Spacer />
+        <Button
           v-if="store.state.auth.authenticated"
+          primary
+          style="align-self:center;"
           :to="{name: 'library.radios.build'}"
-          class="ui success button labeled icon"
+          icon="bi-boombox-fill"
         >
-          <i class="rss icon" />
           {{ t('components.library.Radios.button.add') }}
-        </router-link>
-      </div>
+        </Button>
+      </Alert>
       <div
         v-if="result && result.results.length > 0"
         class="ui cards"
@@ -234,8 +233,8 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       </div>
       <Pagination
         v-if="result && result.count > paginateBy"
-        :page="page"
-        :pages="Math.ceil((result?.results.length || 0)/paginateBy)"
+        v-model:page="page"
+        :pages="Math.ceil(result.count / paginateBy)"
       />
   </Layout>
 </template>

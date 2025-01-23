@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n'
 
 import RadioButton from './Button.vue'
 import Card from '~/components/ui/Card.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 interface Props {
   type: string
@@ -47,26 +48,29 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     >
       {{ radio.description }}
     </div>
+    <Spacer />
     <div class="extra content">
       <user-link
         v-if="radio.user"
         :user="radio.user"
         class="left floated"
       />
-        <radio-button
-          class="right floated button"
-          :type="type"
-          :custom-radio-id="customRadioId"
-          :object-id="objectId"
-        />
-        <Link
-          v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
-          class="ui success button right floated"
-          :to="{name: 'library.radios.edit', params: {id: customRadioId }}"
-        >
-          {{ t('components.radios.Card.button.edit') }}
-        </Link>
+      <radio-button
+        class="right floated button"
+        :type="type"
+        :custom-radio-id="customRadioId"
+        :object-id="objectId"
+      />
     </div>
+    <template #action>
+      <Button
+        v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
+        class="ui success button right floated"
+        :to="{name: 'library.radios.edit', params: {id: customRadioId }}"
+      >
+        {{ t('components.radios.Card.button.edit') }}
+      </Button>
+    </template>
   </Card>
   <Card
     v-else
@@ -80,23 +84,26 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     >
       {{ radio.description }}
     </div>
+    <Spacer />
     <div class="extra content">
       <user-link
         v-if="radio.user"
         :user="radio.user"
       />
-        <radio-button
-          :type="type"
-          :custom-radio-id="customRadioId"
-          :object-id="objectId"
-        />
-        <Link
-          v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
-          class="ui success button right floated"
-          :to="{name: 'library.radios.edit', params: {id: customRadioId }}"
-        >
-          {{ t('components.radios.Card.button.edit') }}
-        </Link>
+      <radio-button
+        :type="type"
+        :custom-radio-id="customRadioId"
+        :object-id="objectId"
+      />
     </div>
+    <template #action>
+      <Button
+        v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
+        class="ui success button right floated"
+        :to="{name: 'library.radios.edit', params: {id: customRadioId }}"
+      >
+        {{ t('components.radios.Card.button.edit') }}
+      </Button>
+    </template>
   </Card>
 </template>

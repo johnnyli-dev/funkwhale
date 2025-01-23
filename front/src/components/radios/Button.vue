@@ -79,7 +79,7 @@ const toggleRadio = () => {
   <Button
     :is-active="running"
     solid primary
-    icon="bi-broadcast"
+    icon="bi-boombox-fill"
     @click="toggleRadio"
   >
     {{ buttonLabel }}

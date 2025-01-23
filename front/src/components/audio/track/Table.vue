@@ -249,7 +249,7 @@ const updatePage = (page: number) => {
       <Pagination
         v-if="paginateResults"
         :pages="paginateBy"
-        v-model:page="page"
+        :page="page"
         @update:current="updatePage"
       />
     </div>
@@ -277,7 +277,7 @@ const updatePage = (page: number) => {
       <Pagination
         v-if="paginateResults"
         :pages="paginateBy"
-        v-model:page="page"
+        :page="page"
         @update:current="updatePage"
       />
     </div>

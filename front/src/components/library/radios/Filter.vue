@@ -205,12 +205,12 @@ fetchCandidates()
       </semantic-modal>
     </td>
     <td>
-      <button
-        class="ui danger button"
+      <Button
+        destructive
         @click="emit('delete')"
       >
         {{ t('components.library.radios.Filter.removeButton') }}
-      </button>
+      </Button>
     </td>
   </tr>
 </template>
