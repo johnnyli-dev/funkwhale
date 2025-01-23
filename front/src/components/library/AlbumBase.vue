@@ -224,9 +224,9 @@ const remove = async () => {
                 :is-playable="object.is_playable"
               />
               <Button
+                v-if="object.tracks.length > 2"
                 primary
                 icon="bi-shuffle"
-                :disabled="object.tracks.length < 2"
                 :aria-label="labels.shuffle"
                 @click.prevent.stop="shuffle()"
               >

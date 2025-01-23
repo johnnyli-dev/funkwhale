@@ -21,7 +21,6 @@ import Loader from '~/components/ui/Loader.vue'
 import Modal from '~/components/ui/Modal.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Button from '~/components/ui/Button.vue'
-import Link from '~/components/ui/Link.vue'
 import OptionsButton from '~/components/ui/button/Options.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
@@ -203,7 +202,7 @@ watch(showDeleteModal, (newValue) => {
               <PopoverItem
                 v-if="isEmbedable"
                 @click="showEmbedModal = !showEmbedModal"
-                icon="bi-code"
+                icon="bi-code-slash"
               >
                 {{ t('components.library.TrackBase.button.embed') }}
               </PopoverItem>
