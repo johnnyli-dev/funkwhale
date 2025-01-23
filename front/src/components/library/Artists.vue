@@ -236,8 +236,8 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     <Spacer grow />
       <Pagination
         v-if="result && result.count > paginateBy"
-        :page="page"
-        :pages="Math.ceil((result.count || 0)/paginateBy)"
+        v-model:page="page"
+        :pages="Math.ceil(result.count / paginateBy)"
       />
   </Layout>
 </template>
