@@ -19,16 +19,18 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.val
     v-if="actor.icon && actor.icon.urls.original"
     alt=""
     :src="actor.icon.urls.medium_square_crop"
-    class="ui avatar circular image"
+    class="ui tiny avatar circular image"
   >
-  <i
+  <span
     v-else
     :style="defaultAvatarStyle"
-    class="ui avatar circular label"
-  >{{ actor.preferred_username?.[0] || "" }}</i>
+    class="ui tiny avatar circular label"
+  >
+    {{ actor.preferred_username?.[0] || "" }}
+  </span>
 </template>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .ui.circular.avatar {
   float: left;
   text-align: center;
@@ -36,6 +38,8 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.val
 
   &.label {
     align-content: center;
+    padding: 4px 8px;
+    margin-right: 8px;
   }
 
 }

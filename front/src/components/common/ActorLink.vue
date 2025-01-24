@@ -78,9 +78,5 @@ a.username {
     display: flex;
     align-items: center;
   }
-  i.label {
-    padding: 4px 8px;
-    margin-right: 8px;
-  }
 }
 </style>

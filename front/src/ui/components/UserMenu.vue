@@ -3,7 +3,6 @@ import { useI18n } from 'vue-i18n'
 import { computed, ref} from 'vue'
 import { useStore } from '~/store'
 import { useRoute } from 'vue-router'
-import { hashCode, intToRGB } from '~/utils/color'
 
 import useThemeList from '~/composables/useThemeList'
 import useTheme from '~/composables/useTheme'
@@ -23,9 +22,6 @@ const themes = useThemeList()
 const { theme } = useTheme()
 
 const isOpen = ref(false)
-
-const actorColor = computed(() => intToRGB(hashCode(store.state.auth.profile.full_username)))
-const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.value}` }))
 
 const labels = computed(() => ({
   profile: t('components.common.UserMenu.link.profile'),
@@ -53,6 +49,7 @@ const labels = computed(() => ({
       round
       square-small
       ghost
+      class="user-menu"
       :ariaPressed="isOpen ? true : undefined"
     >
       <img
@@ -63,8 +60,7 @@ const labels = computed(() => ({
       >
       <span
         v-else-if="store.state.auth.authenticated"
-        :style="defaultAvatarStyle"
-        class="ui avatar circular label"
+        class="ui tiny avatar circular label"
       >
         {{ store.state.auth.profile?.full_username?.[0] || "" }}
       </span>
@@ -163,25 +159,48 @@ const labels = computed(() => ({
   </Popover>
 </template>
 
-<style scoped lang="scss">
-header > nav button.button {
-  padding: 10px;
+<style lang="scss" scoped>
+  header > nav button.button {
+    padding: 10px;
 
-  &:has(img) {
-    padding: 4px;
-    height: 40px;
+    &.user-menu {
+      padding: 0px !important;
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+
+        @include light-theme {
+          &.label {
+            background-color: var(--fw-gray-900);
+            color: var(--fw-beige-300);
+            &:hover {
+              color: var(--fw-color);
+              background-color: var(--hover-background-color);
+            }
+          }
+        }
+
+        @include dark-theme {
+          &.label {
+            background-color: var(--fw-beige-400);
+            color: var(--fw-gray-900);
+            &:hover {
+              color: var(--fw-color);
+              background-color: var(--hover-background-color);
+            }
+          }
+        }
+      }
+    }
+
   }
-}
-nav.button-list {
-  width: 100%;
-  a:hover {
-    background-color: transparent;
-    border: none;
+  nav.button-list {
+    width: 100%;
+    a:hover {
+      background-color: transparent;
+      border: none;
+    }
   }
-}
-.avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-}
 </style>

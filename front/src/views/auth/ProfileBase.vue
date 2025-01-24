@@ -216,6 +216,8 @@ const recentActivity = ref(0)
     font-size: 100px;
     font-style: normal;
     font-weight: 800;
+    text-align: center;
+    align-content: center;
     background-color: var(--fw-gray-500);
     border-radius: 50%;
     width: 176px;

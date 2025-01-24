@@ -256,7 +256,6 @@ const isOpen = ref(false)
     <Spacer :size="8" />
     <div class="extra content">
       <actor-link
-        style="color: var(--link-color)"
         :actor="library.actor"
       />
     </div>
