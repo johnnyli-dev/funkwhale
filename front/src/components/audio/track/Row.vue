@@ -192,8 +192,7 @@ const hover = ref(false)
       class="meta right floated column"
     >
       <track-favorite-icon
-        class="tiny"
-        :border="false"
+        ghost
         :track="track"
       />
     </div>
