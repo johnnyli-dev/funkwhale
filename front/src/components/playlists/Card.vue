@@ -29,7 +29,6 @@ const images = computed(() => {
   return urls
 })
 
-
 const bgcolors = ref([
   '#f2efef',
   '#eee9e9',
@@ -49,7 +48,6 @@ function shuffleArray(array: string[]): string[] {
 }
 
 const randomizedColors = computed(() => shuffleArray(bgcolors.value));
-
 
 const goToPlaylist = () => {
   router.push({name: 'library.playlists.detail', params: {id: props.playlist.id}})
@@ -85,7 +83,6 @@ const goToPlaylist = () => {
       <div class="playlist-meta">
         <ActorLink
           :actor="playlist.actor"
-          :avatar="false"
         />
       </div>
     </template>
@@ -103,19 +100,20 @@ const goToPlaylist = () => {
   </Card>
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 .playlist-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
   gap: 2px;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
-.playlist-grid img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
 .playlist-meta {
   display: flex;
