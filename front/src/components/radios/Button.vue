@@ -13,6 +13,7 @@ interface Props {
   clientOnly?: boolean
   objectId?: ObjectId | number | string | null
   radioConfig?: RadioConfig | null
+  playOnly?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -20,7 +21,8 @@ const props = withDefaults(defineProps<Props>(), {
   type: '',
   clientOnly: false,
   objectId: null,
-  radioConfig: null
+  radioConfig: null,
+  playOnly: false
 })
 
 const store = useStore()
@@ -70,7 +72,8 @@ const toggleRadio = () => {
     objectId: props.objectId,
     customRadioId: props.customRadioId,
     clientOnly: props.clientOnly,
-    config: props.radioConfig
+    config: props.radioConfig,
+    playOnly: props.playOnly
   })
 }
 </script>
@@ -78,10 +81,12 @@ const toggleRadio = () => {
 <template>
   <Button
     :is-active="running"
-    solid primary
-    icon="bi-boombox-fill"
+    :primary="!playOnly"
+    :secondary="playOnly"
+    :round="playOnly"
+    icon="bi-play-fill"
     @click="toggleRadio"
   >
-    {{ buttonLabel }}
+    <div v-if="!playOnly">{{ buttonLabel }}</div>
   </Button>
 </template>
