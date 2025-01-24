@@ -13,6 +13,7 @@ import axios from 'axios'
 
 import ArtistCreditLabel from '~/components/audio/ArtistCreditLabel.vue'
 import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
+import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
 import AlbumDropdown from './AlbumDropdown.vue'
@@ -218,7 +219,6 @@ const remove = async () => {
             </Layout>
             <Layout flex>
               <PlayButton
-                class="vibrant"
                 split
                 :tracks="object.tracks"
                 :is-playable="object.is_playable"

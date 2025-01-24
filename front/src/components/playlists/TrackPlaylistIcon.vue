@@ -31,16 +31,15 @@ const labels = computed(() => ({
 <template>
   <Button
     v-if="button"
-    :class="['ui', 'icon', 'labeled', 'button']"
+    primary
+    icon="bi-list"
     @click.stop="store.commit('playlists/chooseTrack', track)"
   >
-    <i class="list icon" />
     {{ t('components.playlists.TrackPlaylistIcon.button.add') }}
   </Button>
   <Button
     v-else
-    round
-    outline
+    secondary
     icon="bi-list"
     :class="['ui', 'basic', 'circular', 'icon', {'really': !border}, 'button']"
     :aria-label="labels.addToPlaylist"
