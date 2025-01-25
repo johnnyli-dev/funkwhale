@@ -1,5 +1,6 @@
 # API authentication
 
+lol
 Funkwhale uses the OAuth [authorization grant flow](https://tools.ietf.org/html/rfc6749#section-4.1) for external apps. This flow is a secure way to authenticate apps that requires a user's explicit consent to perform actions.
 
 ```{mermaid}
