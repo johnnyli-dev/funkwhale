@@ -24,6 +24,10 @@ const props = defineProps<{
   & WidthProps
   >()
 
+const tags = computed(() => {
+  return props.tags?.slice(0, 2)
+})
+
 const image = typeof props.image === 'string' ? { src: props.image } : props.image
 
 const isExternalLink = computed(() => {
@@ -82,7 +86,13 @@ const attributes = computed(() =>
     </Alert>
 
     <Layout flex gap-4 v-if="tags" :class="$style.tags">
-      <Pill v-for="tag in tags" :key="tag">
+      <Pill
+        solid
+        raised
+        secondary
+        v-for="tag in tags"
+        :key="tag"
+      >
         #{{ tag }}
       </Pill>
     </Layout>
@@ -206,6 +216,7 @@ const attributes = computed(() =>
   >.tags {
     padding: 0 var(--fw-card-padding);
     margin-top: 8px;
+    align-self: center;
   }
 
   >.content {
