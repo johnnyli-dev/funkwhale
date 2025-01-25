@@ -38,7 +38,7 @@ export default [
         name: 'library.albums.browse',
         component: () => import('~/components/library/Albums.vue'),
         meta: {
-          paginateBy: 25
+          paginateBy: 30
         }
       },
       {
@@ -47,7 +47,7 @@ export default [
         component: () => import('~/components/library/Albums.vue'),
         props: { scope: 'me' },
         meta: {
-          paginateBy: 25
+          paginateBy: 30
         }
       },
       {
