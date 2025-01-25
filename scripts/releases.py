@@ -26,7 +26,7 @@ def get_releases() -> List[Dict[str, str]]:
         ],
         text=True,
     )
-
+    logger.info("output: %s", output)
     result = []
     for line in output.splitlines():
         date, _, ref = line.partition("|")
