@@ -108,7 +108,7 @@ onMounted(() => {
       'funkwhale',
       'button',
       {
-        'split-toggle': !dropdownOnly,
+        'split-toggle': true,
         'is-loading': isLoading,
         'is-icon-only': isSplitIconOnly,
         'has-icon': !!splitIcon,
