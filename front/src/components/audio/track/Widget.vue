@@ -141,6 +141,8 @@ watch(
     </h3>
     <Alert
       v-if="count === 0"
+      blue
+      style="text-align: center;"
     >
       <i class="bi bi-music-note-list" />
       {{ t('components.audio.track.Widget.empty.noResults') }}

@@ -44,11 +44,13 @@ const tags = computed(() => {
       :class="props.labelClasses"
     >
       <Pill solid raised secondary>
-        <span class="hashtag symbol" />
-        {{ truncate(tag, props.truncateSize) }}
+        #{{ truncate(tag, props.truncateSize) }}
       </Pill>
     </router-link>
     <Pill
+      solid
+      raised
+      secondary
       v-if="props.showMore && tags.length < props.tags.length"
       @click.prevent="honorLimit = false"
     >
