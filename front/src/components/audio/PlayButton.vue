@@ -97,9 +97,6 @@ const labels = computed(() => ({
 }))
 
 const title = computed(() => {
-  if (playable.value) {
-    return t('components.audio.PlayButton.title.more')
-  }
 
   if (props.track) {
     return t('components.audio.PlayButton.title.unavailable')
