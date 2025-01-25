@@ -138,10 +138,18 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 
       <Link to="/library/artists"
           ghost
-          icon="bi-person"
+          icon="bi-person-circle"
           thickWhenActive
         >
           {{ t('components.Sidebar.link.artists') }}
+      </Link>
+
+      <Link to="/subscriptions"
+          ghost
+          icon="bi-person-square"
+          thickWhenActive
+        >
+          {{ t('components.Sidebar.link.channels') }}
       </Link>
 
       <Link to="/library/albums"
@@ -181,8 +189,6 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           {{ t('components.Sidebar.link.favorites') }}
       </Link>
     </nav>
-    <Spacer />
-    <h3>{{ t('components.Sidebar.link.channels') }}</h3>
     <Spacer grow />
     <Layout nav flex no-gap style="justify-content: center">
       <Link thinFont to="/about">

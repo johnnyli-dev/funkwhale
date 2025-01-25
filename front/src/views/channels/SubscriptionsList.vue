@@ -8,8 +8,9 @@ import axios from 'axios'
 
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -57,65 +58,63 @@ const showSubscribeModal = ref(false)
 </script>
 
 <template>
-  <main
+  <Layout stack main
     v-title="labels.title"
-    class="main"
   >
-    <section class="ui head vertical stripe segment container">
-      <h1 class="ui with-actions header">
-        {{ labels.title }}
-        <div class="actions">
-          <a @click.stop.prevent="showSubscribeModal = true">
-            <i class="plus icon" />
-            {{ t('views.channels.SubscriptionsList.link.addNew') }}
-          </a>
-        </div>
-      </h1>
-      <semantic-modal
-        v-model:show="showSubscribeModal"
-        class="tiny"
-        :fullscreen="false"
+    <h1 class="ui with-actions header">
+      {{ labels.title }}
+      <div class="actions">
+        <a @click.stop.prevent="showSubscribeModal = true">
+          <i class="bi bi-plus" />
+          {{ t('views.channels.SubscriptionsList.link.addNew') }}
+        </a>
+      </div>
+    </h1>
+    <Modal
+      v-model="showSubscribeModal"
+      :title="t('views.channels.SubscriptionsList.modal.subscription.header')"
+      class="tiny"
+    >
+      <div
+        ref="modalContent"
+        class="scrolling content"
       >
-        <h2 class="header">
-          {{ t('views.channels.SubscriptionsList.modal.subscription.header') }}
-        </h2>
-        <div
-          ref="modalContent"
-          class="scrolling content"
+        <remote-search-form
+          initial-type="both"
+          :show-submit="false"
+          :standalone="false"
+          :redirect="true"
+          @subscribed="showSubscribeModal = false; reloadWidget()"
+        />
+      </div>
+      <template #actions>
+        <Button
+          secondary
+          @click="showSubscribeModal = false"
         >
-          <remote-search-form
-            initial-type="both"
-            :show-submit="false"
-            :standalone="false"
-            :redirect="true"
-            @subscribed="showSubscribeModal = false; reloadWidget()"
-          />
-        </div>
-        <div class="actions">
-          <Button color="secondary">
-            {{ t('views.channels.SubscriptionsList.button.cancel') }}
-          </Button>
-          <Button
-            form="remote-search"
-            type="submit"
-            icon="bi-bookmark-check-fill"
-          >
-            {{ t('views.channels.SubscriptionsList.button.subscribe') }}
-          </Button>
-        </div>
-      </semantic-modal>
+          {{ t('views.channels.SubscriptionsList.button.cancel') }}
+        </Button>
+        <Button
+          form="remote-search"
+          type="submit"
+          icon="bi-bookmark-check-fill"
+          primary
+        >
+          {{ t('views.channels.SubscriptionsList.button.subscribe') }}
+        </Button>
+      </template>
+    </Modal>
 
-      <inline-search-bar
-        v-model="query"
-        :placeholder="labels.searchPlaceholder"
-        @search="reloadWidget"
-      />
-      <channels-widget
-        :key="widgetKey"
-        :limit="50"
-        :show-modification-date="true"
-        :filters="{q: query, subscribed: 'true', ordering: '-modification_date'}"
-      />
-    </section>
-  </main>
+    <inline-search-bar
+      v-model="query"
+      :placeholder="labels.searchPlaceholder"
+      @search="reloadWidget"
+    />
+    <channels-widget
+      :key="widgetKey"
+      :limit="50"
+      :show-modification-date="true"
+      :filters="{q: query, subscribed: 'true', ordering: '-modification_date'}"
+    />
+  </Layout>
 </template>
