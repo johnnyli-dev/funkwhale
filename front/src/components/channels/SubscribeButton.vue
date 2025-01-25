@@ -9,6 +9,7 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 import LoginModal from '~/components/common/LoginModal.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface Events {
   (e: 'unsubscribed'): void
@@ -46,20 +47,21 @@ const loginModal = ref()
 </script>
 
 <template>
-  <button
+  <Button
     v-if="store.state.auth.authenticated"
-    :class="['ui', 'pink', {'inverted': isSubscribed}, {'favorited': isSubscribed}, 'icon', 'labeled', 'button']"
+    :class="['pink', {'inverted': isSubscribed}, {'favorited': isSubscribed}]"
+    outline
+    icon="bi-heart-fill"
     @click.stop="toggle"
   >
-    <i class="heart icon" />
     {{ title }}
-  </button>
-  <button
+  </Button>
+  <Button
     v-else
-    :class="['ui', 'pink', 'icon', 'labeled', 'button']"
+    outline
+    icon="bi-heart"
     @click="loginModal.show = true"
   >
-    <i class="heart icon" />
     {{ title }}
     <login-modal
       ref="loginModal"
@@ -69,5 +71,5 @@ const loginModal = ref()
       :cover="channel.artist?.cover!"
       @created="loginModal.show = false"
     />
-  </button>
+  </Button>
 </template>

@@ -3,7 +3,8 @@ import { truncate } from '~/utils/filters'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import TagsList from '~/components/tags/List.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Pill from '~/components/ui/Pill.vue'
 
 interface Props {
   tags: string[]
@@ -35,23 +36,23 @@ const tags = computed(() => {
 </script>
 
 <template>
-  <div class="component-tags-list">
+  <Layout flex style="gap: 8px" class="component-tags-list">
     <router-link
       v-for="tag in tags"
       :key="tag"
       :to="{name: props.detailRoute, params: { id: tag } }"
-      :class="['ui', 'circular', 'hashtag', 'label', props.labelClasses]"
+      :class="props.labelClasses"
     >
-      <span class="hashtag symbol" />
-      {{ truncate(tag, props.truncateSize) }}
+      <Pill solid raised secondary>
+        <span class="hashtag symbol" />
+        {{ truncate(tag, props.truncateSize) }}
+      </Pill>
     </router-link>
-    <div
+    <Pill
       v-if="props.showMore && tags.length < props.tags.length"
-      role="button"
-      class="ui circular inverted accent label"
       @click.prevent="honorLimit = false"
     >
       {{ t('components.tags.List.button.more', props.tags.length - tags.length) }}
-    </div>
-  </div>
+    </Pill>
+  </Layout>
 </template>
