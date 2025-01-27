@@ -166,7 +166,6 @@ const deletePlaylist = async () => {
         <Layout flex class="header-buttons">
           <PlayButton
             split
-            class="vibrant"
             :is-playable="playlist.is_playable"
             :tracks="tracks"
           >

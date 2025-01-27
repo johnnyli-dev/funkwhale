@@ -176,6 +176,7 @@ watch(showDeleteModal, (newValue) => {
 
         <Layout flex>
           <PlayButton
+            :is-playable="track.is_playable"
             class="vibrant"
             split
             :track="track"
