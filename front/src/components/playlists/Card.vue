@@ -59,6 +59,14 @@ const goToPlaylist = () => {
     :title="playlist.name"
     :to="{ name: 'library.playlists.detail', params: { id: playlist.id } }"
   >
+    <template #topright>
+      <PlayButton
+        iconOnly
+        :is-playable="playlist.is_playable"
+        :playlist="playlist"
+      />
+    </template>
+
     <template #image>
       <div class="playlist-grid">
         <img
@@ -71,18 +79,11 @@ const goToPlaylist = () => {
       </div>
     </template>
 
-    <template #topright>
-      <PlayButton
-        iconOnly
-        :is-playable="playlist.is_playable"
-        :playlist="playlist"
-      />
-    </template>
-
     <template #default>
       <div class="playlist-meta">
         <ActorLink
           :actor="playlist.actor"
+          discrete
         />
       </div>
     </template>
@@ -91,6 +92,7 @@ const goToPlaylist = () => {
       <div class="playlist-action">
         <span>{{ t('components.playlists.Card.meta.tracks', playlist.tracks_count) }}</span>
         <PlayButton
+          v-if="playlist.is_playable"
           dropdown-only
           :is-playable="playlist.is_playable"
           :playlist="playlist"
@@ -114,10 +116,15 @@ const goToPlaylist = () => {
   }
 }
 
+.play-button {
+  position: absolute;
+  top: 214px;
+  right: 16px;
+}
 
 .playlist-meta {
   display: flex;
-  align-items: center;
+  align-self: center;
 }
 
 .playlist-action {

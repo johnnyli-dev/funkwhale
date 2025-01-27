@@ -50,7 +50,15 @@ const imageUrl = computed(() => props.album.cover?.urls.original
     :tags="album.tags"
     :to="{name: 'library.albums.detail', params: {id: album.id}}"
   >
-    <template
+    <template #topright>
+      <PlayButton
+        icon-only
+        :is-playable="album.is_playable"
+        :album="album"
+      />
+    </template>
+
+    <template #default
       v-for="ac in album.artist_credit"
       :key="ac.artist.id"
     >
@@ -61,14 +69,6 @@ const imageUrl = computed(() => props.album.cover?.urls.original
       </router-link>
       <span>{{ ac.joinphrase }}</span>
     </template>
-
-    <TagsList
-      label-classes="tiny"
-      :truncate-size="20"
-      :limit="2"
-      :show-more="false"
-      :tags="album.tags"
-    />
 
     <template #action>
       <Spacer :size="8" />
@@ -90,30 +90,10 @@ const imageUrl = computed(() => props.album.cover?.urls.original
   </Card>
 </template>
 
-<style scoped>
-.funkwhale {
-  &.card.album-card {
-    --fw-border-radius: 12px;
-    --Card-width: 208px;
-    --Card-image-width: var(--Card-width);
-    --Card-padding: 16px;
-
-    > .card-image {
-      border-radius: 0 !important;
-      width: var(--Card-image-width);
-      margin: calc(-1 * var(--Card-padding)) calc(-1 * var(--Card-padding)) 0;
-    }
-
-    > .card-title {
-      font-size: 1rem;
-      text-align: left !important;
-      padding-top: 16px !important;
-    }
-
-    > .card-content {
-      padding-top: 0 !important;
-      text-align: left !important;
-    }
-  }
+<style lang="scss" scoped>
+.play-button {
+  position: absolute;
+  top: 214px;
+  right: 16px;
 }
 </style>

@@ -42,14 +42,6 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     :title="radio.name"
     :to="{name: 'library.radios.detail', params: {id: radio.id}}"
   >
-    <div
-      class="description"
-      :class="{expanded: isDescriptionExpanded}"
-      @click="isDescriptionExpanded = !isDescriptionExpanded"
-    >
-      {{ radio.description }}
-    </div>
-    <Spacer />
     <template #topright>
       <radio-button
         :type="type"
@@ -58,13 +50,24 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
         playOnly
       />
     </template>
-    <div class="extra content">
+
+    <template #default>
       <user-link
         v-if="radio.user"
         :user="radio.user"
+        discrete
         class="left floated"
       />
-    </div>
+      <div
+        class="description"
+        :class="{expanded: isDescriptionExpanded}"
+        @click="isDescriptionExpanded = !isDescriptionExpanded"
+      >
+        {{ radio.description }}
+      </div>
+      <Spacer />
+    </template>
+
     <template #action>
       <Button
         v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
@@ -81,25 +84,30 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     large
     :title="radio.name"
   >
-    <div
-      class="description"
-      :class="{expanded: isDescriptionExpanded}"
-      @click="isDescriptionExpanded = !isDescriptionExpanded"
-    >
-      {{ radio.description }}
-    </div>
-    <Spacer />
-    <div class="extra content">
-      <user-link
-        v-if="radio.user"
-        :user="radio.user"
-      />
+    <template #topright>
       <radio-button
         :type="type"
         :custom-radio-id="customRadioId"
         :object-id="objectId"
       />
-    </div>
+    </template>
+
+    <template #default>
+      <user-link
+        v-if="radio.user"
+        discrete
+        :user="radio.user"
+      />
+      <div
+        class="description"
+        :class="{expanded: isDescriptionExpanded}"
+        @click="isDescriptionExpanded = !isDescriptionExpanded"
+      >
+        {{ radio.description }}
+      </div>
+      <Spacer />
+    </template>
+
     <template #action>
       <Button
         v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
@@ -112,3 +120,11 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     </template>
   </Card>
 </template>
+
+
+<style lang="scss" scoped>
+a.username {
+  display: flex;
+  align-self: center;
+}
+</style>

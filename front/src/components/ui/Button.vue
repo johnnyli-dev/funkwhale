@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, useSlots, onMounted } from 'vue'
 
-import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, color } from '~/composables/color';
+import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from '~/composables/color';
 import { type WidthProps, width } from '~/composables/width'
 import { type AlignmentProps, align } from '~/composables/alignment'
 
@@ -30,7 +30,7 @@ const props = defineProps<{
 
   autofocus? : boolean
   ariaPressed? : true
-} & (ColorProps | DefaultProps)
+} & (ColorProps | DefaultProps | PastelProps )
   & VariantProps
   & RaisedProps
   & WidthProps

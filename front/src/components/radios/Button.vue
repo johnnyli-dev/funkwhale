@@ -85,6 +85,7 @@ const toggleRadio = () => {
     :secondary="playOnly"
     :round="playOnly"
     icon="bi-play-fill"
+    :square="store.state.auth.authenticated && type === 'custom'"
     @click="toggleRadio"
   >
     <div v-if="!playOnly">{{ buttonLabel }}</div>

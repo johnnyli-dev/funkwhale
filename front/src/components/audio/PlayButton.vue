@@ -96,15 +96,6 @@ const labels = computed(() => ({
           : t('components.audio.PlayButton.button.playTracks')
 }))
 
-const title = computed(() => {
-
-  if (props.track) {
-    return t('components.audio.PlayButton.title.unavailable')
-  }
-
-  return ''
-})
-
 const isOpen = ref(false)
 </script>
 
@@ -124,11 +115,10 @@ const isOpen = ref(false)
         disabled: !playable,
         primary: playable,
         split: true,
-        splitIcon: 'bi-caret-down-fill',
-        splitTitle: title
+        splitIcon: 'bi-caret-down-fill'
       }"
       :aria-label="labels.replacePlay"
-      :class="[...buttonClasses]"
+      :class="[...buttonClasses, 'play-button']"
       :isloading="isLoading"
       :dropdownOnly="dropdownOnly"
       @click.stop.prevent="replacePlay()"
@@ -238,12 +228,12 @@ const isOpen = ref(false)
       primary: playable,
     }"
     :aria-label="labels.replacePlay"
-    :class="[...buttonClasses]"
+    :class="[...buttonClasses, 'play-button']"
     :isloading="isLoading"
-    :tiny="iconOnly && discrete"
+    :square="iconOnly"
     :icon="!playing ? playIconClass : 'bi-pause-fill'"
     :round="iconOnly"
-    :secondary="iconOnly && !discrete"
+    :primary="iconOnly && !discrete"
     :ghost="discrete"
     @click.stop.prevent="replacePlay()"
   >

@@ -48,9 +48,18 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
     :title="object.artist?.name"
     :image="imageUrl"
     :tags="object.artist?.tags ?? []"
+    class="artist-card"
     :to="{name: 'channels.detail', params: {id: urlId}}"
   >
-    <div class="content">
+    <template #topright>
+      <PlayButton
+        icon-only
+        :is-playable="object.artist?.is_playable"
+        :artist="object.artist"
+      />
+    </template>
+
+    <template #default>
       <span
         v-if="object.artist?.content_category === 'podcast'"
       >
@@ -61,7 +70,8 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
       <i class="bi bi-music-note-list" />
         {{ t('components.audio.ChannelCard.meta.tracks', object.artist?.tracks_count ?? 0) }}
       </span>
-    </div>
+    </template>
+
     <template #action>
       <time
         :datetime="object.artist?.modification_date"
@@ -80,3 +90,11 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
     </template>
   </Card>
 </template>
+
+<style lang="scss" scoped>
+.play-button {
+  position: absolute;
+  top: 214px;
+  right: 16px;
+}
+</style>

@@ -5,7 +5,6 @@ import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
-import TagsList from '~/components/tags/List.vue'
 import Card from '~/components/ui/Card.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
@@ -47,10 +46,17 @@ const imageUrl = computed(() => cover.value?.urls.original
   <Card
     :title="artist.name"
     :image="imageUrl"
-    class="card artist-card"
+    class="artist-card"
     :tags="artist.tags"
     :to="{name: 'library.artists.detail', params: {id: artist.id}}"
   >
+    <template #topright>
+      <PlayButton
+        icon-only
+        :is-playable="artist.is_playable"
+        :artist="artist"
+      />
+    </template>
 
     <template #action>
       <Spacer :size="8" />
@@ -73,20 +79,10 @@ const imageUrl = computed(() => cover.value?.urls.original
   </Card>
 </template>
 
-<style lang="scss">
-
-.funkwhale {
-  .card.artist-card {
-
-    > .card-image {
-      border-radius: 50%;
-      width: 248px;
-      margin: 16px;
-    }
-
-    .play-button {
-      top: calc(var(--fw-card-width) - 44px - 8px) !important;
-    }
-  }
+<style lang="scss" scoped>
+.play-button {
+  position: absolute;
+  top: 214px;
+  right: 16px;
 }
 </style>
