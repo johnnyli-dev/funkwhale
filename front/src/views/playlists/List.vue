@@ -119,6 +119,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     <h1>{{ t('views.playlists.List.header.browse') }}</h1>
       <Button
         primary
+        icon="bi-music-note-list"
         @click="store.commit('playlists/showModal', true)"
       >
         {{ t('views.playlists.List.button.manage') }}
