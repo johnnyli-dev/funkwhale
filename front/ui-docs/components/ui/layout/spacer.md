@@ -159,7 +159,21 @@ Note the `+` before `size`. Some browsers will output a string for the `Input` v
 </div>
 </Layout>
 
+## Restrict the dimension of a spacer with the `v` and `h` props
+
+By default, a spacer is square. You can make it horizontal with `h` and vertical with `v`. See the example in the following section.
+
 ## Use the Spacer to vary an element's dimensions
+
+```vue-html
+<Input v-model="size" type="range" />
+<Card min-content title="h">
+  <Spacer h :size="size * 4" style="border:5px dashed;" />
+</Card>
+<Card min-content title="v">
+  <Spacer v :size="size * 4" style="border:5px dashed;" />
+</Card>
+```
 
 <Layout flex style="align-items:flex-start">
 <Input v-model="size" type="range" />
