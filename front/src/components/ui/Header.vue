@@ -31,7 +31,7 @@ const { style, ...fallthroughProps } = useAttrs()
     </div>
     <Layout stack no-gap style="flex-grow: 1;">
       <Layout flex no-gap
-        style="align-self: baseline;"
+        style="align-self: stretch;"
       >
         <!-- Set distance between baseline and previous row -->
         <Spacer v
@@ -42,8 +42,7 @@ const { style, ...fallthroughProps } = useAttrs()
         <Spacer grow />
         <!-- Action! You can either specify `to` or `onClick`. -->
         <component v-if="action" :is="'onClick' in action ? actionComponents.Button : actionComponents.Link"
-          ghost force-underline thin-font min-content align-self="baseline"
-          :style="`margin-right: ${('primary' in props || 'secondary' in props || 'destructive' in props) ? '0px' : '-16px'}`"
+          force-underline thin-font min-content align-self="baseline"
           v-bind="{...fallthroughProps, ...action}"
         >
           {{ action?.text }}

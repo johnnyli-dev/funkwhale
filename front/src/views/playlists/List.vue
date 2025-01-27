@@ -20,6 +20,7 @@ import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/Spacer.vue'
+import Header from '~/components/ui/Header.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -111,20 +112,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 
 <template>
   <Layout stack main>
-    <Layout
-      flex
-      style="justify-content: space-between;"
-      v-if="store.state.auth.authenticated"
-    >
-    <h1>{{ t('views.playlists.List.header.browse') }}</h1>
-      <Button
-        primary
-        icon="bi-music-note-list"
-        @click="store.commit('playlists/showModal', true)"
-      >
-        {{ t('views.playlists.List.button.manage') }}
-      </Button>
-    </Layout>
+    <Header
+      :h1="t('views.playlists.List.header.browse')"
+      :action="{ onClick: () => store.commit('playlists/showModal', true), text: t('views.playlists.List.button.manage') }"
+      icon="bi-music-note-list"
+      primary
+    />
     <template >
 
     </template>
