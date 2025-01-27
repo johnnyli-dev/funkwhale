@@ -52,14 +52,6 @@ const imageUrl = computed(() => cover.value?.urls.original
     :to="{name: 'library.artists.detail', params: {id: artist.id}}"
   >
 
-    <TagsList
-      label-classes="tiny"
-      :truncate-size="20"
-      :limit="2"
-      :show-more="false"
-      :tags="artist.tags"
-    />
-
     <template #action>
       <Spacer :size="8" />
       <i class="bi bi-music-note-list" />
