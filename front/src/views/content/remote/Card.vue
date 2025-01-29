@@ -278,17 +278,13 @@ const isOpen = ref(false)
       </div>
     </div>
     <template #footer>
-      <Layout flex>
-        <span>
-          <i class="bi bi-clock" />
-          <human-date :date="library.creation_date" />
-        </span>
-        <i class="bi bi-dot" />
-        <span>
-          <i class="bi bi-music-note-list" />
-          {{ t('views.content.remote.Card.meta.tracks', library.uploads_count) }}
-        </span>
-      </Layout>
+      <span>
+        <human-date :date="library.creation_date" />
+      </span>
+      <i class="bi bi-dot" />
+      <span>
+        {{ t('views.content.remote.Card.meta.tracks', library.uploads_count) }}
+      </span>
       </template>
 
       <template #actions>
