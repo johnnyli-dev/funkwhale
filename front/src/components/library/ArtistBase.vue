@@ -180,7 +180,7 @@ watch(() => props.id, fetchData, { immediate: true })
                   v-if="domain != store.getters['instance/domain']"
                   :to="object.fid"
                   target="_blank"
-                  icon="bi bi-box-arrow-up-right"
+                  icon="bi-box-arrow-up-right"
                 >
                   {{ t('components.library.ArtistBase.link.domain', {domain: domain}) }}
                 </PopoverItem>
