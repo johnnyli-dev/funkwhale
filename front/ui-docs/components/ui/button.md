@@ -402,13 +402,14 @@ You can use [Bootstrap Icons](https://icons.getbootstrap.com/) in your button co
 
 - Icon buttons shrink down to the icon size if you don't pass any content. If you want to keep the button at full width with just an icon, add `button-width` as a prop.
 - When combining icons with other content, prefix the icon prop with `right ` to place it after the content.
+- To make icons large, add ` large` to the icon prop.
 
 :::
 
 ```vue-html
 <Button icon="bi-three-dots-vertical" />
 <Button round icon="bi-x large" />
-<Button primary icon="bi-save" buttonWidth/>
+<Button primary icon="bi-save" button-width/>
 <Button destructive icon="bi-trash">
   Delete
 </Button>
@@ -420,7 +421,7 @@ You can use [Bootstrap Icons](https://icons.getbootstrap.com/) in your button co
 <Layout flex>
 <Button icon="bi-three-dots-vertical" />
 <Button round secondary icon="bi-x large" />
-<Button primary icon="bi-save" buttonWidth/>
+<Button primary icon="bi-save" button-width/>
 <Button destructive icon="bi-trash">
   Delete
 </Button>

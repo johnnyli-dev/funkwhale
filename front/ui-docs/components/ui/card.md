@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import Button from '~/components/ui/Button.vue'
+  import Link from '~/components/ui/Link.vue'
   import Card from '~/components/ui/Card.vue'
   import Layout from '~/components/ui/Layout.vue'
   import OptionsButton from '~/components/ui/button/Options.vue'
@@ -78,6 +79,9 @@ Add a `:to` prop, either containing an external link (`"https://..."`) or a Vue 
   :to="{name: 'library.albums.detail', params: {id: 1}}"
 />
 </Layout>
+
+If you add interactive elements, only the surrounding surfaces will be linked.
+For details, see the section on [interactive elements on top of a linked card](#interactive-elements-on-top-of-a-linked-card)
 
 ## Card as a Category header
 
@@ -337,14 +341,64 @@ title="For music lovers"
 Access your personal music collection from anywhere. Funkwhale gives you access to publication and sharing tools that you can use to promote your content across the web.
 </Card></div>
 
-### Add color (optional)
+## Interactive elements on top of a linked card
+
+Avoid adding buttons and links on top of a [linked card](#card-as-a-link). This is an uncommon pattern and will confuse users.
+
+```vue-html
+<Card full title="Linked card with interactive elements"
+  to="./card.md"
+  :tags="['rock', 'folk', 'punk']"
+  icon="bi-exclamation large"
+>
+  <Button primary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
+  <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
+</Card>
+```
+
+<Card full title="Linked card with interactive elements"
+  to="./card.md"
+  :tags="['rock', 'folk', 'punk']"
+  icon="bi-exclamation large"
+>
+  <Button primary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
+  <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
+</Card>
+
+Instead, use the [action area](#add-an-action) to offer the primary link:
+
+```vue-html
+<Card full title="Card with interactive elements"
+  :tags="['rock', 'folk', 'punk']"
+  icon="bi-check-lg large"
+>
+  <Button secondary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
+  <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
+  <template #action>
+    <Link solid full primary to="./card.md" align-text="center">Details</Link>
+  </template>
+</Card>
+```
+
+<Card full title="Card with interactive elements"
+  :tags="['rock', 'folk', 'punk']"
+  icon="bi-check-lg large"
+>
+  <Button secondary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
+  <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
+  <template #action>
+    <Link solid full primary to="./card.md" align-text="center">Details</Link>
+  </template>
+</Card>
+
+## Add color
 
 - Choose a color: `default`, `primary`, `secondary`, `destructive`, or a Pastel (red, yellow, purple, green or blue)
 - Choose a variant: `raised`, `solid`, `outline`,...
 
 Read more: [Using Color](/using-color)
 
-### Set size (optional)
+## Set size
 
 `large` (304px), `medium` (208px), `auto`, `small`, ...
 

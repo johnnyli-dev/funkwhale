@@ -535,7 +535,7 @@
     background-color:var(--background-color);
     border: 1px solid var(--background-color);
 
-    &.interactive {
+    &.interactive:not(:has(.interactive:hover)) {
       &:hover {
         color:var(--hover-color);
         background-color:var(--hover-background-color);

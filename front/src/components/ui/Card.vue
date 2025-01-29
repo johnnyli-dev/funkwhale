@@ -138,10 +138,10 @@ const attributes = computed(() =>
     position: absolute;
     inset: 0;
 
-    &~:is(.title, .content) {
+    &~:is(.title, .content:not(:has(:is(button, input, a, select)))) {
       pointer-events:none;
     }
-    &:hover~:is(.content) {
+    &:hover~:is(.content:not(:has(:is(button, input, a, select)))) {
       text-decoration: underline
     }
   }
@@ -174,6 +174,11 @@ const attributes = computed(() =>
     font-size: 1rem;
 
     pointer-events: none;
+
+    &:global(.large) {
+      font-size: 32px;
+      margin: -8px;
+    }
   }
   &:has(>.image)>.icon {
     top: var(--fw-card-padding);

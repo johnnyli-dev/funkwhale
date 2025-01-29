@@ -23,7 +23,7 @@ const props = defineProps<{
   & AlignmentProps>()
 
 const isExternalLink = computed(() =>
-  typeof props.to === 'string' && props.to.startsWith('http')
+  typeof props.to === 'string' && (props.to.startsWith('http') || props.to.startsWith('./'))
 )
 
 const [fontWeight, activeFontWeight] = props.thickWhenActive ? [600, 900] : [400, 400]
