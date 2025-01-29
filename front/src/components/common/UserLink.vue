@@ -34,33 +34,22 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${userColor.valu
     :solid="!discrete"
     :round="!discrete"
   >
-    <span class="center">
-      <template v-if="avatar">
-        <img
-          v-if="user.avatar && user.avatar.urls.medium_square_crop"
-          v-lazy="store.getters['instance/absoluteUrl'](user.avatar.urls.medium_square_crop)"
-          class="ui avatar tiny circular image"
-          alt=""
-        >
-        <span
-          v-else
-          :style="defaultAvatarStyle"
-          class="ui tiny avatar circular label"
-        >
-          {{ user.username[0] }}
-        </span>
-        &nbsp;
-      </template>
-      {{ t('components.common.UserLink.link.username', {username: user.username}) }}
-    </span>
+    <template v-if="avatar">
+      <img
+        v-if="user.avatar && user.avatar.urls.medium_square_crop"
+        v-lazy="store.getters['instance/absoluteUrl'](user.avatar.urls.medium_square_crop)"
+        class="ui avatar tiny circular image"
+        alt=""
+      >
+      <span
+        v-else
+        :style="defaultAvatarStyle"
+        class="ui tiny avatar circular label"
+      >
+        {{ user.username[0] }}
+      </span>
+      &nbsp;
+    </template>
+    {{ t('components.common.UserLink.link.username', {username: user.username}) }}
   </Link>
 </template>
-
-<style lang="scss" scoped>
-a.username {
-  span.center {
-    display: flex;
-    align-items: center;
-  }
-}
-</style>

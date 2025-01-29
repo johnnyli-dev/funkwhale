@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
@@ -8,9 +8,12 @@ import PlayButton from '~/components/audio/PlayButton.vue'
 import Card from '~/components/ui/Card.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
-import type { Artist } from '~/types'
+import type { Artist, Cover, Track } from '~/types'
 
 const play = defineEmit<[artist: Artist]>()
+
+const albums = ref([] as Album[])
+const tracks = ref([] as Track[])
 
 interface Props {
   artist: Artist;
@@ -30,25 +33,45 @@ if (import.meta.env.PROD) {
     router.push({ name: 'library.artists.detail', params: { id: artist.id } })
 }
 
-const cover = computed(() => !props.artist.cover?.urls.large_square_crop
-  ? props.artist.albums.find(album => !!album.cover?.urls.large_square_crop)?.cover
-  : props.artist.cover
-)
-
 const store = useStore()
-const imageUrl = computed(() => cover.value?.urls.original
-  ? store.getters['instance/absoluteUrl'](cover.value.urls.large_square_crop)
-  : `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
-)
+
+
+const cover =  computed(() => {
+  const artistCover: Cover | undefined = artist.cover
+
+  const albumCover: Cover | undefined = artist.albums
+    .find(album => album.cover?.urls.medium_square_crop)?.cover
+
+  const trackCover: Cover | undefined =
+    tracks.value?.find(
+      track => track.cover
+    )
+    ?.cover
+
+  const fallback : Cover = {
+      uuid: '',
+      urls: {
+          original: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
+          medium_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
+          large_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
+      }
+  }
+
+  return artistCover
+  || albumCover
+  || trackCover
+  || fallback
+})
+
 </script>
 
 <template>
   <Card
     :title="artist.name"
-    :image="imageUrl"
     class="artist-card"
     :tags="artist.tags"
     :to="{name: 'library.artists.detail', params: {id: artist.id}}"
+    small
   >
     <template #topright>
       <PlayButton
@@ -58,9 +81,15 @@ const imageUrl = computed(() => cover.value?.urls.original
       />
     </template>
 
-    <template #action>
-      <Spacer :size="8" />
-      <i class="bi bi-music-note-list" />
+    <template #image>
+      <img
+        v-lazy="cover.urls.medium_square_crop"
+        :alt="artist.name"
+        class="channel-image"
+      />
+    </template>
+
+    <template #footer>
       <span v-if="artist.content_category === 'music'">
         {{ t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
       </span>
@@ -73,6 +102,7 @@ const imageUrl = computed(() => cover.value?.urls.original
         :dropdown-only="true"
         :is-playable="artist.is_playable"
         :artist="artist"
+        discrete
       />
     </template>
 
@@ -80,9 +110,15 @@ const imageUrl = computed(() => cover.value?.urls.original
 </template>
 
 <style lang="scss" scoped>
+.channel-image {
+  border-radius: 50%;
+  width: 168px;
+  height: 168px;
+  margin: 16px;
+}
+
 .play-button {
-  position: absolute;
-  top: 214px;
+  top: 16px;
   right: 16px;
 }
 </style>

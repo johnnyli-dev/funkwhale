@@ -58,6 +58,7 @@ const goToPlaylist = () => {
   <Card
     :title="playlist.name"
     :to="{ name: 'library.playlists.detail', params: { id: playlist.id } }"
+    small
   >
     <template #topright>
       <PlayButton
@@ -81,14 +82,16 @@ const goToPlaylist = () => {
 
     <template #default>
       <div class="playlist-meta">
+        <span>{{ t('vui.by-user') }}</span>
         <ActorLink
           :actor="playlist.actor"
+          :avatar="false"
           discrete
         />
       </div>
     </template>
 
-    <template #action>
+    <template #footer>
       <div class="playlist-action">
         <span>{{ t('components.playlists.Card.meta.tracks', playlist.tracks_count) }}</span>
         <PlayButton
@@ -117,14 +120,12 @@ const goToPlaylist = () => {
 }
 
 .play-button {
-  position: absolute;
-  top: 214px;
+  top: 16px;
   right: 16px;
 }
 
 .playlist-meta {
   display: flex;
-  align-self: center;
 }
 
 .playlist-action {

@@ -22,7 +22,7 @@ const store = useStore()
 const router = useRouter()
 
 const imageUrl = computed(() => props.object.artist?.cover
-  ? store.getters['instance/absoluteUrl'](props.object.artist.cover.urls.large_square_crop)
+  ? store.getters['instance/absoluteUrl'](props.object.artist.cover.urls.medium_square_crop)
   : null
 )
 
@@ -46,10 +46,10 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
 <template>
   <Card
     :title="object.artist?.name"
-    :image="imageUrl"
     :tags="object.artist?.tags ?? []"
     class="artist-card"
     :to="{name: 'channels.detail', params: {id: urlId}}"
+    small
   >
     <template #topright>
       <PlayButton
@@ -59,26 +59,35 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
       />
     </template>
 
-    <template #default>
-      <span
-        v-if="object.artist?.content_category === 'podcast'"
-      >
-        <i class="bi bi-music-note-list" />
-        {{ t('components.audio.ChannelCard.meta.episodes', object.artist.tracks_count) }}
-      </span>
-      <span v-else>
-      <i class="bi bi-music-note-list" />
-        {{ t('components.audio.ChannelCard.meta.tracks', object.artist?.tracks_count ?? 0) }}
-      </span>
+    <template #image>
+      <img
+        v-if="imageUrl"
+        v-lazy="imageUrl"
+        :alt="object.artist?.name"
+        class="channel-image"
+      />
     </template>
 
-    <template #action>
+    <template #default>
+      <Spacer :size="8"/>
+    </template>
+
+    <template #footer>
       <time
         :datetime="object.artist?.modification_date"
         :title="updatedTitle"
       >
         {{ updatedAgo }}
       </time>
+      <i class="bi bi-dot" />
+      <span
+        v-if="object.artist?.content_category === 'podcast'"
+      >
+        {{ t('components.audio.ChannelCard.meta.episodes', object.artist.tracks_count) }}
+      </span>
+      <span v-else>
+        {{ t('components.audio.ChannelCard.meta.tracks', object.artist?.tracks_count ?? 0) }}
+      </span>
       <Spacer h grow />
       <PlayButton
         :dropdown-only="true"
@@ -86,15 +95,22 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
         :artist="object.artist"
         :channel="object"
         :account="object.attributed_to"
+        discrete
       />
     </template>
   </Card>
 </template>
 
 <style lang="scss" scoped>
+.channel-image {
+  border-radius: 50%;
+  width: 168px;
+  height: 168px;
+  margin: 16px;
+}
+
 .play-button {
-  position: absolute;
-  top: 214px;
+  top: 16px;
   right: 16px;
 }
 </style>

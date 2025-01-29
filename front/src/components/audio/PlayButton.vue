@@ -101,13 +101,13 @@ const isOpen = ref(false)
 
 <template>
   <Popover
-    v-if="split || (!discrete && !iconOnly && dropdownOnly)"
+    v-if="split || (!iconOnly && dropdownOnly)"
     v-model:open="isOpen"
   >
     <OptionsButton
       v-if="dropdownOnly"
       @click="isOpen = !isOpen"
-      ghost
+      :isGhost="discrete"
     />
     <Button
       v-else

@@ -67,7 +67,7 @@ const url = computed(() => {
         v-if="avatar"
         :actor="actor"
       />
-      <slot>@{{ repr }}</slot>
+      <slot>{{ repr }}</slot>
     </span>
   </Link>
 </template>

@@ -38,7 +38,7 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
 <template>
   <Card
     v-if="radio.id"
-    large
+    small
     :title="radio.name"
     :to="{name: 'library.radios.detail', params: {id: radio.id}}"
   >
@@ -55,9 +55,10 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
       <user-link
         v-if="radio.user"
         :user="radio.user"
+        :avatar="false"
         discrete
-        class="left floated"
       />
+      <Spacer />
       <div
         class="description"
         :class="{expanded: isDescriptionExpanded}"
@@ -65,10 +66,9 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
       >
         {{ radio.description }}
       </div>
-      <Spacer />
     </template>
 
-    <template #action>
+    <template #footer>
       <Button
         v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
         primary
@@ -81,7 +81,7 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
   </Card>
   <Card
     v-else
-    large
+    small
     :title="radio.name"
   >
     <template #topright>
@@ -97,7 +97,9 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
         v-if="radio.user"
         discrete
         :user="radio.user"
+        :avatar="false"
       />
+      <Spacer />
       <div
         class="description"
         :class="{expanded: isDescriptionExpanded}"
@@ -108,7 +110,7 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
       <Spacer />
     </template>
 
-    <template #action>
+    <template #footer>
       <Button
         v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
         primary
@@ -123,8 +125,8 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
 
 
 <style lang="scss" scoped>
-a.username {
-  display: flex;
-  align-self: center;
+.play-button {
+  top: 16px;
+  right: 16px;
 }
 </style>

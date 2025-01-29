@@ -4,9 +4,11 @@ import { computed } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 import { momentFormat } from '~/utils/filters'
+import defaultCover from '~/assets/audio/default-cover.png'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Card from '~/components/ui/Card.vue'
+import Link from '~/components/ui/Link.vue'
 import TagsList from '~/components/tags/List.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
@@ -39,7 +41,7 @@ if (import.meta.env.PROD) {
 const store = useStore()
 const imageUrl = computed(() => props.album.cover?.urls.original
   ? store.getters['instance/absoluteUrl'](props.album.cover?.urls.large_square_crop)
-  : `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
+  : defaultCover
 )
 </script>
 
@@ -49,6 +51,7 @@ const imageUrl = computed(() => props.album.cover?.urls.original
     :image="imageUrl"
     :tags="album.tags"
     :to="{name: 'library.albums.detail', params: {id: album.id}}"
+    small
   >
     <template #topright>
       <PlayButton
@@ -62,27 +65,27 @@ const imageUrl = computed(() => props.album.cover?.urls.original
       v-for="ac in album.artist_credit"
       :key="ac.artist.id"
     >
-      <router-link
+      <Link
         :to="{ name: 'library.artists.detail', params: { id: ac.artist.id }}"
       >
         {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
-      </router-link>
+      </Link>
       <span>{{ ac.joinphrase }}</span>
     </template>
 
-    <template #action>
-      <Spacer :size="8" />
+    <template #footer>
       <span v-if="album.release_date">
         {{ momentFormat(new Date(album.release_date), 'Y') }}
       </span>
+      <i class="bi bi-dot"/>
       <span>
-        <i class="bi bi-music-note-list" />
         {{ t('components.audio.album.Card.meta.tracks', album.tracks_count) }}
       </span>
       <Spacer h grow />
       <PlayButton
         id="playmenu"
         :dropdown-only="true"
+        discrete
         :is-playable="album.is_playable"
         :album="album"
       />
@@ -92,8 +95,7 @@ const imageUrl = computed(() => props.album.cover?.urls.original
 
 <style lang="scss" scoped>
 .play-button {
-  position: absolute;
-  top: 214px;
+  top: 16px;
   right: 16px;
 }
 </style>

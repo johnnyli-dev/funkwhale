@@ -3,18 +3,21 @@ import Button from '../Button.vue'
 
 interface Props {
   isSquare?: boolean
+  isGhost?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  isSquare: false
+  isSquare: false,
+  isGhost: false
 })
 </script>
 
 <template>
   <Button
     icon="bi-three-dots-vertical"
-    class="options-button"
-    secondary
+    :class="['options-button', {'is-ghost': isGhost}]"
+    :secondary="!isGhost"
+    :ghost="isGhost"
     :round="!isSquare"
   />
 </template>

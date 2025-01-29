@@ -146,10 +146,6 @@ const attributes = computed(() =>
     }
   }
 
-  &:has(>.image) {
-    text-align: center;
-  }
-
   >.image {
     overflow: hidden;
     border-radius: var(--fw-border-radius) var(--fw-border-radius) 0 0;
@@ -225,7 +221,6 @@ const attributes = computed(() =>
   >.tags {
     padding: 0 var(--fw-card-padding);
     margin-top: 8px;
-    align-self: center;
   }
 
   >.content {
@@ -233,14 +228,16 @@ const attributes = computed(() =>
     /* Consider making all line height, vertical paddings, margins and borders,
     a multiple of a global vertical rhythm so that side-by-side lines coincide */
     line-height: 24px;
-    margin-top: 16px;
+    margin-top: 8px;
   }
 
   >.footer {
     padding: calc(var(--fw-card-padding) - 4px);
     display: flex;
-    align-items: center;
+    gap: 4px;
+    align-items: end;
     font-size: 0.8125rem;
+    margin-top: 16px;
 
     >.options-button {
       margin-left: auto;

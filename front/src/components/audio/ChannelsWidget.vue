@@ -8,7 +8,10 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
 import ChannelCard from '~/components/audio/ChannelCard.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Loader from '~/components/ui/Loader.vue'
 import Button from '~/components/ui/Button.vue'
+import Spacer from '../ui/Spacer.vue'
 
 interface Events {
   (e: 'fetched', channels: BackendResponse<Channel>): void
@@ -60,22 +63,16 @@ fetchData()
 <template>
   <div>
     <slot />
-    <div class="ui hidden divider" />
-    <div class="ui app-cards cards">
-      <div
-        v-if="isLoading"
-        class="ui inverted active dimmer"
-      >
-        <div class="ui loader" />
-      </div>
+    <Layout grid>
+      <Loader v-if="isLoading" />
       <channel-card
         v-for="object in channels"
         :key="object.uuid"
         :object="object"
       />
-    </div>
+    </Layout>
     <template v-if="nextPage">
-      <div class="ui hidden divider" />
+      <Spacer />
       <Button
         v-if="nextPage"
         @click="fetchData(nextPage)"

@@ -81,9 +81,9 @@ const toggleRadio = () => {
 <template>
   <Button
     :is-active="running"
-    :primary="!playOnly"
-    :secondary="playOnly"
+    primary
     :round="playOnly"
+    class="play-button"
     icon="bi-play-fill"
     :square="store.state.auth.authenticated && type === 'custom'"
     @click="toggleRadio"
