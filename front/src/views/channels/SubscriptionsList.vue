@@ -8,9 +8,10 @@ import axios from 'axios'
 
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
-import Modal from '~/components/ui/Modal.vue'
-import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Header from '~/components/ui/Header.vue'
+import Button from '~/components/ui/Button.vue'
+import Modal from '~/components/ui/Modal.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -61,15 +62,15 @@ const showSubscribeModal = ref(false)
   <Layout stack main
     v-title="labels.title"
   >
-    <h1 class="ui with-actions header">
-      {{ labels.title }}
-      <div class="actions">
-        <a @click.stop.prevent="showSubscribeModal = true">
-          <i class="bi bi-plus" />
-          {{ t('views.channels.SubscriptionsList.link.addNew') }}
-        </a>
-      </div>
-    </h1>
+    <Header
+      :h1="labels.title"
+      :action="{
+        text: t('views.channels.SubscriptionsList.link.addNew'),
+        onClick: ()=> showSubscribeModal = true
+      }"
+      icon="bi-plus"
+      primary
+    />
     <Modal
       v-model="showSubscribeModal"
       :title="t('views.channels.SubscriptionsList.modal.subscription.header')"

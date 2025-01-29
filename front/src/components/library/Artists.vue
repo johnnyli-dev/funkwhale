@@ -17,6 +17,7 @@ import ArtistCard from '~/components/artist/Card.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import Card from '~/components/ui/Card.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Header from '~/components/ui/Header.vue'
 import Input from '~/components/ui/Input.vue'
 import Toggle from '~/components/ui/Toggle.vue'
 import Alert from '~/components/ui/Alert.vue'
@@ -129,9 +130,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 
 <template>
   <Layout stack main v-title="labels.title">
-    <h1>
-      {{ t('components.library.Artists.header.browse') }}
-    </h1>
+    <Header :h1="t('components.library.Artists.header.browse')" />
     <Layout form flex
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
@@ -201,6 +200,11 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       />
     </Layout>
     <Loader v-if="isLoading"/>
+    <Pagination
+      v-if="result && result.count > paginateBy"
+      v-model:page="page"
+      :pages="Math.ceil(result.count / paginateBy)"
+    />
     <Layout grid
       v-if="result && result.results.length > 0"
       style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
@@ -234,10 +238,10 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       </Card>
     </Layout>
     <Spacer grow />
-      <Pagination
-        v-if="result && result.count > paginateBy"
-        v-model:page="page"
-        :pages="Math.ceil(result.count / paginateBy)"
-      />
+    <Pagination
+      v-if="result && result.count > paginateBy"
+      v-model:page="page"
+      :pages="Math.ceil(result.count / paginateBy)"
+    />
   </Layout>
 </template>

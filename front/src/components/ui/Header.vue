@@ -48,6 +48,9 @@ const { style, ...fallthroughProps } = useAttrs()
         >
           {{ action?.text }}
         </component>
+        <div v-if="$slots.action" style="align-self: center;">
+          <slot name="action" />
+        </div>
       </Layout>
       <slot />
     </Layout>

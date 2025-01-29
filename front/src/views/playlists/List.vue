@@ -181,6 +181,11 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
     >
       <Loader v-if="isLoading"/>
+      <Pagination
+        v-if="result && result.count > paginateBy"
+        v-model:page="page"
+        :pages="Math.ceil(result.count/paginateBy)"
+      />
       <playlist-card-list
         v-if="result && result.results.length > 0"
         :playlists="result.results"

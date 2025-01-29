@@ -200,7 +200,6 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           </option>
         </select>
       </Layout>
-      <div class="ui hidden divider" />
       <Alert
         blue
         style="align-items: center;"
@@ -224,17 +223,22 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         v-if="result && result.results.length > 0"
         class="ui cards"
       >
+        <Pagination
+          v-if="result && result.count > paginateBy"
+          v-model:page="page"
+          :pages="Math.ceil(result.count / paginateBy)"
+        />
         <radio-card
           v-for="radio in result.results"
           :key="radio.id"
           type="custom"
           :custom-radio="radio"
         />
+        <Pagination
+          v-if="result && result.count > paginateBy"
+          v-model:page="page"
+          :pages="Math.ceil(result.count / paginateBy)"
+        />
       </div>
-      <Pagination
-        v-if="result && result.count > paginateBy"
-        v-model:page="page"
-        :pages="Math.ceil(result.count / paginateBy)"
-      />
   </Layout>
 </template>

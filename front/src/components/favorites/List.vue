@@ -14,7 +14,7 @@ import axios from 'axios'
 import TrackTable from '~/components/audio/track/Table.vue'
 import RadioButton from '~/components/radios/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
-import Section from '~/components/ui/Section.vue'
+import Header from '~/components/ui/Header.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Link from '~/components/ui/Link.vue'
 import Alert from '~/components/ui/Alert.vue'
@@ -110,15 +110,15 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
   <Layout main stack no-gap align-left
     v-title="labels.title"
   >
-    <Spacer/>
-    <Layout flex v-if="results">
-      <h1>{{ t('components.favorites.List.title', store.state.favorites.count) }}</h1>
-      <Spacer h grow />
-      <RadioButton
-        v-if="store.state.favorites.count > 0"
-        type="favorites"
-      />
-    </Layout>
+    <Header :h1="labels.title">
+      <template #action>
+        <RadioButton
+          v-if="store.state.favorites.count > 0"
+          type="favorites"
+        />
+      </template>
+    </Header>
+
     <Loader v-if="isLoading"/>
     <Layout
       v-if="store.state.favorites.count > 0"

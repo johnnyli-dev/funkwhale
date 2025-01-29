@@ -19,6 +19,7 @@ import Card from '~/components/ui/Card.vue'
 import ArtistCard from '~/components/artist/Card.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Header from '~/components/ui/Header.vue'
 import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 import Alert from '~/components/ui/Alert.vue'
@@ -143,7 +144,9 @@ const isOpen = computed({
 
 <template>
   <Layout stack main>
-    <h1>{{ t('components.library.Podcasts.header.browse') }}</h1>
+    <Header
+      :h1="t('components.library.Podcasts.header.browse')"
+    />
     <Layout form flex
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
