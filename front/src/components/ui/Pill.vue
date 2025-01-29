@@ -8,24 +8,34 @@ const handleClick = (event: MouseEvent) => {
   emit('click', event)
 }
 const props = defineProps<{ noUnderline?:true } & (PastelProps | ColorProps) & VariantProps & RaisedProps>()
+const model = defineModel<string>()
 </script>
 
 <template>
-  <button
+  <component
     class="funkwhale pill"
     :class="props.noUnderline && 'no-underline'"
+    :is="model ? 'label' : 'button'"
     v-bind="color(props, ['interactive', 'outline'])()"
     @click.stop="handleClick"
   >
     <div v-if="!!$slots.image" class="pill-image">
       <slot name="image" />
     </div>
-    <div class="pill-content">
+    <input v-if="model" class="pill-content" v-model="model" style="border-radius:16px; min-width: max-content; width:min-content;" />
+    <div class="pill-content" v-if="!!$slots.default">
       <slot />
     </div>
-  </button>
+  </component>
 </template>
 
 <style lang="scss">
 @import './pill.scss';
+label.funkwhale.pill.pill {
+  height: 28px;
+  >input {
+    // Note that <Input>s can't be styled with `min-width` or `width` directly.
+    width: 120px;
+  }
+}
 </style>

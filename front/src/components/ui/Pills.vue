@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch, watchEffect } from 'vue'
+import { ref, watchEffect, computed } from 'vue'
 
 import { color } from '~/composables/color';
 
@@ -10,23 +10,27 @@ const props = defineProps<{
   icon?: string,
   placeholder?: string,
   label?: string,
-  customOptions?: true,
 
   autofocus?: boolean,
 }>();
 
-const customOptions = ref<string[]>([]);
-
 const model = defineModel<{
-  current : string[],
-  others?: string[]
-}>({required:true})
+  current: string[],
+  others?: string[],
+  custom?: string[],
+}>({ required: true });
 
 const whenInteractive = (then:() => void) => {
   if(!model.value.others) return; then();
 }
 
+const editingValue = ref('      ');
+
+const isCustom = (value:string) =>
+  model.value.current.includes(value)
+
 const selectedLabel = ref("+");
+
 whenInteractive(()=>
   watchEffect(() => {
     if (!model.value.others) return
@@ -39,14 +43,19 @@ whenInteractive(()=>
     }
   })
 )
-const deselectPill = (value:string) =>
-  whenInteractive(()=>
-    model.value =
-      {...model.value,
-        current : model.value.current.filter(v=>v!==value),
-        others : [value, ...(model.value.others || [])]
-      }
-    )
+const pillClicked = (value: string) =>
+  model.value.custom?.includes(value) ? edit(value) : unselect(value)
+
+const unselect = (value: string) =>
+  whenInteractive(() => model.value =
+    {...model.value,
+      current : model.value.current.filter(v=>v!==value),
+      others : [value, ...(model.value.others || [])]
+    }
+  )
+
+const edit = (value: string) =>
+  whenInteractive(()=> editingValue.value = value)
 
 </script>
 
@@ -67,23 +76,8 @@ const deselectPill = (value:string) =>
       v-bind="color({}, ['solid', 'default', 'secondary'])()"
       :class="$style.list"
     >
-      <Pill outline raised
-        v-for="value in model.current"
-        v-if="!model.others"
-        :class="$style.pill"
-      >
-        <span>{{ value }}</span>
-      </Pill>
-      <Pill outline raised
-        no-underline @click="deselectPill(value)"
-        v-for="value in model.current"
-        v-if="model.others"
-        :class="$style.pill"
-      >
-        <span :class="$style['pill-content']">{{ value }}</span>   ×
-      </Pill>
 
-      <!-- Add more pills -->
+      <!-- Add predefined or previously unselected pill -->
 
       <select
         v-if="model.others"
@@ -97,6 +91,45 @@ const deselectPill = (value:string) =>
           {{ value }}
         </option>
       </select>
+
+      <!-- Static pills -->
+
+      <Pill outline raised
+        v-if="!model.others"
+        v-for="value in model.current"
+        :class="$style.pill"
+      >
+        <span>{{ value }}</span>
+      </Pill>
+
+      <!-- Dynamic pills -->
+
+      <template v-for="value in model.current">
+        <Pill outline raised no-underline
+          v-if="value !== editingValue"
+          @click="pillClicked(value)"
+          :class="$style.pill"
+        >
+          <span :class="$style['pill-content']">{{ value }}</span>
+          {{ isCustom(value) ? '   ×' : ''}}
+        </Pill>
+        <Pill outline raised no-underline
+          v-else
+          v-model="editingValue"
+          @click="pillClicked(value)"
+          :class="$style.pill"
+        />
+      </template>
+
+      <!-- Add custom pill -->
+
+      <Pill outline raised no-underline
+        v-if="model.custom"
+        :class="$style.pill"
+        v-model="editingValue"
+        style="margin-right: 40px; height:32px;"
+        >
+      </Pill>
     </Layout>
   </Layout>
 </template>
@@ -110,6 +143,8 @@ const deselectPill = (value:string) =>
       font-weight: 600;
     }
     >.list {
+      position: relative;
+
       padding:4px;
       border-radius: 24px;
 
@@ -124,9 +159,11 @@ const deselectPill = (value:string) =>
         padding: 2px;
       }
       >.dropdown{
+        position: absolute;
+        inset: 0;
+
         border-radius: 15px;
         padding: 2px 11.25px;
-        flex-grow: 1;
         text-align: right;
         background: transparent;
         appearance: auto;
@@ -137,10 +174,10 @@ const deselectPill = (value:string) =>
         color: inherit;
       }
     }
-    &:hover>.list {
+    &:hover:has(select)>.list {
       box-shadow: inset 0 0 0 4px var(--border-color)
     }
-    :has(>.dropdown:focus) {
+    :has(>select:focus) {
       box-shadow: inset 0 0 0 4px var(--focus-ring-color)
     }
   }

@@ -1,16 +1,22 @@
 <script setup>
+import { computed, ref } from 'vue'
+
 import Pill from '~/components/ui/Pill.vue'
+import Button from '~/components/ui/Button.vue'
+
+const customTag=ref('Custom Tag')
+const isDeleted = computed(() => customTag.value==='' ? 'Pill was deleted' : '')
 </script>
 
 ```ts
-import Pill from "~/components/ui/Pill.vue"
+import Pill from "~/components/ui/Pill.vue";
 ```
 
 # Pill
 
 Pills are decorative elements that display information about content they attach to. They can be links to other content or simple colored labels.
 
-You can add text to pills by adding it between the `<Pill>` tags.
+You can add text to pills by adding it between the `<Pill>` tags. Alternatively, you can set `v-model` and [make the pill editable](#editable-pill).
 
 | Prop    | Data type                                                                                       | Required? | Default     | Description            |
 | ------- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ---------------------- |
@@ -128,14 +134,14 @@ Funkwhale pills support a range of pastel colors to create visually appealing in
   Yellow pill
 </Pill>
 
-## Image pills
+## Image pill
 
 Image pills contain a small circular image on their left. These can be used for decorative links such as artist links. To created an image pill, insert a link to the image between the pill tags as a `<template>`.
 
 ```vue-html{2-4}
 <Pill>
   <template #image>
-    <img src="/images/awesome-artist.png" />
+    <div style="background-color: #0004" />
   </template>
   Awesome artist
 </Pill>
@@ -147,3 +153,27 @@ Image pills contain a small circular image on their left. These can be used for 
   </template>
   Awesome artist
 </Pill>
+
+## Editable pill
+
+Add `v-model="..."` to link the pill content to a `ref`. Note that the pill is not rendered if v-model is ''.
+
+```ts
+import { computed, ref } from "vue";
+const customTag = ref(" ");
+const isDeleted = computed(() => customTag.value === "");
+```
+
+```vue-html
+<Pill v-model="customTag" />
+
+<Button primary v-if="isDeleted" :onClick="() => customTag=' '">New Pill</Button>
+```
+
+<Pill v-model="customTag">
+  <template #image>
+    <div style="background-color: #0004" />
+  </template>
+</Pill>
+
+<Button primary v-if="isDeleted" :onClick="() => customTag=' '">New Pill</Button>
