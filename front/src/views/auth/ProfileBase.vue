@@ -16,8 +16,6 @@ import RenderedDescription from '~/components/common/RenderedDescription.vue'
 
 import Layout from '~/components/ui/Layout.vue'
 import Section from '~/components/ui/Section.vue'
-import Spacer from '~/components/ui/Spacer.vue'
-import Link from '~/components/ui/Link.vue'
 import Tabs from '~/components/ui/Tabs.vue'
 import Tab from '~/components/ui/Tab.vue'
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
