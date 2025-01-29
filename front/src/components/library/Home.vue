@@ -11,6 +11,7 @@ import PlaylistWidget from '~/components/playlists/Widget.vue'
 import TrackWidget from '~/components/audio/track/Widget.vue'
 import AlbumWidget from '~/components/album/Widget.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Header from '~/components/ui/Header.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import useLogger from '~/composables/useLogger'
@@ -65,8 +66,7 @@ fetchData()
     :key="route?.name ?? undefined"
     v-title="labels.title"
   >
-  <h1>{{ t('components.Sidebar.header.explore') }}</h1>
-
+  <Header :h1="t('components.Sidebar.header.explore')" />
   <playlist-widget
     :url="'playlists/'"
     :filters="{scope: scope, playable: true, ordering: '-modification_date'}"
@@ -77,7 +77,7 @@ fetchData()
   </playlist-widget>
 
   <template v-if="scope === 'all'">
-    <h3>{{ t('components.library.Home.header.newChannels') }}</h3>
+    <h2>{{ t('components.library.Home.header.newChannels') }}</h2>
     <channels-widget
       :show-modification-date="true"
       :limit="12"
@@ -85,40 +85,33 @@ fetchData()
     />
   </template>
 
-    <section class="ui vertical stripe segment">
-      <div class="ui stackable three column grid">
-        <div class="column">
-          <track-widget
-            :url="'history/listenings/'"
-            :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
-            :websocket-handlers="['Listen']"
-          >
-            <template #title>
-              {{ t('components.library.Home.header.recentlyListened') }}
-            </template>
-          </track-widget>
-        </div>
-        <div class="column">
-          <track-widget
-            :url="'favorites/tracks/'"
-            :filters="{scope: scope, ordering: '-creation_date'}"
-          >
-            <template #title>
-              {{ t('components.library.Home.header.recentlyFavorited') }}
-            </template>
-          </track-widget>
-        </div>
-      </div>
-      <div class="ui section hidden divider" />
-      <div class="ui stackable one column grid">
-        <div class="column">
-          <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
-            <template #title>
-              {{ t('components.library.Home.header.recentlyAdded') }}
-            </template>
-          </album-widget>
-        </div>
-      </div>
-    </section>
+    <Section alignLeft>
+      <track-widget
+        :url="'history/listenings/'"
+        :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
+        :websocket-handlers="['Listen']"
+      >
+        <template #title>
+          {{ t('components.library.Home.header.recentlyListened') }}
+        </template>
+      </track-widget>
+    </Section>
+    <Section>
+      <track-widget
+        :url="'favorites/tracks/'"
+        :filters="{scope: scope, ordering: '-creation_date'}"
+      >
+        <template #title>
+          {{ t('components.library.Home.header.recentlyFavorited') }}
+        </template>
+      </track-widget>
+    </Section>
+    <Section>
+      <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
+        <template #title>
+          {{ t('components.library.Home.header.recentlyAdded') }}
+        </template>
+      </album-widget>
+    </Section>
   </Layout>
 </template>

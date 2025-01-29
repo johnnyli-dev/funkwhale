@@ -230,7 +230,7 @@ watch(
     <template v-if="nextPage">
       <Spacer :size="16"/>
       <Button
-        secondary
+        primary
         @click="fetchData(nextPage as string)"
       >
         {{ t('components.audio.track.Widget.button.more') }}

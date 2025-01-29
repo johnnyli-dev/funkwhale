@@ -59,9 +59,9 @@ watch(
 
 <template>
   <Layout stack>
-    <h3 v-if="!!$slots.title">
+    <h2 v-if="!!$slots.title">
       <slot name="title" />
-    </h3>
+    </h2>
 
     <Loader v-if="isLoading"/>
 
@@ -97,7 +97,6 @@ watch(
     </Alert>
 
     <template v-if="nextPage">
-      <Spacer v grow/>
       <Button
         v-if="nextPage"
         primary
