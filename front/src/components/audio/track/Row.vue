@@ -210,7 +210,6 @@ const hover = ref(false)
       class="meta right floated column"
     >
       <PlayButton
-        id="playmenu"
         :dropdown-only="true"
         :is-playable="track.is_playable"
         :track="track"

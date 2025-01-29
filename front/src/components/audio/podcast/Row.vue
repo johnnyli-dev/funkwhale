@@ -123,7 +123,6 @@ await fetchData()
       class="meta right floated column"
     >
       <play-button
-        id="playmenu"
         class="play-button basic icon"
         :dropdown-only="true"
         :is-playable="track.is_playable"

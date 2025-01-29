@@ -85,7 +85,6 @@ const imageUrl = computed(() => props.album.cover?.urls.original
       </span>
       <Spacer h grow />
       <PlayButton
-        id="playmenu"
         :dropdown-only="true"
         discrete
         :is-playable="album.is_playable"
