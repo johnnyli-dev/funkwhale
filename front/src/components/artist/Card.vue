@@ -98,7 +98,6 @@ const cover =  computed(() => {
       </span>
       <Spacer style="flex-grow: 1" />
       <PlayButton
-        id="playmenu"
         :dropdown-only="true"
         :is-playable="artist.is_playable"
         :artist="artist"
