@@ -81,7 +81,7 @@ fetchData()
     <channels-widget
       :show-modification-date="true"
       :limit="12"
-      :filters="{ordering: '-creation_date', external: 'false'}"
+      :filters="{ordering: '-creation_date', external: 'true'}"
     />
   </template>
 

@@ -63,7 +63,7 @@ fetchData()
 <template>
   <div>
     <slot />
-    <Layout grid>
+    <Layout flex>
       <Loader v-if="isLoading" />
       <channel-card
         v-for="object in channels"
