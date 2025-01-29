@@ -85,6 +85,7 @@ const toggleRadio = () => {
     :round="playOnly"
     class="play-button"
     icon="bi-play-fill"
+    :full="!playOnly"
     :square="store.state.auth.authenticated && type === 'custom'"
     @click="toggleRadio"
   >

@@ -14,6 +14,7 @@ import { useStore } from '~/store'
 import axios from 'axios'
 
 import Layout from '~/components/ui/Layout.vue'
+import Header from '~/components/ui/Header.vue'
 import Section from '~/components/ui/Section.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import RadioCard from '~/components/radios/Card.vue'
@@ -113,10 +114,9 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
 
 <template>
   <Layout main stack>
-    <Section :h1="t('components.library.Radios.header.browse')" />
-        <h2 class="ui header">
-          {{ t('components.library.Radios.header.instance') }}
-        </h2>
+    <Header :h1="t('components.library.Radios.header.browse')" />
+    <Section alignLeft :h2="t('components.library.Radios.header.instance')">
+    </Section>
         <Layout flex>
           <radio-card
             v-if="isAuthenticated"
@@ -146,7 +146,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           />
       </Layout>
       <Spacer />
-      <Section :h2="t('components.library.Radios.header.user')" :action="{ text:t('components.library.Radios.button.create'), to:'/library/radios/build' }" />
+      <Section alignLeft :h2="t('components.library.Radios.header.user')" :action="{ text:t('components.library.Radios.button.create'), to:'/library/radios/build' }" />
       <Layout flex form
         :class="['ui', {'loading': isLoading}, 'form']"
         @submit.prevent="search"

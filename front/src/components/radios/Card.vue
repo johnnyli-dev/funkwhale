@@ -68,7 +68,7 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
       </div>
     </template>
 
-    <template #footer>
+    <template #action>
       <Button
         v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
         primary
@@ -85,11 +85,6 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     :title="radio.name"
   >
     <template #topright>
-      <radio-button
-        :type="type"
-        :custom-radio-id="customRadioId"
-        :object-id="objectId"
-      />
     </template>
 
     <template #default>
@@ -107,10 +102,15 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
       >
         {{ radio.description }}
       </div>
-      <Spacer />
     </template>
 
-    <template #footer>
+    <template #action>
+      <radio-button
+        :type="type"
+        :custom-radio-id="customRadioId"
+        :object-id="objectId"
+      />
+      <Spacer v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id" h grow />
       <Button
         v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
         primary
@@ -125,8 +125,11 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
 
 
 <style lang="scss" scoped>
-.play-button {
+.play-button.is-icon-only {
   top: 16px;
   right: 16px;
+}
+h6.title {
+  font-size: 3em;
 }
 </style>
