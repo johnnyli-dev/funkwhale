@@ -156,24 +156,32 @@ Image pills contain a small circular image on their left. These can be used for 
 
 ## Editable pill
 
-Add `v-model="..."` to link the pill content to a `ref`. Note that the pill is not rendered if v-model is ''.
+Add `v-model="..."` to link the pill content to a `ref`.
 
 ```ts
-import { computed, ref } from "vue";
-const customTag = ref(" ");
-const isDeleted = computed(() => customTag.value === "");
+import { ref } from "vue";
+const customTag = ref("Custom Tag");
 ```
 
 ```vue-html
 <Pill v-model="customTag" />
 
-<Button primary v-if="isDeleted" :onClick="() => customTag=' '">New Pill</Button>
+<Button primary low-height
+  :disabled="customTag === ''"
+  :onClick="() => customTag = ''"
+>
+  Reset: {{ customTag }}
+</Button>
+
 ```
 
-<Pill v-model="customTag">
-  <template #image>
-    <div style="background-color: #0004" />
-  </template>
-</Pill>
+<Pill no-underline v-model="customTag" />
 
-<Button primary v-if="isDeleted" :onClick="() => customTag=' '">New Pill</Button>
+Edit the text, then hit Enter or click outside. The button will show the updated text.
+
+<Button primary low-height
+  :disabled="customTag === ''"
+  :onClick="() => customTag = ''"
+> 
+  Reset: {{ customTag }}
+</Button>
