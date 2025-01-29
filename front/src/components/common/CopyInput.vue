@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 
 import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
-import Alert from '~/components/ui/Alert.vue'
 
 interface Props {
   value: string
