@@ -134,47 +134,59 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         :placeholder="labels.searchPlaceholder"
       >
       </Input>
-      <select
-        id="playlists-ordering"
-        :label="t('views.playlists.List.ordering.label')"
-        v-model="ordering"
-        class="dropdown"
-      >
-        <option
-          v-for="(option, key) in orderingOptions"
-          :key="key"
-          :value="option[0]"
+      <Layout stack noGap label for="playlists-ordering">
+        <span class="label">
+          {{ t('views.playlists.List.ordering.label') }}
+        </span>
+        <select
+          id="playlists-ordering"
+          v-model="ordering"
+          class="dropdown"
         >
-          {{ sharedLabels.filters[option[1]] }}
-        </option>
-      </select>
-      <select
-        :label="t('views.playlists.List.ordering.direction.label')"
-        id="playlists-ordering-direction"
-        v-model="orderingDirection"
-        class="dropdown"
-      >
-        <option value="+">
-          {{ t('views.playlists.List.ordering.direction.ascending') }}
-        </option>
-        <option value="-">
-          {{ t('views.playlists.List.ordering.direction.descending') }}
-        </option>
-      </select>
-      <select
-        :label="t('views.playlists.List.pagination.results')"
-        id="playlist-results"
-        v-model="paginateBy"
-        class="dropdown"
-      >
-        <option
-          v-for="opt in paginateOptions"
-          :key="opt"
-          :value="opt"
+          <option
+            v-for="(option, key) in orderingOptions"
+            :key="key"
+            :value="option[0]"
+          >
+            {{ sharedLabels.filters[option[1]] }}
+          </option>
+        </select>
+      </Layout>
+      <Layout stack noGap label for="playlists-ordering-direction">
+        <span class="label">
+          {{ t('views.playlists.List.ordering.direction.label') }}
+        </span>
+        <select
+          id="playlists-ordering-direction"
+          v-model="orderingDirection"
+          class="dropdown"
         >
-          {{ opt }}
-        </option>
-      </select>
+          <option value="+">
+            {{ t('views.playlists.List.ordering.direction.ascending') }}
+          </option>
+          <option value="-">
+            {{ t('views.playlists.List.ordering.direction.descending') }}
+          </option>
+        </select>
+      </Layout>
+      <Layout stack noGap label for="playlist-results">
+        <span class="label">
+          {{ t('views.playlists.List.pagination.results') }}
+        </span>
+        <select
+          id="playlist-results"
+          v-model="paginateBy"
+          class="dropdown"
+        >
+          <option
+            v-for="opt in paginateOptions"
+            :key="opt"
+            :value="opt"
+          >
+            {{ opt }}
+          </option>
+        </select>
+      </Layout>
     </Layout>
     <template
       v-if="result && result.results.length > 0"

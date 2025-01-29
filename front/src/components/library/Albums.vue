@@ -150,47 +150,59 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           :label="t('components.library.Albums.label.tags')"
           style="max-width: 150px;"
         />
-        <select
-          id="album-ordering"
-          :label="t('components.library.Albums.ordering.label')"
-          v-model="ordering"
-          class="dropdown"
-        >
-          <option
-            v-for="(option, key) in orderingOptions"
-            :key="key"
-            :value="option[0]"
+        <Layout stack noGap label for="album-ordering">
+          <span class="label">
+            {{ t('components.library.Albums.ordering.label') }}
+          </span>
+          <select
+            id="album-ordering"
+            v-model="ordering"
+            class="dropdown"
           >
-            {{ sharedLabels.filters[option[1]] }}
-          </option>
-        </select>
-        <select
-          :label="t('components.library.Albums.ordering.direction.label')"
-          id="album-ordering-direction"
-          v-model="orderingDirection"
-          class="dropdown"
-        >
-          <option value="+">
-            {{ t('components.library.Albums.ordering.direction.ascending') }}
-          </option>
-          <option value="-">
-            {{ t('components.library.Albums.ordering.direction.descending') }}
-          </option>
-        </select>
-        <select
-          :label="t('components.library.Albums.pagination.results')"
-          id="album-results"
-          v-model="paginateBy"
-          class="dropdown"
-        >
-          <option
-            v-for="opt in paginateOptions"
-            :key="opt"
-            :value="opt"
+            <option
+              v-for="(option, key) in orderingOptions"
+              :key="key"
+              :value="option[0]"
+            >
+              {{ sharedLabels.filters[option[1]] }}
+            </option>
+          </select>
+        </Layout>
+        <Layout stack noGap label for="album-ordering-direction">
+          <span class="label">
+            {{ t('components.library.Albums.ordering.direction.label') }}
+          </span>
+          <select
+            id="album-ordering-direction"
+            v-model="orderingDirection"
+            class="dropdown"
           >
-            {{ opt }}
-          </option>
-        </select>
+            <option value="+">
+              {{ t('components.library.Albums.ordering.direction.ascending') }}
+            </option>
+            <option value="-">
+              {{ t('components.library.Albums.ordering.direction.descending') }}
+            </option>
+          </select>
+        </Layout>
+        <Layout stack noGap label for="album-results">
+          <span class="label">
+            {{ t('components.library.Albums.pagination.results') }}
+          </span>
+          <select
+            id="album-results"
+            v-model="paginateBy"
+            class="dropdown"
+          >
+            <option
+              v-for="opt in paginateOptions"
+              :key="opt"
+              :value="opt"
+            >
+              {{ opt }}
+            </option>
+          </select>
+        </Layout>
       </Layout>
       <Loader v-if="isLoading"/>
       <Pagination

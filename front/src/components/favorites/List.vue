@@ -126,48 +126,61 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       stack
       :class="['ui', { 'loading': isLoading }, 'form']"
     >
+    <Spacer :size="16" />
     <Layout flex style="justify-content: flex-end;">
-      <select
-        id="favorites-ordering"
-        v-model="ordering"
-        :label="t('components.favorites.List.ordering.label')"
-        class="dropdown"
-      >
-        <option
-          v-for="option in orderingOptions"
-          :key="option[0]"
-          :value="option[0]"
+      <Layout stack noGap label for="favorites-ordering">
+        <span class="label">
+          {{ t('components.favorites.List.ordering.label') }}
+        </span>
+        <select
+          id="favorites-ordering"
+          v-model="ordering"
+          class="dropdown"
         >
-          {{ sharedLabels.filters[option[1]] }}
-        </option>
-      </select>
-      <select
-        id="favorites-ordering-direction"
-        :label="t('components.favorites.List.ordering.direction.label')"
-        v-model="orderingDirection"
-        class="dropdown"
-      >
-        <option value="+">
-          {{ t('components.favorites.List.ordering.direction.ascending') }}
-        </option>
-        <option value="-">
-          {{ t('components.favorites.List.ordering.direction.descending') }}
-        </option>
-      </select>
-      <select
-        id="favorites-results"
-        v-model="paginateBy"
-        :label="t('components.favorites.List.pagination.results')"
-        class="dropdown"
-      >
-        <option
-          v-for="opt in paginateOptions"
-          :key="opt"
-          :value="opt"
+          <option
+            v-for="option in orderingOptions"
+            :key="option[0]"
+            :value="option[0]"
+          >
+            {{ sharedLabels.filters[option[1]] }}
+          </option>
+        </select>
+      </Layout>
+      <Layout stack noGap label for="favorites-ordering-direction">
+        <span class="label">
+          {{ t('components.favorites.List.ordering.direction.label') }}
+        </span>
+        <select
+          id="favorites-ordering-direction"
+          v-model="orderingDirection"
+          class="dropdown"
         >
-          {{ opt }}
-        </option>
-      </select>
+          <option value="+">
+            {{ t('components.favorites.List.ordering.direction.ascending') }}
+          </option>
+          <option value="-">
+            {{ t('components.favorites.List.ordering.direction.descending') }}
+          </option>
+        </select>
+      </Layout>
+      <Layout stack noGap label for="favorites-results">
+        <span class="label">
+          {{ t('components.favorites.List.pagination.results') }}
+        </span>
+        <select
+          id="favorites-results"
+          v-model="paginateBy"
+          class="dropdown"
+        >
+          <option
+            v-for="opt in paginateOptions"
+            :key="opt"
+            :value="opt"
+          >
+            {{ opt }}
+          </option>
+        </select>
+      </Layout>
     </Layout>
       <TrackTable
         v-if="results"

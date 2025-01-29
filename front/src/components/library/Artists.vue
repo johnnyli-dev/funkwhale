@@ -149,47 +149,59 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         :label="t('components.library.Artists.label.tags')"
         style="max-width: 150px;"
       />
-      <select
-        id="artist-ordering"
-        :label="t('components.library.Artists.ordering.label')"
-        v-model="ordering"
-        class="dropdown"
-      >
-        <option
-          v-for="(option, key) in orderingOptions"
-          :key="key"
-          :value="option[0]"
+      <Layout stack noGap label for="artist-ordering">
+        <span class="label">
+          {{ t('components.library.Artists.ordering.label') }}
+        </span>
+        <select
+          id="artist-ordering"
+          v-model="ordering"
+          class="dropdown"
         >
-          {{ sharedLabels.filters[option[1]] }}
-        </option>
-      </select>
-      <select
-        :label="t('components.library.Artists.ordering.direction.label')"
-        id="artist-ordering-direction"
-        v-model="orderingDirection"
-        class="dropdown"
-      >
-        <option value="+">
-          {{ t('components.library.Artists.ordering.direction.ascending') }}
-        </option>
-        <option value="-">
-          {{ t('components.library.Artists.ordering.direction.descending') }}
-        </option>
-      </select>
-      <select
-        :label="t('components.library.Artists.pagination.results')"
-        id="artist-results"
-        v-model="paginateBy"
-        class="dropdown"
-      >
-        <option
-          v-for="opt in paginateOptions"
-          :key="opt"
-          :value="opt"
+          <option
+            v-for="(option, key) in orderingOptions"
+            :key="key"
+            :value="option[0]"
+          >
+            {{ sharedLabels.filters[option[1]] }}
+          </option>
+        </select>
+      </Layout>
+      <Layout stack noGap label for="artist-ordering-direction">
+        <span class="label">
+          {{ t('components.library.Artists.ordering.direction.label') }}
+        </span>
+        <select
+          id="artist-ordering-direction"
+          v-model="orderingDirection"
+          class="dropdown"
         >
-          {{ opt }}
-        </option>
-      </select>
+          <option value="+">
+            {{ t('components.library.Artists.ordering.direction.ascending') }}
+          </option>
+          <option value="-">
+            {{ t('components.library.Artists.ordering.direction.descending') }}
+          </option>
+        </select>
+      </Layout>
+      <Layout stack noGap label for="artist-results">
+        <span class="label">
+          {{ t('components.library.Artists.pagination.results') }}
+        </span>
+        <select
+          id="artist-results"
+          v-model="paginateBy"
+          class="dropdown"
+        >
+          <option
+            v-for="opt in paginateOptions"
+            :key="opt"
+            :value="opt"
+          >
+            {{ opt }}
+          </option>
+        </select>
+      </Layout>
       <Toggle
         :label="t('components.library.Artists.label.excludeCompilation')"
         id="exclude-compilation"
@@ -245,3 +257,11 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     />
   </Layout>
 </template>
+
+<style lang="scss" scoped>
+  .label {
+    margin-top: -18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+</style>

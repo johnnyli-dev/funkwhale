@@ -158,47 +158,59 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           :label="t('components.library.Radios.label.search')"
           :placeholder="labels.searchPlaceholder"
         />
-        <select
-          id="radios-ordering"
-          :label="t('components.library.Radios.ordering.label')"
-          v-model="ordering"
-          class="dropdown"
-        >
-          <option
-            v-for="(option, key) in orderingOptions"
-            :key="key"
-            :value="option[0]"
+        <Layout stack noGap label for="radios-ordering">
+          <span class="label">
+            {{ t('components.library.Radios.ordering.label') }}
+          </span>
+          <select
+            id="radios-ordering"
+            v-model="ordering"
+            class="dropdown"
           >
-            {{ sharedLabels.filters[option[1]] }}
-          </option>
-        </select>
-        <select
-          id="radios-ordering-direction"
-          :label="t('components.library.Radios.ordering.direction.label')"
-          v-model="orderingDirection"
-          class="dropdown"
-        >
-          <option value="+">
-            {{ t('components.library.Radios.ordering.direction.ascending') }}
-          </option>
-          <option value="-">
-            {{ t('components.library.Radios.ordering.direction.descending') }}
-          </option>
-        </select>
-        <select
-          id="radios-results"
-          :label="t('components.library.Radios.pagination.results')"
-          v-model="paginateBy"
-          class="dropdown"
-        >
-          <option
-            v-for="opt in paginateOptions"
-            :key="opt"
-            :value="opt"
+            <option
+              v-for="(option, key) in orderingOptions"
+              :key="key"
+              :value="option[0]"
+            >
+              {{ sharedLabels.filters[option[1]] }}
+            </option>
+          </select>
+        </Layout>
+        <Layout stack noGap label for="radios-ordering-direction">
+          <span class="label">
+            {{ t('components.library.Radios.ordering.direction.label') }}
+          </span>
+          <select
+            id="radios-ordering-direction"
+            v-model="orderingDirection"
+            class="dropdown"
           >
-            {{ opt }}
-          </option>
-        </select>
+            <option value="+">
+              {{ t('components.library.Radios.ordering.direction.ascending') }}
+            </option>
+            <option value="-">
+              {{ t('components.library.Radios.ordering.direction.descending') }}
+            </option>
+          </select>
+        </Layout>
+        <Layout stack noGap label for="radios-results">
+          <span class="label">
+            {{ t('components.library.Radios.pagination.results') }}
+          </span>
+          <select
+            id="radios-results"
+            v-model="paginateBy"
+            class="dropdown"
+          >
+            <option
+              v-for="opt in paginateOptions"
+              :key="opt"
+              :value="opt"
+            >
+              {{ opt }}
+            </option>
+          </select>
+        </Layout>
       </Layout>
       <Alert
         blue
