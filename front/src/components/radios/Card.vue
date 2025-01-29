@@ -109,12 +109,11 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
         :type="type"
         :custom-radio-id="customRadioId"
         :object-id="objectId"
+        full
       />
-      <Spacer v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id" h grow />
       <Button
         v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
-        primary
-        full
+        secondary
         :to="{name: 'library.radios.edit', params: {id: customRadioId }}"
       >
         {{ t('components.radios.Card.button.edit') }}
