@@ -7,6 +7,7 @@ import { type WidthProps, width } from '~/composables/width'
 
 import Pill from './Pill.vue'
 import Alert from './Alert.vue'
+import { type Props as AlertProps } from './Alert.vue'
 import Layout from './Layout.vue';
 import Spacer from './Spacer.vue';
 
@@ -17,6 +18,8 @@ const props = defineProps<{
   tags?: string[]
   image?: string | { src: string, style?: "withPadding" }
   icon?: string
+
+  alertProps?: AlertProps
 } & Partial<RouterLinkProps>
   & (PastelProps | ColorProps | DefaultProps)
   & RaisedProps
@@ -81,7 +84,7 @@ const attributes = computed(() =>
     <!-- Content -->
 
     <!--TODO: Pass Alert colors through to card.vue -->
-    <Alert blue v-if="$slots.alert" :class="$style.alert">
+    <Alert v-bind="alertProps" v-if="$slots.alert" :class="$style.alert">
       <slot name="alert" />
     </Alert>
 

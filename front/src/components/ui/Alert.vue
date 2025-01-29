@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { type PastelProps, color } from '~/composables/color'
 
-type Props = PastelProps
+export type Props = PastelProps
 
 const props = defineProps<Props>()
 </script>
