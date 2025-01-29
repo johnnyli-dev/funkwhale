@@ -12,7 +12,9 @@ import Link from '~/components/ui/Link.vue'
 import TagsList from '~/components/tags/List.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
-import type { Album } from '~/types'
+import { type components } from '~/generated/types.ts'
+
+type Album = components['schemas']['Album']
 
 const play = defineEmit<[album: Album]>()
 

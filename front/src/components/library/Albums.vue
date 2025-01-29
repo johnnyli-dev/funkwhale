@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { OrderingProps } from '~/composables/navigation/useOrdering'
-import type { Artist, BackendResponse } from '~/types'
+import type { Album, PaginatedAlbumList } from '~/types'
+import { type operations } from '~/generated/types.ts'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
 
@@ -55,7 +56,7 @@ const q = useRouteQuery('query', '')
 const query = ref(q.value)
 syncRef(q, query, { direction: 'ltr' })
 
-const result = ref<BackendResponse<Album>>()
+const result = ref<PaginatedAlbumList>()
 
 const orderingOptions: [OrderingField, keyof typeof sharedLabels.filters][] = [
   ['creation_date', 'creation_date'],
@@ -71,21 +72,22 @@ const { onOrderingUpdate, orderingString, paginateBy, ordering, orderingDirectio
 const isLoading = ref(false)
 const fetchData = async () => {
   isLoading.value = true
-  const params = {
+  const params : operations['get_album_fetches_2']['parameters']['query'] = {
     scope: props.scope,
     page: page.value,
     page_size: paginateBy.value,
     q: query.value,
+    // @ts-ignore
     ordering: orderingString.value,
-    playable: 'true',
+    playable: true,
     tag: tags.value,
-    include_channels: 'true',
+    include_channels: true,
     content_category: 'music'
   }
 
   const measureLoading = logger.time('Fetching albums')
   try {
-    const response = await axios.get('albums/', {
+    const response = await axios.get<PaginatedAlbumList>('albums/', {
       params,
       paramsSerializer: {
         indexes: null
@@ -216,7 +218,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           small
           primary
           @click="store.commit('ui/toggleModal', 'upload')"
-          :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefine"
+          :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
         >
           <template #image>
             <i class="bi bi-upload" style="font-size: 100px; position: relative; top: 50px;" />
