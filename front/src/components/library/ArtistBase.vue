@@ -58,7 +58,6 @@ const discogsUrl = computed(() => `https://discogs.com/search/?type=artist&title
 const publicLibraries = computed(() => libraries.value?.filter(library => library.privacy_level === 'everyone') ?? [])
 
 
-
 const cover =  computed(() => {
   const artistCover: Cover | undefined = object.value?.cover
 
@@ -71,12 +70,6 @@ const cover =  computed(() => {
     )
     ?.cover
 
-  // TODO: Find out why artistCover in fake-data is null but the type is undefined
-  console.log("ARTIST", artistCover);
-  console.log("ALBUM", albumCover);
-  console.log("TRACK", trackCover);
-
-  // Use the fallback cover in case you can't find any cover for the artist:
   const fallback : Cover = {
       uuid: '',
       urls: {
