@@ -9,7 +9,6 @@ import defaultCover from '~/assets/audio/default-cover.png'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Card from '~/components/ui/Card.vue'
 import Link from '~/components/ui/Link.vue'
-import TagsList from '~/components/tags/List.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
 import { type components } from '~/generated/types.ts'
