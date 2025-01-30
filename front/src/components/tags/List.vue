@@ -36,21 +36,18 @@ const tags = computed(() => {
 </script>
 
 <template>
-  <Layout flex style="gap: 8px" class="component-tags-list">
+  <Layout flex gap-8 class="component-tags-list">
     <router-link
       v-for="tag in tags"
       :key="tag"
       :to="{name: props.detailRoute, params: { id: tag } }"
       :class="props.labelClasses"
     >
-      <Pill solid raised secondary>
+      <Pill raised>
         #{{ truncate(tag, props.truncateSize) }}
       </Pill>
     </router-link>
     <Pill
-      solid
-      raised
-      secondary
       v-if="props.showMore && tags.length < props.tags.length"
       @click.prevent="honorLimit = false"
     >

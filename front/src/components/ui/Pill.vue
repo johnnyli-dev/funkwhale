@@ -16,7 +16,7 @@ const model = defineModel<string>()
     class="funkwhale pill"
     :class="props.noUnderline && 'no-underline'"
     :is="model ? 'label' : 'button'"
-    v-bind="color(props, ['interactive', 'outline'])()"
+    v-bind="color(props, ['interactive', 'secondary'])()"
     @click.stop="handleClick"
   >
     <div v-if="!!$slots.image" class="pill-image">

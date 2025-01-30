@@ -5,7 +5,7 @@ import { type RouterLinkProps, RouterLink } from 'vue-router';
 import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, color } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'
 
-import Pill from './Pill.vue'
+import TagsList from '~/components/tags/List.vue'
 import Alert from './Alert.vue'
 import { type Props as AlertProps } from './Alert.vue'
 import Layout from './Layout.vue';
@@ -89,15 +89,13 @@ const attributes = computed(() =>
     </Alert>
 
     <Layout flex gap-4 v-if="tags" :class="$style.tags">
-      <Pill
-        solid
-        raised
-        secondary
-        v-for="tag in tags"
-        :key="tag"
-      >
-        #{{ tag }}
-      </Pill>
+      <TagsList
+        label-classes="tiny"
+        :truncate-size="8"
+        :limit="2"
+        :show-more="false"
+        :tags="tags"
+      />
     </Layout>
 
     <Layout no-gap v-if="$slots.default" :class="$style.content">
