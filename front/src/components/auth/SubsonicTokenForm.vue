@@ -7,6 +7,7 @@ import { useStore } from '~/store'
 import axios from 'axios'
 
 import PasswordInput from '~/components/forms/PasswordInput.vue'
+import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
 
 const { t } = useI18n()
@@ -105,18 +106,16 @@ fetchToken()
         {{ t('components.auth.SubsonicTokenForm.link.apps') }}
       </a>
     </p>
-    <div
+    <Alert green
       v-if="success"
-      class="ui positive message"
     >
       <h4 class="header">
         {{ successMessage }}
       </h4>
-    </div>
-    <div
+    </Alert>
+    <Alert red
       v-if="subsonicEnabled && errors.length > 0"
       role="alert"
-      class="ui negative message"
     >
       <h4 class="header">
         {{ t('components.auth.SubsonicTokenForm.header.error') }}
@@ -129,7 +128,7 @@ fetchToken()
           {{ error }}
         </li>
       </ul>
-    </div>
+    </Alert>
     <template v-if="subsonicEnabled">
       <div
         v-if="token"
@@ -150,7 +149,7 @@ fetchToken()
       </div>
       <Button
         v-if="token"
-        color="destructive"
+        destructive
         :is-loading="isLoading"
         :action="requestNewToken"
       >
@@ -172,6 +171,7 @@ fetchToken()
         </template>
       </Button>
       <Button
+        primary
         v-else
         :is-loading="isLoading"
         @click="requestNewToken"
@@ -179,6 +179,7 @@ fetchToken()
         {{ t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
       </Button>
       <Button
+        primary
         v-if="token"
         :is-loading="isLoading"
         color="destructive"
