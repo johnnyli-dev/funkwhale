@@ -4,7 +4,7 @@ import type { Artist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
 
-import { computed, ref, watch, onMounted } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
 import { useI18n } from 'vue-i18n'
 import { syncRef } from '@vueuse/core'
@@ -59,7 +59,6 @@ const query = ref(q.value)
 syncRef(q, query, { direction: 'ltr' })
 
 const result = ref<BackendResponse<Artist>>()
-const showSubscribeModal = ref(false)
 
 const orderingOptions: [OrderingField, keyof typeof sharedLabels.filters][] = [
   ['creation_date', 'creation_date'],
@@ -114,8 +113,6 @@ const search = () => {
   page.value = 1
   q.value = query.value
 }
-
-const artistOrdering = ref(false)
 
 onOrderingUpdate(() => {
   page.value = 1

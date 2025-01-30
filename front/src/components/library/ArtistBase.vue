@@ -125,7 +125,7 @@ watch(() => props.id, fetchData, { immediate: true })
 </script>
 
 <template>
-  <Layout stack main>
+  <Layout stack main v-title="labels.title">
     <Loader v-if="isLoading" />
     <template v-if="object && !isLoading">
       <Layout flex>

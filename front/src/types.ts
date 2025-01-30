@@ -341,22 +341,10 @@ export interface UserRequest {
 }
 
 // Notification stuff
-export type Activity = {
-  actor: Actor
-  creation_date: string
-  related_object: LibraryFollow | UserFollow
-  type: 'Follow' | 'Accept'
-  object: LibraryFollow | UserFollow
-}
 export interface Notification {
   id: number
   is_read: boolean
   activity: Activity
-}
-
-// Tags stuff
-export interface Tag {
-  name: string
 }
 
 // Application stuff

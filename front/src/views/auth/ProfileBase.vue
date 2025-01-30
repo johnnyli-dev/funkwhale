@@ -20,7 +20,6 @@ import Tabs from '~/components/ui/Tabs.vue'
 import Tab from '~/components/ui/Tab.vue'
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
-import PlaylistWidget from '~/components/playlists/Widget.vue'
 import AlbumWidget from '~/components/album/Widget.vue'
 import TrackWidget from '~/components/audio/track/Widget.vue'
 
@@ -44,7 +43,7 @@ const store = useStore()
 // We are working either with an Actor or null
 const object = ref<Actor | null>(null)
 
-const actorColor = computed(() => intToRGB(hashCode(object.full_username)))
+const actorColor = computed(() => intToRGB(hashCode(object.value?.full_username)))
 const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.value}` }))
 
 const displayName = computed(() => object.value?.name ?? object.value?.preferred_username)
@@ -174,7 +173,7 @@ const recentActivity = ref(0)
 
         <track-widget
           :url="'history/listenings/'"
-          :filters="{ scope: `actor:${object.full_username}`, ordering: '-creation_date', ...qualityFilters}"
+          :filters="{ scope: `actor:${object?.full_username}`, ordering: '-creation_date', ...qualityFilters}"
           :websocket-handlers="['Listen']"
           @count="recentActivity = $event"
         >
@@ -192,7 +191,7 @@ const recentActivity = ref(0)
           </template>
         </track-widget>
 
-        <album-widget :filters="{scope: `actor:${object.full_username}`, playable: true, ordering: '-creation_date', ...qualityFilters}">
+        <album-widget :filters="{scope: `actor:${object?.full_username}`, playable: true, ordering: '-creation_date', ...qualityFilters}">
           <template #title>
             {{ t('components.library.Home.header.recentlyAdded') }}
           </template>

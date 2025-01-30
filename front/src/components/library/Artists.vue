@@ -4,7 +4,7 @@ import type { Artist, BackendResponse } from '~/types'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
 
-import { computed, ref, watch, onMounted } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
 import { useI18n } from 'vue-i18n'
 import { syncRef } from '@vueuse/core'
@@ -242,7 +242,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         small
         primary
         @click="store.commit('ui/toggleModal', 'upload')"
-        :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefine"
+        :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
       >
         <template #image>
           <i class="bi bi-upload" style="font-size: 100px; position: relative; top: 50px;" />
