@@ -45,7 +45,7 @@ const attributes = computed(() =>
 
 <template>
   <Layout stack no-gap
-    :class="{ [$style.card]: true, [$style['is-category']]: category }"
+    :class="[{ [$style.card]: true, [$style['is-category']]: category }, 'card']"
     v-bind="attributes"
   >
 
