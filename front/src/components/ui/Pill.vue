@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { type ColorProps, type PastelProps, type VariantProps, type RaisedProps, color } from '~/composables/color'
 
 
@@ -13,8 +13,12 @@ const handleClick = (event: MouseEvent) => {
     (input.value as HTMLInputElement).focus();
   }
 }
-const props = defineProps<{ noUnderline?:true } & (PastelProps | ColorProps) & VariantProps & RaisedProps>()
+const props = defineProps<{ noUnderline?:true, autofocus? : boolean } & (PastelProps | ColorProps) & VariantProps & RaisedProps>()
 const model = defineModel<string>()
+
+onMounted(() => {
+  if (props.autofocus) input.value.focus();
+})
 </script>
 
 <template>

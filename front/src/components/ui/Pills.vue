@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watchEffect, computed } from 'vue'
+import { ref, watchEffect, watch, computed } from 'vue'
 
 import { color } from '~/composables/color';
 
@@ -10,8 +10,6 @@ const props = defineProps<{
   icon?: string,
   placeholder?: string,
   label?: string,
-
-  autofocus?: boolean,
 }>();
 
 const model = defineModel<{
@@ -24,12 +22,20 @@ const whenInteractive = (then:() => void) => {
   if(!model.value.others) return; then();
 }
 
-const editingValue = ref('      ');
+const editingValue = ref('');
+const additionalValue = ref('');
+const componentKey = ref(0);
+const forceRerender = () => componentKey.value++;
 
-const isCustom = (value:string) =>
-  model.value.current.includes(value)
+
+const isStatic = computed(()=>
+  !model.value.others
+)
 
 const selectedLabel = ref("+");
+
+
+// Dropdown changed -> select label
 
 whenInteractive(()=>
   watchEffect(() => {
@@ -43,20 +49,79 @@ whenInteractive(()=>
     }
   })
 )
+
+// Pill clicked --> edit or unselect label
+
 const pillClicked = (value: string) =>
-  model.value.custom?.includes(value) ? edit(value) : unselect(value)
+  model.value.custom?.includes(value)
+    ? edit(value)
+    : unselect(value)
+
+const edit = (value: string) =>
+  editingValue.value = (console.log("edit", value), value)
 
 const unselect = (value: string) =>
-  whenInteractive(() => model.value =
+  model.value =
     {...model.value,
       current : model.value.current.filter(v=>v!==value),
       others : [value, ...(model.value.others || [])]
     }
-  )
 
-const edit = (value: string) =>
-  whenInteractive(()=> editingValue.value = value)
+// Editing value changed --> remove, add or replace a label
 
+const remove = (value: string) =>
+    model.value = {
+      ...model.value,
+      current: model.value.current.filter(v=>v!==(console.log("remove", value), value)),
+      custom: model.value.custom?.filter(v=>v!==value)
+    }
+
+const add = (value: string) => {
+  if (model.value.current.includes(value)) return
+  model.value = {
+    ...model.value,
+    current: [...model.value.current, (console.log("add", value), value)],
+    custom: [...(model.value.custom || []), value]
+  }
+  additionalValue.value = ''
+
+  // We have to force rerender because else, Vue keeps the previous additionalValue for the new "additionalValue" input pill :-(
+  forceRerender()
+}
+
+const replace = (value: string) => {
+  model.value = {
+    ...(console.log("replace", value), model.value),
+    current: model.value.current.map(v=>v===value?editingValue.value:v),
+    custom: model.value.custom?.map(v=>v===value?editingValue.value:v)
+  }
+}
+
+watch(editingValue, (newValue, oldValue) => {
+  if (oldValue === '') return
+  if (newValue === '') {
+    remove(oldValue)
+  } else  {
+    replace(oldValue)
+  }
+})
+
+watch(additionalValue, (newValue, oldValue) => {
+  if (newValue !== '') {
+    additionalValue.value = ''
+    add(newValue);
+  }
+})
+
+// Remove duplicates
+
+const unique = (a:string[]) => [...new Set(a)]
+
+watch(model, () => {
+  model.value.current = unique(model.value.current)
+  model.value.others = model.value.others ? unique(model.value.others) : undefined
+  model.value.custom = model.value.custom ? unique(model.value.custom) : undefined
+})
 </script>
 
 <template>
@@ -72,7 +137,7 @@ const edit = (value: string) =>
 
     <!-- List of Pills -->
 
-    <Layout flex gap-8
+    <Layout flex no-gap
       v-bind="color({}, ['solid', 'default', 'secondary'])()"
       :class="$style.list"
     >
@@ -91,45 +156,39 @@ const edit = (value: string) =>
           {{ value }}
         </option>
       </select>
-
-      <!-- Static pills -->
-
-      <Pill outline raised
-        v-if="!model.others"
-        v-for="value in model.current"
-        :class="$style.pill"
-      >
-        <span>{{ value }}</span>
-      </Pill>
-
-      <!-- Dynamic pills -->
-
       <template v-for="value in model.current">
+
+        <!-- List of current pills -->
+
         <Pill outline raised no-underline
           v-if="value !== editingValue"
-          @click="pillClicked(value)"
-          :class="$style.pill"
+          :class="[$style.pill, $style[isStatic ? 'static' : model.custom?.includes(value) ? 'custom' : 'preset']]"
+          @click="!isStatic && pillClicked(value)"
         >
           <span :class="$style['pill-content']">{{ value }}</span>
-          {{ isCustom(value) ? '   ×' : ''}}
         </Pill>
+
         <Pill outline raised no-underline
-          v-else
+          v-if="value === editingValue"
+          autofocus
+          :class="[$style.pill, $style.custom]"
+          @click="!isStatic && pillClicked(value)"
           v-model="editingValue"
-          @click="pillClicked(value)"
-          :class="$style.pill"
         />
+
       </template>
 
-      <!-- Add custom pill -->
+      <!-- Empty pill to add custom label -->
+
+      <!-- TODO: Add error state (or mitigation) if new label is already in `custom[]` -->
 
       <Pill outline raised no-underline
         v-if="model.custom"
         :class="$style.pill"
-        v-model="editingValue"
+        v-model="additionalValue"
+        :key = "componentKey"
         style="margin-right: 40px; height:32px;"
-        >
-      </Pill>
+      />
     </Layout>
   </Layout>
 </template>
@@ -145,18 +204,34 @@ const edit = (value: string) =>
     >.list {
       position: relative;
 
+      // Compensation for round shapes -> https://en.wikipedia.org/wiki/Overshoot_(typography)
+      margin: 0 -4px;
+
       padding:4px;
       border-radius: 24px;
 
       min-height: 48px;
       min-width: 160px;
 
-      >:is(:hover, :focus-visible) .pill-content {
-        text-decoration: line-through !important;
-      }
       > .pill {
         margin: 4px;
         padding: 2px;
+        &.static {
+          text-decoration: none;
+        }
+        &.preset {
+          &:is(:hover, :focus-visible) .pill-content {
+            text-decoration: line-through;
+          }
+          .pill-content::after{
+            content:'×';
+            margin-left: 8px;
+          }
+        }
+        &.custom {
+          text-decoration: none;
+        }
+
       }
       >.dropdown{
         position: absolute;

@@ -19,9 +19,9 @@ const interactiveModel = ref({
 });
 
 const customModel = ref({
-  current: ["#Noise", "#FieldRecording", "#Experiment"],
+  current: ["custom", "#FieldRecording", "#Experiment"],
   others: ["#Melody", "#Rhythm"],
-  custom: ["#Noise"],
+  custom: ["custom"],
 });
 </script>
 
@@ -39,6 +39,12 @@ The model you provide will be mutated by this component:
 - `current`: these pills are currently selected
 - `others`: these pills are currently not selected (but can be selected by the user). This prop is optional. By adding it, you allow users to change the selection.
 - `custom`: these pills were created by the user. This prop is optional. Users can edit, add and remove any pill defined in this array. Note that the `custom` array should only contain pills that are either in `current` or in `others`.
+
+::: warning
+
+If you place custom pills into `others`, the user will be able to select, edit and delete them but not to deselect them. If there is a use case for this, we have to design a good UX for deselecting custom pills.
+
+:::
 
 ## No pills
 
@@ -93,18 +99,20 @@ const interactiveModel = ref({
 
 ## Let users add, remove and edit custom pills
 
+Use [reactive](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#reactive-variables-with-ref) methods [such as `computed(...)`](https://vuejs.org/guide/essentials/computed.html) and `watch(...)` to query the model.
+
 ```ts
 const customModel = ref({
-  current: ["#Noise", "#FieldRecording", "#Experiment"],
+  current: ["custom", "#FieldRecording", "#Experiment"],
   others: ["#Melody", "#Rhythm"],
-  custom: ["#Noise"],
+  custom: ["custom"],
 });
 ```
 
 ```vue-html
-<Pills v-model="customModel" label="Custom Tags" can-add-pills />
+<Pills v-model="customModel" label="Custom" />
 ```
 
 <Layout class="preview" style="padding:16px">
-  <Pills v-model="customModel" label="Custom Tags" />
+  <Pills v-model="customModel" label="Custom" />
 </Layout>
