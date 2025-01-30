@@ -533,7 +533,7 @@
   .solid, .alert>.actions>button, button:not(:is(.ghost,.outline,.tabs-item)) {
     color: var(--color);
     background-color:var(--background-color);
-    border: 1px solid var(--background-color);
+    border: 1px solid var(--fw-gray-850);
 
     &.interactive:not(:has(.interactive:hover)) {
       &:hover {

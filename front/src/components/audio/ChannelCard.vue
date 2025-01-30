@@ -49,6 +49,7 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
     :tags="object.artist?.tags ?? []"
     class="artist-card"
     :to="{name: 'channels.detail', params: {id: urlId}}"
+    solid
     small
   >
     <template #topright>
