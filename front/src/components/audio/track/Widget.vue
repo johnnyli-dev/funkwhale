@@ -131,17 +131,16 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         v-for="object in objects"
         :key="object.id"
         :class="['item', itemClasses]"
-        @click="navigate('track')"
       >
         <div class="activity-image">
           <img
             v-if="object.track.album && object.track.album.cover"
-            v-lazy="$store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
+            v-lazy="store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
             alt=""
           >
           <img
             v-else-if="object.track.cover"
-            v-lazy="$store.getters['instance/absoluteUrl'](object.track.cover.urls.medium_square_crop)"
+            v-lazy="store.getters['instance/absoluteUrl'](object.track.cover.urls.medium_square_crop)"
             alt=""
           >
           <img
@@ -228,13 +227,13 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
   &.activity {
     padding: 12px 0;
     border-top: 1px solid;
+
     @include light-theme {
       border-color: var(--fw-gray-300);
     }
     @include dark-theme {
       border-color: var(--fw-gray-800);
     }
-    cursor: pointer;
     display: grid;
     grid-template-columns: auto 1fr auto;
     gap: 12px;
@@ -285,6 +284,10 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
       a {
         text-decoration: none;
         color: var(--color);
+
+        &:hover {
+          text-decoration: underline;
+        }
       }
 
       > .track-title {

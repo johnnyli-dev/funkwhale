@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Track, Library } from '~/types'
 
-import { humanSize, momentFormat, truncate } from '~/utils/filters'
+import { humanSize, momentFormat } from '~/utils/filters'
 import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
@@ -12,8 +12,10 @@ import axios from 'axios'
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 import PlaylistWidget from '~/components/playlists/Widget.vue'
 import TagsList from '~/components/tags/List.vue'
-import Activity from '~/components/ui/Activity.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Section from '~/components/ui/Section.vue'
+import Link from '~/components/ui/Link.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -56,6 +58,81 @@ watchEffect(() => {
     fetchLicense(props.track.license)
   }
 })
+
+const release_details: {
+  label: string;
+  release_value: string;
+  link?: { name: string; params: { id: number } };
+}[] = [
+  {
+    label: t('components.library.TrackDetail.table.release.artist'),
+    release_value: props.track.artist_credit.map(ac => ac.credit).join(', '),
+    link: props.track.artist_credit.length > 0
+      ? {
+          name: 'library.artists.detail',
+          params: { id: props.track.artist_credit[0].artist.id }
+        }
+      : undefined
+  },
+  {
+    label:
+      props.track.album?.artist_credit?.[0].artist.content_category === 'music'
+        ? t('components.library.TrackDetail.table.release.album')
+        : t('components.library.TrackDetail.table.release.series'),
+    release_value: props.track.album?.title || t('components.library.TrackDetail.notApplicable'),
+    link: props.track.album
+      ? {
+          name: 'library.albums.detail',
+          params: { id: props.track.album.id }
+        }
+      : undefined
+  },
+  {
+    label: t('components.library.TrackDetail.table.release.year'),
+    release_value: props.track.album?.release_date
+      ? momentFormat(new Date(props.track.album.release_date), 'Y')
+      : t('components.library.TrackDetail.notApplicable')
+  },
+  {
+    label: t('components.library.TrackDetail.table.release.copyright'),
+    release_value: props.track.copyright || t('components.library.TrackDetail.notApplicable')
+  },
+  {
+    label: t('components.library.TrackDetail.table.release.license'),
+    release_value: license?.name || t('components.library.TrackDetail.notApplicable'),
+  }
+]
+
+const track_details: {
+  label: string;
+  track_value: string | number;
+  link?: { name: string; params: { id: number } };
+}[] = [
+  {
+    label: t('components.library.TrackDetail.table.track.duration'),
+    track_value: upload?.value.duration ? time.parse(upload.duration) : t('components.library.TrackDetail.notApplicable')
+  },
+  {
+    label:
+    t('components.library.TrackDetail.table.track.size'),
+    track_value: upload?.value.size ? humanSize(upload.size) : t('components.library.TrackDetail.notApplicable')
+  },
+  {
+    label: t('components.library.TrackDetail.table.track.codec'),
+    track_value: upload?.value.extension || t('components.library.TrackDetail.notApplicable')
+  },
+  {
+    label:
+    t('components.library.TrackDetail.table.track.bitrate.label'),
+    track_value: upload?.value.bitrate
+      ? t('components.library.TrackDetail.table.track.bitrate.value', {bitrate: humanSize(upload.bitrate)})
+      : t('components.library.TrackDetail.notApplicable')
+  },
+  {
+    label: t('components.library.TrackDetail.table.track.downloads'),
+    track_value: props.track.downloads_count
+  }
+]
 </script>
 
 <template>
@@ -66,73 +143,38 @@ watchEffect(() => {
 
     <Layout flex style="gap: 24px;">
       <Layout stack style="flex: 1; gap: 0;">
-        <h2>Release Details</h2>
-        <Activity
-          :label="t('components.library.TrackDetail.table.release.artist')"
-          :value="track.artist_credit.map(ac => ac.credit).join(', ')"
-          :link="track.artist_credit.length > 0
-            ? {
-                name: 'library.artists.detail',
-                params: { id: track.artist_credit[0].artist.id }
-              }
-            : undefined"
-          :is-first="true"
+        <Section
+          alignLeft
+          h2="Release Details"
+          :action="{
+            text:'View on MusicBrainz',
+            to: musicbrainzUrl
+          }"
+          icon="bi-box-arrow-up-right"
         />
-        <Activity
-          :label="track.album?.artist_credit?.[0].artist.content_category === 'music'
-            ? t('components.library.TrackDetail.table.release.album')
-            : t('components.library.TrackDetail.table.release.series')"
-          :value="track.album?.title || t('components.library.TrackDetail.notApplicable')"
-          :link="track.album
-            ? {
-                name: 'library.albums.detail',
-                params: { id: track.album.id }
-              }
-            : undefined"
-        />
-        <Activity
-          :label="t('components.library.TrackDetail.table.release.year')"
-          :value="track.album?.release_date
-            ? momentFormat(new Date(track.album.release_date), 'Y')
-            : t('components.library.TrackDetail.notApplicable')"
-        />
-        <Activity
-          :label="t('components.library.TrackDetail.table.release.copyright')"
-          :value="track.copyright || t('components.library.TrackDetail.notApplicable')"
-        />
-        <Activity
-          :label="t('components.library.TrackDetail.table.release.license')"
-          :value="license?.name || t('components.library.TrackDetail.notApplicable')"
-          :is-last="true"
-        />
+        <Layout flex class="details" v-for="item in release_details" key="label"
+          style="min-width: 120px;"
+        >
+          <span class="label">{{ item.label }}</span>
+          <Spacer h grow />
+          <Link v-if="item.link" class="value" :to="item.link">{{ item.release_value }}</Link>
+          <span v-else class="value">{{ item.release_value }}</span>
+        </Layout>
       </Layout>
 
       <Layout stack style="flex: 1; gap: 0;">
-        <h2>Track Details</h2>
-        <Activity
-          :label="t('components.library.TrackDetail.table.track.duration')"
-          :value="upload?.duration ? time.parse(upload.duration) : t('components.library.TrackDetail.notApplicable')"
-          :is-first="true"
+        <Section
+          alignLeft
+          h2="Track Details"
         />
-        <Activity
-          :label="t('components.library.TrackDetail.table.track.size')"
-          :value="upload?.size ? humanSize(upload.size) : t('components.library.TrackDetail.notApplicable')"
-        />
-        <Activity
-          :label="t('components.library.TrackDetail.table.track.codec')"
-          :value="upload?.extension || t('components.library.TrackDetail.notApplicable')"
-        />
-        <Activity
-          :label="t('components.library.TrackDetail.table.track.bitrate.label')"
-          :value="upload?.bitrate
-            ? t('components.library.TrackDetail.table.track.bitrate.value', {bitrate: humanSize(upload.bitrate)})
-            : t('components.library.TrackDetail.notApplicable')"
-        />
-        <Activity
-          :label="t('components.library.TrackDetail.table.track.downloads')"
-          :value="track.downloads_count"
-          :is-last="true"
-        />
+        <Layout flex class="details" v-for="item in track_details" key="label"
+          style="min-width: 120px;"
+        >
+          <span class="label">{{ item.label }}</span>
+          <Spacer h grow />
+          <Link v-if="item.link" class="value" :to="item.link">{{ item.track_value }}</Link>
+          <span v-else class="value">{{ item.track_value }}</span>
+        </Layout>
       </Layout>
     </Layout>
 
@@ -152,10 +194,45 @@ watchEffect(() => {
   </Layout>
 </template>
 
-<style scoped>
+<style lang="scss">
 .channel-image {
   width: 300px;
   height: 300px;
   border: none;
 }
+
+.details {
+  padding: 0 16px;
+  height: 72px;
+  align-items: center;
+  border-top: 1px solid;
+
+  @include light-theme {
+    border-color: var(--fw-gray-300);
+  }
+  @include dark-theme {
+    border-color: var(--fw-gray-800);
+  }
+
+  .label {
+    font-weight: 800;
+
+    @include light-theme {
+      color: var(--fw-gray-600);
+    }
+
+    @include dark-theme {
+      color: var(--fw-gray-500);
+    }
+  }
+
+  a.value {
+    text-decoration: underline;
+  }
+
+  &:last-child {
+    border-bottom: 1px solid;
+  }
+}
+
 </style>
