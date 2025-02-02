@@ -1,14 +1,22 @@
 <script setup lang="ts">
-import { nextTick, computed, ref, type ComputedRef } from 'vue'
+import { nextTick, computed, ref, type ComputedRef, onMounted } from 'vue'
 import { useTextareaAutosize, computedWithControl, useManualRefHistory, watchDebounced } from '@vueuse/core'
 
 import Button from './Button.vue'
+import Spacer from './Spacer.vue'
 import Markdown from './Markdown.vue'
-import Layout from '~/components/ui/Layout.vue'
+import Layout from './Layout.vue'
 
-const { max=Infinity, placeholder='', ...restProps } = defineProps<{ max?:number,placeholder?:string, label?:string }>()
+const { charLimit = Infinity, placeholder = '', initialLines: minLines=3, ...props } = defineProps<{
+  label?: string,
+  placeholder?: string,
+  charLimit?: number,
+  initialLines?: number | string,
+  autofocus?: true,
+  required?: true
+}>()
 
-const model = defineModel<string>({ default: '' })
+const model = defineModel<string>({ required: true })
 
 const { undo, redo, commit: commitHistory, last } = useManualRefHistory(model)
 const { textarea, triggerResize } = useTextareaAutosize({ input: model })
@@ -37,7 +45,7 @@ const lineNumber = computedWithControl(
 const updateLineNumber = () => setTimeout(lineNumber.trigger, 0)
 
 const currentLine = computed({
-  get: () => model.value.split('\n')[lineNumber.value],
+  get: () => (model.value.split('\n')[model.value.split('\n').length>lineNumber.value ? lineNumber.value : 0]),
   set: (line) => {
     const content = model.value.split('\n')
     content[lineNumber.value] = line
@@ -175,17 +183,20 @@ const link = async () => {
 
 // Fix focus
 const focus = () => textarea.value.focus()
+onMounted(() => {
+  if (props.autofocus) focus();
+})
 </script>
 
 <template>
-  <Layout stack no-gap label
+  <Layout stack gap-8 label
     class="funkwhale textarea-label"
   >
     <span v-if="$slots['label']" class="label">
       <slot name="label" />
     </span>
-    <span v-if="restProps.label" class="label">
-      {{ restProps.label }}
+    <span v-if="props.label" class="label">
+      {{ props.label }}
     </span>
     <div :class="{ 'has-preview': preview }" class="funkwhale textarea" @mousedown.prevent="focus" @mouseup.prevent="focus">
       <Markdown :md="model" class="preview" />
@@ -193,31 +204,47 @@ const focus = () => textarea.value.focus()
         @keydown.right="updateLineNumber" @keydown.up="updateLineNumber" @keydown.down="updateLineNumber"
         @keydown.enter="newline" @keydown.ctrl.shift.z.exact.prevent="redo" @keydown.ctrl.z.exact.prevent="undo"
         @keydown.ctrl.b.exact.prevent="bold" @keydown.ctrl.i.exact.prevent="italics"
-        @keydown.ctrl.shift.x.exact.prevent="strikethrough" @keydown.ctrl.k.exact.prevent="link" :maxlength="max"
-        :placeholder="placeholder" v-model="model" id="textarea_id" />
-      <div class="textarea-buttons">
-        <Button ghost @click="preview = !preview" icon="bi-eye" color="secondary" :aria-pressed="preview || undefined" />
-
-        <div class="separator" />
-
-        <Button ghost @click="heading1" icon="bi-type-h1" color="secondary" :aria-pressed="isHeading1 || undefined" :disabled="preview" />
-        <Button ghost @click="heading2" icon="bi-type-h2" color="secondary" :aria-pressed="isHeading2 || undefined" :disabled="preview" />
-        <Button ghost @click="paragraph" icon="bi-paragraph" color="secondary" :aria-pressed="isParagraph || undefined" :disabled="preview" />
-        <Button ghost @click="quote" icon="bi-quote" color="secondary" :aria-pressed="isQuote || undefined" :disabled="preview" />
-        <Button ghost @click="orderedList" icon="bi-list-ol" color="secondary" :aria-pressed="isOrderedList || undefined"
+        @keydown.ctrl.shift.x.exact.prevent="strikethrough" @keydown.ctrl.k.exact.prevent="link" :maxlength="charLimit"
+        v-bind="$attrs"
+        :required="required"
+        :placeholder="placeholder" v-model="model" id="textarea_id" :rows="initialLines"
+        :style="`min-height:${((typeof(initialLines) === 'string' ? parseInt(initialLines) : (initialLines ?? 3)) + 1.2) * 1.5}rem`"
+        />
+      <label class="textarea-buttons"
+        :for="preview ? 'expanded-preview-button' : 'nothing'"
+      >
+        <Button ghost square-small @click="paragraph" icon="bi-paragraph" :aria-pressed="isParagraph || undefined" :disabled="preview" />
+        <Button ghost square-small @click="heading1" icon="bi-type-h1" :aria-pressed="isHeading1 || undefined" :disabled="preview" />
+        <Button ghost square-small @click="heading2" icon="bi-type-h2" :aria-pressed="isHeading2 || undefined" :disabled="preview" />
+        <Button ghost square-small @click="quote" icon="bi-quote" :aria-pressed="isQuote || undefined" :disabled="preview" />
+        <Button ghost square-small @click="orderedList" icon="bi-list-ol" :aria-pressed="isOrderedList || undefined"
           :disabled="preview" />
-        <Button ghost @click="unorderedList" icon="bi-list-ul" color="secondary" :aria-pressed="isUnorderedList || undefined"
+        <Button ghost square-small @click="unorderedList" icon="bi-list-ul" :aria-pressed="isUnorderedList || undefined"
           :disabled="preview" />
 
-        <div class="separator" />
+        <Spacer />
 
-        <Button ghost @click="bold" icon="bi-type-bold" color="secondary" :disabled="preview" />
-        <Button ghost @click="italics" icon="bi-type-italic" color="secondary" :disabled="preview" />
-        <Button ghost @click="strikethrough" icon="bi-type-strikethrough" color="secondary" :disabled="preview" />
-        <Button ghost @click="link" icon="bi-link-45deg" color="secondary" :disabled="preview" />
+        <Button ghost square-small @click="bold" icon="bi-type-bold" :disabled="preview" />
+        <Button ghost square-small @click="italics" icon="bi-type-italic" :disabled="preview" />
+        <Button ghost square-small @click="strikethrough" icon="bi-type-strikethrough" :disabled="preview" />
+        <Button ghost square-small @click="link" icon="bi-link-45deg" :disabled="preview" />
 
-        <span v-if="max !== Infinity && typeof max === 'number'" class="letter-count">{{ max - model.length }}</span>
-      </div>
+        <span v-if="charLimit !== Infinity && typeof charLimit === 'number'" class="letter-count">{{ charLimit - model.length }}</span>
+
+        <Spacer />
+
+        <Spacer h grow v-if="!$slots.default"/>
+
+        <slot />
+
+        <Button ghost low-height min-content
+          id="expanded-preview-button"
+          @click="preview = !preview"
+          icon="bi-eye"
+          :aria-pressed="preview || undefined">
+            Preview
+        </Button>
+      </label>
     </div>
   </Layout>
 </template>
