@@ -18,7 +18,7 @@ const props = defineProps<{
   round?: boolean
   icon?: string | `right ${string}`
 
-  onClick?: (...args: any[]) => void | Promise<void>
+  onClick?: (...args: any[]) => void | Promise<void> // The default fallback is `submit`
 
   split?: boolean  // Add this prop for split button support
   splitIcon?: string  // Add this prop for the split button icon
@@ -142,6 +142,7 @@ onMounted(() => {
     'is-shadow': shadow,
   }"
   @click="click"
+  :type="onClick ? 'button' : 'submit' /* Prevents default `submit` if onCLick is set */"
 >
   <i v-if="icon && !icon.startsWith('right ')" :class="['bi', icon]" />
   <span v-if="!isIconOnly">

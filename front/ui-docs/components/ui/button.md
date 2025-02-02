@@ -36,6 +36,22 @@ Buttons are UI elements that users can interact with to perform actions and mani
   & AlignmentProps
 ```
 
+## Action
+
+[The default action of buttons is `submit` \[mdn\]](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#type). Specify an `onClick` function to change the behavior of a button.
+
+```vue-html
+<form>
+  <Button>Without `onClick`</Button>
+  <Button :onClick="() => {}">With `onClick`</Button>
+</form>
+```
+
+<form>
+  <Button>Without `onClick`</Button>
+  <Button :onClick="() => {}">With `onClick`</Button>
+</form>
+
 ## Button colors
 
 Buttons come in different types depending on the type of action they represent.
