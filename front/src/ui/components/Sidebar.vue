@@ -16,7 +16,7 @@ import { useRoute } from 'vue-router'
 const isCollapsed = ref(true)
 
 const route = useRoute()
-watch(() => route.path, () => ( isCollapsed.value = true ))
+watch(() => route.path, () => isCollapsed.value = true)
 
 const searchQuery = ref('')
 

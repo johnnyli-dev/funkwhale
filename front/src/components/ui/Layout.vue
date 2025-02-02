@@ -44,7 +44,7 @@ const attributes = computed(() => ({
   </component>
 </template>
 
-<style module>
+<style module lang="scss">
 .layout {
   transition: all .15s;
 

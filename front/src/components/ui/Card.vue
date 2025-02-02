@@ -119,7 +119,7 @@ const attributes = computed(() =>
   </Layout>
 </template>
 
-<style module>
+<style module lang="scss">
 .card {
   --fw-card-padding: v-bind("'small' in props ? '16px' : '24px'");
 
