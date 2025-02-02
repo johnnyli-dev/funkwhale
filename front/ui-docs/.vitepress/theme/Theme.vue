@@ -55,8 +55,33 @@ const { Theme } = DefaultTheme
   }
 }
 
-.preview,
-.vp-doc .preview {
+:has(.vp-doc) .container .items {
+  background: light-dark(var(--fw-beige-100), var(--fw-gray-960));
+}
+
+.vp-doc .custom-block{
+  margin-left: -2px;
+
+  /* background-color: transparent; */
+  border-width: 0;
+  border-radius: 0;
+  border-left-width: 4px;
+
+  --vp-custom-block-details-border: currentcolor;
+  &:has(summary:hover){color: var(--fw-blue-400)}
+  --vp-custom-block-details-bg: color-mix(in oklab, var(--vp-custom-block-details-border) 0%, transparent);
+  --vp-custom-block-warning-border: var(--fw-pastel-yellow-4);
+  --vp-custom-block-warning-bg: color-mix(in oklab, var(--vp-custom-block-warning-border) 10%, transparent);
+  --vp-custom-block-info-border: var(--fw-pastel-blue-4);
+  --vp-custom-block-info-bg: color-mix(in oklab, var(--vp-custom-block-info-border) 10%, transparent);
+}
+
+.funkwhale h3 {
+  /* override vitepress */
+  margin:0;
+}
+
+.vp-doc .preview:not(.funkwhale .preview) {
   padding: 16px 0;
   flex-grow: 1;
   border-radius: 8px;
