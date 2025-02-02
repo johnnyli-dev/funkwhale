@@ -1,4 +1,4 @@
-import type { Album, Artist, Content, Track, Actor } from '~/types'
+import type { Album, Content, Track, Actor } from '~/types'
 
 import { i18n } from '~/init/locale'
 
@@ -16,8 +16,8 @@ export interface EditableConfigField extends ConfigField {
   id: EditObjectType
 }
 
-export type EditObject = (Partial<Artist> | Partial<Album> | Partial<Track>) & { attributed_to: Actor }
-export type EditObjectType = 'artist' | 'album' | 'track'
+export type EditObject = (Partial<Album> | Partial<Track>) & { attributed_to: Actor }
+export type EditObjectType = 'album' | 'track'
 type Configs = Record<EditObjectType, { fields: (EditableConfigField|ConfigField)[] }>
 
 const getContentValueRepr = (val: Content) => val.text
@@ -48,25 +48,15 @@ export default (): Configs => {
     type: 'tags',
     required: true,
     label: t('composables.moderation.useEditConfigs.tags.label'),
-    getValue: (obj) => { return obj.tags },
+    getValue: (obj) => ({
+      current: obj.tags || [],
+      others: [],
+      custom: [],
+    }),
     getValueRepr: (tags: string[]) => tags.slice().sort().join('\n')
   }
 
   return {
-    artist: {
-      fields: [
-        {
-          id: 'name',
-          type: 'text',
-          required: true,
-          label: t('composables.moderation.useEditConfigs.artist.name'),
-          getValue: (artist) => (artist as Artist).name
-        },
-        description,
-        cover,
-        tags
-      ]
-    },
     album: {
       fields: [
         {

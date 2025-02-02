@@ -20,6 +20,12 @@
     > .pill-content {
       padding: 0.45em 0.75em 0.55em 0.75em;
       white-space: nowrap;
+      min-width: 28px;
+      border-radius: inherit;
+      &:focus-visible, &:focus {
+        outline: 2px solid var(--focus-ring-color);
+        outline-offset: 5px;
+      }
     }
 
     > .pill-image {
