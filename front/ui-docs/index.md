@@ -52,3 +52,11 @@ Check out the design system on our Penpot.
 
 - [Improve the component library](./contributing)
 - [Found a bug? Report it here](https://dev.funkwhale.audio/funkwhale/funkwhale/-/issues/?sort=created_date&state=opened&label_name%5B%5D=Type%3A%3AUX%2FUI&first_page_size=20)
+
+::: warning
+
+vitepress loads some stylesheets on its own, so the styles you see here may differ from those in the funkwhale app or on the homepage and the blog.
+
+You can find these stylesheets in the directory `front/node_modules/vitepress/dist/client/theme-default/styles/`.
+
+:::
