@@ -102,17 +102,23 @@
       border-bottom-left-radius: 0;
     }
   }
+  &:has(>.search)>input {
+    padding-right: 140px;
+  }
 
   > .show-password {
     justify-content:center;
   }
-
   &:has(>.show-password)>input {
     padding-right: 40px;
   }
 
-  &:has(>.search)>input {
-    padding-right: 140px;
+  >.reset {
+    min-width: auto;
+    margin: 4px;
+
+    // Make button fit snuggly into rounded border
+    border-radius: 4px;
   }
 }
 

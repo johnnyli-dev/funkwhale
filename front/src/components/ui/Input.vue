@@ -2,13 +2,12 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n';
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
-import { color } from "~/composables/color.ts";
+import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from "~/composables/color.ts";
 
 import Button from "~/components/ui/Button.vue"
 import Layout from "~/components/ui/Layout.vue"
 
-const props = withDefaults(
-  defineProps<{
+const { icon, placeholder, ...props } = defineProps<{
     icon?: string;
     placeholder?: string;
     password?: true;
@@ -16,14 +15,10 @@ const props = withDefaults(
     numeric?: true;
     label?: string;
     autofocus?: boolean;
-    raised?: boolean;
-  }>(),
-  {
-    raised: false, // Default value
-  }
-);
-
-const { icon, placeholder, ...restProps } = props;
+    reset?: () => void;
+  } & (ColorProps | DefaultProps | PastelProps )
+    & VariantProps
+    & RaisedProps>()
 
 // TODO(A11y): Add `inputmode="numeric" pattern="[0-9]*"` to input if model type is number:
 // https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/
@@ -37,9 +32,9 @@ onKeyboardShortcut('escape', () => showPassword.value = false)
 // TODO: Implement `copy password` button?
 
 const attributes = computed(() => ({
-  ...(restProps.password && !showPassword.value? {type: 'password'} : {}),
-  ...(restProps.search? {type: 'search'} : {}),
-  ...(restProps.numeric? {type: 'numeric'} : {}),
+  ...(props.password && !showPassword.value? {type: 'password'} : {}),
+  ...(props.search? {type: 'search'} : {}),
+  ...(props.numeric? {type: 'numeric'} : {}),
 }))
 
 const { t } = useI18n()
@@ -47,10 +42,10 @@ const { t } = useI18n()
 const input = ref()
 
 onMounted(() => {
-  if (restProps.autofocus) input.value.focus();
+  if (props.autofocus) input.value.focus();
 })
 
-const model = defineModel<string|number>()
+const model = defineModel<string|number>({ required: true })
 </script>
 
 <template>
@@ -62,8 +57,8 @@ const model = defineModel<string|number>()
       <slot name="label" />
     </span>
 
-    <span v-if="restProps.label" class="label">
-      {{ restProps.label }}
+    <span v-if="props.label" class="label">
+      {{ props.label }}
     </span>
 
     <input
@@ -82,7 +77,7 @@ const model = defineModel<string|number>()
     </div>
 
     <!-- Search -->
-    <div v-if="restProps.search" class="prefix">
+    <div v-if="props.search" class="prefix">
       <i class="bi bi-search" />
     </div>
 
@@ -96,7 +91,7 @@ const model = defineModel<string|number>()
 
     <!-- Password -->
     <button
-      v-if="restProps.password"
+      v-if="props.password"
       style="background:transparent; border:none; appearance:none;"
       role="switch"
       type="button"
@@ -110,12 +105,22 @@ const model = defineModel<string|number>()
     <!-- Search -->
     <Button
       solid primary
-      type="submit"
-      v-if="restProps.search"
+      v-if="props.search"
       class="input-right search"
     >
       {{ t('components.Sidebar.link.search') }}
     </Button>
+
+    <!-- Reset -->
+
+    <Button
+      ghost primary square-small
+      v-if="props.reset"
+      icon="bi-arrow-counterclockwise"
+      class="input-right reset"
+      :onClick="reset"
+      :title="t('components.library.EditForm.button.reset')"
+    />
   </Layout>
 </template>
 
