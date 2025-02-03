@@ -41,7 +41,7 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
         class="funkwhale overlay"
       >
         <div @click.stop
-          class="funkwhale modal raised"
+          class="funkwhale modal"
           :class="[
             modalClasses,
             { 'destructive': destructive }
