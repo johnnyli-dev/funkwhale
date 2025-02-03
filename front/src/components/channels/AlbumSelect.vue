@@ -40,6 +40,7 @@ const fetchData = async () => {
     }
   })
 
+  console.log("I found another album with artist", props.channel?.artist.name, ":", response.data.results)
   albums.push(...response.data.results)
   isLoading.value = false
 }
@@ -57,6 +58,7 @@ watch(() => props.channel, fetchData, { immediate: true })
         {{ t('components.channels.AlbumSelect.label.album') }}
       </span>
     </label>
+    {{ albums }}
     <select
       id="album-dropdown"
       v-model="value"

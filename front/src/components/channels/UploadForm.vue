@@ -89,7 +89,7 @@ const fetchChannels = async () => {
   availableChannels.loading = false
 }
 
-const selectedChannel = computed(() => availableChannels.channels.find((channel) => channel.uuid === values.channel) ?? null)
+const selectedChannel = computed(() => availableChannels.channels[0])
 
 //
 // Quota and space
@@ -303,49 +303,6 @@ fetchChannels()
 fetchQuota()
 
 //
-// Dropdown
-//
-const el = useCurrentElement()
-watch(() => availableChannels.channels, () => {
-  $(el.value).find('#channel-dropdown').dropdown({
-    onChange (value) {
-      values.channel = value
-    },
-    values: availableChannels.channels.map((channel) => {
-      const value = {
-        name: channel.artist?.name ?? '',
-        value: channel.uuid,
-        selected: props.channel?.uuid === channel.uuid
-      } as {
-        name: string
-        value: string
-        selected: boolean
-        image?: string
-        imageClass?: string
-        icon?: string
-        iconClass?: string
-      }
-
-      if (channel.artist?.cover?.urls.medium_square_crop) {
-        value.image = store.getters['instance/absoluteUrl'](channel.artist.cover.urls.medium_square_crop)
-        value.imageClass = channel.artist.content_category !== 'podcast'
-          ? 'ui image avatar'
-          : 'ui image'
-      } else {
-        value.icon = 'user'
-        value.iconClass = channel.artist?.content_category !== 'podcast'
-          ? 'circular icon'
-          : 'bordered icon'
-      }
-
-      return value
-    })
-  })
-
-  $(el.value).find('#channel-dropdown').dropdown('hide')
-})
-
-//
 // Step
 //
 const step = ref<1 | 2 | 3>(1)
@@ -454,15 +411,8 @@ defineExpose({
     </div>
     <div :class="['ui', 'required', {hidden: step > 1}, 'field']">
       <label for="channel-dropdown">
-        {{ t('components.channels.UploadForm.label.channel') }}
+        {{ t('components.channels.UploadForm.label.channel') }}: {{ selectedChannel?.artist.name }}
       </label>
-      <div
-        id="channel-dropdown"
-        class="ui search normal selection dropdown"
-      >
-        <div class="text" />
-        <i class="dropdown icon" />
-      </div>
     </div>
     <album-select
       v-model.number="values.album"
