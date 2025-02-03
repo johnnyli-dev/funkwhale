@@ -42,6 +42,7 @@ export default defineConfig({
                 ],
               },
               { text: 'Input', link: '/components/ui/input' },
+              { text: 'Slider', link: '/components/ui/slider' },
               { text: 'Popover (Dropdown Menu)', link: '/components/ui/popover' },
               { text: 'Textarea', link: '/components/ui/textarea' },
               { text: 'Toggle', link: '/components/ui/toggle' },
