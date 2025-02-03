@@ -108,7 +108,7 @@ const channels = [0,1,2,3,4].map(dummyChannel)
     <Layout flex style="place-content:center" v-if="state.page === 'selectDestination'">
         <Card small solid secondary title="Music"
             @click="destinationSelected('channel')"
-            icon="bi-upload"
+            icon="bi-upload primary solid"
         >
             <template #image>
                 <i class="bi bi-music-note-beamed solid primary" :class="$style.icon"></i>
@@ -117,7 +117,7 @@ const channels = [0,1,2,3,4].map(dummyChannel)
         </Card>
         <Card small solid secondary title="Podcast"
             @click="destinationSelected('podcast')"
-            icon="bi-upload"
+            icon="bi-upload primary solid"
         >
             <template #image>
                 <i class="bi bi-mic-fill solid primary" :class="$style.icon"></i>
@@ -155,8 +155,7 @@ const channels = [0,1,2,3,4].map(dummyChannel)
     </Layout>
 
     <template #actions>
-      <Button secondary
-      >
+      <Button secondary>
         Cancel
       </Button>
       <Button disabled v-if="state.page === 'selectDestination'">
@@ -176,5 +175,6 @@ const channels = [0,1,2,3,4].map(dummyChannel)
         padding:28px;
         inset:0;
         display:block;
+        text-align: center;
     }
 </style>

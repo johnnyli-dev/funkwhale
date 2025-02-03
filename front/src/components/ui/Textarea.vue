@@ -213,21 +213,21 @@ onMounted(() => {
       <label class="textarea-buttons"
         :for="preview ? 'expanded-preview-button' : 'nothing'"
       >
-        <Button ghost square-small @click="paragraph" icon="bi-paragraph" :aria-pressed="isParagraph || undefined" :disabled="preview" />
-        <Button ghost square-small @click="heading1" icon="bi-type-h1" :aria-pressed="isHeading1 || undefined" :disabled="preview" />
-        <Button ghost square-small @click="heading2" icon="bi-type-h2" :aria-pressed="isHeading2 || undefined" :disabled="preview" />
-        <Button ghost square-small @click="quote" icon="bi-quote" :aria-pressed="isQuote || undefined" :disabled="preview" />
-        <Button ghost square-small @click="orderedList" icon="bi-list-ol" :aria-pressed="isOrderedList || undefined"
+        <Button secondary square-small @click="paragraph" icon="bi-paragraph" :aria-pressed="isParagraph || undefined" :disabled="preview" />
+        <Button secondary square-small @click="heading1" icon="bi-type-h1" :aria-pressed="isHeading1 || undefined" :disabled="preview" />
+        <Button secondary square-small @click="heading2" icon="bi-type-h2" :aria-pressed="isHeading2 || undefined" :disabled="preview" />
+        <Button secondary square-small @click="quote" icon="bi-quote" :aria-pressed="isQuote || undefined" :disabled="preview" />
+        <Button secondary square-small @click="orderedList" icon="bi-list-ol" :aria-pressed="isOrderedList || undefined"
           :disabled="preview" />
-        <Button ghost square-small @click="unorderedList" icon="bi-list-ul" :aria-pressed="isUnorderedList || undefined"
+        <Button secondary square-small @click="unorderedList" icon="bi-list-ul" :aria-pressed="isUnorderedList || undefined"
           :disabled="preview" />
 
         <Spacer />
 
-        <Button ghost square-small @click="bold" icon="bi-type-bold" :disabled="preview" />
-        <Button ghost square-small @click="italics" icon="bi-type-italic" :disabled="preview" />
-        <Button ghost square-small @click="strikethrough" icon="bi-type-strikethrough" :disabled="preview" />
-        <Button ghost square-small @click="link" icon="bi-link-45deg" :disabled="preview" />
+        <Button secondary square-small @click="bold" icon="bi-type-bold" :disabled="preview" />
+        <Button secondary square-small @click="italics" icon="bi-type-italic" :disabled="preview" />
+        <Button secondary square-small @click="strikethrough" icon="bi-type-strikethrough" :disabled="preview" />
+        <Button secondary square-small @click="link" icon="bi-link-45deg" :disabled="preview" />
 
         <span v-if="charLimit !== Infinity && typeof charLimit === 'number'" class="letter-count">{{ charLimit - model.length }}</span>
 
@@ -237,7 +237,7 @@ onMounted(() => {
 
         <slot />
 
-        <Button ghost low-height min-content
+        <Button secondary low-height min-content
           id="expanded-preview-button"
           @click="preview = !preview"
           icon="bi-eye"
