@@ -241,6 +241,7 @@ const isOpen = computed({
           solid
           small
           primary
+          style="text-align: center;"
           @click="store.commit('ui/toggleModal', 'subscribe')"
           :aria-pressed="store.state.ui.modalsOpen.has('subscribe') || undefined"
         >
@@ -254,6 +255,7 @@ const isOpen = computed({
           solid
           small
           primary
+          style="text-align: center;"
           @click="store.commit('ui/toggleModal', 'upload')"
           :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
         >
