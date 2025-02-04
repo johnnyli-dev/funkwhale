@@ -10,8 +10,9 @@ import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 import PlaylistWidget from '~/components/playlists/Widget.vue'
 import TrackWidget from '~/components/audio/track/Widget.vue'
 import AlbumWidget from '~/components/album/Widget.vue'
-import Layout from '~/components/ui/Layout.vue'
 import Header from '~/components/ui/Header.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Section from '~/components/ui/Section.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import useLogger from '~/composables/useLogger'
@@ -62,7 +63,7 @@ fetchData()
 </script>
 
 <template>
-  <Layout main stack noGap
+  <Layout main stack gap-64
     :key="route?.name ?? undefined"
     v-title="labels.title"
   >
@@ -76,42 +77,37 @@ fetchData()
     </template>
   </playlist-widget>
 
-  <template v-if="scope === 'all'">
-    <h2>{{ t('components.library.Home.header.newChannels') }}</h2>
-    <channels-widget
-      :show-modification-date="true"
-      :limit="12"
-      :filters="{ordering: '-creation_date', external: 'true'}"
+  <Section
+    v-if="scope === 'all'"
+    alignLeft
+    :h2="t('components.library.Home.header.newChannels')"
+  />
+  <channels-widget
+    :show-modification-date="true"
+    :limit="12"
+    :filters="{ordering: '-creation_date', external: 'true'}"
+  />
+  <Section
+    alignLeft
+    :h2="t('components.library.Home.header.recentlyListened')"
+  />
+    <track-widget
+      :url="'history/listenings/'"
+      :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
+      :websocket-handlers="['Listen']"
     />
-  </template>
-
-    <Section alignLeft>
-      <track-widget
-        :url="'history/listenings/'"
-        :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
-        :websocket-handlers="['Listen']"
-      >
-        <template #title>
-          {{ t('components.library.Home.header.recentlyListened') }}
-        </template>
-      </track-widget>
-    </Section>
-    <Section>
-      <track-widget
-        :url="'favorites/tracks/'"
-        :filters="{scope: scope, ordering: '-creation_date'}"
-      >
-        <template #title>
-          {{ t('components.library.Home.header.recentlyFavorited') }}
-        </template>
-      </track-widget>
-    </Section>
-    <Section>
-      <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
-        <template #title>
-          {{ t('components.library.Home.header.recentlyAdded') }}
-        </template>
-      </album-widget>
-    </Section>
+  <Section
+    alignLeft
+    :h2="t('components.library.Home.header.recentlyFavorited')"
+  />
+    <track-widget
+      :url="'favorites/tracks/'"
+      :filters="{scope: scope, ordering: '-creation_date'}"
+    />
+  <Section
+    alignLeft
+    :h2="t('components.library.Home.header.recentlyAdded')"
+  />
+    <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}"/>
   </Layout>
 </template>

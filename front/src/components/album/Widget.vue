@@ -11,6 +11,7 @@ import axios from 'axios'
 import AlbumCard from '~/components/album/Card.vue'
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/Spacer.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -71,7 +72,7 @@ watch(
 </script>
 
 <template>
-  <h3
+  <h2
     v-if="!!$slots.title"
     class="ui header"
   >
@@ -80,26 +81,23 @@ watch(
       v-if="showCount"
       class="ui tiny circular label"
     >{{ count }}</span>
-  </h3>
+  </h2>
   <slot />
   <inline-search-bar
     v-if="search"
     v-model="query"
     @search="performSearch"
   />
-  <div style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;">
-    <div
-      v-if="isLoading"
-      class="ui inverted active dimmer"
-    >
-      <div class="ui loader" />
-    </div>
-    <album-card
-      v-for="album in albums"
-      :key="album.id"
-      :album="album"
-    />
-  </div>
+  <template v-if="!isLoading && albums.length >= 0">
+    <Layout flex>
+      <Loader v-if="isLoading" />
+      <album-card
+        v-for="album in albums"
+        :key="album.id"
+        :album="album"
+      />
+    </Layout>
+  </template>
   <slot
     v-if="!isLoading && albums.length === 0"
     name="empty-state"

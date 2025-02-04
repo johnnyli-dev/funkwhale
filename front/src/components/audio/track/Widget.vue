@@ -13,6 +13,7 @@ import useWebSocketHandler from '~/composables/useWebSocketHandler'
 import Button from '~/components/ui/Button.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
+import Section from '~/components/ui/Section.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Loader from '~/components/ui/Loader.vue'
@@ -38,7 +39,7 @@ const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
   isActivity: true,
   showCount: false,
-  limit: 5,
+  limit: 9,
   itemClasses: '',
   websocketHandlers: () => []
 })
@@ -108,13 +109,13 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
 <template>
 <!-- TODO: Use activity.vue -->
   <div class="component-track-widget">
-    <h3 v-if="!!$slots.title">
+    <h2 v-if="!!$slots.title">
       <slot name="title" />
       <span
         v-if="showCount"
         class="ui tiny circular label"
       >{{ count }}</span>
-    </h3>
+    </h2>
     <Alert
       v-if="count === 0"
       blue
@@ -124,8 +125,9 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
       {{ t('components.audio.track.Widget.empty.noResults') }}
       <Loader v-if="isLoading" />
     </Alert>
-    <div
+    <Section
       v-if="count > 0"
+      medium-items
     >
       <div class="funkwhale activity"
         v-for="object in objects"
@@ -144,7 +146,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
             alt=""
           >
           <img
-            v-else-if="object.track.artist_credit && object.track.artist_credit.length > 0"
+            v-else-if="object.track.artist_credit && object.track.artist_credit.length > 1"
             v-lazy="getArtistCoverUrl(object.track.artist_credit)"
             alt=""
           >
@@ -163,52 +165,51 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
               {{ object.track.title }}
             </router-link>
           </div>
-              <div
-                v-if="object.track.artist_credit"
-                class="funkwhale link artist"
+          <div
+            v-if="object.track.artist_credit"
+            class="funkwhale link artist"
+          >
+            <span
+              v-for="ac in object.track.artist_credit"
+              :key="ac.artist.id"
+            >
+              <router-link
+                class="discrete link"
+                :to="{ name: 'library.artists.detail', params: { id: ac.artist.id } }"
               >
-                <span
-                  v-for="ac in object.track.artist_credit"
-                  :key="ac.artist.id"
-                >
-                  <router-link
-                    class="discrete link"
-                    :to="{ name: 'library.artists.detail', params: { id: ac.artist.id } }"
-                  >
-                    {{ ac.credit }}
-                  </router-link>
-                  <span v-if="ac.joinphrase">{{ ac.joinphrase }}</span>
-                </span>
-              </div>
-              <TagsList
-                label-classes="tiny"
-                :truncate-size="20"
-                :limit="2"
-                :show-more="false"
-                :tags="object.track.tags"
-              />
+                {{ ac.credit }}
+              </router-link>
+              <span v-if="ac.joinphrase">{{ ac.joinphrase }}</span>
+            </span>
+          </div>
+          <TagsList
+            label-classes="tiny"
+            :truncate-size="20"
+            :limit="2"
+            :show-more="false"
+            :tags="object.track.tags"
+          />
 
-              <div
-                v-if="isActivity"
-                class="extra"
-              >
-                <router-link
-                  class="funkwhale link user"
-                  :to="{name: 'profile.overview', params: {username: object.actor.name}}"
-                >
-                  <span class="at symbol" />{{ object.actor.name }}
-                </router-link>
-                <span class="right floated"><human-date :date="object.creation_date" /></span>
-              </div>
-            </div>
-            <play-button
-              :account="object.actor"
-              :dropdown-only="true"
-              :track="object.track"
-            />
+          <div
+            v-if="isActivity"
+            class="extra"
+          >
+            <router-link
+              class="funkwhale link user"
+              :to="{name: 'profile.overview', params: {username: object.actor.name}}"
+            >
+              <span class="at symbol" />{{ object.actor.name }}
+            </router-link>
+            <span class="right floated"><human-date :date="object.creation_date" /></span>
           </div>
         </div>
+        <play-button
+          :account="object.actor"
+          :dropdown-only="true"
+          :track="object.track"
+        />
       </div>
+    </Section>
     <Loader v-if="isLoading" />
     <template v-if="nextPage">
       <Spacer :size="16"/>
@@ -219,6 +220,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         {{ t('components.audio.track.Widget.button.more') }}
       </Button>
     </template>
+  </div>
 </template>
 
 
