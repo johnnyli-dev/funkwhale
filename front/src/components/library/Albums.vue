@@ -234,6 +234,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           solid
           small
           primary
+          style="text-align: center;"
           @click="store.commit('ui/toggleModal', 'upload')"
           :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
         >
