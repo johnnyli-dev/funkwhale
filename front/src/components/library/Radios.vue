@@ -113,144 +113,148 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
 </script>
 
 <template>
-  <Layout main stack>
+  <Layout main stack gap-64>
     <Header :h1="t('components.library.Radios.header.browse')" />
     <Section alignLeft :h2="t('components.library.Radios.header.instance')">
-    </Section>
-        <Layout flex>
-          <radio-card
-            v-if="isAuthenticated"
-            :type="'actor-content'"
-            :object-id="store.state.auth.fullUsername"
-          />
-          <radio-card
-            v-if="isAuthenticated && hasFavorites"
-            :type="'favorites'"
-          />
-          <radio-card
-            v-if="scope === 'all'"
-            :type="'random'"
-          />
-          <radio-card
-            v-if="scope === 'me'"
-            :type="'random_library'"
-          />
-          <radio-card :type="'recently-added'" />
-          <radio-card
-            v-if="store.state.auth.authenticated && scope === 'all'"
-            :type="'less-listened'"
-          />
-          <radio-card
-            v-if="store.state.auth.authenticated && scope === 'me'"
-            :type="'less-listened_library'"
-          />
-      </Layout>
-      <Spacer />
-      <Section alignLeft :h2="t('components.library.Radios.header.user')" :action="{ text:t('components.library.Radios.button.create'), to:'/library/radios/build' }" />
-      <Layout flex form
-        :class="['ui', {'loading': isLoading}, 'form']"
-        @submit.prevent="search"
-      >
-        <Input search
-          id="radios-search"
-          v-model="query"
-          name="search"
-          :label="t('components.library.Radios.label.search')"
-          :placeholder="labels.searchPlaceholder"
-        />
-        <Layout stack noGap label for="radios-ordering">
-          <span class="label">
-            {{ t('components.library.Radios.ordering.label') }}
-          </span>
-          <select
-            id="radios-ordering"
-            v-model="ordering"
-            class="dropdown"
-          >
-            <option
-              v-for="(option, key) in orderingOptions"
-              :key="key"
-              :value="option[0]"
-            >
-              {{ sharedLabels.filters[option[1]] }}
-            </option>
-          </select>
-        </Layout>
-        <Layout stack noGap label for="radios-ordering-direction">
-          <span class="label">
-            {{ t('components.library.Radios.ordering.direction.label') }}
-          </span>
-          <select
-            id="radios-ordering-direction"
-            v-model="orderingDirection"
-            class="dropdown"
-          >
-            <option value="+">
-              {{ t('components.library.Radios.ordering.direction.ascending') }}
-            </option>
-            <option value="-">
-              {{ t('components.library.Radios.ordering.direction.descending') }}
-            </option>
-          </select>
-        </Layout>
-        <Layout stack noGap label for="radios-results">
-          <span class="label">
-            {{ t('components.library.Radios.pagination.results') }}
-          </span>
-          <select
-            id="radios-results"
-            v-model="paginateBy"
-            class="dropdown"
-          >
-            <option
-              v-for="opt in paginateOptions"
-              :key="opt"
-              :value="opt"
-            >
-              {{ opt }}
-            </option>
-          </select>
-        </Layout>
-      </Layout>
-      <Alert
-        blue
-        style="align-items: center;"
-        v-if="result && result.results.length === 0"
-      >
-        <i class="bi bi-broadcast-pin" style="font-size: 80px" />
-        <Spacer />
-        {{ t('components.library.Radios.empty.noResults') }}
-        <Spacer />
-        <Button
-          v-if="store.state.auth.authenticated"
-          primary
-          style="align-self:center;"
-          :to="{name: 'library.radios.build'}"
-          icon="bi-boombox-fill"
-        >
-          {{ t('components.library.Radios.button.add') }}
-        </Button>
-      </Alert>
-      <div
-        v-if="result && result.results.length > 0"
-        class="ui cards"
-      >
-        <Pagination
-          v-if="result && result.count > paginateBy"
-          v-model:page="page"
-          :pages="Math.ceil(result.count / paginateBy)"
+        <radio-card
+          v-if="isAuthenticated"
+          :type="'actor-content'"
+          :object-id="store.state.auth.fullUsername"
         />
         <radio-card
-          v-for="radio in result.results"
-          :key="radio.id"
-          type="custom"
-          :custom-radio="radio"
+          v-if="isAuthenticated && hasFavorites"
+          :type="'favorites'"
         />
-        <Pagination
-          v-if="result && result.count > paginateBy"
-          v-model:page="page"
-          :pages="Math.ceil(result.count / paginateBy)"
+        <radio-card
+          v-if="scope === 'all'"
+          :type="'random'"
         />
-      </div>
+        <radio-card
+          v-if="scope === 'me'"
+          :type="'random_library'"
+        />
+        <radio-card :type="'recently-added'" />
+        <radio-card
+          v-if="store.state.auth.authenticated && scope === 'all'"
+          :type="'less-listened'"
+        />
+        <radio-card
+          v-if="store.state.auth.authenticated && scope === 'me'"
+          :type="'less-listened_library'"
+        />
+    </Section>
+    <Section
+      alignLeft
+      no-items
+      solid
+      primary
+      icon="bi-plus"
+      :h2="t('components.library.Radios.header.user')"
+      :action="{ text:t('components.library.Radios.button.create'), to:'/library/radios/build' }"
+    />
+    <Layout flex form
+      :class="['ui', {'loading': isLoading}, 'form']"
+      @submit.prevent="search"
+    >
+      <Input search
+        id="radios-search"
+        v-model="query"
+        name="search"
+        :label="t('components.library.Radios.label.search')"
+        :placeholder="labels.searchPlaceholder"
+      />
+      <Layout stack noGap label for="radios-ordering">
+        <span class="label">
+          {{ t('components.library.Radios.ordering.label') }}
+        </span>
+        <select
+          id="radios-ordering"
+          v-model="ordering"
+          class="dropdown"
+        >
+          <option
+            v-for="(option, key) in orderingOptions"
+            :key="key"
+            :value="option[0]"
+          >
+            {{ sharedLabels.filters[option[1]] }}
+          </option>
+        </select>
+      </Layout>
+      <Layout stack noGap label for="radios-ordering-direction">
+        <span class="label">
+          {{ t('components.library.Radios.ordering.direction.label') }}
+        </span>
+        <select
+          id="radios-ordering-direction"
+          v-model="orderingDirection"
+          class="dropdown"
+        >
+          <option value="+">
+            {{ t('components.library.Radios.ordering.direction.ascending') }}
+          </option>
+          <option value="-">
+            {{ t('components.library.Radios.ordering.direction.descending') }}
+          </option>
+        </select>
+      </Layout>
+      <Layout stack noGap label for="radios-results">
+        <span class="label">
+          {{ t('components.library.Radios.pagination.results') }}
+        </span>
+        <select
+          id="radios-results"
+          v-model="paginateBy"
+          class="dropdown"
+        >
+          <option
+            v-for="opt in paginateOptions"
+            :key="opt"
+            :value="opt"
+          >
+            {{ opt }}
+          </option>
+        </select>
+      </Layout>
+    </Layout>
+    <Alert
+      blue
+      style="align-items: center;"
+      v-if="result && result.results.length === 0"
+    >
+      <i class="bi bi-broadcast-pin" style="font-size: 80px" />
+      <Spacer />
+      {{ t('components.library.Radios.empty.noResults') }}
+      <Spacer />
+      <Button
+        v-if="store.state.auth.authenticated"
+        primary
+        style="align-self:center;"
+        :to="{name: 'library.radios.build'}"
+        icon="bi-boombox-fill"
+      >
+        {{ t('components.library.Radios.button.add') }}
+      </Button>
+    </Alert>
+    <Layout flex
+      v-if="result && result.results.length > 0"
+    >
+      <Pagination
+        v-if="result && result.count > paginateBy"
+        v-model:page="page"
+        :pages="Math.ceil(result.count / paginateBy)"
+      />
+      <radio-card
+        v-for="radio in result.results"
+        :key="radio.id"
+        type="custom"
+        :custom-radio="radio"
+      />
+      <Pagination
+        v-if="result && result.count > paginateBy"
+        v-model:page="page"
+        :pages="Math.ceil(result.count / paginateBy)"
+      />
+    </Layout>
   </Layout>
 </template>

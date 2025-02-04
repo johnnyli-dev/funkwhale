@@ -39,6 +39,7 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
   <Card
     v-if="radio.id"
     small
+    blue
     :title="radio.name"
     :to="{name: 'library.radios.detail', params: {id: radio.id}}"
   >
@@ -82,19 +83,20 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
   <Card
     v-else
     small
+    solid
+    blue
+    icon="bi-boombox-fill"
     :title="radio.name"
   >
-    <template #topright>
-    </template>
 
-    <template #default>
+    <template #default style="background-color: red;">
       <user-link
         v-if="radio.user"
         discrete
         :user="radio.user"
         :avatar="false"
       />
-      <Spacer />
+      <Spacer v-if="radio.user" />
       <div
         class="description"
         :class="{expanded: isDescriptionExpanded}"
