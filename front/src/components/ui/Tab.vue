@@ -1,24 +1,29 @@
 <script setup lang="ts">
+import { type RouterLinkProps } from 'vue-router'
 import { TABS_INJECTION_KEY } from '~/injection-keys'
 import { whenever } from '@vueuse/core'
 import { inject, ref } from 'vue'
 
-const { title, icon } = defineProps<{ title:string, icon?:string }>()
+export type Props = {
+  title: string,
+  to?: RouterLinkProps['to']
+  icon?: string
+}
 
-const { currentTab, tabs, icons } = inject(TABS_INJECTION_KEY, {
-  currentTab: ref(title),
+const props = defineProps<Props>()
+
+const { currentTitle, tabs } = inject(TABS_INJECTION_KEY, {
+  currentTitle: ref(props.title),
   tabs: [],
-  icons: [],
 })
 
-whenever(() => !tabs.includes(title), () => {
-  tabs.push(title)
-  icons.push(icon)
+whenever(() => !tabs.includes(props), () => {
+  tabs.push(props)
 }, { immediate: true })
 </script>
 
 <template>
-	<div v-if="currentTab === title" class="tab-content">
+	<div v-if="currentTitle === title" class="tab-content">
     <slot />
   </div>
 </template>

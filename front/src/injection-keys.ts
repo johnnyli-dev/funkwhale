@@ -1,9 +1,9 @@
-import type { InjectionKey, Ref } from "vue"
+import { type InjectionKey, type Ref } from "vue"
+import { type Props as TabProps } from '~/components/ui/Tab.vue'
 
 export const TABS_INJECTION_KEY = Symbol('tabs') as InjectionKey<{
-  tabs: string[]
-  icons: (string|undefined)[]
-  currentTab: Ref<string>
+  tabs: TabProps[]
+  currentTitle: Ref<TabProps['title']>
 }>
 
 export interface PopoverContext {

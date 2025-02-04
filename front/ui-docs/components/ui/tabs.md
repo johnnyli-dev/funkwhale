@@ -1,11 +1,15 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+
 import Input from '~/components/ui/Input.vue'
 import Tabs from '~/components/ui/Tabs.vue'
 import Tab from '~/components/ui/Tab.vue'
+
+const search = ref('')
 </script>
 
 ```ts
-import Tabs from "~/components/ui/Tabs.vue"
+import Tabs from "~/components/ui/Tabs.vue";
 ```
 
 # Tabs
@@ -72,6 +76,12 @@ You can add a template to the right side of the tabs using the `#tabs-right` dir
   <Tab title="Activity">Activity content</Tab>
 
 <template #tabs-right>
-<Input icon="bi-search" placeholder="Search" />
+<Input v-model="search" icon="bi-search" placeholder="Search" />
 </template>
 </Tabs>
+
+## Tabs and routes
+
+If the tab content covers most of the page, users will expect that they can navigate to the previous tab with the "back" button of the browser ([See Navigation](./navigation.md)).
+
+In this case, add the `:to` prop to each tab, and place a `RouterView` with the intended props of the route's component into its default slot.
