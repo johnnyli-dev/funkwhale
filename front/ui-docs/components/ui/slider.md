@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import Spacer from "~/components/ui/Spacer.vue"
 import Slider from '~/components/ui/Slider.vue'
 
 const options = {
@@ -9,7 +10,7 @@ const options = {
   everyone: "Everyone can find and edit this"
 } as const
 
-const option = ref<keyof typeof options>('me')
+const option = ref<keyof typeof options>('pod')
 </script>
 
 ```ts
@@ -18,9 +19,10 @@ import Slider from "~/components/ui/Slider.vue";
 
 # Slider
 
-Let a user select a value along a gradient.
+Let a user select a value along a line.
 
-The model (required) is the current value.
+For each option, provide a description. Markdown is supported.
+Select a key from the `options` by setting `v-model`
 
 ```ts
 const options = {
@@ -33,10 +35,21 @@ const option = ref<keyof typeof options>("me");
 ```
 
 ```vue-html
-<Slider :options="options" v-model="option" label="Privacy" />
+<Slider :options="options" v-model="option" label="Privacy level" />
 ```
 
-<Slider :options="options" v-model="option" label="Privacy" />
+<Spacer />
+<Slider :options="options" v-model="option" label="Privacy level" />
+
+## Add a label
+
+You can either specify the `label` prop or add custom Html into the `#label` slot.
+
+## Autofocus
+
+Add the prop `autofocus` to focus the slider as soon as it renders. Make sure to only autofocus one element per page.
+
+---
 
 Functionality:
 
@@ -55,5 +68,6 @@ Design:
 - A pin (same as in the toggle component)
 - a range (very faint)
 - Ticks
+- Constant dimensions, fitting the largest text box
 
 - Not to be confused with a pearls navigation patterns (list of dots; indicates temporal range)
