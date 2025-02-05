@@ -285,7 +285,7 @@ const hideArtist = () => {
               round
               :aria-label="loopingTitle"
               :disabled="!currentTrack"
-              :icon="looping === LoopingMode.LoopTrack ? 'bi-repeat-1' : looping === LoopingMode.LoopQueue ? 'bi-repeat' : 'bi-arrow-clockwise'"
+              :icon="looping === LoopingMode.LoopTrack ? 'bi-repeat-1' : 'bi-repeat'"
               @click.prevent.stop="toggleLooping"
             />
 
