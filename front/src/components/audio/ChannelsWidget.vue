@@ -61,7 +61,12 @@ fetchData()
 </script>
 
 <template>
-  <div>
+  <div class="channel-widget">
+    <h2
+      v-if="!!$slots.title"
+    >
+      <slot name="title" />
+    </h2>
     <slot />
     <Layout flex>
       <Loader v-if="isLoading" />

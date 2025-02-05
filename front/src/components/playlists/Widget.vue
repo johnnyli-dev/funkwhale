@@ -58,7 +58,7 @@ watch(
 </script>
 
 <template>
-  <Layout stack>
+  <div class="playlist-widget">
     <h2 v-if="!!$slots.title">
       <slot name="title" />
     </h2>
@@ -68,7 +68,7 @@ watch(
     <Layout
       v-else-if="objects.length > 0"
       flex
-      style="gap: 16px; flex-wrap: wrap;"
+      gap-16
     >
       <PlaylistCard
         v-for="playlist in objects"
@@ -97,6 +97,7 @@ watch(
     </Alert>
 
     <template v-if="nextPage">
+      <Spacer />
       <Button
         v-if="nextPage"
         primary
@@ -105,5 +106,5 @@ watch(
         {{ t('components.playlists.Widget.button.more') }}
       </Button>
     </template>
-  </Layout>
+  </div>
 </template>

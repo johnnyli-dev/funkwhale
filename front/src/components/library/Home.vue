@@ -63,7 +63,7 @@ fetchData()
 </script>
 
 <template>
-  <Layout main stack gap-64
+  <Layout main stack
     :key="route?.name ?? undefined"
     v-title="labels.title"
   >
@@ -77,39 +77,40 @@ fetchData()
     </template>
   </playlist-widget>
 
-  <Section
-    v-if="scope === 'all'"
-    alignLeft
-    :h2="t('components.library.Home.header.newChannels')"
-  />
   <channels-widget
+    v-if="scope === 'all'"
     :show-modification-date="true"
     :limit="12"
     :filters="{ordering: '-creation_date', external: 'true'}"
-  />
-  <Section
-    alignLeft
-    :h2="t('components.library.Home.header.recentlyListened')"
   >
-    <track-widget
-      :url="'history/listenings/'"
-      :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
-      :websocket-handlers="['Listen']"
-    />
-  </Section>
-  <Section
-    alignLeft
-    :h2="t('components.library.Home.header.recentlyFavorited')"
+    <template #title>
+      {{ t('components.library.Home.header.newChannels') }}
+    </template>
+  </channels-widget>
+
+  <track-widget
+    :url="'history/listenings/'"
+    :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
+    :websocket-handlers="['Listen']"
   >
-    <track-widget
-      :url="'favorites/tracks/'"
-      :filters="{scope: scope, ordering: '-creation_date'}"
-    />
-  </Section>
-  <Section
-    alignLeft
-    :h2="t('components.library.Home.header.recentlyAdded')"
-  />
-    <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}"/>
+    <template #title>
+      {{ t('components.library.Home.header.recentlyListened') }}
+    </template>
+  </track-widget>
+
+  <track-widget
+    :url="'favorites/tracks/'"
+    :filters="{scope: scope, ordering: '-creation_date'}"
+  >
+    <template #title>
+      {{ t('components.library.Home.header.recentlyFavorited') }}
+    </template>
+  </track-widget>
+
+  <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
+    <template #title>
+      {{ t('components.library.Home.header.recentlyAdded') }}
+    </template>
+  </album-widget>
   </Layout>
 </template>
