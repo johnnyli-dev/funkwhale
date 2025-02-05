@@ -107,6 +107,9 @@
     --disabled-background-color:var(--fw-beige-100);
     --disabled-border-color:var(--fw-beige-100);
 
+    --player-color: var(--fw-gray-700);
+    --player-background: var(--fw-blue-010);
+
     &.raised {
       --background-color:var(--fw-beige-300);
       --border-color:color-mix(in oklab, var(--fw-beige-400) 90%, currentcolor);
@@ -295,6 +298,9 @@
   }
 }
 
+
+
+
 // Dark theme
 
 :is(body.theme-dark, html.dark>body:not(.theme-light)), .force-dark-theme.force-dark-theme.force-dark-theme {
@@ -322,6 +328,9 @@
     --disabled-color:var(--fw-gray-500);
     --disabled-background-color:var(--fw-gray-950);
     --disabled-border-color:var(--fw-gray-950);
+
+    --player-color: var(--fw-gray-300);
+    --player-background: var(--fw-gray-950);
 
     &.raised{
       --background-color:var(--fw-gray-950);

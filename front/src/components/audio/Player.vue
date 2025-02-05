@@ -15,6 +15,7 @@ import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import PlayerControls from './PlayerControls.vue'
 import VolumeControl from './VolumeControl.vue'
+import Button from '~/components/ui/Button.vue'
 
 const {
   LoopingMode,
@@ -160,10 +161,11 @@ const hideArtist = () => {
             class="ui tiny image"
             @click.stop.prevent="router.push({name: 'library.tracks.detail', params: {id: currentTrack.id }})"
           >
+          <!-- TODO: Use smaller covers -->
             <img
               ref="cover"
               alt=""
-              :src="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
+              v-lazy="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
             >
           </div>
           <div
@@ -172,7 +174,7 @@ const hideArtist = () => {
           >
             <strong>
               <router-link
-                class="small header discrete link track"
+                class="header discrete link track"
                 :to="{name: 'library.tracks.detail', params: {id: currentTrack.id }}"
                 @click.stop.prevent=""
               >
@@ -186,7 +188,7 @@ const hideArtist = () => {
                   :key="ac.artist.id"
                 >
                   <router-link
-                    class="discrete link"
+                    class="small discrete link"
                     :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
                     @click.stop.prevent=""
                   >
@@ -198,7 +200,7 @@ const hideArtist = () => {
               <template v-if="currentTrack.albumId !== -1">
                 <span class="middle slash symbol" />
                 <router-link
-                  class="discrete link"
+                  class="small discrete link"
                   :to="{name: 'library.albums.detail', params: {id: currentTrack.albumId }}"
                   @click.stop.prevent=""
                 >
@@ -210,10 +212,11 @@ const hideArtist = () => {
         </div>
         <div class="controls track-controls queue-not-focused desktop-and-below">
           <div class="ui tiny image">
+          <!-- TODO: Use smaller covers -->
             <img
               ref="cover"
               alt=""
-              :src="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
+              v-lazy="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
             >
           </div>
           <div class="middle aligned content ellipsis">
@@ -240,21 +243,22 @@ const hideArtist = () => {
           class="controls desktop-and-up fluid align-right"
         >
           <track-favorite-icon
-            class="control white"
+            ghost
             :track="currentTrack"
           />
           <track-playlist-icon
-            class="control white"
+            ghost
             :track="currentTrack"
           />
-          <button
-            :class="['ui', 'really', 'basic', 'circular', 'icon', 'button', 'control']"
+          <!-- <Button
+            round
+            ghost
+            icon="bi-eye-slash"
             :aria-label="labels.addArtistContentFilter"
             :title="labels.addArtistContentFilter"
             @click="hideArtist"
           >
-            <i :class="['eye slash outline', 'basic', 'icon']" />
-          </button>
+          </Button> -->
         </div>
         <player-controls class="controls queue-not-focused" />
         <div class="controls progress-controls queue-not-focused tablet-and-up small align-left">
@@ -274,49 +278,37 @@ const hideArtist = () => {
         <div class="controls queue-controls when-queue-focused align-right">
           <div class="group">
             <volume-control class="expandable" />
-            <button
-              class="circular control button"
+            <Button
               :class="{ looping: looping !== LoopingMode.None }"
               :title="loopingTitle"
+              ghost
+              round
               :aria-label="loopingTitle"
               :disabled="!currentTrack"
+              :icon="looping === LoopingMode.LoopTrack ? 'bi-repeat-1' : looping === LoopingMode.LoopQueue ? 'bi-repeat' : 'bi-arrow-clockwise'"
               @click.prevent.stop="toggleLooping"
-            >
-              <i class="repeat icon">
-                <span
-                  v-if="looping !== LoopingMode.None"
-                  class="ui circular tiny vibrant label"
-                >
-                  <span
-                    v-if="looping === LoopingMode.LoopTrack"
-                    class="symbol single"
-                  />
-                  <span
-                    v-else-if="looping === LoopingMode.LoopQueue"
-                    class="infinity symbol"
-                  />
-                </span>
-              </i>
-            </button>
+            />
 
-            <button
-              class="circular control button"
+            <Button
+              round
+              ghost
+              :class="{ shuffling: isShuffled }"
               :disabled="queue.length === 0"
               :title="labels.shuffle"
               :aria-label="labels.shuffle"
+              icon="bi-shuffle"
               @click.prevent.stop="shuffle()"
-            >
-              <i :class="['ui', 'random', { disabled: queue.length === 0, shuffling: isShuffled }, 'icon']" />
-            </button>
+            />
           </div>
           <div class="group">
             <div class="fake-dropdown">
-              <button
+              <Button
                 class="position circular control button desktop-and-up"
                 aria-expanded="true"
+                ghost
+                icon="bi-music-note-list"
                 @click.stop="toggleMobilePlayer"
               >
-                <i class="stream icon" />
                 <i18n-t keypath="components.audio.Player.meta.position">
                   <template #index>
                     {{ currentIndex + 1 }}
@@ -325,12 +317,12 @@ const hideArtist = () => {
                     {{ queue.length }}
                   </template>
                 </i18n-t>
-              </button>
-              <button
+              </Button>
+              <Button
                 class="position circular control button desktop-and-below"
                 @click.stop="switchTab"
+                icon="bi-music-note-list"
               >
-                <i class="stream icon" />
                 <i18n-t keypath="components.audio.Player.meta.position">
                   <template #index>
                     {{ currentIndex + 1 }}
@@ -339,46 +331,54 @@ const hideArtist = () => {
                     {{ queue.length }}
                   </template>
                 </i18n-t>
-              </button>
+              </Button>
 
-              <button
+              <Button
                 v-if="store.state.ui.queueFocused"
-                class="circular control button close-control desktop-and-up"
+                ghost
+                class="close-control desktop-and-up"
+                icon="bi-caret-down-fill"
                 @click.stop="toggleMobilePlayer"
               >
-                <i class="large down angle icon" />
-              </button>
-              <button
+              </Button>
+              <Button
                 v-else
-                class="circular control button desktop-and-up"
+                ghost
+                class="desktop-and-up"
+                icon="bi-caret-up-fill"
                 @click.stop="toggleMobilePlayer"
               >
-                <i class="large up angle icon" />
-              </button>
-              <button
+              </Button>
+              <Button
                 v-if="store.state.ui.queueFocused === 'player'"
-                class="circular control button close-control desktop-and-below"
+                ghost
+                class="close-control desktop-and-below"
+                icon="bi-caret-up-fill"
                 @click.stop="switchTab"
               >
-                <i class="large up angle icon" />
-              </button>
-              <button
+              </Button>
+              <Button
                 v-if="store.state.ui.queueFocused === 'queue'"
-                class="circular control button desktop-and-below"
+                ghost
+                class="desktop-and-below"
+                icon="bi-caret-down-fill"
                 @click.stop="switchTab"
               >
-                <i class="large down angle icon" />
-              </button>
+              </Button>
             </div>
-            <button
-              class="circular control button close-control desktop-and-below"
+            <Button
+              class="close-control desktop-and-below"
+              icon="bi-x"
               @click.stop="store.commit('ui/queueFocused', null)"
             >
-              <i class="x icon" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>
     </div>
   </section>
 </template>
+
+<style lang="scss" scoped>
+
+</style>
