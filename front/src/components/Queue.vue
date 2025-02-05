@@ -22,8 +22,10 @@ import PlayerControls from '~/components/audio/PlayerControls.vue'
 import VirtualList from '~/components/vui/list/VirtualList.vue'
 import QueueItem from '~/components/QueueItem.vue'
 
-import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import Link from '~/components/ui/Link.vue'
+import Button from '~/components/ui/Button.vue'
 import Pill from '~/components/ui/Pill.vue'
 
 const MilkDrop = defineAsyncComponent(() => import('~/components/audio/visualizer/MilkDrop.vue'))
@@ -339,7 +341,8 @@ if (!isWebGLSupported) {
               <i class="loading spinner icon" />
             </p>
           </div>
-          <div class="additional-controls desktop-and-below">
+          <Spacer :size="16" class="desktop-and-below" />
+          <Layout flex class="additional-controls desktop-and-below">
             <track-favorite-icon
               v-if="store.state.auth.authenticated"
               :track="currentTrack"
@@ -358,7 +361,7 @@ if (!isWebGLSupported) {
               :title="labels.addArtistContentFilter"
               @click="hideArtist"
             />
-          </div>
+          </Layout>
           <div class="progress-wrapper">
             <div class="progress-area">
               <div
@@ -391,7 +394,7 @@ if (!isWebGLSupported) {
               </template>
             </div>
           </div>
-          <player-controls class="desktop-and-below" />
+          <player-controls class="desktop-and-below queue-controls" />
         </template>
       </div>
       <div id="queue">

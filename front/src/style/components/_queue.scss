@@ -225,18 +225,30 @@
   }
 
   .player-controls {
+    display: flex;
     .control:not(:first-child) {
       margin-left: 1em;
     }
-    .icon {
-      font-size: 1.1em;
-    }
 
-    button {
-      padding: 0;
+    &.queue-controls .button {
+      width: 80px !important;
+      height: 80px !important;
+      background: transparent !important;
       border: none;
-      background-color: transparent;
-      color: inherit;
+      &:hover {
+        background: transparent;
+        i {
+          transform: scale(1.2);
+        }
+      }
+      &.large {
+        > i {
+          font-size: 4em;
+        }
+      }
+      > i {
+        font-size: 2em;
+      }
     }
   }
 
@@ -449,6 +461,11 @@
         font-size: 1.5rem;
         width: 54vh;
         max-width: 90%;
+        .position.bar {
+          position: relative;
+          bottom: 5px;
+          height: 5px;
+        }
       }
     }
 

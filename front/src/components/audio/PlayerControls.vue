@@ -26,7 +26,6 @@ const labels = computed(() => ({
       :aria-label="labels.previous"
       round
       ghost
-      alignSelf="center"
       class="control tablet-and-up"
       icon="bi-skip-backward-fill"
       @click.prevent.stop="playPrevious()"
@@ -35,7 +34,6 @@ const labels = computed(() => ({
       :title="isPlaying ? labels.pause : labels.play"
       round
       ghost
-      alignSelf="center"
       :aria-label="isPlaying ? labels.pause : labels.play"
       :class="['control', isPlaying ? 'pause' : 'play', 'large']"
       :icon="isPlaying ? 'bi-pause-fill' : 'bi-play-fill'"
@@ -46,7 +44,6 @@ const labels = computed(() => ({
       :aria-label="labels.next"
       round
       ghost
-      alignSelf="center"
       :disabled="!hasNext"
       class="control"
       icon="bi-skip-forward-fill"
