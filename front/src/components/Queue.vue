@@ -23,6 +23,8 @@ import VirtualList from '~/components/vui/list/VirtualList.vue'
 import QueueItem from '~/components/QueueItem.vue'
 
 import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
+import Pill from '~/components/ui/Pill.vue'
 
 const MilkDrop = defineAsyncComponent(() => import('~/components/audio/visualizer/MilkDrop.vue'))
 
@@ -274,41 +276,42 @@ if (!isWebGLSupported) {
             </div>
           </div>
           <h1 class="ui header">
-            <div class="content ellipsis">
-              <router-link
-                class="small header discrete link track"
-                :to="{name: 'library.tracks.detail', params: {id: currentTrack.id }}"
-              >
-                {{ currentTrack.title }}
-              </router-link>
-              <div class="sub header ellipsis">
-                <span>
-                  <template
-                    v-for="ac in currentTrack.artistCredit"
-                    :key="ac.artist.id"
-                  >
-                    <router-link
-                      class="discrete link"
-                      :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
-                      @click.stop.prevent=""
-                    >
-                      {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
-                    </router-link>
-                    <span>{{ ac.joinphrase }}</span>
-                  </template>
-                </span>
-                <template v-if="currentTrack.albumId !== -1">
-                  <span class="middle slash symbol" />
-                  <router-link
-                    class="discrete link album"
-                    :to="{name: 'library.albums.detail', params: {id: currentTrack.albumId }}"
-                  >
-                    {{ currentTrack.albumTitle ?? t('components.Queue.meta.unknownAlbum') }}
-                  </router-link>
-                </template>
-              </div>
-            </div>
+            <Link
+              class="track"
+              :to="{name: 'library.tracks.detail', params: {id: currentTrack.id }}"
+            >
+              {{ currentTrack.title }}
+            </Link>
           </h1>
+          <h2>
+            <template v-if="currentTrack.albumId !== -1">
+              <Link
+                class="album"
+                :to="{name: 'library.albums.detail', params: {id: currentTrack.albumId }}"
+              >
+                {{ currentTrack.albumTitle ?? t('components.Queue.meta.unknownAlbum') }}
+              </Link>
+            </template>
+          </h2>
+          <span>
+            <template
+              v-for="ac in currentTrack.artistCredit"
+              :key="ac.artist.id"
+            >
+              <router-link
+                :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
+                @click.stop.prevent=""
+              >
+                <Pill>
+                  <template #image v-if="ac.artist.attachment_cover">
+                    <img v-lazy="ac.artist.attachment_cover?.urls.medium_square_crop">
+                  </template>
+                  {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
+                </Pill>
+              </router-link>
+              <span>{{ ac.joinphrase }}</span>
+            </template>
+          </span>
           <div
             v-if="currentTrack && errored"
             class="ui small warning message"

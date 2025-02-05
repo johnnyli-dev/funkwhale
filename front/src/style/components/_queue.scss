@@ -315,6 +315,21 @@
         max-width: 90%;
       }
 
+      h1 {
+        margin-bottom: 0px;
+        a.track {
+          font-size: 24px;
+          font-weight: 600;
+        }
+      }
+      h2 {
+        margin-top: 0px;
+        margin-bottom: 10px;
+        a {
+          font-size: 16px;
+        }
+      }
+
       .cover-container {
         width: 50vh;
         max-width: 90%;
@@ -345,6 +360,7 @@
           img {
             object-fit: contain;
             object-position: center;
+            box-shadow: 0px 2px 8px 0px rgb(0 0 0 / 20%);
           }
 
           &:hover .cover-buttons {
