@@ -37,6 +37,7 @@ const scroll = (event: WheelEvent) => {
   <Button
     round
     ghost
+    square
     :class="['component-volume-control', {'expanded': expanded}]"
     @click.prevent.stop=""
     @mouseover="handleOver"
