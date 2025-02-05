@@ -58,7 +58,7 @@ const createForm = ref()
             href=""
             @click.stop.prevent="showCreateModal = true"
           >
-            <i class="plus icon" />
+            <i class="bi bi-plus" />
             {{ t('views.auth.ProfileOverview.link.addNew') }}
           </a>
         </div>
@@ -71,7 +71,7 @@ const createForm = ref()
           class="actions"
         >
           <router-link :to="{name: 'content.libraries.index'}">
-            <i class="plus icon" />
+            <i class="bi bi-plus" />
             {{ t('views.auth.ProfileOverview.link.addNew') }}
           </router-link>
         </div>
