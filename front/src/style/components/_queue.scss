@@ -1,3 +1,14 @@
+.opaque {
+  @include dark-theme {
+    background-color: rgba(#292525, 0.8);
+  }
+  @include light-theme {
+    background-color: rgba(#ffffff, 0.8);
+  }
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
 .queue-controls {
   @include media("<desktop") {
     height: $bottom-player-height;
@@ -5,7 +16,6 @@
 }
 
 .ui.clearing.segment {
-  background-color: var(--site-background);
   box-shadow: var(--secondary-menu-box-shadow);
   margin: 0 !important;
 }
@@ -26,7 +36,6 @@
 
   .queue-controls {
     @include media("<desktop") {
-      background: var(--site-background);
     }
   }
   &.main {
@@ -51,6 +60,11 @@
       padding: 0.5em;
     }
   }
+  #queue .sub.header {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: normal;
+  }
   .queue-column {
     overflow-y: auto;
   }
@@ -72,6 +86,10 @@
   }
   .image-cell {
     width: 4em;
+  }
+  .mini.image {
+    height: 40px;
+    width: 40px;
   }
   .queue.segment {
     @include media("<desktop") {
@@ -468,10 +486,25 @@
       }
     }
 
-    // NOTE: Taken from semantic ui
+    /* button.pink > i {
+      color: var(--fw-red-800);
+    } */
+
     &.active {
-      background: #E0E0E0;
-      color: #000000de;
+      background: var(--player-color);
+      color: var(--player-background);
+
+      .button > i {
+        color: var(--player-background);
+      }
+
+      /* .button.pink > i {
+        color: var(--fw-red-800);
+      } */
+
+      &:hover .button > i {
+          color: var(--player-color);
+        }
     }
   }
 }

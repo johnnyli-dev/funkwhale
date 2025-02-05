@@ -22,6 +22,8 @@ import PlayerControls from '~/components/audio/PlayerControls.vue'
 import VirtualList from '~/components/vui/list/VirtualList.vue'
 import QueueItem from '~/components/QueueItem.vue'
 
+import Button from '~/components/ui/Button.vue'
+
 const MilkDrop = defineAsyncComponent(() => import('~/components/audio/visualizer/MilkDrop.vue'))
 
 const {
@@ -174,7 +176,7 @@ if (!isWebGLSupported) {
 
 <template>
   <section
-    class="main with-background component-queue"
+    class="main opaque component-queue"
     :aria-label="labels.queue"
   >
     <div
@@ -214,46 +216,39 @@ if (!isWebGLSupported) {
                   class="cover-buttons"
                 >
                   <tooltip :content="!isWebGLSupported && t('components.Queue.message.webglUnsupported')">
-                    <button
+                    <Button
                       v-if="coverType === CoverType.COVER_ART"
-                      class="ui secondary button"
                       :aria-label="labels.showVisualizer"
                       :title="labels.showVisualizer"
                       :disabled="!isWebGLSupported"
+                      icon="bi-display"
                       @click="coverType = CoverType.MILK_DROP"
-                    >
-                      <i class="icon signal" />
-                    </button>
-                    <button
+                    />
+                    <Button
                       v-else-if="coverType === CoverType.MILK_DROP"
-                      class="ui secondary button"
                       :aria-label="labels.showCoverArt"
                       :title="labels.showCoverArt"
                       :disabled="!isWebGLSupported"
+                      icon="bi-image-fill"
                       @click="coverType = CoverType.COVER_ART"
-                    >
-                      <i class="icon image outline" />
-                    </button>
+                    />
                   </tooltip>
 
-                  <button
+                  <Button
                     v-if="!fullscreen"
-                    class="ui secondary button"
                     :aria-label="labels.fullscreen"
                     :title="labels.fullscreen"
+                    icon="bi-arrows-fullscreen"
                     @click="enter"
-                  >
-                    <i class="icon expand" />
-                  </button>
-                  <button
+                  />
+                  <Button
+                    secondary
                     v-else
-                    class="ui secondary button"
                     :aria-label="labels.exitFullscreen"
                     :title="labels.exitFullscreen"
+                    icon="bi-fullscreen-exit"
                     @click="exit"
-                  >
-                    <i class="icon compress" />
-                  </button>
+                  />
                 </div>
               </Transition>
               <Transition name="queue">
@@ -345,20 +340,21 @@ if (!isWebGLSupported) {
             <track-favorite-icon
               v-if="store.state.auth.authenticated"
               :track="currentTrack"
+              ghost
             />
             <track-playlist-icon
               v-if="store.state.auth.authenticated"
               :track="currentTrack"
+              ghost
             />
-            <button
+            <Button
               v-if="store.state.auth.authenticated"
-              :class="['ui', 'really', 'basic', 'circular', 'icon', 'button']"
+              ghost
+              icon="bi-eye-slash"
               :aria-label="labels.addArtistContentFilter"
               :title="labels.addArtistContentFilter"
               @click="hideArtist"
-            >
-              <i :class="['eye slash outline', 'basic', 'icon']" />
-            </button>
+            />
           </div>
           <div class="progress-wrapper">
             <div class="progress-area">
@@ -399,16 +395,21 @@ if (!isWebGLSupported) {
         <div class="ui basic clearing segment">
           <h2 class="ui header">
             <div class="content">
-              <button
-                v-t="'components.Queue.button.close'"
-                class="ui right floated basic button"
+              <Button
+                ghost
+                icon="bi-chevron-down"
+                style="float: right; margin-right: 24px;"
                 @click="store.commit('ui/queueFocused', null)"
               />
-              <button
-                v-t="'components.Queue.button.clear'"
-                class="ui right floated basic button danger"
+              <Button
+                red
+                outline
+                icon="bi-trash-fill"
+                style="float: right; margin-right: 16px;"
                 @click="clear"
-              />
+              >
+                {{ t('components.Queue.button.clear') }}
+              </Button>
               {{ labels.queue }}
               <div class="sub header">
                 <div>
@@ -421,7 +422,7 @@ if (!isWebGLSupported) {
                     </template>
                   </i18n-t>
                   <span class="middle pipe symbol" />
-                  <span v-t="'components.Queue.meta.end'" />
+                  <span style="margin-right: 8px;" v-t="'components.Queue.meta.end'" />
                   <span :title="labels.duration">
                     {{ endsIn }}
                   </span>
@@ -464,18 +465,19 @@ if (!isWebGLSupported) {
             >
               <div class="content">
                 <h3 class="header">
-                  <i class="feed icon" />
+                  <i class="bi bi-boombox-fill" />
                   {{ t('components.Queue.header.radio') }}
                 </h3>
                 <p>
                   {{ t('components.Queue.message.radio') }}
                 </p>
-                <button
-                  class="ui basic primary button"
+                <Button
+                  primary
+                  icon="bi-stop-fill"
                   @click="store.dispatch('radios/stop')"
                 >
                   {{ t('components.Queue.button.stopRadio') }}
-                </button>
+                </Button>
               </div>
             </div>
           </template>

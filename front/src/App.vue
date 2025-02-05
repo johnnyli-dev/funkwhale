@@ -9,15 +9,13 @@ import { color } from '~/composables/color';
 
 import { generateTrackCreditStringFromQueue } from '~/utils/utils'
 
-// TODO: Check if these modals are still needed:
 // import ChannelUploadModal from '~/components/channels/UploadModal.vue'
-// import PlaylistModal from '~/components/playlists/PlaylistModal.vue'
-// import FilterModal from '~/components/moderation/FilterModal.vue'
-// import ReportModal from '~/components/moderation/ReportModal.vue'
-// import ServiceMessages from '~/components/ServiceMessages.vue'
-// TODO: Modernise and add player/queue:
+import PlaylistModal from '~/components/playlists/PlaylistModal.vue'
+import FilterModal from '~/components/moderation/FilterModal.vue'
+import ReportModal from '~/components/moderation/ReportModal.vue'
+import ServiceMessages from '~/components/ServiceMessages.vue'
 import AudioPlayer from '~/components/audio/Player.vue'
-// import Queue from '~/components/Queue.vue'
+import Queue from '~/components/Queue.vue'
 import Sidebar from '~/ui/components/Sidebar.vue'
 import ShortcutsModal from '~/ui/modals/Shortcuts.vue'
 import LanguagesModal from '~/ui/modals/Languages.vue'
@@ -83,8 +81,15 @@ store.dispatch('auth/fetchUser')
     <Sidebar />
     <RouterView v-bind="color({}, ['default', 'solid'])()" />
     <AudioPlayer />
+    <transition name="queue">
+      <Queue v-show="store.state.ui.queueFocused" />
+    </transition>
     <LanguagesModal />
     <ShortcutsModal />
+    <!-- TODO: Make modals available -->
+    <!-- <PlaylistModal /> -->
+    <!-- <FilterModal /> -->
+    <!-- <ReportModal /> -->
     <UploadModal />
   </div>
 </template>

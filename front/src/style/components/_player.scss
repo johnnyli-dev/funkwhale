@@ -195,8 +195,14 @@
       > * {
         padding: 0.5em;
       }
-    }
+      .close-control {
+        background-color: transparent;
 
+        & i {
+          color: var(--vibrant-color);
+        }
+      }
+    }
   }
 }
 

@@ -48,12 +48,21 @@ const store = useStore()
 const router = useRouter()
 const { t } = useI18n()
 
-const toggleMobilePlayer = () => {
-  store.commit('ui/queueFocused', ['queue', 'player'].includes(store.state.ui.queueFocused as string) ? null : 'player')
+/** Toggle between null and player */
+const togglePlayer = () => {
+  store.commit('ui/queueFocused',
+    store.state.ui.queueFocused === 'queue' ? null
+    : store.state.ui.queueFocused === 'player' ? null
+    : 'player'
+  )
+}
+
+const switchTab = () => {
+  store.commit('ui/queueFocused', store.state.ui.queueFocused === 'player' ? 'queue' : 'player')
 }
 
 // Key binds
-onKeyboardShortcut('e', toggleMobilePlayer)
+onKeyboardShortcut('e', togglePlayer)
 onKeyboardShortcut('p', () => { isPlaying.value = !isPlaying.value })
 onKeyboardShortcut('s', shuffle)
 onKeyboardShortcut('q', clear)
@@ -86,10 +95,6 @@ const labels = computed(() => ({
   clear: t('components.audio.Player.label.clearQueue'),
   addArtistContentFilter: t('components.audio.Player.label.addArtistContentFilter')
 }))
-
-const switchTab = () => {
-  store.commit('ui/queueFocused', store.state.ui.queueFocused === 'player' ? 'queue' : 'player')
-}
 
 const progressBar = ref()
 const touchProgress = (event: MouseEvent) => {
@@ -138,7 +143,7 @@ const hideArtist = () => {
     />
     <div
       class="ui inverted segment fixed-controls"
-      @click.prevent.stop="toggleMobilePlayer"
+      @click.prevent.stop="togglePlayer"
     >
       <div
         ref="progressBar"
@@ -300,14 +305,16 @@ const hideArtist = () => {
               @click.prevent.stop="shuffle()"
             />
           </div>
+
+          <!-- TODO: Remove fake responsive elements -->
           <div class="group">
             <div class="fake-dropdown">
               <Button
-                class="position circular control button desktop-and-up"
                 aria-expanded="true"
                 ghost
+                round
                 icon="bi-music-note-list"
-                @click.stop="toggleMobilePlayer"
+                @click.stop="togglePlayer"
               >
                 <i18n-t keypath="components.audio.Player.meta.position">
                   <template #index>
@@ -320,7 +327,6 @@ const hideArtist = () => {
               </Button>
               <Button
                 class="position circular control button desktop-and-below"
-                @click.stop="switchTab"
                 icon="bi-music-note-list"
               >
                 <i18n-t keypath="components.audio.Player.meta.position">
@@ -334,37 +340,19 @@ const hideArtist = () => {
               </Button>
 
               <Button
-                v-if="store.state.ui.queueFocused"
                 ghost
-                class="close-control desktop-and-up"
-                icon="bi-caret-down-fill"
-                @click.stop="toggleMobilePlayer"
-              >
-              </Button>
+                :class="['desktop-and-up', { 'close-control': store.state.ui.queueFocused }]"
+                :icon="store.state.ui.queueFocused ? 'bi-chevron-down' : 'bi-chevron-up'"
+                :aria-pressed="store.state.ui.queueFocused ? true : undefined"
+                @click.stop="togglePlayer"
+              />
               <Button
-                v-else
                 ghost
-                class="desktop-and-up"
-                icon="bi-caret-up-fill"
-                @click.stop="toggleMobilePlayer"
-              >
-              </Button>
-              <Button
-                v-if="store.state.ui.queueFocused === 'player'"
-                ghost
-                class="close-control desktop-and-below"
-                icon="bi-caret-up-fill"
+                :class="['desktop-and-below', { 'close-control': store.state.ui.queueFocused === 'player' }]"
+                :icon="store.state.ui.queueFocused === 'queue' ? 'bi-chevron-down' : 'bi-chevron-up'"
+                :aria-pressed="store.state.ui.queueFocused ? true : undefined"
                 @click.stop="switchTab"
-              >
-              </Button>
-              <Button
-                v-if="store.state.ui.queueFocused === 'queue'"
-                ghost
-                class="desktop-and-below"
-                icon="bi-caret-down-fill"
-                @click.stop="switchTab"
-              >
-              </Button>
+              />
             </div>
             <Button
               class="close-control desktop-and-below"
