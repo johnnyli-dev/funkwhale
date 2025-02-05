@@ -8,7 +8,7 @@ const size = Object.entries(props).find(([key, value]) => value && key!==level)?
 </script>
 
 <template>
-  <component :is="level" :class="size" style="margin: 0; padding:0; line-height: 40px; vertical-align: baseline;">
+  <component :is="level" :class="size" style="margin: 0; padding: 0; vertical-align: baseline;">
     {{ title }}
     <slot />
   </component>
@@ -28,7 +28,7 @@ const size = Object.entries(props).find(([key, value]) => value && key!==level)?
   .caption {font-size: 14px; font-weight: 600; letter-spacing: .25px; }
 
   /* Tab title, Channel title, Card title, Activity title */
-  .title { font-size: 16px; font-weight: 700;  }
+  .title { font-size: 16px; font-weight: 700; line-height: 18px; }
 
   /* Primary radio title */
   .radio { font-size: 28px; font-weight: 900; letter-spacing: -.5px; }

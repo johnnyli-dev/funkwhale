@@ -15,6 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
 <template>
   <Button
     icon="bi-three-dots-vertical"
+    v-bind="$attrs"
     :class="['options-button', {'is-ghost': isGhost}]"
     :secondary="!isGhost"
     :ghost="isGhost"

@@ -106,6 +106,7 @@ const isOpen = ref(false)
   >
     <OptionsButton
       v-if="dropdownOnly"
+      v-bind="$attrs"
       @click="isOpen = !isOpen"
       :isGhost="discrete"
     />

@@ -90,20 +90,22 @@ fetchData()
   <Section
     alignLeft
     :h2="t('components.library.Home.header.recentlyListened')"
-  />
+  >
     <track-widget
       :url="'history/listenings/'"
       :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
       :websocket-handlers="['Listen']"
     />
+  </Section>
   <Section
     alignLeft
     :h2="t('components.library.Home.header.recentlyFavorited')"
-  />
+  >
     <track-widget
       :url="'favorites/tracks/'"
       :filters="{scope: scope, ordering: '-creation_date'}"
     />
+  </Section>
   <Section
     alignLeft
     :h2="t('components.library.Home.header.recentlyAdded')"
