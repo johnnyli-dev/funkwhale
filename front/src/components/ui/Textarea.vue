@@ -206,6 +206,7 @@ onMounted(() => {
         @keydown.ctrl.b.exact.prevent="bold" @keydown.ctrl.i.exact.prevent="italics"
         @keydown.ctrl.shift.x.exact.prevent="strikethrough" @keydown.ctrl.k.exact.prevent="link" :maxlength="charLimit"
         v-bind="$attrs"
+        :autofocus="autofocus || undefined"
         :required="required"
         :placeholder="placeholder" v-model="model" id="textarea_id" :rows="initialLines"
         :style="`min-height:${((typeof(initialLines) === 'string' ? parseInt(initialLines) : (initialLines ?? 3)) + 1.2) * 1.5}rem`"

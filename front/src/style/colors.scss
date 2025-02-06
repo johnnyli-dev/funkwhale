@@ -80,7 +80,7 @@
 // (2) Choosing the semantic colors from the palette
 
 * {
-  --focus-background-color: color-mix(in oklab, var(--focus-ring-color) 20%, var(--background-color));
+  --autofocus-outline-color: color-mix(in oklab, var(--background-color) 80%, transparent);
 }
 
 // Light theme
@@ -528,10 +528,11 @@
     background-color: var(--pressed-background-color, var(--active-background-color));
   }
 
-  // FIndicate autofocus when using a mouse
+  // Indicate autofocus when using a mouse
 
-  :focus:not(:focus-visible) {
-    background-color: var(--focus-background-color);
+  [autofocus]:focus:not(:focus-visible) {
+    outline: 4px solid var(--autofocus-outline-color);
+    outline-offset: 2px;
   }
 
   // Fallback for decorative elements without explicit color props

@@ -75,6 +75,7 @@ onMounted(() => {
          align(props, { alignSelf:'start', alignText:'center' })(
     )))}"
     class="funkwhale button split-main"
+    :autofocus="autofocus || undefined"
     :disabled="disabled || undefined"
     :aria-pressed="props.ariaPressed"
     :class="{
@@ -106,6 +107,7 @@ onMounted(() => {
          align(props, { alignSelf:'start', alignText:'center' })(
     )))}"
     :disabled="disabled || undefined"
+    :autofocus="autofocus || undefined"
     :class="[
       'funkwhale',
       'button',
@@ -132,6 +134,7 @@ onMounted(() => {
       align(props, { alignSelf:'start', alignText:'center' })(
   )))"
   :disabled="disabled || undefined"
+  :autofocus="autofocus || undefined"
   class="funkwhale button"
   :aria-pressed="props.ariaPressed"
   :class="{

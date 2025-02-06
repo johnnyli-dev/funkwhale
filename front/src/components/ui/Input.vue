@@ -65,6 +65,7 @@ const model = defineModel<string|number>({ required: true })
     v-bind="{...$attrs, ...attributes, ...color(props, ['solid', 'default', 'secondary'])()}"
     v-model="model"
     ref="input"
+    :autofocus="autofocus || undefined"
     :placeholder="placeholder"
     @click.stop
     @blur="showPassword = false"

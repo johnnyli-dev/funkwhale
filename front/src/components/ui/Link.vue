@@ -44,6 +44,7 @@ onMounted(() => {
             align(props)(
             )))"
     ref="button"
+    :autofocus="autofocus || undefined"
     :class="[
       $style.link,
       round && $style['is-round'],

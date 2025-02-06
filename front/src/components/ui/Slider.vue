@@ -67,7 +67,9 @@ onMounted(() => {
       <input ref="input" type="range"
         style="width: var(--slider-width); opacity: .001;"
         :max="keys.length - 1"
-        v-model="index" />
+        :autofocus="autofocus || undefined"
+        v-model="index"
+      />
       <div :class="$style.range" />
       <div :class="$style.pin" />
     </span>
