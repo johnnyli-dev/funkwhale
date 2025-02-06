@@ -608,7 +608,6 @@
       } */
       &.router-link-exact-active {
         background-color: var(--exact-active-background-color, var(--active-background-color));
-        border-color: var(--exact-active-border-color);
       }
     }
   }
@@ -630,8 +629,8 @@
       &:is(:active, .active) {
         border-color: var(--active-background-color);
         &.router-link-exact-active {
-        border-color: var(--exact-active-border-color);
-        background-color: var(--exact-active-background-color);
+          border-color: var(--exact-active-border-color);
+          background-color: var(--exact-active-background-color);
         }
       }
       &[disabled] {
