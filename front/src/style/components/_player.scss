@@ -131,7 +131,7 @@
       cursor: pointer;
 
       &:hover {
-        background-color: transparent;
+        background-color: transparent !important;
         > i {
           color: var(--color);
           transform: scale(1.2);
