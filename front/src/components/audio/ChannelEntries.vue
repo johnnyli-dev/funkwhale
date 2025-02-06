@@ -9,6 +9,8 @@ import axios from 'axios'
 import PodcastTable from '~/components/audio/podcast/Table.vue'
 import TrackTable from '~/components/audio/track/Table.vue'
 
+import Loader from'~/components/ui/Loader.vue'
+
 interface Events {
   (e: 'fetched', data: BackendResponse<Track[]>): void
 }
@@ -63,12 +65,7 @@ watch(page, fetchData, { immediate: true })
 <template>
   <div>
     <slot />
-    <div class="ui hidden divider" />
-    <div
-      v-if="isLoading"
-      class="ui inverted active dimmer"
-    >
-      <div class="ui loader" />
+    <Loader v-if="isLoading" />
     </div>
     <podcast-table
       v-if="isPodcast"
@@ -109,5 +106,4 @@ watch(page, fetchData, { immediate: true })
         </p>
       </empty-state>
     </template>
-  </div>
 </template>

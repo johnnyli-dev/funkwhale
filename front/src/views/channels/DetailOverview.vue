@@ -13,6 +13,11 @@ import ChannelEntries from '~/components/audio/ChannelEntries.vue'
 import ChannelSeries from '~/components/audio/ChannelSeries.vue'
 import AlbumModal from '~/components/channels/AlbumModal.vue'
 
+import Loader from '~/components/ui/Loader.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Button from '~/components/ui/Button.vue'
+
 import useWebSocketHandler from '~/composables/useWebSocketHandler'
 
 interface Props {
@@ -94,14 +99,16 @@ const albumModal = ref()
 
 <template>
   <section>
-    <div
+    <Alert yellow
       v-if="pendingUploads.length > 0"
-      class="ui info message"
     >
       <template v-if="isSuccessfull">
-        <i
-          role="button"
-          class="close icon"
+        <Button
+          icon="bi-x"
+          round
+          ghost
+          square-small
+          style="float: right;"
           @click="pendingUploads.length = 0"
         />
         <h3 class="ui header">
@@ -115,24 +122,23 @@ const albumModal = ref()
         <h3 class="ui header">
           {{ t('views.channels.DetailOverview.header.uploadsFailure') }}
         </h3>
-        <div class="ui hidden divider" />
-        <router-link
+        <Button
           v-if="skippedUploads.length > 0"
-          class="ui basic button"
+          secondary
           :to="{name: 'content.libraries.files', query: {q: 'status:skipped'}}"
         >
           {{ t('views.channels.DetailOverview.link.skippedUploads') }}
-        </router-link>
-        <router-link
+        </Button>
+        <Button
           v-if="erroredUploads.length > 0"
-          class="ui basic button"
+          secondary
           :to="{name: 'content.libraries.files', query: {q: 'status:errored'}}"
         >
           {{ t('views.channels.DetailOverview.link.erroredUploads') }}
-        </router-link>
+        </Button>
       </template>
       <template v-else>
-        <div class="ui inline right floated active loader" />
+        <Loader />
         <h3 class="ui header">
           {{ t('views.channels.DetailOverview.header.uploadsProcessing') }}
         </h3>
@@ -143,15 +149,7 @@ const albumModal = ref()
           {{ t('views.channels.DetailOverview.meta.progress', {finished: processedUploads.length, total: pendingUploads.length}) }}
         </p>
       </template>
-    </div>
-    <div v-if="store.getters['ui/layoutVersion'] === 'small'">
-      <rendered-description
-        :content="object.artist?.description"
-        :update-url="`channels/${object.uuid}/`"
-        :can-update="false"
-      />
-      <div class="ui hidden divider" />
-    </div>
+    </Alert>
     <channel-entries
       :key="String(episodesKey) + 'entries'"
       :is-podcast="isPodcast"
@@ -172,7 +170,7 @@ const albumModal = ref()
         </span>
       </h2>
     </channel-entries>
-    <div class="ui hidden divider" />
+    <Spacer />
     <channel-series
       :key="String(seriesKey) + 'series'"
       :filters="seriesFilters"
