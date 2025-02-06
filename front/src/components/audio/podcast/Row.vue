@@ -91,6 +91,18 @@ await fetchData()
         class="ui artist-track mini image"
       >
       <img
+        v-if="track.album?.cover?.urls.original"
+        v-lazy="store.getters['instance/absoluteUrl'](track.album.cover.urls.medium_square_crop)"
+        alt=""
+        class="ui artist-track mini image"
+      >
+      <img
+        v-else-if="track.artist_credit.length && track.artist_credit[0].artist.attachment_cover"
+        v-lazy="getArtistCoverUrl(track.artist_credit)"
+        alt=""
+        class="ui artist-track mini image"
+      >
+      <img
         v-else-if="defaultCover"
         v-lazy="store.getters['instance/absoluteUrl'](defaultCover.urls.medium_square_crop)"
         alt=""
@@ -126,6 +138,7 @@ await fetchData()
         class="play-button basic icon"
         :dropdown-only="true"
         :is-playable="track.is_playable"
+        discrete
         :dropdown-icon-classes="[
           'ellipsis',
           'vertical',
