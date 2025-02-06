@@ -86,10 +86,9 @@ store.dispatch('auth/fetchUser')
     </transition>
     <LanguagesModal />
     <ShortcutsModal />
-    <!-- TODO: Make modals available -->
-    <!-- <PlaylistModal /> -->
-    <!-- <FilterModal /> -->
-    <!-- <ReportModal /> -->
+    <PlaylistModal />
+    <FilterModal />
+    <ReportModal />
     <UploadModal />
   </div>
 </template>
