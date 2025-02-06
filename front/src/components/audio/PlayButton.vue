@@ -187,7 +187,6 @@ const isOpen = ref(false)
       >
         {{ labels.addToPlaylist }}
       </PopoverItem>
-
       <PopoverItem
         v-if="track && route.name !== 'library.tracks.detail'"
         icon="bi-info-circle"
@@ -201,7 +200,7 @@ const isOpen = ref(false)
         </span>
       </PopoverItem>
 
-      <hr>
+      <hr v-if="filterableArtists || Object.keys(getReportableObjects({track, album, artist, playlist, account, channel})).length > 0" />
 
       <PopoverItem
         v-if="filterableArtists"
