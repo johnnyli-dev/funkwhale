@@ -1,28 +1,35 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 const props = defineProps<{
   [H in `h${'1' | '2' | '3' | '4' | '5' | '6' | '7'}`]? : string
 } & {[S in 'page-heading' | 'section-heading' | 'subsection-heading' | 'caption' | 'title' | 'radio' | 'secondary' ]? : true}>()
 
 const [level, title] = Object.entries(props).find(([key, value]) => value && key.startsWith('h')) || ['h1', '']
-const size = Object.entries(props).find(([key, value]) => value && key!==level)?.[0] || 'section-heading'
+const size = computed(()=>(Object.entries(props).find(([key, value]) => value && key!==level)?.[0] || 'section-heading').replace('-', '').toLowerCase())
 </script>
 
 <template>
-  <component :is="level" :class="size" style="margin: 0; padding: 0; vertical-align: baseline;">
-    {{ title }}
+  <component :is="level" :class="[$style[size], $style.heading]">
+    <slot name="before" />
+      {{ title }}
     <slot />
+    <slot name="after" />
   </component>
 </template>
 
-<style scoped>
+<style module>
+  /* Any heading */
+  :is(h1, h2, h3, h4, h5, h6).heading { margin: 0; padding:0; vertical-align: baseline; align-self: baseline;}
+
   /* Page heading */
-  .pageHeading { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
+  .pageheading { font-size: 36px; font-weight: 900; letter-spacing: -1px; }
 
   /* Section heading, Modal heading [DEFAULT] */
-  .sectionHeading { font-size: 20px; font-weight: 700; letter-spacing: -.5px; }
+  .sectionheading { font-size: 20px; font-weight: 700; letter-spacing: -.5px; }
 
   /* Form subsection */
-  .subsectionHeading {font-size: 16px; font-weight: 600; letter-spacing: 0; }
+  .subsectionheading {font-size: 16px; font-weight: 600; letter-spacing: 0; }
 
   /* input caption */
   .caption {font-size: 14px; font-weight: 600; letter-spacing: .25px; }
