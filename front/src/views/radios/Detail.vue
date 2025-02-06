@@ -8,12 +8,13 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
 import TrackTable from '~/components/audio/track/Table.vue'
 import RadioButton from '~/components/radios/Button.vue'
+
 import Layout from '~/components/ui/Layout.vue'
 import Header from '~/components/ui/Header.vue'
 import Section from '~/components/ui/Section.vue'
-import Spacer from '~/components/ui/Spacer.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
@@ -98,24 +99,16 @@ const deleteRadio = async () => {
           {{ t('views.radios.Detail.button.edit') }}
         </Button>
         <dangerous-button
-          class="ui labeled danger icon button"
           :action="deleteRadio"
+          :title="t('views.radios.Detail.modal.delete.header', {radio: radio.name})"
+          icon="bi-trash"
         >
-          <i class="bi bi-trash" /> {{ t('views.radios.Detail.button.delete') }}
-          <template #modal-header>
-            <p>
-              {{ t('views.radios.Detail.modal.delete.header', {radio: radio.name}) }}
-            </p>
-          </template>
+          {{ t('views.radios.Detail.button.delete') }}
           <template #modal-content>
-            <p>
-              {{ t('views.radios.Detail.modal.delete.content.warning') }}
-            </p>
+            {{ t('views.radios.Detail.modal.delete.content.warning') }}
           </template>
           <template #modal-confirm>
-            <p>
-              {{ t('views.radios.Detail.button.confirm') }}
-            </p>
+            {{ t('views.radios.Detail.button.confirm') }}
           </template>
         </dangerous-button>
       </template>
@@ -127,9 +120,8 @@ const deleteRadio = async () => {
       <track-table :tracks="tracks" />
         <Pagination
           v-if="totalTracks > 25"
-          v-model:current="page"
-          :paginate-by="25"
-          :total="totalTracks"
+          v-model:page="page"
+          :pages="Math.ceil(totalTracks / 25)"
         />
     </Section>
     <Alert

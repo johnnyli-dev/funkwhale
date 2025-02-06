@@ -7,6 +7,8 @@ import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
+
 interface Events {
   (e: 'save', data: InstancePolicy): void
   (e: 'delete'): void
@@ -238,24 +240,16 @@ const remove = async () => {
     </button>
     <dangerous-button
       v-if="object"
-      class="ui right floated basic danger button"
+      style="float: right;"
       @confirm="remove"
+      :title="t('components.manage.moderation.InstancePolicyForm.modal.delete.header')"
     >
       {{ t('components.manage.moderation.InstancePolicyForm.button.delete') }}
-      <template #modal-header>
-        <p>
-          {{ t('components.manage.moderation.InstancePolicyForm.modal.delete.header') }}
-        </p>
-      </template>
       <template #modal-content>
-        <p>
-          {{ t('components.manage.moderation.InstancePolicyForm.modal.delete.content.warning') }}
-        </p>
+        {{ t('components.manage.moderation.InstancePolicyForm.modal.delete.content.warning') }}
       </template>
       <template #modal-confirm>
-        <div>
-          {{ t('components.manage.moderation.InstancePolicyForm.button.confirm') }}
-        </div>
+        {{ t('components.manage.moderation.InstancePolicyForm.button.confirm') }}
       </template>
     </dangerous-button>
   </form>

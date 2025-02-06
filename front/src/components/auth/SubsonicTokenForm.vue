@@ -6,6 +6,8 @@ import { computed, ref } from 'vue'
 import { useStore } from '~/store'
 import axios from 'axios'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
+
 import PasswordInput from '~/components/forms/PasswordInput.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
@@ -147,29 +149,20 @@ fetchToken()
           :default-show="showToken"
         />
       </div>
-      <Button
+      <DangerousButton
         v-if="token"
-        destructive
         :is-loading="isLoading"
         :action="requestNewToken"
+        :title="t('components.auth.SubsonicTokenForm.modal.newPassword.header')"
       >
         {{ t('components.auth.SubsonicTokenForm.button.newPassword') }}
-        <template #modal-header>
-          <p>
-            {{ t('components.auth.SubsonicTokenForm.modal.newPassword.header') }}
-          </p>
-        </template>
         <template #modal-content>
-          <p>
-            {{ t('components.auth.SubsonicTokenForm.modal.newPassword.content.warning') }}
-          </p>
+          {{ t('components.auth.SubsonicTokenForm.modal.newPassword.content.warning') }}
         </template>
         <template #modal-confirm>
-          <div>
-            {{ t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
-          </div>
+          {{ t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
         </template>
-      </Button>
+      </DangerousButton>
       <Button
         primary
         v-else
@@ -178,30 +171,20 @@ fetchToken()
       >
         {{ t('components.auth.SubsonicTokenForm.button.confirmNewPassword') }}
       </Button>
-      <Button
-        primary
+      <DangerousButton
         v-if="token"
         :is-loading="isLoading"
-        color="destructive"
         :action="disable"
+        :title="t('components.auth.SubsonicTokenForm.modal.disableSubsonic.header')"
       >
         {{ t('components.auth.SubsonicTokenForm.button.disable') }}
-        <template #modal-header>
-          <p>
-            {{ t('components.auth.SubsonicTokenForm.modal.disableSubsonic.header') }}
-          </p>
-        </template>
         <template #modal-content>
-          <p>
-            {{ t('components.auth.SubsonicTokenForm.modal.disableSubsonic.content.warning') }}
-          </p>
+          {{ t('components.auth.SubsonicTokenForm.modal.disableSubsonic.content.warning') }}
         </template>
         <template #modal-confirm>
-          <div>
-            {{ t('components.auth.SubsonicTokenForm.button.confirmDisable') }}
-          </div>
+          {{ t('components.auth.SubsonicTokenForm.button.confirmDisable') }}
         </template>
-      </Button>
+      </DangerousButton>
     </template>
   </form>
 </template>

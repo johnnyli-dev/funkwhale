@@ -15,6 +15,8 @@ import ImportStatusModal from '~/components/library/ImportStatusModal.vue'
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useErrorHandler from '~/composables/useErrorHandler'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
+
 interface Props {
   id: number
 }
@@ -155,26 +157,16 @@ const showUploadDetailModal = ref(false)
                 </div>
                 <div class="ui buttons">
                   <dangerous-button
-                    :class="['ui', {loading: isLoading}, 'basic danger button']"
+                    :is-loading="isLoading"
                     :action="remove"
+                    :title="t('views.admin.library.UploadDetail.modal.delete.header')"
                   >
                     {{ t('views.admin.library.UploadDetail.button.delete') }}
-                    <template #modal-header>
-                      <p>
-                        {{ t('views.admin.library.UploadDetail.modal.delete.header') }}
-                      </p>
-                    </template>
                     <template #modal-content>
-                      <div>
-                        <p>
-                          {{ t('views.admin.library.UploadDetail.modal.delete.content.warning') }}
-                        </p>
-                      </div>
+                      {{ t('views.admin.library.UploadDetail.modal.delete.content.warning') }}
                     </template>
                     <template #modal-confirm>
-                      <p>
-                        {{ t('views.admin.library.UploadDetail.button.delete') }}
-                      </p>
+                      {{ t('views.admin.library.UploadDetail.button.delete') }}
                     </template>
                   </dangerous-button>
                 </div>

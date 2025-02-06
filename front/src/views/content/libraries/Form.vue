@@ -9,6 +9,8 @@ import axios from 'axios'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
+
 const PRIVACY_LEVELS = ['me', 'instance', 'everyone'] as PrivacyLevel[]
 
 interface Events {
@@ -169,25 +171,16 @@ const remove = async () => {
     </button>
     <dangerous-button
       v-if="library"
-      type="button"
-      class="ui right floated basic danger button"
+      style="float: right;"
       @confirm="remove"
+      :title="t('views.content.libraries.Form.modal.delete.header')"
     >
       {{ t('views.content.libraries.Form.button.delete') }}
-      <template #modal-header>
-        <p>
-          {{ t('views.content.libraries.Form.modal.delete.header') }}
-        </p>
-      </template>
       <template #modal-content>
-        <p>
-          {{ t('views.content.libraries.Form.modal.delete.content.warning') }}
-        </p>
+        {{ t('views.content.libraries.Form.modal.delete.content.warning') }}
       </template>
       <template #modal-confirm>
-        <div>
-          {{ t('views.content.libraries.Form.button.confirm') }}
-        </div>
+        {{ t('views.content.libraries.Form.button.confirm') }}
       </template>
     </dangerous-button>
   </form>

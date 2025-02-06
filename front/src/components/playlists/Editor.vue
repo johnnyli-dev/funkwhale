@@ -13,7 +13,9 @@ import { useStore } from '~/store'
 import draggable from 'vuedraggable'
 import axios from 'axios'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
 import PlaylistForm from '~/components/playlists/Form.vue'
+
 import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
 import Alert from '~/components/ui/Alert.vue'
@@ -237,25 +239,17 @@ const insertMany = async (insertedTracks: number[], allowDuplicates: boolean) =>
 
       <dangerous-button
         :disabled="tracks.length === 0"
-        class="ui labeled right floated danger icon button"
+        icon="bi-eraser-fill"
+        style="float: right;"
         :action="clearPlaylist"
+        :title="t('components.playlists.Editor.modal.clearPlaylist.header', { playlist: playlist?.name })"
       >
-        <i class="eraser icon" />
         {{ t('components.playlists.Editor.button.clear') }}
-        <template #modal-header>
-          <p>
-            {{ t('components.playlists.Editor.modal.clearPlaylist.header', {playlist: playlist?.name}) }}
-          </p>
-        </template>
         <template #modal-content>
-          <p>
-            {{ t('components.playlists.Editor.modal.clearPlaylist.content.warning') }}
-          </p>
+          {{ t('components.playlists.Editor.modal.clearPlaylist.content.warning') }}
         </template>
         <template #modal-confirm>
-          <div>
-            {{ t('components.playlists.Editor.button.clear') }}
-          </div>
+          {{ t('components.playlists.Editor.button.clear') }}
         </template>
       </dangerous-button>
       <div class="ui hidden divider" />

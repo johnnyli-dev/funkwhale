@@ -4,6 +4,8 @@ import type { BackendError } from '~/types'
 import { ref, computed, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
+
 import axios from 'axios'
 
 interface Action {
@@ -203,33 +205,26 @@ const launchAction = async () => {
                 <div class="field">
                   <dangerous-button
                     v-if="selectAll || currentAction?.isDangerous"
-                    :class="['ui', {disabled: checked.length === 0}, {'loading': isLoading}, 'button']"
+                    :disabled="checked.length === 0 || undefined"
+                    :isLoading="isLoading"
                     :confirm-color="currentAction?.confirmColor ?? 'success'"
                     :aria-label="labels.performAction"
                     @confirm="launchAction"
+                    :title="t('components.common.ActionTable.modal.performAction.header', { action: currentActionName }, affectedObjectsCount)"
                   >
                     {{ t('components.common.ActionTable.button.go') }}
-                    <template #modal-header>
-                      <p>
-                        <span key="1">
-                          {{ t('components.common.ActionTable.modal.performAction.header', { action: currentActionName }, affectedObjectsCount) }}
-                        </span>
-                      </p>
-                    </template>
                     <template #modal-content>
-                      <p>
-                        <template v-if="currentAction?.confirmationMessage">
-                          {{ currentAction?.confirmationMessage }}
-                        </template>
-                        <span v-else>
-                          {{ t('components.common.ActionTable.modal.performAction.content.warning') }}
-                        </span>
-                      </p>
+                      <template v-if="currentAction?.confirmationMessage">
+                        {{ currentAction?.confirmationMessage }}
+                      </template>
+                      <span v-else>
+                        {{ t('components.common.ActionTable.modal.performAction.content.warning') }}
+                      </span>
                     </template>
                     <template #modal-confirm>
-                      <div :aria-label="labels.performAction">
+                      <span :aria-label="labels.performAction">
                         {{ t('components.common.ActionTable.button.launch') }}
-                      </div>
+                      </span>
                     </template>
                   </dangerous-button>
                   <button

@@ -10,6 +10,8 @@ import useErrorHandler from '~/composables/useErrorHandler'
 import axios from 'axios'
 import { useI18n } from 'vue-i18n'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
+
 const { t } = useI18n()
 
 const quotaStatus = ref()
@@ -111,24 +113,16 @@ const purgeErroredFiles = () => purge('errored')
           </router-link>
 
           <dangerous-button
-            class="ui basic tiny button"
+            low-height
             :action="purgePendingFiles"
+            :title="t('views.content.libraries.Quota.modal.purgePending.header')"
           >
             {{ t('views.content.libraries.Quota.button.purge') }}
-            <template #modal-header>
-              <p>
-                {{ t('views.content.libraries.Quota.modal.purgePending.header') }}
-              </p>
-            </template>
             <template #modal-content>
-              <p>
-                {{ t('views.content.libraries.Quota.modal.purgePending.content.description') }}
-              </p>
+              {{ t('views.content.libraries.Quota.modal.purgePending.content.description') }}
             </template>
             <template #modal-confirm>
-              <div>
-                {{ t('views.content.libraries.Quota.button.purge') }}
-              </div>
+              {{ t('views.content.libraries.Quota.button.purge') }}
             </template>
           </dangerous-button>
         </div>
@@ -153,24 +147,16 @@ const purgeErroredFiles = () => purge('errored')
             {{ t('views.content.libraries.Quota.link.viewFiles') }}
           </router-link>
           <dangerous-button
-            class="ui basic tiny button"
+            low-height
             :action="purgeSkippedFiles"
+            :title="t('views.content.libraries.Quota.modal.purgeSkipped.header')"
           >
             {{ t('views.content.libraries.Quota.button.purge') }}
-            <template #modal-header>
-              <p>
-                {{ t('views.content.libraries.Quota.modal.purgeSkipped.header') }}
-              </p>
-            </template>
             <template #modal-content>
-              <p>
-                {{ t('views.content.libraries.Quota.modal.purgeSkipped.content.description') }}
-              </p>
+              {{ t('views.content.libraries.Quota.modal.purgeSkipped.content.description') }}
             </template>
             <template #modal-confirm>
-              <div>
-                {{ t('views.content.libraries.Quota.button.purge') }}
-              </div>
+              {{ t('views.content.libraries.Quota.button.purge') }}
             </template>
           </dangerous-button>
         </div>
@@ -195,24 +181,16 @@ const purgeErroredFiles = () => purge('errored')
             {{ t('views.content.libraries.Quota.link.viewFiles') }}
           </router-link>
           <dangerous-button
-            class="ui basic tiny button"
+            low-height
             :action="purgeErroredFiles"
+            :title="t('views.content.libraries.Quota.modal.purgeErrored.header')"
           >
             {{ t('views.content.libraries.Quota.button.purge') }}
-            <template #modal-header>
-              <p>
-                {{ t('views.content.libraries.Quota.modal.purgeErrored.header') }}
-              </p>
-            </template>
             <template #modal-content>
-              <p>
-                {{ t('views.content.libraries.Quota.modal.purgeErrored.content.description') }}
-              </p>
+              {{ t('views.content.libraries.Quota.modal.purgeErrored.content.description') }}
             </template>
             <template #modal-confirm>
-              <div>
-                {{ t('views.content.libraries.Quota.button.purge') }}
-              </div>
+              {{ t('views.content.libraries.Quota.button.purge') }}
             </template>
           </dangerous-button>
         </div>

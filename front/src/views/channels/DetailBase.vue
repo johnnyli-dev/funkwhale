@@ -11,6 +11,7 @@ import axios from 'axios'
 import useErrorHandler from '~/composables/useErrorHandler'
 import useReport from '~/composables/moderation/useReport'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
 import SubscribeButton from '~/components/channels/SubscribeButton.vue'
 import ChannelForm from '~/components/audio/ChannelForm.vue'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
@@ -305,22 +306,13 @@ const updateSubscriptionCount = (delta: number) => {
                     </PopoverItem>
                     <dangerous-button
                       v-if="object"
-                      :class="['ui', {loading: isLoading}, 'item']"
+                      :title="t('views.channels.DetailBase.button.delete')"
+                      :is-loading="isLoading"
+                      icon="bi-trash"
                       @confirm="remove()"
                     >
-                      <i class="bi bi-trash" />
-                      {{ t('views.channels.DetailBase.button.delete') }}
-                      <template #modal-header>
-                        <p>
-                          {{ t('views.channels.DetailBase.modal.delete.header') }}
-                        </p>
-                      </template>
                       <template #modal-content>
-                        <div>
-                          <p>
-                            {{ t('views.channels.DetailBase.modal.delete.content.warning') }}
-                          </p>
-                        </div>
+                        {{ t('views.channels.DetailBase.modal.delete.content.warning') }}
                       </template>
                       <template #modal-confirm>
                         <p>

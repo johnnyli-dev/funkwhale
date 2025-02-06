@@ -13,9 +13,11 @@ import { useStore } from '~/store'
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useLogger from '~/composables/useLogger'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
 import SubsonicTokenForm from '~/components/auth/SubsonicTokenForm.vue'
 import AttachmentInput from '~/components/common/AttachmentInput.vue'
 import PasswordInput from '~/components/forms/PasswordInput.vue'
+
 import Input from '~/components/ui/Input.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Header from '~/components/ui/Header.vue'
@@ -412,13 +414,9 @@ fetchOwnedApps()
           <dangerous-button
             :class="['ui', {'loading': isLoadingPassword}, {disabled: !credentials.newPassword || !credentials.oldPassword}, 'warning', 'button']"
             :action="submitPassword"
+            :title="t('components.auth.Settings.modal.changePassword.header')"
           >
             {{ t('components.auth.Settings.button.password') }}
-            <template #modal-header>
-              <p>
-                {{ t('components.auth.Settings.modal.changePassword.header') }}
-              </p>
-            </template>
             <template #modal-content>
               <div>
                 <p>
@@ -558,22 +556,14 @@ fetchOwnedApps()
                 <dangerous-button
                   :class="['ui', 'tiny', 'danger', { loading: isRevoking.has(app.client_id) }, 'button']"
                   @confirm="revokeApp(app.client_id)"
+                  :title="t('components.auth.Settings.modal.revokeApp.header', {app: app.name})"
                 >
                   {{ t('components.auth.Settings.button.revoke') }}
-                  <template #modal-header>
-                    <p>
-                      {{ t('components.auth.Settings.modal.revokeApp.header', {app: app.name}) }}
-                    </p>
-                  </template>
                   <template #modal-content>
-                    <p>
-                      {{ t('components.auth.Settings.modal.revokeApp.content.warning') }}
-                    </p>
+                    {{ t('components.auth.Settings.modal.revokeApp.content.warning') }}
                   </template>
                   <template #modal-confirm>
-                    <div>
-                      {{ t('components.auth.Settings.button.revokeAccess') }}
-                    </div>
+                    {{ t('components.auth.Settings.button.revokeAccess') }}
                   </template>
                 </dangerous-button>
               </td>
@@ -648,29 +638,20 @@ fetchOwnedApps()
                 >
                   {{ t('components.auth.Settings.button.edit') }}
                 </Link>
-                <Button
-                  color="destructive"
+                <DangerousButton
                   :is-loading="isDeleting.has(app.client_id)"
                   class="tiny"
                   @confirm="deleteApp(app.client_id)"
+                  :title="t('components.auth.Settings.modal.deleteApp.header', {app: app.name})"
                 >
                   {{ t('components.auth.Settings.button.remove') }}
-                  <template #modal-header>
-                    <p>
-                      {{ t('components.auth.Settings.modal.deleteApp.header', {app: app.name}) }}
-                    </p>
-                  </template>
                   <template #modal-content>
-                    <p>
-                      {{ t('components.auth.Settings.modal.deleteApp.content.warning') }}
-                    </p>
+                    {{ t('components.auth.Settings.modal.deleteApp.content.warning') }}
                   </template>
                   <template #modal-confirm>
-                    <div>
-                      {{ t('components.auth.Settings.button.removeApp') }}
-                    </div>
+                    {{ t('components.auth.Settings.button.removeApp') }}
                   </template>
-                </Button>
+                </DangerousButton>
               </td>
             </tr>
           </tbody>
@@ -804,26 +785,18 @@ fetchOwnedApps()
             />
           </div>
           <dangerous-button
-            :class="['ui', {'loading': isDeletingAccount}, {disabled: !deleteAccountPassword}, {danger: deleteAccountPassword}, 'button']"
+            :is-loading="isDeletingAccount"
+            :disabled="!deleteAccountPassword || undefined"
+            :class="{danger: deleteAccountPassword}"
             :action="deleteAccount"
+            :title="t('components.auth.Settings.modal.deleteAccount.header')"
           >
             {{ t('components.auth.Settings.button.deleteAccount') }}
-            <template #modal-header>
-              <p>
-                {{ t('components.auth.Settings.modal.deleteAccount.header') }}
-              </p>
-            </template>
             <template #modal-content>
-              <div>
-                <p>
-                  {{ t('components.auth.Settings.modal.deleteAccount.content.warning') }}
-                </p>
-              </div>
+              {{ t('components.auth.Settings.modal.deleteAccount.content.warning') }}
             </template>
             <template #modal-confirm>
-              <div>
-                {{ t('components.auth.Settings.button.deleteAccountConfirm') }}
-              </div>
+              {{ t('components.auth.Settings.button.deleteAccountConfirm') }}
             </template>
           </dangerous-button>
         </Layout>

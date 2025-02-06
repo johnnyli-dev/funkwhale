@@ -7,6 +7,7 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
 import FetchButton from '~/components/federation/FetchButton.vue'
 import TagsList from '~/components/tags/List.vue'
 
@@ -181,37 +182,27 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </button>
                 </div>
                 <div class="ui buttons">
-                  <router-link
+                  <Link solid secondary
                     v-if="object.is_local"
                     :to="{name: 'library.artists.edit', params: {id: object.id }}"
                     class="ui labeled icon button"
+                    icon="bi-pencil-fill"
                   >
-                    <i class="edit icon" />
                     {{ t('views.admin.library.ArtistDetail.button.edit') }}
-                  </router-link>
+                  </Link>
                 </div>
                 <div class="ui buttons">
                   <dangerous-button
-                    :class="['ui', {loading: isLoading}, 'basic danger button']"
+                    :is-loading="isLoading"
                     :action="remove"
+                    :title="t('views.admin.library.ArtistDetail.modal.delete.header')"
                   >
                     {{ t('views.admin.library.ArtistDetail.button.delete') }}
-                    <template #modal-header>
-                      <p>
-                        {{ t('views.admin.library.ArtistDetail.modal.delete.header') }}
-                      </p>
-                    </template>
                     <template #modal-content>
-                      <div>
-                        <p>
-                          {{ t('views.admin.library.ArtistDetail.modal.delete.content.warning') }}
-                        </p>
-                      </div>
+                      {{ t('views.admin.library.ArtistDetail.modal.delete.content.warning') }}
                     </template>
                     <template #modal-confirm>
-                      <p>
-                        {{ t('views.admin.library.ArtistDetail.button.delete') }}
-                      </p>
+                      {{ t('views.admin.library.ArtistDetail.button.delete') }}
                     </template>
                   </dangerous-button>
                 </div>

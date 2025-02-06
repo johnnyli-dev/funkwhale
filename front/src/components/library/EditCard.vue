@@ -334,26 +334,16 @@ const alertProps = computed(() => {
       <!--TODO: Make Dangerous Button hand through isLoading prop -->
       <dangerous-button
         v-if="canDelete"
-        :class="['ui', {loading: isLoading}, 'basic danger button']"
+        :isLoading="isLoading"
         :action="remove"
+        :title="t('components.library.EditCard.modal.delete.header')"
       >
         {{ t('components.library.EditCard.button.delete') }}
-        <template #modal-header>
-          <p>
-            {{ t('components.library.EditCard.modal.delete.header') }}
-          </p>
-        </template>
         <template #modal-content>
-          <div>
-            <p>
-              {{ t('components.library.EditCard.modal.content.warning') }}
-            </p>
-          </div>
+          {{ t('components.library.EditCard.modal.content.warning') }}
         </template>
         <template #modal-confirm>
-          <p>
-            {{ t('components.library.EditCard.button.delete') }}
-          </p>
+          {{ t('components.library.EditCard.button.delete') }}
         </template>
       </dangerous-button>
     </template>

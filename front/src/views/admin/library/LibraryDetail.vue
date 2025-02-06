@@ -13,6 +13,8 @@ import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useErrorHandler from '~/composables/useErrorHandler'
 import useLogger from '~/composables/useLogger'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
+
 const PRIVACY_LEVELS = ['me', 'instance', 'everyone'] as PrivacyLevel[]
 
 interface Props {
@@ -168,26 +170,16 @@ const updateObj = async (attr: string) => {
                 </div>
                 <div class="ui buttons">
                   <dangerous-button
-                    :class="['ui', {loading: isLoading}, 'basic danger button']"
+                    :is-loading="isLoading"
                     :action="remove"
+                    :title="t('views.admin.library.LibraryDetail.modal.delete.header')"
                   >
                     {{ t('views.admin.library.LibraryDetail.button.delete') }}
-                    <template #modal-header>
-                      <p>
-                        {{ t('views.admin.library.LibraryDetail.modal.delete.header') }}
-                      </p>
-                    </template>
                     <template #modal-content>
-                      <div>
-                        <p>
-                          {{ t('views.admin.library.LibraryDetail.modal.delete.content.warning') }}
-                        </p>
-                      </div>
+                      {{ t('views.admin.library.LibraryDetail.modal.delete.content.warning') }}
                     </template>
                     <template #modal-confirm>
-                      <p>
-                        {{ t('views.admin.library.LibraryDetail.button.delete') }}
-                      </p>
+                      {{ t('views.admin.library.LibraryDetail.button.delete') }}
                     </template>
                   </dangerous-button>
                 </div>

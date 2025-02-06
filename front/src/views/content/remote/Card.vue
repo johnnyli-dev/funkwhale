@@ -8,6 +8,7 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
+import DangerousButton from '~/components/common/DangerousButton.vue'
 import RadioButton from '~/components/radios/Button.vue'
 import Card from '~/components/ui/Card.vue'
 import OptionsButton from '~/components/ui/button/Options.vue'
@@ -321,26 +322,15 @@ const isOpen = ref(false)
           </template>
           <template v-else-if="library.follow.approved">
             <dangerous-button
-              :class="['ui', 'button']"
               :action="unfollow"
+              :title="t('views.content.remote.Card.modal.unfollow.header')"
             >
               {{ t('views.content.remote.Card.button.unfollow') }}
-              <template #modal-header>
-                <p>
-                  {{ t('views.content.remote.Card.modal.unfollow.header') }}
-                </p>
-              </template>
               <template #modal-content>
-                <div>
-                  <p>
-                    {{ t('views.content.remote.Card.modal.unfollow.content.warning') }}
-                  </p>
-                </div>
+                {{ t('views.content.remote.Card.modal.unfollow.content.warning') }}
               </template>
               <template #modal-confirm>
-                <div>
-                  {{ t('views.content.remote.Card.button.unfollow') }}
-                </div>
+                {{ t('views.content.remote.Card.button.unfollow') }}
               </template>
             </dangerous-button>
           </template>

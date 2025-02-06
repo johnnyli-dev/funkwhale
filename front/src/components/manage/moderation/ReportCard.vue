@@ -11,6 +11,7 @@ import InstancePolicyModal from '~/components/manage/moderation/InstancePolicyMo
 import ReportCategoryDropdown from '~/components/moderation/ReportCategoryDropdown.vue'
 import NotesThread from '~/components/manage/moderation/NotesThread.vue'
 import NoteForm from '~/components/manage/moderation/NoteForm.vue'
+import DangerousButton from '~/components/common/DangerousButton.vue'
 
 import useReportConfigs from '~/composables/moderation/useReportConfigs'
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -446,21 +447,17 @@ const handleRemovedNote = (uuid: string) => {
             >
               <dangerous-button
                 v-if="action.dangerous && action.show(obj)"
-                :class="['ui', {loading: isLoading}, 'button']"
+                :is-loading="isLoading"
                 :action="action.handler"
+                :title="action.modalHeader"
+                :icon="`${action.iconColor} ${action.icon}`"
               >
-                <i :class="[action.iconColor, action.icon, 'icon']" />&nbsp;
                 {{ action.label }}
-                <template #modal-header>
-                  <p>{{ action.modalHeader }}</p>
-                </template>
                 <template #modal-content>
-                  <div>
-                    <p>{{ action.modalContent }}</p>
-                  </div>
+                  {{ action.modalContent }}
                 </template>
                 <template #modal-confirm>
-                  <p>{{ action.modalConfirmLabel }}</p>
+                  {{ action.modalConfirmLabel }}
                 </template>
               </dangerous-button>
             </template>
