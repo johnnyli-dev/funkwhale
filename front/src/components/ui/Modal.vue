@@ -1,31 +1,37 @@
 <script setup lang="ts">
 import { type ColorProps, type DefaultProps, color } from '~/composables/color';
-import { watchEffect } from 'vue';
+import { watchEffect, ref, nextTick } from 'vue';
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Heading from '~/components/ui/Heading.vue'
 
 const props = defineProps<{
   title: string,
   overPopover?: true,
-  destructive?: true
+  destructive?: true,
+  cancel?: string
 } & (ColorProps | DefaultProps)>()
 
 const isOpen = defineModel<boolean>({ default:false })
 
+const previouslyFocusedElement = ref();
+
+// Handle focus and inertness of the elements behind the modal
 watchEffect(() =>
   isOpen.value
-    ? document.querySelector('#app')?.setAttribute('inert', 'true')
-    : document.querySelector('#app')?.removeAttribute('inert')
+    ? ( previouslyFocusedElement.value = document.activeElement,
+        document.querySelector('#app')?.setAttribute('inert', 'true'))
+    : ( nextTick(()=> previouslyFocusedElement.value?.focus()),
+        document.querySelector('#app')?.removeAttribute('inert'))
 )
 
 onKeyboardShortcut('escape', () => isOpen.value = false)
 
 // TODO:
 // When overflowing content: Add inset shadow to indicate scrollability
-// - [ ] Add aria role to inform screenreaders
 </script>
 
 <template>
@@ -43,16 +49,22 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
               'over-popover': overPopover,
             }
           ]"
-          v-bind="color(props)"
+          v-bind="{...$attrs, ...color(props)}"
         >
-          <h2
-          :class="{
-            'destructive-header': destructive
-          }"
-          >
-            {{ title }}
-            <Button icon="bi-x-lg" ghost @click="isOpen = false" />
-          </h2>
+          <Layout flex gap-12 style="padding: 12px;">
+            <div style="width: 48px;">
+              <slot name="topleft" />
+            </div>
+            <Spacer h grow />
+            <Heading :h2="title"
+              section-heading
+              :class="{'destructive-header': destructive}"
+            />
+            <Spacer h grow />
+            <Button icon="bi-x-lg" ghost @click="isOpen = false" align-self="baseline" />
+          </Layout>
+
+          <!-- Content -->
 
           <div class="modal-content">
             <Transition>
@@ -65,10 +77,16 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
 
             <slot />
           </div>
-          <Layout flex gap-12 style="flex-wrap: wrap;" v-if="$slots.actions" class="modal-actions">
+
+          <!-- Actions slot -->
+
+          <Layout flex gap-12 style="flex-wrap: wrap;" v-if="$slots.actions || cancel" class="modal-actions">
             <slot name="actions" />
+            <Button v-if="cancel" autofocus :onClick="()=>{ isOpen = false }">
+                {{ cancel }}
+            </Button>
           </Layout>
-          <Spacer :size="64" v-else />
+          <Spacer size-48 v-else />
         </div>
       </div>
     </Transition>
