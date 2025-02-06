@@ -38,7 +38,7 @@ Buttons are UI elements that users can interact with to perform actions and mani
 
 ## Action
 
-[The default action of buttons is `submit` \[mdn\]](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#type). Specify an `onClick` function to change the behavior of a button.
+[The default action of buttons is `submit` \[mdn\]](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#type). Specify an [`onClick` or `@click`](#short-form-click) function to change the behavior of a button.
 
 ```vue-html
 <form>
@@ -52,6 +52,18 @@ Buttons are UI elements that users can interact with to perform actions and mani
   <Button :onClick="() => {}">With `onClick`</Button>
 </form>
 
+### Short-form @click
+
+For convenience, you can use the Vue-specific `@click` syntax to add the `onClick` prop. The following two buttons are effectively equal:
+
+```vue-html
+  <Button :onClick="() => { console.log('Hi!') }"> Long form </Button>
+  <Button @click="console.log('Hi!')"> Short form </Button>
+```
+
+<Button :onClick="() => { console.log('Hi!') }"> Long form </Button>
+<Button @click="console.log('Hi!')"> Short form </Button>
+
 ## Button colors
 
 Buttons come in different types depending on the type of action they represent.
@@ -59,6 +71,8 @@ Buttons come in different types depending on the type of action they represent.
 Find [a complete overview of recommended styles on the color page](../../using-color#links-and-buttons).
 
 ### Default
+
+Default buttons represent **neutral** actions such as cancelling a change or dismissing a notification.
 
 <Layout grid class="preview transparent">
 
