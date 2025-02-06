@@ -215,7 +215,7 @@ const isOpen = ref(false)
       <PopoverItem
         v-for="obj in getReportableObjects({track, album, artist, playlist, account, channel})"
         :key="obj.target.type + obj.target.id"
-        icon="bi-share"
+        icon="bi-exclamation-triangle-fill"
         @click.stop.prevent="report(obj)"
       >
         {{ obj.label }}
