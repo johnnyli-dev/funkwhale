@@ -7,8 +7,10 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
-import SemanticModal from '~/components/semantic/Modal.vue'
 import useLogger from '~/composables/useLogger'
+
+import Modal from '~/components/ui/Modal.vue'
+import Alert from '~/components/ui/Alert.vue'
 
 const logger = useLogger()
 const { t } = useI18n()
@@ -58,23 +60,15 @@ const hide = async () => {
 </script>
 
 <template>
-  <semantic-modal v-model:show="show">
-    <h4
-      v-if="type === 'artist'"
-      class="header"
-    >
-      {{ t('components.moderation.FilterModal.header.modal', {name: target?.name}) }}
-    </h4>
+  <Modal v-model="show"
+    :title="type==='artist' ? t('components.moderation.FilterModal.header.modal', {name: target?.name}) : errors.length > 0 ? t('components.moderation.FilterModal.header.failure') : ''"
+    :cancel="t('components.moderation.FilterModal.button.cancel')"
+  >
     <div class="scrolling content">
       <div class="description">
-        <div
+        <Alert red
           v-if="errors.length > 0"
-          role="alert"
-          class="ui negative message"
         >
-          <h4 class="header">
-            {{ t('components.moderation.FilterModal.header.failure') }}
-          </h4>
           <ul class="list">
             <li
               v-for="(error, key) in errors"
@@ -83,7 +77,7 @@ const hide = async () => {
               {{ error }}
             </li>
           </ul>
-        </div>
+        </Alert>
         <template v-if="type === 'artist'">
           <p>
             {{ t('components.moderation.FilterModal.warning.createFilter.listIntro') }}
@@ -109,9 +103,6 @@ const hide = async () => {
       </div>
     </div>
     <div class="actions">
-      <button class="ui basic cancel button">
-        {{ t('components.moderation.FilterModal.button.cancel') }}
-      </button>
       <button
         :class="['ui', 'success', {loading: isLoading}, 'button']"
         @click="hide"
@@ -119,5 +110,5 @@ const hide = async () => {
         {{ t('components.moderation.FilterModal.button.hide') }}
       </button>
     </div>
-  </semantic-modal>
+  </Modal>
 </template>

@@ -2,7 +2,7 @@
 import type { BackendError } from '~/types'
 
 import axios from 'axios'
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import { useTimeoutFn } from '@vueuse/core'
 import { ref } from 'vue'
@@ -80,13 +80,11 @@ const { start: startPolling } = useTimeoutFn(poll, 1000, { immediate: false })
     <div>
       <slot />
     </div>
-    <semantic-modal
-      v-model:show="showModal"
+    <Modal :title="t('components.federation.FetchButton.header.refresh')"
+      v-model="showModal"
       class="small"
+      :cancel="t('components.federation.FetchButton.button.close')"
     >
-      <h3 class="header">
-        {{ t('components.federation.FetchButton.header.refresh') }}
-      </h3>
       <div class="scrolling content">
         <template v-if="data && data.status != 'pending'">
           <div
@@ -213,9 +211,6 @@ const { start: startPolling } = useTimeoutFn(poll, 1000, { immediate: false })
         </div>
       </div>
       <div class="actions">
-        <Button color="secondary">
-          {{ t('components.federation.FetchButton.button.close') }}
-        </Button>
         <Button
           v-if="data && data.status === 'finished'"
           @click.prevent="showModal = false; emit('refresh')"
@@ -223,6 +218,6 @@ const { start: startPolling } = useTimeoutFn(poll, 1000, { immediate: false })
           {{ t('components.federation.FetchButton.button.reload') }}
         </Button>
       </div>
-    </semantic-modal>
+    </Modal>
   </div>
 </template>

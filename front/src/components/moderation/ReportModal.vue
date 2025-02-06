@@ -3,10 +3,12 @@ import type { BackendError } from '~/types'
 
 import axios from 'axios'
 import ReportCategoryDropdown from '~/components/moderation/ReportCategoryDropdown.vue'
-import SemanticModal from '~/components/semantic/Modal.vue'
 import { computed, ref, watchEffect } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
+
+import Modal from '~/components/ui/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface ReportType {
   anonymous: boolean
@@ -120,12 +122,14 @@ watchEffect(async () => {
 </script>
 
 <template>
-  <semantic-modal v-model:show="show">
+  <Modal :title="target ? t('components.moderation.ReportModal.header.modal') : errors.length > 0 ? t('components.moderation.ReportModal.header.submissionFailure') : ''"
+    v-model="show"
+    :cancel="t('components.moderation.ReportModal.button.cancel')"
+  >
     <h2
       v-if="target"
       class="ui header"
     >
-      {{ t('components.moderation.ReportModal.header.modal') }}
       <div class="ui sub header">
         {{ target.typeLabel }}
         <span class="middle hyphen symbol" />
@@ -134,14 +138,9 @@ watchEffect(async () => {
     </h2>
     <div class="scrolling content">
       <div class="description">
-        <div
+        <Alert red
           v-if="errors.length > 0"
-          role="alert"
-          class="ui negative message"
         >
-          <h4 class="header">
-            {{ t('components.moderation.ReportModal.header.submissionFailure') }}
-          </h4>
           <ul class="list">
             <li
               v-for="(error, key) in errors"
@@ -150,7 +149,7 @@ watchEffect(async () => {
               {{ error }}
             </li>
           </ul>
-        </div>
+        </Alert>
       </div>
       <p>
         {{ t('components.moderation.ReportModal.description.modal') }}
@@ -238,18 +237,15 @@ watchEffect(async () => {
         </h4>
       </div>
     </div>
-    <div class="actions">
-      <button class="ui basic cancel button">
-        {{ t('components.moderation.ReportModal.button.cancel') }}
-      </button>
-      <button
+    <template #actions>
+      <Button
         v-if="canSubmit"
         :class="['ui', 'success', {loading: isLoading}, 'button']"
         type="submit"
         form="report-form"
       >
         {{ t('components.moderation.ReportModal.button.submit') }}
-      </button>
-    </div>
-  </semantic-modal>
+      </Button>
+    </template>
+  </Modal>
 </template>

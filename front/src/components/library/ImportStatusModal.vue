@@ -3,7 +3,7 @@ import type { Upload } from '~/types'
 import { useVModel } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 
 interface ErrorEntry {
@@ -76,10 +76,10 @@ const getErrorData = (upload: Upload) => {
 </script>
 
 <template>
-  <semantic-modal v-model:show="show">
-    <h4 class="header">
-      {{ t('components.library.ImportStatusModal.header.importDetail') }}
-    </h4>
+  <Modal :title="t('components.library.ImportStatusModal.header.importDetail')"
+    v-model="show"
+    :cancel="t('components.library.ImportStatusModal.button.close')"
+  >
     <div
       v-if="Object.keys(upload).length > 0"
       class="content"
@@ -183,10 +183,5 @@ const getErrorData = (upload: Upload) => {
         </template>
       </div>
     </div>
-    <div class="actions">
-      <Button color="secondary">
-        {{ t('components.library.ImportStatusModal.button.close') }}
-      </Button>
-    </div>
-  </semantic-modal>
+  </Modal>
 </template>

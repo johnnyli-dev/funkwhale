@@ -8,14 +8,17 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
+import useErrorHandler from '~/composables/useErrorHandler'
+import useReport from '~/composables/moderation/useReport'
+
 import SubscribeButton from '~/components/channels/SubscribeButton.vue'
 import ChannelForm from '~/components/audio/ChannelForm.vue'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import HumanDuration from '~/components/common/HumanDuration.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
-import SemanticModal from '~/components/semantic/Modal.vue'
 import RadioButton from '~/components/radios/Button.vue'
+
 import Loader from '~/components/ui/Loader.vue'
 import Button from '~/components/ui/Button.vue'
 import Tabs from '~/components/ui/Tabs.vue'
@@ -24,11 +27,8 @@ import OptionsButton from '~/components/ui/button/Options.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import Layout from '~/components/ui/Layout.vue'
-import Modal from '~/components/ui/Modal.vue'
 import Spacer from '~/components/ui/Spacer.vue'
-
-import useErrorHandler from '~/composables/useErrorHandler'
-import useReport from '~/composables/moderation/useReport'
+import Modal from '~/components/ui/Modal.vue'
 
 interface Events {
   (e: 'deleted'): void
@@ -347,13 +347,12 @@ const updateSubscriptionCount = (delta: number) => {
                 @unsubscribed="updateSubscriptionCount(-1)"
               />
 
-              <semantic-modal
+              <Modal
+                :title="t('views.channels.DetailBase.modal.embed.header')"
                 v-if="totalTracks > 0"
-                v-model:show="showEmbedModal"
+                v-model="showEmbedModal"
+                :cancel="t('views.channels.DetailBase.button.cancel')"
               >
-                <h4 class="header">
-                  {{ t('views.channels.DetailBase.modal.embed.header') }}
-                </h4>
                 <div class="scrolling content">
                   <div class="description">
                     <embed-wizard
@@ -362,28 +361,19 @@ const updateSubscriptionCount = (delta: number) => {
                     />
                   </div>
                 </div>
-                <div class="actions">
+                <template #actions>
                   <button class="ui basic deny button">
                     {{ t('views.channels.DetailBase.button.cancel') }}
                   </button>
-                </div>
-              </semantic-modal>
-              <semantic-modal
+                </template>
+              </Modal>
+              <Modal
+                :title="t(`views.channels.DetailBase.header.${
+                  object.artist?.content_category === 'podcast' ? 'podcastChannel' : 'artistChannel'
+                }`)"
                 v-if="isOwner"
-                v-model:show="showEditModal"
+                v-model="showEditModal"
               >
-                <h4 class="header">
-                  <span
-                    v-if="object.artist?.content_category === 'podcast'"
-                  >
-                    {{ t('views.channels.DetailBase.header.podcastChannel') }}
-                  </span>
-                  <span
-                    v-else
-                  >
-                    {{ t('views.channels.DetailBase.header.artistChannel') }}
-                  </span>
-                </h4>
                 <div class="scrolling content">
                   <channel-form
                     ref="editForm"
@@ -394,31 +384,29 @@ const updateSubscriptionCount = (delta: number) => {
                   />
                   <div class="ui hidden divider" />
                 </div>
-                <div class="actions">
-                  <button class="ui left floated basic deny button">
-                    {{ t('views.channels.DetailBase.button.cancel') }}
-                  </button>
-                  <button
-                    :class="['ui', 'primary', 'confirm', {loading: edit.loading}, 'button']"
+                <template #actions>
+                  <Button
+                    primary
+                    autofocus
+                    :isLoading="edit.loading"
                     :disabled="!edit.submittable"
                     @click.stop="editForm?.submit"
                   >
                     {{ t('views.channels.DetailBase.button.updateChannel') }}
-                  </button>
-                </div>
-              </semantic-modal>
+                  </Button>
+                </template>
+              </Modal>
               <Button
                 secondary
                 icon="bi-rss"
                 @click.stop.prevent="showSubscribeModal = true"
               />
-              <semantic-modal
+              <Modal
+                :title="t('views.channels.DetailBase.modal.subscribe.header')"
                 v-model:show="showSubscribeModal"
                 class="tiny"
+                :cancel="t('views.channels.DetailBase.button.cancel')"
               >
-                <h4 class="header">
-                  {{ t('views.channels.DetailBase.modal.subscribe.header') }}
-                </h4>
                 <div class="scrollable content">
                   <div class="description">
                     <template v-if="store.state.auth.authenticated">
@@ -457,12 +445,7 @@ const updateSubscriptionCount = (delta: number) => {
                     </template>
                   </div>
                 </div>
-                <div class="actions">
-                  <button class="ui basic deny button">
-                    {{ t('views.channels.DetailBase.button.cancel') }}
-                  </button>
-                </div>
-              </semantic-modal>
+              </Modal>
             </Layout>
           </Layout>
         </Layout>

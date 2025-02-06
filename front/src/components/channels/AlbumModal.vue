@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { Channel } from '~/types'
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import ChannelAlbumForm from '~/components/channels/AlbumForm.vue'
-import Button from '~/components/ui/Button.vue'
 
 import { watch, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+
+import Button from '~/components/ui/Button.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 interface Events {
   (e: 'created'): void
@@ -36,18 +38,11 @@ defineExpose({
 </script>
 
 <template>
-  <semantic-modal
-    v-model:show="show"
+  <Modal :title="t(channel.artist.content_category === 'podcast' ? 'components.channels.AlbumModal.header.newSeries' : 'components.channels.AlbumModal.header.newAlbum')"
+    v-model="show"
     class="small"
+    :cancel="t('components.channels.AlbumModal.button.cancel')"
   >
-    <h4 class="header">
-      <span v-if="channel.content_category === 'podcast'">
-        {{ t('components.channels.AlbumModal.header.newSeries') }}
-      </span>
-      <span v-else>
-        {{ t('components.channels.AlbumModal.header.newAlbum') }}
-      </span>
-    </h4>
     <div class="scrolling content">
       <channel-album-form
         ref="albumForm"
@@ -57,10 +52,8 @@ defineExpose({
         @created="emit('created')"
       />
     </div>
-    <div class="actions">
-      <Button secondary>
-        {{ t('components.channels.AlbumModal.button.cancel') }}
-      </Button>
+    <template #actions>
+      <Spacer h grow />
       <Button
         :is-loading="isLoading"
         :disabled="!submittable"
@@ -68,6 +61,6 @@ defineExpose({
       >
         {{ t('components.channels.AlbumModal.button.create') }}
       </Button>
-    </div>
-  </semantic-modal>
+    </template>
+  </Modal>
 </template>

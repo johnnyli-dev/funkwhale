@@ -10,7 +10,8 @@ import { getDomain } from '~/utils'
 import useReport from '~/composables/moderation/useReport'
 
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
-import SemanticModal from '~/components/semantic/Modal.vue'
+
+import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
@@ -45,7 +46,10 @@ const labels = computed(() => ({
   more: t('components.library.AlbumDropdown.button.more')
 }))
 
-const isEmbedable = computed(() => (props.isChannel && props.artistCredit[0].artist?.channel?.actor) || props.publicLibraries.length)
+// TODO: What is the condition for an album to be embeddable?
+// (a) props.publicLibraries.length
+// (b) I am the channel's artist: props.isChannel && props.artistCredit[0].artist?.channel?.actor)
+const isEmbedable = computed(() => (props.publicLibraries.length))
 const musicbrainzUrl = computed(() => props.object?.mbid ? `https://musicbrainz.org/release/${props.object.mbid}` : null)
 const discogsUrl = computed(() => `https://discogs.com/search/?type=release&title=${encodeURI(props.object?.title)}&artist=${encodeURI(props.object?.artist_credit[0].artist.name)}`)
 
@@ -56,32 +60,20 @@ const open = ref(false)
 
 <template>
   <span>
-    <semantic-modal
+    <Modal :title="t('components.library.AlbumDropdown.modal.embed.header')"
       v-if="isEmbedable"
-      v-model:show="showEmbedModal"
+      v-model="showEmbedModal"
+      :cancel="t('components.library.AlbumDropdown.button.cancel')"
     >
-      <h4 class="header">
-        {{ t('components.library.AlbumDropdown.modal.embed.header') }}
-      </h4>
       <div class="scrolling content">
         <div class="description">
           <embed-wizard
             :id="object.id"
             type="album"
           />
-
         </div>
       </div>
-      <div class="actions">
-        <Button
-          color="secondary"
-          variant="outline"
-          @click="showEmbedModal = false"
-        >
-          {{ t('components.library.AlbumDropdown.button.cancel') }}
-        </Button>
-      </div>
-    </semantic-modal>
+    </Modal>
     <Popover v-model:open="open">
       <template #default="{ toggleOpen }">
         <OptionsButton

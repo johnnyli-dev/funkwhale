@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { Actor } from '~/types'
 
-import SemanticModal from '~/components/semantic/Modal.vue'
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 import ChannelForm from '~/components/audio/ChannelForm.vue'
@@ -9,6 +8,9 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 import { useRouter } from 'vue-router'
+
+import Modal from '~/components/ui/Modal.vue'
+import Button from '~/components/ui/Button.vue'
 
 interface Events {
   (e: 'updated', value: Actor): void
@@ -83,24 +85,16 @@ const createForm = ref()
       </library-widget>
     </div>
 
-    <semantic-modal v-model:show="showCreateModal">
-      <h4 class="header">
-        <span
-          v-if="step === 1"
-        >
-          {{ t('views.auth.ProfileOverview.modal.createChannel.header') }}
-        </span>
-        <span
-          v-else-if="category === 'podcast'"
-        >
-          {{ t('views.auth.ProfileOverview.modal.createChannel.podcast.header') }}
-        </span>
-        <span
-          v-else
-        >
-          {{ t('views.auth.ProfileOverview.modal.createChannel.artist.header') }}
-        </span>
-      </h4>
+    <Modal v-model="showCreateModal"
+      :title="t(`views.auth.ProfileOverview.modal.createChannel.${
+        step === 1 ?
+          'header' :
+        category === 'podcast' ?
+          'podcast.header'
+        :
+          'artist.header'
+      }`)"
+    >
       <div
         ref="modalContent"
         class="scrolling content"
@@ -117,37 +111,35 @@ const createForm = ref()
         />
         <div class="ui hidden divider" />
       </div>
-      <div class="actions">
-        <button
+      <template #actions>
+        <Button destructive
           v-if="step === 1"
-          class="ui basic deny button"
+          autofocus
         >
           {{ t('views.auth.ProfileOverview.button.cancel') }}
-        </button>
-        <button
+        </Button>
+        <Button secondary
           v-if="step > 1"
-          class="ui basic button"
           @click.stop.prevent="step -= 1"
         >
           {{ t('views.auth.ProfileOverview.button.previous') }}
-        </button>
-        <button
+        </Button>
+        <Button primary
           v-if="step === 1"
-          class="ui primary button"
           @click.stop.prevent="step += 1"
         >
           {{ t('views.auth.ProfileOverview.button.next') }}
-        </button>
-        <button
+        </Button>
+        <Button primary
           v-if="step === 2"
-          :class="['ui', 'primary button', { loading }]"
           type="submit"
           :disabled="!submittable && !loading"
+          :isLoading="loading"
           @click.prevent.stop="createForm.submit"
         >
           {{ t('views.auth.ProfileOverview.button.createChannel') }}
-        </button>
-      </div>
-    </semantic-modal>
+        </Button>
+      </template>
+    </Modal>
   </section>
 </template>

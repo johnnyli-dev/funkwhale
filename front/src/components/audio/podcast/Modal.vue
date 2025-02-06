@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import type { Track, Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
+import type { Track, SimpleArtist as Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
 import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
-// import type { Track } from '~/types'
 
 import { useStore } from '~/store'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import { computed, ref } from 'vue'
 import usePlayOptions from '~/composables/audio/usePlayOptions'
 import useReport from '~/composables/moderation/useReport'
@@ -93,13 +92,14 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <semantic-modal
+  <Modal
+    :title="track.title"
     ref="modal"
-    v-model:show="show"
+    v-model="show"
     :scrolling="true"
-    :additional-classes="['scrolling-track-options']"
+    class="scrolling-track-options"
   >
-    <div class="header">
+    <template #topright>
       <div class="ui large centered rounded image">
         <img
           v-if="track.album && track.album.cover && track.album.cover.urls.original"
@@ -122,7 +122,7 @@ const labels = computed(() => ({
           class="ui centered image"
         >
         <img
-          v-else-if="!!track.artist_credit?.length && track.artist_credit[0].artist.cover"
+          v-else-if="!!track.artist_credit?.length && track.artist_credit[0].artist.attachment_cover"
           v-lazy="
             getArtistCoverUrl(track.artist_credit)
           "
@@ -136,13 +136,10 @@ const labels = computed(() => ({
           src="../../../assets/audio/default-cover.png"
         >
       </div>
-      <h3 class="track-modal-title">
-        {{ track.title }}
-      </h3>
       <h4 class="track-modal-subtitle">
         {{ generateTrackCreditString(track) }}
       </h4>
-    </div>
+    </template>
     <div class="ui hidden divider" />
     <div class="content">
       <div class="ui one column unstackable grid">
@@ -178,7 +175,7 @@ const labels = computed(() => ({
             :aria-label="labels.addToQueue"
             @click.stop.prevent="
               enqueue();
-              modal.closeModal();
+              show=false
             "
           >
             <i class="plus icon track-modal list-icon" />
@@ -192,7 +189,7 @@ const labels = computed(() => ({
             :aria-label="labels.playNext"
             @click.stop.prevent="
               enqueueNext(true);
-              modal.closeModal();
+              show=false
             "
           >
             <i class="step forward icon track-modal list-icon" />
@@ -209,7 +206,7 @@ const labels = computed(() => ({
                 type: 'similar',
                 objectId: track.id,
               });
-              modal.closeModal();
+              show=false
             "
           >
             <i class="rss icon track-modal list-icon" />
@@ -301,5 +298,5 @@ const labels = computed(() => ({
         </div>
       </div>
     </div>
-  </semantic-modal>
+  </Modal>
 </template>

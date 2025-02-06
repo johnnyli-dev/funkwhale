@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import ChannelUploadForm from '~/components/channels/UploadForm.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
@@ -53,24 +53,11 @@ const open = ref(false)
 </script>
 
 <template>
-  <semantic-modal
-    v-model:show="store.state.channels.showUploadModal"
+  <Modal
+    :title="t(`components.channels.UploadModal.header.${['', 'publish', 'uploadFiles', 'uploadDetails', 'processing'][step]}`)"
+    v-model="store.state.channels.showUploadModal"
     class="small"
   >
-    <h4 class="header">
-      <span v-if="step === 1">
-        {{ t('components.channels.UploadModal.header.publish') }}
-      </span>
-      <span v-else-if="step === 2">
-        {{ t('components.channels.UploadModal.header.uploadFiles') }}
-      </span>
-      <span v-else-if="step === 3">
-        {{ t('components.channels.UploadModal.header.uploadDetails') }}
-      </span>
-      <span v-else-if="step === 4">
-        {{ t('components.channels.UploadModal.header.processing') }}
-      </span>
-    </h4>
     <div class="scrolling content">
       <channel-upload-form
         ref="uploadForm"
@@ -156,5 +143,5 @@ const open = ref(false)
         {{ t('components.channels.UploadModal.button.close') }}
       </Button>
     </div>
-  </semantic-modal>
+  </Modal>
 </template>

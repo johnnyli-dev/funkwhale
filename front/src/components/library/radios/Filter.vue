@@ -12,7 +12,7 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { useStore } from '~/store'
 import { clone } from 'lodash-es'
 
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import TrackTable from '~/components/audio/track/Table.vue'
 import Button from '~/components/ui/Button.vue'
 
@@ -49,6 +49,10 @@ const exclude = computed({
 })
 
 const el = useCurrentElement()
+
+// This component appears on "create new radio" and offers filters. "New filter" => Dropdown search field
+// TODO: Re-implement with <Input>, <select>
+
 onMounted(() => {
   for (const field of data.value.filter.fields) {
     const settings: SemanticUI.DropdownSettings = {
@@ -182,13 +186,10 @@ fetchCandidates()
       >
         {{ t('components.library.radios.Filter.matchingTracks', checkResult.candidates.count) }}
       </a>
-      <semantic-modal
+      <Modal :title="t('components.library.radios.Filter.matchingTracksModalHeader')"
         v-if="checkResult"
         v-model:show="showCandidadesModal"
       >
-        <h4 class="header">
-          {{ t('components.library.radios.Filter.matchingTracksModalHeader') }}
-        </h4>
         <div class="content">
           <div class="description">
             <track-table
@@ -202,7 +203,7 @@ fetchCandidates()
             {{ t('components.library.radios.Filter.cancelButton') }}
           </Button>
         </div>
-      </semantic-modal>
+      </Modal>
     </td>
     <td>
       <Button

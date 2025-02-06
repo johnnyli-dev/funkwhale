@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import type { Track, Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
+import type { Track, SimpleArtist as Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
 import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
-// import type { Track } from '~/types'
+import usePlayOptions from '~/composables/audio/usePlayOptions'
+import useReport from '~/composables/moderation/useReport'
 
 import { useStore } from '~/store'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import SemanticModal from '~/components/semantic/Modal.vue'
 import { computed, ref } from 'vue'
-import usePlayOptions from '~/composables/audio/usePlayOptions'
-import useReport from '~/composables/moderation/useReport'
 import { useVModel } from '@vueuse/core'
 import { generateTrackCreditString, getArtistCoverUrl } from '~/utils/utils'
+
+import Modal from '~/components/ui/Modal.vue'
+
 interface Events {
   (e: 'update:show', value: boolean): void
 }
@@ -92,11 +93,11 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <semantic-modal
+  <Modal :title="track.title"
     ref="modal"
-    v-model:show="show"
+    v-model="show"
     :scrolling="true"
-    :additional-classes="['scrolling-track-options']"
+    class="scrolling-track-options"
   >
     <div class="header">
       <div class="ui large centered rounded image">
@@ -125,9 +126,6 @@ const labels = computed(() => ({
           src="../../../assets/audio/default-cover.png"
         >
       </div>
-      <h3 class="track-modal-title">
-        {{ track.title }}
-      </h3>
       <h4 class="track-modal-subtitle">
         {{ generateTrackCreditString(track) }}
       </h4>
@@ -155,7 +153,7 @@ const labels = computed(() => ({
             class="column"
             role="button"
             :aria-label="labels.addToQueue"
-            @click.stop.prevent="enqueue(); modal.closeModal()"
+            @click.stop.prevent="enqueue(); show = false"
           >
             <i class="plus icon track-modal list-icon" />
             <span class="track-modal list-item">{{ labels.addToQueue }}</span>
@@ -166,7 +164,7 @@ const labels = computed(() => ({
             class="column"
             role="button"
             :aria-label="labels.playNext"
-            @click.stop.prevent="enqueueNext(true);modal.closeModal()"
+            @click.stop.prevent="enqueueNext(true);show = false"
           >
             <i class="step forward icon track-modal list-icon" />
             <span class="track-modal list-item">{{ labels.playNext }}</span>
@@ -177,7 +175,7 @@ const labels = computed(() => ({
             class="column"
             role="button"
             :aria-label="labels.startRadio"
-            @click.stop.prevent="() => { store.dispatch('radios/start', { type: 'similar', objectId: track.id }); modal.closeModal() }"
+            @click.stop.prevent="() => { store.dispatch('radios/start', { type: 'similar', objectId: track.id }); show = false }"
           >
             <i class="rss icon track-modal list-icon" />
             <span class="track-modal list-item">{{ labels.startRadio }}</span>
@@ -253,5 +251,5 @@ const labels = computed(() => ({
         </div>
       </div>
     </div>
-  </semantic-modal>
+  </Modal>
 </template>

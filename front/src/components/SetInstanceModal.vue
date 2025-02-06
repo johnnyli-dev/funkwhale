@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import SemanticModal from '~/components/semantic/Modal.vue'
+import Modal from '~/components/ui/Modal.vue'
 import axios from 'axios'
 import { uniq } from 'lodash-es'
 import { useVModel } from '@vueuse/core'
 import { ref, computed, watch, nextTick } from 'vue'
 import { useStore } from '~/store'
-// import { useGettext } from 'vue3-gettext'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 interface Props {
   show: boolean
@@ -63,13 +65,13 @@ const checkAndSwitch = async (url: string) => {
 </script>
 
 <template>
-  <semantic-modal
-    v-model:show="show"
-    @update:show="isError = false"
+  <Modal :title="t('views.ChooseInstance.header.chooseInstance')"
+    v-model="show"
+    @update="isError = false"
   >
     <h3 class="header">
       <!-- TODO: translate -->
-      Choose your instance
+
       <!-- <translate translate-context="Popup/Instance/Title">
       </translate> -->
     </h3>
@@ -177,5 +179,5 @@ const checkAndSwitch = async (url: string) => {
         </translate> -->
       </button>
     </div>
-  </semantic-modal>
+  </Modal>
 </template>
