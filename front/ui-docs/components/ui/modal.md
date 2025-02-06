@@ -334,42 +334,4 @@ primary
 
 ### Designing for small screens
 
-On slim phones, the content may only be 260px wide (Galaxy S5). Make sure the content wraps accordingly.
-
-### Long, scrolling content
-
-Consider using an indicator such as a line or a shadow to convey that there is content below the fold.
-
-```vue-html
-<Button primary @click="isOpen9 = true">
-  Open modal
-</Button>
-<Modal v-model="isOpen9" title="Long content">
-  Nested modal content
-  <section v-for="index in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]">
-    <h2>{{ index }}</h2>
-    <p>
-      <span v-for="_ in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]">Lorem ipsum dolor sit amet.</span>
-    </p>
-  </section>
-  <template #actions>
-    <div style="background: currentcolor; opacity: .2; width: 100%; height: 1px;" > </div>
-  </template>
-</Modal>
-```
-
-<Button primary @click="isOpen9 = true">
-  Open modal
-</Button>
-<Modal v-model="isOpen9" title="Long content">
-  Nested modal content
-  <section v-for="index in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]">
-    <h2>{{ index }}</h2>
-    <p>
-      <span v-for="_ in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]">Lorem ipsum dolor sit amet.</span>
-    </p>
-  </section>
-  <template #actions>
-    <div style="background: currentcolor; opacity: .2; width: 100%; height: 1px;" > </div>
-  </template>
-</Modal>
+On slim phones, with the default 32px paddings, the content may only be 260px wide (Galaxy S5). Make sure the content wraps accordingly.

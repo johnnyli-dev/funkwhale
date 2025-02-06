@@ -82,7 +82,7 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
 
           <Layout flex gap-12 style="flex-wrap: wrap;" v-if="$slots.actions || cancel" class="modal-actions">
             <slot name="actions" />
-            <Button v-if="cancel" autofocus :onClick="()=>{ isOpen = false }">
+            <Button v-if="cancel" secondary autofocus :onClick="()=>{ isOpen = false }">
                 {{ cancel }}
             </Button>
           </Layout>
