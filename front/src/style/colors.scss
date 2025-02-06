@@ -79,6 +79,10 @@
 
 // (2) Choosing the semantic colors from the palette
 
+* {
+  --focus-background-color: color-mix(in oklab, var(--focus-ring-color) 20%, var(--background-color));
+}
+
 // Light theme
 
 :is(body.theme-light, html:not(.dark)>body:not(.theme-dark)), .force-light-theme.force-light-theme.force-light-theme {
@@ -517,11 +521,17 @@
     }
   }
 
-  // Fallback for `active` indicators
+  // Fallback for `active` indicators (pressed)
 
   [aria-pressed=true] {
     color: var(--pressed-color, var(--active-color));
     background-color: var(--pressed-background-color, var(--active-background-color));
+  }
+
+  // FIndicate autofocus when using a mouse
+
+  :focus:not(:focus-visible) {
+    background-color: var(--focus-background-color);
   }
 
   // Fallback for decorative elements without explicit color props
@@ -544,8 +554,8 @@
     background-color:var(--background-color);
     border: 1px solid var(--background-color);
 
-    &.interactive:not(:has(.interactive:hover)) {
-      &:hover {
+    &.interactive {
+      &:hover:not(:has(.interactive:hover)) {
         color:var(--hover-color);
         background-color:var(--hover-background-color);
         border-color: var(--hover-background-color);
@@ -573,8 +583,8 @@
     background-color: transparent;
     border: 1px solid transparent;
 
-    &:is(button, .interactive) {
-      &:hover {
+    &.interactive {
+      &:hover:not(:has(.interactive:hover)) {
         background-color: var(--hover-background-color);
         border-color: var(--hover-background-color);
       }
@@ -584,6 +594,7 @@
         border-color: var(--pressed-background-color, var(--active-background-color));
       }
       &:active {
+        color: var(--active-color);
         background-color: var(--active-background-color);
       }
       &[disabled] {
@@ -596,8 +607,8 @@
         border-color: var(--link-active-border-color);
       } */
       &.router-link-exact-active {
-        background-color: var(--link-exact-active-background-color, var(--active-background-color));
-        border-color: var(--link-exact-active-border-color);
+        background-color: var(--exact-active-background-color, var(--active-background-color));
+        border-color: var(--exact-active-border-color);
       }
     }
   }
@@ -619,7 +630,8 @@
       &:is(:active, .active) {
         border-color: var(--active-background-color);
         &.router-link-exact-active {
-          background-color: var(--exact-active-background-color);
+        border-color: var(--exact-active-border-color);
+        background-color: var(--exact-active-background-color);
         }
       }
       &[disabled] {

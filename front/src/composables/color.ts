@@ -1,6 +1,5 @@
 import type { KeysOfUnion } from "type-fest"
 import type { HTMLAttributes } from "vue"
-import { key } from "~/store"
 
 export type DefaultProps =
   | { default?: true }
@@ -86,13 +85,14 @@ const merge = (classes: string[]) => (attributes: HTMLAttributes = {}) =>
  * Color classes are defined in `colors.scss`. Make sure to implement the correct style there!
  *
  * (1) Add a subset of `& (DefaultProps | ColorProps | PastelProps) & VariantProps & InteractiveProps & RaisedProps` to your `Props` type
- * (2) Call `v-bind="propsToColor(props)"` on your component template
+ * (2) Call `v-bind="color(props)"` on your component template
  * (3) Now your component accepts color props such as `secondary outline raised`.
+ *
+ * Composable with `width`, `color`, `alignment`, etc.
  *
  * @param props Your component's props (or ...rest props if you have destructured them already)
  * @param defaults These props are applied immediately and can be overridden by the user
- * @param attributes Optional: To compose width, color, alignment, etc.
- * @returns the corresponding `class` object
+ * @returns a function from the resulting attributes the corresponding `class` object
  */
 export const color = (props: Partial<Props>, defaults?: Key[]) =>
   merge(
