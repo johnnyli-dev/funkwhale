@@ -80,16 +80,16 @@ store.dispatch('auth/fetchUser')
   <div class="funkwhale responsive">
     <Sidebar />
     <RouterView v-bind="color({}, ['default', 'solid'])()" />
-    <AudioPlayer />
     <transition name="queue">
       <Queue v-show="store.state.ui.queueFocused" />
     </transition>
+    <AudioPlayer />
     <LanguagesModal />
     <ShortcutsModal />
-    <PlaylistModal />
-    <FilterModal />
+    <PlaylistModal v-if="store.state.auth.authenticated" />
+    <FilterModal v-if="store.state.auth.authenticated" />
     <ReportModal />
-    <UploadModal />
+    <UploadModal v-if="store.state.auth.authenticated" />
   </div>
 </template>
 
