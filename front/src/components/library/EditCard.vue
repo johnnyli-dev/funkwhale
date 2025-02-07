@@ -14,8 +14,9 @@ import axios from 'axios'
 import useEditConfigs from '~/composables/moderation/useEditConfigs'
 import useErrorHandler from '~/composables/useErrorHandler'
 
-import Button from '~/components/ui/Button.vue'
 import DangerousButton from '~/components/common/DangerousButton.vue'
+
+import Button from '~/components/ui/Button.vue'
 import Card from '~/components/ui/Card.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 

@@ -78,13 +78,12 @@ const addToPlaylist = async (playlistId: number, allowDuplicates: boolean) => {
 }
 
 store.dispatch('playlists/fetchOwn')
-const playlistIsOpen = store.state.playlists.showModal
 </script>
 
 <template>
   <Modal
-    v-model=playlistIsOpen
-    title="t('components.playlists.PlaylistModal.header.addToPlaylist')"
+    v-model="store.state.playlists.showModal"
+    :title="t('components.playlists.PlaylistModal.header.addToPlaylist')"
   >
     <h4 class="header">
       <template v-if="track">

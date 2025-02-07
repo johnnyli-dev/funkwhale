@@ -7,8 +7,11 @@ import { computed, ref, watchEffect } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
+import ContentForm from '../common/ContentForm.vue'
+
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
+import Alert from '~/components/ui/Alert.vue'
 
 interface ReportType {
   anonymous: boolean
@@ -238,9 +241,9 @@ watchEffect(async () => {
       </div>
     </div>
     <template #actions>
-      <Button
+      <Button destructive
         v-if="canSubmit"
-        :class="['ui', 'success', {loading: isLoading}, 'button']"
+        :is-loading="isLoading"
         type="submit"
         form="report-form"
       >

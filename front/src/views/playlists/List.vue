@@ -115,11 +115,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     <Header
       :h1="t('views.playlists.List.header.browse')"
       :action="{
-        onClick: () => store.commit('playlists/showModal', true),
+        onClick: () => { store.commit('playlists/showModal', true) },
         text: t('views.playlists.List.button.manage'),
       }"
       icon="bi-music-note-list"
       primary
+      :aria-pressed="store.state.playlists.showModal"
     />
     <Layout form flex
       :class="['ui', {'loading': isLoading}, 'form']"

@@ -7,7 +7,6 @@ import { useI18n } from 'vue-i18n'
 import useLogger from '~/composables/useLogger'
 
 import Textarea from '~/components/ui/Textarea.vue'
-import Button from '~/components/ui/Button.vue'
 
 interface Events {
   (e: 'update:modelValue', value: string): void
@@ -48,86 +47,16 @@ const labels = computed(() => ({
 
 const remainingChars = computed(() => props.charLimit - props.modelValue.length)
 
-const loadPreview = async () => {
-  isLoadingPreview.value = true
-  try {
-    const response = await axios.post('text-preview/', { text: value.value, permissive: props.permissive })
-    preview.value = response.data.rendered
-  } catch (error) {
-    logger.error(error)
-  }
-  isLoadingPreview.value = false
-}
-
-watchDebounced(value, async () => {
-  await loadPreview()
-}, { immediate: true, debounce: 500 })
-
-watchEffect(async () => {
-  if (isPreviewing.value) {
-    if (value.value && !preview.value && !isLoadingPreview.value) {
-      await loadPreview()
-    }
-  }
-})
-
-watch(isPreviewing, (to, from) => {
-  if (from === true) {
-    textarea.value.focus()
-  }
-}, { flush: 'post' })
-
-onMounted(async () => {
-  if (props.autofocus) {
-    await nextTick()
-    textarea.value.focus()
-  }
-})
 </script>
 
 <template>
-  <Button
-    @click.prevent="isPreviewing = false"
-    :aria-pressed="!isPreviewing"
-    title="write"
-  >
-    {{ t('components.common.ContentForm.button.write') }}
-  </Button>
-  <Button
-    @click.prevent="isPreviewing = true"
-    :aria-pressed="!isPreviewing"
-    title="preview"
-  >
-    {{ t('components.common.ContentForm.button.preview') }}
-  </Button>
-  <template v-if="isPreviewing">
-    <div
-      v-if="isLoadingPreview"
-      class="ui placeholder"
-    >
-      <div class="paragraph">
-        <div class="line" />
-        <div class="line" />
-        <div class="line" />
-        <div class="line" />
-      </div>
-    </div>
-    <p v-else-if="!preview">
-      {{ t('components.common.ContentForm.empty.noContent') }}
-    </p>
-    <sanitized-html
-      v-else
-      :html="preview"
-    />
-  </template>
-  <template v-else>
-    <Textarea
-      ref="textarea"
-      v-model="value"
-      :required="required"
-      :placeholder="labels.placeholder"
-    />
-  </template>
+  <Textarea
+    ref="textarea"
+    v-model="value"
+    :required="required || undefined"
+    :placeholder="labels.placeholder"
+    :autofocus = "autofocus || undefined"
+  />
   <span
     v-if="charLimit"
     :class="['right', 'floated', {'ui danger text': remainingChars < 0}]"
