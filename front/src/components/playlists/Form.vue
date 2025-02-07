@@ -160,6 +160,7 @@ const submit = async () => {
       </div>
       <div class="field">
         <label for="playlist-visibility">{{ t('components.playlists.Form.label.visibility') }}</label>
+        <!-- TODO: Replace with Slider.vue -->
         <select
           id="playlist-visibility"
           v-model="privacyLevel"
