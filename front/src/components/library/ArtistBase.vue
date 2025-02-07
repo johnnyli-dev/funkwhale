@@ -168,6 +168,7 @@ watch(() => props.id, fetchData, { immediate: true })
               type="artist"
               :object-id="object.id"
             />
+            <Spacer grow />
             <Popover>
               <template #default="{ toggleOpen }">
                 <OptionsButton
