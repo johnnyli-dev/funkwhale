@@ -90,6 +90,11 @@ const attributes = computed(() => ({
     place-content: center;
   }
 
+  &[layout=grid], &[layout=grid-custom] > * {
+    /* Set this global variable through `width` */
+    grid-column: var(--grid-column);
+  }
+
   &[layout=stack] {
     display: flex;
     flex-direction: column;

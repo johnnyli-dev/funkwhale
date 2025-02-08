@@ -192,39 +192,3 @@ Note that you can set the minimum space occupied by the `Spacer` with its `size`
 </div>
 
 </Layout>
-
----
-
-<Tabs class="solid" style="border: 32px solid var(--background-color);border-radius: 8px;outline: 1px solid var(--border-color);margin: 0 -32px;">
-<Tab title="Flex (default)" icon="⠖">
-
-Items are laid out in a row and wrapped as they overflow the container
-
-[Layout flex](/components/ui/layout/flex)
-
-</Tab>
-<Tab title="Grid" icon="ꖛ">
-
-Align items both vertically and horizontally
-
-[Layout grid](/components/ui/layout/grid)
-
-</Tab>
-
-<Tab title="Stack" icon="𝌆">
-
-Add space between vertically stacked items
-
-[Layout stack](/components/ui/layout/stack)
-
-</Tab>
-
-<Tab title="Columns" icon="ꔖ">
-
-Let text and items flow like on a printed newspaper
-
-[Layout columns](/components/ui/layout/columns)
-
-</Tab>
-
-</Tabs>

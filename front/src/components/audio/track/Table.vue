@@ -16,6 +16,7 @@ import TrackRow from '~/components/audio/track/Row.vue'
 import Input from '~/components/ui/Input.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Loader from '~/components/ui/Loader.vue'
+import Table from '~/components/ui/Table.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -150,7 +151,9 @@ const updatePage = (page: number) => {
 
 <template>
   <div>
+
     <!-- Show the search bar if search is true -->
+
     <Input search
       v-if="search"
       v-model="query"
@@ -175,61 +178,38 @@ const updatePage = (page: number) => {
         @refresh="fetchData()"
       />
     </slot>
-    <div v-else>
-      <div
-        :class="['track-table', 'ui', 'unstackable', 'grid', 'tablet-and-up']"
-      >
-        <Loader v-if="isLoading" />
-        <div class="track-table row">
-          <div
-            v-if="showPosition"
-            class="actions left floated column"
-          >
-            <i class="bi bi-hash" />
-          </div>
-          <div
-            v-else
-            class="actions left floated column"
-          />
-          <div
-            v-if="showArt"
-            class="image left floated column"
-          />
-          <div class="content ellipsis left floated column">
-            <b>{{ labels.title }}</b>
-          </div>
-          <div
-            v-if="showAlbum"
-            class="content ellipsisleft floated column"
-          >
-            <b>{{ labels.album }}</b>
-          </div>
-          <div
-            v-if="showArtist"
-            class="content ellipsis left floated column"
-          >
-            <b>{{ labels.artist }}</b>
-          </div>
-          <div
-            v-if="store.state.auth.authenticated"
-            class="meta right floated column"
-          />
-          <div
-            v-if="showDuration"
-            class="meta right floated column"
-          >
-            <i
-              class="bi bi-clock"
-              style="padding: 0.5rem"
-            />
-          </div>
-          <div
-            v-if="displayActions"
-            class="meta right floated column"
-          />
-        </div>
 
-        <!-- For each item, build a row -->
+    <!-- Table on screens > 768px wide -->
+    <!-- TODO: Make responsive to parent container instead of screen -->
+
+    <div
+      v-else
+      :class="['track-table', 'ui', 'unstackable', 'grid', 'tablet-and-up']"
+    >
+      <Loader v-if="isLoading" />
+
+      <Table
+        :grid-template-columns="['48px', '48px', 'auto', 'auto', 'auto', '48px', '64px', '48px']"
+        :header-props="{ 'table-header': true }"
+      >
+        <template #header>
+          <label />
+          <label />
+          <label>
+            <span>{{ labels.title }}</span>
+          </label>
+          <label>
+            <span v-if="showAlbum">{{ labels.album }}</span>
+          </label>
+          <label>
+            <span v-if="showArtist">{{ labels.artist }}</span>
+          </label>
+          <label />
+          <label>
+            <i v-if="showDuration" class="bi bi-clock" />
+          </label>
+          <label />
+        </template>
 
         <track-row
           v-for="(track, index) in allTracks"
@@ -245,7 +225,11 @@ const updatePage = (page: number) => {
           :show-duration="showDuration"
           :is-podcast="isPodcast"
         />
-      </div>
+
+      </Table>
+
+      <!-- Pagination -->
+
       <Pagination
         v-if="paginateResults"
         :pages="paginateBy"
@@ -253,6 +237,9 @@ const updatePage = (page: number) => {
         @update:current="updatePage"
       />
     </div>
+
+    <!-- Under 768px screen width -->
+    <!-- TODO: Make responsive to parent container instead of screen -->
 
     <div
       :class="['track-table', 'ui', 'unstackable', 'grid', 'tablet-and-below']"
@@ -283,3 +270,9 @@ const updatePage = (page: number) => {
     </div>
   </div>
 </template>
+
+<style scoped>
+  [table-header] {
+    padding-left: 4px;
+  }
+</style>
