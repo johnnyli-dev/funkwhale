@@ -12,17 +12,18 @@ Hard code a filter against far right artists preventing far right movement to us
 
 ## Feature behavior
 
-To find a common consensus/definition of far right ideology we will use wikidata. Moderation and debates can happen on their infrastructure. To be transparent about why an artist in being censored, the backend should display the reference of the wikidata object being used to classify the artist has a far right defender.
+To find a common consensus/definition of far right ideology we will use wikidata. Moderation and debates can happen on their infrastructure. To be transparent about why an artist in being censored, the backend should display the reference of the wikidata object being used to classify the artist has a far right defender. This way users can go the the related wikidata page to check the reference if needed.
 
 ### Backend behavior
 
 ### Backend
 
-- [ ] a cli tool to display the list of right wing artists that display the name, the mbid and the wikidata ref. Prompt a warning if mbid is missing so admins can add a mbid.
-- [ ] A new database table to save the list of artists OR a new artist attribute `right_wing_extremism` displaying the wikidata id ? since we don't want to bother with moderation, we can only add an attribute.
-- [ ] Display an explicit api error response that explain why the artist in banned (link the feature documentation and the artist wikidata id :
-  - [ ] on the import process : display an explicit error during import.
-  - [ ] on the federation artist serializers :
+- [x] a celery tasks that add far_right artists to the db, or update existing artist with the far_right attribute if the name matches. Launched every month.
+- [ ] a cli tool to display the list of right wing artists that display the name, the mbid and the wikidata ref. Prompt a warning if mbid is missing so admins can add a mbid
+- [x] A new artist attribute `far_right` displaying the wikidata id
+- [ ] Display an explicit api error response that explain why the artist in banned (link the funkwhale code of conduct and the artist wikidata id):
+  - [x] on the import process : display an explicit error during import
+  - [ ] on the federation artist serializers
 
 workflow : querying wikidata -> create or update artist entries with the new `far_right` attribute -> filter out the artist based on the attribute and display logging info explaining why
 
@@ -55,6 +56,11 @@ SELECT DISTINCT ?item ?itemLabel WHERE {
   }
 }
 ```
+
+#### Wikidata requirements
+
+- To get the musibrainz id of the artist we use : https://www.wikidata.org/wiki/P434
+- To get the artist name we use the english label
 
 #### Import
 

@@ -983,6 +983,11 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": crontab(day_of_month="2", minute="30", hour="3"),
         "options": {"expires": 60 * 60 * 24},
     },
+    "music.wikidata_far_righ_artists": {
+        "task": "music.wikidata_far_righ_artists",
+        "schedule": crontab(day_of_month="3", minute="30", hour="3"),
+        "options": {"expires": 60 * 60 * 24},
+    },
 }
 
 if env.str("TYPESENSE_API_KEY", default=None):

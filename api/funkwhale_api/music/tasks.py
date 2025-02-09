@@ -20,12 +20,11 @@ from funkwhale_api.federation import library as lb
 from funkwhale_api.federation import routes
 from funkwhale_api.federation import utils as federation_utils
 from funkwhale_api.music.management.commands import import_files
-from funkwhale_api.music.models import Artist
 from funkwhale_api.tags import models as tags_models
 from funkwhale_api.tags import tasks as tags_tasks
 from funkwhale_api.taskapp import celery
 
-from . import licenses, metadata, models, signals
+from . import licenses, metadata, models, signals, wikidata
 
 logger = logging.getLogger(__name__)
 
@@ -485,15 +484,7 @@ def get_best_candidate_or_create(model, query, defaults, sort_fields):
     """
     candidates = model.objects.filter(query)
     if candidates:
-        sorted_candidates = sort_candidates(candidates, sort_fields)
-        if model == Artist and sorted_candidates[0].far_right:
-            raise FarRightError(
-                code="Far right artist detected",
-                detail=f"The artist name has been matched with this wikidata entity \
-                {sorted_candidates[0].far_right}. This artist will not be saved. No pasaran. \
-                You can checkout our coc at https://www.funkwhale.audio/code-of-conduct/",
-            )
-        return sorted_candidates[0], False
+        return sort_candidates(candidates, sort_fields)[0], False
 
     return model.objects.create(**defaults), True
 
@@ -821,9 +812,18 @@ def get_or_create_artist_from_ac(ac_data, attributed_to, from_activity_id):
     }
     if ac_data.get("fdate"):
         defaults["creation_date"] = ac_data.get("fdate")
+
     artist, created = get_best_candidate_or_create(
         models.Artist, query, defaults=defaults, sort_fields=["mbid", "fid"]
     )
+    if artist.far_right:
+        raise FarRightError(
+            code="Far right artist detected",
+            detail=f"The artist name has been matched with this wikidata entity \
+                {artist.far_right}. This artist will not be saved. No pasaran. \
+                You can checkout our coc at https://www.funkwhale.audio/code-of-conduct/",
+        )
+
     if created:
         tags_models.add_tags(artist, *tags)
         common_utils.attach_content(artist, "description", description)
@@ -1267,3 +1267,8 @@ def fs_import(
         "broadcast": broadcast,
     }
     command.handle(**options)
+
+
+@celery.app.task(name="music.wikidata_far_righ_artists")
+def wikidata_far_righ_artists():
+    wikidata.get_far_right_artists()
