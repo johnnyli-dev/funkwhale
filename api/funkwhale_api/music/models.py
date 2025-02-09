@@ -247,6 +247,7 @@ class Artist(APIModelMixin):
     )
     modification_date = models.DateTimeField(default=timezone.now, db_index=True)
     api = musicbrainz.api.artists
+    far_right = models.CharField(max_length=100, null=True, blank=True)
     objects = ArtistQuerySet.as_manager()
 
     def __str__(self):

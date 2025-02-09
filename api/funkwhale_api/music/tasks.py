@@ -20,6 +20,7 @@ from funkwhale_api.federation import library as lb
 from funkwhale_api.federation import routes
 from funkwhale_api.federation import utils as federation_utils
 from funkwhale_api.music.management.commands import import_files
+from funkwhale_api.music.models import Artist
 from funkwhale_api.tags import models as tags_models
 from funkwhale_api.tags import tasks as tags_tasks
 from funkwhale_api.taskapp import celery
@@ -164,6 +165,13 @@ class UploadImportError(ValueError):
         super().__init__(code)
 
 
+class FarRightError(ValueError):
+    def __init__(self, code, detail):
+        self.code = code
+        self.detail = detail
+        super().__init__(code)
+
+
 def fail_import(upload, error_code, detail=None, **fields):
     old_status = upload.import_status
     upload.import_status = "errored"
@@ -271,6 +279,8 @@ def process_upload(upload, update_denormalization=True):
         )
     except UploadImportError as e:
         return fail_import(upload, e.code)
+    except FarRightError as e:
+        return fail_import(upload, e.code, detail=e.detail)
     except Exception as e:
         fail_import(upload, "unknown_error", e)
         raise
@@ -475,7 +485,15 @@ def get_best_candidate_or_create(model, query, defaults, sort_fields):
     """
     candidates = model.objects.filter(query)
     if candidates:
-        return sort_candidates(candidates, sort_fields)[0], False
+        sorted_candidates = sort_candidates(candidates, sort_fields)
+        if model == Artist and sorted_candidates[0].far_right:
+            raise FarRightError(
+                code="Far right artist detected",
+                detail=f"The artist name has been matched with this wikidata entity \
+                {sorted_candidates[0].far_right}. This artist will not be saved. No pasaran. \
+                You can checkout our coc at https://www.funkwhale.audio/code-of-conduct/",
+            )
+        return sorted_candidates[0], False
 
     return model.objects.create(**defaults), True
 
@@ -530,6 +548,61 @@ def truncate(v, length):
     return v[:length]
 
 
+def get_or_create_album_artist_credit(
+    data, attributed_to, from_activity_id, query_mb, track_artists_credits, album_mbid
+):
+    mbid = query_mb and (data.get("musicbrainz_albumid", None) or album_mbid)
+    try:
+        return get_or_create_artists_credits_from_musicbrainz(
+            "release",
+            mbid,
+            attributed_to=attributed_to,
+            from_activity_id=from_activity_id,
+        )
+    except (NoMbid, ResponseError, NetworkError):
+        if album_artists := getter(data, "album", "artist_credit", default=None):
+            return get_or_create_artists_credits_from_artist_credit_metadata(
+                album_artists,
+                attributed_to=attributed_to,
+                from_activity_id=from_activity_id,
+            )
+        else:
+            return track_artists_credits
+
+
+def get_or_create_track_artist_credit(
+    data, forced_values, attributed_to, from_activity_id, query_mb
+):
+    artist_credit_data = getter(data, "artist_credit", default=[])
+    if "artist" in forced_values:
+        artist = forced_values["artist"]
+        query = Q(artist=artist)
+        defaults = {
+            "artist": artist,
+            "joinphrase": "",
+            "credit": artist.name,
+        }
+        track_artist_credit, created = get_best_candidate_or_create(
+            models.ArtistCredit, query, defaults=defaults, sort_fields=["mbid", "fid"]
+        )
+        return [track_artist_credit]
+    else:
+        mbid = query_mb and (data.get("musicbrainz_id", None) or data.get("mbid", None))
+        try:
+            return get_or_create_artists_credits_from_musicbrainz(
+                "recording",
+                mbid,
+                attributed_to=attributed_to,
+                from_activity_id=from_activity_id,
+            )
+        except (NoMbid, ResponseError, NetworkError):
+            return get_or_create_artists_credits_from_artist_credit_metadata(
+                artist_credit_data,
+                attributed_to=attributed_to,
+                from_activity_id=from_activity_id,
+            )
+
+
 def _get_track(data, attributed_to=None, query_mb=True, **forced_values):
     sync_mb_tag = preferences.get("music__sync_musicbrainz_tags")
     track_uuid = getter(data, "funkwhale", "track", "uuid")
@@ -575,66 +648,26 @@ def _get_track(data, attributed_to=None, query_mb=True, **forced_values):
             pass
 
     # get / create artist, artist_credit
-    album_artists_credits = None
-    artist_credit_data = getter(data, "artist_credit", default=[])
-    if "artist" in forced_values:
-        artist = forced_values["artist"]
-        query = Q(artist=artist)
-        defaults = {
-            "artist": artist,
-            "joinphrase": "",
-            "credit": artist.name,
-        }
-        track_artist_credit, created = get_best_candidate_or_create(
-            models.ArtistCredit, query, defaults=defaults, sort_fields=["mbid", "fid"]
-        )
-        track_artists_credits = [track_artist_credit]
-    else:
-        mbid = query_mb and (data.get("musicbrainz_id", None) or data.get("mbid", None))
-        try:
-            track_artists_credits = get_or_create_artists_credits_from_musicbrainz(
-                "recording",
-                mbid,
-                attributed_to=attributed_to,
-                from_activity_id=from_activity_id,
-            )
-        except (NoMbid, ResponseError, NetworkError):
-            track_artists_credits = (
-                get_or_create_artists_credits_from_artist_credit_metadata(
-                    artist_credit_data,
-                    attributed_to=attributed_to,
-                    from_activity_id=from_activity_id,
-                )
-            )
+    track_artists_credits = get_or_create_track_artist_credit(
+        data, forced_values, attributed_to, from_activity_id, query_mb
+    )
 
     # get / create album artist, album artist_credit
     if "album" in forced_values:
         album = forced_values["album"]
         album_artists_credits = track_artists_credits
     else:
-        if album_artists_credits:
-            pass
-        mbid = query_mb and (data.get("musicbrainz_albumid", None) or album_mbid)
-        try:
-            album_artists_credits = get_or_create_artists_credits_from_musicbrainz(
-                "release",
-                mbid,
-                attributed_to=attributed_to,
-                from_activity_id=from_activity_id,
-            )
-        except (NoMbid, ResponseError, NetworkError):
-            if album_artists := getter(data, "album", "artist_credit", default=None):
-                album_artists_credits = (
-                    get_or_create_artists_credits_from_artist_credit_metadata(
-                        album_artists,
-                        attributed_to=attributed_to,
-                        from_activity_id=from_activity_id,
-                    )
-                )
-            else:
-                album_artists_credits = track_artists_credits
+        album_artists_credits = get_or_create_album_artist_credit(
+            data,
+            attributed_to,
+            from_activity_id,
+            query_mb,
+            track_artists_credits,
+            album_mbid,
+        )
 
-        # get / create album
+    # get / create album
+    if "album" not in forced_values:
         if "album" in data:
             album_data = data["album"]
             album_title = album_data["title"]
@@ -677,7 +710,6 @@ def _get_track(data, attributed_to=None, query_mb=True, **forced_values):
 
             if sync_mb_tag and album_mbid:
                 tags_tasks.sync_fw_item_tag_with_musicbrainz_tags(album)
-
         else:
             album = None
     # get / create track
@@ -789,7 +821,6 @@ def get_or_create_artist_from_ac(ac_data, attributed_to, from_activity_id):
     }
     if ac_data.get("fdate"):
         defaults["creation_date"] = ac_data.get("fdate")
-
     artist, created = get_best_candidate_or_create(
         models.Artist, query, defaults=defaults, sort_fields=["mbid", "fid"]
     )

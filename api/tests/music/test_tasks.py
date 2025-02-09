@@ -1507,6 +1507,74 @@ def test_can_download_image_file_for_album_mbid(binary_cover, mocker, factories)
     assert album.attachment_cover.mimetype == "image/jpeg"
 
 
+def test_import_track_filter_far_right(factories, mocker):
+    artist = factories["music.Artist"](far_right="QDKFZ585")
+    artist_credit = factories["music.ArtistCredit"](artist=artist)
+    upload = factories["music.Upload"](
+        playable=True,
+        track__artist_credit=artist_credit,
+        track__album__artist_credit=artist_credit,
+    )
+    assert upload.track.mbid is not None
+    data = {
+        "title": upload.track.title,
+        "artist_credit": [{"credit": artist.name, "mbid": artist.mbid}],
+        "album": {
+            "title": "The Slip",
+            "mbid": uuid.UUID("12b57d46-a192-499e-a91f-7da66790a1c1"),
+            "release_date": datetime.date(2008, 5, 5),
+            "artist_credit": [{"credit": artist.name, "mbid": artist.mbid}],
+        },
+        "position": 1,
+        "disc_number": 1,
+        "mbid": upload.track.mbid,
+    }
+
+    mb_ac = {
+        "artist-credit": [
+            {
+                "artist": {
+                    "id": artist.mbid,
+                    "name": artist.name,
+                },
+                "joinphrase": "",
+                "name": artist.name,
+            },
+        ]
+    }
+    mb_ac_album = {
+        "artist-credit": [
+            {
+                "artist": {
+                    "id": artist.mbid,
+                    "name": artist.name,
+                },
+                "name": artist.name,
+                "joinphrase": "",
+            },
+        ]
+    }
+
+    mocker.patch.object(
+        tasks.musicbrainz.api.recordings, "get", return_value={"recording": mb_ac}
+    )
+    mocker.patch.object(
+        tasks.musicbrainz.api.releases, "get", return_value={"recording": mb_ac_album}
+    )
+    mocker.patch.object(metadata.TrackMetadataSerializer, "validated_data", data)
+    mocker.patch.object(tasks, "populate_album_cover")
+
+    new_upload = factories["music.Upload"](library=upload.library)
+
+    tasks.process_upload(upload_id=new_upload.pk)
+
+    new_upload.refresh_from_db()
+
+    assert new_upload.import_status == "errored"
+    assert new_upload.import_details["error_code"] == "Far right artist detected"
+    assert "QDKFZ585" in new_upload.import_details["detail"]
+
+
 def test_can_import_track_with_same_mbid_in_different_albums(factories, mocker):
     artist = factories["music.Artist"]()
     artist_credit = factories["music.ArtistCredit"](artist=artist)
