@@ -87,4 +87,5 @@ def get_far_right_artists():
 
         artists.append(artist)
 
+    logger.info(f"Found {len(artists)} far right artists : {[a.name for a in artists]}")
     return artists
