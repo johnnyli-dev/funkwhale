@@ -90,7 +90,7 @@ const attributes = computed(() => ({
     place-content: center;
   }
 
-  &[layout=grid], &[layout=grid-custom] > * {
+  &[layout=grid] > *, &[layout=grid-custom] > * {
     /* Set this global variable through `width` */
     grid-column: var(--grid-column);
   }
