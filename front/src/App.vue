@@ -18,7 +18,7 @@ import AudioPlayer from '~/components/audio/Player.vue'
 import Queue from '~/components/Queue.vue'
 import Sidebar from '~/ui/components/Sidebar.vue'
 import ShortcutsModal from '~/ui/modals/Shortcuts.vue'
-import LanguagesModal from '~/ui/modals/Languages.vue'
+import LanguagesModal from '~/ui/modals/Language.vue'
 import SearchModal from '~/ui/modals/Search.vue'
 import UploadModal from '~/ui/modals/Upload.vue'
 
