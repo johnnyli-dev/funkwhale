@@ -3,6 +3,7 @@ import { ref, watchEffect } from 'vue'
 
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
+import Input from '~/components/ui/Input.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Layout from '~/components/ui/Layout.vue'
 
@@ -24,6 +25,8 @@ const isOpen7 = ref(false)
 const isOpen8 = ref(false)
 const isOpen9 = ref(false)
 const isOpen10 = ref(false)
+
+const input = ref('Episcosaurus')
 
 </script>
 
@@ -111,27 +114,22 @@ The `cancel` prop accepts a string and will add a cancel button.
 
 Note that the Cancel button has `autofocus`. If you want another button to auto-focus, implement the Cancel button manually inside the `#action` slot.
 
-## Add elements to the top left corner
+## Customize the title bar
 
-Use this slot for indicators such as the user's photo.
+Use the `icon` prop and/or the `#topleft` slot for indicators such as the user's photo or a search input. You can hide the title by setting it to `""`.
 
 <Button primary @click="isOpen10 = true">
     Open modal
 </Button>
-<Modal v-model="isOpen10" title="My modal">
-  Modal content
+<Modal v-model="isOpen10" title="" icon="bi-info-circle">
   <template #topleft>
-    <Button disabled icon="bi-star" align-self="baseline" />
+    <Input ghost v-model="input" autofocus />
   </template>
-  <template #actions>
-    <Spacer grow />
-    <Button autofocus @click="isOpen10 = false">
-      Ok
-    </Button>
-  </template>
+  No information pages found for <code>{{ input }}</code>
 </Modal>
 
-## Alert inside modal
+
+## Add a main alert
 
 You can nest [Funkwhale alerts](./alert) to visually highlight content within the modal.
 

@@ -12,7 +12,8 @@ const props = defineProps<{
   title: string,
   overPopover?: true,
   destructive?: true,
-  cancel?: string
+  cancel?: string,
+  icon? : string
 } & (ColorProps | DefaultProps)>()
 
 const isOpen = defineModel<boolean>({ default: false })
@@ -52,15 +53,18 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
           v-bind="{...$attrs, ...color(props)}"
         >
           <Layout flex gap-12 style="padding: 12px;">
-            <div style="width: 48px;">
-              <slot name="topleft" />
+            <div style="width: 48px;" v-if="!$slots.topleft && !icon" />
+            <div v-if="icon" style="display: flex; justify-content: center; align-items: center; width: 48px;">
+              <i :class="['bi', icon]" style="font-size: 18px;"/>
             </div>
-            <Spacer h grow />
+            <slot name="topleft" />
+            <Spacer grow v-if="!$slots.topleft" />
             <Heading :h2="title"
+              v-if="title !== ''"
               section-heading
               :class="{'destructive-header': destructive}"
             />
-            <Spacer h grow />
+            <Spacer grow v-if="!$slots.topleft" />
             <Button icon="bi-x-lg" ghost @click="isOpen = false" align-self="baseline" />
           </Layout>
 
@@ -76,6 +80,8 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
             </Transition>
 
             <slot />
+
+            <Spacer size-46 v-if="!$slots.actions" />
           </div>
 
           <!-- Actions slot -->
@@ -86,7 +92,6 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
               {{ cancel }}
             </Button>
           </Layout>
-          <Spacer size-46 v-else />
         </div>
       </div>
     </Transition>
