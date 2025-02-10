@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useStore } from '~/store'
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
+
+import { useModal } from '~/ui/composables/useModal.ts'
 
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
@@ -10,20 +11,10 @@ import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
 const { t } = useI18n()
-const store = useStore()
 
-const modalName = 'shortcuts'
+const isOpen = useModal('shortcuts').isOpen
 
-const isOpen = computed({
-  get() {
-    return store.state.ui.modalsOpen.has(modalName);
-  },
-  set(value) {
-    store.commit('ui/setModal', [modalName, value]);
-  }
-})
-
-onKeyboardShortcut('h', () => store.commit('ui/toggleModal', modalName))
+onKeyboardShortcut('h', useModal('shortcuts').toggle)
 
 const general = computed(() => [
   {

@@ -7,6 +7,8 @@ import { useRoute } from 'vue-router'
 import useThemeList from '~/composables/useThemeList'
 import useTheme from '~/composables/useTheme'
 
+import { useModal } from '~/ui/composables/useModal.ts'
+
 import Button from '~/components/ui/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
@@ -89,9 +91,7 @@ const labels = computed(() => ({
           {{ labels.settings }}
       </PopoverItem>
       <hr v-if="store.state.auth.authenticated"/>
-      <PopoverItem @click="store.commit('ui/toggleModal', 'languages')"
-        :aria-pressed="store.state.ui.modalsOpen.has('languages') || undefined"
-      >
+      <PopoverItem :to="useModal('languages').to">
         <i class="bi bi-translate" />
         {{ labels.language }}...
       </PopoverItem>
@@ -130,9 +130,7 @@ const labels = computed(() => ({
           <i class="bi bi-book" />
           {{ labels.docs }}
       </PopoverItem>
-      <PopoverItem @click="store.commit('ui/toggleModal', 'shortcuts')"
-        :aria-pressed="store.state.ui.modalsOpen.has('shortcuts') || undefined"
-        >
+      <PopoverItem :to="useModal('shortcuts').to">
         <i class="bi bi-keyboard" />
         {{ labels.shortcuts }}
       </PopoverItem>

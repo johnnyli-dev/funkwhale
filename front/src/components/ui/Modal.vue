@@ -15,7 +15,7 @@ const props = defineProps<{
   cancel?: string
 } & (ColorProps | DefaultProps)>()
 
-const isOpen = defineModel<boolean>({ default:false })
+const isOpen = defineModel<boolean>({ default: false })
 
 const previouslyFocusedElement = ref();
 
