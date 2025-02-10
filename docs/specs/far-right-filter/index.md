@@ -21,9 +21,10 @@ To find a common consensus/definition of far right ideology we will use wikidata
 - [x] a celery tasks that add far_right artists to the db, or update existing artist with the far_right attribute if the name matches. Launched every month.
 - [x] a cli tool to display the list of right wing artists that display the name, the mbid and the wikidata ref. Prompt a warning if mbid is missing so admins can add a mbid `docker compose run --rm api funkwhale-manage wikidata_far_right`
 - [x] A new artist attribute `far_right` displaying the wikidata id
-- [ ] Display an explicit api error response that explain why the artist in banned (link the funkwhale code of conduct and the artist wikidata id):
+- [x] Display an explicit api error response that explain why the artist in banned (link the funkwhale code of conduct and the artist wikidata id):
   - [x] on the import process : display an explicit error during import
-  - [ ] on the federation artist serializers
+  - ~~[ ] on the federation artist serializers~~ useless since we have the list locally
+- [x] a filter to avoid displaying the artists and related tracks. Done in `get_filtered_content_query`
 
 workflow : querying wikidata -> create or update artist entries with the new `far_right` attribute -> filter out the artist based on the attribute and display logging info explaining why
 
@@ -60,10 +61,4 @@ SELECT DISTINCT ?item ?itemLabel WHERE {
 #### Wikidata requirements
 
 - To get the musibrainz id of the artist we use : https://www.wikidata.org/wiki/P434
-- To get the artist name we use the english label
-
-#### Import
-
-get_or_create_artists_credits_from_musicbrainz
-
-### Frontend behavior
+- To get the artist name we use the wikidata label

@@ -819,7 +819,7 @@ def get_or_create_artist_from_ac(ac_data, attributed_to, from_activity_id):
     if artist.far_right:
         raise FarRightError(
             code="Far right artist detected",
-            detail=f"The artist name has been matched with this wikidata entity \
+            detail=f"The artist has been matched with this wikidata entity \
                 {artist.far_right}. This artist will not be saved. No pasaran. \
                 You can checkout our coc at https://www.funkwhale.audio/code-of-conduct/",
         )
@@ -1269,6 +1269,6 @@ def fs_import(
     command.handle(**options)
 
 
-@celery.app.task(name="music.wikidata_far_righ_artists")
-def wikidata_far_righ_artists():
+@celery.app.task(name="music.wikidata_far_right_artists")
+def wikidata_far_right_artists():
     wikidata.get_far_right_artists()

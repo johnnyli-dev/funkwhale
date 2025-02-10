@@ -5,7 +5,7 @@ from funkwhale_api.music import wikidata
 
 class Command(BaseCommand):
     help = """Get the list of far right artists from wikidata and save it into db.
-        Display missing MBID and missing english labels.
+        Display missing MBID and missing labels.
         Be aware this is querying wikidata you could be rate limited.
     """
 
