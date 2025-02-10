@@ -19,7 +19,8 @@ import Queue from '~/components/Queue.vue'
 import Sidebar from '~/ui/components/Sidebar.vue'
 import ShortcutsModal from '~/ui/modals/Shortcuts.vue'
 import LanguagesModal from '~/ui/modals/Languages.vue'
-import UploadModal from '~/ui/modals/Upload.vue';
+import SearchModal from '~/ui/modals/Search.vue'
+import UploadModal from '~/ui/modals/Upload.vue'
 
 // Fake content
 onMounted(async () => {
@@ -90,6 +91,7 @@ store.dispatch('auth/fetchUser')
     <FilterModal v-if="store.state.auth.authenticated" />
     <ReportModal />
     <UploadModal v-if="store.state.auth.authenticated" />
+    <SearchModal />
   </div>
 </template>
 

@@ -3,6 +3,7 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { useUploadsStore } from '../stores/upload'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
+import { useModal } from '~/ui/composables/useModal.ts'
 
 import Logo from '~/components/Logo.vue'
 import Input from '~/components/ui/Input.vue'
@@ -18,14 +19,13 @@ const isCollapsed = ref(true)
 const route = useRoute()
 watch(() => route.path, () => isCollapsed.value = true)
 
-const searchQuery = ref('')
-
 // Hide the fake app when the real one is loaded
 onMounted(() => {
   document.getElementById('fake-app')?.remove()
 })
 
 const { t } = useI18n()
+const { value: searchParameter } = useModal('search')
 
 const store = useStore()
 const uploads = useUploadsStore()
@@ -91,17 +91,14 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
       </Layout>
     </Layout>
     <Layout no-gap stack :class="[$style['menu-links'], isCollapsed && 'hide-on-mobile']">
-      <form :class="$style.search">
-        <Input
-          name="search"
-          v-model="searchQuery"
-          raised
-          autocomplete="search"
-          type="search"
-          icon="bi-search"
-          :placeholder="t('components.audio.SearchBar.placeholder.search')"
-        />
-      </form>
+      <Input
+        raised
+        v-model="searchParameter"
+        autocomplete="search"
+        type="search"
+        icon="bi-search"
+        :placeholder="t('components.audio.SearchBar.placeholder.search')"
+      />
 
       <Spacer />
 

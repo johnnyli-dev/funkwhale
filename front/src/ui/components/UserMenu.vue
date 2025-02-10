@@ -91,7 +91,7 @@ const labels = computed(() => ({
           {{ labels.settings }}
       </PopoverItem>
       <hr v-if="store.state.auth.authenticated"/>
-      <PopoverItem :to="useModal('languages').to">
+      <PopoverItem :to="useModal('language').to">
         <i class="bi bi-translate" />
         {{ labels.language }}...
       </PopoverItem>

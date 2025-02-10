@@ -10,7 +10,7 @@ import Layout from '~/components/ui/Layout.vue'
 
 const { t, locale } = useI18n()
 
-const isOpen = useModal('languages').isOpen
+const isOpen = useModal('language').isOpen
 </script>
 
 <template>

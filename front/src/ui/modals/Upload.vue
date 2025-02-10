@@ -4,6 +4,8 @@ import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 
+import { useModal } from '~/ui/composables/useModal.ts'
+
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
@@ -23,21 +25,9 @@ import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 const { t } = useI18n()
 const store = useStore()
 
-const modalName = 'upload'
+onKeyboardShortcut('u', () => useModal('upload').toggle())
 
-const isOpen = computed({
-  get() {
-    return store.state.ui.modalsOpen.has(modalName);
-  },
-  set(value) {
-    if (value===false) {
-      state.value = init()
-    }
-    store.commit('ui/setModal', [modalName, value])
-  }
-})
-
-onKeyboardShortcut('u', () => store.commit('ui/toggleModal', modalName))
+const isOpen = useModal('upload').isOpen
 
 type UploadDestination = 'channel' | 'library' | 'podcast'
 
