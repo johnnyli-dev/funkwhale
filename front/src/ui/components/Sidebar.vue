@@ -55,14 +55,13 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           ghost
         />
 
-        <Button
+        <Link
           v-if="store.state.auth.authenticated"
           round
           square-small
           icon="bi-upload"
           ghost
-          @click="store.commit('ui/toggleModal', 'upload')"
-          :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
+          :to="useModal('upload').to"
         >
           <Transition>
             <div
@@ -76,7 +75,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
               />
             </div>
           </Transition>
-        </Button>
+        </Link>
 
         <UserMenu/>
 

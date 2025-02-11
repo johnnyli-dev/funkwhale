@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useStore } from '~/store'
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
 
 import { useModal } from '~/ui/composables/useModal.ts'
@@ -23,7 +22,6 @@ import LibraryUpload from '~/components/library/FileUpload.vue';
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 
 const { t } = useI18n()
-const store = useStore()
 
 onKeyboardShortcut('u', () => useModal('upload').toggle())
 

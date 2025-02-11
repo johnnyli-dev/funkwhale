@@ -6,17 +6,23 @@ import { type Props as TabProps } from '~/components/ui/Tab.vue'
 
 import Button from "~/components/ui/Button.vue";
 import Link from "~/components/ui/Link.vue";
+import { useRoute } from 'vue-router'
 
 const currentTitle = ref<TabProps['title']>('')
 const tabs = reactive<TabProps[]>([])
+const currentRoute = useRoute()
 
 provide(TABS_INJECTION_KEY, {
   currentTitle: currentTitle,
   tabs: tabs,
 })
 
+const actualCurrentTitle = computed(() =>
+  tabs.find(({ to })=>currentRoute.matched.some(route => typeof to === 'string' ? route.path === to : to && 'path' in to && route.path === to.path))?.title
+  || currentTitle.value)
+
 const currentIndex = computed(() =>
-  tabs.findIndex(({title}) => title === currentTitle.value)
+  tabs.findIndex(({title}) => title === actualCurrentTitle.value)
 )
 
 watch(() => tabs.length, (_, from) => {
