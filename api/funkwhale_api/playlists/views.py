@@ -244,7 +244,7 @@ class PlaylistViewSet(
         serializer = music_serializers.AlbumSerializer(releases, many=True)
         return Response(serializer.data, status=200)
 
-    @extend_schema(operation_id="get_playlist_artists")
+    @extend_schema(operation_id="get_playlist_artits")
     @action(methods=["get"], detail=True)
     @transaction.atomic
     def artists(self, request, *args, **kwargs):

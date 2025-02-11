@@ -8,7 +8,7 @@ import requests.exceptions
 from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
-from django.db.models import Count, F, Prefetch, Q, Sum
+from django.db.models import BooleanField, Case, Count, F, Prefetch, Q, Sum, Value, When
 from django.db.models.functions import Collate
 from django.utils import timezone
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
@@ -16,7 +16,6 @@ from rest_framework import mixins, renderers
 from rest_framework import settings as rest_settings
 from rest_framework import views, viewsets
 from rest_framework.decorators import action
-from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 
 from funkwhale_api.common import decorators as common_decorators
@@ -666,7 +665,15 @@ def handle_stream(track, request, download, explicit_file, format, max_bitrate):
     if explicit_file:
         queryset = queryset.filter(uuid=explicit_file)
     queryset = queryset.playable_by(actor)
-    queryset = queryset.order_by(F("audio_file").desc(nulls_last=True))
+    # third_party uploads are displayed before manual upload only if no audio file is found in manual upload
+    queryset = queryset.order_by(
+        Case(
+            When(third_party_provider__isnull=False, then=Value(1)),
+            default=Value(0),
+            output_field=BooleanField(),
+        ),
+        F("audio_file").desc(nulls_last=True),
+    )
     upload = queryset.first()
     if not upload:
         return Response(status=404)
@@ -791,43 +798,6 @@ class UploadViewSet(
             cover_data["content"] = base64.b64encode(cover_data["content"])
         return Response(payload, status=200)
 
-    @action(methods=["post"], detail=False)
-    def perform_upload_action(self, request, *args, **kwargs):
-        queryset = self.get_queryset()
-        serializer = serializers.UploadActionSerializer(request.data, queryset=queryset)
-        serializer.is_valid(raise_exception=True)
-        result = serializer.save()
-        return Response(result, status=200)
-
-    def get_serializer_context(self):
-        context = super().get_serializer_context()
-        context["user"] = self.request.user
-        return context
-
-    def perform_create(self, serializer):
-        group_name = serializer.validated_data.get("import_reference") or str(
-            datetime.datetime.date(datetime.datetime.now())
-        )
-        upload_group, _ = models.UploadGroup.objects.get_or_create(
-            name=group_name, owner=self.request.user.actor
-        )
-        upload = serializer.save(upload_group=upload_group)
-        if upload.import_status == "pending":
-            common_utils.on_commit(tasks.process_upload.delay, upload_id=upload.pk)
-
-    def perform_update(self, serializer):
-        upload = serializer.save()
-        if upload.import_status == "pending":
-            common_utils.on_commit(tasks.process_upload.delay, upload_id=upload.pk)
-
-    @transaction.atomic
-    def perform_destroy(self, instance):
-        routes.outbox.dispatch(
-            {"type": "Delete", "object": {"type": "Audio"}},
-            context={"uploads": [instance]},
-        )
-        instance.delete()
-
     @action(detail=False, methods=["patch"])
     def bulk_update(self, request, *args, **kwargs):
         """
@@ -844,6 +814,37 @@ class UploadViewSet(
             serializers.UploadForOwnerSerializer(serializer.validated_data).data,
             status=200,
         )
+
+    @action(methods=["post"], detail=False)
+    def action(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        serializer = serializers.UploadActionSerializer(request.data, queryset=queryset)
+        serializer.is_valid(raise_exception=True)
+        result = serializer.save()
+        return Response(result, status=200)
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context["user"] = self.request.user
+        return context
+
+    def perform_create(self, serializer):
+        upload = serializer.save()
+        if upload.import_status == "pending":
+            common_utils.on_commit(tasks.process_upload.delay, upload_id=upload.pk)
+
+    def perform_update(self, serializer):
+        upload = serializer.save()
+        if upload.import_status == "pending":
+            common_utils.on_commit(tasks.process_upload.delay, upload_id=upload.pk)
+
+    @transaction.atomic
+    def perform_destroy(self, instance):
+        routes.outbox.dispatch(
+            {"type": "Delete", "object": {"type": "Audio"}},
+            context={"uploads": [instance]},
+        )
+        instance.delete()
 
 
 class Search(views.APIView):
@@ -976,38 +977,3 @@ class OembedView(views.APIView):
         serializer.is_valid(raise_exception=True)
         embed_data = serializer.save()
         return Response(embed_data)
-
-
-class UploadGroupViewSet(viewsets.ModelViewSet):
-    permission_classes = [oauth_permissions.ScopePermission]
-    required_scope = "libraries"
-    serializer_class = serializers.UploadGroupSerializer
-
-    def get_queryset(self):
-        return models.UploadGroup.objects.filter(owner__user__id=self.request.user.id)
-
-    def perform_create(self, serializer):
-        serializer.save(owner=self.request.user.actor)
-
-    @action(
-        detail=True,
-        methods=["post"],
-        parser_classes=(MultiPartParser, FormParser),
-        serializer_class=serializers.UploadGroupUploadSerializer,
-    )
-    def uploads(self, request, pk=None):
-        print(request.data)
-        serializer = self.get_serializer(data=request.data)
-        if serializer.is_valid():
-            upload_group = models.UploadGroup.objects.get(guid=pk)
-            if upload_group.owner == request.user.actor:
-                upload = serializer.save(upload_group=upload_group)
-                common_utils.on_commit(tasks.process_upload.delay, upload_id=upload.pk)
-                response = serializers.BaseUploadSerializer(upload).data
-                return Response(response, status=200)
-            else:
-                return Response("You don't own this Upload Group", status=403)
-        else:
-            print(serializer.errors)
-
-        return Response("Fehler", status=202)

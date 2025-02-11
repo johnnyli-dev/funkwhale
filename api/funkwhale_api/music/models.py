@@ -7,7 +7,7 @@ import urllib.parse
 import uuid
 
 import arrow
-import pydub
+import slugify
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.postgres.indexes import GinIndex
@@ -24,6 +24,7 @@ from django.dispatch import receiver
 from django.urls import reverse
 from django.utils import timezone
 
+from config import plugins
 from funkwhale_api import musicbrainz
 from funkwhale_api.common import fields
 from funkwhale_api.common import models as common_models
@@ -522,9 +523,18 @@ class TrackQuerySet(common_models.LocalFromFidQuerySet, models.QuerySet):
 
     def with_playable_uploads(self, actor):
         uploads = Upload.objects.playable_by(actor)
-        return self.prefetch_related(
+        queryset = self.prefetch_related(
             models.Prefetch("uploads", queryset=uploads, to_attr="playable_uploads")
         )
+
+        if queryset and queryset[0].uploads.count() > 0:
+            return queryset
+        else:
+            plugins.trigger_hook(
+                plugins.TRIGGER_THIRD_PARTY_UPLOAD,
+                track=self.first(),
+            )
+            return queryset
 
     def order_for_album(self):
         """
@@ -709,7 +719,7 @@ class Track(APIModelMixin):
     @property
     def listen_url(self) -> str:
         # Not using reverse because this is slow
-        return f"/api/v1/listen/{self.uuid}/"
+        return f"/api/v2/listen/{self.uuid}/"
 
     @property
     def local_license(self):
@@ -766,11 +776,16 @@ TRACK_FILE_IMPORT_STATUS_CHOICES = (
 
 
 def get_file_path(instance, filename):
+    # Convert unicode characters in name to ASCII characters.
+    filename = slugify.slugify(filename, ok=slugify.SLUG_OK + ".", only_ascii=True)
+
     if isinstance(instance, UploadVersion):
         return common_utils.ChunkedPath("transcoded")(instance, filename)
 
     if instance.library.actor.get_user():
         return common_utils.ChunkedPath("tracks")(instance, filename)
+    elif instance.third_party_provider:
+        return common_utils.ChunkedPath("third_party_tracks")(instance, filename)
     else:
         # we cache remote tracks in a different directory
         return common_utils.ChunkedPath("federation_cache/tracks")(instance, filename)
@@ -811,9 +826,6 @@ class Upload(models.Model):
         related_name="uploads",
         on_delete=models.CASCADE,
     )
-    upload_group = models.ForeignKey(
-        "UploadGroup", related_name="uploads", on_delete=models.CASCADE, null=True
-    )
 
     # metadata from federation
     metadata = JSONField(
@@ -830,7 +842,6 @@ class Upload(models.Model):
     )
     # a short reference provided by the client to group multiple files
     # in the same import
-    # TODO DEPRECATED This can be removed when APIv1 gets removed or fully replace by import_group.name
     import_reference = models.CharField(max_length=50, default=get_import_reference)
 
     # optional metadata about import results (error messages, etc.)
@@ -846,6 +857,9 @@ class Upload(models.Model):
     checksum = models.CharField(max_length=100, db_index=True, null=True, blank=True)
 
     quality = models.IntegerField(choices=quality_choices, default=1)
+
+    third_party_provider = models.CharField(max_length=100, null=True, blank=True)
+
     objects = UploadQuerySet.as_manager()
 
     @property
@@ -928,6 +942,12 @@ class Upload(models.Model):
         if self.source and self.source.startswith("file://"):
             return open(self.source.replace("file://", "", 1), "rb")
 
+    def get_audio_file_path(self):
+        if self.audio_file:
+            return self.audio_file.path
+        if self.source and self.source.startswith("file://"):
+            return self.source.replace("file://", "", 1)
+
     def get_audio_data(self):
         audio_file = self.get_audio_file()
         if not audio_file:
@@ -940,14 +960,6 @@ class Upload(models.Model):
             "bitrate": audio_data["bitrate"],
             "size": self.get_file_size(),
         }
-
-    def get_audio_segment(self):
-        input = self.get_audio_file()
-        if not input:
-            return
-
-        audio = pydub.AudioSegment.from_file(input)
-        return audio
 
     def get_quality(self):
         extension_to_mimetypes = utils.get_extension_to_mimetype_dict()
@@ -1072,8 +1084,8 @@ class Upload(models.Model):
         )
         version.audio_file.save(new_name, f)
         utils.transcode_audio(
-            audio=self.get_audio_segment(),
-            output=version.audio_file,
+            audio_file_path=self.get_audio_file_path(),
+            output_path=version.audio_file.path,
             output_format=utils.MIMETYPE_TO_EXTENSION[mimetype],
             bitrate=str(bitrate),
         )
@@ -1562,28 +1574,3 @@ def update_request_status(sender, instance, created, **kwargs):
         # let's mark the request as imported since the import is over
         instance.import_request.status = "imported"
         return instance.import_request.save(update_fields=["status"])
-
-
-class UploadGroup(models.Model):
-    """
-    Upload groups are supposed to bundle uploads in order to make it easier to keep an overview
-
-    Attributes
-    ----------
-    name A name that can be selected by the user
-    guid A globally unique identifier to reference the group
-    """
-
-    name = models.CharField(max_length=255, default=datetime.datetime.now)
-    guid = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    owner = models.ForeignKey(
-        "federation.Actor", on_delete=models.CASCADE, related_name="upload_groups"
-    )
-    created_at = models.DateTimeField(default=timezone.now)
-
-    def __str__(self):
-        return self.name
-
-    @property
-    def upload_url(self):
-        return f"{settings.FUNKWHALE_URL}/api/v2/upload-groups/{self.guid}/uploads"
