@@ -58,7 +58,6 @@ watch(() => props.channel, fetchData, { immediate: true })
         {{ t('components.channels.AlbumSelect.label.album') }}
       </span>
     </label>
-    {{ albums }}
     <select
       id="album-dropdown"
       v-model="value"
@@ -73,9 +72,7 @@ watch(() => props.channel, fetchData, { immediate: true })
         :value="album.id"
       >
         {{ album.title }}
-        <span>
           {{ t('components.channels.AlbumSelect.meta.tracks', album.tracks_count) }}
-        </span>
       </option>
     </select>
   </div>
