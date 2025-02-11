@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BackendError, Library, FileSystem } from '~/types'
+import type { BackendError, Library, FileSystem, PrivacyLevel } from '~/types'
 import type { VueUploadItem } from 'vue-upload-component'
 
 import { computed, ref, reactive, watch, nextTick } from 'vue'
@@ -19,6 +19,11 @@ import FsLogs from './FsLogs.vue'
 import useWebSocketHandler from '~/composables/useWebSocketHandler'
 import updateQueryString from '~/composables/updateQueryString'
 import useErrorHandler from '~/composables/useErrorHandler'
+import useSharedLabels from '~/composables/locale/useSharedLabels'
+
+import Alert from '~/components/ui/Alert.vue'
+import Button from '~/components/ui/Button.vue'
+import Slider from '~/components/ui/Slider.vue'
 
 interface Events {
   (e: 'uploads-finished', delta: number):void
@@ -158,16 +163,6 @@ const sortedFiles = computed(() => {
 
 const hasActiveUploads = computed(() => files.value.some(file => file.active))
 
-// const isOpen = computed({
-//   get() {
-//     return store.state.ui.modalsOpen.has(modalName);
-//   },
-//   set(value) {
-//     store.commit('ui/setModal', [modalName, value]);
-//   }
-// })
-
-
 //
 // Quota status
 //
@@ -303,281 +298,294 @@ useEventListener(window, 'beforeunload', (event) => {
   event.preventDefault()
   return (event.returnValue = t('components.library.FileUpload.message.listener'))
 })
+
+const sharedLabels = useSharedLabels()
+
+const options = {
+  me: sharedLabels.fields.privacy_level.choices.me,
+  instance: sharedLabels.fields.privacy_level.choices.instance,
+  everyone: sharedLabels.fields.privacy_level.choices.everyone
+} as const satisfies Record<PrivacyLevel, string>;
+
+const option = ref<keyof typeof options>("me");
+
 </script>
 
 <template>
-  <div class="component-file-upload">
-    <div class="ui top attached tabular menu">
-      <a
-        href=""
-        :class="['item', {active: currentTab === 'uploads'}]"
-        @click.prevent="currentTab = 'uploads'"
-      >
-        {{ t('components.library.FileUpload.link.uploading') }}
-        <div
-          v-if="files.length === 0"
-          class="ui label"
-        >
-          {{ t('components.library.FileUpload.empty.noFiles') }}
-        </div>
-        <div
-          v-else-if="files.length > uploadedFilesCount + erroredFilesCount"
-          class="ui warning label"
-        >
-          {{ uploadedFilesCount + erroredFilesCount }}
-          <span class="slash symbol" />
-          {{ files.length }}
-        </div>
-        <div
-          v-else
-          :class="['ui', {'success': erroredFilesCount === 0}, {'danger': erroredFilesCount > 0}, 'label']"
-        >
-          {{ uploadedFilesCount + erroredFilesCount }}
-          <span class="slash symbol" />
-          {{ files.length }}
-        </div>
-      </a>
-      <a
-        href=""
-        :class="['item', {active: currentTab === 'processing'}]"
-        @click.prevent="currentTab = 'processing'"
-      >
-        {{ t('components.library.FileUpload.link.processing') }}
-        <div
-          v-if="processableFiles === 0"
-          class="ui label"
-        >
-          {{ t('components.library.FileUpload.empty.noFiles') }}
-        </div>
-        <div
-          v-else-if="processableFiles > processedFilesCount"
-          class="ui warning label"
-        >
-          {{ processedFilesCount }}
-          <span class="slash symbol" />
-          {{ processableFiles }}
-        </div>
-        <div
-          v-else
-          :class="['ui', {'success': uploads.errored === 0}, {'danger': uploads.errored > 0}, 'label']"
-        >
-          {{ processedFilesCount }}
-          <span class="slash symbol" />
-          {{ processableFiles }}
-        </div>
-      </a>
-    </div>
-    <div :class="['ui', 'bottom', 'attached', 'segment', {hidden: currentTab != 'uploads'}]">
-      <div :class="['ui', {loading: isLoadingQuota}, 'container']">
-        <div :class="['ui', {red: remainingSpace === 0}, {warning: remainingSpace > 0 && remainingSpace <= 50}, 'small', 'statistic']">
-          <div class="label">
-            {{ t('components.library.FileUpload.label.remainingSpace') }}
-          </div>
-          <div class="value">
-            {{ humanSize(remainingSpace * 1000 * 1000) }}
-          </div>
-        </div>
-        <div class="ui divider" />
-        <h2 class="ui header">
-          {{ t('components.library.FileUpload.header.local') }}
-        </h2>
-        <div class="ui message">
-          <p>
-            {{ t('components.library.FileUpload.message.local.message') }}
-          </p>
-          <ul>
-            <li v-if="library.privacy_level != 'me'">
-              {{ t('components.library.FileUpload.message.local.copyright') }}
-            </li>
-            <li>
-              {{ t('components.library.FileUpload.message.local.tag') }}&nbsp;
-              <a
-                href="http://picard.musicbrainz.org/"
-                target="_blank"
-              >{{ t('components.library.FileUpload.link.picard') }}</a>
-            </li>
-            <li>
-              {{ t('components.library.FileUpload.message.local.format') }}
-            </li>
-          </ul>
-        </div>
-        <file-upload-widget
-          ref="upload"
-          v-model="files"
-          :class="['ui', 'icon', 'basic', 'button']"
-          :data="uploadData"
-          @input-file="inputFile"
-        >
-          <i class="upload icon" />&nbsp;
-          {{ t('components.library.FileUpload.label.uploadWidget') }}
-          <br>
-          <br>
-          <i>
-            {{ t('components.library.FileUpload.label.extensions', {extensions: supportedExtensions.join(', ')}) }}
-          </i>
-        </file-upload-widget>
+  <div :class="{loading: isLoadingQuota}">
+    <div :class="['ui', {red: remainingSpace === 0}, {warning: remainingSpace > 0 && remainingSpace <= 50}, 'small', 'statistic']">
+      <div class="label">
+        {{ t('components.library.FileUpload.label.remainingSpace') }}
       </div>
-      <div
-        v-if="files.length > 0"
-        class="table-wrapper"
-      >
-        <div class="ui hidden divider" />
-        <table class="ui unstackable table">
-          <thead>
-            <tr>
-              <th class="ten wide">
-                {{ t('components.library.FileUpload.table.upload.header.filename') }}
-              </th>
-              <th>
-                {{ t('components.library.FileUpload.table.upload.header.size') }}
-              </th>
-              <th>
-                {{ t('components.library.FileUpload.table.upload.header.status') }}
-              </th>
-              <th>
-                {{ t('components.library.FileUpload.table.upload.header.actions') }}
-              </th>
-            </tr>
-            <tr v-if="retryableFiles.length > 1">
-              <th class="ten wide" />
-              <th />
-              <th />
-              <th>
-                <button
-                  class="ui right floated small basic button"
-                  @click.prevent="retry(retryableFiles)"
-                >
-                  {{ t('components.library.FileUpload.button.retry') }}
-                </button>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="file in sortedFiles"
-              :key="file.id"
-            >
-              <td :title="file.name">
-                {{ truncate(file.name ?? '', 60) }}
-              </td>
-              <td>{{ humanSize(file.size ?? 0) }}</td>
-              <td>
-                <span
-                  v-if="typeof file.error === 'string' && file.error"
-                  class="ui tooltip"
-                  :data-tooltip="labels.tooltips[file.error]"
-                >
-                  <span class="ui danger icon label">
-                    <i class="question circle outline icon" /> {{ file.error }}
-                  </span>
-                </span>
-                <span
-                  v-else-if="file.success"
-                  class="ui success label"
-                >
-                  <span key="1">
-                    {{ t('components.library.FileUpload.table.upload.status.uploaded') }}
-                  </span>
-                </span>
-                <span
-                  v-else-if="file.active"
-                  class="ui warning label"
-                >
-                  <span key="2">
-                    {{ t('components.library.FileUpload.table.upload.status.uploading') }}
-                  </span>
-
-                  {{ t('components.library.FileUpload.table.upload.progress', {percent: parseFloat(file.progress ?? '0.00')}) }}
-                </span>
-                <span
-                  v-else
-                  class="ui label"
-                >
-                  <span key="3">
-                    {{ t('components.library.FileUpload.table.upload.status.pending') }}
-                  </span>
-                </span>
-              </td>
-              <td>
-                <template v-if="file.error">
-                  <button
-                    v-if="retryableFiles.includes(file)"
-                    class="ui tiny basic icon right floated button"
-                    :title="labels.tooltips.retry"
-                    @click.prevent="retry([file])"
-                  >
-                    <i class="redo icon" />
-                  </button>
-                </template>
-                <template v-else-if="!file.success">
-                  <button
-                    class="ui tiny basic danger icon right floated button"
-                    @click.prevent="upload.remove(file)"
-                  >
-                    <i class="delete icon" />
-                  </button>
-                </template>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="value">
+        {{ humanSize(remainingSpace * 1000 * 1000) }}
       </div>
-      <div class="ui divider" />
-      <h2 class="ui header">
-        {{ t('components.library.FileUpload.header.server') }}
-      </h2>
-      <div
-        v-if="fsErrors.length > 0"
-        role="alert"
-        class="ui negative message"
-      >
-        <h3 class="header">
-          {{ t('components.library.FileUpload.header.failure') }}
-        </h3>
-        <ul class="list">
-          <li
-            v-for="(error, key) in fsErrors"
-            :key="key"
-          >
-            {{ error }}
-          </li>
-        </ul>
-      </div>
-      <fs-browser
-        v-model="fsPath"
-        :loading="isLoadingFs"
-        :data="fsStatus"
-        @import="importFs"
-      />
-      <template v-if="fsStatus && fsStatus.import">
-        <h3 class="ui header">
-          {{ t('components.library.FileUpload.header.status') }}
-        </h3>
-        <p v-if="fsStatus.import.reference !== importReference">
-          {{ t('components.library.FileUpload.description.previousImport') }}
-        </p>
-        <p v-else>
-          {{ t('components.library.FileUpload.description.import') }}
-        </p>
-
-        <button
-          v-if="fsStatus.import.status === 'started' || fsStatus.import.status === 'pending'"
-          class="ui button"
-          @click="cancelFsScan"
-        >
-          {{ t('components.library.FileUpload.button.cancel') }}
-        </button>
-        <fs-logs :data="fsStatus.import" />
-      </template>
-    </div>
-    <div :class="['ui', 'bottom', 'attached', 'segment', {hidden: currentTab != 'processing'}]">
-      <library-files-table
-        :needs-refresh="needsRefresh"
-        ordering-config-name="library.detail.upload"
-        :filters="{import_reference: importReference}"
-        :custom-objects="Object.values(uploads.objects)"
-        @fetch-start="needsRefresh = false"
-      />
     </div>
   </div>
+  <Slider :options="options" v-model="option" :label="t('components.manage.library.UploadsTable.label.visibility')" />
+  <file-upload-widget
+    ref="upload"
+    v-model="files"
+    :data="uploadData"
+    @input-file="inputFile"
+  >
+    <Button primary icon="bi bi-upload" >
+    {{ t('components.library.FileUpload.label.uploadWidget') }}
+    </Button>
+    <p>
+      {{ t('components.library.FileUpload.label.extensions', {extensions: supportedExtensions.join(', ')}) }}
+    </p>
+  </file-upload-widget>
+
+  <Alert blue>
+    <h2 class="ui header">
+      {{ t('components.library.FileUpload.header.local') }}
+    </h2>
+    <p>
+      {{ t('components.library.FileUpload.message.local.message') }}
+    </p>
+    <ul>
+      <li v-if="library.privacy_level != 'me'">
+        {{ t('components.library.FileUpload.message.local.copyright') }}
+      </li>
+      <li>
+        {{ t('components.library.FileUpload.message.local.tag') }}&nbsp;
+        <a
+          href="http://picard.musicbrainz.org/"
+          target="_blank"
+        >{{ t('components.library.FileUpload.link.picard') }}</a>
+      </li>
+      <li>
+        {{ t('components.library.FileUpload.message.local.format') }}
+      </li>
+    </ul>
+  </Alert>
+
+  <h2 class="ui header">
+    {{ t('components.library.FileUpload.header.server') }}
+  </h2>
+  <Alert
+    v-if="fsErrors.length > 0"
+    red
+  >
+    <h3 class="header">
+      {{ t('components.library.FileUpload.header.failure') }}
+    </h3>
+    <ul class="list">
+      <li
+        v-for="(error, key) in fsErrors"
+        :key="key"
+      >
+        {{ error }}
+      </li>
+    </ul>
+  </Alert>
+  <fs-browser
+    v-model="fsPath"
+    :loading="isLoadingFs"
+    :data="fsStatus"
+    @import="importFs"
+  />
+  <template v-if="fsStatus && fsStatus.import">
+    <h3 class="ui header">
+      {{ t('components.library.FileUpload.header.status') }}
+    </h3>
+    <p v-if="fsStatus.import.reference !== importReference">
+      {{ t('components.library.FileUpload.description.previousImport') }}
+    </p>
+    <p v-else>
+      {{ t('components.library.FileUpload.description.import') }}
+    </p>
+
+    <Button
+      v-if="fsStatus.import.status === 'started' || fsStatus.import.status === 'pending'"
+      secondary
+      @click="cancelFsScan"
+    >
+      {{ t('components.library.FileUpload.button.cancel') }}
+    </Button>
+    <fs-logs :data="fsStatus.import" />
+  </template>
+
+  <library-files-table
+    :needs-refresh="needsRefresh"
+    ordering-config-name="library.detail.upload"
+    :filters="{import_reference: importReference}"
+    :custom-objects="Object.values(uploads.objects)"
+    @fetch-start="needsRefresh = false"
+  />
+  <div class="ui top attached tabular menu">
+    <a
+      href=""
+      :class="['item', {active: currentTab === 'uploads'}]"
+      @click.prevent="currentTab = 'uploads'"
+    >
+      {{ t('components.library.FileUpload.link.uploading') }}
+      <div
+        v-if="files.length === 0"
+        class="ui label"
+      >
+        {{ t('components.library.FileUpload.empty.noFiles') }}
+      </div>
+      <div
+        v-else-if="files.length > uploadedFilesCount + erroredFilesCount"
+        class="ui warning label"
+      >
+        {{ uploadedFilesCount + erroredFilesCount }}
+        <span class="bi bi-slash-circle" />
+        {{ files.length }}
+      </div>
+      <div
+        v-else
+        :class="['ui', {'success': erroredFilesCount === 0}, {'danger': erroredFilesCount > 0}, 'label']"
+      >
+        {{ uploadedFilesCount + erroredFilesCount }}
+        <span class="bi bi-slash-circle" />
+        {{ files.length }}
+      </div>
+    </a>
+    <a
+      href=""
+      :class="['item', {active: currentTab === 'processing'}]"
+      @click.prevent="currentTab = 'processing'"
+    >
+      {{ t('components.library.FileUpload.link.processing') }}
+      <div
+        v-if="processableFiles === 0"
+        class="ui label"
+      >
+        {{ t('components.library.FileUpload.empty.noFiles') }}
+      </div>
+      <div
+        v-else-if="processableFiles > processedFilesCount"
+        class="ui warning label"
+      >
+        {{ processedFilesCount }}
+        <span class="bi bi-slash-circle" />
+        {{ processableFiles }}
+      </div>
+      <div
+        v-else
+        :class="['ui', {'success': uploads.errored === 0}, {'danger': uploads.errored > 0}, 'label']"
+      >
+        {{ processedFilesCount }}
+        <span class="bi bi-slash-circle" />
+        {{ processableFiles }}
+      </div>
+    </a>
+  </div>
+  <div
+    v-if="files.length > 0"
+    class="table-wrapper"
+  >
+    <table class="ui unstackable table">
+      <thead>
+        <tr>
+          <th class="ten wide">
+            {{ t('components.library.FileUpload.table.upload.header.filename') }}
+          </th>
+          <th>
+            {{ t('components.library.FileUpload.table.upload.header.size') }}
+          </th>
+          <th>
+            {{ t('components.library.FileUpload.table.upload.header.status') }}
+          </th>
+          <th>
+            {{ t('components.library.FileUpload.table.upload.header.actions') }}
+          </th>
+        </tr>
+        <tr v-if="retryableFiles.length > 1">
+          <th class="ten wide" />
+          <th />
+          <th />
+          <th>
+            <Button
+              tiny
+              style="float: right;"
+              @click.prevent="retry(retryableFiles)"
+            >
+              {{ t('components.library.FileUpload.button.retry') }}
+            </Button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          v-for="file in sortedFiles"
+          :key="file.id"
+        >
+          <td :title="file.name">
+            {{ truncate(file.name ?? '', 60) }}
+          </td>
+          <td>{{ humanSize(file.size ?? 0) }}</td>
+          <td>
+            <span
+              v-if="typeof file.error === 'string' && file.error"
+              class="ui tooltip"
+              :data-tooltip="labels.tooltips[file.error]"
+            >
+              <span class="ui danger icon label">
+                <i class="bi bi-question-circle-fill" /> {{ file.error }}
+              </span>
+            </span>
+            <span
+              v-else-if="file.success"
+              class="ui success label"
+            >
+              <span key="1">
+                {{ t('components.library.FileUpload.table.upload.status.uploaded') }}
+              </span>
+            </span>
+            <span
+              v-else-if="file.active"
+              class="ui warning label"
+            >
+              <span key="2">
+                {{ t('components.library.FileUpload.table.upload.status.uploading') }}
+              </span>
+
+              {{ t('components.library.FileUpload.table.upload.progress', {percent: parseFloat(file.progress ?? '0.00')}) }}
+            </span>
+            <span
+              v-else
+              class="ui label"
+            >
+              <span key="3">
+                {{ t('components.library.FileUpload.table.upload.status.pending') }}
+              </span>
+            </span>
+          </td>
+          <td>
+            <template v-if="file.error">
+              <Button
+                v-if="retryableFiles.includes(file)"
+                tiny
+                style="float: right;"
+                :title="labels.tooltips.retry"
+                icon="bi-arrow-clockwise"
+                @click.prevent="retry([file])"
+              />
+            </template>
+            <template v-else-if="!file.success">
+              <Button
+                tiny
+                @click.prevent="upload.remove(file)"
+                style="float: right;"
+                icon="bi-trash-fill"
+              >
+              </Button>
+            </template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </template>
+
+<style scoped lang="scss">
+  .file-uploads {
+    padding: 32px;
+    border-radius: var(--fw-border-radius);
+    border: 2px dashed var(--border-color);
+  }
+</style>

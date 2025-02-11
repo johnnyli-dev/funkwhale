@@ -1,24 +1,22 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
-
+import { useStore } from '~/store'
+import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 import { useModal } from '~/ui/composables/useModal.ts'
 
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
-import Input from '~/components/ui/Input.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
-import Alert from '~/components/ui/Alert.vue';
-import Card from '~/components/ui/Card.vue';
-import Pagination from '~/components/ui/Pagination.vue';
+import Alert from '~/components/ui/Alert.vue'
+import Card from '~/components/ui/Card.vue'
 
-import type { Actor, Channel } from '~/types';
-import FileUploadWidget from '~/components/library/FileUploadWidget.vue';
-import type { VueUploadItem } from 'vue-upload-component';
-import ChannelUpload from '~/components/channels/UploadForm.vue';
-import LibraryUpload from '~/components/library/FileUpload.vue';
+import type { Actor, Channel } from '~/types'
+import FileUploadWidget from '~/components/library/FileUploadWidget.vue'
+import type { VueUploadItem } from 'vue-upload-component'
+import ChannelUpload from '~/components/channels/UploadForm.vue'
+import LibraryUpload from '~/components/library/FileUpload.vue'
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 
 const { t } = useI18n()
@@ -75,20 +73,14 @@ const channelUpload = ref();
     v-model="isOpen"
   >
 
-  <!-- Alert -->
-
-  <template #alert v-if="state.page === 'selectDestination'">
-    <Alert blue>
-    Before uploading, please ensure your files are tagged properly.
-    We recommend using Picard for that purpose.
-    </Alert>
-  </template>
-
   <!-- Page content -->
   <!-- Page 1 -->
 
   <Layout flex style="place-content:center" v-if="state.page === 'selectDestination'">
-    <Card small title="Music"
+    <Card
+      small
+      title="Music"
+      solid
       icon="bi-upload primary solid"
       @click="destinationSelected('channel')"
     >
@@ -97,7 +89,10 @@ const channelUpload = ref();
       </template>
       {{ "Publish music you make" /* TODO: Translate */ }}
     </Card>
-    <Card small title="Podcast"
+    <Card
+      small
+      solid
+      title="Podcast"
       icon="bi-upload primary solid"
       @click="destinationSelected('podcast')"
     >
@@ -106,7 +101,10 @@ const channelUpload = ref();
       </template>
       {{ "Publish podcasts you make" /* TODO: Translate */ }}
     </Card>
-    <Card small title="Mix & Share"
+    <Card
+      small
+      solid
+      title="Mix & Share"
       icon="bi-upload"
       @click="destinationSelected('library')"
     >
@@ -128,9 +126,9 @@ const channelUpload = ref();
     <!--  -->
 
     <!-- Privacy Slider -->
-    <!-- <LibraryUpload v-if="state.uploadDestination === 'library'"
+    <LibraryUpload v-if="state.uploadDestination === 'library'"
       :library="{uuid: 'string'} /* Get corresponding library from user */">
-    </LibraryUpload> -->
+    </LibraryUpload>
     {{ state.files }}
   </Layout>
 

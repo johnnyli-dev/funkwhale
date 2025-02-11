@@ -18,11 +18,9 @@ import AlbumSelect from '~/components/channels/AlbumSelect.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
-
-
-
-
-
+import Alert from '~/components/ui/Alert.vue'
+import Button from '~/components/ui/Button.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 
 interface Events {
@@ -485,8 +483,8 @@ const createEmptyChannel = async () => {
     console.log("Error:", error)
   }
 }
-
 </script>
+
 
 <template>
   <form
@@ -494,11 +492,8 @@ const createEmptyChannel = async () => {
     @submit.stop.prevent
   >
     <!-- Error message -->
-
-    <div
+    <Alert
       v-if="errors.length > 0"
-      role="alert"
-      class="ui negative message"
     >
       <h4 class="header">
         {{ t('components.channels.UploadForm.header.error') }}
@@ -511,14 +506,21 @@ const createEmptyChannel = async () => {
           {{ error }}
         </li>
       </ul>
-    </div>
-
+    </Alert>
     <!-- Select Album and License -->
 
     <div :class="['ui', 'required', 'field']">
       <label for="channel-dropdown">
         {{ t('components.channels.UploadForm.label.channel') }}: {{ selectedChannel?.artist.name }}
       </label>
+      <select
+        v-if="availableChannels.count >= 1"
+        id="channel-dropdown"
+      >
+        <option  v-for="channel in availableChannels.channels" :value="channel.uuid">
+          {{ channel.artist.name }}
+        </option>
+      </select>
     </div>
     <album-select
       v-model.number="values.album"
@@ -539,43 +541,37 @@ const createEmptyChannel = async () => {
     </div>
 
     <!-- Files to upload -->
-
-    <div
-      v-if="remainingSpace === 0"
-      role="alert"
-      class="ui warning message"
-    >
-      <div class="content">
-        <p>
-          <i class="warning icon" />
-          {{ t('components.channels.UploadForm.warning.quota') }}
-        </p>
-      </div>
-    </div>
+    <template v-if="remainingSpace === 0">
+      <Alert
+        red
+      >
+        <i class="bi bi-exclamation-triangle" />
+        {{ t('components.channels.UploadForm.warning.quota') }}
+      </Alert>
+    </template>
     <template v-else>
-      <div
+      <Alert
         v-if="draftUploads?.length > 0 && includeDraftUploads === undefined"
-        class="ui visible info message"
+        blue
       >
         <p>
-          <i class="redo icon" />
+          <i class="bi bi-circle-clockwise" />
           {{ t('components.channels.UploadForm.message.pending') }}
         </p>
-        <button
-          class="ui basic button"
+        <Button
           @click.stop.prevent="includeDraftUploads = false"
         >
           {{ t('components.channels.UploadForm.button.ignore') }}
-        </button>
-        <button
-          class="ui basic button"
+        </Button>
+        <Button
           @click.stop.prevent="includeDraftUploads = true"
         >
           {{ t('components.channels.UploadForm.button.resume') }}
-        </button>
-      </div>
-      <div
+        </Button>
+      </Alert>
+      <Alert
         v-if="uploadedFiles.length > 0"
+        v-bind="{[ uploadedFiles.some(file=>file.error) ? 'red' : 'green' ]:true}"
       >
         <div
           v-for="file in uploadedFiles"
@@ -583,27 +579,22 @@ const createEmptyChannel = async () => {
           class="channel-file"
         >
           <div class="content">
-            <div
+            <Button
               v-if="file.response?.uuid"
-              role="button"
+              icon="bi-pencil-fill"
               class="ui basic icon button"
               :title="labels.editTitle"
               @click.stop.prevent="selectedUploadId = file.response?.uuid"
-            >
-              <i class="pencil icon" />
-            </div>
+            />
             <div
               v-if="file.error"
               class="ui basic danger icon label"
               :title="file.error.toString()"
               @click.stop.prevent="selectedUploadId = file.response?.uuid"
             >
-              <i class="warning sign icon" />
+              <i class="bi bi-exclamation-triangle-fill" />
             </div>
-            <div
-              v-else-if="file.active && !file.response"
-              class="ui active slow inline loader"
-            />
+            <Loader v-else-if="file.active && !file.response" />
           </div>
           <h4 class="ui header">
             <template v-if="file.metadata.title">
@@ -649,39 +640,37 @@ const createEmptyChannel = async () => {
             </div>
           </h4>
         </div>
-      </div>
-      <upload-metadata-form
-        v-if="selectedUpload"
-        v-model:values="uploadImportData[selectedUploadId]"
-        :upload="selectedUpload"
-      />
-      <div
-        class="ui message"
-      >
-        <div class="content">
-          <p>
-            <i class="info icon" />
-            {{ t('components.channels.UploadForm.description.extensions', {extensions: store.state.ui.supportedExtensions.join(', ')}) }}
-          </p>
-        </div>
-      </div>
-      <file-upload-widget
-        ref="upload"
-        v-model="files"
-        :class="['ui', 'icon', 'basic', 'button', 'channels']"
-        :data="baseImportMetadata"
-        @input-file="beforeFileUpload"
-      >
-        <div>
-          <i class="upload icon" />&nbsp;
-          {{ t('components.channels.UploadForm.message.dragAndDrop') }}
-        </div>
-        <div class="ui very small divider" />
-        <div>
-          {{ t('components.channels.UploadForm.label.openBrowser') }}
-        </div>
-      </file-upload-widget>
-      <div class="ui hidden divider" />
+      </Alert>
     </template>
+    <upload-metadata-form
+      v-if="selectedUpload"
+      v-model:values="uploadImportData[selectedUploadId]"
+      :upload="selectedUpload"
+    />
+    <div
+      class="ui message"
+    >
+      <div class="content">
+        <p>
+          <i class="info icon" />
+          {{ t('components.channels.UploadForm.description.extensions', {extensions: store.state.ui.supportedExtensions.join(', ')}) }}
+        </p>
+      </div>
+    </div>
+    <file-upload-widget
+      ref="upload"
+      v-model="files"
+      :data="baseImportMetadata"
+      @input-file="beforeFileUpload"
+    >
+      <div>
+        <i class="bi bi-upload" />&nbsp;
+        {{ t('components.channels.UploadForm.message.dragAndDrop') }}
+      </div>
+      <div class="ui very small divider" />
+      <div>
+        {{ t('components.channels.UploadForm.label.openBrowser') }}
+      </div>
+    </file-upload-widget>
   </form>
 </template>
