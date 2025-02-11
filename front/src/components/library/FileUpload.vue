@@ -9,6 +9,7 @@ import { humanSize, truncate } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { sortBy } from 'lodash-es'
 import { useStore } from '~/store'
+import { useClient } from '~/ui/composables/useClient'
 
 import axios from 'axios'
 
@@ -41,6 +42,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { t } = useI18n()
 const store = useStore()
+const { get, post } = useClient('libraries')
 
 const upload = ref()
 const currentTab = ref('uploads')
@@ -80,6 +82,23 @@ const options = {
 
 const privacyLevel = defineModel<keyof typeof options>({ required: true })
 
+// New implementation with `useClient`:
+
+watch(privacyLevel, (newValue) =>
+  get({
+    query: {
+      privacy_level: newValue,
+      scope: 'me'
+    }
+  })
+  .then((data) =>
+    library.value = data?.results.find(({name}) => name === privacyLevel.value)
+  ),
+  { immediate: true }
+)
+
+// Old implementation:
+/*
 const library = ref<Library>()
 watch(privacyLevel, async(newValue) => { try {
   const response = await axios.get<paths['/api/v2/libraries/']['get']['responses']['200']['content']['application/json']>('libraries/', {
@@ -93,6 +112,7 @@ watch(privacyLevel, async(newValue) => { try {
 } catch (error) {
   useErrorHandler(error as Error)
 }}, { immediate: true })
+*/
 
 //
 // File counts
