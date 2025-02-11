@@ -89,7 +89,7 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     :title="radio.name"
   >
 
-    <template #default style="background-color: red;">
+    <template #default>
       <user-link
         v-if="radio.user"
         discrete
