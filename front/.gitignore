@@ -26,6 +26,3 @@ stats.html
 # Cypress
 cypress/screenshots
 cypress/videos
-
-# Auto generated types
-/src/generated
