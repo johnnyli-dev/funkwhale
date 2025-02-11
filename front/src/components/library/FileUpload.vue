@@ -82,6 +82,8 @@ const options = {
 
 const privacyLevel = defineModel<keyof typeof options>({ required: true })
 
+const library = ref<Library>()
+
 // New implementation with `useClient`:
 
 watch(privacyLevel, (newValue) =>
@@ -99,7 +101,6 @@ watch(privacyLevel, (newValue) =>
 
 // Old implementation:
 /*
-const library = ref<Library>()
 watch(privacyLevel, async(newValue) => { try {
   const response = await axios.get<paths['/api/v2/libraries/']['get']['responses']['200']['content']['application/json']>('libraries/', {
     params: {
