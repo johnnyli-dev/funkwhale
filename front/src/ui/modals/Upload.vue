@@ -12,7 +12,7 @@ import Spacer from '~/components/ui/Spacer.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Card from '~/components/ui/Card.vue'
 
-import type { Actor, Channel } from '~/types'
+import type { Actor, Channel, PrivacyLevel } from '~/types'
 import FileUploadWidget from '~/components/library/FileUploadWidget.vue'
 import type { VueUploadItem } from 'vue-upload-component'
 import ChannelUpload from '~/components/channels/UploadForm.vue'
@@ -44,15 +44,11 @@ const destinationSelected = (destination: UploadDestination) =>
 
 // Step 1.1
 
-/*
-- Load the library for the chosen privacy level
--
-*/
+// Load the library for the chosen privacy level
+const privacyLevel = ref<PrivacyLevel>('me')
 
 // Lade User
 const url="`federation/actors/${object.full_username}/libraries/`"
-
-//
 
 // Step 2
 const filesSelected = (e: InputEvent)=>{
@@ -79,6 +75,18 @@ const channelUpload = ref();
   <Layout flex style="place-content:center" v-if="state.page === 'selectDestination'">
     <Card
       small
+      solid
+      title="Music"
+      icon="bi-upload"
+      @click="destinationSelected('library')"
+    >
+      <template #image>
+        <i class="bi bi-headphones solid secondary raised" :class="$style.icon"></i>
+      </template>
+      {{ "Host music you listen to" /* TODO: Translate */ }}
+    </Card>
+    <Card
+      small
       title="Music"
       solid
       icon="bi-upload primary solid"
@@ -101,18 +109,6 @@ const channelUpload = ref();
       </template>
       {{ "Publish podcasts you make" /* TODO: Translate */ }}
     </Card>
-    <Card
-      small
-      solid
-      title="Mix & Share"
-      icon="bi-upload"
-      @click="destinationSelected('library')"
-    >
-      <template #image>
-        <i class="bi bi-headphones solid secondary raised" :class="$style.icon"></i>
-      </template>
-      {{ "Host music you listen to" /* TODO: Translate */ }}
-    </Card>
   </Layout>
 
   <!-- Page 2 -->
@@ -126,8 +122,9 @@ const channelUpload = ref();
     <!--  -->
 
     <!-- Privacy Slider -->
-    <LibraryUpload v-if="state.uploadDestination === 'library'"
-      :library="{uuid: 'string'} /* Get corresponding library from user */">
+    <LibraryUpload
+      v-if="state.uploadDestination === 'library'"
+      v-model="privacyLevel">
     </LibraryUpload>
     {{ state.files }}
   </Layout>

@@ -45,7 +45,6 @@ const path = computed (() => props.data.root + '/' + value.value.join('/'))
     <Layout flex>
       <Input
         v-model="path"
-        disabled
       />
       <Button
         primary
