@@ -164,7 +164,7 @@ const recentActivity = ref(0)
           >
             <a
               href=""
-              @click.stop.prevent="showUploadModal = true"
+              @click.stop.prevent="/*showUploadModal = true*/"
             >
               <i class="bi bi-plus" />
               {{ t('views.auth.ProfileOverview.link.addNew') }}

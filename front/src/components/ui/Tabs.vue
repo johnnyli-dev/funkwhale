@@ -17,8 +17,9 @@ provide(TABS_INJECTION_KEY, {
   tabs: tabs,
 })
 
+/* Note that this only compares the name. Make sure to add a `name` field to identify paths in your router config! */
 const actualCurrentTitle = computed(() =>
-  tabs.find(({ to })=>currentRoute.matched.some(route => typeof to === 'string' ? route.path === to : to && 'path' in to && route.path === to.path))?.title
+  tabs.find(({ to })=> to && typeof to !== 'string' && 'name' in to && currentRoute.name === to?.name)?.title
   || currentTitle.value)
 
 const currentIndex = computed(() =>
