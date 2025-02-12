@@ -190,7 +190,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         :tracks="results"
       />
     </Layout>
-    <Alert blue style="text-align: center;"
+    <Alert blue align-items="center"
       v-else
     >
       <i class="bi bi-heartbreak-fill" style="font-size: 100px;" />
@@ -202,7 +202,6 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         solid
         primary
         icon="bi-headphones"
-        align-self="center"
       >
         {{ t('components.favorites.List.link.library') }}
       </Link>

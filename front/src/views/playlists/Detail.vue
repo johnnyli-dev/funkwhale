@@ -21,6 +21,7 @@ import Spacer from '~/components/ui/Spacer.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Button from '~/components/ui/Button.vue'
 import Modal from '~/components/ui/Modal.vue'
+import Alert from '~/components/ui/Alert.vue'
 
 import PlaylistDropdown from '~/components/playlists/PlaylistDropdown.vue'
 
@@ -237,15 +238,20 @@ const deletePlaylist = async () => {
       </template>
       <Alert blue
         v-else
+        align-items="center"
       >
-        <i class="bi bi-music-note-list" />
+      <Layout flex :gap="8">
+      <i class="bi bi-music-note-list" />
         {{ t('views.playlists.Detail.empty.noTracks') }}
-        <Button
-          icon="bi-pencil"
-          @click="edit = !edit"
-        >
-          {{ t('views.playlists.Detail.button.edit') }}
-        </Button>
+      </Layout>
+    <Spacer size-16 />
+    <Button
+      primary
+      icon="bi-pencil"
+      @click="edit = !edit"
+    >
+      {{ t('views.playlists.Detail.button.edit') }}
+    </Button>
       </Alert>
       <library-widget
         :url="'playlists/' + playlist?.id + '/libraries/'"

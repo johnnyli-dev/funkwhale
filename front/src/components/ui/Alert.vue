@@ -9,9 +9,13 @@ const props = defineProps<Props>()
 
 <template>
   <div
-    class="funkwhale is-colored solid alert"
+    class="funkwhale alert"
     role="alert"
-    v-bind="color(align(props)())"
+    v-bind="{
+      ...$attrs,
+      ...color(props, ['solid'])(
+         align(props)(
+    ))}"
   >
     <slot />
 

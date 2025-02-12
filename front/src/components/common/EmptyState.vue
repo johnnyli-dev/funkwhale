@@ -21,7 +21,7 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <Alert blue style="text-align: center;">
+  <Alert blue align-items="center">
     <h4 class="ui header">
       <div class="content">
         <slot name="title">

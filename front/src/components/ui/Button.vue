@@ -72,7 +72,7 @@ onMounted(() => {
       ...$attrs,
       ...color(props, ['interactive'])(
          width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
-         align(props, { alignSelf:'start', alignText:'center' })(
+         align(props, { alignText:'center' })(
     )))}"
     class="funkwhale button split-main"
     :autofocus="autofocus || undefined"

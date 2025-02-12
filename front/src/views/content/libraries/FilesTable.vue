@@ -229,10 +229,12 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
   <Alert
     v-else-if="!result || result?.results.length === 0 && !needsRefresh"
     blue
-    align-text="center"
+    align-items="center"
   >
     <i class="bi bi-upload" />
-    {{ t('views.content.libraries.FilesTable.empty.noTracks') }}
+    <span>
+      {{ t('views.content.libraries.FilesTable.empty.noTracks') }}
+    </span>
   </Alert>
   <action-table
     v-else

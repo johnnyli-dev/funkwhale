@@ -3,7 +3,8 @@ import type { HTMLAttributes } from "vue";
 
 export type AlignmentProps = {
   alignText?: 'left' | 'center' | 'right' | 'stretch' | 'space-out',
-  alignSelf?: 'start' | 'center' | 'end' | 'auto' | 'baseline' | 'stretch'
+  alignSelf?: 'start' | 'center' | 'end' | 'auto' | 'baseline' | 'stretch',
+  alignItems?: 'start' | 'center' | 'end' | 'auto' | 'baseline' | 'stretch'
 } & {
   [T in 'center' | 'stretch']?: true
 }
@@ -14,7 +15,7 @@ const styles = {
   stretch: 'place-content: stretch stretch; place-self: stretch stretch;',
   alignText: (a:AlignmentProps['alignText'])=>({
     left: 'justify-content: flex-start;',
-    center: 'justify-content: center;',
+    center: 'place-content: center;',
     baseline: 'align-items: baseline;',
     right: 'justify-content: flex-end;',
     stretch: 'place-content: stretch;',
@@ -27,6 +28,14 @@ const styles = {
     auto: 'align-self: auto;',
     baseline: 'align-self: baseline;',
     stretch: 'align-self: stretch;'
+  }[a!]),
+  alignItems: (a:AlignmentProps['alignSelf'])=> ({
+    start: 'align-items: flex-start;',
+    center: 'align-items: center;',
+    end: 'align-items: flex-end;',
+    auto: 'align-items: auto;',
+    baseline: 'align-items: baseline;',
+    stretch: 'align-items: stretch;'
   }[a!])
 } as const;
 
