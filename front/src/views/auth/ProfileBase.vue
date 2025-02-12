@@ -10,6 +10,7 @@ import { hashCode, intToRGB } from '~/utils/color'
 import UserFollowButton from '~/components/federation/UserFollowButton.vue'
 import axios from 'axios'
 
+import { useModal } from '~/ui/composables/useModal.ts'
 import useErrorHandler from '~/composables/useErrorHandler'
 import useReport from '~/composables/moderation/useReport'
 import RenderedDescription from '~/components/common/RenderedDescription.vue'
@@ -18,6 +19,7 @@ import Layout from '~/components/ui/Layout.vue'
 import Section from '~/components/ui/Section.vue'
 import Tabs from '~/components/ui/Tabs.vue'
 import Tab from '~/components/ui/Tab.vue'
+import Link from '~/components/ui/Link.vue'
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 
@@ -129,7 +131,6 @@ const recentActivity = ref(0)
         />
       </Section>
     </Layout>
-    <!-- TODO: Make routerlinks work for tabs -->
     <Tabs>
       <Tab :title="t('views.auth.ProfileBase.link.overview')" :to="{name: 'profile.overview', params: routerParams}">
         <h2>{{ t('views.auth.ProfileBase.link.overview') }}</h2>
@@ -162,13 +163,12 @@ const recentActivity = ref(0)
             v-if="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
             class="actions"
           >
-            <a
-              href=""
-              @click.stop.prevent="/*showUploadModal = true*/"
+            <Link
+              :to="useModal('upload').to"
+              icon="bi-plus"
             >
-              <i class="bi bi-plus" />
               {{ t('views.auth.ProfileOverview.link.addNew') }}
-            </a>
+            </Link>
           </div>
         </h2>
         <channels-widget :filters="{scope: `actor:${object?.full_username}`}" />

@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n'
 import { syncRef } from '@vueuse/core'
 import { sortedUniq } from 'lodash-es'
 import { useStore } from '~/store'
+import { useModal } from '~/ui/composables/useModal.ts'
 
 import axios from 'axios'
 
@@ -127,16 +128,8 @@ const labels = computed(() => ({
 
 const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value].sort((a, b) => a - b)))
 
-const modalName = 'subscribe'
-
-const isOpen = computed({
-  get() {
-    return store.state.ui.modalsOpen.has(modalName);
-  },
-  set(value) {
-    store.commit('ui/setModal', [modalName, value]);
-  }
-})
+const { isOpen:subscribeIsOpen, to:subscribe } = useModal('subscribe')
+const { to:upload } = useModal('upload')
 </script>
 
 <template>
@@ -242,8 +235,7 @@ const isOpen = computed({
           small
           primary
           style="text-align: center;"
-          @click="store.commit('ui/toggleModal', 'subscribe')"
-          :aria-pressed="store.state.ui.modalsOpen.has('subscribe') || undefined"
+          :to="subscribe"
         >
           <template #image>
             <i class="bi bi-plus" style="font-size: 100px; position: relative; top: 50px;" />
@@ -256,8 +248,7 @@ const isOpen = computed({
           small
           primary
           style="text-align: center;"
-          @click="store.commit('ui/toggleModal', 'upload')"
-          :aria-pressed="store.state.ui.modalsOpen.has('upload') || undefined"
+          :to="upload"
         >
           <template #image>
             <i class="bi bi-upload" style="font-size: 100px; position: relative; top: 50px;" />
@@ -272,8 +263,9 @@ const isOpen = computed({
       :pages="Math.ceil((result?.results.length || 0)/paginateBy)"
     />
   <Modal
-    v-model="isOpen"
+    v-model="subscribeIsOpen"
     :title="t('components.library.Podcasts.modal.subscription.header')"
+    :cancel="t('components.library.Podcasts.button.cancel')"
   >
     <div
       ref="modalContent"
@@ -284,16 +276,10 @@ const isOpen = computed({
         :show-submit="false"
         :standalone="false"
         :redirect="true"
-        @subscribed="isOpen = false; fetchData()"
+        @subscribed="subscribeIsOpen = false; fetchData()"
       />
     </div>
     <template #actions>
-      <Button
-        secondary
-        @click="isOpen = false"
-      >
-        {{ t('components.library.Podcasts.button.cancel') }}
-      </Button>
       <Button
         primary
         form="remote-search"
