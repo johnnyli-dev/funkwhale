@@ -52,7 +52,7 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
           ]"
           v-bind="{...$attrs, ...color(props)}"
         >
-          <Layout flex gap-12 style="padding: 12px;">
+          <Layout flex gap-12 style="padding: 12px 12px 0 12px;">
             <div style="width: 48px;" v-if="!$slots.topleft && !icon" />
             <div v-if="icon" style="display: flex; justify-content: center; align-items: center; width: 48px;">
               <i :class="['bi', icon]" style="font-size: 18px;"/>
@@ -70,6 +70,8 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
 
           <!-- Content -->
 
+          <div class="modal-shadow-top" />
+
           <div class="modal-content">
             <Transition>
               <div v-if="$slots.alert" class="alert-container">
@@ -81,8 +83,10 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
 
             <slot />
 
-            <Spacer size-46 v-if="!$slots.actions" />
+            <Spacer v-if="!$slots.actions" />
           </div>
+
+          <div class="modal-shadow-bottom" />
 
           <!-- Actions slot -->
 
