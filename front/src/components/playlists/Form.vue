@@ -7,7 +7,6 @@ import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
 import axios from 'axios'
-import $ from 'jquery'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useLogger from '~/composables/useLogger'
@@ -59,10 +58,6 @@ const privacyLevelChoices = {
 } as const satisfies Record<PrivacyLevel, string>;
 
 const el = useCurrentElement()
-onMounted(async () => {
-  await nextTick()
-  $(el.value).find('.dropdown').dropdown()
-})
 
 const isLoading = ref(false)
 const submit = async () => {
@@ -103,11 +98,11 @@ const submit = async () => {
   <Layout form
     @submit.prevent="submit()"
   >
-    <h4
+    <h3
       v-if="title"
     >
       {{ t('components.playlists.Form.header.createPlaylist') }}
-    </h4>
+    </h3>
     <Alert
       v-if="success"
       green
@@ -138,36 +133,34 @@ const submit = async () => {
         </li>
       </ul>
     </Alert>
-    <div class="three fields">
-      <div class="field">
-        <label for="playlist-name">{{ t('components.playlists.Form.label.name') }}</label>
-        <Input
-          id="playlist-name"
-          v-model="name"
-          name="name"
-          required
-          type="text"
-          :placeholder="labels.placeholder"
-        />
-      </div>
-      <div class="field">
-      <Slider :options="privacyLevelChoices" v-model="privacyLevel" :label="t('components.playlists.Form.label.visibility')" />
-      </div>
-      <div class="field">
-        <span id="updatePlaylistLabel" />
-        <Button
-          primary
-          :class="['ui', 'fluid', {'loading': isLoading}, 'button']"
-          type="submit"
-        >
-          <template v-if="playlist">
-            {{ t('components.playlists.Form.button.update') }}
-          </template>
-          <template v-else>
-            {{ t('components.playlists.Form.button.create') }}
-          </template>
-        </Button>
-      </div>
+    <div class="field">
+      <label for="playlist-name">{{ t('components.playlists.Form.label.name') }}</label>
+      <Input
+        id="playlist-name"
+        v-model="name"
+        name="name"
+        required
+        type="text"
+        :placeholder="labels.placeholder"
+      />
+    </div>
+    <div class="field">
+    <Slider :options="privacyLevelChoices" v-model="privacyLevel" :label="t('components.playlists.Form.label.visibility')" />
+    </div>
+    <div class="field">
+      <span id="updatePlaylistLabel" />
+      <Button
+        primary
+        :class="['ui', 'fluid', {'loading': isLoading}, 'button']"
+        type="submit"
+      >
+        <template v-if="playlist">
+          {{ t('components.playlists.Form.button.update') }}
+        </template>
+        <template v-else>
+          {{ t('components.playlists.Form.button.create') }}
+        </template>
+      </Button>
     </div>
   </Layout>
 </template>
