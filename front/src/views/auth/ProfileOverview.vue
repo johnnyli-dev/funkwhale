@@ -17,7 +17,7 @@ interface Events {
 }
 
 interface Props {
-  object: Actor
+  object: Actor | null
 }
 
 const store = useStore()
@@ -41,10 +41,10 @@ const createForm = ref()
   <section>
     <div v-if="store.getters['ui/layoutVersion'] === 'small'">
       <rendered-description
-        :content="object.summary"
+        :content="object?.summary"
         :field-name="'summary'"
         :update-url="`users/${store.state.auth.username}/`"
-        :can-update="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
+        :can-update="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
         @updated="emit('updated', $event)"
       />
       <div class="ui hidden divider" />
@@ -53,7 +53,7 @@ const createForm = ref()
       <h2 class="ui with-actions header">
         {{ t('views.auth.ProfileOverview.header.channels') }}
         <div
-          v-if="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
+          v-if="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
           class="actions"
         >
           <a
@@ -65,11 +65,11 @@ const createForm = ref()
           </a>
         </div>
       </h2>
-      <channels-widget :filters="{scope: `actor:${object.full_username}`}" />
+      <channels-widget :filters="{scope: `actor:${object?.full_username}`}" />
       <h2 class="ui with-actions header">
         {{ t('views.auth.ProfileOverview.header.libraries') }}
         <div
-          v-if="store.state.auth.authenticated && object.full_username === store.state.auth.fullUsername"
+          v-if="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
           class="actions"
         >
           <router-link :to="{name: 'content.libraries.index'}">
@@ -78,7 +78,7 @@ const createForm = ref()
           </router-link>
         </div>
       </h2>
-      <library-widget :url="`federation/actors/${object.full_username}/libraries/`">
+      <library-widget :url="`federation/actors/${object?.full_username}/libraries/`">
         <template #title>
           {{ t('views.auth.ProfileOverview.header.sharedLibraries') }}
         </template>

@@ -1,21 +1,26 @@
 <script setup lang="ts">
 import type { Actor } from '~/types'
 
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useStore } from '~/store'
 
 import PlaylistWidget from '~/components/playlists/Widget.vue'
 import TrackWidget from '~/components/audio/track/Widget.vue'
 import AlbumWidget from '~/components/album/Widget.vue'
 import RadioButton from '~/components/radios/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
 
 interface Props {
-  object: Actor
+  object?: Actor
 }
 
 defineProps<Props>()
 
 const recentActivity = ref(0)
+
+const store = useStore()
+const qualityFilters = computed(() => store.getters['instance/qualityFilters'])
 
 const { t } = useI18n()
 </script>
@@ -26,7 +31,7 @@ const { t } = useI18n()
       v-if="recentActivity > 0"
       class="right floated"
       type="account"
-      :object-id="{username: object.preferred_username, fullUsername: object.full_username}"
+      :object?-id="{username: object?.preferred_username, fullUsername: object?.full_username}"
       :client-only="true"
     />
     <track-widget
@@ -42,7 +47,7 @@ const { t } = useI18n()
 
     <track-widget
       :url="'favorites/tracks/'"
-      :filters="{scope: 'actor:${object.full_username}', ordering: '-creation_date'}"
+      :filters="{scope: 'actor:${object?.full_username}', ordering: '-creation_date'}"
     >
       <template #title>
         {{ t('components.library.Home.header.recentlyFavorited') }}
@@ -51,7 +56,7 @@ const { t } = useI18n()
 
     <playlist-widget
       :url="'playlists/'"
-      :filters="{scope: `actor:${object.full_username}`, playable: true, ordering: '-modification_date'}"
+      :filters="{scope: `actor:${object?.full_username}`, playable: true, ordering: '-modification_date'}"
     >
       <template #title>
         {{ t('views.auth.ProfileActivity.header.playlists') }}
