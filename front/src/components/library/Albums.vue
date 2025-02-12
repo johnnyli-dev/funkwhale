@@ -55,7 +55,7 @@ const tagList = computed(() => ({
 }))
 
 const q = useRouteQuery('query', '')
-const query = ref(q.value)
+const query = ref(q.value ?? '')
 syncRef(q, query, { direction: 'ltr' })
 
 const result = ref<PaginatedAlbumList>()
