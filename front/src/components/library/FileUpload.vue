@@ -88,10 +88,8 @@ const library = ref<Library>()
 
 watch(privacyLevel, (newValue) =>
   get({
-    query: {
       privacy_level: newValue,
       scope: 'me'
-    }
   })
   .then((data) =>
     library.value = data?.results.find(({name}) => name === privacyLevel.value)
@@ -100,20 +98,20 @@ watch(privacyLevel, (newValue) =>
 )
 
 // Old implementation:
-/*
-watch(privacyLevel, async(newValue) => { try {
-  const response = await axios.get<paths['/api/v2/libraries/']['get']['responses']['200']['content']['application/json']>('libraries/', {
-    params: {
-      privacy_level: privacyLevel.value,
-      scope: 'me'
-    }
-  })
 
-  library.value = response.data.results.find(({name})=>name===privacyLevel.value)
-} catch (error) {
-  useErrorHandler(error as Error)
-}}, { immediate: true })
-*/
+// watch(privacyLevel, async(newValue) => { try {
+//   const response = await axios.get<paths['/api/v2/libraries/']['get']['responses']['200']['content']['application/json']>('libraries/', {
+//     params: {
+//       privacy_level: privacyLevel.value,
+//       scope: 'me'
+//     }
+//   })
+
+//   library.value = response.data.results.find(({name})=>name===privacyLevel.value)
+// } catch (error) {
+//   useErrorHandler(error as Error)
+// }}, { immediate: true })
+
 
 //
 // File counts

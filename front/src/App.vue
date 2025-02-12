@@ -4,7 +4,7 @@ import { watchEffect, computed, onMounted, nextTick } from 'vue'
 import { type QueueTrack, useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
 import useLogger from '~/composables/useLogger'
-import { useLocalStorage, useStyleTag, useIntervalFn} from '@vueuse/core'
+import { useStyleTag, useIntervalFn} from '@vueuse/core'
 import { color } from '~/composables/color';
 
 import { generateTrackCreditStringFromQueue } from '~/utils/utils'
@@ -80,7 +80,18 @@ store.dispatch('auth/fetchUser')
 <template>
   <div class="funkwhale responsive">
     <Sidebar />
-    <RouterView v-bind="color({}, ['default', 'solid'])()" />
+    <RouterView v-bind="color({}, ['default', 'solid'])()" v-slot="{ Component }">
+      <Transition v-if="Component" name="main" mode="out-in">
+        <KeepAlive :max="10">
+          <Suspense>
+            <component :is="Component" />
+            <template #fallback>
+              FALLBACK
+            </template>
+          </Suspense>
+        </KeepAlive>
+      </Transition>
+    </RouterView>
     <transition name="queue">
       <Queue v-show="store.state.ui.queueFocused" />
     </transition>

@@ -28,6 +28,7 @@ const store: Module<State, RootState> = {
   state: {
     subscriptions: [],
     count: 0,
+    // TODO: Remove this. It has been moved to store/ui
     showUploadModal: false,
     latestPublication: null,
     uploadModalConfig: {

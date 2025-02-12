@@ -1,5 +1,5 @@
-import { type paths } from '~/generated/types.ts'
-import { type Simplify } from 'type-fest'
+import type { paths } from '~/generated/types.ts'
+import type { Simplify } from 'type-fest'
 
 import axios from 'axios'
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -16,7 +16,9 @@ type Get<TPath extends Path> = paths[`${Prefix}${TPath}/`]['get']
 type Post<TPath extends Path> = paths[`${Prefix}${TPath}/`]['post']
 
 type GetRequestParameters<TPath extends Path> =
-  Get<TPath> extends { parameters: any }
+  Get<TPath> extends { parameters: { query? : any } }
+  ? Get<TPath>['parameters']['query']
+  : Get<TPath> extends { parameters: any }
   ? Get<TPath>['parameters']
   : never
 
@@ -57,7 +59,7 @@ export const useClient = <TPath extends Path>( path: TPath ) => ({
 
   get: async (parameters: GetRequestParameters<TPath>) =>
     await axios.get<OK<TPath>>(`${prefix}${path}/`, {
-      params: parameters.query || parameters
+      params: parameters
     })
     .then(({ data }) => { return data })
     .catch (useErrorHandler),

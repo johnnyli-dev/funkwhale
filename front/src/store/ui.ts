@@ -32,6 +32,8 @@ interface Message {
 
 type NotificationsKey = 'inbox' | 'pendingReviewEdits' | 'pendingReviewReports' | 'pendingReviewRequests'
 
+type IsOpen = 'true' | 'undefined'
+
 export interface State {
   currentLanguage: 'en_US' | keyof typeof SUPPORTED_LOCALES
   selectedLanguage: boolean
@@ -152,7 +154,7 @@ const store: Module<State, RootState> = {
         return 'large'
       }
     },
-    modalShown: (state, key) =>
+    modalIsOpen: (state, key) =>
       state.modalsOpen.has(key)
   },
   mutations: {
@@ -197,20 +199,15 @@ const store: Module<State, RootState> = {
 
     addModal (state, key) {
       state.modalsOpen.add(key)
-      console.log("Added", key, "->", state.modalsOpen)
     },
     removeModal (state, key) {
       state.modalsOpen.delete(key)
-      console.log("Removed", key, "->", state.modalsOpen)
     },
     toggleModal (state, key) {
       state.modalsOpen.has(key) ? state.modalsOpen.delete(key) : state.modalsOpen.add(key)
-      console.log("Toggled", key, "->", state.modalsOpen)
     },
-    setModal (state, [key, isOpen]:[string, boolean]) {
-      console.log("Set", key, "was:", state.modalsOpen.has(key) )
+    setModal (state, [key, isOpen]:[string, IsOpen]) {
       isOpen ? state.modalsOpen.add(key) : state.modalsOpen.delete(key)
-      console.log("Set", key, isOpen, "->", state.modalsOpen)
     },
 
     notifications (state, { type, count }: { type: NotificationsKey, count: number }) {
