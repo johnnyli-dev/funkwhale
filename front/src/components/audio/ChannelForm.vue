@@ -9,6 +9,11 @@ import axios from 'axios'
 import AttachmentInput from '~/components/common/AttachmentInput.vue'
 import TagsSelector from '~/components/library/TagsSelector.vue'
 
+import Layout from '~/components/ui/Layout.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Input from '~/components/ui/Input.vue'
+import Pills from '~/components/ui/Pills.vue'
+
 interface Events {
   (e: 'category', contentCategory: ContentCategory): void
   (e: 'submittable', value: boolean): void
@@ -40,6 +45,10 @@ const newValues = reactive({
   content_category: props.object?.artist?.content_category ?? 'podcast',
   metadata: { ...(props.object?.metadata ?? {}) }
 })
+
+const tagList = computed(() => ({
+  custom: newValues.tags
+}))
 
 const creating = computed(() => props.object === null)
 const categoryChoices = computed(() => [
@@ -155,14 +164,12 @@ defineExpose({
 </script>
 
 <template>
-  <form
-    class="ui form"
+  <Layout form
     @submit.prevent.stop="submit"
   >
-    <div
+    <Alert
       v-if="errors.length > 0"
-      role="alert"
-      class="ui negative message"
+      red
     >
       <h4 class="header">
         {{ t('components.audio.ChannelForm.header.error') }}
@@ -175,7 +182,7 @@ defineExpose({
           {{ error }}
         </li>
       </ul>
-    </div>
+    </Alert>
     <template v-if="metadataChoices">
       <fieldset
         v-if="creating && step === 1"
@@ -199,7 +206,7 @@ defineExpose({
               :value="choice.value"
             >
             <label :for="`category-${choice.value}`">
-              <span :class="['right floated', 'placeholder', 'image', {circular: choice.value === 'music'}]" />
+              <span :class="['right floated', 'placeholder', 'image', 'shifted', {circular: choice.value === 'music'}]" />
               <strong>{{ choice.label }}</strong>
               <div class="ui small hidden divider" />
               {{ choice.helpText }}
@@ -207,34 +214,26 @@ defineExpose({
           </div>
         </div>
       </fieldset>
+
       <template v-if="!creating || step === 2">
         <div class="ui required field">
-          <label for="channel-name">
-            {{ t('components.audio.ChannelForm.label.name') }}
-          </label>
-          <input
+          <Input
             v-model="newValues.name"
             type="text"
             required
             :placeholder="labels.namePlaceholder"
-          >
+            :label="t('components.audio.ChannelForm.label.name')"
+          />
         </div>
         <div class="ui required field">
-          <label for="channel-username">
-            {{ t('components.audio.ChannelForm.label.username') }}
-          </label>
-          <div class="ui left labeled input">
-            <div class="ui basic label">
-              <span class="at symbol" />
-            </div>
-            <input
-              v-model="newValues.username"
-              type="text"
-              :required="creating"
-              :disabled="!creating"
-              :placeholder="labels.usernamePlaceholder"
-            >
-          </div>
+          <Input
+            v-model="newValues.username"
+            type="text"
+            :required="creating"
+            :disabled="!creating"
+            :placeholder="labels.usernamePlaceholder"
+            :label="t('components.audio.ChannelForm.label.username')"
+          />
           <template v-if="creating">
             <div class="ui small hidden divider" />
             <p>
@@ -255,13 +254,9 @@ defineExpose({
         <div class="ui stackable grid row">
           <div class="ten wide column">
             <div class="ui field">
-              <label for="channel-tags">
-                {{ t('components.audio.ChannelForm.label.tags') }}
-              </label>
-              <tags-selector
-                id="channel-tags"
-                v-model="newValues.tags"
-                :required="false"
+              <Pills
+                v-model="tagList"
+                :label="t('components.audio.ChannelForm.label.tags')"
               />
             </div>
           </div>
@@ -369,10 +364,10 @@ defineExpose({
               maxlength="255"
             >
           </div>
+          <p>
+            {{ t('components.audio.ChannelForm.help.podcastFields') }}
+          </p>
         </div>
-        <p>
-          {{ t('components.audio.ChannelForm.help.podcastFields') }}
-        </p>
       </template>
     </template>
     <div
@@ -383,5 +378,5 @@ defineExpose({
         {{ t('components.audio.ChannelForm.loader.loading') }}
       </div>
     </div>
-  </form>
+  </Layout>
 </template>

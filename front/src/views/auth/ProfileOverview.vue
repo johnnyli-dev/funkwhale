@@ -39,16 +39,6 @@ const createForm = ref()
 
 <template>
   <section>
-    <div v-if="store.getters['ui/layoutVersion'] === 'small'">
-      <rendered-description
-        :content="object?.summary"
-        :field-name="'summary'"
-        :update-url="`users/${store.state.auth.username}/`"
-        :can-update="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
-        @updated="emit('updated', $event)"
-      />
-      <div class="ui hidden divider" />
-    </div>
     <div>
       <h2 class="ui with-actions header">
         {{ t('views.auth.ProfileOverview.header.channels') }}
@@ -95,24 +85,18 @@ const createForm = ref()
           'artist.header'
       }`)"
     >
-      <div
-        ref="modalContent"
-        class="scrolling content"
-      >
-        <channel-form
-          ref="createForm"
-          :object="null"
-          :step="step"
-          @loading="loading = $event"
-          @submittable="submittable = $event"
-          @category="category = $event"
-          @errored="modalContent.scrollTop = 0"
-          @created="router.push({name: 'channels.detail', params: {id: $event.actor.preferred_username}})"
-        />
-        <div class="ui hidden divider" />
-      </div>
+      <channel-form
+        ref="createForm"
+        :object="null"
+        :step="step"
+        @loading="loading = $event"
+        @submittable="submittable = $event"
+        @category="category = $event"
+        @errored="modalContent.scrollTop = 0"
+        @created="router.push({name: 'channels.detail', params: {id: $event.actor.preferred_username}})"
+      />
       <template #actions>
-        <Button destructive
+        <Button secondary
           v-if="step === 1"
           autofocus
         >
