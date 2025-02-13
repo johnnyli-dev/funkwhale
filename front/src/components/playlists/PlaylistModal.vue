@@ -196,7 +196,7 @@ watch(playlists, () => console.log(playlists.value))
               <Button
                 v-if="track"
                 low-height
-                secondary
+                primary
                 :title="labels.addToPlaylist"
                 icon="bi-plus"
                 @click.prevent="addToPlaylist(playlist.id, false)"
