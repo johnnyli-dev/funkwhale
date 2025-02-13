@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BackendError, FileSystem, Library, PrivacyLevel } from '~/types'
-import type { paths } from '~/generated/types'
 import type { VueUploadItem } from 'vue-upload-component'
+import type { paths } from '~/generated/types'
 
 import { computed, ref, reactive, watch, nextTick } from 'vue'
 import { useEventListener, useIntervalFn } from '@vueuse/core'
@@ -9,7 +9,6 @@ import { humanSize, truncate } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { sortBy } from 'lodash-es'
 import { useStore } from '~/store'
-import { useClient } from '~/ui/composables/useClient'
 
 import axios from 'axios'
 
@@ -42,7 +41,6 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { t } = useI18n()
 const store = useStore()
-const { get, post } = useClient('libraries')
 
 const upload = ref()
 const currentTab = ref('uploads')
@@ -86,31 +84,31 @@ const library = ref<Library>()
 
 // New implementation with `useClient`:
 
-watch(privacyLevel, (newValue) =>
-  get({
-      privacy_level: newValue,
-      scope: 'me'
-  })
-  .then((data) =>
-    library.value = data?.results.find(({name}) => name === privacyLevel.value)
-  ),
-  { immediate: true }
-)
+// watch(privacyLevel, (newValue) =>
+//   get({
+//       privacy_level: newValue,
+//       scope: 'me'
+//   })
+//   .then((data) =>
+//     library.value = data?.results.find(({name}) => name === privacyLevel.value)
+//   ),
+//   { immediate: true }
+// )
 
 // Old implementation:
 
-// watch(privacyLevel, async(newValue) => { try {
-//   const response = await axios.get<paths['/api/v2/libraries/']['get']['responses']['200']['content']['application/json']>('libraries/', {
-//     params: {
-//       privacy_level: privacyLevel.value,
-//       scope: 'me'
-//     }
-//   })
+watch(privacyLevel, async(newValue) => { try {
+  const response = await axios.get<paths['/api/v2/libraries/']['get']['responses']['200']['content']['application/json']>('libraries/', {
+    params: {
+      privacy_level: privacyLevel.value,
+      scope: 'me'
+    }
+  })
 
-//   library.value = response.data.results.find(({name})=>name===privacyLevel.value)
-// } catch (error) {
-//   useErrorHandler(error as Error)
-// }}, { immediate: true })
+  library.value = response.data.results.find(({name})=>name===privacyLevel.value)
+} catch (error) {
+  useErrorHandler(error as Error)
+}}, { immediate: true })
 
 
 //
