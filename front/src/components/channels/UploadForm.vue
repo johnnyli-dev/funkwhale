@@ -514,7 +514,7 @@ const createEmptyChannel = async () => {
         {{ t('components.channels.UploadForm.label.channel') }}: {{ selectedChannel?.artist.name }}
       </label>
       <select
-        v-if="availableChannels.count >= 1"
+        v-if="availableChannels.count > 1"
         id="channel-dropdown"
       >
         <option  v-for="channel in availableChannels.channels" :value="channel.uuid">
