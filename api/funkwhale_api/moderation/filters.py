@@ -1,5 +1,8 @@
+from django.core.cache import cache
 from django.db.models import Q
 from django_filters import rest_framework as filters
+
+from funkwhale_api.music.models import Artist
 
 USER_FILTER_CONFIG = {
     "ARTIST": {"target_artist": ["pk"]},
@@ -28,9 +31,18 @@ USER_FILTER_CONFIG = {
 
 def get_filtered_content_query(config, user):
     final_query = None
+    cache_key = "far_right_artists"
+    far_right_artists_ids = cache.get(cache_key)
+    if far_right_artists_ids is None:
+        far_right_artists_ids = list(
+            Artist.objects.filter(far_right_isnull=False).values_list("pk", flat=True)
+        )
+        cache.set(cache_key, far_right_artists_ids, timeout=3600)
+
     for filter_field, model_fields in config.items():
         query = None
         ids = user.content_filters.values_list(filter_field, flat=True)
+        ids.append(far_right_artists_ids)
         for model_field in model_fields:
             q = Q(**{f"{model_field}__in": ids})
             if query:
