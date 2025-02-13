@@ -10,7 +10,6 @@ import { hashCode, intToRGB } from '~/utils/color'
 import UserFollowButton from '~/components/federation/UserFollowButton.vue'
 import axios from 'axios'
 
-import { useModal } from '~/ui/composables/useModal.ts'
 import useErrorHandler from '~/composables/useErrorHandler'
 import useReport from '~/composables/moderation/useReport'
 import RenderedDescription from '~/components/common/RenderedDescription.vue'
@@ -19,9 +18,6 @@ import Layout from '~/components/ui/Layout.vue'
 import Section from '~/components/ui/Section.vue'
 import Tabs from '~/components/ui/Tabs.vue'
 import Tab from '~/components/ui/Tab.vue'
-import Link from '~/components/ui/Link.vue'
-import LibraryWidget from '~/components/federation/LibraryWidget.vue'
-import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 
 interface Events {
   (e: 'updated', value: Actor): void
