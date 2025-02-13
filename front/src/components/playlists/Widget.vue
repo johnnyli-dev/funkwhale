@@ -80,16 +80,18 @@ watch(
     <Alert
       v-else
       blue
+      align-items="center"
     >
-      <div>
-        <i class="bi bi-list" />
+      <h4>
+        <i class="bi bi-search" />
         {{ t('components.playlists.Widget.placeholder.noPlaylists') }}
-      </div>
+      </h4>
       <Spacer />
       <Button
         v-if="store.state.auth.authenticated"
-        icon="bi-card-list"
+        icon="bi-music-note-list"
         primary
+        align-self="center"
         @click="store.commit('playlists/chooseTrack', null)"
       >
         {{ t('components.playlists.Widget.button.create') }}
