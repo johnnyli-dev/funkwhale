@@ -300,7 +300,9 @@ const resetField = (fieldId: string) => {
             </Button>
           </Pills>
         </template>
-        <Button low-height
+        <Button
+          low-height
+          secondary
           alignSelf="end"
           icon="bi-arrow-counterclockwise"
           form="noop"
