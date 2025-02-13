@@ -114,6 +114,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 <template>
   <Layout stack main>
     <Header
+      v-if="store.state.auth.authenticated"
       :h1="t('views.playlists.List.header.browse')"
       :action="{
         onClick: () => { store.commit('playlists/showModal', true) },
@@ -122,6 +123,10 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       icon="bi-music-note-list"
       primary
       :aria-pressed="store.state.playlists.showModal"
+    />
+    <Header
+      v-else
+      :h1="t('views.playlists.List.header.browse')"
     />
     <Layout form flex
       :class="['ui', {'loading': isLoading}, 'form']"

@@ -21,6 +21,7 @@ import RadioCard from '~/components/radios/Card.vue'
 import Button from '~/components/ui/Button.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Input from '~/components/ui/Input.vue'
+import Link from '~/components/ui/Link.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
@@ -143,15 +144,19 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           :type="'less-listened_library'"
         />
     </Section>
-    <Section
-      alignLeft
-      no-items
-      solid
-      primary
-      icon="bi-plus"
-      :h2="t('components.library.Radios.header.user')"
-      :action="{ text:t('components.library.Radios.button.create'), to:'/library/radios/build' }"
-    />
+    <h2>
+      {{ t('components.library.Radios.header.user') }}
+      <Link
+        v-if="store.state.auth.authenticated"
+        class="floated right"
+        solid
+        primary
+        icon="bi-plus"
+        :to="{name: 'library.radios.build'}"
+      >
+        {{ t('components.library.Radios.button.create') }}
+      </Link>
+    </h2>
     <Layout flex form
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
