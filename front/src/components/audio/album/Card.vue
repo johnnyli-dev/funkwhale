@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Album } from '~/types'
 
+import AlbumCard from '~/components/album/Card.vue'
+
 interface Props {
   album: Album
 }
@@ -10,6 +12,5 @@ defineProps<Props>()
 </script>
 
 <template>
-  front/src/components/audio/album/Card.vue
-  <fw-album-card :album="album" />
+  <AlbumCard :album="album" />
 </template>

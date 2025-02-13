@@ -192,7 +192,7 @@ const albumModal = ref()
           class="actions"
         >
           <a @click.stop.prevent="albumModal.show = true">
-            <i class="plus icon" />
+            <i class="bi bi-plus" />
             {{ t('views.channels.DetailOverview.link.addAlbum') }}
           </a>
         </div>

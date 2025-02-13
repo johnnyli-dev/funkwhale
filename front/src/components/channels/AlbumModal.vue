@@ -53,10 +53,10 @@ defineExpose({
       />
     </div>
     <template #actions>
-      <Spacer h grow />
       <Button
         :is-loading="isLoading"
         :disabled="!submittable"
+        primary
         @click.stop.prevent="albumForm.submit()"
       >
         {{ t('components.channels.AlbumModal.button.create') }}

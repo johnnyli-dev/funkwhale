@@ -1,4 +1,4 @@
-import type { Album, Content, Track, Actor } from '~/types'
+import type { Album, Track, Actor } from '~/types'
 
 import { i18n } from '~/init/locale'
 
@@ -20,20 +20,9 @@ export type EditObject = (Partial<Album> | Partial<Track>) & { attributed_to: Ac
 export type EditObjectType = 'album' | 'track'
 type Configs = Record<EditObjectType, { fields: (EditableConfigField|ConfigField)[] }>
 
-const getContentValueRepr = (val: Content) => val.text
-
 // TODO: Get params from typescript type somehow?
 export default (): Configs => {
   const { t } = i18n.global
-
-  const description: ConfigField = {
-    id: 'description',
-    type: 'content',
-    required: true,
-    label: t('composables.moderation.useEditConfigs.description.label'),
-    getValue: (obj) => obj.description ?? { text: '', content_type: 'text/markdown' },
-    getValueRepr: getContentValueRepr
-  }
 
   const cover: ConfigField = {
     id: 'cover',
@@ -66,9 +55,9 @@ export default (): Configs => {
           label: t('composables.moderation.useEditConfigs.album.title'),
           getValue: (album) => (album as Album).title
         },
-        description,
         {
           id: 'release_date',
+          // TODO: Change type to date and offer date select input in form
           type: 'text',
           required: false,
           label: t('composables.moderation.useEditConfigs.album.releaseDate'),
@@ -87,7 +76,6 @@ export default (): Configs => {
           label: t('composables.moderation.useEditConfigs.track.title'),
           getValue: (track) => (track as Track).title
         },
-        description,
         cover,
         {
           id: 'position',

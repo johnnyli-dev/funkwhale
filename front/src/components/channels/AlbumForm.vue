@@ -5,6 +5,10 @@ import { computed, watch, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
+import Layout from '~/components/ui/Layout.vue'
+import Alert from '~/components/ui/Alert.vue'
+import Input from '~/components/ui/Input.vue'
+
 interface Events {
   (e: 'submittable', value: boolean): void
   (e: 'loading', value: boolean): void
@@ -52,14 +56,13 @@ defineExpose({
 </script>
 
 <template>
-  <form
+  <Layout form
     :class="['ui', {loading: isLoading}, 'form']"
     @submit.stop.prevent
   >
-    <div
+    <Alert
       v-if="errors.length > 0"
-      role="alert"
-      class="ui negative message"
+      red
     >
       <h4 class="header">
         {{ t('components.channels.AlbumForm.header.error') }}
@@ -72,15 +75,15 @@ defineExpose({
           {{ error }}
         </li>
       </ul>
-    </div>
+    </Alert>
     <div class="ui required field">
       <label for="album-title">
         {{ t('components.channels.AlbumForm.label.albumTitle') }}
       </label>
-      <input
+      <Input
         v-model="title"
         type="text"
-      >
+      />
     </div>
-  </form>
+  </Layout>
 </template>
