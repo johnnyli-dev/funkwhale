@@ -4,8 +4,9 @@ import { useStore } from '~/store'
 import { get } from 'lodash-es'
 import { computed } from 'vue'
 
+import type { components } from '~/generated/types.ts'
+
 import useMarkdown from '~/composables/useMarkdown'
-import type { NodeInfo } from '~/store/instance'
 import { useI18n } from 'vue-i18n'
 
 const store = useStore()
@@ -40,7 +41,7 @@ const federationEnabled = computed(() => {
 const onDesktop = computed(() => window.innerWidth > 800)
 
 const stats = computed(() => {
-  const info = nodeinfo.value ?? {} as NodeInfo
+  const info = nodeinfo.value ?? {} as components['schemas']['NodeInfo20']
 
   const data = {
     users: get(info, 'usage.users.activeMonth', null),

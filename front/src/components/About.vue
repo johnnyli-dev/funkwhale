@@ -5,9 +5,10 @@ import { get } from 'lodash-es'
 import { humanSize } from '~/utils/filters'
 import { computed } from 'vue'
 
+import type { components } from '~/generated/types.ts'
+
 import SignupForm from '~/components/auth/SignupForm.vue'
 import LogoText from '~/components/LogoText.vue'
-import type { NodeInfo } from '~/store/instance'
 import useMarkdown from '~/composables/useMarkdown'
 
 import Link from '~/components/ui/Link.vue'
@@ -36,15 +37,15 @@ const stats = computed(() => {
     return null
   }
 
-  const info = nodeinfo.value ?? {} as NodeInfo
+  const info = nodeinfo.value ?? {} as components['schemas']['NodeInfo20']
 
   const data = {
-    users: get(info, 'usage.users.activeMonth', null),
-    hours: get(info, 'metadata.content.local.hoursOfContent', null),
-    artists: get(info, 'metadata.content.local.artists.total', null),
-    albums: get(info, 'metadata.content.local.albums.total', null),
-    tracks: get(info, 'metadata.content.local.tracks.total', null),
-    listenings: get(info, 'metadata.usage.listenings.total', null)
+    users: info.usage.users.activeMonth || null,
+    hours: info.metadata.library.music.hours || null,
+    artists: info.metadata.library.artists.total || null,
+    albums: info.metadata.library.albums.total || null,
+    tracks: info.metadata.library.tracks.total || null,
+    listenings: info.metadata.usage?.listenings.total || null
   }
 
   return { users, hours, data }
