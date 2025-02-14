@@ -84,9 +84,6 @@ const addToPlaylist = async (playlistId: number, allowDuplicates: boolean) => {
 }
 
 store.dispatch('playlists/fetchOwn')
-watch(playlistNameFilter, () => console.log(playlistNameFilter.value))
-watch(sortedPlaylists, () => console.log(sortedPlaylists.value))
-watch(playlists, () => console.log(playlists.value))
 </script>
 
 <template>
