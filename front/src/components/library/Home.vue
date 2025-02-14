@@ -79,8 +79,8 @@ fetchData()
   <channels-widget
     v-if="scope === 'all'"
     :show-modification-date="true"
+    :filters="{ordering: '-creation_date'}"
     :limit="12"
-    :filters="{ordering: '-creation_date', external: 'true'}"
   >
     <template #title>
       {{ t('components.library.Home.header.newChannels') }}
@@ -89,7 +89,7 @@ fetchData()
 
   <track-widget
     :url="'history/listenings/'"
-    :filters="{ scope, ordering: '-creation_date', ...qualityFilters}"
+    :filters="{ scope, ordering: '-creation_date', ...qualityFilters }"
     :websocket-handlers="['Listen']"
   >
     <template #title>
