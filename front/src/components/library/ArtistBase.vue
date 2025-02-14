@@ -59,16 +59,14 @@ const publicLibraries = computed(() => libraries.value?.filter(library => librar
 
 
 const cover =  computed(() => {
-  const artistCover: Cover | undefined = object.value?.cover
+  const artistCover: Cover | undefined = object.value?.attachment_cover
 
   const albumCover: Cover | undefined = object.value?.albums
     .find(album => album.cover?.urls.large_square_crop)?.cover
 
-  const trackCover: Cover | undefined =
-    tracks.value?.find(
-      track => track.cover
-    )
-    ?.cover
+  const trackCover = tracks.value?.find(
+    (track: Track) => track.cover
+  )?.cover
 
   const fallback : Cover = {
       uuid: '',

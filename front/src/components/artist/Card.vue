@@ -1,16 +1,12 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
 import { computed, ref } from 'vue'
-import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Card from '~/components/ui/Card.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
-import type { Artist, Cover, Track } from '~/types'
-
-const play = defineEmit<[artist: Artist]>()
+import type { Artist, Cover, Track, Album } from '~/types'
 
 const albums = ref([] as Album[])
 const tracks = ref([] as Track[])
@@ -25,42 +21,27 @@ const props = defineProps<Props>()
 
 const { artist } = props
 
-let navigate = () => {}
+const cover = computed(() => {
+  const artistCover = artist.attachment_cover ?? undefined
 
-if (import.meta.env.PROD) {
-  const router = useRouter()
-  navigate = () =>
-    router.push({ name: 'library.artists.detail', params: { id: artist.id } })
-}
+  const albumCover = albums.value?.find(
+    (album: Album) => album.cover?.urls.medium_square_crop
+  )?.cover
 
-const store = useStore()
+  const trackCover = tracks.value?.find(
+    (track: Track) => track.cover
+  )?.cover
 
-
-const cover =  computed(() => {
-  const artistCover: Cover | undefined = artist.cover
-
-  const albumCover: Cover | undefined = artist.albums
-    .find(album => album.cover?.urls.medium_square_crop)?.cover
-
-  const trackCover: Cover | undefined =
-    tracks.value?.find(
-      track => track.cover
-    )
-    ?.cover
-
-  const fallback : Cover = {
-      uuid: '',
-      urls: {
-          original: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
-          medium_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
-          large_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
-      }
+  const fallback: Cover = {
+    uuid: '',
+    urls: {
+      original: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
+      medium_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
+      large_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
+    }
   }
 
-  return artistCover
-  || albumCover
-  || trackCover
-  || fallback
+  return artistCover || albumCover || trackCover || fallback
 })
 
 </script>
@@ -76,7 +57,7 @@ const cover =  computed(() => {
     <template #topright>
       <PlayButton
         icon-only
-        :is-playable="artist.is_playable"
+        :is-playable="Boolean(albums.find(album => album.is_playable))"
         :artist="artist"
       />
     </template>
@@ -99,7 +80,7 @@ const cover =  computed(() => {
       <Spacer style="flex-grow: 1" />
       <PlayButton
         :dropdown-only="true"
-        :is-playable="artist.is_playable"
+        :is-playable="Boolean(albums.find(album => album.is_playable))"
         :artist="artist"
         discrete
       />

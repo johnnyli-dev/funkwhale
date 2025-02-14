@@ -17,9 +17,9 @@ const { t } = useI18n()
 
 const props = defineProps<Props>()
 
-const cover = computed(() => !props.artist.cover?.urls.original
+const cover = computed(() => !props.artist.attachment_cover?.urls.original
   ? props.artist.albums.find(album => !!album.cover?.urls.original)?.cover
-  : props.artist.cover
+  : props.artist.attachment_cover
 )
 
 const store = useStore()

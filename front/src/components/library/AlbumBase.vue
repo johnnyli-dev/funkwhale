@@ -165,10 +165,10 @@ const remove = async () => {
           class="channel-image"
         >
         <img
-          v-else-if="object.artist_credit && object.artist_credit[0] && object.artist_credit[0].artist.cover"
+          v-else-if="object.artist_credit && object.artist_credit[0] && object.artist_credit[0].artist.attachment_cover"
           alt=""
           class="channel-image"
-          :src="object.artist_credit[0].artist.cover.urls.large_square_crop"
+          v-lazy="object.artist_credit[0].artist.attachment_cover.urls.large_square_crop"
           />
         <img
           v-else
@@ -177,9 +177,10 @@ const remove = async () => {
           src="../../assets/audio/default-cover.png"
         >
         <!-- ({target}) => target -->
-        <!-- Header (TODO: Put into Header component) -->
+        <!-- Header (TODO: Put into Header component) Hint: Header is heavier fontweight than h1! -->
           <Layout stack style="flex: 1; gap: 8px;">
             <h1>{{ object.title }}</h1>
+            <Header :h1="object.title" />
             <artist-credit-label
               v-if="artistCredit"
               :artist-credit="artistCredit"
@@ -232,6 +233,17 @@ const remove = async () => {
               >
                 {{ labels.shuffle }}
               </Button>
+              <DangerousButton
+              v-if="artistCredit[0] &&
+                     store.state.auth.authenticated &&
+                     artistCredit[0].artist.channel &&
+                     artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername"
+                :is-loading="isLoading"
+                @confirm="remove()"
+                icon="bi-trash"
+              >
+                {{ t('components.library.AlbumDropdown.button.delete') }}
+              </DangerousButton>
               <Spacer h grow />
               <TrackFavoriteIcon v-if="store.state.auth.authenticated" :album="object" />
               <TrackPlaylistIcon v-if="store.state.auth.authenticated" :album="object" />
