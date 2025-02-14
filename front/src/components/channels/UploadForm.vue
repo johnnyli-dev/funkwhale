@@ -1,26 +1,31 @@
 <script setup lang="ts">
-import type { BackendError, Channel, Upload, Track } from '~/types'
+import type { BackendError, Channel, Upload, Track, Album } from '~/types'
 import type { VueUploadItem } from 'vue-upload-component'
 
-import { computed, ref, reactive, watchEffect, watch } from 'vue'
+import { computed, ref, reactive, watchEffect, watch, onMounted } from 'vue'
 import { whenever } from '@vueuse/core'
 import { humanSize } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
+import { useModal } from '~/ui/composables/useModal.ts'
 
 import axios from 'axios'
-import { type paths, type schemas, type operations, type components } from '~/generated/types.ts'
+import { type paths, type operations, type components } from '~/generated/types.ts'
 
 import UploadMetadataForm from '~/components/channels/UploadMetadataForm.vue'
 import FileUploadWidget from '~/components/library/FileUploadWidget.vue'
 import LicenseSelect from '~/components/channels/LicenseSelect.vue'
 import AlbumSelect from '~/components/channels/AlbumSelect.vue'
+import AlbumModal from '~/components/channels/AlbumModal.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
+import Layout from '~/components/ui/Layout.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
 import Loader from '~/components/ui/Loader.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 
 interface Events {
@@ -28,7 +33,7 @@ interface Events {
 }
 
 interface Props {
-  channel?: Channel | null
+  channel: Channel | null
 }
 
 interface QuotaStatus {
@@ -72,29 +77,90 @@ const files = ref([] as VueUploadItem[])
 //
 // Channels
 //
-const availableChannels = reactive({
-  channels: [] as Channel[],
-  count: 0,
-  loading: false
-})
+const availableChannels = ref<Channel[]>([])
+
+/*
+          availableChannels>1?  :=1     :=0
+          |                               |       |
+          v                               v       v
+props   select a channel           |       create empty channel
+|         |                                     null
+v         v                                       |
+          channelDropdownId                 v
+          |
+          v
+selectedChannel
+|
+v
+as a model to Album
+|
+v
+albums
+
+*/
+
+// In the channel dropdown, we can select a value
+//
+
+const channelDropdownId = ref<Channel['artist']['id'] | null>(null)
+const isLoading = ref(false)
+
+const selectedChannel = computed(()=>
+  props.channel ? props.channel
+  : availableChannels.value.length===0 ? (createEmptyChannel(), null)
+  : availableChannels.value.length===1 ? availableChannels.value[0]
+  : availableChannels.value.find(({artist}) => artist.id === channelDropdownId.value)
+)
+
+const emptyChannelCreateRequest:components['schemas']['ChannelCreateRequest'] = {
+  name: store.state.auth.fullUsername,
+  username: store.state.auth.username,
+  description: null,
+  tags: [],
+  content_category: 'music',
+}
+
+const createEmptyChannel = async () => {
+  try {
+    const response = await axios.post(
+      'channels/',
+      (emptyChannelCreateRequest satisfies operations['create_channel_2']['requestBody']['content']['application/json'])
+    )
+    console.log("Created Channel: ", response.data)
+  } catch (error) {
+    errors.value = (error as BackendError).backendErrors
+    console.log("Error:", error)
+  }
+}
 
 const fetchChannels = async () => {
-  availableChannels.loading = true
-
+  isLoading.value = true
   try {
     const response = await axios.get('channels/', { params: { scope: 'me' } })
-    availableChannels.channels = response.data.results
-    availableChannels.count = response.data.count
+    availableChannels.value = response.data.results
   } catch (error) {
     errors.value = (error as BackendError).backendErrors
   }
 
-  availableChannels.loading = false
+  isLoading.value = false
 }
 
-const selectedChannel = computed(() => availableChannels.channels[0])
+// Albums
+const albumSelection = ref<{channel: Channel, albumId: Album['id'] | '', albums: Album[]}>
 
-//
+watch(selectedChannel, (channel) =>
+    albumSelection.value =
+      { channel: channel,
+        albumId: '',
+        albums: []
+      }
+  )
+
+const channelChange = async (channelId) => {
+  selectedChannel.value = channelId
+  await fetchAlbums(channelId)
+}
+
 // Quota and space
 //
 const quotaStatus = ref()
@@ -341,16 +407,11 @@ const labels = computed(() => ({
   editTitle: t('components.channels.UploadForm.button.edit')
 }))
 
-const isLoading = ref(false)
 const publish = async () => {
   console.log("starting publish...")
   isLoading.value = true
 
   errors.value = []
-
-
-  console.log("first, let's try to create an empty channel...")
-  createEmptyChannel();
 
   try {
     // Post list of uuids of uploadedFiles to axios action:publish
@@ -358,17 +419,17 @@ const publish = async () => {
     /* { import_status: components["schemas"]["ImportStatusEnum"];
     audio_file: string;} */
 
-    const theUpdate : components['schemas']['PatchedUploadForOwnerRequest'] = {
-      import_status: 'pending',
-    }
+    // const theUpdate : components['schemas']['PatchedUploadForOwnerRequest'] = {
+    //   import_status: 'pending',
+    // }
 
-    await axios.post('uploads/action/', {
-      action: 'publish',
-      objects: uploadedFiles.value.map((file) => file.response?.uuid)
-    } satisfies paths['/api/v2/uploads/action/']['post']['requestBody']['content']['application/json'],
-    {
-      headers: { 'Authorization': `Bearer ${store.state.auth.oauth}` }
-    })
+    // await axios.post('uploads/action/', {
+    //   action: 'publish',
+    //   objects: uploadedFiles.value.map((file) => file.response?.uuid)
+    // } satisfies paths['/api/v2/uploads/action/']['post']['requestBody']['content']['application/json'],
+    // {
+    //   headers: { 'Authorization': `Bearer ${store.state.auth.oauth}` }
+    // })
 
 
     console.log("Channels Store Before: ", store.state.channels)
@@ -395,10 +456,6 @@ const publish = async () => {
 defineExpose({
   publish
 })
-
-
-
-
 
 // Api Calls
 
@@ -460,35 +517,12 @@ ChannelCreateRequest: {
             };
         };
 */
-
-const emptyChannelCreateRequest:schemas['ChannelCreateRequest'] = {
-  name: 'empty channel',
-  username: store.state.auth.username,
-  description: null,
-  tags: [],
-  content_category: 'music',
-}
-
-//json
-const emptyCreate_channel_2RequestBodyContentJson:operations['create_channel_2']['requestBody']['content']['application/json'] =
-  emptyChannelCreateRequest
-
-//post
-const createEmptyChannel = async () => {
-  try {
-    const response = await axios.post('channels/', emptyCreate_channel_2RequestBodyContentJson)
-    console.log("Created Channel: ", response.data)
-  } catch (error) {
-    errors.value = (error as BackendError).backendErrors
-    console.log("Error:", error)
-  }
-}
 </script>
 
 
 <template>
   <form
-    :class="['ui', { loading: availableChannels.loading }, 'form component-file-upload']"
+    :class="['ui', { loading: isLoading }, 'form component-file-upload']"
     @submit.stop.prevent
   >
     <!-- Error message -->
@@ -510,23 +544,30 @@ const createEmptyChannel = async () => {
     <!-- Select Album and License -->
 
     <div :class="['ui', 'required', 'field']">
-      <label for="channel-dropdown">
+      <label v-if="availableChannels.length === 1" for="channel-dropdown">
         {{ t('components.channels.UploadForm.label.channel') }}: {{ selectedChannel?.artist.name }}
       </label>
+      <label v-else for="channel-dropdown">
+        {{ t('components.channels.UploadForm.label.channel') }}
+      </label>
       <select
-        v-if="availableChannels.count > 1"
+        v-if="availableChannels.length > 1"
+        v-model="channelDropdownId"
         id="channel-dropdown"
+        class="dropdown"
       >
-        <option  v-for="channel in availableChannels.channels" :value="channel.uuid">
+        <option  v-for="channel in availableChannels" :value="channel.artist.id">
           {{ channel.artist.name }}
         </option>
       </select>
     </div>
-    <album-select
-      v-model.number="values.album"
-      :channel="selectedChannel"
-      :class="['ui', 'field']"
-    />
+    <Layout flex>
+      <album-select
+        v-if="selectedChannel"
+        v-model="albumSelection"
+        :class="['ui', 'field']"
+      />
+    </Layout>
     <license-select
       v-model="values.license"
       :class="['ui', 'field']"

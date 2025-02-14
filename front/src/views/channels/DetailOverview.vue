@@ -5,6 +5,7 @@ import { computed, ref, reactive, watch } from 'vue'
 import { whenever } from '@vueuse/core'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
+import { useModal } from '~/ui/composables/useModal.ts'
 
 import axios from 'axios'
 
@@ -17,6 +18,7 @@ import Loader from '~/components/ui/Loader.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
 
 import useWebSocketHandler from '~/composables/useWebSocketHandler'
 
@@ -153,7 +155,7 @@ const albumModal = ref()
     <channel-entries
       :key="String(episodesKey) + 'entries'"
       :is-podcast="isPodcast"
-      :default-cover="object.artist?.cover"
+      :default-cover="object.artist?.cover || null"
       :limit="25"
       :filters="{channel: object.uuid, ordering: '-creation_date', page_size: '25'}"
     >
@@ -191,17 +193,18 @@ const albumModal = ref()
           v-if="isOwner"
           class="actions"
         >
-          <a @click.stop.prevent="albumModal.show = true">
+          <Link
+            :to="useModal('album').to"
+          >
             <i class="bi bi-plus" />
             {{ t('views.channels.DetailOverview.link.addAlbum') }}
-          </a>
+          </Link>
         </div>
       </h2>
     </channel-series>
     <album-modal
       v-if="isOwner"
-      ref="albumModal"
-      :channel="object"
+      :model-value="object"
       @created="albumModal.show = false; seriesKey = new Date()"
     />
   </section>

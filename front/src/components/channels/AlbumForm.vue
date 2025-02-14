@@ -15,14 +15,11 @@ interface Events {
   (e: 'created'): void
 }
 
-interface Props {
-  channel: Channel
-}
+const channel = defineModel<Channel>({required: true})
 
 const { t } = useI18n()
 
 const emit = defineEmits<Events>()
-const props = defineProps<Props>()
 
 const title = ref('')
 
@@ -35,7 +32,7 @@ const submit = async () => {
   try {
     await axios.post('albums/', {
       title: title.value,
-      artist: props.channel.artist?.id
+      artist: channel.value.artist?.id
     })
 
     emit('created')
@@ -77,12 +74,10 @@ defineExpose({
       </ul>
     </Alert>
     <div class="ui required field">
-      <label for="album-title">
-        {{ t('components.channels.AlbumForm.label.albumTitle') }}
-      </label>
       <Input
         v-model="title"
         type="text"
+        :label="t('components.channels.AlbumForm.label.albumTitle')"
       />
     </div>
   </Layout>

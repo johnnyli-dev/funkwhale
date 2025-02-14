@@ -64,7 +64,7 @@ const channelUpload = ref();
 </script>
 
 <template>
-  <Modal overPopover
+  <Modal
     :title="modalTitle"
     v-model="isOpen"
   >

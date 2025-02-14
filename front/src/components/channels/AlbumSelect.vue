@@ -2,78 +2,82 @@
 import type { Album, Channel } from '~/types'
 
 import axios from 'axios'
-import { useVModel } from '@vueuse/core'
-import { reactive, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useModal } from '~/ui/composables/useModal.ts'
 
-interface Events {
-  (e: 'update:modelValue', value: string): void
-}
-
-interface Props {
-  modelValue: string | null
-  channel: Channel | null
-}
+import Layout from '~/components/ui/Layout.vue'
+import Link from '~/components/ui/Link.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 const { t } = useI18n()
 
-const emit = defineEmits<Events>()
-const props = withDefaults(defineProps<Props>(), {
-  modelValue: null,
-  channel: null
-})
+const model = defineModel<{channel: Channel, albumId: Album['id'] | '', albums: Album[]}>({ required: true })
 
-const value = useVModel(props, 'modelValue', emit)
-
-const albums = reactive<Album[]>([])
+const albums = ref<Album[]>([])
 
 const isLoading = ref(false)
-const fetchData = async () => {
-  albums.length = 0
-  if (!props.channel?.artist) return
 
+const fetchAlbums = async () => {
   isLoading.value = true
   const response = await axios.get('albums/', {
     params: {
-      artist: props.channel?.artist.id,
+      artist: model.value.channel.artist.id,
       include_channels: 'true'
     }
   })
 
-  console.log("I found another album with artist", props.channel?.artist.name, ":", response.data.results)
-  albums.push(...response.data.results)
+  console.log("I found another album with artist", model.value.channel.artist.name, ":", response.data.results)
+  albums.value = response.data.results
   isLoading.value = false
 }
 
-watch(() => props.channel, fetchData, { immediate: true })
+watch(() => model.value.channel, fetchAlbums, { immediate: true })
+watch(albums, (value) => {
+  if (value.length === 1)
+      selectedAlbumId.value = albums.value[0].id
+})
 </script>
 
 <template>
-  <div>
-    <label for="album-dropdown">
-      <span v-if="channel && channel.artist && channel.artist.content_category === 'podcast'">
-        {{ t('components.channels.AlbumSelect.label.series') }}
-      </span>
-      <span v-else>
-        {{ t('components.channels.AlbumSelect.label.album') }}
-      </span>
-    </label>
-    <select
-      id="album-dropdown"
-      v-model="value"
-      class="ui search normal dropdown"
+  <label for="album-dropdown">
+    <span v-if="model.channel.artist.content_category === 'podcast'">
+      {{ t('components.channels.AlbumSelect.label.series') }}
+    </span>
+    <span v-else>
+      {{ t('components.channels.AlbumSelect.label.album') }}
+    </span>
+  </label>
+  <select
+    id="album-dropdown"
+    v-model="model.albumId"
+    class="ui search normal dropdown"
+  >
+    <option value="">
+      {{ t('components.channels.AlbumSelect.option.none') }}
+    </option>
+    <option
+      v-for="album in albums"
+      :key="album.id"
+      :value="album.id"
     >
-      <option value="">
-        {{ t('components.channels.AlbumSelect.option.none') }}
-      </option>
-      <option
-        v-for="album in albums"
-        :key="album.id"
-        :value="album.id"
-      >
-        {{ album.title }}
-          {{ t('components.channels.AlbumSelect.meta.tracks', album.tracks_count) }}
-      </option>
-    </select>
-  </div>
+      {{ album.title }}
+        {{ t('components.channels.AlbumSelect.meta.tracks', album.tracks_count) }}
+    </option>
+  </select>
+  <Layout stack>
+    <Spacer :size="4" />
+    <Link
+      solid
+      primary
+      icon="bi-plus"
+      :to="useModal('album').to"
+    >
+    Add Album
+    <AlbumModal
+      v-model="model.channel"
+      @created="fetchAlbums"
+    />
+    </Link>
+  </Layout>
 </template>
