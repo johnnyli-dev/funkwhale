@@ -194,6 +194,8 @@ const albumModal = ref()
           class="actions"
         >
           <Link
+            thin
+            forceUnderline
             :to="useModal('album').to"
           >
             <i class="bi bi-plus" />
