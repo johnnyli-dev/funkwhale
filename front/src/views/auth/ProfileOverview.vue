@@ -58,15 +58,6 @@ const createForm = ref()
       <channels-widget :filters="{scope: `actor:${object?.full_username}`}" />
       <h2 class="ui with-actions header">
         {{ t('views.auth.ProfileOverview.header.libraries') }}
-        <div
-          v-if="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
-          class="actions"
-        >
-          <router-link :to="{name: 'content.libraries.index'}">
-            <i class="bi bi-plus" />
-            {{ t('views.auth.ProfileOverview.link.addNew') }}
-          </router-link>
-        </div>
       </h2>
       <library-widget :url="`federation/actors/${object?.full_username}/libraries/`">
         <template #title>
