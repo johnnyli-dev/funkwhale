@@ -22,7 +22,7 @@ const fetchAlbums = async () => {
   isLoading.value = true
   const response = await axios.get('albums/', {
     params: {
-      artist: model.value.channel.artist.id,
+      artist: model.value.channel.artist?.id,
       include_channels: 'true'
     }
   })
@@ -41,7 +41,7 @@ watch(albums, (value) => {
 
 <template>
   <label for="album-dropdown">
-    <span v-if="model.channel.artist.content_category === 'podcast'">
+    <span v-if="model.channel.artist?.content_category === 'podcast'">
       {{ t('components.channels.AlbumSelect.label.series') }}
     </span>
     <span v-else>

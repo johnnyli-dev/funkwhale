@@ -3,7 +3,7 @@ import type { Channel, BackendError } from '~/types'
 
 import axios from 'axios'
 
-import { watch, ref, emit } from 'vue'
+import { watch, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useModal } from '~/ui/composables/useModal.ts'
 
@@ -23,8 +23,6 @@ const submittable = ref(false)
 const errors = ref<string[]>([])
 
 const {isOpen:show} = useModal('album')
-
-defineEmits(['created'])
 
 watch(show, () => {
   isLoading.value = false

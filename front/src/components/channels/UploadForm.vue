@@ -521,13 +521,16 @@ ChannelCreateRequest: {
 
 
 <template>
-  <form
+  <Layout
+    form
+    gap-8
     :class="['ui', { loading: isLoading }, 'form component-file-upload']"
     @submit.stop.prevent
   >
     <!-- Error message -->
     <Alert
       v-if="errors.length > 0"
+      red
     >
       <h4 class="header">
         {{ t('components.channels.UploadForm.header.error') }}
@@ -561,25 +564,23 @@ ChannelCreateRequest: {
         </option>
       </select>
     </div>
-    <Layout flex>
-      <album-select
-        v-if="selectedChannel"
-        v-model="albumSelection"
-        :class="['ui', 'field']"
-      />
-    </Layout>
-    <license-select
-      v-model="values.license"
+    <album-select
+      v-if="selectedChannel"
+      v-model="albumSelection"
       :class="['ui', 'field']"
     />
-    <div :class="['ui', 'message']">
-      <div class="content">
-        <p>
-          <i class="copyright icon" />
-          {{ t('components.channels.UploadForm.help.license') }}
-        </p>
+    <div>
+      <license-select
+        v-model="values.license"
+        :class="['ui', 'field']"
+      />
+        <div class="content">
+          <p>
+            <i class="copyright icon" />
+            {{ t('components.channels.UploadForm.help.license') }}
+          </p>
+        </div>
       </div>
-    </div>
 
     <!-- Files to upload -->
     <template v-if="remainingSpace === 0">
@@ -688,19 +689,18 @@ ChannelCreateRequest: {
       v-model:values="uploadImportData[selectedUploadId]"
       :upload="selectedUpload"
     />
-    <div
+    <Alert blue
       class="ui message"
     >
-      <div class="content">
-        <p>
-          <i class="info icon" />
-          {{ t('components.channels.UploadForm.description.extensions', {extensions: store.state.ui.supportedExtensions.join(', ')}) }}
-        </p>
-      </div>
-    </div>
+      <Layout flex gap-8>
+        <i class="bi bi-info-circle-fill" />
+        {{ t('components.channels.UploadForm.description.extensions', {extensions: store.state.ui.supportedExtensions.join(', ')}) }}
+      </Layout>
+    </Alert>
     <file-upload-widget
       ref="upload"
       v-model="files"
+      :class="['ui', 'button', 'channels']"
       :data="baseImportMetadata"
       @input-file="beforeFileUpload"
     >
@@ -709,9 +709,10 @@ ChannelCreateRequest: {
         {{ t('components.channels.UploadForm.message.dragAndDrop') }}
       </div>
       <div class="ui very small divider" />
-      <div>
+      <Button primary icon="bi-folder2-open">
         {{ t('components.channels.UploadForm.label.openBrowser') }}
-      </div>
+      </Button>
+      <Spacer class="divider" :size="32" />
     </file-upload-widget>
-  </form>
+  </Layout>
 </template>
