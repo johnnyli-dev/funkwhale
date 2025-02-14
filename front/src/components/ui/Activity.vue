@@ -22,17 +22,6 @@ const profileParams = computed(() => {
   const [username, domain] = user.full_username.split('@')
   return { username, domain }
 })
-
-let navigate = (to: 'track' | 'artist' | 'user') => { }
-
-if (import.meta.env.PROD) {
-  const router = useRouter()
-  navigate = (to: 'track' | 'artist' | 'user') => to === 'track'
-    ? router.push({ name: 'library.tracks.detail', params: { id: track.id } })
-    : to === 'artist'
-      ? router.push({ name: 'library.artists.detail', params: { id: firstArtist?.id } /* TODO: Multi-Artist! */ })
-      : router.push({ name: 'profile.full', params: profileParams.value })
-}
 </script>
 
 <template>

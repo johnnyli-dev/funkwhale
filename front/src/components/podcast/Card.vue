@@ -9,14 +9,6 @@ import Card from '~/components/ui/Card.vue'
 const { podcast } = defineProps<{ podcast: Channel }>()
 
 const timeAgo = useTimeAgo(new Date(podcast.artist?.modification_date ?? new Date()))
-
-let navigate = () => {}
-
-if (import.meta.env.PROD) {
-  const router = useRouter()
-  navigate = () => router.push({ name: 'library.artists.detail', params: { id: podcast.artist?.id } })
-}
-
 </script>
 
 <template>

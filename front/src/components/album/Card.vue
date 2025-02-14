@@ -27,17 +27,8 @@ const props = defineProps<Props>()
 
 const { album } = props
 
-let navigate = (to: 'artist' | 'album') => {}
-
 const artist_credit = album.artist_credit || []
 const firstArtist = artist_credit.length > 0 ? artist_credit[0].artist : null
-
-if (import.meta.env.PROD) {
-  const router = useRouter()
-  navigate = (to: 'artist' | 'album') => to === 'album'
-    ? router.push({ name: 'library.albums.detail', params: { id: album.id } })
-    : router.push({ name: 'library.artists.detail', params: { id: firstArtist?.id } })
-}
 
 const store = useStore()
 const imageUrl = computed(() => props.album.cover?.urls.original

@@ -17,13 +17,6 @@ const play = defineEmit<[radio: Radio]>()
 const props = defineProps<Props & PastelProps>()
 
 const pastel = usePastel(() => props.color)
-
-let navigate = () => {}
-
-if (import.meta.env.PROD) {
-  const router = useRouter()
-  navigate = () => router.push({ name: 'library.radios.detail', params: { id: props.radio.id } })
-}
 </script>
 
 <template>
