@@ -49,7 +49,7 @@ const confirm = () => {
       </div>
       <template #actions>
         <Button
-          v-bind="{[{success: 'primary', danger: 'destructive'}[confirmColor || 'success']]: true}"
+          v-bind="{[{success: 'primary', danger: 'destructive'}[confirmColor || 'danger']]: true}"
           @click="confirm"
         >
           <slot name="modal-confirm">
