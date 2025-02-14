@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import Button from '~/components/ui/Button.vue'
 import Modal from '~/components/ui/Modal.vue'
+import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 
 interface Events {
   (e: 'confirm'): void
@@ -13,7 +14,8 @@ interface Events {
 const props = defineProps<{
   title?: string
   action?: () => void,
-  confirmColor?:'success' | 'danger'
+  confirmColor?:'success' | 'danger',
+  popoverItem?: true
 }>()
 
 const { t } = useI18n()
@@ -30,9 +32,10 @@ const confirm = () => {
 </script>
 
 <template>
-  <Button
+  <component :is="'popoverItem' in props ? PopoverItem : Button"
     destructive
     @click.prevent.stop="showModal = true"
+    v-bind="$attrs"
   >
     <slot />
 
@@ -58,5 +61,5 @@ const confirm = () => {
         </Button>
       </template>
     </Modal>
-  </Button>
+  </component>
 </template>
