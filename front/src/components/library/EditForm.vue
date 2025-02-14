@@ -94,7 +94,7 @@ const editListFilters = computed(() => showPendingReview.value
 
 const values = reactive({} as Record<string, any>)
 const initialValues = reactive({} as Record<string, any>)
-for (const { id, getValue } of config.value.fields) {
+for (const { id, getValue } of config.value?.fields) {
   values[id] = clone(getValue(props.object))
   initialValues[id] = clone(values[id])
 }

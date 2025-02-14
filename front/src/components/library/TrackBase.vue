@@ -72,8 +72,8 @@ const downloadUrl = computed(() => {
 const attributedToUrl = computed(() => router.resolve({
   name: 'profile.full.overview',
   params: {
-    username: track.value?.attributed_to.preferred_username,
-    domain: track.value?.attributed_to.domain
+    username: track.value?.attributed_to?.preferred_username,
+    domain: track.value?.attributed_to?.domain
   }
 })?.href)
 
@@ -134,6 +134,12 @@ watch(showDeleteModal, (newValue) => {
   />
   <template v-if="track">
     <Layout flex>
+      <img
+        v-if="track.cover"
+        v-lazy="store.getters['instance/absoluteUrl'](track.cover.urls.large_square_crop)"
+        alt=""
+        class="channel-image"
+      >
       <img
         v-if="track.album && track.album.cover"
         v-lazy="store.getters['instance/absoluteUrl'](track.album.cover.urls.large_square_crop)"

@@ -27,7 +27,6 @@ interface Props {
   track: Track
 }
 
-const store = useStore()
 const { t } = useI18n()
 
 const emit = defineEmits<Events>()
@@ -110,12 +109,12 @@ const track_details: {
 }[] = [
   {
     label: t('components.library.TrackDetail.table.track.duration'),
-    track_value: upload?.value.duration ? time.parse(upload.duration) : t('components.library.TrackDetail.notApplicable')
+    track_value: upload?.value.duration ? time.parse(upload.value.duration) : t('components.library.TrackDetail.notApplicable')
   },
   {
     label:
     t('components.library.TrackDetail.table.track.size'),
-    track_value: upload?.value.size ? humanSize(upload.size) : t('components.library.TrackDetail.notApplicable')
+    track_value: upload?.value.size ? humanSize(upload.value.size) : t('components.library.TrackDetail.notApplicable')
   },
   {
     label: t('components.library.TrackDetail.table.track.codec'),
@@ -125,7 +124,7 @@ const track_details: {
     label:
     t('components.library.TrackDetail.table.track.bitrate.label'),
     track_value: upload?.value.bitrate
-      ? t('components.library.TrackDetail.table.track.bitrate.value', {bitrate: humanSize(upload.bitrate)})
+      ? t('components.library.TrackDetail.table.track.bitrate.value', {bitrate: humanSize(upload.value.bitrate)})
       : t('components.library.TrackDetail.notApplicable')
   },
   {
