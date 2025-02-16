@@ -37,7 +37,7 @@ watch(() => tabs.length, (_, from) => {
   <div class="funkwhale tabs">
     <div class="tabs-header">
       <component ghost :is="tab.to ? Link : Button"
-        v-for="(tab, _) in tabs" :class="{ 'is-active': currentTitle === tab.title }"
+        v-for="(tab, _) in tabs" :class="{ 'is-active': actualCurrentTitle === tab.title }"
         v-bind="tab"
         :onClick="() => { currentTitle = tab.title }"
         @keydown.left="currentTitle = tabs[(currentIndex - 1 + tabs.length) % tabs.length].title"
