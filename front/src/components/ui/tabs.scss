@@ -31,9 +31,9 @@
         position: relative;
         font-weight: normal;
         border: none;
+        background-color: transparent !important;
 
         &:hover {
-          background-color: transparent;
 
           &::after {
             content: '';
