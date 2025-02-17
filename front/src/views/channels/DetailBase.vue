@@ -107,8 +107,8 @@ const fetchData = async () => {
 
 watch(() => props.id, fetchData, { immediate: true })
 
-
 const uuid = computed(() => store.state.channels.latestPublication?.channel.uuid)
+
 watch([uuid, object], ([uuid, object], [lastUuid, lastObject]) => {
   if (object?.uuid && object.uuid === lastObject?.uuid) return
 
@@ -119,7 +119,13 @@ watch([uuid, object], ([uuid, object], [lastUuid, lastObject]) => {
 
 const route = useRoute()
 watchEffect(() => {
-  if (!object.value) return
+  if (!object.value) {
+    store.state.channels.uploadModalConfig.channel = null
+    return
+  } else {
+    store.state.channels.uploadModalConfig.channel = object.value
+  }
+
   if (!store.state.auth.authenticated && store.getters['instance/domain'] !== object.value.actor.domain) {
     router.push({ name: 'login', query: { next: route.fullPath } })
   }

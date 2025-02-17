@@ -20,18 +20,27 @@ import LibraryUpload from '~/components/library/FileUpload.vue'
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 
 const { t } = useI18n()
+const store = useStore()
 
 onKeyboardShortcut('u', () => useModal('upload').toggle())
 
 const isOpen = useModal('upload').isOpen
 
-type UploadDestination = 'channel' | 'library' | 'podcast'
+type UploadDestination =
+  | { type: 'channel', channel?: Channel | null, filter?: 'podcast' | 'music' }
+  | { type: 'library' }
 
 type State =
     { uploadDestination? : UploadDestination, page: typeof pages[number], files?: string[] }
 
 // initial state
-const init = () => ({ page : 'selectDestination' } as const)
+const init = () => (
+  store.state.channels.uploadModalConfig.channel ?
+    { page: 'uploadFiles',
+      uploadDestination: { type: 'channel', channel: store.state.channels.uploadModalConfig.channel }
+    } as const
+  : { page : 'selectDestination' } as const
+)
 const state = ref<State>(init())
 
 const pages = ['selectDestination', 'uploadFiles', 'uploadsInProgress'] as const

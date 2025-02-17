@@ -33,7 +33,8 @@ interface Events {
 }
 
 interface Props {
-  channel: Channel | null
+  channel: Channel | null,
+  filter: 'podcast' | 'music'
 }
 
 interface QuotaStatus {
@@ -136,7 +137,7 @@ const createEmptyChannel = async () => {
 const fetchChannels = async () => {
   isLoading.value = true
   try {
-    const response = await axios.get('channels/', { params: { scope: 'me' } })
+    const response = await axios.get('channels/', { params: { scope: 'me' /* Ask Pablo: which param to filter for `music` | `podcast`? */ } })
     availableChannels.value = response.data.results
   } catch (error) {
     errors.value = (error as BackendError).backendErrors
