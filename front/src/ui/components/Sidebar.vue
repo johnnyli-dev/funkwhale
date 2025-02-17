@@ -145,7 +145,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           {{ t('components.Sidebar.link.artists') }}
       </Link>
 
-      <Link to="/subscriptions"
+      <Link to="/channels"
           ghost
           full
           align-text="left"

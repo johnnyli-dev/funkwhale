@@ -125,6 +125,12 @@ export default [
         ]
       },
       {
+        path: 'channels',
+        name: 'channels',
+        component: () => import('~/views/channels/List.vue'),
+        props: route => ({ defaultQuery: route.query.q })
+      },
+      {
         path: 'subscriptions',
         name: 'subscriptions',
         component: () => import('~/views/channels/SubscriptionsList.vue'),
