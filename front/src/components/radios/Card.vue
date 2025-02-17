@@ -74,6 +74,7 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
         v-if="store.state.auth.authenticated && type === 'custom' && radio.user.id === store.state.auth.profile?.id"
         primary
         full
+        grow
         :to="{name: 'library.radios.edit', params: {id: customRadioId }}"
       >
         {{ t('components.radios.Card.button.edit') }}

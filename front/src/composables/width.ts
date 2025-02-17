@@ -10,6 +10,7 @@ export type WidthProps =
   | { medium?: true }
   | { auto?: true }
   | { full?: true }
+  | { grow?: true }
   | { width?: string }
   | { square?: true }
   | { squareSmall?: true }
@@ -25,7 +26,8 @@ const widths = {
   small: "width: 202px; --grid-column: span 3;",
   medium: "width: 280px; --grid-column: span 4;",
   auto: "width: auto;",
-  full: "width: auto; --grid-column: 1 / -1; place-self: stretch; flex-grow: 1;",
+  full: "width: auto; --grid-column: 1 / -1; place-self: stretch;",
+  grow: "flex-grow: 1;",
   width: (w: string) => `width: ${w}; flex-grow:0;`,
 } as const
 
