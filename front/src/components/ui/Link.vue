@@ -9,7 +9,7 @@ import { type AlignmentProps, align } from '~/composables/alignment'
 const props = defineProps<{
   thickWhenActive?: true
 
-  thin?: true
+  thinFont?: true
 
   icon?: string;
   round?: true;
@@ -87,7 +87,7 @@ onMounted(() => {
     &.is-icon-only {
       padding: var(--padding);
     }
-    &.no-spacing{
+    &.no-spacing {
       padding: 0;
       margin: 0;
       font-size: 1em;
