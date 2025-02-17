@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Library } from '~/types'
 
-import { ref, reactive } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
@@ -38,7 +38,7 @@ const fetchData = async (url = props.url) => {
   try {
     const response = await axios.get(url, {
       params: {
-        page_size: 6
+        page_size: 3
       }
     })
 
@@ -52,7 +52,13 @@ const fetchData = async (url = props.url) => {
   isLoading.value = false
 }
 
-fetchData()
+onMounted(() => {
+  fetchData()
+})
+
+watch(() => props.url, () => {
+  fetchData()
+})
 </script>
 
 <template>
