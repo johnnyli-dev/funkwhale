@@ -50,7 +50,7 @@ const headerGrid =
         <Spacer grow />
         <!-- Action! You can either specify `to` or `onClick`. -->
         <component v-if="action" :is="'onClick' in action ? actionComponents.Button : actionComponents.Link"
-          ghost force-underline thin-font min-content align-self="baseline"
+          ghost thin-font min-content align-self="baseline"
           :style="`margin-right: ${('primary' in props || 'secondary' in props || 'destructive' in props) ? '0px' : '-16px'}`"
           v-bind="{...fallthroughProps, ...action}"
         >

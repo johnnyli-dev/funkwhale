@@ -43,7 +43,7 @@ const { style, ...fallthroughProps } = useAttrs()
         <!-- Action! You can either specify `to` or `onClick`. -->
         <component v-if="action" :is="'onClick' in action ? actionComponents.Button : actionComponents.Link"
           :style="`margin-right: ${('primary' in props || 'secondary' in props || 'destructive' in props) ? '0px' : '-16px'}`"
-          force-underline thin-font min-content align-self="baseline"
+          thin-font min-content align-self="baseline"
           v-bind="{...fallthroughProps, ...action}"
         >
           {{ action?.text }}
