@@ -3,15 +3,18 @@ import type { Channel } from '~/types'
 
 import { useI18n } from 'vue-i18n'
 import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
 
 import axios from 'axios'
 
 import ChannelsWidget from '~/components/audio/ChannelsWidget.vue'
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
+import ChannelForm from '~/components/audio/ChannelForm.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Header from '~/components/ui/Header.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -30,6 +33,8 @@ const { t } = useI18n()
 const labels = computed(() => ({
   searchPlaceholder: t('views.channels.SubscriptionsList.placeholder.search')
 }))
+
+const router = useRouter()
 
 const step = ref(1)
 const submittable = ref(false)
@@ -165,11 +170,12 @@ const showCreateModal = ref(false)
       />
       <template #actions>
         <Button secondary
-          v-if="step === 1"
           autofocus
+          @click="showCreateModal = false"
         >
           {{ t('views.auth.ProfileOverview.button.cancel') }}
         </Button>
+        <Spacer grow />
         <Button secondary
           v-if="step > 1"
           @click.stop.prevent="step -= 1"

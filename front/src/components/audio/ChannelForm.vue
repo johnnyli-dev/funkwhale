@@ -165,6 +165,7 @@ defineExpose({
 
 <template>
   <Layout form
+    class="ui form"
     @submit.prevent.stop="submit"
   >
     <Alert
@@ -250,52 +251,40 @@ defineExpose({
             {{ t('components.audio.ChannelForm.label.image') }}
           </attachment-input>
         </div>
-        <div class="ui small hidden divider" />
-        <div class="ui stackable grid row">
-          <div class="ten wide column">
-            <div class="ui field">
-              <Pills
-                v-model="tagList"
-                :label="t('components.audio.ChannelForm.label.tags')"
-              />
-            </div>
-          </div>
-          <div
-            v-if="newValues.content_category === 'podcast'"
-            class="six wide column"
+        <Pills
+          v-model="tagList"
+          :label="t('components.audio.ChannelForm.label.tags')"
+        />
+        <div
+          v-if="newValues.content_category === 'podcast'"
+        >
+          <label for="channel-language">
+            {{ t('components.audio.ChannelForm.label.language') }}
+          </label>
+          <select
+            id="channel-language"
+            v-model="newValues.metadata.language"
+            name="channel-language"
+            required
+            class="ui search selection dropdown"
           >
-            <div class="ui required field">
-              <label for="channel-language">
-                {{ t('components.audio.ChannelForm.label.language') }}
-              </label>
-              <select
-                id="channel-language"
-                v-model="newValues.metadata.language"
-                name="channel-language"
-                required
-                class="ui search selection dropdown"
-              >
-                <option
-                  v-for="(v, key) in metadataChoices.language"
-                  :key="key"
-                  :value="v.value"
-                >
-                  {{ v.label }}
-                </option>
-              </select>
-            </div>
-          </div>
+            <option
+              v-for="(v, key) in metadataChoices.language"
+              :key="key"
+              :value="v.value"
+            >
+              {{ v.label }}
+            </option>
+          </select>
         </div>
-        <div class="ui small hidden divider" />
         <div class="ui field">
           <label for="channel-name">
             {{ t('components.audio.ChannelForm.label.description') }}
           </label>
           <content-form v-model="newValues.description" />
         </div>
-        <div
+        <template
           v-if="newValues.content_category === 'podcast'"
-          class="ui two fields"
         >
           <div class="ui required field">
             <label for="channel-itunes-category">
@@ -337,37 +326,35 @@ defineExpose({
               </option>
             </select>
           </div>
-        </div>
-        <div
+        </template>
+        <template
           v-if="newValues.content_category === 'podcast'"
-          class="ui two fields"
         >
+          <Alert blue>
+            <span>
+              <i class="bi bi-info-circle-fill" />
+              {{ t('components.audio.ChannelForm.help.podcastFields') }}
+            </span>
+          </Alert>
           <div class="ui field">
-            <label for="channel-itunes-email">
-              {{ t('components.audio.ChannelForm.label.email') }}
-            </label>
-            <input
+            <Input
               id="channel-itunes-email"
               v-model="newValues.metadata.owner_email"
               name="channel-itunes-email"
               type="email"
-            >
+              :label="t('components.audio.ChannelForm.label.email')"
+            />
           </div>
           <div class="ui field">
-            <label for="channel-itunes-name">
-              {{ t('components.audio.ChannelForm.label.owner') }}
-            </label>
-            <input
+            <Input
               id="channel-itunes-name"
               v-model="newValues.metadata.owner_name"
               name="channel-itunes-name"
               maxlength="255"
-            >
+              :label="t('components.audio.ChannelForm.label.owner')"
+            />
           </div>
-          <p>
-            {{ t('components.audio.ChannelForm.help.podcastFields') }}
-          </p>
-        </div>
+        </template>
       </template>
     </template>
     <div

@@ -13,6 +13,7 @@ import { useModal } from '~/ui/composables/useModal.ts'
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import Link from '~/components/ui/Link.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 interface Events {
   (e: 'updated', value: Actor): void
@@ -31,7 +32,7 @@ defineProps<Props>()
 
 const step = ref(1)
 const { isOpen, to } = useModal('createChannel')
-const loading = ref(false)
+const isLoading = ref(false)
 const submittable = ref(false)
 const category = ref('podcast')
 
@@ -83,7 +84,7 @@ const createForm = ref()
         ref="createForm"
         :object="null"
         :step="step"
-        @loading="loading = $event"
+        @loading="isLoading = $event"
         @submittable="submittable = $event"
         @category="category = $event"
         @errored="modalContent.scrollTop = 0"
@@ -91,11 +92,12 @@ const createForm = ref()
       />
       <template #actions>
         <Button secondary
-          v-if="step === 1"
           autofocus
+          @click="isOpen = false"
         >
           {{ t('views.auth.ProfileOverview.button.cancel') }}
         </Button>
+        <Spacer grow />
         <Button secondary
           v-if="step > 1"
           @click.stop.prevent="step -= 1"
@@ -111,8 +113,8 @@ const createForm = ref()
         <Button primary
           v-if="step === 2"
           type="submit"
-          :disabled="!submittable && !loading"
-          :isLoading="loading"
+          :disabled="!submittable && !isLoading"
+          :isLoading="isLoading"
           @click.prevent.stop="createForm.submit"
         >
           {{ t('views.auth.ProfileOverview.button.createChannel') }}
