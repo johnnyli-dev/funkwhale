@@ -566,7 +566,7 @@
         background-color: var(--pressed-background-color, var(--active-background-color));
         border-color: var(--pressed-background-color, var(--active-background-color));
       }
-      &:is(:active, .active) {
+      &:is(:active, .active:not(.router-link-no-matching-query-flags)) {
         color:var(--active-color);
         background-color:var(--active-background-color);
         border-color: var(--active-background-color);
@@ -607,7 +607,7 @@
       /* &.active {
         border-color: var(--link-active-border-color);
       } */
-      &.router-link-exact-active {
+      &.router-link-exact-active:not(.router-link-no-matching-query-flags) {
         background-color: var(--exact-active-background-color, var(--active-background-color));
       }
     }
@@ -627,7 +627,7 @@
         background-color: var(--pressed-background-color, var(--active-background-color));
         border-color: var(--pressed-background-color, var(--active-background-color));
       }
-      &:is(:active, .active) {
+      &:is(:active, .active:not(.router-link-no-matching-query-flags)) {
         border-color: var(--active-background-color);
         &.router-link-exact-active {
           border-color: var(--exact-active-border-color);

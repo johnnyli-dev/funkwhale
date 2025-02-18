@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { useModal, fromProps, notUndefined } from '~/ui/composables/useModal.ts'
+
+import Modal from '~/components/ui/Modal.vue'
 import Link from '~/components/ui/Link.vue'
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Card from '~/components/ui/Card.vue'
 import Alert from '~/components/ui/Alert.vue'
+
+const { to, isOpen } = useModal('flag')
 </script>
 
 ```ts
@@ -29,6 +34,26 @@ This component will render as [an `<a>` element [MDN]](https://developer.mozil
 </Link>
 
 Instead of a route, you can set the prop `to` to any web address starting with `http`.
+
+## `Active` states
+
+- If any ancestor path matches, the `.router-link-active` class is added
+- If the whole path matches, the `.router-link-exact-active` class is added
+
+See the [Vue docs](https://router.vuejs.org/guide/essentials/active-links) for a primer on Path matching.
+
+In addition to the standard Vue `RouterLink` path matching function, we use this algorithm:
+
+- If the destination of the link contains any query parameter _and_ none of these is set (i.e. they are all `undefined`), then the class `.router-link-no-matching-query-flags` is added.
+
+This is particularly useful for modals.
+
+<Link ghost :to="useModal('flag').to">
+  Open modal
+</Link>
+
+<Modal v-model="isOpen" title="Modal">
+</Modal>
 
 ## Colors and Variants
 

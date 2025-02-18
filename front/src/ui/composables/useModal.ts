@@ -1,6 +1,11 @@
 import { computed } from "vue";
 import { useRouter, type RouteLocationRaw, type LocationQuery } from "vue-router";
 
+type Assignment<T> = { on: (value : T | null) => string | null, isOn: (value: LocationQuery[string]) => boolean }
+
+export const exactlyNull:Assignment<unknown> = ({ on: (_) => null, isOn: (value) => value === null })
+export const notUndefined:Assignment<unknown> = ({ on: (_) => null, isOn: (value) => value !== undefined })
+
 /**
  * Bind a modal to a single query parameter in the URL (and vice versa)
  *
@@ -13,8 +18,7 @@ import { useRouter, type RouteLocationRaw, type LocationQuery } from "vue-router
  */
 export const useModal = <T> (
   flag: string,
-  assignment: { on: (value : T | null) => string | null, isOn: (value: LocationQuery[string]) => boolean } =
-    { on: (_) => null, isOn: (value) => value === null }
+  assignment: Assignment<T> = exactlyNull
 ) => {
   const router = useRouter();
   const query = computed(() =>
@@ -113,3 +117,9 @@ export const useModal = <T> (
 
   return { value, isOpen, to, asAttribute, toggle };
 }
+
+/* All possible useModals that produce a given `RouterLink` destination */
+export const fromProps = <T>({to} : { to?: RouteLocationRaw }, assignment: Assignment<T> = exactlyNull): ReturnType<typeof useModal>[] =>
+  to && typeof to !== 'string' && 'query' in to && to.query ?
+    Object.keys(to.query).map( k => useModal(k, assignment) )
+  : []

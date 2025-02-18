@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useSlots } from 'vue'
 
-import { type RouterLinkProps } from 'vue-router'
+import { type RouterLinkProps, RouterLink, useLink } from 'vue-router'
 import { type ColorProps, type DefaultProps, type VariantProps, color, isNoColors } from '~/composables/color';
 import { type WidthProps, width } from '~/composables/width'
 import { type AlignmentProps, align } from '~/composables/alignment'
+
+import { fromProps, notUndefined } from '~/ui/composables/useModal.ts'
 
 const props = defineProps<{
   thickWhenActive?: true
@@ -26,11 +28,22 @@ const isExternalLink = computed(() =>
   typeof props.to === 'string' && (props.to.startsWith('http') || props.to.startsWith('./'))
 )
 
+/**
+ * Any query matches
+ */
+const isNoMatchingQueryFlags = computed(() =>
+  fromProps(props, notUndefined)?.every(({ isOpen }) => !isOpen.value)
+)
+
 const [fontWeight, activeFontWeight] = 'solid' in props || props.thickWhenActive ? [600, 900] : [400, 400]
 
-const slots = useSlots()
-
-const isIconOnly = computed(() => !!props.icon && (!slots.default || 'square' in props && props.square || 'squareSmall' in props && props.squareSmall ))
+const isIconOnly = computed(() =>
+  !!props.icon && (
+    !useSlots().default
+      || 'square' in props && props.square
+      || 'squareSmall' in props && props.squareSmall
+    )
+  )
 
 const button = ref()
 
@@ -40,7 +53,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <component :is="isExternalLink ? 'a' : 'RouterLink'"
+  <component :is="isExternalLink ? 'a' : RouterLink"
     v-bind="
       color(props, ['interactive'])(
       width(props,
@@ -56,6 +69,7 @@ onMounted(() => {
       isIconOnly && $style['is-icon-only'],
       (isNoColors(props) || props.forceUnderline) && $style['force-underline'],
       isNoColors(props) && $style['no-spacing'],
+      isNoMatchingQueryFlags && 'router-link-no-matching-query-flag'
     ]"
     :href="isExternalLink ? to.toString() : undefined"
     :to="isExternalLink ? undefined : to"
