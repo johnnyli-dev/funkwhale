@@ -3,15 +3,15 @@ import type { BackendError, BackendResponse, Channel } from '~/types'
 
 import { ref, onMounted, watch, reactive } from 'vue'
 import { clone } from 'lodash-es'
-import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 
+import usePage from '~/composables/navigation/usePage'
+
 import ChannelCard from '~/components/audio/ChannelCard.vue'
-import Layout from '~/components/ui/Layout.vue'
 import Loader from '~/components/ui/Loader.vue'
-import Button from '~/components/ui/Button.vue'
-import Spacer from '../ui/Spacer.vue'
+import Section from '~/components/ui/Section.vue'
+import Pagination from '~/components/ui/Pagination.vue'
 
 interface Events {
   (e: 'fetched', channels: BackendResponse<Channel>): void
@@ -19,19 +19,19 @@ interface Events {
 
 interface Props {
   filters: object
-  limit?: number
+  limit?: number,
+  title?: string,
 }
-
-const { t } = useI18n()
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
-  limit: 5
+  limit: 5,
 })
 
 const channels = reactive([] as Channel[])
 const errors = ref([] as string[])
 const nextPage = ref()
+const page = usePage()
 const count = ref(0)
 
 const isLoading = ref(false)
@@ -41,8 +41,8 @@ const fetchData = async (url = 'channels/') => {
 
   const params = {
     ...clone(props.filters),
-    page_size: props.limit,
-    include_channels: true
+    page: page.value,
+    page_size: props.limit
   }
 
   try {
@@ -62,41 +62,30 @@ onMounted(() => {
   fetchData()
 })
 
-watch(() => props.filters, () => {
+watch(() => [props.filters, page], () => {
   fetchData()
 }, { deep: true })
 </script>
 
 <template>
-  <div class="channel-widget">
-    <h2
-      v-if="!!$slots.title"
-    >
-      <slot name="title" />
-    </h2>
+  <Section aling-left :h2="title" class="channel-widget">
     <slot />
-    <Layout flex>
-      <Loader v-if="isLoading" />
-      <channel-card
-        v-for="object in channels"
-        :key="object.uuid"
-        :object="object"
-      />
-    </Layout>
-    <template v-if="nextPage">
-      <Spacer />
-      <Button
-        v-if="nextPage"
-        @click="fetchData(nextPage)"
-      >
-        {{ t('components.audio.ChannelsWidget.button.showMore') }}
-      </Button>
-    </template>
-    <template v-if="!isLoading && channels.length === 0">
-      <empty-state
-        :refresh="true"
-        @refresh="fetchData('channels/')"
-      />
-    </template>
-  </div>
+    <Loader v-if="isLoading" />
+    <channel-card
+      v-for="object in channels"
+      :key="object.uuid"
+      :object="object"
+    />
+  </Section>
+  <template v-if="!isLoading && channels.length === 0">
+    <empty-state
+      :refresh="true"
+      @refresh="fetchData('channels/')"
+    />
+  </template>
+  <Pagination
+    v-if="channels && count > limit"
+    v-model:page="page"
+    :pages="Math.ceil((count || 0) / limit)"
+  />
 </template>

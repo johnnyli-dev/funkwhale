@@ -122,7 +122,7 @@ const showCreateModal = ref(false)
     />
     <channels-widget
       :key="widgetKey"
-      :limit="50"
+      :limit="4"
       :show-modification-date="true"
       :filters="{q: query, subscribed: 'true'}"
     />
@@ -143,7 +143,7 @@ const showCreateModal = ref(false)
     />
     <channels-widget
       :show-modification-date="true"
-      :limit="12"
+      :limit="24"
       :filters="{ordering: '-creation_date'}"
     >
     </channels-widget>

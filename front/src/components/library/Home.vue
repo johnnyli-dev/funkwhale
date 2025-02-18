@@ -81,10 +81,8 @@ fetchData()
     :show-modification-date="true"
     :filters="{ordering: '-creation_date'}"
     :limit="12"
+    :title="t('components.library.Home.header.newChannels')"
   >
-    <template #title>
-      {{ t('components.library.Home.header.newChannels') }}
-    </template>
   </channels-widget>
 
   <track-widget
