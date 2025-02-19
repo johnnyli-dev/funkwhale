@@ -13,7 +13,6 @@ import { useModal } from '~/ui/composables/useModal.ts'
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import Link from '~/components/ui/Link.vue'
-import Spacer from '~/components/ui/Spacer.vue'
 
 interface Events {
   (e: 'updated', value: Actor): void
@@ -97,7 +96,6 @@ const createForm = ref()
         >
           {{ t('views.auth.ProfileOverview.button.cancel') }}
         </Button>
-        <Spacer grow />
         <Button secondary
           v-if="step > 1"
           @click.stop.prevent="step -= 1"
