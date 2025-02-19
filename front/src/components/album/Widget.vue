@@ -8,13 +8,14 @@ import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
 
-import AlbumCard from '~/components/album/Card.vue'
-import Button from '~/components/ui/Button.vue'
-import Layout from '~/components/ui/Layout.vue'
-import Spacer from '~/components/ui/Spacer.vue'
-import Loader from '~/components/ui/Loader.vue'
-
+import usePage from '~/composables/navigation/usePage'
 import useErrorHandler from '~/composables/useErrorHandler'
+
+import AlbumCard from '~/components/album/Card.vue'
+import Section from '~/components/ui/Section.vue'
+import Loader from '~/components/ui/Loader.vue'
+import Pagination from '~/components/ui/Pagination.vue'
+
 
 const { t } = useI18n()
 
@@ -23,6 +24,7 @@ interface Props {
   showCount?: boolean
   search?: boolean
   limit?: number
+  title?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -36,6 +38,7 @@ const store = useStore()
 const query = ref('')
 const albums = reactive([] as Album[])
 const count = ref(0)
+const page = usePage()
 const nextPage = ref()
 
 const isLoading = ref(false)
@@ -46,6 +49,7 @@ const fetchData = async (url = 'albums/') => {
     const params = {
       q: query.value,
       ...props.filters,
+      page: page.value,
       page_size: props.limit
     }
 
@@ -60,44 +64,39 @@ const fetchData = async (url = 'albums/') => {
   isLoading.value = false
 }
 
+setTimeout(fetchData, 1000)
+
 const performSearch = () => {
   albums.length = 0
   fetchData()
 }
 
 watch(
-  () => store.state.moderation.lastUpdate,
+  [() => store.state.moderation.lastUpdate, page],
   () => fetchData(),
   { immediate: true }
 )
 </script>
 
 <template>
-  <div class="album-widget">
-    <h2
-      v-if="!!$slots.title"
-    >
-      <slot name="title" />
-      <span
-        v-if="showCount"
-        class="ui tiny circular label"
-      >{{ count }}</span>
-    </h2>
-    <slot />
+  <Section
+    :h2="title"
+    align-left
+    small-items
+  >
     <inline-search-bar
       v-if="search"
+      style="grid-column: 1 / -1;"
       v-model="query"
       @search="performSearch"
     />
     <Loader v-if="isLoading" />
     <template v-if="!isLoading && albums.length > 0">
-      <Layout flex>
         <album-card
           v-for="album in albums"
           :key="album.id"
           :album="album"
         />
-      </Layout>
     </template>
     <slot
       v-if="!isLoading && albums.length === 0"
@@ -106,17 +105,14 @@ watch(
       <empty-state
         :refresh="true"
         @refresh="fetchData"
+        style="grid-column: 1 / -1;"
       />
     </slot>
-    <template v-if="nextPage">
-      <Spacer />
-      <Button
-        v-if="nextPage"
-        primary
-        @click="fetchData(nextPage)"
-      >
-        {{ t('components.audio.album.Widget.button.more') }}
-      </Button>
-    </template>
-  </div>
+    <Pagination
+      v-if="albums && count > props.limit"
+      v-model:page="page"
+      :pages="Math.ceil((count || 0) / props.limit)"
+      style="grid-column: 1 / -1;"
+    />
+  </Section>
 </template>

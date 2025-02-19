@@ -59,33 +59,39 @@ const fetchData = async (url = 'channels/') => {
 }
 
 onMounted(() => {
-  fetchData()
+  setTimeout(fetchData, 1000)
 })
 
-watch(() => [props.filters, page], () => {
-  fetchData()
-}, { deep: true })
+watch([() => props.filters, page],
+  () => fetchData(),
+  { deep: true }
+)
 </script>
 
 <template>
-  <Section aling-left :h2="title" class="channel-widget">
-    <slot />
-    <Loader v-if="isLoading" />
+  <Section
+    align-left
+    :h2="title"
+  >
+    <Loader v-if="isLoading" style="grid-column: 1 / -1;" />
+    <template
+      v-if="!isLoading && channels.length === 0"
+      style="grid-column: 1 / -1;"
+    >
+      <empty-state
+        :refresh="true"
+        @refresh="fetchData('channels/')"
+      />
+    </template>
     <channel-card
       v-for="object in channels"
       :key="object.uuid"
       :object="object"
     />
-  </Section>
-  <template v-if="!isLoading && channels.length === 0">
-    <empty-state
-      :refresh="true"
-      @refresh="fetchData('channels/')"
+    <Pagination
+      v-if="channels && count > limit"
+      v-model:page="page"
+      :pages="Math.ceil((count || 0) / limit)"
     />
-  </template>
-  <Pagination
-    v-if="channels && count > limit"
-    v-model:page="page"
-    :pages="Math.ceil((count || 0) / limit)"
-  />
+  </Section>
 </template>

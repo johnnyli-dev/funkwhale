@@ -9,17 +9,20 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
 import useErrorHandler from '~/composables/useErrorHandler'
+import usePage from '~/composables/navigation/usePage'
 
 import PlaylistCard from '~/components/playlists/Card.vue'
 import Button from '~/components/ui/Button.vue'
-import Layout from '~/components/ui/Layout.vue'
+import Section from '~/components/ui/Section.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Loader from '~/components/ui/Loader.vue'
+import Pagination from '~/components/ui/Pagination.vue'
 
 interface Props {
   filters: Record<string, unknown>
   url: string
+  title?: string
 }
 
 const { t } = useI18n()
@@ -29,19 +32,25 @@ const props = defineProps<Props>()
 const store = useStore()
 
 const objects = reactive([] as Playlist[])
-const isLoading = ref(false)
+const page = usePage()
 const nextPage = ref('')
+const count = ref(0)
+
+const isLoading = ref(false)
+
 const fetchData = async (url = props.url) => {
   isLoading.value = true
 
   try {
     const params = {
       ...props.filters,
-      page_size: props.filters.limit ?? 3
+      page: page.value,
+      page_size: props.filters.limit ?? 4
     }
 
     const response = await axios.get(url, { params })
     nextPage.value = response.data.next
+    count.value = response.data.count
     objects.push(...response.data.results)
   } catch (error) {
     useErrorHandler(error as Error)
@@ -50,35 +59,24 @@ const fetchData = async (url = props.url) => {
   isLoading.value = false
 }
 
+setTimeout(fetchData, 1000)
+
 watch(
-  () => store.state.moderation.lastUpdate,
+  [() => store.state.moderation.lastUpdate, page],
   () => fetchData(),
   { immediate: true }
 )
 </script>
 
 <template>
-  <div class="playlist-widget">
-    <h2 v-if="!!$slots.title">
-      <slot name="title" />
-    </h2>
-
+  <Section
+    align-left
+    :h2="title"
+  >
     <Loader v-if="isLoading"/>
-
-    <Layout
-      v-else-if="objects.length > 0"
-      flex
-      gap-16
-    >
-      <PlaylistCard
-        v-for="playlist in objects"
-        :key="playlist.id"
-        :playlist="playlist"
-      />
-    </Layout>
-
     <Alert
-      v-else
+      v-if="!isLoading && objects.length === 0"
+      style="grid-column: 1 / -1;"
       blue
       align-items="center"
     >
@@ -97,16 +95,15 @@ watch(
         {{ t('components.playlists.Widget.button.create') }}
       </Button>
     </Alert>
-
-    <template v-if="nextPage">
-      <Spacer />
-      <Button
-        v-if="nextPage"
-        primary
-        @click="fetchData(nextPage)"
-      >
-        {{ t('components.playlists.Widget.button.more') }}
-      </Button>
-    </template>
-  </div>
+    <PlaylistCard
+      v-for="playlist in objects"
+      :key="playlist.id"
+      :playlist="playlist"
+    />
+  </Section>
+  <Pagination
+    v-if="objects && count > props.filters.limit"
+    v-model:page="page"
+    :pages="Math.ceil((count || 0) / props.filters.limit)"
+  />
 </template>

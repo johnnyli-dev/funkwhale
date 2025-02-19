@@ -8,9 +8,9 @@ import { useI18n } from 'vue-i18n'
 import { getArtistCoverUrl } from '~/utils/utils'
 
 import axios from 'axios'
-
+import usePage from '~/composables/navigation/usePage'
 import useWebSocketHandler from '~/composables/useWebSocketHandler'
-import Button from '~/components/ui/Button.vue'
+
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
 import Section from '~/components/ui/Section.vue'
@@ -18,6 +18,7 @@ import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Heading from '~/components/ui/Heading.vue'
+import Pagination from '~/components/ui/Pagination.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -30,16 +31,15 @@ interface Props {
   filters: Record<string, string | boolean>
   url: string
   isActivity?: boolean
-  showCount?: boolean
   limit?: number
   itemClasses?: string
   websocketHandlers?: string[]
+  title?: string
 }
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
   isActivity: true,
-  showCount: false,
   limit: 9,
   itemClasses: '',
   websocketHandlers: () => []
@@ -50,7 +50,7 @@ const { t } = useI18n()
 
 const objects = reactive([] as Listening[])
 const count = ref(0)
-const nextPage = ref<string | null>(null)
+const page = usePage()
 
 const isLoading = ref(false)
 
@@ -59,12 +59,12 @@ const fetchData = async (url = props.url) => {
 
   const params = {
     ...clone(props.filters),
-    page_size: props.limit
+    page: page.value,
+    page_size: props.limit ?? 9
   }
 
   try {
     const response = await axios.get(url, { params })
-    nextPage.value = response.data.next
     count.value = response.data.count
 
     const newObjects = !props.isActivity
@@ -80,11 +80,11 @@ const fetchData = async (url = props.url) => {
 }
 
 onMounted(() => {
-  fetchData()
+  setTimeout(fetchData, 1000)
 })
 
 watch(
-  () => store.state.moderation.lastUpdate,
+  [() => store.state.moderation.lastUpdate, page],
   () => fetchData(),
   { immediate: true }
 )
@@ -113,18 +113,17 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
 </script>
 
 <template>
-<!-- TODO: Use activity.vue -->
-  <div class="track-widget">
-    <h2 v-if="!!$slots.title">
-      <slot name="title" />
-      <span
-        v-if="showCount"
-        class="ui tiny circular label"
-      >{{ count }}</span>
-    </h2>
-    <Spacer :size="8" />
+  <Section
+    :h2="title"
+    medium-items
+    align-left
+  >
+    <Loader v-if="isLoading"
+      style="grid-column: 1 / -1;"
+    />
     <Alert
       v-if="!isLoading && count === 0"
+      style="grid-column: 1 / -1;"
       blue
       align-items="center"
     >
@@ -133,103 +132,94 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         {{ t('components.audio.track.Widget.empty.noResults') }}
       </h4>
     </Alert>
-    <Section
+    <!-- TODO: Use activity.vue -->
+    <div class="funkwhale activity"
       v-if="count > 0"
-      medium-items
-      alignLeft
-    >
-      <div class="funkwhale activity"
-        v-for="object in objects"
-        :key="object.id"
-        :class="['item', itemClasses]"
-      >
-        <div class="activity-image">
-          <img
-            v-if="object.track.album && object.track.album.cover"
-            v-lazy="store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
-            alt=""
-          >
-          <img
-            v-else-if="object.track.cover"
-            v-lazy="store.getters['instance/absoluteUrl'](object.track.cover.urls.medium_square_crop)"
-            alt=""
-          >
-          <img
-            v-else-if="object.track.artist_credit && object.track.artist_credit.length > 1"
-            v-lazy="getArtistCoverUrl(object.track.artist_credit)"
-            alt=""
-          >
-          <i
-            v-else
-            class="bi bi-vinyl-fill"
-          />
-          <!-- TODO: Add Playbutton overlay -->
-        </div>
-        <div class="activity-content">
-            <router-link
-              class="funkwhale link artist"
-              :to="{name: 'library.tracks.detail', params: {id: object.track.id}}"
-            >
-              <Heading :h3="object.track.title" title />
-            </router-link>
-            <Spacer :size="2"/>
-          <div
-            v-if="object.track.artist_credit"
-            class="funkwhale link artist"
-          >
-            <span
-              v-for="ac in object.track.artist_credit"
-              :key="ac.artist.id"
-            >
-              <router-link
-                class="discrete link"
-                :to="{ name: 'library.artists.detail', params: { id: ac.artist.id } }"
-              >
-                {{ ac.credit }}
-              </router-link>
-              <span v-if="ac.joinphrase">{{ ac.joinphrase }}</span>
-            </span>
-          </div>
-          <TagsList
-            label-classes="tiny"
-            :truncate-size="20"
-            :limit="2"
-            :show-more="false"
-            :tags="object.track.tags"
-          />
-          <Spacer :size="4"/>
-          <div
-            v-if="isActivity"
-            class="extra"
-          >
-            <router-link
-              class="funkwhale link user"
-              :to="{name: 'profile.overview', params: {username: object.actor.name}}"
-            >
-              <span class="at symbol" />{{ object.actor.name }}
-            </router-link>
-            <span class="right floated"><human-date :date="object.creation_date" /></span>
-          </div>
-        </div>
-        <play-button
-          :account="object.actor"
-          :dropdown-only="true"
-          :track="object.track"
-          square-small
+      v-for="object in objects"
+      :key="object.id"
+      :class="['item', itemClasses]">
+      <div class="activity-image">
+        <img
+          v-if="object.track.album && object.track.album.cover"
+          v-lazy="store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
+          alt=""
+        >
+        <img
+          v-else-if="object.track.cover"
+          v-lazy="store.getters['instance/absoluteUrl'](object.track.cover.urls.medium_square_crop)"
+          alt=""
+        >
+        <img
+          v-else-if="object.track.artist_credit && object.track.artist_credit.length > 1"
+          v-lazy="getArtistCoverUrl(object.track.artist_credit)"
+          alt=""
+        >
+        <i
+          v-else
+          class="bi bi-vinyl-fill"
         />
+        <!-- TODO: Add Playbutton overlay -->
       </div>
-    </Section>
-    <Loader v-if="isLoading" />
-    <template v-if="nextPage">
-      <Spacer />
-      <Button
-        primary
-        @click="fetchData(nextPage as string)"
-      >
-        {{ t('components.audio.track.Widget.button.more') }}
-      </Button>
-    </template>
-  </div>
+      <div class="activity-content">
+          <router-link
+            class="funkwhale link artist"
+            :to="{name: 'library.tracks.detail', params: {id: object.track.id}}"
+          >
+            <Heading :h3="object.track.title" title />
+          </router-link>
+          <Spacer :size="2"/>
+        <div
+          v-if="object.track.artist_credit"
+          class="funkwhale link artist"
+        >
+          <span
+            v-for="ac in object.track.artist_credit"
+            :key="ac.artist.id"
+          >
+            <router-link
+              class="discrete link"
+              :to="{ name: 'library.artists.detail', params: { id: ac.artist.id } }"
+            >
+              {{ ac.credit }}
+            </router-link>
+            <span v-if="ac.joinphrase">{{ ac.joinphrase }}</span>
+          </span>
+        </div>
+        <TagsList
+          label-classes="tiny"
+          :truncate-size="20"
+          :limit="2"
+          :show-more="false"
+          :tags="object.track.tags"
+        />
+        <Spacer :size="4"/>
+        <div
+          v-if="isActivity"
+          class="extra"
+        >
+          <router-link
+            class="funkwhale link user"
+            :to="{name: 'profile.overview', params: {username: object.actor.name}}"
+          >
+            <span class="at symbol" />{{ object.actor.name }}
+          </router-link>
+          <span class="right floated"><human-date :date="object.creation_date" /></span>
+        </div>
+      </div>
+      <play-button
+        :account="object.actor"
+        :dropdown-only="true"
+        :track="object.track"
+        square-small
+      />
+    </div>
+    <Pagination
+      v-if="count > props.limit"
+      v-model:page="page"
+      :pages="Math.ceil((count || 0) / props.limit)"
+      style="grid-column: 1 / -1;"
+    />
+  </Section>
 </template>
 
 

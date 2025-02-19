@@ -9,6 +9,9 @@ import Pagination from '~/components/vui/Pagination.vue'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import Loader from '~/components/ui/Loader.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+
 interface Events {
   (e: 'libraries-loaded', libraries: Library[]): void
 }
@@ -57,14 +60,14 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
   <div
     v-if="!isLoadingTracks"
   >
-    <!-- <h2 class="ui header">
+    <h2 class="ui header">
       <span v-if="isSerie">
         {{ t('components.library.AlbumDetail.header.episodes') }}
       </span>
       <span v-else>
         {{ t('components.library.AlbumDetail.header.tracks') }}
       </span>
-    </h2> -->
+    </h2>
 
     <channel-entries
       v-if="artistCredit && artistCredit[0].artist.channel && isSerie"
@@ -72,6 +75,8 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
       :limit="50"
       :filters="{channel: artistCredit[0].artist.channel.uuid, album: object.id, ordering: '-creation_date'}"
     />
+
+    <Loader v-if="isLoadingTracks" />
 
     <template v-else>
       <template v-if="discCount > 1">
@@ -125,12 +130,11 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
     </template>
 
     <template v-if="artistCredit && !artistCredit[0]?.artist.channel && !isSerie">
-      <h2>
-        {{ t('components.library.AlbumDetail.header.libraries') }}
-      </h2>
+      <Spacer />
       <library-widget
         :url="'albums/' + object.id + '/libraries/'"
         @loaded="emit('libraries-loaded', $event)"
+        :title="t('components.library.AlbumDetail.header.libraries')"
       >
         {{ t('components.library.AlbumDetail.description.libraries') }}
       </library-widget>

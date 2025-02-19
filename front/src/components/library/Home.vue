@@ -80,29 +80,22 @@ fetchData()
     v-if="scope === 'all'"
     :show-modification-date="true"
     :filters="{ordering: '-creation_date'}"
-    :limit="12"
+    :limit="8"
     :title="t('components.library.Home.header.newChannels')"
-  >
-  </channels-widget>
+  />
 
   <track-widget
+    :title="t('components.library.Home.header.recentlyListened')"
     :url="'history/listenings/'"
     :filters="{ scope, ordering: '-creation_date', ...qualityFilters }"
     :websocket-handlers="['Listen']"
-  >
-    <template #title>
-      {{ t('components.library.Home.header.recentlyListened') }}
-    </template>
-  </track-widget>
+  />
 
   <track-widget
+    :title="t('components.library.Home.header.recentlyFavorited')"
     :url="'favorites/tracks/'"
     :filters="{scope: scope, ordering: '-creation_date'}"
-  >
-    <template #title>
-      {{ t('components.library.Home.header.recentlyFavorited') }}
-    </template>
-  </track-widget>
+  />
 
   <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
     <template #title>

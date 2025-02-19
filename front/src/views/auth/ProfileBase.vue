@@ -129,7 +129,6 @@ const recentActivity = ref(0)
     </Layout>
     <Tabs>
       <Tab :title="t('views.auth.ProfileBase.link.overview')" :to="{name: 'profile.overview', params: routerParams}">
-        <h2>{{ t('views.auth.ProfileBase.link.overview') }}</h2>
         <router-view
           :object="object"
           @updated="fetchData"

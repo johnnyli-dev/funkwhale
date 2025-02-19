@@ -10,6 +10,7 @@ import TrackWidget from '~/components/audio/track/Widget.vue'
 import AlbumWidget from '~/components/album/Widget.vue'
 import RadioButton from '~/components/radios/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Header from '~/components/ui/Header.vue'
 
 interface Props {
   object?: Actor
@@ -26,47 +27,45 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <Layout stack>
-    <radio-button
-      v-if="recentActivity > 0"
-      class="right floated"
-      type="account"
-      :object?-id="{username: object?.preferred_username, fullUsername: object?.full_username}"
-      :client-only="true"
-    />
+  <Layout stack gap-64>
+    <Header
+      align-left
+      medium-items
+      :h1="t('views.auth.ProfileBase.link.overview')"
+    >
+      <template #action>
+        <radio-button
+          v-if="recentActivity > 0"
+          class="right floated"
+          type="account"
+          :object-id="{username: object?.preferred_username, fullUsername: object?.full_username}"
+          :client-only="true"
+        />
+      </template>
+    </Header>
+
     <track-widget
       :url="'history/listenings/'"
       :filters="{ scope: `actor:${object?.full_username}`, ordering: '-creation_date', ...qualityFilters}"
       :websocket-handlers="['Listen']"
       @count="recentActivity = $event"
-    >
-      <template #title>
-        {{ t('components.library.Home.header.recentlyListened') }}
-      </template>
-    </track-widget>
-
+      :title="t('components.library.Home.header.recentlyListened')"
+    />
     <track-widget
       :url="'favorites/tracks/'"
-      :filters="{scope: 'actor:${object?.full_username}', ordering: '-creation_date'}"
-    >
-      <template #title>
-        {{ t('components.library.Home.header.recentlyFavorited') }}
-      </template>
-    </track-widget>
+      :filters="{scope: `actor:${object?.full_username}`, ordering: '-creation_date'}"
+      :title="t('components.library.Home.header.recentlyFavorited')"
+    />
 
     <playlist-widget
       :url="'playlists/'"
       :filters="{scope: `actor:${object?.full_username}`, playable: true, ordering: '-modification_date'}"
-    >
-      <template #title>
-        {{ t('views.auth.ProfileActivity.header.playlists') }}
-      </template>
-    </playlist-widget>
+      :title="t('views.auth.ProfileActivity.header.playlists')"
+    />
 
-    <album-widget :filters="{scope: `actor:${object?.full_username}`, playable: true, ordering: '-creation_date', ...qualityFilters}">
-      <template #title>
-        {{ t('components.library.Home.header.recentlyAdded') }}
-      </template>
-    </album-widget>
+    <album-widget
+      :filters="{scope: `actor:${object?.full_username}`, playable: true, ordering: '-creation_date', ...qualityFilters}"
+      :title="t('components.library.Home.header.recentlyAdded')"
+    />
   </Layout>
 </template>

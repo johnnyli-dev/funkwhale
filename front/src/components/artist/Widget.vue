@@ -1,25 +1,26 @@
 <script setup lang="ts">
 import type { Artist } from '~/types'
 
-import { reactive, ref, watch } from 'vue'
+import { reactive, ref, watch, onMounted } from 'vue'
 import { useStore } from '~/store'
-import { useI18n } from 'vue-i18n'
 
 
 import axios from 'axios'
 
-import ArtistCard from '~/components/artist/Card.vue'
-import Button from '~/components/ui/Button.vue'
-
 import useErrorHandler from '~/composables/useErrorHandler'
+import usePage from '~/composables/navigation/usePage'
 
-const { t } = useI18n()
+import ArtistCard from '~/components/artist/Card.vue'
+import Section from '~/components/ui/Section.vue'
+import Pagination from '~/components/ui/Pagination.vue'
+
 
 interface Props {
   filters: Record<string, string | boolean>
   search?: boolean
   header?: boolean
   limit?: number
+  title?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -33,6 +34,7 @@ const store = useStore()
 const query = ref('')
 const artists = reactive([] as Artist[])
 const count = ref(0)
+const page = usePage()
 const nextPage = ref()
 
 const isLoading = ref(false)
@@ -43,6 +45,7 @@ const fetchData = async (url = 'artists/') => {
     const params = {
       q: query.value,
       ...props.filters,
+      page: page.value,
       page_size: props.limit
     }
 
@@ -57,46 +60,31 @@ const fetchData = async (url = 'artists/') => {
   isLoading.value = false
 }
 
+onMounted(() => {
+  setTimeout(fetchData, 1000)
+})
+
 const performSearch = () => {
   artists.length = 0
   fetchData()
 }
 
 watch(
-  () => store.state.moderation.lastUpdate,
+  [() => store.state.moderation.lastUpdate, page],
   () => fetchData(),
   { immediate: true }
 )
 </script>
 
 <template>
-  <div class="wrapper">
-    <h3
-      v-if="header"
-      class="ui header"
-    >
-      <slot name="title" />
-      <span class="ui tiny circular label">{{ count }}</span>
-    </h3>
-    <inline-search-bar
-      v-if="search"
-      v-model="query"
-      @search="performSearch"
+  <Section
+    align-left
+    :h2="title"
+  >
+    <Loader
+      v-if="isLoading"
+      style="grid-column: 1 / -1;"
     />
-    <div class="ui hidden divider" />
-    <div style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;">
-      <div
-        v-if="isLoading"
-        class="ui inverted active dimmer"
-      >
-        <div class="ui loader" />
-      </div>
-      <artist-card
-        v-for="artist in artists"
-        :key="artist.id"
-        :artist="artist"
-      />
-    </div>
     <slot
       v-if="!isLoading && artists.length === 0"
       name="empty-state"
@@ -106,14 +94,21 @@ watch(
         @refresh="fetchData"
       />
     </slot>
-    <template v-if="nextPage">
-      <div class="ui hidden divider" />
-      <Button
-        v-if="nextPage"
-        @click="fetchData(nextPage)"
-      >
-        {{ t('components.audio.artist.Widget.button.more') }}
-      </Button>
-    </template>
-  </div>
+    <inline-search-bar
+      v-if="!isLoading && search"
+      v-model="query"
+      @search="performSearch"
+      style="grid-column: 1 / -1;"
+    />
+      <artist-card
+        v-for="artist in artists"
+        :key="artist.id"
+        :artist="artist"
+      />
+    <Pagination
+      v-if="artists && count > limit"
+      v-model:page="page"
+      :pages="Math.ceil((count || 0) / limit)"
+    />
+  </Section>
 </template>

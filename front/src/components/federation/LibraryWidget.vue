@@ -9,9 +9,8 @@ import axios from 'axios'
 
 import LibraryCard from '~/views/content/remote/Card.vue'
 import Button from '~/components/ui/Button.vue'
-import Layout from '~/components/ui/Layout.vue'
+import Section from '~/components/ui/Section.vue'
 import Loader from '~/components/ui/Loader.vue'
-import Spacer from '~/components/ui/Spacer.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -21,6 +20,7 @@ interface Events {
 
 interface Props {
   url: string
+  title?: string
 }
 
 const { t } = useI18n()
@@ -53,7 +53,7 @@ const fetchData = async (url = props.url) => {
 }
 
 onMounted(() => {
-  fetchData()
+  setTimeout(fetchData, 1000)
 })
 
 watch(() => props.url, () => {
@@ -62,37 +62,34 @@ watch(() => props.url, () => {
 </script>
 
 <template>
-  <div class="wrapper">
-    <h3
-      v-if="!!$slots.title"
-      class="ui header"
-    >
-      <slot name="title" />
-    </h3>
+  <Section
+    :h2="title"
+    align-left
+    small-items
+  >
+    <Loader v-if="isLoading" style="grid-column: 1 / -1;" />
     <p
       v-if="!isLoading && libraries.length > 0"
+      style="grid-column: 1 / -1;"
       class="ui subtitle"
     >
       <slot />
     </p>
     <p
       v-if="!isLoading && libraries.length === 0"
+      style="grid-column: 1 / -1;"
       class="ui subtitle"
     >
       {{ t('components.federation.LibraryWidget.empty.noMatch') }}
     </p>
-    <div class="ui hidden divider" />
-    <Layout flex>
-      <Loader v-if="isLoading" />
-      <library-card
-        v-for="library in libraries"
-        :key="library.uuid"
-        :display-scan="false"
-        :display-follow="store.state.auth.authenticated && library.actor.full_username != store.state.auth.fullUsername"
-        :initial-library="library"
-        :display-copy-fid="true"
-      />
-    </Layout>
+    <library-card
+      v-for="library in libraries"
+      :key="library.uuid"
+      :display-scan="false"
+      :display-follow="store.state.auth.authenticated && library.actor.full_username != store.state.auth.fullUsername"
+      :initial-library="library"
+      :display-copy-fid="true"
+    />
     <template v-if="nextPage">
       <Spacer />
       <Button
@@ -103,5 +100,5 @@ watch(() => props.url, () => {
         {{ t('components.federation.LibraryWidget.button.showMore') }}
       </Button>
     </template>
-  </div>
+  </Section>
 </template>
