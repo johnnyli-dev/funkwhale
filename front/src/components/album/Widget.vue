@@ -3,8 +3,6 @@ import type { Album } from '~/types'
 
 import { reactive, ref, watch } from 'vue'
 import { useStore } from '~/store'
-import { useI18n } from 'vue-i18n'
-
 
 import axios from 'axios'
 
@@ -16,8 +14,6 @@ import Section from '~/components/ui/Section.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 
-
-const { t } = useI18n()
 
 interface Props {
   filters: Record<string, string | boolean>
@@ -56,7 +52,7 @@ const fetchData = async (url = 'albums/') => {
     const response = await axios.get(url, { params })
     nextPage.value = response.data.next
     count.value = response.data.count
-    albums.push(...response.data.results)
+    albums.splice(0, albums.length, ...response.data.results)
   } catch (error) {
     useErrorHandler(error as Error)
   }

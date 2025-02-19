@@ -51,7 +51,7 @@ const fetchData = async (url = props.url) => {
     const response = await axios.get(url, { params })
     nextPage.value = response.data.next
     count.value = response.data.count
-    objects.push(...response.data.results)
+    objects.splice(0, objects.length, ...response.data.results)
   } catch (error) {
     useErrorHandler(error as Error)
   }
@@ -59,7 +59,7 @@ const fetchData = async (url = props.url) => {
   isLoading.value = false
 }
 
-setTimeout(fetchData, 1000)
+fetchData()
 
 watch(
   [() => store.state.moderation.lastUpdate, page],
@@ -71,9 +71,10 @@ watch(
 <template>
   <Section
     align-left
+    small-items
     :h2="title"
   >
-    <Loader v-if="isLoading"/>
+    <Loader v-if="isLoading" style="grid-column: 1 / -1;" />
     <Alert
       v-if="!isLoading && objects.length === 0"
       style="grid-column: 1 / -1;"
@@ -102,8 +103,8 @@ watch(
     />
   </Section>
   <Pagination
-    v-if="objects && count > props.filters.limit"
+    v-if="objects && count > (props.filters.limit as number)"
     v-model:page="page"
-    :pages="Math.ceil((count || 0) / props.filters.limit)"
+    :pages="Math.ceil((count || 0) / (props.filters.limit as number))"
   />
 </template>

@@ -70,12 +70,10 @@ fetchData()
   <playlist-widget
     :url="'playlists/'"
     :filters="{scope: scope, playable: true, ordering: '-modification_date'}"
-  >
-    <template #title>
-      {{ t('components.library.Home.header.playlists') }}
-    </template>
-  </playlist-widget>
-
+    :title="t('components.library.Home.header.playlists')"
+    :limit="12"
+  />
+  <Spacer />
   <channels-widget
     v-if="scope === 'all'"
     :show-modification-date="true"
@@ -83,24 +81,24 @@ fetchData()
     :limit="8"
     :title="t('components.library.Home.header.newChannels')"
   />
-
+  <Spacer />
   <track-widget
     :title="t('components.library.Home.header.recentlyListened')"
     :url="'history/listenings/'"
     :filters="{ scope, ordering: '-creation_date', ...qualityFilters }"
     :websocket-handlers="['Listen']"
   />
-
+  <Spacer />
   <track-widget
     :title="t('components.library.Home.header.recentlyFavorited')"
     :url="'favorites/tracks/'"
     :filters="{scope: scope, ordering: '-creation_date'}"
   />
-
-  <album-widget :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}">
-    <template #title>
-      {{ t('components.library.Home.header.recentlyAdded') }}
-    </template>
-  </album-widget>
+  <Spacer />
+  <album-widget
+    :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}"
+    :limit="12"
+    :title="t('components.library.Home.header.recentlyAdded')"
+  />
   </Layout>
 </template>

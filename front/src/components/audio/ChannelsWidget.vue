@@ -59,7 +59,7 @@ const fetchData = async (url = 'channels/') => {
 }
 
 onMounted(() => {
-  setTimeout(fetchData, 1000)
+  fetchData()
 })
 
 watch([() => props.filters, page],
@@ -71,16 +71,17 @@ watch([() => props.filters, page],
 <template>
   <Section
     align-left
+    small-items
     :h2="title"
   >
     <Loader v-if="isLoading" style="grid-column: 1 / -1;" />
     <template
       v-if="!isLoading && channels.length === 0"
-      style="grid-column: 1 / -1;"
     >
       <empty-state
         :refresh="true"
         @refresh="fetchData('channels/')"
+        style="grid-column: 1 / -1;"
       />
     </template>
     <channel-card
@@ -92,6 +93,7 @@ watch([() => props.filters, page],
       v-if="channels && count > limit"
       v-model:page="page"
       :pages="Math.ceil((count || 0) / limit)"
+      style="grid-column: 1 / -1;"
     />
   </Section>
 </template>
