@@ -15,7 +15,7 @@ const props = defineProps<{
   title?: string
   action?: () => void,
   confirmColor?:'success' | 'danger',
-  popoverItem?: true
+  popoverItem?: boolean
 }>()
 
 const { t } = useI18n()
@@ -32,7 +32,7 @@ const confirm = () => {
 </script>
 
 <template>
-  <component :is="'popoverItem' in props ? PopoverItem : Button"
+  <component :is="props.popoverItem ? PopoverItem : Button"
     destructive
     @click.prevent.stop="showModal = true"
     v-bind="$attrs"
