@@ -108,18 +108,6 @@ const showDeleteModal = ref(false)
     </template>
     <template #items>
       <PopoverItem
-        v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
-        @click="edit = !edit"
-        icon="bi-pencil"
-      >
-        <template v-if="edit">
-          {{ t('views.playlists.Detail.button.stopEdit') }}
-        </template>
-        <template v-else>
-          {{ t('views.playlists.Detail.button.edit') }}
-        </template>
-      </PopoverItem>
-      <PopoverItem
         v-if="playlist.privacy_level === 'everyone' && playlist.is_playable"
         icon="bi-code-slash"
         @click="showEmbedModal = !showEmbedModal"

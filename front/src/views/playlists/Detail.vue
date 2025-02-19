@@ -240,25 +240,20 @@ const deletePlaylist = async () => {
         v-else
         align-items="center"
       >
-      <Layout flex :gap="8">
-      <i class="bi bi-music-note-list" />
-        {{ t('views.playlists.Detail.empty.noTracks') }}
-      </Layout>
-    <Spacer size-16 />
-    <Button
-      primary
-      icon="bi-pencil"
-      @click="edit = !edit"
-    >
-      {{ t('views.playlists.Detail.button.edit') }}
-    </Button>
+        <Layout flex :gap="8">
+        <i class="bi bi-music-note-list" />
+          {{ t('views.playlists.Detail.empty.noTracks') }}
+        </Layout>
+        <Spacer size-16 />
+        <Button
+          primary
+          icon="bi-pencil"
+          align-self="center"
+          @click="edit = !edit"
+        >
+          {{ t('views.playlists.Detail.button.edit') }}
+        </Button>
       </Alert>
-      <library-widget
-        :url="'playlists/' + playlist?.id + '/libraries/'"
-        @loaded="emit('libraries-loaded', $event)"
-      >
-        {{ t('components.library.AlbumDetail.description.libraries') }}
-      </library-widget>
     </Layout>
   </Layout>
 </template>

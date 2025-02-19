@@ -216,43 +216,50 @@ const insertMany = async (insertedTracks: number[], allowDuplicates: boolean) =>
           </li>
         </ul>
         <Button
-          primary
+          destructive
           @click="insertMany(queueTracks, true)"
         >
           {{ t('components.playlists.Editor.button.addDuplicate') }}
         </Button>
       </Alert>
-      <template v-else-if="status === 'saved'">
-        <i class="success bi- bi-check" />
-        {{ t('components.playlists.Editor.message.sync') }}
-      </template>
-      <Button
-        :disabled="queueTracks.length === 0"
-        primary
-        :class="['ui', {disabled: queueTracks.length === 0}, 'labeled', 'icon', 'button']"
-        :title="labels.copyTitle"
-        icon="bi-plus"
-        @click="insertMany(queueTracks, false)"
+      <Alert
+        v-else-if="status === 'saved'"
+        green
+        align-content="center"
       >
-        {{ t('components.playlists.Editor.button.insertFromQueue', queueTracks.length) }}
-      </Button>
+        <span>
+          <i class="bi bi-check" />
+          {{ t('components.playlists.Editor.message.sync') }}
+        </span>
+      </Alert>
+      <Layout flex>
+        <Button
+          :disabled="queueTracks.length === 0"
+          primary
+          :class="['ui', {disabled: queueTracks.length === 0}, 'labeled', 'icon', 'button']"
+          :title="labels.copyTitle"
+          icon="bi-plus"
+          @click="insertMany(queueTracks, false)"
+        >
+          {{ t('components.playlists.Editor.button.insertFromQueue', queueTracks.length) }}
+        </Button>
 
-      <dangerous-button
-        :disabled="tracks.length === 0"
-        icon="bi-eraser-fill"
-        style="float: right;"
-        :action="clearPlaylist"
-        :title="t('components.playlists.Editor.modal.clearPlaylist.header', { playlist: playlist?.name })"
-      >
-        {{ t('components.playlists.Editor.button.clear') }}
-        <template #modal-content>
-          {{ t('components.playlists.Editor.modal.clearPlaylist.content.warning') }}
-        </template>
-        <template #modal-confirm>
+        <dangerous-button
+          :disabled="tracks.length === 0"
+          icon="bi-eraser-fill"
+          style="float: right;"
+          :action="clearPlaylist"
+          :title="t('components.playlists.Editor.modal.clearPlaylist.header', { playlist: playlist?.name })"
+        >
           {{ t('components.playlists.Editor.button.clear') }}
-        </template>
-      </dangerous-button>
-      <div class="ui hidden divider" />
+          <template #modal-content>
+            {{ t('components.playlists.Editor.modal.clearPlaylist.content.warning') }}
+          </template>
+          <template #modal-confirm>
+            {{ t('components.playlists.Editor.button.clear') }}
+          </template>
+        </dangerous-button>
+      </Layout>
       <template v-if="tracks.length > 0">
         <p>
           {{ t('components.playlists.Editor.help.reorder') }}
@@ -276,12 +283,12 @@ const insertMany = async (insertedTracks: number[], allowDuplicates: boolean) =>
                       v-if="plt.track.album && plt.track.album.cover && plt.track.album.cover.urls.original"
                       v-lazy="store.getters['instance/absoluteUrl'](plt.track.album.cover.urls.medium_square_crop)"
                       alt=""
-                      class="ui mini image"
+                      style="width: 40px;"
                     >
                     <img
                       v-else
                       alt=""
-                      class="ui mini image"
+                      style="width: 40px;"
                       src="../../assets/audio/default-cover.png"
                     >
                   </td>
@@ -290,14 +297,16 @@ const insertMany = async (insertedTracks: number[], allowDuplicates: boolean) =>
                     {{ generateTrackCreditString(plt.track) }}
                   </td>
                   <td class="right aligned">
-                    <button
-                      class="ui circular danger basic icon button"
+                    <Button
+                      square-small
+                      round
+                      destructive
                       @click.stop="removePlaylistTrack(index)"
                     >
                       <i
-                        class="trash icon"
+                        class="bi bi-trash"
                       />
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               </template>
