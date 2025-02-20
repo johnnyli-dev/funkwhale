@@ -160,12 +160,12 @@ const remove = async () => {
         <img
           v-if="object.cover && object.cover.urls.original"
           v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.large_square_crop)"
-          alt=""
+          :alt="object.title"
           class="channel-image"
-        >
+        />
         <img
           v-else-if="object.artist_credit && object.artist_credit[0] && object.artist_credit[0].artist.attachment_cover"
-          alt=""
+          :alt="object.artist_credit[0].artist.name"
           class="channel-image"
           v-lazy="object.artist_credit[0].artist.attachment_cover.urls.large_square_crop"
           />
@@ -174,12 +174,12 @@ const remove = async () => {
           alt=""
           class="channel-image"
           src="../../assets/audio/default-cover.png"
-        >
+        />
         <!-- ({target}) => target -->
         <!-- Header (TODO: Put into Header component) Hint: Header is heavier fontweight than h1! -->
           <Layout stack style="flex: 1; gap: 8px;">
             <h1>{{ object.title }}</h1>
-            <Header :h1="object.title" />
+            <!-- <Header :h1="object.title" /> -->
             <artist-credit-label
               v-if="artistCredit"
               :artist-credit="artistCredit"
