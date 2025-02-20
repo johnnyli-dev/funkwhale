@@ -237,7 +237,7 @@ const deletePlaylist = async () => {
         />
       </template>
       <Alert blue
-        v-else
+        v-else-if="!isLoading"
         align-items="center"
       >
         <Layout flex :gap="8">
