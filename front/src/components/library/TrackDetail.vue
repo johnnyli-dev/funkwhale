@@ -136,9 +136,11 @@ const track_details: {
 
 <template>
   <Layout stack v-if="track">
-    <template v-if="track.tags && track.tags.length > 0">
-      <TagsList :tags="track.tags" />
-    </template>
+    <TagsList
+      v-if="track.tags && track.tags.length > 0"
+      style="margin-top: -16px;"
+      :tags="track.tags"
+    />
 
     <Layout flex style="gap: 24px;">
       <Layout stack style="flex: 1; gap: 0;">

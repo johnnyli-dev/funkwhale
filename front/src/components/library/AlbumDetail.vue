@@ -5,6 +5,7 @@ import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 import ChannelEntries from '~/components/audio/ChannelEntries.vue'
 import TrackTable from '~/components/audio/track/Table.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
+import TagsList from '~/components/tags/List.vue'
 import Pagination from '~/components/vui/Pagination.vue'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -79,6 +80,11 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
     <Loader v-if="isLoadingTracks" />
 
     <template v-else>
+      <TagsList
+        v-if="object.tags && object.tags.length > 0"
+        style="margin-top: -16px;"
+        :tags="object.tags"
+      />
       <template v-if="discCount > 1">
         <div
           v-for="tracks, index in paginatedDiscs"

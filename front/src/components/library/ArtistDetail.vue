@@ -14,7 +14,6 @@ import TrackTable from '~/components/audio/track/Table.vue'
 import TagsList from '~/components/tags/List.vue'
 import AlbumCard from '~/components/album/Card.vue'
 import Layout from '~/components/ui/Layout.vue'
-import Section from '~/components/ui/Section.vue'
 import Heading from "~/components/ui/Heading.vue";
 import Loader from '~/components/ui/Loader.vue'
 import Link from '~/components/ui/Link.vue'
@@ -73,6 +72,7 @@ const loadMoreAlbums = async () => {
   <Layout stack v-if="object">
     <TagsList
       v-if="object.tags && object.tags.length > 0"
+      style="margin-top: -16px;"
       :tags="object.tags"
     />
     <Alert blue

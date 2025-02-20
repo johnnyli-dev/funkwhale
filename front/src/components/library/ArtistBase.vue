@@ -21,7 +21,6 @@ import PlayButton from '~/components/audio/PlayButton.vue'
 import RadioButton from '~/components/radios/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
-import TagsList from '~/components/tags/List.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Spacer from '~/components/ui/Spacer.vue'
@@ -148,10 +147,6 @@ watch(() => props.id, fetchData, { immediate: true })
                 :duration="totalDuration"
               />
             </div>
-            <TagsList
-              v-if="object.tags && object.tags.length > 0"
-              :tags="object.tags"
-            />
           </Layout>
           <Spacer />
           <Layout flex>

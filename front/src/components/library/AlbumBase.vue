@@ -15,7 +15,6 @@ import ArtistCreditLabel from '~/components/audio/ArtistCreditLabel.vue'
 import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
-import TagsList from '~/components/tags/List.vue'
 import AlbumDropdown from './AlbumDropdown.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
@@ -204,12 +203,7 @@ const remove = async () => {
                 v-if="totalDuration > 0"
                 :duration="totalDuration"
               />
-              <i v-if="object.tags && object.tags.length > 0" class="bi bi-dot" />
               <!--TODO: License -->
-              <TagsList
-                v-if="object.tags && object.tags.length > 0"
-                :tags="object.tags"
-              />
             </div>
             <Layout flex>
               <rendered-description

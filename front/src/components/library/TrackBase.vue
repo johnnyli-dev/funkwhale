@@ -15,7 +15,6 @@ import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import HumanDuration from '~/components/common/HumanDuration.vue'
-import TagsList from '~/components/tags/List.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Modal from '~/components/ui/Modal.vue'
@@ -314,10 +313,6 @@ watch(showDeleteModal, (newValue) => {
         </time>
       </div>
     </Layout>
-    <TagsList
-      v-if="track.tags && track.tags.length > 0"
-      :tags="track.tags"
-    />
 
     <Modal
       v-if="isEmbedable"
