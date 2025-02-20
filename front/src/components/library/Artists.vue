@@ -49,8 +49,8 @@ const page = usePage()
 const tags = useRouteQuery<string[]>('tag', [])
 
 const tagList = computed(() => ({
-  others: tags.value,
-  custom: []
+  current: [],
+  others: tags.value
 }))
 
 const q = useRouteQuery('query', '')
