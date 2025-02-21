@@ -231,15 +231,13 @@ export const usePlayer = createGlobalState(() => {
   // Mobile controls and lockscreen cover art
   const updateMediaSession = () => {
     if ('mediaSession' in navigator && currentTrack.value) {
-      // Check if the cover is large enough for higher res
-      const isHighRes = currentTrack.value.coverUrl.includes('large') || currentTrack.value.coverUrl.includes('original')
 
       navigator.mediaSession.metadata = new MediaMetadata({
         title: currentTrack.value.title,
         artist: currentTrack.value.artistCredit?.map(ac => ac.credit).join(', ') || 'Unknown Artist',
         album: currentTrack.value.albumTitle || 'Unknown Album',
         artwork: [
-          { src: currentTrack.value.coverUrl, sizes: isHighRes ? "1200x1200" : "1024x1024", type: 'image/jpeg' }
+          { src: currentTrack.value.coverUrl, sizes: "1200x1200", type: 'image/jpeg' }
         ]
       })
 
