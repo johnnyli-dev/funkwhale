@@ -25,11 +25,11 @@ const cover = computed(() => {
   const artistCover = artist.attachment_cover ?? undefined
 
   const albumCover = albums.value?.find(
-    (album: Album) => album.cover?.urls.medium_square_crop
+    (album: Album) => album.cover?.urls
   )?.cover
 
   const trackCover = tracks.value?.find(
-    (track: Track) => track.cover
+    (track: Track) => track.cover?.urls
   )?.cover
 
   const fallback: Cover = {

@@ -32,7 +32,7 @@ const firstArtist = artist_credit.length > 0 ? artist_credit[0].artist : null
 
 const store = useStore()
 const imageUrl = computed(() => props.album.cover?.urls.original
-  ? store.getters['instance/absoluteUrl'](props.album.cover?.urls.large_square_crop)
+  ? store.getters['instance/absoluteUrl'](props.album.cover?.urls.medium_square_crop)
   : defaultCover
 )
 </script>
