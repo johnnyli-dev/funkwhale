@@ -24,8 +24,8 @@ const route = computed(() => props.artist.channel
     :to="route"
   >
     <img
-      v-if="artist.attachment_cover && artist.attachment_cover.urls.original"
-      v-lazy="store.getters['instance/absoluteUrl'](artist.attachment_cover.urls.medium_square_crop)"
+      v-if="artist.cover && artist.cover.urls.original"
+      v-lazy="store.getters['instance/absoluteUrl'](artist.cover.urls.medium_square_crop)"
       alt=""
       :class="[{circular: artist.content_category != 'podcast'}]"
     >

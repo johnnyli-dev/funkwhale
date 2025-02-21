@@ -97,7 +97,7 @@ await fetchData()
         class="ui artist-track mini image"
       >
       <img
-        v-else-if="track.artist_credit.length && track.artist_credit[0].artist.attachment_cover"
+        v-else-if="track.artist_credit.length && track.artist_credit[0].artist.cover"
         v-lazy="getArtistCoverUrl(track.artist_credit)"
         alt=""
         class="ui artist-track mini image"

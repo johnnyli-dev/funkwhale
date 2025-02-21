@@ -32,8 +32,8 @@ const getRoute = (ac: ArtistCredit) => {
         :to="getRoute(ac)"
       >
         <img
-          v-if="ac.index === 0 && ac.artist.attachment_cover && ac.artist.attachment_cover.urls.original"
-          v-lazy="store.getters['instance/absoluteUrl'](ac.artist.attachment_cover.urls.medium_square_crop)"
+          v-if="ac.index === 0 && ac.artist.cover && ac.artist.cover.urls.original"
+          v-lazy="store.getters['instance/absoluteUrl'](ac.artist.cover.urls.medium_square_crop)"
           alt=""
           :class="[{circular: ac.artist.content_category != 'podcast'}]"
         >

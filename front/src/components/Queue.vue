@@ -305,8 +305,8 @@ if (!isWebGLSupported) {
                 @click.stop.prevent=""
               >
                 <Pill>
-                  <template #image v-if="ac.artist.attachment_cover">
-                    <img v-lazy="ac.artist.attachment_cover?.urls.medium_square_crop">
+                  <template #image v-if="ac.artist.cover">
+                    <img v-lazy="ac.artist.cover?.urls.medium_square_crop">
                   </template>
                   {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
                 </Pill>

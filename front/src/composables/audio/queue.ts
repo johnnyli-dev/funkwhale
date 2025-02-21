@@ -125,7 +125,7 @@ export const useQueue = createGlobalState(() => {
       coverUrl: (
         track.cover?.urls.original ||
         track.album.cover?.urls.original ||
-        track.artist_credit[0].artist.attachment_cover?.urls.original ||
+        track.artist_credit[0].artist.cover?.urls.original ||
         new URL('../../assets/audio/default-cover.png', import.meta.url).href
       ).toString(),
       sources: track.uploads.map(upload => ({

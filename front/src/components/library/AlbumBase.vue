@@ -164,10 +164,10 @@ const remove = async () => {
           class="channel-image"
         />
         <img
-          v-else-if="object.artist_credit && object.artist_credit[0] && object.artist_credit[0].artist.attachment_cover"
+          v-else-if="object.artist_credit && object.artist_credit[0] && object.artist_credit[0].artist.cover"
           :alt="object.artist_credit[0].artist.name"
           class="channel-image"
-          v-lazy="object.artist_credit[0].artist.attachment_cover.urls.large_square_crop"
+          v-lazy="object.artist_credit[0].artist.cover.urls.large_square_crop"
           />
         <img
           v-else

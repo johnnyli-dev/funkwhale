@@ -22,7 +22,7 @@ const props = defineProps<Props>()
 const { artist } = props
 
 const cover = computed(() => {
-  const artistCover = artist.attachment_cover ?? undefined
+  const artistCover = artist.cover ?? undefined
 
   const albumCover = albums.value?.find(
     (album: Album) => album.cover?.urls

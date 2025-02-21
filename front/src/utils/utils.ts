@@ -41,8 +41,8 @@ export function getArtistCoverUrl (artistCredits: ArtistCredit[]): string | unde
 
 const getSimpleArtistCover = ( artist: SimpleArtist ) =>
   ( field: 'original' | 'small_square_crop' | 'medium_square_crop' | 'large_square_crop' ) =>
-    artist.attachment_cover ?
-      ( field in artist.attachment_cover ? artist.attachment_cover.urls[field] : null )
+    artist.cover ?
+      ( field in artist.cover ? artist.cover.urls[field] : null )
       : null
 
 /** Returns the absolute Url of this artist's cover on this instance
