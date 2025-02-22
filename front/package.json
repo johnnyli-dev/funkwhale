@@ -136,7 +136,6 @@
     "embeddedLanguageFormatting": "off",
     "htmlWhitespaceSensitivity": "strict",
     "singleAttributePerLine": true,
-    "singleQuote": false,
     "trailingComma": "es5",
     "tabWidth": 2,
     "useTabs": false
