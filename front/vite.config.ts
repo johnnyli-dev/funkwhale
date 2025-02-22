@@ -52,22 +52,21 @@ export default defineConfig(({ mode }) => ({
     // see: https://github.com/Borewit/music-metadata-browser/issues/836
     nodePolyfills(),
 
-
     // https://unocss.dev/
     UnoCSS(),
-    vueDevTools(),
+    vueDevTools()
   ],
   server: {
     port: +(process.env.VUE_PORT ?? 8080),
     watch: {
-      usePolling: true,
+      usePolling: true
     }
   },
   resolve: {
     alias: [
       { find: '#', replacement: fileURLToPath(new URL('./src/ui/workers', import.meta.url)) },
       { find: '?', replacement: fileURLToPath(new URL('./test', import.meta.url)) },
-      { find: '~', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      { find: '~', replacement: fileURLToPath(new URL('./src', import.meta.url)) }
     ]
   },
   css: {

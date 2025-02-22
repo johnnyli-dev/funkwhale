@@ -23,18 +23,18 @@ export default defineConfig({
           @import "~/style/inc/theme.scss";
           @import "~/style/inc/docs.scss";
           @import "~/style/funkwhale.scss";
-        `,
-      },
-    },
+        `
+      }
+    }
   },
   build: {
     rollupOptions: {
-      external: ["vue", 'vue-i18n', '@vueuse/core', 'vue-router', 'vue-devtools'],
+      external: ['vue', 'vue-i18n', '@vueuse/core', 'vue-router', 'vue-devtools'],
       output: {
         globals: {
-          Vue: "vue"
+          Vue: 'vue'
         }
       }
-    },
-  },
+    }
+  }
 })
