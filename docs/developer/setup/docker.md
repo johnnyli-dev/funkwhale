@@ -424,3 +424,35 @@ Fallback ports are available for the documentation at
 
 Maintain their life cycle with similar commands to those used to
 [set up auxiliary services (point 2.)](#set-up-auxiliary-services).
+
+## Running the test suites
+
+Run the App test suite:
+
+```sh
+docker compose run --rm front yarn test
+```
+
+Run the App tests with coverage:
+
+```sh
+docker compose run --rm front yarn test:unit
+```
+
+<!-- prettier-ignore -->
+Please also see the [Testing](<#testing>) in the App contributing guidelines.
+
+Run the API test suite:
+
+```sh
+docker compose run --rm api pytest
+```
+
+Run a single test:
+
+```sh
+docker compose run --rm api pytest tests/music/test_models.py
+```
+
+<!-- prettier-ignore -->
+Please also see [Run tests](<#runtests>) in the API contributing guidelines.
