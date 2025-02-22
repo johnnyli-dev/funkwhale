@@ -62,12 +62,12 @@
     height: 100%;
     vertical-align: middle;
   }
-  .ui.artist-track.mini.image {
-    height: 40px;
-    margin-right: 8px;
-    margin-top: 4px;
+  .image.column {
+    padding: 8px;
   }
-
+  .track_image {
+    height: 40px;
+  }
   .image.left.floated.column {
 
   }

@@ -187,7 +187,7 @@ const updatePage = (page: number) => {
       <Loader v-if="isLoading" />
 
       <Table
-        :grid-template-columns="['48px', '48px', 'auto', 'auto', 'auto', '48px', '64px', '48px']"
+        :grid-template-columns="['48px', '56px', 'auto', 'auto', 'auto', '56px', '64px', '48px']"
         :header-props="{ 'table-header': true }"
       >
         <template #header>

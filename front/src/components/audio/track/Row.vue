@@ -6,12 +6,14 @@ import { computed, ref } from 'vue'
 
 import usePlayOptions from '~/composables/audio/usePlayOptions'
 
-import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
-import PlayIndicator from '~/components/audio/track/PlayIndicator.vue'
-import PlayButton from '~/components/audio/PlayButton.vue'
 import { usePlayer } from '~/composables/audio/player'
 import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
+import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
+import PlayIndicator from '~/components/audio/track/PlayIndicator.vue'
+import PlayButton from '~/components/audio/PlayButton.vue'
+
+import Button from '~/components/ui/Button.vue'
 
 const store = useStore()
 
@@ -84,32 +86,29 @@ const hover = ref(false)
             !hover
         "
       />
-      <button
+      <Button
         v-else-if="
           !isPlaying &&
             active &&
             !hover
         "
-        class="ui really tiny basic icon button play-button paused"
-      >
-        <i class="bi bi-play-fill" />
-      </button>
-      <button
+        :icon="isPlaying && active && hover ? 'bi-play-fill' : 'bi-pause-fill'"
+        :class="[{ paused: isPlaying && active && hover }, 'ui', 'play-button']"
+      />
+      <Button
         v-else-if="
           isPlaying &&
             active &&
             hover
         "
-        class="ui really tiny basic icon button play-button"
-      >
-        <i class="bi bi-pause-fill" />
-      </button>
-      <button
+        icon="bi-pause-fill"
+        class="ui play-button"
+      />
+      <Button
         v-else-if="hover"
-        class="ui really tiny basic icon button play-button"
-      >
-        <i class="bi bi-play-fill" />
-      </button>
+        icon="bi-play-fill"
+        class="ui play-button"
+      />
       <span
         v-else-if="showPosition"
         class="track-position"
@@ -127,26 +126,20 @@ const hover = ref(false)
     >
       <img
         v-if="showArt && track.cover?.urls.original"
-        v-lazy="store.getters['instance/absoluteUrl'](track.cover.urls.medium_square_crop)"
-        alt=""
-        class="ui artist-track mini image"
+        v-lazy="store.getters['instance/absoluteUrl'](track.cover.urls.small_square_crop)"
+        :alt="track.title"
+        class="track_image"
       >
       <img
         v-else-if="showArt && track.album?.cover?.urls.original"
-        v-lazy="store.getters['instance/absoluteUrl'](track.album.cover.urls.medium_square_crop)"
+        v-lazy="store.getters['instance/absoluteUrl'](track.album.cover.urls.small_square_crop)"
         alt=""
-        class="ui artist-track mini image"
-      >
-      <img
-        v-else-if="showArt && track.artist_credit?.length && track.artist_credit[0].artist.cover?.urls.original"
-        v-lazy="store.getters['instance/absoluteUrl'](track.artist_credit[0].artist.cover.urls.medium_square_crop) "
-        alt=""
-        class="ui artist-track mini image"
+        class="track_image"
       >
       <img
         v-else-if="showArt"
         alt=""
-        class="ui artist-track mini image"
+        class="track_image"
         src="../../../assets/audio/default-cover.png"
       >
     </div>
@@ -240,6 +233,7 @@ const hover = ref(false)
   .row > div {
     /* total height 64px, according to designs on penpot */
     margin-bottom: 8px;
+    margin-right: 8px;
     height: 48px;
   }
 </style>
