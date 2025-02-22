@@ -58,9 +58,9 @@ const labels = computed(() => ({
       @click="isOpen = !isOpen"
     >
       <img
-        v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"
+        v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.small_square_crop"
         alt=""
-        :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.medium_square_crop)"
+        :src="store.getters['instance/absoluteUrl'](store.state.auth.profile?.avatar.urls.small_square_crop)"
         class="avatar"
       >
       <span

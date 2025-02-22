@@ -18,7 +18,7 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.val
   <img
     v-if="actor.icon && actor.icon.urls.original"
     alt=""
-    :src="actor.icon.urls.medium_square_crop"
+    :src="actor.icon.urls.small_square_crop"
     class="ui tiny avatar circular image"
   >
   <span

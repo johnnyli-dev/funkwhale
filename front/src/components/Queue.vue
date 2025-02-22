@@ -246,8 +246,8 @@ if (!isWebGLSupported) {
                     @click="enter"
                   />
                   <Button
-                    v-else
                     secondary
+                    v-else
                     :aria-label="labels.exitFullscreen"
                     :title="labels.exitFullscreen"
                     icon="bi-fullscreen-exit"
@@ -305,11 +305,15 @@ if (!isWebGLSupported) {
                 @click.stop.prevent=""
               >
                 <Pill>
-                  <template
-                    v-if="ac.artist.cover"
-                    #image
-                  >
-                    <img v-lazy="ac.artist.cover?.urls.medium_square_crop">
+                  <template #image>
+                    <img
+                      v-if="ac.artist.cover"
+                      v-lazy="ac.artist.cover?.urls.small_square_crop"
+                    />
+                    <i
+                      v-else
+                      class="bi bi-person-circle"
+                    />
                   </template>
                   {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
                 </Pill>
@@ -344,14 +348,8 @@ if (!isWebGLSupported) {
               <i class="loading spinner icon" />
             </p>
           </div>
-          <Spacer
-            :size="16"
-            class="desktop-and-below"
-          />
-          <Layout
-            flex
-            class="additional-controls desktop-and-below"
-          >
+          <Spacer :size="16" class="desktop-and-below" />
+          <Layout flex class="additional-controls desktop-and-below">
             <track-favorite-icon
               v-if="store.state.auth.authenticated"
               :track="currentTrack"
@@ -437,10 +435,7 @@ if (!isWebGLSupported) {
                     </template>
                   </i18n-t>
                   <span class="middle pipe symbol" />
-                  <span
-                    v-t="'components.Queue.meta.end'"
-                    style="margin-right: 8px;"
-                  />
+                  <span style="margin-right: 8px;" v-t="'components.Queue.meta.end'" />
                   <span :title="labels.duration">
                     {{ endsIn }}
                   </span>

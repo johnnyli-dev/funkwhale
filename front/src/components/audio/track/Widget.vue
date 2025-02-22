@@ -143,12 +143,12 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
       <div class="activity-image">
         <img
           v-if="object.track.album && object.track.album.cover"
-          v-lazy="store.getters['instance/absoluteUrl'](object.track.album.cover.urls.medium_square_crop)"
+          v-lazy="store.getters['instance/absoluteUrl'](object.track.album.cover.urls.small_square_crop)"
           alt=""
         >
         <img
           v-else-if="object.track.cover"
-          v-lazy="store.getters['instance/absoluteUrl'](object.track.cover.urls.medium_square_crop)"
+          v-lazy="store.getters['instance/absoluteUrl'](object.track.cover.urls.small_square_crop)"
           alt=""
         >
         <img

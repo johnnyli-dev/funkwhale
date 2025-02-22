@@ -36,8 +36,8 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${userColor.valu
   >
     <template v-if="avatar">
       <img
-        v-if="user.avatar && user.avatar.urls.medium_square_crop"
-        v-lazy="store.getters['instance/absoluteUrl'](user.avatar.urls.medium_square_crop)"
+        v-if="user.avatar && user.avatar.urls.small_square_crop"
+        v-lazy="store.getters['instance/absoluteUrl'](user.avatar.urls.small_square_crop)"
         class="ui avatar tiny circular image"
         alt=""
       >
