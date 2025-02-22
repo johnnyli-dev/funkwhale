@@ -4,7 +4,6 @@ import type { Artist } from '~/types'
 import { reactive, ref, watch, onMounted } from 'vue'
 import { useStore } from '~/store'
 
-
 import axios from 'axios'
 
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -13,7 +12,6 @@ import usePage from '~/composables/navigation/usePage'
 import ArtistCard from '~/components/artist/Card.vue'
 import Section from '~/components/ui/Section.vue'
 import Pagination from '~/components/ui/Pagination.vue'
-
 
 interface Props {
   filters: Record<string, string | boolean>
@@ -97,14 +95,14 @@ watch(
     <inline-search-bar
       v-if="!isLoading && search"
       v-model="query"
-      @search="performSearch"
       style="grid-column: 1 / -1;"
+      @search="performSearch"
     />
-      <artist-card
-        v-for="artist in artists"
-        :key="artist.id"
-        :artist="artist"
-      />
+    <artist-card
+      v-for="artist in artists"
+      :key="artist.id"
+      :artist="artist"
+    />
     <Pagination
       v-if="artists && count > limit"
       v-model:page="page"

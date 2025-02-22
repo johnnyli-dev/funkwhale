@@ -36,7 +36,8 @@ const search = () => {
 </script>
 
 <template>
-  <Layout form
+  <Layout
+    form
     @submit.stop.prevent="emit('search', value)"
   >
     <div :class="['ui', 'action', {icon: value}, 'input']">

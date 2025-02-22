@@ -8,7 +8,6 @@ import { type Track, type User } from '~/types'
 import OptionsButton from '~/components/ui/button/Options.vue'
 import PlayButton from '~/components/ui/button/Play.vue'
 
-
 const { t } = useI18n()
 
 const emit = defineEmits<{ play: [track: Track] }>()
@@ -25,17 +24,32 @@ const profileParams = computed(() => {
 </script>
 
 <template>
-  <div class="funkwhale activity" @click="navigate('track')">
+  <div
+    class="funkwhale activity"
+    @click="navigate('track')"
+  >
     <div class="activity-image">
-      <img :src="track.cover?.urls.original" />
-      <PlayButton @play="emit('play', track)" :round="false" :shadow="false" />
+      <img :src="track.cover?.urls.original">
+      <PlayButton
+        :round="false"
+        :shadow="false"
+        @play="emit('play', track)"
+      />
     </div>
     <div class="activity-content">
-      <div class="track-title">{{ track.title }}</div>
-      <a @click.stop="navigate('artist')" class="funkwhale link artist">
+      <div class="track-title">
+        {{ track.title }}
+      </div>
+      <a
+        class="funkwhale link artist"
+        @click.stop="navigate('artist')"
+      >
         {{ firstArtist?.name /* TODO: Multi-Artist! */ }}
       </a>
-      <a @click.stop="navigate('user')" class="funkwhale link user">
+      <a
+        class="funkwhale link user"
+        @click.stop="navigate('user')"
+      >
         {{ t('vui.by-user', { username: user.username }) }}
       </a>
     </div>

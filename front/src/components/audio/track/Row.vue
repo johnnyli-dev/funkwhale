@@ -13,7 +13,6 @@ import { usePlayer } from '~/composables/audio/player'
 import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
 
-
 const store = useStore()
 
 interface Props extends PlayOptionsProps {
@@ -65,10 +64,10 @@ const hover = ref(false)
 <template>
   <div
     :class="[{ active }, 'track-row row', $style.row]"
+    style="display: contents;"
     @dblclick="activateTrack(track, index)"
     @mousemove="hover = true"
     @mouseout="hover = false"
-    style="display: contents;"
   >
     <!-- 1. column: Play button or track position -->
 
@@ -153,63 +152,62 @@ const hover = ref(false)
     </div>
 
     <!-- third column: title ! -->
-      <div
-        tabindex="0"
-        class="content ellipsis column"
+    <div
+      tabindex="0"
+      class="content ellipsis column"
+    >
+      <a
+        @click="activateTrack(track, index)"
       >
-        <a
-          @click="activateTrack(track, index)"
-        >
-          {{ track.title }}
-        </a>
-      </div>
+        {{ track.title }}
+      </a>
+    </div>
 
-      <!-- 4. column: album link -->
+    <!-- 4. column: album link -->
 
-      <div
-        class="content ellipsis column"
+    <div
+      class="content ellipsis column"
+    >
+      <router-link
+        v-if="showAlbum"
+        :to="{ name: 'library.albums.detail', params: { id: track.album?.id } }"
+      >
+        {{ track.album?.title }}
+      </router-link>
+    </div>
+
+    <!-- 5. column: artist link -->
+    <div
+      class="content ellipsis column"
+    >
+      <template
+        v-for="ac in track.artist_credit"
+        v-if="showArtist"
+        :key="ac.artist.id"
       >
         <router-link
-          v-if="showAlbum"
-          :to="{ name: 'library.albums.detail', params: { id: track.album?.id } }"
+          class="artist link"
+          :to="{
+            name: 'library.artists.detail',
+            params: { id: ac.artist?.id },
+          }"
         >
-          {{ track.album?.title }}
+          {{ ac.credit }}
         </router-link>
-      </div>
+        <span>{{ ac.joinphrase }}</span>
+      </template>
+    </div>
 
-      <!-- 5. column: artist link -->
-      <div
-        class="content ellipsis column"
-      >
-        <template
-          v-if="showArtist"
-          v-for="ac in track.artist_credit"
-          :key="ac.artist.id"
-        >
-          <router-link
-            class="artist link"
-            :to="{
-              name: 'library.artists.detail',
-              params: { id: ac.artist?.id },
-            }"
-          >
-            {{ ac.credit }}
-          </router-link>
-          <span>{{ ac.joinphrase }}</span>
-        </template>
-      </div>
-
-
-      <!-- 6. column: favorite icon -->
-      <div
-        class="meta column"
-      >
-        <track-favorite-icon
-          v-if="store.state.auth.authenticated"
-          ghost
-          :track="track"
-        />
-      </div>
+    <!-- 6. column: favorite icon -->
+    <div
+      class="meta column"
+    >
+      <track-favorite-icon
+        v-if="store.state.auth.authenticated"
+        ghost
+        :track="track"
+      />
+    </div>
 
     <!-- 7. column: duration -->
     <div

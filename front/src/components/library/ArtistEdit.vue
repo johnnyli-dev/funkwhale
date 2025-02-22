@@ -26,23 +26,26 @@ const canEdit = store.state.auth.availablePermissions.library
 </script>
 
 <template>
-<Layout stack>
-  <Spacer />
-  <Section no-items alignLeft
-    :h2="canEdit
-          ? t('components.library.ArtistEdit.header.edit')
-          : t('components.library.ArtistEdit.header.suggest')
-          "
-  />
-  <Alert yellow
-    v-if="!object.is_local"
-  >
-    {{ t('components.library.ArtistEdit.message.remote') }}
-  </Alert>
-  <edit-form
-    v-else
-    :object-type="objectType"
-    :object="object"
-  />
-</Layout>
+  <Layout stack>
+    <Spacer />
+    <Section
+      no-items
+      align-left
+      :h2="canEdit
+        ? t('components.library.ArtistEdit.header.edit')
+        : t('components.library.ArtistEdit.header.suggest')
+      "
+    />
+    <Alert
+      v-if="!object.is_local"
+      yellow
+    >
+      {{ t('components.library.ArtistEdit.message.remote') }}
+    </Alert>
+    <edit-form
+      v-else
+      :object-type="objectType"
+      :object="object"
+    />
+  </Layout>
 </template>

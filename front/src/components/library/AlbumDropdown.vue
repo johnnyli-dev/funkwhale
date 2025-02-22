@@ -16,7 +16,7 @@ import Button from '~/components/ui/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import DangerousButton from '~/components/common/DangerousButton.vue'
-import OptionsButton from "~/components/ui/button/Options.vue"
+import OptionsButton from '~/components/ui/button/Options.vue'
 
 interface Events {
   (e: 'remove'): void
@@ -60,9 +60,10 @@ const open = ref(false)
 
 <template>
   <span>
-    <Modal :title="t('components.library.AlbumDropdown.modal.embed.header')"
+    <Modal
       v-if="isEmbedable"
       v-model="showEmbedModal"
+      :title="t('components.library.AlbumDropdown.modal.embed.header')"
       :cancel="t('components.library.AlbumDropdown.button.cancel')"
     >
       <div class="scrolling content">
@@ -78,13 +79,13 @@ const open = ref(false)
       <template #default="{ toggleOpen }">
         <OptionsButton
           :title="labels.more"
-          isSquare
+          is-square
           @click="toggleOpen()"
         />
       </template>
 
       <template #items>
-      <PopoverItem
+        <PopoverItem
           v-if="domain != store.getters['instance/domain']"
           :to="object.fid"
           icon="bi-box-arrow-up-right"
@@ -95,8 +96,8 @@ const open = ref(false)
 
         <PopoverItem
           v-if="isEmbedable"
-          @click="showEmbedModal = !showEmbedModal"
           icon="bi-code"
+          @click="showEmbedModal = !showEmbedModal"
         >
           {{ t('components.library.AlbumDropdown.button.embed') }}
         </PopoverItem>
@@ -131,14 +132,14 @@ const open = ref(false)
 
         <PopoverItem
           v-if="artistCredit[0] &&
-                 store.state.auth.authenticated &&
-                 artistCredit[0].artist.channel &&
-                 artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername"
+            store.state.auth.authenticated &&
+            artistCredit[0].artist.channel &&
+            artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername"
         >
           <DangerousButton
             :is-loading="isLoading"
-            @confirm="remove()"
             icon="bi-trash"
+            @confirm="remove()"
           >
             {{ t('components.library.AlbumDropdown.button.delete') }}
           </DangerousButton>
@@ -152,8 +153,8 @@ const open = ref(false)
             channel: artistCredit[0]?.artist.channel
           })"
           :key="obj.target.type + obj.target.id"
-          @click="report(obj)"
           icon="bi-flag"
+          @click="report(obj)"
         >
           {{ obj.label }}
         </PopoverItem>

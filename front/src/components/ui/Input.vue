@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useI18n } from 'vue-i18n';
-import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
-import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from "~/composables/color.ts";
+import { useI18n } from 'vue-i18n'
+import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
+import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from '~/composables/color.ts'
 
-import Button from "~/components/ui/Button.vue"
-import Layout from "~/components/ui/Layout.vue"
+import Button from '~/components/ui/Button.vue'
+import Layout from '~/components/ui/Layout.vue'
 
 const { icon, placeholder, ...props } = defineProps<{
     icon?: string;
@@ -15,8 +15,8 @@ const { icon, placeholder, ...props } = defineProps<{
     numeric?: true;
     label?: string;
     autofocus?: boolean;
-    reset?: () => void;
-  } & (ColorProps | DefaultProps | PastelProps )
+    reset?:() => void;
+  } & (ColorProps | DefaultProps | PastelProps)
     & VariantProps
     & RaisedProps>()
 
@@ -32,9 +32,9 @@ onKeyboardShortcut('escape', () => showPassword.value = false)
 // TODO: Implement `copy password` button?
 
 const attributes = computed(() => ({
-  ...(props.password && !showPassword.value? {type: 'password'} : {}),
-  ...(props.search? {type: 'search'} : {}),
-  ...(props.numeric? {type: 'numeric'} : {}),
+  ...(props.password && !showPassword.value ? { type: 'password' } : {}),
+  ...(props.search ? { type: 'search' } : {}),
+  ...(props.numeric ? { type: 'numeric' } : {})
 }))
 
 const { t } = useI18n()
@@ -42,49 +42,67 @@ const { t } = useI18n()
 const input = ref()
 
 onMounted(() => {
-  if (props.autofocus) input.value.focus();
+  if (props.autofocus) input.value.focus()
 })
 
 const model = defineModel<string|number>({ required: true })
 </script>
 
 <template>
-	<Layout stack no-gap label
+  <Layout
+    stack
+    no-gap
+    label
     :class="{ 'has-icon': !!icon }"
     class="funkwhale input"
+  >
+    <span
+      v-if="$slots['label']"
+      class="label"
     >
-    <span v-if="$slots['label']" class="label">
       <slot name="label" />
     </span>
 
-    <span v-if="props.label" class="label">
+    <span
+      v-if="props.label"
+      class="label"
+    >
       {{ props.label }}
     </span>
 
     <input
       v-bind="{...$attrs, ...attributes, ...color(props, ['solid', 'default', 'secondary'])()}"
-      v-model="model"
       ref="input"
+      v-model="model"
       :autofocus="autofocus || undefined"
       :placeholder="placeholder"
       @click.stop
       @blur="showPassword = false"
-    />
+    >
 
     <!-- Left side icon -->
 
-    <div v-if="icon" class="prefix">
+    <div
+      v-if="icon"
+      class="prefix"
+    >
       <i :class="['bi', icon]" />
     </div>
 
     <!-- Search -->
-    <div v-if="props.search" class="prefix">
+    <div
+      v-if="props.search"
+      class="prefix"
+    >
       <i class="bi bi-search" />
     </div>
 
     <!-- Right side -->
 
-    <div v-if="$slots['input-right']" class="input-right">
+    <div
+      v-if="$slots['input-right']"
+      class="input-right"
+    >
       <span class="span-right">
         <slot name="input-right" />
       </span>
@@ -96,17 +114,19 @@ const model = defineModel<string|number>({ required: true })
       style="background:transparent; border:none; appearance:none;"
       role="switch"
       type="button"
+      class="input-right show-password"
+      title="toggle visibility"
       @click="showPassword = !showPassword"
       @blur="(e) => { console.log(e.relatedTarget); if (e.relatedTarget && 'value' in e.relatedTarget && e.relatedTarget.value === model) showPassword = showPassword; else showPassword = false; }"
-      class="input-right show-password" title="toggle visibility"
     >
       <i class="bi bi-eye" />
     </button>
 
     <!-- Search -->
     <Button
-      solid primary
       v-if="props.search"
+      solid
+      primary
       class="input-right search"
     >
       {{ t('components.Sidebar.link.search') }}
@@ -115,11 +135,13 @@ const model = defineModel<string|number>({ required: true })
     <!-- Reset -->
 
     <Button
-      ghost primary square-small
       v-if="props.reset"
+      ghost
+      primary
+      square-small
       icon="bi-arrow-counterclockwise"
       class="input-right reset"
-      :onClick="reset"
+      :on-click="reset"
       :title="t('components.library.EditForm.button.reset')"
     />
   </Layout>

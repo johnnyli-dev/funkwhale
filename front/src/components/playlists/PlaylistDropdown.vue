@@ -102,42 +102,43 @@ const showDeleteModal = ref(false)
 </script>
 <template>
   <span>
-  <Popover v-model:open="open">
-    <template #default="{ toggleOpen }">
-      <OptionsButton @click="toggleOpen" />
-    </template>
-    <template #items>
-      <PopoverItem
-        v-if="playlist.privacy_level === 'everyone' && playlist.is_playable"
-        icon="bi-code-slash"
-        @click="showEmbedModal = !showEmbedModal"
-      >
-        {{ t('views.playlists.Detail.button.embed') }}
-      </PopoverItem>
-      <PopoverItem destructive
-        v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
-        icon="bi-trash"
-        :action="deletePlaylist"
-        @click="showDeleteModal = !showDeleteModal"
-      >
-        {{ t('views.playlists.Detail.button.delete') }}
-      </PopoverItem>
-      <PopoverItem
-        icon="bi-download"
-        @click="exportPlaylist"
-      >
-        {{ labels.export }}
-      </PopoverItem>
+    <Popover v-model:open="open">
+      <template #default="{ toggleOpen }">
+        <OptionsButton @click="toggleOpen" />
+      </template>
+      <template #items>
+        <PopoverItem
+          v-if="playlist.privacy_level === 'everyone' && playlist.is_playable"
+          icon="bi-code-slash"
+          @click="showEmbedModal = !showEmbedModal"
+        >
+          {{ t('views.playlists.Detail.button.embed') }}
+        </PopoverItem>
+        <PopoverItem
+          v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
+          destructive
+          icon="bi-trash"
+          :action="deletePlaylist"
+          @click="showDeleteModal = !showDeleteModal"
+        >
+          {{ t('views.playlists.Detail.button.delete') }}
+        </PopoverItem>
+        <PopoverItem
+          icon="bi-download"
+          @click="exportPlaylist"
+        >
+          {{ labels.export }}
+        </PopoverItem>
 
-      <PopoverItem
-        v-if="store.state.auth.authenticated && playlist.actor.full_username === store.state.auth.fullUsername"
-        icon="bi-upload"
-        @click="triggerFileInput"
-      >
-        {{ labels.import }}
-      </PopoverItem>
-    </template>
-  </Popover>
+        <PopoverItem
+          v-if="store.state.auth.authenticated && playlist.actor.full_username === store.state.auth.fullUsername"
+          icon="bi-upload"
+          @click="triggerFileInput"
+        >
+          {{ labels.import }}
+        </PopoverItem>
+      </template>
+    </Popover>
 
     <!-- Hidden file input, triggered by the button click -->
     <input
@@ -182,7 +183,7 @@ const showDeleteModal = ref(false)
     </template>
     <template #actions>
       <Button @click="showDeleteModal = false">
-      {{ t('views.playlists.Detail.button.cancel') }}
+        {{ t('views.playlists.Detail.button.cancel') }}
       </Button>
       <Button
         destructive
@@ -192,5 +193,4 @@ const showDeleteModal = ref(false)
       </Button>
     </template>
   </Modal>
-
 </template>

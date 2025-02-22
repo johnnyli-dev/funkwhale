@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, ref, watchEffect } from 'vue'
-import { POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys';
+import { POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys'
 
 import Popover from '../Popover.vue'
 import PopoverItem from './PopoverItem.vue'
@@ -18,12 +18,15 @@ watchEffect(() => {
 </script>
 
 <template>
-  <Popover v-model:open="open" positioning="horizontal">
+  <Popover
+    v-model:open="open"
+    positioning="horizontal"
+  >
     <PopoverItem
-      @click="open = !open"
-      @internal:id="id = $event"
       :parent-popover-context="context"
       class="submenu"
+      @click="open = !open"
+      @internal:id="id = $event"
     >
       <slot />
 

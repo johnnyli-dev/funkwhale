@@ -1,5 +1,5 @@
-import type { Entries, Entry, KeysOfUnion } from "type-fest"
-import type { HTMLAttributes } from "vue";
+import type { Entries, Entry, KeysOfUnion } from 'type-fest'
+import type { HTMLAttributes } from 'vue'
 
 export type AlignmentProps = {
   alignText?: 'left' | 'center' | 'right' | 'stretch' | 'space-out',
@@ -13,7 +13,7 @@ export type Key = KeysOfUnion<AlignmentProps>
 const styles = {
   center: 'place-content: center center; place-self: center center;',
   stretch: 'place-content: stretch stretch; place-self: stretch stretch;',
-  alignText: (a:AlignmentProps['alignText'])=>({
+  alignText: (a:AlignmentProps['alignText']) => ({
     left: 'justify-content: flex-start;',
     center: 'place-content: center;',
     baseline: 'align-items: baseline;',
@@ -21,7 +21,7 @@ const styles = {
     stretch: 'place-content: stretch;',
     'space-out': 'place-content: space-between;'
   }[a!]),
-  alignSelf: (a:AlignmentProps['alignSelf'])=> ({
+  alignSelf: (a:AlignmentProps['alignSelf']) => ({
     start: 'align-self: flex-start;',
     center: 'align-self: center;',
     end: 'align-self: flex-end;',
@@ -29,7 +29,7 @@ const styles = {
     baseline: 'align-self: baseline;',
     stretch: 'align-self: stretch;'
   }[a!]),
-  alignItems: (a:AlignmentProps['alignSelf'])=> ({
+  alignItems: (a:AlignmentProps['alignSelf']) => ({
     start: 'align-items: flex-start;',
     center: 'align-items: center;',
     end: 'align-items: flex-end;',
@@ -37,32 +37,34 @@ const styles = {
     baseline: 'align-items: baseline;',
     stretch: 'align-items: stretch;'
   }[a!])
-} as const;
+} as const
 
 const getStyle = (props : Partial<AlignmentProps>) => ([key, value]: Entry<AlignmentProps>) =>
   (
-  typeof styles[key] === 'function' ?
-    (styles[key](
-      // We know that props[key] is a value accepted by styles[key]. The ts compiler is not so smart.
-      // @ts-ignore
-      (key in props && props[key]) ?
-        props[((props[key]), (key))]
-      : value
-    ))
-  : styles[key]
+    typeof styles[key] === 'function'
+      ? (styles[key](
+          // We know that props[key] is a value accepted by styles[key]. The ts compiler is not so smart.
+          // @ts-ignore
+          (key in props && props[key])
+            ? props[((props[key]), (key))]
+            : value
+        ))
+      : styles[key]
   )
 
 const merge = (rules: string[]) => (attributes: HTMLAttributes = {}) =>
-  rules.length === 0 ? attributes : ({
-    ...attributes,
-    style: rules.join(' ')+('style' in attributes ? attributes.style + ' ' : '')
-  })
+  rules.length === 0
+    ? attributes
+    : ({
+        ...attributes,
+        style: rules.join(' ') + ('style' in attributes ? attributes.style + ' ' : '')
+      })
 
 // All keys are exclusive
 const conflicts: Set<Key>[] = [
   new Set(['center', 'stretch']),
   new Set(['alignText']),
-  new Set(['alignSelf']),
+  new Set(['alignSelf'])
 ]
 
 /**
@@ -81,19 +83,19 @@ const conflicts: Set<Key>[] = [
 export const align = <TProps extends Partial<AlignmentProps>>(
   props: TProps,
   defaults: Partial<AlignmentProps> = {}
-) => merge (
-  ((Object.entries(props) as Entries<TProps>).reduce(
-    ((acc, [key, value]) =>
-      value && key in styles ?
-        acc.filter(([accKey, _]) => !conflicts.find(set => set.has(accKey) && set.has(key)))
-          .concat([[key, value]])
-        : acc
-    ),
+) => merge(
+    ((Object.entries(props) as Entries<TProps>).reduce(
+      (acc, [key, value]) =>
+        value && key in styles
+          ? acc.filter(([accKey, _]) => !conflicts.find(set => set.has(accKey) && set.has(key)))
+            .concat([[key, value]])
+          : acc
+      ,
     (Object.entries(defaults)) as Entries<Partial<AlignmentProps>>
-  )).map(getStyle(props))
-)
+    )).map(getStyle(props))
+  )
 
 const trace = <T extends unknown>(a:T):T => {
-  console.log(a);
-  return a;
+  console.log(a)
+  return a
 }

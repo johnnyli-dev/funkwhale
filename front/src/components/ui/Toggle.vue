@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { color } from "~/composables/color";
+import { color } from '~/composables/color'
 
 const { big } = defineProps<{
   big?: boolean
@@ -7,20 +7,22 @@ const { big } = defineProps<{
 }>()
 
 const isOn = defineModel<boolean>()
-const diameter = big? '28px' : '20px'
+const diameter = big ? '28px' : '20px'
 </script>
 
 <template>
   <label
     :class="[$style.toggle, 'funkwhale']"
     v-bind="color({}, ['interactive', 'raised'])"
-    :checked = "isOn || undefined"
+    :checked="isOn || undefined"
   >
-    <input type="checkbox" v-model="isOn"
+    <input
+      v-model="isOn"
+      type="checkbox"
       style="opacity: 0; /* Hide even before stylesheet is loaded */"
-    />
+    >
     <span v-if="label">{{ label }}</span>
-</label>
+  </label>
 </template>
 
 <style module lang="scss">

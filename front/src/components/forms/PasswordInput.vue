@@ -45,9 +45,10 @@ const copyPassword = () => {
 
 <template>
   <div>
-    <Input password
+    <Input
       :id="fieldId"
       v-model="value"
+      password
       required
     >
       <template #input-right>

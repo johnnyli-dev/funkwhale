@@ -48,15 +48,16 @@ onMounted(() => {
   <main
     v-title="labels.confirm"
     class="main"
->
+  >
     <h2>{{ labels.confirm }}</h2>
     <form
       v-if="!success"
       class="ui form"
       @submit.prevent="submit()"
     >
-      <Alert red
+      <Alert
         v-if="errors.length > 0"
+        red
       >
         <h4 class="header">
           {{ t('views.auth.EmailConfirm.header.failure') }}
@@ -90,8 +91,9 @@ onMounted(() => {
         {{ labels.confirm }}
       </Button>
     </form>
-    <Alert green
+    <Alert
       v-else
+      green
     >
       <h4 class="header">
         {{ t('views.auth.EmailConfirm.header.success') }}

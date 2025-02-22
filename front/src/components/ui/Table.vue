@@ -1,17 +1,23 @@
 <script setup lang="ts" generic="T extends string">
 defineProps<{
-  gridTemplateColumns: (`${number}${'px' | 'fr'}` | 'auto')[]
+  gridTemplateColumns:(`${number}${'px' | 'fr'}` | 'auto')[]
   headerProps?: { [key: string]: unknown }
-}>();
+}>()
 </script>
 
 <template>
-<section :class="$style.table" :style="`grid-template-columns: ${gridTemplateColumns.join(' ')};`">
-  <span :class="$style['table-header']" v-bind="headerProps">
-    <slot name="header" />
-  </span>
-  <slot />
-</section>
+  <section
+    :class="$style.table"
+    :style="`grid-template-columns: ${gridTemplateColumns.join(' ')};`"
+  >
+    <span
+      :class="$style['table-header']"
+      v-bind="headerProps"
+    >
+      <slot name="header" />
+    </span>
+    <slot />
+  </section>
 </template>
 
 <style module>

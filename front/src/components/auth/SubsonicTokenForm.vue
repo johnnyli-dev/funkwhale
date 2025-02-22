@@ -108,15 +108,17 @@ fetchToken()
         {{ t('components.auth.SubsonicTokenForm.link.apps') }}
       </a>
     </p>
-    <Alert green
+    <Alert
       v-if="success"
+      green
     >
       <h4 class="header">
         {{ successMessage }}
       </h4>
     </Alert>
-    <Alert red
+    <Alert
       v-if="subsonicEnabled && errors.length > 0"
+      red
       role="alert"
     >
       <h4 class="header">
@@ -164,8 +166,8 @@ fetchToken()
         </template>
       </DangerousButton>
       <Button
-        primary
         v-else
+        primary
         :is-loading="isLoading"
         @click="requestNewToken"
       >

@@ -172,8 +172,8 @@ const remove = async () => {
     <dangerous-button
       v-if="library"
       style="float: right;"
-      @confirm="remove"
       :title="t('views.content.libraries.Form.modal.delete.header')"
+      @confirm="remove"
     >
       {{ t('views.content.libraries.Form.button.delete') }}
       <template #modal-content>

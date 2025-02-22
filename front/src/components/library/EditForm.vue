@@ -13,9 +13,9 @@ import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Input from '~/components/ui/Input.vue'
-import Textarea from "~/components/ui/Textarea.vue"
-import Pills from "~/components/ui/Pills.vue"
-import Alert from "~/components/ui/Alert.vue"
+import Textarea from '~/components/ui/Textarea.vue'
+import Pills from '~/components/ui/Pills.vue'
+import Alert from '~/components/ui/Alert.vue'
 
 import AttachmentInput from '~/components/common/AttachmentInput.vue'
 import useEditConfigs from '~/composables/moderation/useEditConfigs'
@@ -137,23 +137,29 @@ const resetField = (fieldId: string) => {
 </script>
 
 <template>
-  <Alert green v-if="submittedMutation">
-      <h4 class="header">
-        {{ t('components.library.EditForm.header.success') }}
-      </h4>
+  <Alert
+    v-if="submittedMutation"
+    green
+  >
+    <h4 class="header">
+      {{ t('components.library.EditForm.header.success') }}
+    </h4>
     <edit-card
       :obj="submittedMutation"
       :current-state="currentState"
     />
     <Button
-      solid primary
+      solid
+      primary
       @click.prevent="submittedMutation = null"
     >
       {{ t('components.library.EditForm.button.new') }}
     </Button>
   </Alert>
-  <Layout gap-32 v-else>
-
+  <Layout
+    v-else
+    gap-32
+  >
     <!-- Previous edits -->
 
     <edit-list
@@ -163,7 +169,7 @@ const resetField = (fieldId: string) => {
       :current-state="currentState"
     >
       <div>
-      <!--TODO: Use Section component with conditional headlines and action buttons-->
+        <!--TODO: Use Section component with conditional headlines and action buttons-->
         <template v-if="showPendingReview">
           {{ t('components.library.EditForm.header.unreviewed') }}
           <Button
@@ -196,11 +202,14 @@ const resetField = (fieldId: string) => {
 
     <!-- Add new edits -->
 
-    <form class="ui form" style="display: contents;"
+    <form
+      class="ui form"
+      style="display: contents;"
       @submit.prevent="submit()"
     >
-      <Alert red
+      <Alert
         v-if="errors.length > 0"
+        red
         role="alert"
       >
         <h4 class="header">
@@ -215,15 +224,18 @@ const resetField = (fieldId: string) => {
           </li>
         </ul>
       </Alert>
-      <Alert red
+      <Alert
         v-if="!canEdit"
+        red
       >
         {{ t('components.library.EditForm.message.noPermission') }}
       </Alert>
-      <Layout stack gap-8
-        v-if="values"
+      <Layout
         v-for="fieldConfig in config.fields"
+        v-if="values"
         :key="fieldConfig.id"
+        stack
+        gap-8
         class="ui field"
       >
         <template v-if="fieldConfig.type === 'text'">
@@ -259,10 +271,10 @@ const resetField = (fieldId: string) => {
         </template>
         <template v-else-if="fieldConfig.type === 'content'">
           <Textarea
-            :label="fieldConfig.label"
             v-model="values[fieldConfig.id].text"
+            :label="fieldConfig.label"
             :field-id="fieldConfig.id"
-            initialLines="3"
+            initial-lines="3"
           />
         </template>
         <!-- TODO: Style Attachment Input -->
@@ -281,9 +293,9 @@ const resetField = (fieldId: string) => {
         <template v-else-if="fieldConfig.type === 'tags'">
           <Pills
             :id="fieldConfig.id"
-            :label="fieldConfig.label"
             ref="tags"
             v-model="values[fieldConfig.id]"
+            :label="fieldConfig.label"
             required="fieldConfig.required"
           >
             <Button
@@ -298,7 +310,7 @@ const resetField = (fieldId: string) => {
         <Button
           low-height
           secondary
-          alignSelf="end"
+          align-self="end"
           icon="bi-arrow-counterclockwise"
           form="noop"
           :disabled="fieldValuesChanged(fieldConfig.id) ? undefined : true"
@@ -307,12 +319,12 @@ const resetField = (fieldId: string) => {
           {{ t('components.library.EditForm.button.reset') }}
         </Button>
       </Layout>
-      <Spacer/>
+      <Spacer />
       <Textarea
         id="change-summary"
         v-model="summary"
         name="change-summary"
-        initialLines="3"
+        initial-lines="3"
         :label="t('components.library.EditForm.label.summary')"
         :placeholder="labels.summaryPlaceholder"
       >
@@ -327,7 +339,7 @@ const resetField = (fieldId: string) => {
         </Button>
       </Textarea>
       <Button
-        :isLoading="isLoading"
+        :is-loading="isLoading"
         primary
         :disabled="isLoading || !mutationPayload"
       >

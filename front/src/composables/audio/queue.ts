@@ -123,10 +123,10 @@ export const useQueue = createGlobalState(() => {
       artistId: (track.artist_credit && track.artist_credit[0] && track.artist_credit[0].artist.id) ?? -1,
       albumId: track.album?.id ?? -1,
       coverUrl: (
-        track.cover?.urls.original ||
-        track.album.cover?.urls.original ||
-        track.artist_credit[0].artist.cover?.urls.original ||
-        new URL('../../assets/audio/default-cover.png', import.meta.url).href
+        track.cover?.urls.original
+        || track.album.cover?.urls.original
+        || track.artist_credit[0].artist.cover?.urls.original
+        || new URL('../../assets/audio/default-cover.png', import.meta.url).href
       ).toString(),
       sources: track.uploads.map(upload => ({
         uuid: upload.uuid,

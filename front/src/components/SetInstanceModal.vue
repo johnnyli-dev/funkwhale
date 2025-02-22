@@ -65,8 +65,9 @@ const checkAndSwitch = async (url: string) => {
 </script>
 
 <template>
-  <Modal :title="t('views.ChooseInstance.header.chooseInstance')"
+  <Modal
     v-model="show"
+    :title="t('views.ChooseInstance.header.chooseInstance')"
     @update="isError = false"
   >
     <h3 class="header">

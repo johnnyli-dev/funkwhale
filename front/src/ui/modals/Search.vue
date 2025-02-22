@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { type components } from '~/generated/types.ts'
 import axios from 'axios'
-import { ref, watch } from 'vue';
+import { ref, watch } from 'vue'
 import { refDebounced } from '@vueuse/core'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import { useI18n } from 'vue-i18n'
 import { useModal } from '~/ui/composables/useModal.ts'
-import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
+import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
@@ -17,7 +17,7 @@ import Input from '~/components/ui/Input.vue'
 
 const { t } = useI18n()
 
-const { isOpen, toggle, value:query } = useModal('search', { on: () => '', isOn: (value) => value !== undefined && value !== '' });
+const { isOpen, toggle, value: query } = useModal('search', { on: () => '', isOn: (value) => value !== undefined && value !== '' })
 onKeyboardShortcut('u', () => toggle())
 
 const startRadio = () => {
@@ -56,19 +56,24 @@ watch(queryDebounced, search, { immediate: true })
 </script>
 
 <template>
-  <Modal overPopover
-    title=""
+  <Modal
     v-model="isOpen"
+    over-popover
+    title=""
   >
     <template #topleft>
-      <Input ghost autofocus
-        icon="bi-search"
+      <Input
         v-model="query"
+        ghost
+        autofocus
+        icon="bi-search"
       />
     </template>
     <Layout flex>
       <Spacer grow />
-      <Button @click="startRadio()">{{ t('components.audio.podcast.Modal.button.startRadio') }}</Button>
+      <Button @click="startRadio()">
+        {{ t('components.audio.podcast.Modal.button.startRadio') }}
+      </Button>
     </Layout>
   </Modal>
 </template>

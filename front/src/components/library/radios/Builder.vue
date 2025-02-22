@@ -195,9 +195,9 @@ const save = async () => {
 
 <template>
   <Layout
+    v-title="labels.title"
     stack
     main
-    v-title="labels.title"
   >
     <section>
       <h1>

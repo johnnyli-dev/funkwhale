@@ -27,7 +27,10 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <Layout stack gap-64>
+  <Layout
+    stack
+    gap-64
+  >
     <Header
       align-left
       medium-items
@@ -48,8 +51,8 @@ const { t } = useI18n()
       :url="'history/listenings/'"
       :filters="{ scope: `actor:${object?.full_username}`, ordering: '-creation_date', ...qualityFilters}"
       :websocket-handlers="['Listen']"
-      @count="recentActivity = $event"
       :title="t('components.library.Home.header.recentlyListened')"
+      @count="recentActivity = $event"
     />
     <track-widget
       :url="'favorites/tracks/'"

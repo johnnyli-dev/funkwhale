@@ -60,14 +60,16 @@ const hide = async () => {
 </script>
 
 <template>
-  <Modal v-model="show"
+  <Modal
+    v-model="show"
     :title="type==='artist' ? t('components.moderation.FilterModal.header.modal', {name: target?.name}) : errors.length > 0 ? t('components.moderation.FilterModal.header.failure') : ''"
     :cancel="t('components.moderation.FilterModal.button.cancel')"
   >
     <div class="scrolling content">
       <div class="description">
-        <Alert red
+        <Alert
           v-if="errors.length > 0"
+          red
         >
           <ul class="list">
             <li

@@ -76,22 +76,22 @@ fetchData()
     </template>
     <template v-if="nextPage">
       <Button
-        secondary
         v-if="nextPage"
+        secondary
         @click="fetchData(nextPage)"
       >
         {{ t('components.audio.ChannelSeries.button.showMore') }}
       </Button>
     </template>
   </Layout>
-    <template v-if="!isLoading && albums.length === 0">
-      <empty-state
-        :refresh="true"
-        @refresh="fetchData()"
-      >
-        <p>
-          {{ t('components.audio.ChannelSeries.help.subscribe') }}
-        </p>
-      </empty-state>
-    </template>
+  <template v-if="!isLoading && albums.length === 0">
+    <empty-state
+      :refresh="true"
+      @refresh="fetchData()"
+    >
+      <p>
+        {{ t('components.audio.ChannelSeries.help.subscribe') }}
+      </p>
+    </empty-state>
+  </template>
 </template>

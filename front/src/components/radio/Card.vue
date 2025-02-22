@@ -23,8 +23,8 @@ const pastel = usePastel(() => props.color)
   <fw-card
     :title="radio.name"
     :class="pastel"
-    @click="navigate"
     class="radio-card"
+    @click="navigate"
   >
     <template #image>
       <div class="cover-name">

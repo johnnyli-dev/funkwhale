@@ -45,16 +45,16 @@ const bgcolors = ref([
   '#292525',
   '#403a3b',
   '#322f2f'
-]);
+])
 
-function shuffleArray(array: string[]): string[] {
-  return [...array].sort(() => Math.random() - 0.5);
+function shuffleArray (array: string[]): string[] {
+  return [...array].sort(() => Math.random() - 0.5)
 }
 
-const randomizedColors = computed(() => shuffleArray(bgcolors.value));
+const randomizedColors = computed(() => shuffleArray(bgcolors.value))
 
 const goToPlaylist = () => {
-  router.push({name: 'library.playlists.detail', params: {id: props.playlist.id}})
+  router.push({ name: 'library.playlists.detail', params: { id: props.playlist.id } })
 }
 
 const updatedTitle = computed(() => {
@@ -72,7 +72,7 @@ const updatedAgo = computed(() => moment(props.playlist.modification_date).fromN
   >
     <template #topright>
       <PlayButton
-        iconOnly
+        icon-only
         :is-playable="playlist.is_playable"
         :playlist="playlist"
       />
@@ -86,7 +86,7 @@ const updatedAgo = computed(() => moment(props.playlist.modification_date).fromN
           v-lazy="url"
           :alt="playlist.name"
           :style="{ backgroundColor: randomizedColors[idx % randomizedColors.length] }"
-        />
+        >
       </div>
     </template>
 

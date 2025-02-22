@@ -14,7 +14,7 @@ const props = defineProps<Props>()
 
 const { currentTitle, tabs } = inject(TABS_INJECTION_KEY, {
   currentTitle: ref(props.title),
-  tabs: [],
+  tabs: []
 })
 
 whenever(() => !tabs.includes(props), () => {
@@ -23,7 +23,10 @@ whenever(() => !tabs.includes(props), () => {
 </script>
 
 <template>
-	<div v-if="currentTitle === title" class="tab-content">
+  <div
+    v-if="currentTitle === title"
+    class="tab-content"
+  >
     <slot />
   </div>
 </template>

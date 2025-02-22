@@ -107,8 +107,9 @@ const getAttachmentUrl = (uuid: string) => {
 
 <template>
   <div class="ui form">
-    <Alert red
+    <Alert
       v-if="errors.length > 0"
+      red
       role="alert"
     >
       <h4 class="header">
@@ -160,7 +161,7 @@ const getAttachmentUrl = (uuid: string) => {
               type="file"
               accept="image/png,image/jpeg"
               @change="submit"
-            />
+            >
           </div>
           <div class="ui very small hidden divider" />
           <p>

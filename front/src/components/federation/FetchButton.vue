@@ -80,8 +80,9 @@ const { start: startPolling } = useTimeoutFn(poll, 1000, { immediate: false })
     <div>
       <slot />
     </div>
-    <Modal :title="t('components.federation.FetchButton.header.refresh')"
+    <Modal
       v-model="showModal"
+      :title="t('components.federation.FetchButton.header.refresh')"
       class="small"
       :cancel="t('components.federation.FetchButton.button.close')"
     >

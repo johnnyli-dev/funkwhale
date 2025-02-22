@@ -88,6 +88,8 @@ const toggleRadio = () => {
     :square="store.state.auth.authenticated && type === 'custom'"
     @click="toggleRadio"
   >
-    <div v-if="!playOnly">{{ buttonLabel }}</div>
+    <div v-if="!playOnly">
+      {{ buttonLabel }}
+    </div>
   </Button>
 </template>

@@ -9,7 +9,6 @@ import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 
-
 interface Events {
   (e: 'update:modelValue', value: string[]): void
   (e: 'import'): void
@@ -37,7 +36,7 @@ const handleClick = (entry: FSEntry) => {
 
   value.value.push(entry.name)
 }
-const path = computed (() => props.data.root + '/' + value.value.join('/'))
+const path = computed(() => props.data.root + '/' + value.value.join('/'))
 </script>
 
 <template>

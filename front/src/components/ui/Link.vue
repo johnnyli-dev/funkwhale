@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, useSlots } from 'vue'
 
 import { type RouterLinkProps, RouterLink, useLink } from 'vue-router'
-import { type ColorProps, type DefaultProps, type VariantProps, color, isNoColors } from '~/composables/color';
+import { type ColorProps, type DefaultProps, type VariantProps, color, isNoColors } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'
 import { type AlignmentProps, align } from '~/composables/alignment'
 
@@ -19,7 +19,7 @@ const props = defineProps<{
   autofocus? : boolean
   forceUnderline? : true
 } & RouterLinkProps
-  & (ColorProps | DefaultProps)
+  &(ColorProps | DefaultProps)
   & VariantProps
   & WidthProps
   & AlignmentProps>()
@@ -42,25 +42,26 @@ const isIconOnly = computed(() =>
     !useSlots().default
       || 'square' in props && props.square
       || 'squareSmall' in props && props.squareSmall
-    )
   )
+)
 
 const button = ref()
 
 onMounted(() => {
-  if (props.autofocus) button.value.focus();
+  if (props.autofocus) button.value.focus()
 })
 </script>
 
 <template>
-  <component :is="isExternalLink ? 'a' : RouterLink"
+  <component
+    :is="isExternalLink ? 'a' : RouterLink"
     v-bind="
       color(props, ['interactive'])(
-      width(props,
-        isNoColors(props) ? [] : ['normalHeight', 'solid' in props ? 'buttonWidth' : 'auto']
-      )(
-      align(props, 'solid' in props ? {alignText: 'center'} : {})(
-      )))"
+        width(props,
+              isNoColors(props) ? [] : ['normalHeight', 'solid' in props ? 'buttonWidth' : 'auto']
+        )(
+          align(props, 'solid' in props ? {alignText: 'center'} : {})(
+          )))"
     ref="button"
     :autofocus="autofocus || undefined"
     :class="[
@@ -75,7 +76,10 @@ onMounted(() => {
     :to="isExternalLink ? undefined : to"
     :target="isExternalLink ? '_blank' : undefined"
   >
-    <i v-if="icon" :class="['bi', icon]" />
+    <i
+      v-if="icon"
+      :class="['bi', icon]"
+    />
 
     <span>
       <slot />

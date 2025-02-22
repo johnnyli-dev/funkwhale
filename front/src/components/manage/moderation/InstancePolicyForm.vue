@@ -241,8 +241,8 @@ const remove = async () => {
     <dangerous-button
       v-if="object"
       style="float: right;"
-      @confirm="remove"
       :title="t('components.manage.moderation.InstancePolicyForm.modal.delete.header')"
+      @confirm="remove"
     >
       {{ t('components.manage.moderation.InstancePolicyForm.button.delete') }}
       <template #modal-content>

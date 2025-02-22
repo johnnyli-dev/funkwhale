@@ -30,7 +30,7 @@ const obj = computed(() => result.value?.results[0] ?? null)
 
 const isLoading = ref(false)
 
-watch (show, (newValue) => {
+watch(show, (newValue) => {
   if (newValue) fetchData()
 })
 
@@ -72,8 +72,9 @@ const fetchData = async () => {
     <slot>
       {{ t('components.manage.moderation.InstancePolicyModal.button.show') }}
     </slot>
-    <Modal :title="t('components.manage.moderation.InstancePolicyModal.modal.manage.header', {obj: target})"
+    <Modal
       v-model="show"
+      :title="t('components.manage.moderation.InstancePolicyModal.modal.manage.header', {obj: target})"
       :cancel="t('components.manage.moderation.InstancePolicyModal.button.close')"
     >
       <div class="content">

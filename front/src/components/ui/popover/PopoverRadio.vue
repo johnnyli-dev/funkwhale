@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PopoverRadioItem from './PopoverRadioItem.vue';
+import PopoverRadioItem from './PopoverRadioItem.vue'
 
 import { computed } from 'vue'
 
@@ -11,11 +11,11 @@ const value = defineModel<string>('modelValue', { required: true })
 
 // NOTE: Due to the usage of a ref inside a Proxy, this is reactive.
 const choiceValues = new Proxy<Record<string, boolean>>(Object.create(null), {
-  get(_, key) {
+  get (_, key) {
     return key === value.value
   },
 
-  set(_, key, val) {
+  set (_, key, val) {
     if (!val || typeof key === 'symbol') return false
 
     value.value = key
@@ -25,7 +25,11 @@ const choiceValues = new Proxy<Record<string, boolean>>(Object.create(null), {
 </script>
 
 <template>
-  <PopoverRadioItem v-for="choice of filteredChoices" :key="choice" v-model="choiceValues[choice]">
+  <PopoverRadioItem
+    v-for="choice of filteredChoices"
+    :key="choice"
+    v-model="choiceValues[choice]"
+  >
     {{ choice }}
   </PopoverRadioItem>
 </template>

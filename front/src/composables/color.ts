@@ -1,5 +1,5 @@
-import type { KeysOfUnion } from "type-fest"
-import type { HTMLAttributes } from "vue"
+import type { KeysOfUnion } from 'type-fest'
+import type { HTMLAttributes } from 'vue'
 
 export type DefaultProps =
   | { default?: true }
@@ -48,24 +48,24 @@ const conflicts: Set<Key>[] = [
 ]
 
 const classes = {
-  default: "default",
-  primary: "primary",
-  secondary: "secondary",
-  destructive: "destructive",
-  red: "red",
-  blue: "blue",
-  purple: "purple",
-  green: "green",
-  yellow: "yellow",
-  outline: "outline",
-  ghost: "ghost",
-  solid: "solid",
-  raised: "raised",
-  interactive: "interactive"
+  default: 'default',
+  primary: 'primary',
+  secondary: 'secondary',
+  destructive: 'destructive',
+  red: 'red',
+  blue: 'blue',
+  purple: 'purple',
+  green: 'green',
+  yellow: 'yellow',
+  outline: 'outline',
+  ghost: 'ghost',
+  solid: 'solid',
+  raised: 'raised',
+  interactive: 'interactive'
 } satisfies Record<Key, string>
 
 const getPrecedence = (searchKey:Key | string) =>
-  Object.entries(classes).findIndex(([key, _])=>key===searchKey)
+  Object.entries(classes).findIndex(([key, _]) => key === searchKey)
 
 /**
  * @param props A superset of `{ Key? : true }`
@@ -75,10 +75,12 @@ export const isNoColors = (props: Partial<Props>) =>
   !color(props)().class
 
 const merge = (classes: string[]) => (attributes: HTMLAttributes = {}) =>
-  classes.length === 0 ? attributes : ({
-    ...attributes,
-    class: classes.join(' ') + ('class' in attributes ? attributes.class + ' ' : '')
-  })
+  classes.length === 0
+    ? attributes
+    : ({
+        ...attributes,
+        class: classes.join(' ') + ('class' in attributes ? attributes.class + ' ' : '')
+      })
 
 /**
  * Add color classes to your component.
@@ -99,14 +101,14 @@ export const color = (props: Partial<Props>, defaults?: Key[]) =>
     Object.entries(props)
       .sort(([a, _], [b, __]) => getPrecedence(a) - getPrecedence(b))
       .reduce(
-      ((acc, [key, value]) =>
-        value && key in classes ?
-          acc.filter(accKey => !conflicts.find(set => set.has(accKey) && set.has(key as Key)))
-            .concat([key as Key])
-          : acc
-      ),
-      defaults || []
-    )
+        (acc, [key, value]) =>
+          value && key in classes
+            ? acc.filter(accKey => !conflicts.find(set => set.has(accKey) && set.has(key as Key)))
+              .concat([key as Key])
+            : acc
+        ,
+        defaults || []
+      )
   )
 
 type ColorSelector =

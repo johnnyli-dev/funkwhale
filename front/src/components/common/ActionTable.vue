@@ -206,11 +206,11 @@ const launchAction = async () => {
                   <dangerous-button
                     v-if="selectAll || currentAction?.isDangerous"
                     :disabled="checked.length === 0 || undefined"
-                    :isLoading="isLoading"
+                    :is-loading="isLoading"
                     :confirm-color="currentAction?.confirmColor ?? 'success'"
                     :aria-label="labels.performAction"
-                    @confirm="launchAction"
                     :title="t('components.common.ActionTable.modal.performAction.header', { action: currentActionName }, affectedObjectsCount)"
+                    @confirm="launchAction"
                   >
                     {{ t('components.common.ActionTable.button.go') }}
                     <template #modal-content>

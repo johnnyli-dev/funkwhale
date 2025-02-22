@@ -15,7 +15,7 @@ interface Events {
   (e: 'created'): void
 }
 
-const channel = defineModel<Channel>({required: true})
+const channel = defineModel<Channel>({ required: true })
 
 const { t } = useI18n()
 
@@ -53,7 +53,8 @@ defineExpose({
 </script>
 
 <template>
-  <Layout form
+  <Layout
+    form
     :class="['ui', {loading: isLoading}, 'form']"
     @submit.stop.prevent
   >

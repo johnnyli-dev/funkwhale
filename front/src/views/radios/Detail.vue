@@ -73,7 +73,10 @@ const deleteRadio = async () => {
 </script>
 
 <template>
-  <Layout stack main>
+  <Layout
+    stack
+    main
+  >
     <Loader
       v-if="isLoading"
       v-title="labels.title"
@@ -118,18 +121,24 @@ const deleteRadio = async () => {
       :h2="t('views.radios.Detail.header.tracks')"
     >
       <track-table :tracks="tracks" />
-        <Pagination
-          v-if="totalTracks > 25"
-          v-model:page="page"
-          :pages="Math.ceil(totalTracks / 25)"
-        />
+      <Pagination
+        v-if="totalTracks > 25"
+        v-model:page="page"
+        :pages="Math.ceil(totalTracks / 25)"
+      />
     </Section>
     <Alert
-      blue
       v-else-if="!isLoading && totalTracks === 0"
+      blue
     >
-      <Layout stack style="text-align: center;">
-        <i class="bi bi-broadcast-pin" style="font-size: 5em;" />
+      <Layout
+        stack
+        style="text-align: center;"
+      >
+        <i
+          class="bi bi-broadcast-pin"
+          style="font-size: 5em;"
+        />
         {{ t('views.radios.Detail.empty.noTracks') }}
         <Button
           v-if="store.state.auth.username === radio?.user.username"

@@ -60,7 +60,7 @@ const continueInBackground = () => {
   return router.push('/upload/running')
 }
 
-//TODO (whole file): Translations
+// TODO (whole file): Translations
 
 // Sorting
 const sortItems = reactive([
@@ -81,11 +81,11 @@ const currentFilter = ref(filterItems[0])
 const modalName = 'upload'
 
 const isOpen = computed({
-  get() {
-    return store.state.ui.modalsOpen.has(modalName);
+  get () {
+    return store.state.ui.modalsOpen.has(modalName)
   },
-  set(value) {
-    store.commit('ui/setModal', [modalName, value]);
+  set (value) {
+    store.commit('ui/setModal', [modalName, value])
   }
 })
 </script>

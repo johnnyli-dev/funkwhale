@@ -5,7 +5,6 @@ import { useStore } from '~/store'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-
 import axios from 'axios'
 
 import NotesThread from '~/components/manage/moderation/NotesThread.vue'

@@ -75,72 +75,85 @@ const submit = async () => {
 </script>
 
 <template>
-  <Layout form stack
+  <Layout
+    form
+    stack
     style="max-width: 600px"
     @submit.prevent="submit()"
   >
-    <Alert red
+    <Alert
       v-if="errors.length > 0"
+      red
     >
       <h4 class="header">
         {{ t('components.auth.LoginForm.header.loginFailure') }}
       </h4>
-      <component :is="errors.length>1 ? 'ul' : 'div'" class="list">
-        <component :is="errors.length>1 ? 'li' : 'div'"
+      <component
+        :is="errors.length>1 ? 'ul' : 'div'"
+        class="list"
+      >
+        <component
+          :is="errors.length>1 ? 'li' : 'div'"
           v-if="errors[0] == 'invalid_credentials' && store.state.instance.settings.moderation.signup_approval_enabled.value"
         >
           {{ t('components.auth.LoginForm.help.approvalRequired') }}
         </component>
-        <component :is="errors.length>1 ? 'li' : 'div'"
-          v-else-if="errors[0] == 'invalid_credentials'">
+        <component
+          :is="errors.length>1 ? 'li' : 'div'"
+          v-else-if="errors[0] == 'invalid_credentials'"
+        >
           {{ t('components.auth.LoginForm.help.invalidCredentials') }}
         </component>
-        <component :is="errors.length>1 ? 'li' : 'div'" v-else>
+        <component
+          :is="errors.length>1 ? 'li' : 'div'"
+          v-else
+        >
           {{ errors[0] }}
         </component>
       </component>
     </Alert>
     <Spacer />
     <template v-if="domain === store.getters['instance/domain']">
-        <Input
-          id="username-field"
-          ref="username"
-          autocomplete="username"
-          v-model="credentials.username"
-          required
-          name="username"
-          type="text"
-          autofocus
-          :placeholder="labels.usernamePlaceholder"
-        >
-          <template #label>
-            {{ t('components.auth.LoginForm.label.username') }}
-            <template v-if="showSignup">
-              <span class="middle pipe symbol" />
-              <router-link :to="{ path: '/signup' }">
-                {{ t('components.auth.LoginForm.link.createAccount') }}
-              </router-link>
-            </template>
-          </template>
-        </Input>
-        <Input password
-          name="password-field"
-          autocomplete="current-password"
-          v-model="credentials.password"
-          field-id="password-field"
-          required
-        >
-          <template #label>
-            {{ t('components.auth.LoginForm.label.password') }}
+      <Input
+        id="username-field"
+        ref="username"
+        v-model="credentials.username"
+        autocomplete="username"
+        required
+        name="username"
+        type="text"
+        autofocus
+        :placeholder="labels.usernamePlaceholder"
+      >
+        <template #label>
+          {{ t('components.auth.LoginForm.label.username') }}
+          <template v-if="showSignup">
             <span class="middle pipe symbol" />
-            <router-link
-              tabindex="1"
-              :to="{ name: 'auth.password-reset', query: { email: credentials.username } }"
-            >
-              {{ t('components.auth.LoginForm.link.resetPassword') }}
+            <router-link :to="{ path: '/signup' }">
+              {{ t('components.auth.LoginForm.link.createAccount') }}
             </router-link>
           </template>
-        </Input>
+        </template>
+      </Input>
+      <Input
+        v-model="credentials.password"
+        password
+        name="password-field"
+        autocomplete="current-password"
+        field-id="password-field"
+        required
+      >
+        <template #label>
+          {{ t('components.auth.LoginForm.label.password') }}
+          <span class="middle pipe symbol" />
+          <router-link
+            tabindex="1"
+            :to="{ name: 'auth.password-reset', query: { email: credentials.username } }"
+          >
+            {{ t('components.auth.LoginForm.link.resetPassword') }}
+          </router-link>
+        </template>
+      </Input>
     </template>
     <template v-else>
       <p>

@@ -15,12 +15,12 @@ const timeAgo = useTimeAgo(new Date(podcast.artist?.modification_date ?? new Dat
   <Card
     :title="podcast.uuid"
     :image="podcast.artist?.cover?.urls.original"
-    @click="navigate"
     class="podcast-card"
+    @click="navigate"
   >
     <a
-      @click.stop="navigate"
       class="funkwhale link"
+      @click.stop="navigate"
     >
       {{ podcast.artist?.name }}
     </a>

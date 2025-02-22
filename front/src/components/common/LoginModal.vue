@@ -32,7 +32,10 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <Modal v-model="show" :title="labels.header">
+  <Modal
+    v-model="show"
+    :title="labels.header"
+  >
     <div
       v-if="cover"
       class="image content"

@@ -6,10 +6,10 @@ import { computed, ref } from 'vue'
 import { useStore } from '~/store'
 import { useRoute } from 'vue-router'
 
-const route = useRoute()
-
 import LoginModal from '~/components/common/LoginModal.vue'
 import Button from '~/components/ui/Button.vue'
+
+const route = useRoute()
 
 interface Events {
   (e: 'unsubscribed'): void

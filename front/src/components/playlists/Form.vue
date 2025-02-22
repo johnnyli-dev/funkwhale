@@ -55,7 +55,7 @@ const privacyLevelChoices = {
   me: sharedLabels.fields.privacy_level.choices.me,
   instance: sharedLabels.fields.privacy_level.choices.instance,
   everyone: sharedLabels.fields.privacy_level.choices.everyone
-} as const satisfies Record<PrivacyLevel, string>;
+} as const satisfies Record<PrivacyLevel, string>
 
 const el = useCurrentElement()
 
@@ -95,7 +95,8 @@ const submit = async () => {
 </script>
 
 <template>
-  <Layout form
+  <Layout
+    form
     @submit.prevent="submit()"
   >
     <h3
@@ -145,7 +146,11 @@ const submit = async () => {
       />
     </div>
     <div class="field">
-    <Slider :options="privacyLevelChoices" v-model="privacyLevel" :label="t('components.playlists.Form.label.visibility')" />
+      <Slider
+        v-model="privacyLevel"
+        :options="privacyLevelChoices"
+        :label="t('components.playlists.Form.label.visibility')"
+      />
     </div>
     <div class="field">
       <span id="updatePlaylistLabel" />

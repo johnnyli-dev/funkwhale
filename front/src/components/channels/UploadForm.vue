@@ -27,7 +27,6 @@ import Link from '~/components/ui/Link.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
-
 interface Events {
   (e: 'status', status: UploadStatus): void
 }
@@ -106,11 +105,14 @@ albums
 const channelDropdownId = ref<Channel['artist']['id'] | null>(null)
 const isLoading = ref(false)
 
-const selectedChannel = computed(()=>
-  props.channel ? props.channel
-  : availableChannels.value.length===0 ? (createEmptyChannel(), null)
-  : availableChannels.value.length===1 ? availableChannels.value[0]
-  : availableChannels.value.find(({artist}) => artist.id === channelDropdownId.value)
+const selectedChannel = computed(() =>
+  props.channel
+    ? props.channel
+    : availableChannels.value.length === 0
+      ? (createEmptyChannel(), null)
+      : availableChannels.value.length === 1
+        ? availableChannels.value[0]
+        : availableChannels.value.find(({ artist }) => artist.id === channelDropdownId.value)
 )
 
 const emptyChannelCreateRequest:components['schemas']['ChannelCreateRequest'] = {
@@ -118,7 +120,7 @@ const emptyChannelCreateRequest:components['schemas']['ChannelCreateRequest'] = 
   username: store.state.auth.username,
   description: null,
   tags: [],
-  content_category: 'music',
+  content_category: 'music'
 }
 
 const createEmptyChannel = async () => {
@@ -127,10 +129,10 @@ const createEmptyChannel = async () => {
       'channels/',
       (emptyChannelCreateRequest satisfies operations['create_channel_2']['requestBody']['content']['application/json'])
     )
-    console.log("Created Channel: ", response.data)
+    console.log('Created Channel: ', response.data)
   } catch (error) {
     errors.value = (error as BackendError).backendErrors
-    console.log("Error:", error)
+    console.log('Error:', error)
   }
 }
 
@@ -150,12 +152,13 @@ const fetchChannels = async () => {
 const albumSelection = ref<{channel: Channel, albumId: Album['id'] | '', albums: Album[]}>
 
 watch(selectedChannel, (channel) =>
-    albumSelection.value =
-      { channel: channel,
-        albumId: '',
-        albums: []
-      }
-  )
+  albumSelection.value
+      = {
+      channel,
+      albumId: '',
+      albums: []
+    }
+)
 
 const channelChange = async (channelId) => {
   selectedChannel.value = channelId
@@ -409,7 +412,7 @@ const labels = computed(() => ({
 }))
 
 const publish = async () => {
-  console.log("starting publish...")
+  console.log('starting publish...')
   isLoading.value = true
 
   errors.value = []
@@ -432,8 +435,7 @@ const publish = async () => {
     //   headers: { 'Authorization': `Bearer ${store.state.auth.oauth}` }
     // })
 
-
-    console.log("Channels Store Before: ", store.state.channels)
+    console.log('Channels Store Before: ', store.state.channels)
 
     // Tell the store that the uploaded files are pending import
     store.commit('channels/publish', {
@@ -441,17 +443,16 @@ const publish = async () => {
       channel: selectedChannel.value
     })
 
-    console.log("Channels Store After: ", store.state.channels)
-
+    console.log('Channels Store After: ', store.state.channels)
   } catch (error) {
     // TODO: Use inferred error type instead of typecasting
     errors.value = (error as BackendError).backendErrors
-    console.log("Error:", error)
+    console.log('Error:', error)
   }
 
   isLoading.value = false
 
-  console.log("...finished publish")
+  console.log('...finished publish')
 }
 
 defineExpose({
@@ -520,7 +521,6 @@ ChannelCreateRequest: {
 */
 </script>
 
-
 <template>
   <Layout
     form
@@ -548,19 +548,28 @@ ChannelCreateRequest: {
     <!-- Select Album and License -->
 
     <div :class="['ui', 'required', 'field']">
-      <label v-if="availableChannels.length === 1" for="channel-dropdown">
+      <label
+        v-if="availableChannels.length === 1"
+        for="channel-dropdown"
+      >
         {{ t('components.channels.UploadForm.label.channel') }}: {{ selectedChannel?.artist.name }}
       </label>
-      <label v-else for="channel-dropdown">
+      <label
+        v-else
+        for="channel-dropdown"
+      >
         {{ t('components.channels.UploadForm.label.channel') }}
       </label>
       <select
         v-if="availableChannels.length > 1"
-        v-model="channelDropdownId"
         id="channel-dropdown"
+        v-model="channelDropdownId"
         class="dropdown"
       >
-        <option  v-for="channel in availableChannels" :value="channel.artist.id">
+        <option
+          v-for="channel in availableChannels"
+          :value="channel.artist.id"
+        >
           {{ channel.artist.name }}
         </option>
       </select>
@@ -575,13 +584,13 @@ ChannelCreateRequest: {
         v-model="values.license"
         :class="['ui', 'field']"
       />
-        <div class="content">
-          <p>
-            <i class="copyright icon" />
-            {{ t('components.channels.UploadForm.help.license') }}
-          </p>
-        </div>
+      <div class="content">
+        <p>
+          <i class="copyright icon" />
+          {{ t('components.channels.UploadForm.help.license') }}
+        </p>
       </div>
+    </div>
 
     <!-- Files to upload -->
     <template v-if="remainingSpace === 0">
@@ -690,10 +699,14 @@ ChannelCreateRequest: {
       v-model:values="uploadImportData[selectedUploadId]"
       :upload="selectedUpload"
     />
-    <Alert blue
+    <Alert
+      blue
       class="ui message"
     >
-      <Layout flex gap-8>
+      <Layout
+        flex
+        gap-8
+      >
         <i class="bi bi-info-circle-fill" />
         {{ t('components.channels.UploadForm.description.extensions', {extensions: store.state.ui.supportedExtensions.join(', ')}) }}
       </Layout>
@@ -710,10 +723,16 @@ ChannelCreateRequest: {
         {{ t('components.channels.UploadForm.message.dragAndDrop') }}
       </div>
       <div class="ui very small divider" />
-      <Button primary icon="bi-folder2-open">
+      <Button
+        primary
+        icon="bi-folder2-open"
+      >
         {{ t('components.channels.UploadForm.label.openBrowser') }}
       </Button>
-      <Spacer class="divider" :size="32" />
+      <Spacer
+        class="divider"
+        :size="32"
+      />
     </file-upload-widget>
   </Layout>
 </template>

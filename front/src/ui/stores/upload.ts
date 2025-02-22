@@ -40,7 +40,7 @@ export class UploadGroupEntry {
     body.append('metadata', JSON.stringify({
       title: this.metadata.tags.title,
       album: { name: this.metadata.tags.album },
-      artist: { name: this.metadata.tags.artist },
+      artist: { name: this.metadata.tags.artist }
     }))
 
     body.append('target', JSON.stringify({

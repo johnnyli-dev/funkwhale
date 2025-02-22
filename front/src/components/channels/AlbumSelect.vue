@@ -27,15 +27,14 @@ const fetchAlbums = async () => {
     }
   })
 
-  console.log("I found another album with artist", model.value.channel.artist.name, ":", response.data.results)
+  console.log('I found another album with artist', model.value.channel.artist.name, ':', response.data.results)
   albums.value = response.data.results
   isLoading.value = false
 }
 
 watch(() => model.value.channel, fetchAlbums, { immediate: true })
 watch(albums, (value) => {
-  if (value.length === 1)
-      selectedAlbumId.value = albums.value[0].id
+  if (value.length === 1) { selectedAlbumId.value = albums.value[0].id }
 })
 </script>
 
@@ -62,7 +61,7 @@ watch(albums, (value) => {
       :value="album.id"
     >
       {{ album.title }}
-        {{ t('components.channels.AlbumSelect.meta.tracks', album.tracks_count) }}
+      {{ t('components.channels.AlbumSelect.meta.tracks', album.tracks_count) }}
     </option>
   </select>
   <Layout stack>
@@ -73,11 +72,11 @@ watch(albums, (value) => {
       icon="bi-plus"
       :to="useModal('album').to"
     >
-    Add Album
-    <AlbumModal
-      v-model="model.channel"
-      @created="fetchAlbums"
-    />
+      Add Album
+      <AlbumModal
+        v-model="model.channel"
+        @created="fetchAlbums"
+      />
     </Link>
   </Layout>
 </template>

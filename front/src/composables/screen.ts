@@ -2,7 +2,7 @@ import {
   type MaybeRefOrGetter,
   createGlobalState,
   toValue,
-  useWindowSize,
+  useWindowSize
 } from '@vueuse/core'
 import { computed } from 'vue'
 

@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import PopoverItem from './PopoverItem.vue';
+import PopoverItem from './PopoverItem.vue'
 
 const value = defineModel<boolean>('modelValue', { required: true })
 </script>
 
 <template>
-  <PopoverItem @click="value = !value" class="checkbox">
+  <PopoverItem
+    class="checkbox"
+    @click="value = !value"
+  >
     <i :class="['bi', value ? 'bi-record-circle' : 'bi-circle']" />
     <slot />
 

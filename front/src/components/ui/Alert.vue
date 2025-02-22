@@ -14,12 +14,15 @@ const props = defineProps<Props>()
     v-bind="{
       ...$attrs,
       ...color(props, ['solid'])(
-         align(props)(
-    ))}"
+        align(props)(
+        ))}"
   >
     <slot />
 
-    <div v-if="$slots.actions" class="actions">
+    <div
+      v-if="$slots.actions"
+      class="actions"
+    >
       <slot name="actions" />
     </div>
   </div>

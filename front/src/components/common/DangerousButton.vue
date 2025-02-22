@@ -13,7 +13,7 @@ interface Events {
 // Note that properties such as [disabled] and 'destructive' | 'primary' are inherited.
 const props = defineProps<{
   title?: string
-  action?: () => void,
+  action?:() => void,
   confirmColor?:'success' | 'danger',
   popoverItem?: boolean
 }>()
@@ -32,16 +32,17 @@ const confirm = () => {
 </script>
 
 <template>
-  <component :is="props.popoverItem ? PopoverItem : Button"
+  <component
+    :is="props.popoverItem ? PopoverItem : Button"
     destructive
-    @click.prevent.stop="showModal = true"
     v-bind="$attrs"
+    @click.prevent.stop="showModal = true"
   >
     <slot />
 
     <Modal
-      destructive
       v-model="showModal"
+      destructive
       :title="title || t('components.common.DangerousButton.header.confirm')"
       :cancel="t('components.common.DangerousButton.button.cancel')"
     >

@@ -70,14 +70,20 @@ const { state: items } = useAsyncState(
       </FwCard>
     </div>
 
-    <FwSelect :items="items" v-model="target" id-key="uuid">
+    <FwSelect
+      v-model="target"
+      :items="items"
+      id-key="uuid"
+    >
       <template #item="{ item }">
         <div class="library-item">
           <div class="box" />
           <div>
             <div>{{ item.name }}</div>
             <div>
-              Shared with <fw-pill color="blue">{{ item.privacy_level }}</fw-pill>
+              Shared with <fw-pill color="blue">
+                {{ item.privacy_level }}
+              </fw-pill>
               <div>{{ item.uploads_count }} uploads</div>
             </div>
           </div>
@@ -85,9 +91,10 @@ const { state: items } = useAsyncState(
       </template>
     </FwSelect>
 
-
-
-    <FwButton :disabled="!target" @click="openLibrary">
+    <FwButton
+      :disabled="!target"
+      @click="openLibrary"
+    >
       Open library
     </FwButton>
   </div>

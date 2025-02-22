@@ -93,9 +93,9 @@ const labels = computed(() => ({
 
 <template>
   <Modal
-    :title="track.title"
     ref="modal"
     v-model="show"
+    :title="track.title"
     :scrolling="true"
     class="scrolling-track-options"
   >

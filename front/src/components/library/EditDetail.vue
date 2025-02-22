@@ -48,10 +48,10 @@ fetchData()
 
 <template>
   <section :class="{ loading: isLoading }">
-      <edit-card
-        v-if="obj"
-        :obj="obj"
-        :current-state="currentState"
-      />
+    <edit-card
+      v-if="obj"
+      :obj="obj"
+      :current-state="currentState"
+    />
   </section>
 </template>

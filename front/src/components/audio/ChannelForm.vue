@@ -164,7 +164,8 @@ defineExpose({
 </script>
 
 <template>
-  <Layout form
+  <Layout
+    form
     class="ui form"
     @submit.prevent.stop="submit"
   >

@@ -2,7 +2,6 @@
 import type { FSLogs } from '~/types'
 import { useI18n } from 'vue-i18n'
 
-
 interface Props {
   data: FSLogs
 }

@@ -14,7 +14,7 @@ import Input from '~/components/ui/Input.vue'
 
 const { t } = useI18n()
 
-const channel = defineModel<Channel>({required: true})
+const channel = defineModel<Channel>({ required: true })
 defineEmits(['created'])
 const newAlbumTitle = ref<string>('')
 
@@ -22,7 +22,7 @@ const isLoading = ref(false)
 const submittable = ref(false)
 const errors = ref<string[]>([])
 
-const {isOpen:show} = useModal('album')
+const { isOpen: show } = useModal('album')
 
 watch(show, () => {
   isLoading.value = false
@@ -56,8 +56,9 @@ const submit = async () => {
 </script>
 
 <template>
-  <Modal :title="t(channel?.artist?.content_category === 'podcast' ? 'components.channels.AlbumModal.header.newSeries' : 'components.channels.AlbumModal.header.newAlbum')"
+  <Modal
     v-model="show"
+    :title="t(channel?.artist?.content_category === 'podcast' ? 'components.channels.AlbumModal.header.newSeries' : 'components.channels.AlbumModal.header.newAlbum')"
     class="small"
     :cancel="t('components.channels.AlbumModal.button.cancel')"
   >
@@ -80,7 +81,8 @@ const submit = async () => {
       </Alert>
     </template>
 
-    <Layout form
+    <Layout
+      form
       :class="['ui', {loading: isLoading}, 'form']"
       @submit.stop.prevent
     >

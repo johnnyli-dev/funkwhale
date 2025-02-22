@@ -55,7 +55,7 @@ const remainingChars = computed(() => props.charLimit - props.modelValue.length)
     v-model="value"
     :required="required || undefined"
     :placeholder="labels.placeholder"
-    :autofocus = "autofocus || undefined"
+    :autofocus="autofocus || undefined"
   />
   <span
     v-if="charLimit"

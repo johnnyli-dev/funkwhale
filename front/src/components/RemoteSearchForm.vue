@@ -170,8 +170,9 @@ watch(() => props.initialId, () => {
 </script>
 
 <template>
-  <Layout stack
+  <Layout
     v-if="type === 'both'"
+    stack
   >
     <Button
       secondary
@@ -188,18 +189,23 @@ watch(() => props.initialId, () => {
       {{ t('components.RemoteSearchForm.button.rss') }}
     </Button>
   </Layout>
-  <Layout form
+  <Layout
     v-else
     id="remote-search"
+    form
     :class="['ui', {loading: isLoading}, 'form']"
     @submit.stop.prevent="submit"
   >
-    <Alert red
+    <Alert
       v-if="errors.length > 0"
+      red
       role="alert"
       title="t('components.RemoteSearchForm.header.fetchFailed')"
     >
-      <ul class="list" v-if="errors.length > 1">
+      <ul
+        v-if="errors.length > 1"
+        class="list"
+      >
         <li
           v-for="(error, key) in errors"
           :key="key"
@@ -207,7 +213,9 @@ watch(() => props.initialId, () => {
           {{ error }}
         </li>
       </ul>
-      <p v-else>{{ errors[0] }}</p>
+      <p v-else>
+        {{ errors[0] }}
+      </p>
     </Alert>
     <p v-if="type === 'rss'">
       {{ t('components.RemoteSearchForm.description.rss') }}
@@ -215,7 +223,6 @@ watch(() => props.initialId, () => {
     <p v-else-if="type === 'artists'">
       {{ t('components.RemoteSearchForm.description.fediverse') }}
     </p>
-
 
     <Input
       id="object-id"
@@ -237,8 +244,9 @@ watch(() => props.initialId, () => {
       {{ t('components.RemoteSearchForm.button.search') }}
     </Button>
   </Layout>
-  <Alert red
+  <Alert
     v-if="!isLoading && obj?.status === 'finished' && !redirectRoute"
+    red
   >
     {{ t('components.RemoteSearchForm.warning.unsupported') }}
   </Alert>

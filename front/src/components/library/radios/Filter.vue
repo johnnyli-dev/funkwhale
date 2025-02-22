@@ -186,9 +186,10 @@ fetchCandidates()
       >
         {{ t('components.library.radios.Filter.matchingTracks', checkResult.candidates.count) }}
       </a>
-      <Modal :title="t('components.library.radios.Filter.matchingTracksModalHeader')"
+      <Modal
         v-if="checkResult"
         v-model:show="showCandidadesModal"
+        :title="t('components.library.radios.Filter.matchingTracksModalHeader')"
       >
         <div class="content">
           <div class="description">

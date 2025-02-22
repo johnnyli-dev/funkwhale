@@ -14,7 +14,6 @@ import OptionsButton from '~/components/ui/button/Options.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 
-
 interface Props extends PlayOptionsProps {
   split?: boolean
   dropdownIconClasses?: string[]
@@ -110,8 +109,8 @@ const isOpen = ref(false)
     <OptionsButton
       v-if="dropdownOnly"
       v-bind="$attrs"
+      :is-ghost="discrete"
       @click="isOpen = !isOpen"
-      :isGhost="discrete"
     />
     <Button
       v-else
@@ -124,7 +123,7 @@ const isOpen = ref(false)
       :aria-label="labels.replacePlay"
       :class="[...buttonClasses, 'play-button']"
       :isloading="isLoading"
-      :dropdownOnly="dropdownOnly"
+      :dropdown-only="dropdownOnly"
       @click.stop.prevent="replacePlay()"
       @split-click="isOpen = !isOpen"
     >
@@ -137,7 +136,9 @@ const isOpen = ref(false)
           v-else
           :class="['bi', playIconClass]"
         />
-        <template v-if="!discrete && !iconOnly">&nbsp;<slot>{{ t('components.audio.PlayButton.button.discretePlay') }}</slot></template>
+        <template v-if="!discrete && !iconOnly">
+          &nbsp;<slot>{{ t('components.audio.PlayButton.button.discretePlay') }}</slot>
+        </template>
       </template>
     </Button>
 
@@ -200,7 +201,7 @@ const isOpen = ref(false)
         </span>
       </PopoverItem>
 
-      <hr v-if="filterableArtists || Object.keys(getReportableObjects({track, album, artist, playlist, account, channel})).length > 0" />
+      <hr v-if="filterableArtists || Object.keys(getReportableObjects({track, album, artist, playlist, account, channel})).length > 0">
 
       <PopoverItem
         v-if="filterableArtists"

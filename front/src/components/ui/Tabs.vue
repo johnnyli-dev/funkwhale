@@ -4,8 +4,8 @@ import { computed, provide, reactive, ref, watch } from 'vue'
 
 import { type Props as TabProps } from '~/components/ui/Tab.vue'
 
-import Button from "~/components/ui/Button.vue";
-import Link from "~/components/ui/Link.vue";
+import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
 import { useRoute } from 'vue-router'
 
 const currentTitle = ref<TabProps['title']>('')
@@ -13,17 +13,17 @@ const tabs = reactive<TabProps[]>([])
 const currentRoute = useRoute()
 
 provide(TABS_INJECTION_KEY, {
-  currentTitle: currentTitle,
-  tabs: tabs,
+  currentTitle,
+  tabs
 })
 
 /* Note that this only compares the name. Make sure to add a `name` field to identify paths in your router config! */
 const actualCurrentTitle = computed(() =>
-  tabs.find(({ to })=> to && typeof to !== 'string' && 'name' in to && currentRoute.name === to?.name)?.title
+  tabs.find(({ to }) => to && typeof to !== 'string' && 'name' in to && currentRoute.name === to?.name)?.title
   || currentTitle.value)
 
 const currentIndex = computed(() =>
-  tabs.findIndex(({title}) => title === actualCurrentTitle.value)
+  tabs.findIndex(({ title }) => title === actualCurrentTitle.value)
 )
 
 watch(() => tabs.length, (_, from) => {
@@ -36,15 +36,20 @@ watch(() => tabs.length, (_, from) => {
 <template>
   <div class="funkwhale tabs">
     <div class="tabs-header">
-      <component ghost :is="tab.to ? Link : Button"
-        v-for="(tab, _) in tabs" :class="{ 'is-active': actualCurrentTitle === tab.title }"
+      <component
+        :is="tab.to ? Link : Button"
+        v-for="(tab, _) in tabs"
+        ghost
+        :class="{ 'is-active': actualCurrentTitle === tab.title }"
         v-bind="tab"
-        :onClick="() => { currentTitle = tab.title }"
+        :on-click="() => { currentTitle = tab.title }"
+        class="tabs-item"
         @keydown.left="currentTitle = tabs[(currentIndex - 1 + tabs.length) % tabs.length].title"
         @keydown.right="currentTitle = tabs[(currentIndex + 1) % tabs.length].title"
-        class="tabs-item"
       >
-        <div class="is-spacing">{{ tab.title }}</div>
+        <div class="is-spacing">
+          {{ tab.title }}
+        </div>
         <label>{{ tab.title }}</label>
       </component>
 

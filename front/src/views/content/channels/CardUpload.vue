@@ -42,14 +42,20 @@ const updatedAgo = computed(() => moment(props.channel.artist?.modification_date
 </script>
 
 <template>
-<fw-button @click="callback(channel)" style="border:transparent; background:transparent;">
-  <fw-card
-    v-bind:title="channel.artist?.name"
-    v-bind:image="imageUrl"
+  <fw-button
+    style="border:transparent; background:transparent;"
+    @click="callback(channel)"
   >
-
-    <div class="description" style="display:flex; justify-content:space-between; min-height:32px; align-items: baseline;" :title="updatedTitle">
-      <!-- <p>
+    <fw-card
+      :title="channel.artist?.name"
+      :image="imageUrl"
+    >
+      <div
+        class="description"
+        style="display:flex; justify-content:space-between; min-height:32px; align-items: baseline;"
+        :title="updatedTitle"
+      >
+        <!-- <p>
         {{ channel.artist?.description.text }}
       </p> -->
         <span
@@ -65,7 +71,7 @@ const updatedAgo = computed(() => moment(props.channel.artist?.modification_date
           :show-more="false"
           :tags="channel.artist?.tags ?? []"
         />
-    </div>
+      </div>
     <!-- <div class="extra content">
       <time
         class="meta ellipsis"
@@ -75,6 +81,6 @@ const updatedAgo = computed(() => moment(props.channel.artist?.modification_date
         {{ updatedAgo }}
       </time>
     </div> -->
-  </fw-card>
+    </fw-card>
   </fw-button>
 </template>

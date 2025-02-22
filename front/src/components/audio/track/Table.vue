@@ -2,11 +2,9 @@
 import type { Track } from '~/types'
 
 import { useI18n } from 'vue-i18n'
-import { clone, uniqBy } from 'lodash-es'
+import { clone, uniqBy, sortedUniq } from 'lodash-es'
 import { ref, computed } from 'vue'
 import { useStore } from '~/store'
-import { sortedUniq } from 'lodash-es'
-
 
 import axios from 'axios'
 
@@ -151,15 +149,15 @@ const updatePage = (page: number) => {
 
 <template>
   <div>
-
     <!-- Show the search bar if search is true -->
 
-    <Input search
+    <Input
       v-if="search"
       v-model="query"
-      @search="performSearch"
+      search
       autofocus
       :placeholder="labels.searchPlaceholder"
+      @search="performSearch"
     />
     <Spacer v-if="search" />
 
@@ -206,7 +204,10 @@ const updatePage = (page: number) => {
           </label>
           <label />
           <label>
-            <i v-if="showDuration" class="bi bi-clock" />
+            <i
+              v-if="showDuration"
+              class="bi bi-clock"
+            />
           </label>
           <label />
         </template>
@@ -225,7 +226,6 @@ const updatePage = (page: number) => {
           :show-duration="showDuration"
           :is-podcast="isPodcast"
         />
-
       </Table>
 
       <!-- Pagination -->

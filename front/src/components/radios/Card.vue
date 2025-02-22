@@ -48,7 +48,7 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
         :type="type"
         :custom-radio-id="customRadioId"
         :object-id="objectId"
-        playOnly
+        play-only
       />
     </template>
 
@@ -89,7 +89,6 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     icon="bi-boombox-fill"
     :title="radio.name"
   >
-
     <template #default>
       <user-link
         v-if="radio.user"
@@ -124,7 +123,6 @@ const customRadioId = computed(() => props.customRadio?.id ?? null)
     </template>
   </Card>
 </template>
-
 
 <style lang="scss" scoped>
 .play-button.is-icon-only {

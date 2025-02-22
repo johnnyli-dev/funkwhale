@@ -1,51 +1,49 @@
 <script setup lang="ts">
 import { ref, watchEffect, watch, computed } from 'vue'
 
-import { color } from '~/composables/color';
+import { color } from '~/composables/color'
 
 import Pill from './Pill.vue'
-import Layout from './Layout.vue';
+import Layout from './Layout.vue'
 
 const props = defineProps<{
   icon?: string,
   placeholder?: string,
   label?: string,
-}>();
+}>()
 
 const model = defineModel<{
   current: string[],
   others?: string[],
   custom?: string[],
-}>({ required: true });
+}>({ required: true })
 
 const whenInteractive = (then:() => void) => {
-  if(!model.value.others) return; then();
+  if (!model.value.others) return; then()
 }
 
-const editingValue = ref('');
-const additionalValue = ref('');
-const componentKey = ref(0);
-const forceRerender = () => componentKey.value++;
+const editingValue = ref('')
+const additionalValue = ref('')
+const componentKey = ref(0)
+const forceRerender = () => componentKey.value++
 
-
-const isStatic = computed(()=>
+const isStatic = computed(() =>
   !model.value.others
 )
 
-const selectedLabel = ref("+");
-
+const selectedLabel = ref('+')
 
 // Dropdown changed -> select label
 
-whenInteractive(()=>
+whenInteractive(() =>
   watchEffect(() => {
     if (!model.value.others) return
-    const newLabel = selectedLabel.value;
+    const newLabel = selectedLabel.value
     selectedLabel.value = '+'
-    if (!newLabel || newLabel==='+') return;
-    if (!model.value.current.includes(newLabel) ){
-      model.value.current.push(newLabel);
-      model.value.others = model.value.others.filter(value=>value!==newLabel)
+    if (!newLabel || newLabel === '+') return
+    if (!model.value.current.includes(newLabel)) {
+      model.value.current.push(newLabel)
+      model.value.others = model.value.others.filter(value => value !== newLabel)
     }
   })
 )
@@ -58,29 +56,30 @@ const pillClicked = (value: string) =>
     : unselect(value)
 
 const edit = (value: string) =>
-  editingValue.value = (console.log("edit", value), value)
+  editingValue.value = (console.log('edit', value), value)
 
 const unselect = (value: string) =>
-  model.value =
-    {...model.value,
-      current : model.value.current.filter(v=>v!==value),
-      others : [value, ...(model.value.others || [])]
+  model.value
+    = {
+      ...model.value,
+      current: model.value.current.filter(v => v !== value),
+      others: [value, ...(model.value.others || [])]
     }
 
 // Editing value changed --> remove, add or replace a label
 
 const remove = (value: string) =>
-    model.value = {
-      ...model.value,
-      current: model.value.current.filter(v=>v!==(console.log("remove", value), value)),
-      custom: model.value.custom?.filter(v=>v!==value)
-    }
+  model.value = {
+    ...model.value,
+    current: model.value.current.filter(v => v !== (console.log('remove', value), value)),
+    custom: model.value.custom?.filter(v => v !== value)
+  }
 
 const add = (value: string) => {
   if (model.value.current.includes(value)) return
   model.value = {
     ...model.value,
-    current: [...model.value.current, (console.log("add", value), value)],
+    current: [...model.value.current, (console.log('add', value), value)],
     custom: [...(model.value.custom || []), value]
   }
   additionalValue.value = ''
@@ -91,9 +90,9 @@ const add = (value: string) => {
 
 const replace = (value: string) => {
   model.value = {
-    ...(console.log("replace", value), model.value),
-    current: model.value.current.map(v=>v===value?editingValue.value:v),
-    custom: model.value.custom?.map(v=>v===value?editingValue.value:v)
+    ...(console.log('replace', value), model.value),
+    current: model.value.current.map(v => v === value ? editingValue.value : v),
+    custom: model.value.custom?.map(v => v === value ? editingValue.value : v)
   }
 }
 
@@ -101,7 +100,7 @@ watch(editingValue, (newValue, oldValue) => {
   if (oldValue === '') return
   if (newValue === '') {
     remove(oldValue)
-  } else  {
+  } else {
     replace(oldValue)
   }
 })
@@ -109,7 +108,7 @@ watch(editingValue, (newValue, oldValue) => {
 watch(additionalValue, (newValue, oldValue) => {
   if (newValue !== '') {
     additionalValue.value = ''
-    add(newValue);
+    add(newValue)
   }
 })
 
@@ -125,68 +124,90 @@ watch(model, () => {
 </script>
 
 <template>
-	<Layout stack no-gap label :class="$style.pills" for="dropdown">
-
+  <Layout
+    stack
+    no-gap
+    label
+    :class="$style.pills"
+    for="dropdown"
+  >
     <!-- Label -->
-    <span v-if="$slots['label']" :class="$style.label">
+    <span
+      v-if="$slots['label']"
+      :class="$style.label"
+    >
       <slot name="label" />
     </span>
-    <span v-if="props.label" :class="$style.label">
+    <span
+      v-if="props.label"
+      :class="$style.label"
+    >
       {{ props.label }}
     </span>
 
     <!-- List of Pills -->
 
-    <Layout flex no-gap
+    <Layout
+      flex
+      no-gap
       v-bind="color({}, ['solid', 'default', 'secondary'])()"
       :class="$style.list"
     >
-
       <!-- Add predefined or previously unselected pill -->
 
       <select
         v-if="model.others"
-        name="dropdown"
         v-model="selectedLabel"
+        name="dropdown"
         :class="$style.dropdown"
         @change="e => e.target.value='+'"
       >
-        <option value="+"></option>
-        <option v-for="value in model.others" :value="value">
+        <option value="+" />
+        <option
+          v-for="value in model.others"
+          :value="value"
+        >
           {{ value }}
         </option>
       </select>
       <template v-for="value in model.current">
-
         <!-- List of current pills -->
 
-        <Pill outline raised no-underline
+        <Pill
           v-if="value !== editingValue"
+          outline
+          raised
+          no-underline
           :class="[$style.pill, $style[isStatic ? 'static' : model.custom?.includes(value) ? 'custom' : 'preset']]"
           @click="!isStatic && pillClicked(value)"
         >
           <span :class="$style['pill-content']">{{ value }}</span>
         </Pill>
 
-        <Pill outline raised no-underline
+        <Pill
           v-if="value === editingValue"
+          v-model="editingValue"
+          outline
+          raised
+          no-underline
           autofocus
           :class="[$style.pill, $style.custom]"
           @click="!isStatic && pillClicked(value)"
-          v-model="editingValue"
         />
-
       </template>
 
       <!-- Empty pill to add custom label -->
 
       <!-- TODO: Add error state (or mitigation) if new label is already in `custom[]` -->
 
-      <Pill outline raised no-underline
+      <Pill
         v-if="model.custom"
-        :class="$style.pill"
+        :key="componentKey"
         v-model="additionalValue"
-        :key = "componentKey"
+        outline
+        raised
+        no-underline
+        :class="$style.pill"
         style="margin-right: 40px; height:32px;"
       />
     </Layout>

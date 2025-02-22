@@ -97,19 +97,20 @@ const library = ref<Library>()
 
 // Old implementation:
 
-watch(privacyLevel, async(newValue) => { try {
-  const response = await axios.get<paths['/api/v2/libraries/']['get']['responses']['200']['content']['application/json']>('libraries/', {
-    params: {
-      privacy_level: privacyLevel.value,
-      scope: 'me'
-    }
-  })
+watch(privacyLevel, async (newValue) => {
+  try {
+    const response = await axios.get<paths['/api/v2/libraries/']['get']['responses']['200']['content']['application/json']>('libraries/', {
+      params: {
+        privacy_level: privacyLevel.value,
+        scope: 'me'
+      }
+    })
 
-  library.value = response.data.results.find(({name})=>name===privacyLevel.value)
-} catch (error) {
-  useErrorHandler(error as Error)
-}}, { immediate: true })
-
+    library.value = response.data.results.find(({ name }) => name === privacyLevel.value)
+  } catch (error) {
+    useErrorHandler(error as Error)
+  }
+}, { immediate: true })
 
 //
 // File counts
@@ -355,15 +356,22 @@ useEventListener(window, 'beforeunload', (event) => {
       </div>
     </div>
   </div>
-  <Slider :options="options" v-model="privacyLevel" :label="t('components.manage.library.UploadsTable.label.visibility')" />
+  <Slider
+    v-model="privacyLevel"
+    :options="options"
+    :label="t('components.manage.library.UploadsTable.label.visibility')"
+  />
   <file-upload-widget
     ref="upload"
     v-model="files"
     :data="uploadData"
     @input-file="inputFile"
   >
-    <Button primary icon="bi bi-upload" >
-    {{ t('components.library.FileUpload.label.uploadWidget') }}
+    <Button
+      primary
+      icon="bi bi-upload"
+    >
+      {{ t('components.library.FileUpload.label.uploadWidget') }}
     </Button>
     <p>
       {{ t('components.library.FileUpload.label.extensions', {extensions: supportedExtensions.join(', ')}) }}
@@ -602,11 +610,10 @@ useEventListener(window, 'beforeunload', (event) => {
             <template v-else-if="!file.success">
               <Button
                 tiny
-                @click.prevent="upload.remove(file)"
                 style="float: right;"
                 icon="bi-trash-fill"
-              >
-              </Button>
+                @click.prevent="upload.remove(file)"
+              />
             </template>
           </td>
         </tr>

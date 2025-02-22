@@ -8,7 +8,6 @@ import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
 import { useRouter } from 'vue-router'
 
-
 import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 

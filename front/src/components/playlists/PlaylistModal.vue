@@ -91,7 +91,7 @@ store.dispatch('playlists/fetchOwn')
     v-model="store.state.playlists.showModal"
     :title="t('components.playlists.PlaylistModal.header.addToPlaylist')"
     :cancel="t('components.playlists.PlaylistModal.button.cancel')"
-    overPopover
+    over-popover
   >
     <template v-if="track">
       <h3 class="ui header">
@@ -206,7 +206,7 @@ store.dispatch('playlists/fetchOwn')
         </tbody>
       </table>
       <template v-else>
-      <Spacer />
+        <Spacer />
         <Alert blue>
           <span>
             {{ t('components.playlists.PlaylistModal.header.noResults') }}

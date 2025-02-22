@@ -125,8 +125,9 @@ watchEffect(async () => {
 </script>
 
 <template>
-  <Modal :title="target ? t('components.moderation.ReportModal.header.modal') : errors.length > 0 ? t('components.moderation.ReportModal.header.submissionFailure') : ''"
+  <Modal
     v-model="show"
+    :title="target ? t('components.moderation.ReportModal.header.modal') : errors.length > 0 ? t('components.moderation.ReportModal.header.submissionFailure') : ''"
     :cancel="t('components.moderation.ReportModal.button.cancel')"
   >
     <h2
@@ -141,8 +142,9 @@ watchEffect(async () => {
     </h2>
     <div class="scrolling content">
       <div class="description">
-        <Alert red
+        <Alert
           v-if="errors.length > 0"
+          red
         >
           <ul class="list">
             <li
@@ -241,8 +243,9 @@ watchEffect(async () => {
       </div>
     </div>
     <template #actions>
-      <Button destructive
+      <Button
         v-if="canSubmit"
+        destructive
         :is-loading="isLoading"
         type="submit"
         form="report-form"

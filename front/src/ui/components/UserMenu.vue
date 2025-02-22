@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { computed, ref} from 'vue'
+import { computed, ref } from 'vue'
 import { useStore } from '~/store'
 import { useRoute } from 'vue-router'
 
@@ -45,14 +45,17 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <Popover raised v-model:open="isOpen">
+  <Popover
+    v-model:open="isOpen"
+    raised
+  >
     <Button
-      @click="isOpen = !isOpen"
       round
       square-small
       ghost
       class="user-menu"
-      :ariaPressed="isOpen ? true : undefined"
+      :aria-pressed="isOpen ? true : undefined"
+      @click="isOpen = !isOpen"
     >
       <img
         v-if="store.state.auth.authenticated && store.state.auth.profile?.avatar?.urls.medium_square_crop"
@@ -66,7 +69,10 @@ const labels = computed(() => ({
       >
         {{ store.state.auth.profile?.full_username?.[0] || "" }}
       </span>
-      <i v-else class="bi bi-gear-fill" />
+      <i
+        v-else
+        class="bi bi-gear-fill"
+      />
     </Button>
     <template #items>
       <PopoverItem v-if="store.state.ui.notifications.inbox /* TODO: Check: + additionalNotifications */ > 0">
@@ -80,17 +86,18 @@ const labels = computed(() => ({
       <PopoverItem
         v-if="store.state.auth.authenticated"
         :to="{name: 'profile.overview', params: { username: store.state.auth.username },}"
-        >
-        <i class="bi bi-person-fill"/>
+      >
+        <i class="bi bi-person-fill" />
         {{ labels.profile }}
       </PopoverItem>
-      <PopoverItem v-if="store.state.auth.authenticated"
+      <PopoverItem
+        v-if="store.state.auth.authenticated"
         :to="{ path: '/settings' }"
-        >
-          <i class="bi bi-gear-fill" />
-          {{ labels.settings }}
+      >
+        <i class="bi bi-gear-fill" />
+        {{ labels.settings }}
       </PopoverItem>
-      <hr v-if="store.state.auth.authenticated"/>
+      <hr v-if="store.state.auth.authenticated">
       <PopoverItem :to="useModal('language').to">
         <i class="bi bi-translate" />
         {{ labels.language }}...
@@ -99,55 +106,60 @@ const labels = computed(() => ({
         <i class="bi bi-palette-fill" />
         {{ labels.theme }}
         <template #items>
-          <PopoverItem v-for="th in themes"
-          :key="th.key"
-          @click="theme=th.key" >
+          <PopoverItem
+            v-for="th in themes"
+            :key="th.key"
+            @click="theme=th.key"
+          >
             <i :class="th.icon" />
             {{ th.name }}
           </PopoverItem>
         </template>
       </PopoverSubmenu>
-      <hr />
+      <hr>
       <PopoverSubmenu>
         <i class="bi bi-question-square-fill" />
         {{ labels.support }}
         <template #items>
           <PopoverItem to="https://forum.funkwhale.audio">
-              <i class="bi bi-gear-fill" />
-              {{ labels.forum }}
+            <i class="bi bi-gear-fill" />
+            {{ labels.forum }}
           </PopoverItem>
           <PopoverItem to="https://matrix.to/#/#funkwhale-support:matrix.org">
-              <i class="bi bi-chat-left-fill" />
-              {{ labels.chat }}
+            <i class="bi bi-chat-left-fill" />
+            {{ labels.chat }}
           </PopoverItem>
           <PopoverItem to="https://dev.funkwhale.audio/funkwhale/funkwhale/issues">
-              <i class="bi bi-gitlab" />
-              {{ labels.git }}
+            <i class="bi bi-gitlab" />
+            {{ labels.git }}
           </PopoverItem>
         </template>
       </PopoverSubmenu>
       <PopoverItem to="https://docs.funkwhale.audio">
-          <i class="bi bi-book" />
-          {{ labels.docs }}
+        <i class="bi bi-book" />
+        {{ labels.docs }}
       </PopoverItem>
       <PopoverItem :to="useModal('shortcuts').to">
         <i class="bi bi-keyboard" />
         {{ labels.shortcuts }}
       </PopoverItem>
-      <hr v-if="store.state.auth.authenticated"/>
-      <PopoverItem v-if="store.state.auth.authenticated && route.path != '/logout'"
+      <hr v-if="store.state.auth.authenticated">
+      <PopoverItem
+        v-if="store.state.auth.authenticated && route.path != '/logout'"
         :to="{ name: 'logout' }"
       >
         <i class="bi bi-box-arrow-right" />
         {{ labels.logout }}
       </PopoverItem>
-      <PopoverItem v-if="!store.state.auth.authenticated && route.path != '/login'"
+      <PopoverItem
+        v-if="!store.state.auth.authenticated && route.path != '/login'"
         :to="{ name: 'login' }"
       >
         <i class="bi bi-box-arrow-in-right" />
         {{ labels.login }}
       </PopoverItem>
-      <PopoverItem v-if="!store.state.auth.authenticated && store.state.instance.settings.users.registration_enabled.value"
+      <PopoverItem
+        v-if="!store.state.auth.authenticated && store.state.instance.settings.users.registration_enabled.value"
         :to="{ name: 'signup' }"
       >
         <i class="bi bi-person-square" />

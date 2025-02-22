@@ -24,7 +24,7 @@ const labels = computed(() => ({
   title: t('components.About.title')
 }))
 
-const podName = computed(() => (n => n === "" ? "No name" : n ?? 'Funkwhale')(get(nodeinfo.value, 'metadata.nodeName')))
+const podName = computed(() => (n => n === '' ? 'No name' : n ?? 'Funkwhale')(get(nodeinfo.value, 'metadata.nodeName')))
 
 const banner = computed(() => get(nodeinfo.value, 'metadata.banner'))
 const shortDescription = computed(() => get(nodeinfo.value, 'metadata.shortDescription'))
@@ -84,14 +84,21 @@ const federationEnabled = computed(() => {
 </script>
 
 <template>
-  <Layout stack main
+  <Layout
     v-title="labels.title"
+    stack
+    main
     style="align-items: center;"
   >
     <!-- About funkwhale -->
 
-    <Link to="/" width="full" alignText="stretch" style="width:min(480px, 100%)">
-      <logo-text/>
+    <Link
+      to="/"
+      width="full"
+      align-text="stretch"
+      style="width:min(480px, 100%)"
+    >
+      <logo-text />
     </Link>
 
     <h2 class="header">
@@ -102,13 +109,15 @@ const federationEnabled = computed(() => {
       {{ t('components.About.description.funkwhale') }}
     </p>
 
-    <Layout flex style="justify-content: center;">
-
-      <Card :title="t('components.About.header.signup')"
+    <Layout
+      flex
+      style="justify-content: center;"
+    >
+      <Card
         v-if="!store.state.auth.authenticated"
+        :title="t('components.About.header.signup')"
         width="256px"
       >
-
         <template v-if="openRegistrations">
           <p>
             {{ t('components.About.description.signup') }}
@@ -155,23 +164,27 @@ const federationEnabled = computed(() => {
         </div>
       </Card>
 
-      <Card :title="t('components.About.message.greeting', {username: store.state.auth.username})"
+      <Card
         v-else
-        width= "256px"
+        :title="t('components.About.message.greeting', {username: store.state.auth.username})"
+        width="256px"
       >
-
         <p v-if="defaultUploadQuota">
           {{ t('components.About.description.quota', {quota: defaultUploadQuota}) }}
         </p>
 
         <template #action>
-          <Button full disabled>
+          <Button
+            full
+            disabled
+          >
             {{ t('components.About.message.loggedIn') }}
           </Button>
         </template>
-        </Card>
+      </Card>
 
-      <Card :title="podName"
+      <Card
+        :title="podName"
         width="256px"
       >
         <section
@@ -222,20 +235,22 @@ const federationEnabled = computed(() => {
         </div>
 
         <template #action>
-          <Link alignText="center"
+          <Link
+            align-text="center"
             to="/about/pod"
           >
             {{ t('components.About.link.learnMore') }}
           </Link>
         </template>
       </Card>
-
     </Layout>
 
-
-    <Layout flex style="justify-content: center;">
-
-      <Card width="256px"
+    <Layout
+      flex
+      style="justify-content: center;"
+    >
+      <Card
+        width="256px"
         to="/"
         :title="t('components.About.header.publicContent')"
         icon="bi-box-arrow-up-right"
@@ -244,25 +259,24 @@ const federationEnabled = computed(() => {
         {{ t('components.About.description.publicContent') }}
       </Card>
 
-      <Card width="256px"
+      <Card
+        width="256px"
         :title="t('components.About.link.findOtherPod')"
         to="https://funkwhale.audio/#get-started"
         icon="bi-box-arrow-up-right"
       >
-          {{ t('components.About.description.publicContent') }}
+        {{ t('components.About.description.publicContent') }}
       </Card>
 
-      <Card width="256px"
+      <Card
+        width="256px"
         :title="t('components.About.header.findApp')"
         to="https://funkwhale.audio/apps"
         icon="bi-box-arrow-up-right"
       >
-          {{ t('components.About.description.findApp') }}
+        {{ t('components.About.description.findApp') }}
       </Card>
-
-
     </Layout>
-
 
     <section
       :class="['ui', 'head', {'with-background': banner}, 'vertical', 'center', 'aligned', 'stripe', 'segment']"
@@ -273,7 +287,6 @@ const federationEnabled = computed(() => {
         {{ podName }}
       </h1>
     </section>
-
 
     <!-- About Pod -->
     <div class="about-pod-info-container">

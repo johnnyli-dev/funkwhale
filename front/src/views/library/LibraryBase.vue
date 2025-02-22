@@ -93,7 +93,11 @@ const updateUploads = (count: number) => {
 </script>
 
 <template>
-  <Layout stack main v-title="labels.title">
+  <Layout
+    v-title="labels.title"
+    stack
+    main
+  >
     <Loader v-if="isLoading" />
     <Header :h1="object.name">
       <template #action>
@@ -180,7 +184,10 @@ const updateUploads = (count: number) => {
       </span>
     </Layout>
 
-    <Layout flex class="header-buttons">
+    <Layout
+      flex
+      class="header-buttons"
+    >
       <radio-button
         :disabled="!isPlayable || null"
         type="library"
@@ -213,7 +220,10 @@ const updateUploads = (count: number) => {
       </div>
     </Layout>
     <Tabs>
-      <Tab :title="t('views.library.LibraryBase.link.artists')" :to="{name: 'library.detail'}">
+      <Tab
+        :title="t('views.library.LibraryBase.link.artists')"
+        :to="{name: 'library.detail'}"
+      >
         <router-view
           :is-owner="isOwner"
           :object="object"
@@ -221,7 +231,10 @@ const updateUploads = (count: number) => {
           @uploads-finished="updateUploads"
         />
       </Tab>
-      <Tab :title="t('views.library.LibraryBase.link.albums')" :to="{name: 'library.detail.albums'}">
+      <Tab
+        :title="t('views.library.LibraryBase.link.albums')"
+        :to="{name: 'library.detail.albums'}"
+      >
         <router-view
           :is-owner="isOwner"
           :object="object"
@@ -229,7 +242,10 @@ const updateUploads = (count: number) => {
           @uploads-finished="updateUploads"
         />
       </Tab>
-      <Tab :title="t('views.library.LibraryBase.link.tracks')" :to="{name: 'library.detail.tracks'}">
+      <Tab
+        :title="t('views.library.LibraryBase.link.tracks')"
+        :to="{name: 'library.detail.tracks'}"
+      >
         <router-view
           :is-owner="isOwner"
           :object="object"

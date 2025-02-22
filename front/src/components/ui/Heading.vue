@@ -6,13 +6,16 @@ const props = defineProps<{
 } & {[S in 'page-heading' | 'section-heading' | 'subsection-heading' | 'caption' | 'title' | 'radio' | 'secondary' ]? : true}>()
 
 const [level, title] = Object.entries(props).find(([key, value]) => value && key.startsWith('h')) || ['h1', '']
-const size = computed(()=>(Object.entries(props).find(([key, value]) => value && key!==level)?.[0] || 'section-heading').replace('-', '').toLowerCase())
+const size = computed(() => (Object.entries(props).find(([key, value]) => value && key !== level)?.[0] || 'section-heading').replace('-', '').toLowerCase())
 </script>
 
 <template>
-  <component :is="level" :class="[$style[size], $style.heading]">
+  <component
+    :is="level"
+    :class="[$style[size], $style.heading]"
+  >
     <slot name="before" />
-      {{ title }}
+    {{ title }}
     <slot />
     <slot name="after" />
   </component>

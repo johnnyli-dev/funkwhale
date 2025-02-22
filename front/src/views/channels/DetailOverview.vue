@@ -9,7 +9,6 @@ import { useModal } from '~/ui/composables/useModal.ts'
 
 import axios from 'axios'
 
-
 import ChannelEntries from '~/components/audio/ChannelEntries.vue'
 import ChannelSeries from '~/components/audio/ChannelSeries.vue'
 import AlbumModal from '~/components/channels/AlbumModal.vue'
@@ -101,8 +100,9 @@ const albumModal = ref()
 
 <template>
   <section>
-    <Alert yellow
+    <Alert
       v-if="pendingUploads.length > 0"
+      yellow
     >
       <template v-if="isSuccessfull">
         <Button

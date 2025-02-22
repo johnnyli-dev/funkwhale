@@ -51,8 +51,9 @@ const imageUrl = computed(() => props.album.cover?.urls.original
       />
     </template>
 
-    <template #default
+    <template
       v-for="ac in album.artist_credit"
+      #default
       :key="ac.artist.id"
     >
       <Link
@@ -68,11 +69,14 @@ const imageUrl = computed(() => props.album.cover?.urls.original
       <span v-if="album.release_date">
         {{ momentFormat(new Date(album.release_date), 'Y') }}
       </span>
-      <i class="bi bi-dot"/>
+      <i class="bi bi-dot" />
       <span>
         {{ t('components.audio.album.Card.meta.tracks', album.tracks_count) }}
       </span>
-      <Spacer h grow />
+      <Spacer
+        h
+        grow
+      />
       <PlayButton
         :dropdown-only="true"
         discrete

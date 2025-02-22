@@ -22,7 +22,6 @@ import Pagination from '~/components/ui/Pagination.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
-
 interface Events {
   (e: 'count', count: number): void
 }
@@ -97,19 +96,19 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
       // Handle WebSocket events for "Listen"
 
       // Add the event to `objects` reactively
-      objects.unshift(event as Listening);
+      objects.unshift(event as Listening)
 
       // Keep the array size within limits (e.g., remove the last item if needed)
       if (objects.length > props.limit) {
-        objects.pop();
+        objects.pop()
       }
 
       // Recompute coverUrl for the updated `objects`
-      console.log('WebSocket event received:', event);
-      console.log('Updated cover URL:', coverUrl.value);
-    });
+      console.log('WebSocket event received:', event)
+      console.log('Updated cover URL:', coverUrl.value)
+    })
   }
-}, { immediate: true });
+}, { immediate: true })
 </script>
 
 <template>
@@ -118,7 +117,8 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
     medium-items
     align-left
   >
-    <Loader v-if="isLoading"
+    <Loader
+      v-if="isLoading"
       style="grid-column: 1 / -1;"
     />
     <Alert
@@ -133,11 +133,13 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
       </h4>
     </Alert>
     <!-- TODO: Use activity.vue -->
-    <div class="funkwhale activity"
-      v-if="count > 0"
+    <div
       v-for="object in objects"
+      v-if="count > 0"
       :key="object.id"
-      :class="['item', itemClasses]">
+      class="funkwhale activity"
+      :class="['item', itemClasses]"
+    >
       <div class="activity-image">
         <img
           v-if="object.track.album && object.track.album.cover"
@@ -161,13 +163,16 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
         <!-- TODO: Add Playbutton overlay -->
       </div>
       <div class="activity-content">
-          <router-link
-            class="funkwhale link artist"
-            :to="{name: 'library.tracks.detail', params: {id: object.track.id}}"
-          >
-            <Heading :h3="object.track.title" title />
-          </router-link>
-          <Spacer :size="2"/>
+        <router-link
+          class="funkwhale link artist"
+          :to="{name: 'library.tracks.detail', params: {id: object.track.id}}"
+        >
+          <Heading
+            :h3="object.track.title"
+            title
+          />
+        </router-link>
+        <Spacer :size="2" />
         <div
           v-if="object.track.artist_credit"
           class="funkwhale link artist"
@@ -192,7 +197,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
           :show-more="false"
           :tags="object.track.tags"
         />
-        <Spacer :size="4"/>
+        <Spacer :size="4" />
         <div
           v-if="isActivity"
           class="extra"
@@ -221,7 +226,6 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
     />
   </Section>
 </template>
-
 
 <style lang="scss" scoped>
 .funkwhale {

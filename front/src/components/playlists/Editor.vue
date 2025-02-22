@@ -176,143 +176,143 @@ const insertMany = async (insertedTracks: number[], allowDuplicates: boolean) =>
     <h3 class="ui top attached header">
       {{ t('components.playlists.Editor.header.editor') }}
     </h3>
-      <template v-if="status === 'loading'">
-        <div class="ui active tiny inline loader" />
-        {{ t('components.playlists.Editor.loading.sync') }}
-      </template>
-      <template v-else-if="status === 'errored'">
-        <i class="dangerclose icon" />
-        {{ t('components.playlists.Editor.error.sync') }}
-        <Alert
-          red
-          v-if="errors.length > 0"
-          role="alert"
-        >
-          <ul class="list">
-            <li
-              v-for="error in errors"
-              :key="error"
-            >
-              {{ error }}
-            </li>
-          </ul>
-        </Alert>
-      </template>
+    <template v-if="status === 'loading'">
+      <div class="ui active tiny inline loader" />
+      {{ t('components.playlists.Editor.loading.sync') }}
+    </template>
+    <template v-else-if="status === 'errored'">
+      <i class="dangerclose icon" />
+      {{ t('components.playlists.Editor.error.sync') }}
       <Alert
+        v-if="errors.length > 0"
         red
-        v-else-if="status === 'confirmDuplicateAdd'"
         role="alert"
       >
-        <p>
-          {{ t('components.playlists.Editor.warning.duplicate') }}
-        </p>
-        <ul class="ui relaxed divided list duplicate-tracks-list">
+        <ul class="list">
           <li
-            v-for="track in duplicateTrackAddInfo?.tracks ?? []"
-            :key="track"
-            class="ui item"
+            v-for="error in errors"
+            :key="error"
           >
-            {{ track }}
+            {{ error }}
           </li>
         </ul>
-        <Button
-          destructive
-          @click="insertMany(queueTracks, true)"
-        >
-          {{ t('components.playlists.Editor.button.addDuplicate') }}
-        </Button>
       </Alert>
-      <Alert
-        v-else-if="status === 'saved'"
-        green
-        align-content="center"
+    </template>
+    <Alert
+      v-else-if="status === 'confirmDuplicateAdd'"
+      red
+      role="alert"
+    >
+      <p>
+        {{ t('components.playlists.Editor.warning.duplicate') }}
+      </p>
+      <ul class="ui relaxed divided list duplicate-tracks-list">
+        <li
+          v-for="track in duplicateTrackAddInfo?.tracks ?? []"
+          :key="track"
+          class="ui item"
+        >
+          {{ track }}
+        </li>
+      </ul>
+      <Button
+        destructive
+        @click="insertMany(queueTracks, true)"
       >
-        <span>
-          <i class="bi bi-check" />
-          {{ t('components.playlists.Editor.message.sync') }}
-        </span>
-      </Alert>
-      <Layout flex>
-        <Button
-          :disabled="queueTracks.length === 0"
-          primary
-          :class="['ui', {disabled: queueTracks.length === 0}, 'labeled', 'icon', 'button']"
-          :title="labels.copyTitle"
-          icon="bi-plus"
-          @click="insertMany(queueTracks, false)"
-        >
-          {{ t('components.playlists.Editor.button.insertFromQueue', queueTracks.length) }}
-        </Button>
+        {{ t('components.playlists.Editor.button.addDuplicate') }}
+      </Button>
+    </Alert>
+    <Alert
+      v-else-if="status === 'saved'"
+      green
+      align-content="center"
+    >
+      <span>
+        <i class="bi bi-check" />
+        {{ t('components.playlists.Editor.message.sync') }}
+      </span>
+    </Alert>
+    <Layout flex>
+      <Button
+        :disabled="queueTracks.length === 0"
+        primary
+        :class="['ui', {disabled: queueTracks.length === 0}, 'labeled', 'icon', 'button']"
+        :title="labels.copyTitle"
+        icon="bi-plus"
+        @click="insertMany(queueTracks, false)"
+      >
+        {{ t('components.playlists.Editor.button.insertFromQueue', queueTracks.length) }}
+      </Button>
 
-        <dangerous-button
-          :disabled="tracks.length === 0"
-          icon="bi-eraser-fill"
-          style="float: right;"
-          :action="clearPlaylist"
-          :title="t('components.playlists.Editor.modal.clearPlaylist.header', { playlist: playlist?.name })"
-        >
+      <dangerous-button
+        :disabled="tracks.length === 0"
+        icon="bi-eraser-fill"
+        style="float: right;"
+        :action="clearPlaylist"
+        :title="t('components.playlists.Editor.modal.clearPlaylist.header', { playlist: playlist?.name })"
+      >
+        {{ t('components.playlists.Editor.button.clear') }}
+        <template #modal-content>
+          {{ t('components.playlists.Editor.modal.clearPlaylist.content.warning') }}
+        </template>
+        <template #modal-confirm>
           {{ t('components.playlists.Editor.button.clear') }}
-          <template #modal-content>
-            {{ t('components.playlists.Editor.modal.clearPlaylist.content.warning') }}
-          </template>
-          <template #modal-confirm>
-            {{ t('components.playlists.Editor.button.clear') }}
-          </template>
-        </dangerous-button>
-      </Layout>
-      <template v-if="tracks.length > 0">
-        <p>
-          {{ t('components.playlists.Editor.help.reorder') }}
-        </p>
-        <div class="table-wrapper">
+        </template>
+      </dangerous-button>
+    </Layout>
+    <template v-if="tracks.length > 0">
+      <p>
+        {{ t('components.playlists.Editor.help.reorder') }}
+      </p>
+      <div class="table-wrapper">
         <!-- TODO: Use activity.vue -->
-          <table class="ui compact very basic unstackable table">
-            <draggable
-              v-model="tracks"
-              tag="tbody"
-              item-key="_id"
-              @update="reorder"
-            >
-              <template #item="{ element: plt, index }">
-                <tr>
-                  <td class="left aligned">
-                    {{ plt.index + 1 }}
-                  </td>
-                  <td class="center aligned">
-                    <img
-                      v-if="plt.track.album && plt.track.album.cover && plt.track.album.cover.urls.original"
-                      v-lazy="store.getters['instance/absoluteUrl'](plt.track.album.cover.urls.medium_square_crop)"
-                      alt=""
-                      style="width: 40px;"
-                    >
-                    <img
-                      v-else
-                      alt=""
-                      style="width: 40px;"
-                      src="../../assets/audio/default-cover.png"
-                    >
-                  </td>
-                  <td colspan="4">
-                    <strong>{{ plt.track.title }}</strong><br>
-                    {{ generateTrackCreditString(plt.track) }}
-                  </td>
-                  <td class="right aligned">
-                    <Button
-                      square-small
-                      round
-                      destructive
-                      @click.stop="removePlaylistTrack(index)"
-                    >
-                      <i
-                        class="bi bi-trash"
-                      />
-                    </Button>
-                  </td>
-                </tr>
-              </template>
-            </draggable>
-          </table>
-        </div>
-      </template>
+        <table class="ui compact very basic unstackable table">
+          <draggable
+            v-model="tracks"
+            tag="tbody"
+            item-key="_id"
+            @update="reorder"
+          >
+            <template #item="{ element: plt, index }">
+              <tr>
+                <td class="left aligned">
+                  {{ plt.index + 1 }}
+                </td>
+                <td class="center aligned">
+                  <img
+                    v-if="plt.track.album && plt.track.album.cover && plt.track.album.cover.urls.original"
+                    v-lazy="store.getters['instance/absoluteUrl'](plt.track.album.cover.urls.medium_square_crop)"
+                    alt=""
+                    style="width: 40px;"
+                  >
+                  <img
+                    v-else
+                    alt=""
+                    style="width: 40px;"
+                    src="../../assets/audio/default-cover.png"
+                  >
+                </td>
+                <td colspan="4">
+                  <strong>{{ plt.track.title }}</strong><br>
+                  {{ generateTrackCreditString(plt.track) }}
+                </td>
+                <td class="right aligned">
+                  <Button
+                    square-small
+                    round
+                    destructive
+                    @click.stop="removePlaylistTrack(index)"
+                  >
+                    <i
+                      class="bi bi-trash"
+                    />
+                  </Button>
+                </td>
+              </tr>
+            </template>
+          </draggable>
+        </table>
+      </div>
+    </template>
   </Layout>
 </template>

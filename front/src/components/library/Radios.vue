@@ -114,35 +114,42 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
 </script>
 
 <template>
-  <Layout main stack gap-64>
+  <Layout
+    main
+    stack
+    gap-64
+  >
     <Header :h1="t('components.library.Radios.header.browse')" />
-    <Section alignLeft :h2="t('components.library.Radios.header.instance')">
-        <radio-card
-          v-if="isAuthenticated"
-          :type="'actor-content'"
-          :object-id="store.state.auth.fullUsername"
-        />
-        <radio-card
-          v-if="isAuthenticated && hasFavorites"
-          :type="'favorites'"
-        />
-        <radio-card
-          v-if="scope === 'all'"
-          :type="'random'"
-        />
-        <radio-card
-          v-if="scope === 'me'"
-          :type="'random_library'"
-        />
-        <radio-card :type="'recently-added'" />
-        <radio-card
-          v-if="store.state.auth.authenticated && scope === 'all'"
-          :type="'less-listened'"
-        />
-        <radio-card
-          v-if="store.state.auth.authenticated && scope === 'me'"
-          :type="'less-listened_library'"
-        />
+    <Section
+      align-left
+      :h2="t('components.library.Radios.header.instance')"
+    >
+      <radio-card
+        v-if="isAuthenticated"
+        :type="'actor-content'"
+        :object-id="store.state.auth.fullUsername"
+      />
+      <radio-card
+        v-if="isAuthenticated && hasFavorites"
+        :type="'favorites'"
+      />
+      <radio-card
+        v-if="scope === 'all'"
+        :type="'random'"
+      />
+      <radio-card
+        v-if="scope === 'me'"
+        :type="'random_library'"
+      />
+      <radio-card :type="'recently-added'" />
+      <radio-card
+        v-if="store.state.auth.authenticated && scope === 'all'"
+        :type="'less-listened'"
+      />
+      <radio-card
+        v-if="store.state.auth.authenticated && scope === 'me'"
+        :type="'less-listened_library'"
+      />
     </Section>
     <h2>
       {{ t('components.library.Radios.header.user') }}
@@ -157,18 +164,26 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         {{ t('components.library.Radios.button.create') }}
       </Link>
     </h2>
-    <Layout flex form
+    <Layout
+      flex
+      form
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
     >
-      <Input search
+      <Input
         id="radios-search"
         v-model="query"
+        search
         name="search"
         :label="t('components.library.Radios.label.search')"
         :placeholder="labels.searchPlaceholder"
       />
-      <Layout stack noGap label for="radios-ordering">
+      <Layout
+        stack
+        no-gap
+        label
+        for="radios-ordering"
+      >
         <span class="label">
           {{ t('components.library.Radios.ordering.label') }}
         </span>
@@ -186,7 +201,12 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="radios-ordering-direction">
+      <Layout
+        stack
+        no-gap
+        label
+        for="radios-ordering-direction"
+      >
         <span class="label">
           {{ t('components.library.Radios.ordering.direction.label') }}
         </span>
@@ -203,7 +223,12 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="radios-results">
+      <Layout
+        stack
+        no-gap
+        label
+        for="radios-results"
+      >
         <span class="label">
           {{ t('components.library.Radios.pagination.results') }}
         </span>
@@ -223,11 +248,14 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       </Layout>
     </Layout>
     <Alert
+      v-if="result && result.results.length === 0"
       blue
       style="align-items: center;"
-      v-if="result && result.results.length === 0"
     >
-      <i class="bi bi-broadcast-pin" style="font-size: 80px" />
+      <i
+        class="bi bi-broadcast-pin"
+        style="font-size: 80px"
+      />
       <Spacer />
       {{ t('components.library.Radios.empty.noResults') }}
       <Spacer />
@@ -241,8 +269,9 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         {{ t('components.library.Radios.button.add') }}
       </Button>
     </Alert>
-    <Layout flex
+    <Layout
       v-if="result && result.results.length > 0"
+      flex
     >
       <Pagination
         v-if="result && result.count > paginateBy"

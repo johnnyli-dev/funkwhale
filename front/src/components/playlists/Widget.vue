@@ -5,7 +5,6 @@ import { ref, reactive, watch } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
-
 import axios from 'axios'
 
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -74,7 +73,10 @@ watch(
     small-items
     :h2="title"
   >
-    <Loader v-if="isLoading" style="grid-column: 1 / -1;" />
+    <Loader
+      v-if="isLoading"
+      style="grid-column: 1 / -1;"
+    />
     <Alert
       v-if="!isLoading && objects.length === 0"
       style="grid-column: 1 / -1;"

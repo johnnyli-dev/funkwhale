@@ -31,8 +31,8 @@ const privacyTooltips = (level: PrivacyLevel) => `Visibility: ${sharedLabels.fie
 
 <template>
   <fw-card
-    v-bind:title="title"
-    v-bind:image="imageUrl"
+    :title="title"
+    :image="imageUrl"
   >
     <div class="content">
       <h4 class="header">

@@ -82,17 +82,19 @@ const recentActivity = ref(0)
 </script>
 
 <template>
-  <Layout stack main
+  <Layout
     v-title="labels.usernameProfile"
+    stack
+    main
   >
     <Layout flex>
       <!-- Profile Picture -->
       <img
-      v-if="object?.icon"
+        v-if="object?.icon"
         v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.large_square_crop)"
         alt=""
         class="avatar"
-      />
+      >
       <span
         v-else
         :style="defaultAvatarStyle"
@@ -101,7 +103,8 @@ const recentActivity = ref(0)
         {{ store.state.auth.profile?.full_username?.[0] || "" }}
       </span>
       <!-- TODO: Translate Edit Link -->
-      <Section no-items
+      <Section
+        no-items
         :h1="store.state.auth.username"
         :action="{ text:'Edit profile', to:'/settings' }"
         solid
@@ -111,7 +114,10 @@ const recentActivity = ref(0)
       >
         <span style="grid-column: 1 / -1">
           {{ object?.full_username }}
-          <i class="bi bi-copy" style="margin-left: 8px;"/>
+          <i
+            class="bi bi-copy"
+            style="margin-left: 8px;"
+          />
         </span>
         <RenderedDescription
           style="grid-column: 1 / -1"
@@ -128,14 +134,20 @@ const recentActivity = ref(0)
       </Section>
     </Layout>
     <Tabs>
-      <Tab :title="t('views.auth.ProfileBase.link.overview')" :to="{name: 'profile.overview', params: routerParams}">
+      <Tab
+        :title="t('views.auth.ProfileBase.link.overview')"
+        :to="{name: 'profile.overview', params: routerParams}"
+      >
         <router-view
           :object="object"
           @updated="fetchData"
         />
       </Tab>
 
-      <Tab :title="t('views.auth.ProfileBase.link.activity')" :to="{name: 'profile.activity', params: routerParams}">
+      <Tab
+        :title="t('views.auth.ProfileBase.link.activity')"
+        :to="{name: 'profile.activity', params: routerParams}"
+      >
         <router-view
           :object="object"
           @updated="fetchData"

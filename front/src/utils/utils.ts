@@ -39,10 +39,10 @@ export function getArtistCoverUrl (artistCredits: ArtistCredit[]): string | unde
   return undefined
 }
 
-const getSimpleArtistCover = ( artist: SimpleArtist ) =>
-  ( field: 'original' | 'small_square_crop' | 'medium_square_crop' | 'large_square_crop' ) =>
-    artist.cover ?
-      ( field in artist.cover ? artist.cover.urls[field] : null )
+const getSimpleArtistCover = (artist: SimpleArtist) =>
+  (field: 'original' | 'small_square_crop' | 'medium_square_crop' | 'large_square_crop') =>
+    artist.cover
+      ? (field in artist.cover ? artist.cover.urls[field] : null)
       : null
 
 /** Returns the absolute Url of this artist's cover on this instance
@@ -50,5 +50,5 @@ const getSimpleArtistCover = ( artist: SimpleArtist ) =>
  * @param artist: a simple artist
  * @param field: the size you want
 */
-export const getSimpleArtistCoverUrl = ( artist: SimpleArtist, field: 'original' | 'small_square_crop' | 'medium_square_crop' | 'large_square_crop' ) =>
+export const getSimpleArtistCoverUrl = (artist: SimpleArtist, field: 'original' | 'small_square_crop' | 'medium_square_crop' | 'large_square_crop') =>
   store.getters['instance/absoluteUrl'](getSimpleArtistCover(artist)(field))

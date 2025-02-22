@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, useSlots, onMounted } from 'vue'
 
-import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from '~/composables/color';
+import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'
 import { type AlignmentProps, align } from '~/composables/alignment'
 
@@ -18,19 +18,19 @@ const props = defineProps<{
   round?: boolean
   icon?: string | `right ${string}`
 
-  onClick?: (...args: any[]) => void | Promise<void> // The default fallback is `submit`
+  onClick?:(...args: any[]) => void | Promise<void> // The default fallback is `submit`
 
-  split?: boolean  // Add this prop for split button support
-  splitIcon?: string  // Add this prop for the split button icon
-  splitTitle?: string  // Add this prop
-  onSplitClick?: (...args: any[]) => void | Promise<void>  // Add click handler for split part
+  split?: boolean // Add this prop for split button support
+  splitIcon?: string // Add this prop for the split button icon
+  splitTitle?: string // Add this prop
+  onSplitClick?: (...args: any[]) => void | Promise<void> // Add click handler for split part
   dropdownOnly?: boolean
 
   disabled?: boolean
 
   autofocus? : boolean
   ariaPressed? : true
-} & (ColorProps | DefaultProps | PastelProps )
+} & (ColorProps | DefaultProps | PastelProps)
   & VariantProps
   & RaisedProps
   & WidthProps
@@ -39,7 +39,7 @@ const props = defineProps<{
 const slots = useSlots()
 
 // TODO: Refactor this once upload button progress indicator can be tested (in Sidebar.vue)
-const isIconOnly = computed(() => !!props.icon && (!slots.default || 'square' in props && props.square || 'squareSmall' in props && props.squareSmall ))
+const isIconOnly = computed(() => !!props.icon && (!slots.default || 'square' in props && props.square || 'squareSmall' in props && props.squareSmall))
 const isSplitIconOnly = computed(() => !!props.splitIcon && !props.splitTitle)
 
 const internalLoader = ref(false)
@@ -59,101 +59,121 @@ const click = async (...args: any[]) => {
   }
 }
 onMounted(() => {
-  if (props.autofocus) button.value.focus();
+  if (props.autofocus) button.value.focus()
 })
 </script>
 
 <template>
-<div v-if="split" class="funkwhale split-button">
-  <button
-    v-if="!dropdownOnly"
-    ref="button"
-    v-bind="{
-      ...$attrs,
-      ...color(props, ['interactive'])(
-         width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
-         align(props, { alignText:'center' })(
-    )))}"
-    class="funkwhale button split-main"
-    :autofocus="autofocus || undefined"
-    :disabled="disabled || undefined"
-    :aria-pressed="props.ariaPressed"
-    :class="{
+  <div
+    v-if="split"
+    class="funkwhale split-button"
+  >
+    <button
+      v-if="!dropdownOnly"
+      ref="button"
+      v-bind="{
+        ...$attrs,
+        ...color(props, ['interactive'])(
+          width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
+            align(props, { alignText:'center' })(
+            )))}"
+      class="funkwhale button split-main"
+      :autofocus="autofocus || undefined"
+      :disabled="disabled || undefined"
+      :aria-pressed="props.ariaPressed"
+      :class="{
         'is-loading': isLoading,
         'is-icon-only': isIconOnly,
         'has-icon': !!icon,
         'is-round': round,
         'is-shadow': shadow,
+      }"
+      @click="click"
+    >
+      <slot name="main">
+        <i
+          v-if="icon && !icon.startsWith('right ')"
+          :class="['bi', icon]"
+        />
+
+        <span v-if="!isIconOnly">
+          <slot />
+        </span>
+
+        <i
+          v-if="icon && icon.startsWith('right ')"
+          :class="['bi', icon.replace('right ', '')]"
+        />
+      </slot>
+      <Loader
+        v-if="isLoading"
+        :container="false"
+      />
+    </button>
+    <button
+      v-bind="{
+        ...$attrs,
+        ...color(props, ['interactive'])(
+          width(props, isSplitIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
+            align(props, { alignSelf:'start', alignText:'center' })(
+            )))}"
+      :disabled="disabled || undefined"
+      :autofocus="autofocus || undefined"
+      :class="[
+        'funkwhale',
+        'button',
+        {
+          'split-toggle': true,
+          'is-loading': isLoading,
+          'is-icon-only': isSplitIconOnly,
+          'has-icon': !!splitIcon,
+          'is-round': round,
+          'is-shadow': shadow
+        }
+      ]"
+      @click="onSplitClick"
+    >
+      <span v-if="splitTitle">{{ splitTitle }}</span>
+      <i :class="['bi', splitIcon]" />
+    </button>
+  </div>
+  <button
+    v-else
+    ref="button"
+    v-bind="color(props, ['interactive'])(
+      width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
+        align(props, { alignSelf:'start', alignText:'center' })(
+        )))"
+    :disabled="disabled || undefined"
+    :autofocus="autofocus || undefined"
+    class="funkwhale button"
+    :aria-pressed="props.ariaPressed"
+    :class="{
+      'is-loading': isLoading,
+      'is-icon-only': isIconOnly,
+      'has-icon': !!icon,
+      'is-round': round,
+      'is-shadow': shadow,
     }"
+    :type="onClick ? 'button' : 'submit' /* Prevents default `submit` if onCLick is set */"
     @click="click"
   >
-
-  <slot name="main">
-    <i v-if="icon && !icon.startsWith('right ')" :class="['bi', icon]" />
-
+    <i
+      v-if="icon && !icon.startsWith('right ')"
+      :class="['bi', icon]"
+    />
     <span v-if="!isIconOnly">
       <slot />
     </span>
-
-    <i v-if="icon && icon.startsWith('right ')" :class="['bi', icon.replace('right ', '')]" />
-  </slot>
-  <Loader v-if="isLoading" :container="false" />
+    <i
+      v-if="icon && icon.startsWith('right ')"
+      :class="['bi', icon.replace('right ', '')]"
+    />
+    <Loader
+      v-if="isLoading"
+      :container="false"
+    />
   </button>
-  <button
-    v-bind="{
-      ...$attrs,
-      ...color(props, ['interactive'])(
-         width(props, isSplitIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
-         align(props, { alignSelf:'start', alignText:'center' })(
-    )))}"
-    :disabled="disabled || undefined"
-    :autofocus="autofocus || undefined"
-    :class="[
-      'funkwhale',
-      'button',
-      {
-        'split-toggle': true,
-        'is-loading': isLoading,
-        'is-icon-only': isSplitIconOnly,
-        'has-icon': !!splitIcon,
-        'is-round': round,
-        'is-shadow': shadow
-      }
-    ]"
-    @click="onSplitClick"
-  >
-    <span v-if="splitTitle">{{ splitTitle }}</span>
-    <i :class="['bi', splitIcon]" />
-  </button>
-</div>
-<button
-  v-else
-  ref="button"
-  v-bind="color(props, ['interactive'])(
-    width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
-      align(props, { alignSelf:'start', alignText:'center' })(
-  )))"
-  :disabled="disabled || undefined"
-  :autofocus="autofocus || undefined"
-  class="funkwhale button"
-  :aria-pressed="props.ariaPressed"
-  :class="{
-    'is-loading': isLoading,
-    'is-icon-only': isIconOnly,
-    'has-icon': !!icon,
-    'is-round': round,
-    'is-shadow': shadow,
-  }"
-  @click="click"
-  :type="onClick ? 'button' : 'submit' /* Prevents default `submit` if onCLick is set */"
->
-  <i v-if="icon && !icon.startsWith('right ')" :class="['bi', icon]" />
-  <span v-if="!isIconOnly">
-    <slot />
-  </span>
-  <i v-if="icon && icon.startsWith('right ')" :class="['bi', icon.replace('right ', '')]" />
-  <Loader v-if="isLoading" :container="false" />
-</button>
 </template>
 
 <style lang="scss">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useAsyncState } from '@vueuse/core';
-import axios from 'axios';
+import { useAsyncState } from '@vueuse/core'
+import axios from 'axios'
 import UploadGroupList from '~/ui/components/UploadGroupList.vue'
 import { useUploadsStore } from '~/ui/stores/upload'
 

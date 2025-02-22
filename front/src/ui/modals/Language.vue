@@ -14,16 +14,23 @@ const isOpen = useModal('language').isOpen
 </script>
 
 <template>
-  <Modal overPopover
-    :title="t('components.common.UserMenu.label.language')"
+  <Modal
     v-model="isOpen"
+    over-popover
+    :title="t('components.common.UserMenu.label.language')"
   >
-    <Layout columns column-width="200px">
-      <Button ghost thinFont small
+    <Layout
+      columns
+      column-width="200px"
+    >
+      <Button
         v-for="(language, key) in SUPPORTED_LOCALES"
+        :key="key"
+        ghost
+        thin-font
+        small
         align-text="left"
         :aria-pressed="key===locale || undefined"
-        :key="key"
         @click="setI18nLanguage(key)"
       >
         {{ language }}

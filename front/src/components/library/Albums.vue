@@ -131,27 +131,38 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 </script>
 
 <template>
-  <Layout stack main v-title="labels.title">
+  <Layout
+    v-title="labels.title"
+    stack
+    main
+  >
     <Header :h1="t('components.library.Albums.header.browse')" />
-    <Layout form flex
+    <Layout
+      form
+      flex
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
     >
-      <Input search
+      <Input
         id="album-search"
         v-model="query"
+        search
         name="search"
         :label="t('components.library.Albums.label.search')"
         autofocus
         :placeholder="labels.searchPlaceholder"
-      >
-      </Input>
+      />
       <Pills
         v-model="tagList"
         :label="t('components.library.Albums.label.tags')"
         style="max-width: 150px;"
       />
-      <Layout stack noGap label for="album-ordering">
+      <Layout
+        stack
+        no-gap
+        label
+        for="album-ordering"
+      >
         <span class="label">
           {{ t('components.library.Albums.ordering.label') }}
         </span>
@@ -169,7 +180,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="album-ordering-direction">
+      <Layout
+        stack
+        no-gap
+        label
+        for="album-ordering-direction"
+      >
         <span class="label">
           {{ t('components.library.Albums.ordering.direction.label') }}
         </span>
@@ -186,7 +202,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="album-results">
+      <Layout
+        stack
+        no-gap
+        label
+        for="album-results"
+      >
         <span class="label">
           {{ t('components.library.Albums.pagination.results') }}
         </span>
@@ -205,14 +226,15 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         </select>
       </Layout>
     </Layout>
-    <Loader v-if="isLoading"/>
+    <Loader v-if="isLoading" />
     <Pagination
       v-if="result && result.count > paginateBy"
       v-model:page="page"
       :pages="Math.ceil((result.count || 0)/paginateBy)"
     />
-    <Layout grid
+    <Layout
       v-if="result && result.results.length > 0"
+      grid
       style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
     >
       <AlbumCard
@@ -222,8 +244,8 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       />
     </Layout>
     <Layout
-      stack
       v-else-if="result && result.results.length === 0"
+      stack
     >
       <Alert blue>
         <i class="bi bi-disc" />
@@ -239,7 +261,10 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         :to="useModal('upload').to"
       >
         <template #image>
-          <i class="bi bi-upload" style="font-size: 100px; position: relative; top: 50px;" />
+          <i
+            class="bi bi-upload"
+            style="font-size: 100px; position: relative; top: 50px;"
+          />
         </template>
       </Card>
     </Layout>

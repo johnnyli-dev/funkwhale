@@ -272,23 +272,27 @@ fetchOwnedApps()
 </script>
 
 <template>
-  <Layout main stack
+  <Layout
     v-title="labels.title"
+    main
+    stack
   >
-    <Header :h1="t('components.auth.Settings.header.accountSettings')">
-    </Header>
-    <Layout form
+    <Header :h1="t('components.auth.Settings.header.accountSettings')" />
+    <Layout
+      form
       @submit.prevent="submitSettings()"
     >
-      <Alert green
+      <Alert
         v-if="settings.success"
+        green
       >
         <h4 class="header">
           {{ t('components.auth.Settings.header.settingsUpdated') }}
         </h4>
       </Alert>
-      <Alert red
+      <Alert
         v-if="settings.errors.length > 0"
+        red
         role="alert"
       >
         <h4 class="header">
@@ -340,466 +344,472 @@ fetchOwnedApps()
         {{ t('components.auth.Settings.button.updateSettings') }}
       </Button>
     </Layout>
-      <section class="ui text container">
-        <h2 class="ui header">
-          {{ t('components.auth.Settings.header.avatar') }}
-        </h2>
-        <Layout form>
-          <Alert red
-            v-if="avatarErrors.length > 0"
-            role="alert"
-          >
-            <h4 class="header">
-              {{ t('components.auth.Settings.header.avatarFailure') }}
-            </h4>
-            <ul class="list">
-              <li
-                v-for="(error, key) in avatarErrors"
-                :key="key"
-              >
-                {{ error }}
-              </li>
-            </ul>
-          </Alert>
-          <attachment-input
-            v-model="avatar.uuid"
-            :initial-value="initialAvatar"
-            @update:model-value="submitAvatar($event)"
-            @delete="avatar = {uuid: null}"
-          >
-            {{ t('components.auth.Settings.label.avatar') }}
-          </attachment-input>
-        </Layout>
-      </section>
-
-      <section class="ui text container">
-        <h2 class="ui header">
-          {{ t('components.auth.Settings.header.changePassword') }}
-        </h2>
-        <div class="ui message">
-          {{ t('components.auth.Settings.description.changePassword.paragraph1') }}&nbsp;{{ t('components.auth.Settings.description.changePassword.paragraph2') }}
-        </div>
-        <Layout form
-          @submit.prevent="submitPassword()"
-        >
-          <Alert
-            v-if="passwordError"
-            role="alert"
-          >
-            <h4 class="header">
-              {{ t('components.auth.Settings.header.passwordFailure') }}
-            </h4>
-            <ul class="list">
-              <li v-if="passwordError == 'invalid_credentials'">
-                {{ t('components.auth.Settings.help.changePassword') }}
-              </li>
-            </ul>
-          </Alert>
-          <div class="field">
-            <label for="old-password-field">{{ t('components.auth.Settings.label.currentPassword') }}</label>
-            <password-input
-              v-model="credentials.oldPassword"
-              field-id="old-password-field"
-              required
-            />
-          </div>
-          <div class="field">
-            <label for="new-password-field">{{ t('components.auth.Settings.label.newPassword') }}</label>
-            <password-input
-              v-model="credentials.newPassword"
-              field-id="new-password-field"
-              required
-            />
-          </div>
-          <dangerous-button
-            :class="['ui', {'loading': isLoadingPassword}, {disabled: !credentials.newPassword || !credentials.oldPassword}, 'warning', 'button']"
-            :action="submitPassword"
-            :title="t('components.auth.Settings.modal.changePassword.header')"
-          >
-            {{ t('components.auth.Settings.button.password') }}
-            <template #modal-content>
-              <div>
-                <p>
-                  {{ t('components.auth.Settings.modal.changePassword.content.warning') }}
-                </p>
-                <ul>
-                  <li>
-                    {{ t('components.auth.Settings.modal.changePassword.content.logout') }}
-                  </li>
-                  <li>
-                    {{ t('components.auth.Settings.modal.changePassword.content.subsonic') }}
-                  </li>
-                </ul>
-              </div>
-            </template>
-            <template #modal-confirm>
-              <div>
-                {{ t('components.auth.Settings.button.disableSubsonic') }}
-              </div>
-            </template>
-          </dangerous-button>
-        </Layout>
-        <div class="ui hidden divider" />
-        <subsonic-token-form />
-      </section>
-
-      <section
-        id="content-filters"
-        class="ui text container"
-      >
-        <h2 class="ui header">
-          <i class="bi bi-eye-slash" />
-          <div class="content">
-            {{ t('components.auth.Settings.header.contentFilters') }}
-          </div>
-        </h2>
-        <p>
-          {{ t('components.auth.Settings.description.contentFilters') }}
-        </p>
-
-        <Button
-          primary
-          icon="bi-arrow-clockwise"
-          @click="store.dispatch('moderation/fetchContentFilters')"
-        >
-          {{ t('components.auth.Settings.button.refresh') }}
-        </Button>
-        <h3 class="ui header">
-          {{ t('components.auth.Settings.header.hiddenArtists') }}
-        </h3>
-        <table class="ui compact very basic unstackable table">
-          <thead>
-            <tr>
-              <th>
-                {{ t('components.auth.Settings.table.artists.header.name') }}
-              </th>
-              <th>
-                {{ t('components.auth.Settings.table.artists.header.creationDate') }}
-              </th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="filter in store.getters['moderation/artistFilters']()"
-              :key="filter.uuid"
-            >
-              <td>
-                <router-link :to="{name: 'library.artists.detail', params: {id: filter.target.id }}">
-                  {{ filter.target.name }}
-                </router-link>
-              </td>
-              <td>
-                <human-date :date="filter.creation_date" />
-              </td>
-              <td>
-                <Button
-                  secondary
-                  @click="store.dispatch('moderation/deleteContentFilter', filter.uuid)"
-                >
-                  {{ t('components.auth.Settings.button.delete') }}
-                </Button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-      <section
-        id="grants"
-        class="ui text container"
-      >
-        <div class="ui hidden divider" />
-        <h2 class="ui header">
-          <i class="bi bi-unlock-fill" />
-          <div class="content">
-            {{ t('components.auth.Settings.header.authorizedApps') }}
-          </div>
-        </h2>
-        <p>
-          {{ t('components.auth.Settings.description.authorizedApps') }}
-        </p>
-        <Button
-          primary
-          icon="bi-arrow-clockwise"
-          :is-loading="isLoadingApps"
-          @click="fetchApps()"
-        >
-          {{ t('components.auth.Settings.button.refresh') }}
-        </Button>
-        <table
-          v-if="apps.length > 0"
-          class="ui compact very basic unstackable table"
-        >
-          <thead>
-            <tr>
-              <th>
-                {{ t('components.auth.Settings.table.authorizedApps.header.application') }}
-              </th>
-              <th>
-                {{ t('components.auth.Settings.table.authorizedApps.header.permissions') }}
-              </th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="app in apps"
-              :key="app.client_id"
-            >
-              <td>
-                {{ app.name }}
-              </td>
-              <td>
-                {{ app.scopes }}
-              </td>
-              <td>
-                <dangerous-button
-                  :class="['ui', 'tiny', 'danger', { loading: isRevoking.has(app.client_id) }, 'button']"
-                  @confirm="revokeApp(app.client_id)"
-                  :title="t('components.auth.Settings.modal.revokeApp.header', {app: app.name})"
-                >
-                  {{ t('components.auth.Settings.button.revoke') }}
-                  <template #modal-content>
-                    {{ t('components.auth.Settings.modal.revokeApp.content.warning') }}
-                  </template>
-                  <template #modal-confirm>
-                    {{ t('components.auth.Settings.button.revokeAccess') }}
-                  </template>
-                </dangerous-button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <empty-state v-else>
-          <template #title>
-            {{ t('components.auth.Settings.header.noApps') }}
-          </template>
-          {{ t('components.auth.Settings.help.noApps') }}
-        </empty-state>
-      </section>
-      <section
-        id="apps"
-        class="ui text container"
-      >
-        <div class="ui hidden divider" />
-        <h2 class="ui header">
-          <i class="bi bi-code-slash" />
-          <div class="content">
-            {{ t('components.auth.Settings.header.yourApps') }}
-          </div>
-        </h2>
-        <p>
-          {{ t('components.auth.Settings.description.yourApps') }}
-        </p>
-        <Link
-          class="ui success button"
-          :to="{name: 'settings.applications.new'}"
-        >
-          {{ t('components.auth.Settings.link.newApp') }}
-        </Link>
-        <table
-          v-if="ownedApps.length > 0"
-          class="ui compact very basic unstackable table"
-        >
-          <thead>
-            <tr>
-              <th>
-                {{ t('components.auth.Settings.table.yourApps.header.application') }}
-              </th>
-              <th>
-                {{ t('components.auth.Settings.table.yourApps.header.scopes') }}
-              </th>
-              <th>
-                {{ t('components.auth.Settings.table.yourApps.header.creationDate') }}
-              </th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="app in ownedApps"
-              :key="app.client_id"
-            >
-              <td>
-                <router-link :to="{name: 'settings.applications.edit', params: {id: app.client_id}}">
-                  {{ app.name }}
-                </router-link>
-              </td>
-              <td>
-                {{ app.scopes }}
-              </td>
-              <td>
-                <human-date :date="app.created" />
-              </td>
-              <td>
-                <Link
-                  class="ui tiny success button"
-                  :to="{name: 'settings.applications.edit', params: {id: app.client_id}}"
-                >
-                  {{ t('components.auth.Settings.button.edit') }}
-                </Link>
-                <DangerousButton
-                  :is-loading="isDeleting.has(app.client_id)"
-                  class="tiny"
-                  @confirm="deleteApp(app.client_id)"
-                  :title="t('components.auth.Settings.modal.deleteApp.header', {app: app.name})"
-                >
-                  {{ t('components.auth.Settings.button.remove') }}
-                  <template #modal-content>
-                    {{ t('components.auth.Settings.modal.deleteApp.content.warning') }}
-                  </template>
-                  <template #modal-confirm>
-                    {{ t('components.auth.Settings.button.removeApp') }}
-                  </template>
-                </DangerousButton>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <empty-state v-else>
-          <template #title>
-            {{ t('components.auth.Settings.header.noPersonalApps') }}
-          </template>
-          {{ t('components.auth.Settings.help.noPersonalApps') }}
-        </empty-state>
-      </section>
-
-      <section
-        id="plugins"
-        class="ui text container"
-      >
-        <div class="ui hidden divider" />
-        <h2 class="ui header">
-          <i class="bi bi-code" />
-          <div class="content">
-            {{ t('components.auth.Settings.header.plugins') }}
-          </div>
-        </h2>
-        <p>
-          {{ t('components.auth.Settings.description.plugins') }}
-        </p>
-        <Button
-          primary
-          :to="{name: 'settings.plugins'}"
-        >
-          {{ t('components.auth.Settings.link.managePlugins') }}
-        </Button>
-      </section>
-      <section class="ui text container">
-        <div class="ui hidden divider" />
-        <h2 class="ui header">
-          <i class="bi bi-envelope-at" />
-          <div class="content">
-            {{ t('components.auth.Settings.header.changeEmail') }}
-          </div>
-        </h2>
-        <p>
-          {{ t('components.auth.Settings.description.changeEmail') }}
-        </p>
-        <p>
-          {{ t('components.auth.Settings.message.currentEmail', { email: store.state.auth.profile?.email }) }}
-        </p>
-        <Layout form
-          @submit.prevent="changeEmail"
-        >
-          <Alert red
-            v-if="changeEmailErrors.length > 0"
-            role="alert"
-          >
-            <h4 class="header">
-              {{ t('components.auth.Settings.header.emailFailure') }}
-            </h4>
-            <ul class="list">
-              <li
-                v-for="(error, key) in changeEmailErrors"
-                :key="key"
-              >
-                {{ error }}
-              </li>
-            </ul>
-          </Alert>
-          <div class="field">
-            <label for="new-email">{{ t('components.auth.Settings.label.newEmail') }}</label>
-            <Input
-              id="new-email"
-              v-model="newEmail"
-              required
-              type="email"
-            />
-          </div>
-          <div class="field">
-            <label for="current-password-field-email">{{ t('components.auth.Settings.label.password') }}</label>
-            <password-input
-              v-model="emailPassword"
-              field-id="current-password-field-email"
-              required
-            />
-          </div>
-          <Button
-            primary
-            type="submit"
-          >
-            {{ t('components.auth.Settings.button.update') }}
-          </Button>
-        </Layout>
-      </section>
-      <section class="ui text container">
-        <div class="ui hidden divider" />
-        <h2 class="ui header">
-          <i class="bi bi-trash" />
-          <div class="content">
-            {{ t('components.auth.Settings.header.deleteAccount') }}
-          </div>
-        </h2>
-        <p>
-          {{ t('components.auth.Settings.description.deleteAccount') }}
-        </p>
-        <Alert yellow
+    <section class="ui text container">
+      <h2 class="ui header">
+        {{ t('components.auth.Settings.header.avatar') }}
+      </h2>
+      <Layout form>
+        <Alert
+          v-if="avatarErrors.length > 0"
+          red
           role="alert"
         >
-          {{ t('components.auth.Settings.warning.deleteAccount') }}
+          <h4 class="header">
+            {{ t('components.auth.Settings.header.avatarFailure') }}
+          </h4>
+          <ul class="list">
+            <li
+              v-for="(error, key) in avatarErrors"
+              :key="key"
+            >
+              {{ error }}
+            </li>
+          </ul>
         </Alert>
-        <Layout form>
-          <Alert red
-            v-if="accountDeleteErrors.length > 0"
-            role="alert"
+        <attachment-input
+          v-model="avatar.uuid"
+          :initial-value="initialAvatar"
+          @update:model-value="submitAvatar($event)"
+          @delete="avatar = {uuid: null}"
+        >
+          {{ t('components.auth.Settings.label.avatar') }}
+        </attachment-input>
+      </Layout>
+    </section>
+
+    <section class="ui text container">
+      <h2 class="ui header">
+        {{ t('components.auth.Settings.header.changePassword') }}
+      </h2>
+      <div class="ui message">
+        {{ t('components.auth.Settings.description.changePassword.paragraph1') }}&nbsp;{{ t('components.auth.Settings.description.changePassword.paragraph2') }}
+      </div>
+      <Layout
+        form
+        @submit.prevent="submitPassword()"
+      >
+        <Alert
+          v-if="passwordError"
+          role="alert"
+        >
+          <h4 class="header">
+            {{ t('components.auth.Settings.header.passwordFailure') }}
+          </h4>
+          <ul class="list">
+            <li v-if="passwordError == 'invalid_credentials'">
+              {{ t('components.auth.Settings.help.changePassword') }}
+            </li>
+          </ul>
+        </Alert>
+        <div class="field">
+          <label for="old-password-field">{{ t('components.auth.Settings.label.currentPassword') }}</label>
+          <password-input
+            v-model="credentials.oldPassword"
+            field-id="old-password-field"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="new-password-field">{{ t('components.auth.Settings.label.newPassword') }}</label>
+          <password-input
+            v-model="credentials.newPassword"
+            field-id="new-password-field"
+            required
+          />
+        </div>
+        <dangerous-button
+          :class="['ui', {'loading': isLoadingPassword}, {disabled: !credentials.newPassword || !credentials.oldPassword}, 'warning', 'button']"
+          :action="submitPassword"
+          :title="t('components.auth.Settings.modal.changePassword.header')"
+        >
+          {{ t('components.auth.Settings.button.password') }}
+          <template #modal-content>
+            <div>
+              <p>
+                {{ t('components.auth.Settings.modal.changePassword.content.warning') }}
+              </p>
+              <ul>
+                <li>
+                  {{ t('components.auth.Settings.modal.changePassword.content.logout') }}
+                </li>
+                <li>
+                  {{ t('components.auth.Settings.modal.changePassword.content.subsonic') }}
+                </li>
+              </ul>
+            </div>
+          </template>
+          <template #modal-confirm>
+            <div>
+              {{ t('components.auth.Settings.button.disableSubsonic') }}
+            </div>
+          </template>
+        </dangerous-button>
+      </Layout>
+      <div class="ui hidden divider" />
+      <subsonic-token-form />
+    </section>
+
+    <section
+      id="content-filters"
+      class="ui text container"
+    >
+      <h2 class="ui header">
+        <i class="bi bi-eye-slash" />
+        <div class="content">
+          {{ t('components.auth.Settings.header.contentFilters') }}
+        </div>
+      </h2>
+      <p>
+        {{ t('components.auth.Settings.description.contentFilters') }}
+      </p>
+
+      <Button
+        primary
+        icon="bi-arrow-clockwise"
+        @click="store.dispatch('moderation/fetchContentFilters')"
+      >
+        {{ t('components.auth.Settings.button.refresh') }}
+      </Button>
+      <h3 class="ui header">
+        {{ t('components.auth.Settings.header.hiddenArtists') }}
+      </h3>
+      <table class="ui compact very basic unstackable table">
+        <thead>
+          <tr>
+            <th>
+              {{ t('components.auth.Settings.table.artists.header.name') }}
+            </th>
+            <th>
+              {{ t('components.auth.Settings.table.artists.header.creationDate') }}
+            </th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="filter in store.getters['moderation/artistFilters']()"
+            :key="filter.uuid"
           >
-            <h4 class="header">
-              {{ t('components.auth.Settings.header.accountFailure') }}
-            </h4>
-            <ul class="list">
-              <li
-                v-for="(error, key) in accountDeleteErrors"
-                :key="key"
+            <td>
+              <router-link :to="{name: 'library.artists.detail', params: {id: filter.target.id }}">
+                {{ filter.target.name }}
+              </router-link>
+            </td>
+            <td>
+              <human-date :date="filter.creation_date" />
+            </td>
+            <td>
+              <Button
+                secondary
+                @click="store.dispatch('moderation/deleteContentFilter', filter.uuid)"
               >
-                {{ error }}
-              </li>
-            </ul>
-          </Alert>
-          <div class="field">
-            <label for="current-password-field">{{ t('components.auth.Settings.label.currentPassword') }}</label>
-            <password-input
-              v-model="deleteAccountPassword"
-              field-id="current-password-field"
-              required
-            />
-          </div>
-          <dangerous-button
-            :is-loading="isDeletingAccount"
-            :disabled="!deleteAccountPassword || undefined"
-            :class="{danger: deleteAccountPassword}"
-            :action="deleteAccount"
-            :title="t('components.auth.Settings.modal.deleteAccount.header')"
+                {{ t('components.auth.Settings.button.delete') }}
+              </Button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section
+      id="grants"
+      class="ui text container"
+    >
+      <div class="ui hidden divider" />
+      <h2 class="ui header">
+        <i class="bi bi-unlock-fill" />
+        <div class="content">
+          {{ t('components.auth.Settings.header.authorizedApps') }}
+        </div>
+      </h2>
+      <p>
+        {{ t('components.auth.Settings.description.authorizedApps') }}
+      </p>
+      <Button
+        primary
+        icon="bi-arrow-clockwise"
+        :is-loading="isLoadingApps"
+        @click="fetchApps()"
+      >
+        {{ t('components.auth.Settings.button.refresh') }}
+      </Button>
+      <table
+        v-if="apps.length > 0"
+        class="ui compact very basic unstackable table"
+      >
+        <thead>
+          <tr>
+            <th>
+              {{ t('components.auth.Settings.table.authorizedApps.header.application') }}
+            </th>
+            <th>
+              {{ t('components.auth.Settings.table.authorizedApps.header.permissions') }}
+            </th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="app in apps"
+            :key="app.client_id"
           >
-            {{ t('components.auth.Settings.button.deleteAccount') }}
-            <template #modal-content>
-              {{ t('components.auth.Settings.modal.deleteAccount.content.warning') }}
-            </template>
-            <template #modal-confirm>
-              {{ t('components.auth.Settings.button.deleteAccountConfirm') }}
-            </template>
-          </dangerous-button>
-        </Layout>
-      </section>
+            <td>
+              {{ app.name }}
+            </td>
+            <td>
+              {{ app.scopes }}
+            </td>
+            <td>
+              <dangerous-button
+                :class="['ui', 'tiny', 'danger', { loading: isRevoking.has(app.client_id) }, 'button']"
+                :title="t('components.auth.Settings.modal.revokeApp.header', {app: app.name})"
+                @confirm="revokeApp(app.client_id)"
+              >
+                {{ t('components.auth.Settings.button.revoke') }}
+                <template #modal-content>
+                  {{ t('components.auth.Settings.modal.revokeApp.content.warning') }}
+                </template>
+                <template #modal-confirm>
+                  {{ t('components.auth.Settings.button.revokeAccess') }}
+                </template>
+              </dangerous-button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <empty-state v-else>
+        <template #title>
+          {{ t('components.auth.Settings.header.noApps') }}
+        </template>
+        {{ t('components.auth.Settings.help.noApps') }}
+      </empty-state>
+    </section>
+    <section
+      id="apps"
+      class="ui text container"
+    >
+      <div class="ui hidden divider" />
+      <h2 class="ui header">
+        <i class="bi bi-code-slash" />
+        <div class="content">
+          {{ t('components.auth.Settings.header.yourApps') }}
+        </div>
+      </h2>
+      <p>
+        {{ t('components.auth.Settings.description.yourApps') }}
+      </p>
+      <Link
+        class="ui success button"
+        :to="{name: 'settings.applications.new'}"
+      >
+        {{ t('components.auth.Settings.link.newApp') }}
+      </Link>
+      <table
+        v-if="ownedApps.length > 0"
+        class="ui compact very basic unstackable table"
+      >
+        <thead>
+          <tr>
+            <th>
+              {{ t('components.auth.Settings.table.yourApps.header.application') }}
+            </th>
+            <th>
+              {{ t('components.auth.Settings.table.yourApps.header.scopes') }}
+            </th>
+            <th>
+              {{ t('components.auth.Settings.table.yourApps.header.creationDate') }}
+            </th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="app in ownedApps"
+            :key="app.client_id"
+          >
+            <td>
+              <router-link :to="{name: 'settings.applications.edit', params: {id: app.client_id}}">
+                {{ app.name }}
+              </router-link>
+            </td>
+            <td>
+              {{ app.scopes }}
+            </td>
+            <td>
+              <human-date :date="app.created" />
+            </td>
+            <td>
+              <Link
+                class="ui tiny success button"
+                :to="{name: 'settings.applications.edit', params: {id: app.client_id}}"
+              >
+                {{ t('components.auth.Settings.button.edit') }}
+              </Link>
+              <DangerousButton
+                :is-loading="isDeleting.has(app.client_id)"
+                class="tiny"
+                :title="t('components.auth.Settings.modal.deleteApp.header', {app: app.name})"
+                @confirm="deleteApp(app.client_id)"
+              >
+                {{ t('components.auth.Settings.button.remove') }}
+                <template #modal-content>
+                  {{ t('components.auth.Settings.modal.deleteApp.content.warning') }}
+                </template>
+                <template #modal-confirm>
+                  {{ t('components.auth.Settings.button.removeApp') }}
+                </template>
+              </DangerousButton>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <empty-state v-else>
+        <template #title>
+          {{ t('components.auth.Settings.header.noPersonalApps') }}
+        </template>
+        {{ t('components.auth.Settings.help.noPersonalApps') }}
+      </empty-state>
+    </section>
+
+    <section
+      id="plugins"
+      class="ui text container"
+    >
+      <div class="ui hidden divider" />
+      <h2 class="ui header">
+        <i class="bi bi-code" />
+        <div class="content">
+          {{ t('components.auth.Settings.header.plugins') }}
+        </div>
+      </h2>
+      <p>
+        {{ t('components.auth.Settings.description.plugins') }}
+      </p>
+      <Button
+        primary
+        :to="{name: 'settings.plugins'}"
+      >
+        {{ t('components.auth.Settings.link.managePlugins') }}
+      </Button>
+    </section>
+    <section class="ui text container">
+      <div class="ui hidden divider" />
+      <h2 class="ui header">
+        <i class="bi bi-envelope-at" />
+        <div class="content">
+          {{ t('components.auth.Settings.header.changeEmail') }}
+        </div>
+      </h2>
+      <p>
+        {{ t('components.auth.Settings.description.changeEmail') }}
+      </p>
+      <p>
+        {{ t('components.auth.Settings.message.currentEmail', { email: store.state.auth.profile?.email }) }}
+      </p>
+      <Layout
+        form
+        @submit.prevent="changeEmail"
+      >
+        <Alert
+          v-if="changeEmailErrors.length > 0"
+          red
+          role="alert"
+        >
+          <h4 class="header">
+            {{ t('components.auth.Settings.header.emailFailure') }}
+          </h4>
+          <ul class="list">
+            <li
+              v-for="(error, key) in changeEmailErrors"
+              :key="key"
+            >
+              {{ error }}
+            </li>
+          </ul>
+        </Alert>
+        <div class="field">
+          <label for="new-email">{{ t('components.auth.Settings.label.newEmail') }}</label>
+          <Input
+            id="new-email"
+            v-model="newEmail"
+            required
+            type="email"
+          />
+        </div>
+        <div class="field">
+          <label for="current-password-field-email">{{ t('components.auth.Settings.label.password') }}</label>
+          <password-input
+            v-model="emailPassword"
+            field-id="current-password-field-email"
+            required
+          />
+        </div>
+        <Button
+          primary
+          type="submit"
+        >
+          {{ t('components.auth.Settings.button.update') }}
+        </Button>
+      </Layout>
+    </section>
+    <section class="ui text container">
+      <div class="ui hidden divider" />
+      <h2 class="ui header">
+        <i class="bi bi-trash" />
+        <div class="content">
+          {{ t('components.auth.Settings.header.deleteAccount') }}
+        </div>
+      </h2>
+      <p>
+        {{ t('components.auth.Settings.description.deleteAccount') }}
+      </p>
+      <Alert
+        yellow
+        role="alert"
+      >
+        {{ t('components.auth.Settings.warning.deleteAccount') }}
+      </Alert>
+      <Layout form>
+        <Alert
+          v-if="accountDeleteErrors.length > 0"
+          red
+          role="alert"
+        >
+          <h4 class="header">
+            {{ t('components.auth.Settings.header.accountFailure') }}
+          </h4>
+          <ul class="list">
+            <li
+              v-for="(error, key) in accountDeleteErrors"
+              :key="key"
+            >
+              {{ error }}
+            </li>
+          </ul>
+        </Alert>
+        <div class="field">
+          <label for="current-password-field">{{ t('components.auth.Settings.label.currentPassword') }}</label>
+          <password-input
+            v-model="deleteAccountPassword"
+            field-id="current-password-field"
+            required
+          />
+        </div>
+        <dangerous-button
+          :is-loading="isDeletingAccount"
+          :disabled="!deleteAccountPassword || undefined"
+          :class="{danger: deleteAccountPassword}"
+          :action="deleteAccount"
+          :title="t('components.auth.Settings.modal.deleteAccount.header')"
+        >
+          {{ t('components.auth.Settings.button.deleteAccount') }}
+          <template #modal-content>
+            {{ t('components.auth.Settings.modal.deleteAccount.content.warning') }}
+          </template>
+          <template #modal-confirm>
+            {{ t('components.auth.Settings.button.deleteAccountConfirm') }}
+          </template>
+        </dangerous-button>
+      </Layout>
+    </section>
   </Layout>
 </template>

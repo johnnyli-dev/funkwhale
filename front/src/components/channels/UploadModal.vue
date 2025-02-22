@@ -54,8 +54,8 @@ const open = ref(false)
 
 <template>
   <Modal
-    :title="t(`components.channels.UploadModal.header.${['', 'publish', 'uploadFiles', 'uploadDetails', 'processing'][step]}`)"
     v-model="store.state.channels.showUploadModal"
+    :title="t(`components.channels.UploadModal.header.${['', 'publish', 'uploadFiles', 'uploadDetails', 'processing'][step]}`)"
     class="small"
   >
     <div class="scrolling content">

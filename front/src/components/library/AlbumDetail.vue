@@ -139,8 +139,8 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
       <Spacer />
       <library-widget
         :url="'albums/' + object.id + '/libraries/'"
-        @loaded="emit('libraries-loaded', $event)"
         :title="t('components.library.AlbumDetail.header.libraries')"
+        @loaded="emit('libraries-loaded', $event)"
       >
         {{ t('components.library.AlbumDetail.description.libraries') }}
       </library-widget>

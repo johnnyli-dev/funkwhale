@@ -6,7 +6,6 @@ import { useQueue } from '~/composables/audio/queue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
-
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 
 const { t } = useI18n()
@@ -91,9 +90,9 @@ const { width } = useWindowSize()
         </keep-alive>
       </template>
       <template v-else>
-          <!-- Display a proper 404 page or error message -->
-          <h1>404 - Page Not Found</h1>
-        </template>
+        <!-- Display a proper 404 page or error message -->
+        <h1>404 - Page Not Found</h1>
+      </template>
     </router-view>
 
     <audio-player />

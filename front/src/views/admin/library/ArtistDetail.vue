@@ -182,8 +182,10 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
                   </button>
                 </div>
                 <div class="ui buttons">
-                  <Link solid secondary
+                  <Link
                     v-if="object.is_local"
+                    solid
+                    secondary
                     :to="{name: 'library.artists.edit', params: {id: object.id }}"
                     class="ui labeled icon button"
                     icon="bi-pencil-fill"

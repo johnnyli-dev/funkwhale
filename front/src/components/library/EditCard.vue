@@ -169,7 +169,7 @@ const alertProps = computed(() => {
 
 <template>
   <Card
-    :alertProps="alertProps"
+    :alert-props="alertProps"
     :to="detailUrl"
     :title="t('components.library.EditCard.header.modification', {id: obj.uuid.substring(0, 8)})"
   >
@@ -183,7 +183,6 @@ const alertProps = computed(() => {
           <i class="bi bi-file-music-fill" />
           {{ t('components.library.EditCard.link.track', {id: obj.target.id, name: obj.target.repr}) }}
         </router-link>
-
       </div>
     </div>
     <div
@@ -194,115 +193,115 @@ const alertProps = computed(() => {
     </div>
 
     <template #alert>
-        <span class="right floated">
-          <span v-if="obj.is_approved && obj.is_applied">
-            <i class="green bi bi-check"/>
-            {{ t('components.library.EditCard.status.applied') }}
-          </span>
-          <span v-else-if="obj.is_approved">
-            <i class="green bi bi-check" />
-            {{ t('components.library.EditCard.status.approved') }}
-          </span>
-          <span v-else-if="obj.is_approved === null">
-            <i class="yellow bi bi-hourglass" />
-            {{ t('components.library.EditCard.status.pending') }}
-          </span>
-          <span v-else-if="obj.is_approved === false">
-            <i class="destructive bi bi-x" />
-            {{ t('components.library.EditCard.status.rejected') }}
-          </span>
+      <span class="right floated">
+        <span v-if="obj.is_approved && obj.is_applied">
+          <i class="green bi bi-check" />
+          {{ t('components.library.EditCard.status.applied') }}
         </span>
-        <table
-          v-if="obj.type === 'update'"
-        >
-          <thead>
-            <tr>
-              <th>
-                {{ t('components.library.EditCard.table.update.header.field') }}
-              </th>
-              <th>
-                {{ t('components.library.EditCard.table.update.header.oldValue') }}
-              </th>
-              <th>
-                {{ t('components.library.EditCard.table.update.header.newValue') }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="field in updatedFields"
-              :key="field.id"
+        <span v-else-if="obj.is_approved">
+          <i class="green bi bi-check" />
+          {{ t('components.library.EditCard.status.approved') }}
+        </span>
+        <span v-else-if="obj.is_approved === null">
+          <i class="yellow bi bi-hourglass" />
+          {{ t('components.library.EditCard.status.pending') }}
+        </span>
+        <span v-else-if="obj.is_approved === false">
+          <i class="destructive bi bi-x" />
+          {{ t('components.library.EditCard.status.rejected') }}
+        </span>
+      </span>
+      <table
+        v-if="obj.type === 'update'"
+      >
+        <thead>
+          <tr>
+            <th>
+              {{ t('components.library.EditCard.table.update.header.field') }}
+            </th>
+            <th>
+              {{ t('components.library.EditCard.table.update.header.oldValue') }}
+            </th>
+            <th>
+              {{ t('components.library.EditCard.table.update.header.newValue') }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="field in updatedFields"
+            :key="field.id"
+          >
+            <td>{{ field.id }}</td>
+
+            <td v-if="field.diff">
+              <template v-if="field.config?.type === 'attachment' && field.oldRepr">
+                <img
+                  class="image"
+                  alt=""
+                  :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.oldRepr}/proxy?next=medium_square_crop`)"
+                >
+              </template>
+              <template v-else>
+                <span
+                  v-for="(part, key) in field.diff.filter(p => !p.added)"
+                  :key="key"
+                  :class="['diff', {removed: part.removed}]"
+                >
+                  {{ part.value }}
+                </span>
+              </template>
+            </td>
+            <td v-else>
+              {{ t('components.library.EditCard.table.update.notApplicable') }}
+            </td>
+
+            <td
+              v-if="field.diff"
+              :title="field.newRepr"
             >
-              <td>{{ field.id }}</td>
-
-              <td v-if="field.diff">
-                <template v-if="field.config?.type === 'attachment' && field.oldRepr">
-                  <img
-                    class="image"
-                    alt=""
-                    :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.oldRepr}/proxy?next=medium_square_crop`)"
-                  >
-                </template>
-                <template v-else>
-                  <span
-                    v-for="(part, key) in field.diff.filter(p => !p.added)"
-                    :key="key"
-                    :class="['diff', {removed: part.removed}]"
-                  >
-                    {{ part.value }}
-                  </span>
-                </template>
-              </td>
-              <td v-else>
-                {{ t('components.library.EditCard.table.update.notApplicable') }}
-              </td>
-
-              <td
-                v-if="field.diff"
-                :title="field.newRepr"
-              >
-                <template v-if="field.config?.type === 'attachment' && field.newRepr">
-                  <img
-                    class="ui image"
-                    alt=""
-                    :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.newRepr}/proxy?next=medium_square_crop`)"
-                  >
-                </template>
-                <template v-else>
-                  <span
-                    v-for="(part, key) in field.diff.filter(p => !p.removed)"
-                    :key="key"
-                    :class="['diff', {added: part.added}]"
-                  >
-                    {{ part.value }}
-                  </span>
-                </template>
-              </td>
-              <td
-                v-else
-                :title="field.newRepr"
-              >
-                <template v-if="field.config?.type === 'attachment' && field.newRepr">
-                  <img
-                    class="ui image"
-                    alt=""
-                    :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.newRepr}/proxy?next=medium_square_crop`)"
-                  >
-                </template>
-                <template v-else>
-                  {{ field.newRepr }}
-                </template>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              <template v-if="field.config?.type === 'attachment' && field.newRepr">
+                <img
+                  class="ui image"
+                  alt=""
+                  :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.newRepr}/proxy?next=medium_square_crop`)"
+                >
+              </template>
+              <template v-else>
+                <span
+                  v-for="(part, key) in field.diff.filter(p => !p.removed)"
+                  :key="key"
+                  :class="['diff', {added: part.added}]"
+                >
+                  {{ part.value }}
+                </span>
+              </template>
+            </td>
+            <td
+              v-else
+              :title="field.newRepr"
+            >
+              <template v-if="field.config?.type === 'attachment' && field.newRepr">
+                <img
+                  class="ui image"
+                  alt=""
+                  :src="store.getters['instance/absoluteUrl'](`api/v1/attachments/${field.newRepr}/proxy?next=medium_square_crop`)"
+                >
+              </template>
+              <template v-else>
+                {{ field.newRepr }}
+              </template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </template>
 
     <div
       v-if="obj.created_by"
       class="extra content"
     >
-      <Spacer :size="8"/>
+      <Spacer :size="8" />
       <actor-link :actor="obj.created_by" />
     </div>
 
@@ -313,13 +312,14 @@ const alertProps = computed(() => {
       />
     </template>
 
-    <template #action
+    <template
       v-if="canDelete || canApprove"
+      #action
     >
       <Button
         v-if="canApprove && obj.is_approved !== true"
         primary
-        :isLoading="isLoading"
+        :is-loading="isLoading"
         @click="approve(true)"
       >
         {{ t('components.library.EditCard.button.approve') }}
@@ -327,7 +327,7 @@ const alertProps = computed(() => {
       <Button
         v-if="canApprove && obj.is_approved === null"
         destructive
-        :isLoading="isLoading"
+        :is-loading="isLoading"
         @click="approve(false)"
       >
         {{ t('components.library.EditCard.button.reject') }}
@@ -335,7 +335,7 @@ const alertProps = computed(() => {
       <!--TODO: Make Dangerous Button hand through isLoading prop -->
       <dangerous-button
         v-if="canDelete"
-        :isLoading="isLoading"
+        :is-loading="isLoading"
         :action="remove"
         :title="t('components.library.EditCard.modal.delete.header')"
       >

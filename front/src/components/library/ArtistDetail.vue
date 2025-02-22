@@ -6,7 +6,6 @@ import { ref, computed, reactive } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
-
 import axios from 'axios'
 
 import LibraryWidget from '~/components/federation/LibraryWidget.vue'
@@ -14,7 +13,7 @@ import TrackTable from '~/components/audio/track/Table.vue'
 import TagsList from '~/components/tags/List.vue'
 import AlbumCard from '~/components/album/Card.vue'
 import Layout from '~/components/ui/Layout.vue'
-import Heading from "~/components/ui/Heading.vue";
+import Heading from '~/components/ui/Heading.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Link from '~/components/ui/Link.vue'
 import Spacer from '~/components/ui/Spacer.vue'
@@ -69,14 +68,18 @@ const loadMoreAlbums = async () => {
 </script>
 
 <template>
-  <Layout stack v-if="object">
+  <Layout
+    v-if="object"
+    stack
+  >
     <TagsList
       v-if="object.tags && object.tags.length > 0"
       style="margin-top: -16px;"
       :tags="object.tags"
     />
-    <Alert blue
+    <Alert
       v-if="contentFilter"
+      blue
     >
       <p>
         {{ t('components.library.ArtistDetail.message.filter') }}
@@ -96,7 +99,10 @@ const loadMoreAlbums = async () => {
     </Alert>
     <Loader v-if="isLoadingAlbums" />
     <template v-else-if="albums && albums.length > 0">
-      <Heading h2 section-heading>
+      <Heading
+        h2
+        section-heading
+      >
         {{ t('components.library.ArtistDetail.header.album') }}
       </Heading>
       <Layout flex>
@@ -105,7 +111,10 @@ const loadMoreAlbums = async () => {
           :key="album.id"
           :album="album"
         />
-        <Spacer h grow />
+        <Spacer
+          h
+          grow
+        />
         <Button
           v-if="loadMoreAlbumsUrl !== null"
           primary
@@ -117,7 +126,10 @@ const loadMoreAlbums = async () => {
       </Layout>
     </template>
     <template v-if="tracks.length > 0">
-      <Heading h2 section-heading>
+      <Heading
+        h2
+        section-heading
+      >
         {{ t('components.library.ArtistDetail.header.track') }}
       </Heading>
       <TrackTable
@@ -127,7 +139,10 @@ const loadMoreAlbums = async () => {
         :tracks="tracks.slice(0,5)"
       />
     </template>
-    <Heading h2 section-heading>
+    <Heading
+      h2
+      section-heading
+    >
       {{ t('components.library.ArtistDetail.header.library') }}
     </Heading>
     <LibraryWidget

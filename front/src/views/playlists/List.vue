@@ -112,7 +112,10 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
 </script>
 
 <template>
-  <Layout stack main>
+  <Layout
+    stack
+    main
+  >
     <Header
       v-if="store.state.auth.authenticated"
       :h1="t('views.playlists.List.header.browse')"
@@ -128,20 +131,27 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       v-else
       :h1="t('views.playlists.List.header.browse')"
     />
-    <Layout form flex
+    <Layout
+      form
+      flex
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
     >
-      <Input search
+      <Input
         id="playlists-search"
         v-model="query"
+        search
         name="search"
         :label="t('views.playlists.List.label.search')"
         autofocus
         :placeholder="labels.searchPlaceholder"
+      />
+      <Layout
+        stack
+        no-gap
+        label
+        for="playlists-ordering"
       >
-      </Input>
-      <Layout stack noGap label for="playlists-ordering">
         <span class="label">
           {{ t('views.playlists.List.ordering.label') }}
         </span>
@@ -159,7 +169,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="playlists-ordering-direction">
+      <Layout
+        stack
+        no-gap
+        label
+        for="playlists-ordering-direction"
+      >
         <span class="label">
           {{ t('views.playlists.List.ordering.direction.label') }}
         </span>
@@ -176,7 +191,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="playlist-results">
+      <Layout
+        stack
+        no-gap
+        label
+        for="playlist-results"
+      >
         <span class="label">
           {{ t('views.playlists.List.pagination.results') }}
         </span>
@@ -199,7 +219,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       v-if="result && result.results.length > 0"
       style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
     >
-      <Loader v-if="isLoading"/>
+      <Loader v-if="isLoading" />
       <Pagination
         v-if="result && result.count > paginateBy"
         v-model:page="page"
@@ -209,23 +229,23 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         v-if="result && result.results.length > 0"
         :playlists="result.results"
       />
-      </template>
-      <Layout
-        stack
-        v-else-if="result && result.results.length === 0"
+    </template>
+    <Layout
+      v-else-if="result && result.results.length === 0"
+      stack
+    >
+      <Alert yellow>
+        {{ t('views.playlists.List.empty.noResults') }}
+      </Alert>
+      <Button
+        v-if="store.state.auth.authenticated"
+        icon="bi-list"
+        primary
+        @click="store.commit('playlists/showModal', true)"
       >
-        <Alert yellow>
-          {{ t('views.playlists.List.empty.noResults') }}
-        </Alert>
-        <Button
-          v-if="store.state.auth.authenticated"
-          icon="bi-list"
-          primary
-          @click="store.commit('playlists/showModal', true)"
-        >
-          {{ t('views.playlists.List.button.create') }}
-        </Button>
-      </Layout>
+        {{ t('views.playlists.List.button.create') }}
+      </Button>
+    </Layout>
     <Spacer grow />
     <Pagination
       v-if="result && result.count > paginateBy"

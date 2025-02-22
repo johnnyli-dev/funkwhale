@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
+import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 
 import { useModal } from '~/ui/composables/useModal.ts'
 
@@ -106,27 +106,41 @@ const player = computed(() => [
 </script>
 
 <template>
-  <Modal overPopover
-    :title="t('components.ShortcutsModal.header.modal')"
+  <Modal
     v-model="isOpen"
+    over-popover
+    :title="t('components.ShortcutsModal.header.modal')"
   >
     <Layout grid="auto / repeat(auto-fit, minmax(min-content, max(calc(50% - 16px), 367px)))">
       <div
         v-for="section in player"
         :key="section.title"
       >
-        <h3 style="margin-top: 0px;">{{ section.title }}</h3>
-        <layout stack no-gap>
+        <h3 style="margin-top: 0px;">
+          {{ section.title }}
+        </h3>
+        <layout
+          stack
+          no-gap
+        >
           <template
             v-for="shortcut in section.shortcuts"
             :key="shortcut.summary"
           >
             <layout flex>
-              <span :class="$style.description" style="align-self: center;">{{ shortcut.summary }}</span>
+              <span
+                :class="$style.description"
+                style="align-self: center;"
+              >{{ shortcut.summary }}</span>
               <Spacer grow />
-              <Button style="pointer-events:none;" min-content>{{ shortcut.key }}</Button>
+              <Button
+                style="pointer-events:none;"
+                min-content
+              >
+                {{ shortcut.key }}
+              </Button>
             </layout>
-            <hr />
+            <hr>
           </template>
         </layout>
       </div>
@@ -134,18 +148,31 @@ const player = computed(() => [
         v-for="section in general"
         :key="section.title"
       >
-        <h3 style="margin-top: 0px;">{{ section.title }}</h3>
-        <layout stack no-gap>
+        <h3 style="margin-top: 0px;">
+          {{ section.title }}
+        </h3>
+        <layout
+          stack
+          no-gap
+        >
           <div
             v-for="shortcut in section.shortcuts"
             :key="shortcut.summary"
           >
             <layout flex>
-              <span :class="$style.description" style="align-self: center;">{{ shortcut.summary }}</span>
+              <span
+                :class="$style.description"
+                style="align-self: center;"
+              >{{ shortcut.summary }}</span>
               <Spacer grow />
-              <Button style="pointer-events:none;" min-content>{{ shortcut.key }}</Button>
+              <Button
+                style="pointer-events:none;"
+                min-content
+              >
+                {{ shortcut.key }}
+              </Button>
             </layout>
-            <hr />
+            <hr>
           </div>
         </layout>
       </div>

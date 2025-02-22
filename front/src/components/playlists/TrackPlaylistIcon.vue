@@ -45,6 +45,5 @@ const labels = computed(() => ({
     :aria-label="labels.addToPlaylist"
     :title="labels.addToPlaylist"
     @click.stop="store.commit('playlists/chooseTrack', track)"
-  >
-  </Button>
+  />
 </template>

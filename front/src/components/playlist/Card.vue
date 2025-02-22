@@ -11,7 +11,7 @@ import type { Playlist } from '~/types'
 const { t } = useI18n()
 
 const play = defineEmit<[playlist: Playlist]>()
-const {playlist} = defineProps<{playlist: Playlist}>()
+const { playlist } = defineProps<{playlist: Playlist}>()
 
 const covers = computed(() => playlist.album_covers
   .filter((src, index, array) => array.indexOf(src) === index)
@@ -36,15 +36,15 @@ if (import.meta.env.PROD) {
 <template>
   <Card
     :title="playlist.name"
-    @click="navigate('playlist')"
     class="playlist-card"
+    @click="navigate('playlist')"
   >
     <template #image>
       <img
         v-for="src in covers"
         :key="src"
         :src="src"
-      />
+      >
       <div
         v-for="i in Math.max(0, 4 - covers.length)"
         :key="i"
@@ -54,8 +54,8 @@ if (import.meta.env.PROD) {
     <PlayButton @play="play(playlist)" />
 
     <a
-      @click.stop="navigate('user')"
       class="funkwhale link"
+      @click.stop="navigate('user')"
     >
       {{ t('vui.by-user', playlist.actor.full_username) }}
     </a>

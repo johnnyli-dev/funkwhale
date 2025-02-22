@@ -27,15 +27,22 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <Layout main stack v-title="labels.title">
+  <Layout
+    v-title="labels.title"
+    main
+    stack
+  >
     <h1 class="ui header">
       <span class="funkwhale solid raised secondary pill">
-      <span class="pill-content">
-        {{ labels.title }}
+        <span class="pill-content">
+          {{ labels.title }}
         </span>
       </span>
     </h1>
-    <Layout flex class="buttons">
+    <Layout
+      flex
+      class="buttons"
+    >
       <radio-button
         type="tag"
         :object-id="id"

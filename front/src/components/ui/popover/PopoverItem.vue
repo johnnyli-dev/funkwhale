@@ -22,39 +22,48 @@ setId(id)
 </script>
 
 <template>
-  <a v-if="to && typeof to === 'string' && to.startsWith('http')"
+  <a
+    v-if="to && typeof to === 'string' && to.startsWith('http')"
     :href="to.toString()"
     class="popover-item"
     target="_blank"
   >
-    <i v-if="icon" :class="['bi', icon]" />
+    <i
+      v-if="icon"
+      :class="['bi', icon]"
+    />
     <slot />
 
     <div class="after" />
     <slot name="after" />
   </a>
-  <RouterLink v-else-if="to"
+  <RouterLink
+    v-else-if="to"
     :to="to"
     class="popover-item"
     @mouseover="hoveredItem = id"
   >
-    <i v-if="icon" :class="['bi', icon]" />
+    <i
+      v-if="icon"
+      :class="['bi', icon]"
+    />
     <slot />
 
     <div class="after" />
     <slot name="after" />
   </RouterLink>
-  <Button v-else
+  <Button
+    v-else
     ghost
-    thinFont
+    thin-font
     style="
       width: 100%;
       textAlign: left;
       gap: 8px;
     "
     :icon="icon"
-    @mouseover="hoveredItem = id"
     class="popover-item"
+    @mouseover="hoveredItem = id"
   >
     <slot />
 

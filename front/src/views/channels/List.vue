@@ -94,7 +94,7 @@ const fetchData = async () => {
     page_size: paginateBy.value,
     q: query.value,
     ordering: orderingString.value,
-    tag: tags.value,
+    tag: tags.value
   }
 
   const measureLoading = logger.time('Fetching channels')
@@ -140,7 +140,9 @@ const showCreateModal = ref(false)
 </script>
 
 <template>
-  <Layout stack main
+  <Layout
+    stack
+    main
   >
     <Header
       :h1="t('views.channels.SubscriptionsList.title')"
@@ -196,7 +198,7 @@ const showCreateModal = ref(false)
       :show-modification-date="true"
       :filters="{q: subscribedQuery, subscribed: 'true'}"
     />
-<!-- TODO: Translations -->
+    <!-- TODO: Translations -->
     <Header
       :h1="t('views.auth.ProfileOverview.header.channels')"
       :action="{
@@ -206,26 +208,33 @@ const showCreateModal = ref(false)
       icon="bi-plus"
       primary
     />
-    <Layout form flex
+    <Layout
+      form
+      flex
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
     >
-    <!-- TODO: Translations -->
-      <Input search
+      <!-- TODO: Translations -->
+      <Input
         id="artist-search"
         v-model="query"
+        search
         name="search"
         :label="t('components.library.Podcasts.label.search')"
         autofocus
         :placeholder="labels.searchPlaceholder"
-      >
-      </Input>
+      />
       <Pills
         v-model="tagList"
         :label="t('components.library.Podcasts.label.tags')"
         style="max-width: 150px;"
       />
-      <Layout stack noGap label for="artist-ordering">
+      <Layout
+        stack
+        no-gap
+        label
+        for="artist-ordering"
+      >
         <span class="label">
           {{ t('components.library.Podcasts.ordering.label') }}
         </span>
@@ -243,7 +252,12 @@ const showCreateModal = ref(false)
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="artist-ordering-direction">
+      <Layout
+        stack
+        no-gap
+        label
+        for="artist-ordering-direction"
+      >
         <span class="label">
           {{ t('components.library.Podcasts.ordering.direction.label') }}
         </span>
@@ -260,7 +274,12 @@ const showCreateModal = ref(false)
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="artist-results">
+      <Layout
+        stack
+        no-gap
+        label
+        for="artist-results"
+      >
         <span class="label">
           {{ t('components.library.Podcasts.pagination.results') }}
         </span>
@@ -285,14 +304,15 @@ const showCreateModal = ref(false)
       :filters="{q: query, ordering: ordering, tags: tags}"
     />
 
-    <Modal v-model="showCreateModal"
+    <Modal
+      v-model="showCreateModal"
       :title="t(`views.auth.ProfileOverview.modal.createChannel.${
         step === 1 ?
           'header' :
-        category === 'podcast' ?
-          'podcast.header'
-        :
-          'artist.header'
+          category === 'podcast' ?
+            'podcast.header'
+            :
+            'artist.header'
       }`)"
     >
       <channel-form
@@ -306,30 +326,34 @@ const showCreateModal = ref(false)
         @created="router.push({name: 'channels.detail', params: {id: $event.actor.preferred_username}})"
       />
       <template #actions>
-        <Button secondary
+        <Button
+          secondary
           autofocus
           @click="showCreateModal = false"
         >
           {{ t('views.auth.ProfileOverview.button.cancel') }}
         </Button>
         <Spacer grow />
-        <Button secondary
+        <Button
           v-if="step > 1"
+          secondary
           @click.stop.prevent="step -= 1"
         >
           {{ t('views.auth.ProfileOverview.button.previous') }}
         </Button>
-        <Button primary
+        <Button
           v-if="step === 1"
+          primary
           @click.stop.prevent="step += 1"
         >
           {{ t('views.auth.ProfileOverview.button.next') }}
         </Button>
-        <Button primary
+        <Button
           v-if="step === 2"
+          primary
           type="submit"
           :disabled="!submittable && !isLoading"
-          :isLoading="isLoading"
+          :is-loading="isLoading"
           @click.prevent.stop="createForm.submit"
         >
           {{ t('views.auth.ProfileOverview.button.createChannel') }}

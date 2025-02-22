@@ -54,9 +54,11 @@ const submit = async () => {
     <h2>
       {{ t('views.auth.PasswordReset.header.reset') }}
     </h2>
-    <Layout form stack
-      @submit.prevent="submit()"
+    <Layout
+      form
+      stack
       style="max-width: 600px"
+      @submit.prevent="submit()"
     >
       <div
         v-if="errors.length > 0"
@@ -79,10 +81,10 @@ const submit = async () => {
         {{ t('views.auth.PasswordReset.help.form') }}
       </p>
       <Input
-        :label="t('views.auth.PasswordReset.label.email')"
         id="account-email"
         ref="emailInput"
         v-model="email"
+        :label="t('views.auth.PasswordReset.label.email')"
         required
         type="email"
         name="email"
@@ -102,7 +104,7 @@ const submit = async () => {
           :to="{path: '/login'}"
           solid
           secondary
-          buttonWidth
+          button-width
         >
           {{ t('views.auth.PasswordReset.link.back') }}
         </Link>

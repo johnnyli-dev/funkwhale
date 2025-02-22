@@ -25,33 +25,33 @@ const { copy, isSupported: canCopy, copied } = useClipboard({ source: value, cop
 </script>
 
 <template>
-    <p
-      v-if="copied"
-      class="message"
-    >
-      {{ t('components.common.CopyInput.message.success') }}
-    </p>
-    <Input
-      :id="id"
-      :value="value"
-      readonly
-      :name="id"
-      type="text"
-      :label="label"
-    >
-      <template #input-right>
-        <Button
-          :class="['ui', buttonClasses, 'input-right']"
-          min-content
-          secondary
-          :disabled="!canCopy || undefined"
-          @click="copy()"
-        >
+  <p
+    v-if="copied"
+    class="message"
+  >
+    {{ t('components.common.CopyInput.message.success') }}
+  </p>
+  <Input
+    :id="id"
+    :value="value"
+    readonly
+    :name="id"
+    type="text"
+    :label="label"
+  >
+    <template #input-right>
+      <Button
+        :class="['ui', buttonClasses, 'input-right']"
+        min-content
+        secondary
+        :disabled="!canCopy || undefined"
+        @click="copy()"
+      >
         <i class="bi bi-copy" />
-          {{ t('components.common.CopyInput.button.copy') }}
-        </Button>
-      </template>
-    </Input>
+        {{ t('components.common.CopyInput.button.copy') }}
+      </Button>
+    </template>
+  </Input>
 </template>
 
 <style scoped>

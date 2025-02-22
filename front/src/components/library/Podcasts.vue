@@ -128,34 +128,44 @@ const labels = computed(() => ({
 
 const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value].sort((a, b) => a - b)))
 
-const { isOpen:subscribeIsOpen, to:subscribe } = useModal('subscribe')
-const { to:upload } = useModal('upload')
+const { isOpen: subscribeIsOpen, to: subscribe } = useModal('subscribe')
+const { to: upload } = useModal('upload')
 </script>
 
 <template>
-  <Layout stack main>
+  <Layout
+    stack
+    main
+  >
     <Header
       :h1="t('components.library.Podcasts.header.browse')"
     />
-    <Layout form flex
+    <Layout
+      form
+      flex
       :class="['ui', {'loading': isLoading}, 'form']"
       @submit.prevent="search"
     >
-      <Input search
+      <Input
         id="artist-search"
         v-model="query"
+        search
         name="search"
         :label="t('components.library.Podcasts.label.search')"
         autofocus
         :placeholder="labels.searchPlaceholder"
-      >
-      </Input>
+      />
       <Pills
         v-model="tagList"
         :label="t('components.library.Podcasts.label.tags')"
         style="max-width: 150px;"
       />
-      <Layout stack noGap label for="artist-ordering">
+      <Layout
+        stack
+        no-gap
+        label
+        for="artist-ordering"
+      >
         <span class="label">
           {{ t('components.library.Podcasts.ordering.label') }}
         </span>
@@ -173,7 +183,12 @@ const { to:upload } = useModal('upload')
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="artist-ordering-direction">
+      <Layout
+        stack
+        no-gap
+        label
+        for="artist-ordering-direction"
+      >
         <span class="label">
           {{ t('components.library.Podcasts.ordering.direction.label') }}
         </span>
@@ -190,7 +205,12 @@ const { to:upload } = useModal('upload')
           </option>
         </select>
       </Layout>
-      <Layout stack noGap label for="artist-results">
+      <Layout
+        stack
+        no-gap
+        label
+        for="artist-results"
+      >
         <span class="label">
           {{ t('components.library.Podcasts.pagination.results') }}
         </span>
@@ -209,11 +229,12 @@ const { to:upload } = useModal('upload')
         </select>
       </Layout>
     </Layout>
-    <Layout grid
+    <Layout
       v-if="result && result.results.length > 0"
+      grid
       style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
     >
-    <Loader v-if="isLoading"/>
+      <Loader v-if="isLoading" />
       <artist-card
         v-for="artist in result.results"
         :key="artist.id"
@@ -221,8 +242,8 @@ const { to:upload } = useModal('upload')
       />
     </Layout>
     <Layout
-      stack
       v-else-if="result && result.results.length === 0"
+      stack
     >
       <Alert yellow>
         {{ t('components.library.Podcasts.empty.noResults') }}
@@ -238,7 +259,10 @@ const { to:upload } = useModal('upload')
           :to="subscribe"
         >
           <template #image>
-            <i class="bi bi-plus" style="font-size: 100px; position: relative; top: 50px;" />
+            <i
+              class="bi bi-plus"
+              style="font-size: 100px; position: relative; top: 50px;"
+            />
           </template>
         </Card>
         <Card
@@ -251,7 +275,10 @@ const { to:upload } = useModal('upload')
           :to="upload"
         >
           <template #image>
-            <i class="bi bi-upload" style="font-size: 100px; position: relative; top: 50px;" />
+            <i
+              class="bi bi-upload"
+              style="font-size: 100px; position: relative; top: 50px;"
+            />
           </template>
         </Card>
       </Layout>
@@ -262,35 +289,33 @@ const { to:upload } = useModal('upload')
       :page="page"
       :pages="Math.ceil((result?.results.length || 0)/paginateBy)"
     />
-  <Modal
-    v-model="subscribeIsOpen"
-    :title="t('components.library.Podcasts.modal.subscription.header')"
-    :cancel="t('components.library.Podcasts.button.cancel')"
-  >
-    <div
-      ref="modalContent"
-      class="scrolling content"
+    <Modal
+      v-model="subscribeIsOpen"
+      :title="t('components.library.Podcasts.modal.subscription.header')"
+      :cancel="t('components.library.Podcasts.button.cancel')"
     >
-      <remote-search-form
-        initial-type="both"
-        :show-submit="false"
-        :standalone="false"
-        :redirect="true"
-        @subscribed="subscribeIsOpen = false; fetchData()"
-      />
-    </div>
-    <template #actions>
-      <Button
-        primary
-        form="remote-search"
-        type="submit"
+      <div
+        ref="modalContent"
+        class="scrolling content"
       >
-        <i class="bookmark icon" />
-        {{ t('components.library.Podcasts.button.subscribe') }}
-      </Button>
-    </template>
-  </Modal>
-
+        <remote-search-form
+          initial-type="both"
+          :show-submit="false"
+          :standalone="false"
+          :redirect="true"
+          @subscribed="subscribeIsOpen = false; fetchData()"
+        />
+      </div>
+      <template #actions>
+        <Button
+          primary
+          form="remote-search"
+          type="submit"
+        >
+          <i class="bookmark icon" />
+          {{ t('components.library.Podcasts.button.subscribe') }}
+        </Button>
+      </template>
+    </Modal>
   </Layout>
-
 </template>

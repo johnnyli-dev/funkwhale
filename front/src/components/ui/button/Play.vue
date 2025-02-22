@@ -5,7 +5,13 @@ const play = defineEmits()
 </script>
 
 <template>
-  <Button @click="play()" icon="bi-play-fill" class="play-button" shadow round />
+  <Button
+    icon="bi-play-fill"
+    class="play-button"
+    shadow
+    round
+    @click="play()"
+  />
 </template>
 
 <style lang="scss">

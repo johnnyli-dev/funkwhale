@@ -273,9 +273,9 @@ onMounted(() => {
           @show-language-modal-event="isLanguageModalOpen=true"
         />
         <Modal
-          :title="labels.language"
           ref="languageModal"
           v-model="isLanguageModalOpen"
+          :title="labels.language"
           :fullscreen="false"
         >
           <!-- TODO: Is this actually a popover menu, not a modal? -->
@@ -306,9 +306,9 @@ onMounted(() => {
           </div>
         </Modal>
         <Modal
-          :title="labels.theme"
           ref="themeModal"
           v-model:show="isThemeModalOpen"
+          :title="labels.theme"
           :fullscreen="false"
         >
           <i

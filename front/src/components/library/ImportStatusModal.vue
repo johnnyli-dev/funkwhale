@@ -76,8 +76,9 @@ const getErrorData = (upload: Upload) => {
 </script>
 
 <template>
-  <Modal :title="t('components.library.ImportStatusModal.header.importDetail')"
+  <Modal
     v-model="show"
+    :title="t('components.library.ImportStatusModal.header.importDetail')"
     :cancel="t('components.library.ImportStatusModal.button.close')"
   >
     <div

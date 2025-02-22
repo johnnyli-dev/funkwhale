@@ -92,10 +92,16 @@ fetchInstanceSettings()
 
 <template>
   <div v-if="submitted">
-    <Alert yellow v-if="signupRequiresApproval">
+    <Alert
+      v-if="signupRequiresApproval"
+      yellow
+    >
       {{ t('components.auth.SignupForm.message.awaitingReview') }}
     </Alert>
-    <Alert green v-else>
+    <Alert
+      v-else
+      green
+    >
       {{ t('components.auth.SignupForm.message.accountCreated') }}
     </Alert>
     <h2>
@@ -107,18 +113,22 @@ fetchInstanceSettings()
       :show-signup="false"
     />
   </div>
-  <Layout form stack
+  <Layout
     v-else
+    form
+    stack
     style="max-width: 600px"
     @submit.prevent="submit()"
   >
-    <Alert red
+    <Alert
       v-if="!store.state.instance.settings.users.registration_enabled.value"
+      red
     >
       {{ t('components.auth.SignupForm.message.registrationClosed') }}
     </Alert>
-    <Alert yellow
+    <Alert
       v-else-if="signupRequiresApproval"
+      yellow
     >
       {{ t('components.auth.SignupForm.message.requiresReview') }}
     </Alert>
@@ -129,8 +139,9 @@ fetchInstanceSettings()
         :permissive="true"
       />
     </template>
-    <Alert red
+    <Alert
       v-if="errors.length > 0"
+      red
     >
       <h4 class="header">
         {{ t('components.auth.SignupForm.header.signupFailure') }}
@@ -144,65 +155,68 @@ fetchInstanceSettings()
         </li>
       </ul>
     </Alert>
-      <Input
-        id="username-field"
-        :label = "t('components.auth.SignupForm.label.username')"
-        ref="username"
-        v-model="payload.username"
-        name="username"
-        required
-        type="text"
-        autofocus
-        :placeholder="labels.usernamePlaceholder"
+    <Input
+      id="username-field"
+      ref="username"
+      v-model="payload.username"
+      :label="t('components.auth.SignupForm.label.username')"
+      name="username"
+      required
+      type="text"
+      autofocus
+      :placeholder="labels.usernamePlaceholder"
+    />
+    <Input
+      id="email-field"
+      ref="email"
+      v-model="payload.email"
+      :label="t('components.auth.SignupForm.label.email')"
+      autocomplete="email"
+      name="email"
+      required
+      type="email"
+      :placeholder="labels.emailPlaceholder"
+    />
+    <Input
+      v-model="payload.password1"
+      password
+      autocomplete="new-password"
+      :label="t('components.auth.SignupForm.label.password')"
+      field-id="password-field"
+    />
+    <Input
+      v-if="!store.state.instance.settings.users.registration_enabled.value"
+      id="invitation-code"
+      v-model="payload.invitation"
+      :label="t('components.auth.SignupForm.label.invitation')"
+      required
+      type="text"
+      name="invitation"
+      :placeholder="labels.placeholder"
+    />
+    <div
+      v-for="(field, idx) in formCustomization?.fields"
+      v-if="signupRequiresApproval && (formCustomization?.fields.length ?? 0) > 0"
+      :key="idx"
+      :class="[{required: field.required}, 'field']"
+    >
+      <Textarea
+        v-if="field.input_type === 'long_text'"
+        :id="`custom-field-${idx}`"
+        v-model="payload.request_fields[field.label]"
+        :label="field.label"
+        :required="field.required"
+        rows="5"
       />
       <Input
-        :label="t('components.auth.SignupForm.label.email')"
-        id="email-field"
-        autocomplete="email"
-        ref="email"
-        v-model="payload.email"
-        name="email"
-        required
-        type="email"
-        :placeholder="labels.emailPlaceholder"
-      />
-      <Input password
-        autocomplete="new-password"
-        :label="t('components.auth.SignupForm.label.password')"
-        v-model="payload.password1"
-        field-id="password-field"
-      />
-      <Input v-if="!store.state.instance.settings.users.registration_enabled.value"
-        :label="t('components.auth.SignupForm.label.invitation')"
-        id="invitation-code"
-        v-model="payload.invitation"
-        required
+        v-else
+        :id="`custom-field-${idx}`"
+        v-model="payload.request_fields[field.label]"
+        :label="field.label"
         type="text"
-        name="invitation"
-        :placeholder="labels.placeholder"
+        :required="field.required"
       />
-      <div v-if="signupRequiresApproval && (formCustomization?.fields.length ?? 0) > 0"
-        v-for="(field, idx) in formCustomization?.fields"
-        :key="idx"
-        :class="[{required: field.required}, 'field']"
-      >
-        <Textarea
-          :label="field.label"
-          v-if="field.input_type === 'long_text'"
-          :id="`custom-field-${idx}`"
-          v-model="payload.request_fields[field.label]"
-          :required="field.required"
-          rows="5"
-        />
-        <Input
-          v-else
-          :id="`custom-field-${idx}`"
-          :label="field.label"
-          v-model="payload.request_fields[field.label]"
-          type="text"
-          :required="field.required"
-        />
-      </div>
+    </div>
     <Button
       primary
       auto

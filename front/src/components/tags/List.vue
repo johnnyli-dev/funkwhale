@@ -36,7 +36,11 @@ const tags = computed(() => {
 </script>
 
 <template>
-  <Layout flex gap-8 class="component-tags-list">
+  <Layout
+    flex
+    gap-8
+    class="component-tags-list"
+  >
     <router-link
       v-for="tag in tags"
       :key="tag"

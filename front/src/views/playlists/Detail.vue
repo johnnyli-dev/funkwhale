@@ -99,16 +99,16 @@ const bgcolors = ref([
   '#292525',
   '#403a3b',
   '#322f2f'
-]);
+])
 
-function shuffleArray(array: string[]): string[] {
-  return [...array].sort(() => Math.random() - 0.5);
+function shuffleArray (array: string[]): string[] {
+  return [...array].sort(() => Math.random() - 0.5)
 }
 
-const randomizedColors = computed(() => shuffleArray(bgcolors.value));
+const randomizedColors = computed(() => shuffleArray(bgcolors.value))
 
 const updatedTitle = computed(() => {
-  const date = momentFormat(new Date(playlist.modification_date ?? '1970-01-01'))
+  const date = momentFormat(new Date(playlist.value.modification_date ?? '1970-01-01'))
   return t('components.audio.ChannelCard.title', { date })
 })
 
@@ -124,14 +124,18 @@ const deletePlaylist = async () => {
 </script>
 
 <template>
-  <Layout stack main>
+  <Layout
+    stack
+    main
+  >
     <Loader
       v-if="isLoading"
       v-title="labels.playlist"
     />
-    <Layout flex
+    <Layout
       v-if="!isLoading && playlist"
       v-title="playlist.name"
+      flex
     >
       <div class="playlist-grid">
         <img
@@ -140,9 +144,12 @@ const deletePlaylist = async () => {
           v-lazy="url"
           :alt="playlist.name"
           :style="{ backgroundColor: randomizedColors[idx % randomizedColors.length] }"
-        />
+        >
       </div>
-      <Layout stack style="flex: 1; gap: 8px;">
+      <Layout
+        stack
+        style="flex: 1; gap: 8px;"
+      >
         <h1>{{ playlist.name }}</h1>
         <div class="meta">
           {{ playlist.tracks_count }}
@@ -151,7 +158,7 @@ const deletePlaylist = async () => {
           <Duration :seconds="playlist.duration" />
         </div>
         <div class="meta">
-        <!-- TODO: Translations -->
+          <!-- TODO: Translations -->
           by
           <ActorLink
             :actor="playlist.actor"
@@ -164,7 +171,10 @@ const deletePlaylist = async () => {
             :date="playlist.modification_date"
           />
         </div>
-        <Layout flex class="header-buttons">
+        <Layout
+          flex
+          class="header-buttons"
+        >
           <PlayButton
             split
             :is-playable="playlist.is_playable"
@@ -184,8 +194,8 @@ const deletePlaylist = async () => {
           <Button
             v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
             secondary
-            @click="edit = !edit"
             icon="bi-pencil"
+            @click="edit = !edit"
           >
             <template v-if="edit">
               {{ t('views.playlists.Detail.button.stopEdit') }}
@@ -194,7 +204,10 @@ const deletePlaylist = async () => {
               {{ t('views.playlists.Detail.button.edit') }}
             </template>
           </Button>
-          <Spacer h grow />
+          <Spacer
+            h
+            grow
+          />
           <playlist-dropdown
             :playlist="playlist"
             @import="fetchData"
@@ -236,12 +249,16 @@ const deletePlaylist = async () => {
           :unique="false"
         />
       </template>
-      <Alert blue
+      <Alert
         v-else-if="!isLoading"
+        blue
         align-items="center"
       >
-        <Layout flex :gap="8">
-        <i class="bi bi-music-note-list" />
+        <Layout
+          flex
+          :gap="8"
+        >
+          <i class="bi bi-music-note-list" />
           {{ t('views.playlists.Detail.empty.noTracks') }}
         </Layout>
         <Spacer size-16 />

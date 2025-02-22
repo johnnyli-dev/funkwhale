@@ -231,22 +231,21 @@ export const usePlayer = createGlobalState(() => {
   // Mobile controls and lockscreen cover art
   const updateMediaSession = () => {
     if ('mediaSession' in navigator && currentTrack.value) {
-
       navigator.mediaSession.metadata = new MediaMetadata({
         title: currentTrack.value.title,
         artist: currentTrack.value.artistCredit?.map(ac => ac.credit).join(', ') || 'Unknown Artist',
         album: currentTrack.value.albumTitle || 'Unknown Album',
         artwork: [
-          { src: currentTrack.value.coverUrl, sizes: "1200x1200", type: 'image/jpeg' }
+          { src: currentTrack.value.coverUrl, sizes: '1200x1200', type: 'image/jpeg' }
         ]
       })
 
       navigator.mediaSession.setActionHandler('play', () => {
-        isPlaying.value = true;
+        isPlaying.value = true
       })
 
       navigator.mediaSession.setActionHandler('pause', () => {
-        isPlaying.value = false;
+        isPlaying.value = false
       })
 
       navigator.mediaSession.setActionHandler('previoustrack', () => {
@@ -268,13 +267,12 @@ export const usePlayer = createGlobalState(() => {
   }
 
   watch(currentTrack, () => {
-    updateMediaSession();
+    updateMediaSession()
   })
 
   watch(isPlaying, () => {
-    navigator.mediaSession.playbackState = isPlaying.value ? 'playing' : 'paused';
+    navigator.mediaSession.playbackState = isPlaying.value ? 'playing' : 'paused'
   })
-
 
   return {
     initializeFirstTrack,

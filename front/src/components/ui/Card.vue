@@ -1,27 +1,27 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { type RouterLinkProps, RouterLink } from 'vue-router';
+import { type RouterLinkProps, RouterLink } from 'vue-router'
 import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, color } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'
 
 import TagsList from '~/components/tags/List.vue'
 import Alert from './Alert.vue'
 import { type Props as AlertProps } from './Alert.vue'
-import Layout from './Layout.vue';
-import Spacer from './Spacer.vue';
+import Layout from './Layout.vue'
+import Spacer from './Spacer.vue'
 
 const props = defineProps<{
   title: string
-  category?: true | "h1" | "h2" | "h3" | "h4" | "h5"
+  category?: true | 'h1' | 'h2' | 'h3' | 'h4' | 'h5'
 
   tags?: string[]
-  image?: string | { src: string, style?: "withPadding" }
+  image?: string | { src: string, style?: 'withPadding' }
   icon?: string
 
   alertProps?: AlertProps
 } & Partial<RouterLinkProps>
-  & (PastelProps | ColorProps | DefaultProps)
+  &(PastelProps | ColorProps | DefaultProps)
   & RaisedProps
   & VariantProps
   & WidthProps
@@ -39,55 +39,93 @@ const isExternalLink = computed(() => {
 
 const attributes = computed(() =>
   color(props, props.to ? ['interactive', 'solid'] : [])(
-  width(props, ['medium'])()
-))
+    width(props, ['medium'])()
+  ))
 </script>
 
 <template>
-  <Layout stack no-gap
+  <Layout
+    stack
+    no-gap
     :class="[{ [$style.card]: true, [$style['is-category']]: category }, 'card']"
     v-bind="attributes"
   >
-
     <!-- Link -->
 
-    <a v-if="props.to && isExternalLink" :class="$style.covering" :href="to?.toString()" target="_blank" />
-    <RouterLink v-if="props.to && !isExternalLink" :class="$style.covering" :to="props.to" />
+    <a
+      v-if="props.to && isExternalLink"
+      :class="$style.covering"
+      :href="to?.toString()"
+      target="_blank"
+    />
+    <RouterLink
+      v-if="props.to && !isExternalLink"
+      :class="$style.covering"
+      :to="props.to"
+    />
 
     <!-- Image -->
 
-    <div v-if="$slots.image" :class="[$style.image, 'card-image']">
-      <slot name="image" :src="image" />
+    <div
+      v-if="$slots.image"
+      :class="[$style.image, 'card-image']"
+    >
+      <slot
+        name="image"
+        :src="image"
+      />
     </div>
-    <img v-else-if="image" :src="image?.src"
-      :class="[{ [$style.image]: true, [$style['with-padding']]: image?.style === 'withPadding' }, 'card-image']" />
-    <Spacer v-else :size="'small' in props ? 20 : 28" />
+    <img
+      v-else-if="image"
+      :src="image?.src"
+      :class="[{ [$style.image]: true, [$style['with-padding']]: image?.style === 'withPadding' }, 'card-image']"
+    >
+    <Spacer
+      v-else
+      :size="'small' in props ? 20 : 28"
+    />
 
     <!-- Icon -->
 
-    <i v-if="props.icon" :class="[$style.icon, 'bi', icon]" />
+    <i
+      v-if="props.icon"
+      :class="[$style.icon, 'bi', icon]"
+    />
 
     <!-- Title -->
 
-    <component :is="typeof category === 'string' ? category : 'h6'"
-       :class="$style.title"
+    <component
+      :is="typeof category === 'string' ? category : 'h6'"
+      :class="$style.title"
     >
       {{ title }}
     </component>
 
     <!-- Topright action -->
 
-    <div v-if="$slots.topright" :class="$style.topright">
+    <div
+      v-if="$slots.topright"
+      :class="$style.topright"
+    >
       <slot name="topright" />
     </div>
 
     <!-- Content -->
 
-    <Alert v-bind="alertProps" v-if="$slots.alert" :class="$style.alert">
+    <Alert
+      v-if="$slots.alert"
+      v-bind="alertProps"
+      :class="$style.alert"
+    >
       <slot name="alert" />
     </Alert>
 
-    <Layout flex gap-4 v-if="tags" :class="$style.tags">
+    <Layout
+      v-if="tags"
+      flex
+      gap-4
+      :class="$style.tags"
+    >
       <TagsList
         label-classes="tiny"
         :truncate-size="8"
@@ -97,24 +135,39 @@ const attributes = computed(() =>
       />
     </Layout>
 
-    <Layout no-gap v-if="$slots.default" :class="$style.content">
+    <Layout
+      v-if="$slots.default"
+      no-gap
+      :class="$style.content"
+    >
       <slot />
     </Layout>
 
-    <Spacer grow no-size />
+    <Spacer
+      grow
+      no-size
+    />
 
     <!-- Footer and Action -->
 
-    <div v-if="$slots.footer" :class="$style.footer">
+    <div
+      v-if="$slots.footer"
+      :class="$style.footer"
+    >
       <slot name="footer" />
     </div>
 
-    <div v-if="$slots.action" :class="$style.action">
+    <div
+      v-if="$slots.action"
+      :class="$style.action"
+    >
       <slot name="action" />
     </div>
 
-    <Spacer v-if="!$slots.footer && !$slots.action" :size="'small' in props? 24 : 32" />
-
+    <Spacer
+      v-if="!$slots.footer && !$slots.action"
+      :size="'small' in props? 24 : 32"
+    />
   </Layout>
 </template>
 

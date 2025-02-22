@@ -3,13 +3,19 @@ const { container = true } = defineProps<{ container?: boolean }>()
 </script>
 
 <template>
-  <div v-if="container" class="funkwhale loader-container">
+  <div
+    v-if="container"
+    class="funkwhale loader-container"
+  >
     <div class="funkwhale loader">
       <div class="loader" />
     </div>
   </div>
 
-  <div v-else class="funkwhale loader">
+  <div
+    v-else
+    class="funkwhale loader"
+  >
     <div class="loader" />
   </div>
 </template>

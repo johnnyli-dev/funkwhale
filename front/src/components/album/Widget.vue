@@ -14,7 +14,6 @@ import Section from '~/components/ui/Section.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 
-
 interface Props {
   filters: Record<string, string | boolean>
   showCount?: boolean
@@ -82,17 +81,17 @@ watch(
   >
     <inline-search-bar
       v-if="search"
-      style="grid-column: 1 / -1;"
       v-model="query"
+      style="grid-column: 1 / -1;"
       @search="performSearch"
     />
     <Loader v-if="isLoading" />
     <template v-if="!isLoading && albums.length > 0">
-        <album-card
-          v-for="album in albums"
-          :key="album.id"
-          :album="album"
-        />
+      <album-card
+        v-for="album in albums"
+        :key="album.id"
+        :album="album"
+      />
     </template>
     <slot
       v-if="!isLoading && albums.length === 0"
@@ -100,8 +99,8 @@ watch(
     >
       <empty-state
         :refresh="true"
-        @refresh="fetchData"
         style="grid-column: 1 / -1;"
+        @refresh="fetchData"
       />
     </slot>
     <Pagination

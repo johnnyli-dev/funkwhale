@@ -33,8 +33,20 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 </script>
 
 <template>
-  <Layout aside default raised solid gap-12 :class="[$style.sidebar, $style['sticky-content']]">
-    <Layout header flex no-gap style="justify-content:space-between; align-items:center; padding-right:8px;">
+  <Layout
+    aside
+    default
+    raised
+    solid
+    gap-12
+    :class="[$style.sidebar, $style['sticky-content']]"
+  >
+    <Layout
+      header
+      flex
+      no-gap
+      style="justify-content:space-between; align-items:center; padding-right:8px;"
+    >
       <Link
         :to="{name: logoUrl}"
         :class="$style['logo']"
@@ -45,7 +57,12 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
         </i>
       </Link>
 
-      <Layout nav gap-8 flex style="align-items: center;">
+      <Layout
+        nav
+        gap-8
+        flex
+        style="align-items: center;"
+      >
         <Link
           v-if="store.state.auth.availablePermissions['settings'] || store.state.auth.availablePermissions['moderation']"
           to="/manage/settings"
@@ -77,7 +94,7 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           </Transition>
         </Link>
 
-        <UserMenu/>
+        <UserMenu />
 
         <Button
           round
@@ -86,13 +103,18 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           icon="bi-list large"
           class="hide-on-desktop"
           :class="$style.menu"
-          @click="isCollapsed=!isCollapsed"/>
+          @click="isCollapsed=!isCollapsed"
+        />
       </Layout>
     </Layout>
-    <Layout no-gap stack :class="[$style['menu-links'], isCollapsed && 'hide-on-mobile']">
+    <Layout
+      no-gap
+      stack
+      :class="[$style['menu-links'], isCollapsed && 'hide-on-mobile']"
+    >
       <Input
-        raised
         v-model="searchParameter"
+        raised
         autocomplete="search"
         type="search"
         icon="bi-search"
@@ -102,9 +124,17 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
       <Spacer />
 
       <!-- Sign up, Log in -->
-      <div style="display:contents;" v-if="!store.state.auth.authenticated">
-        <Layout flex grow style="--gap:16px;">
-          <Link :to="{ name: 'login' }"
+      <div
+        v-if="!store.state.auth.authenticated"
+        style="display:contents;"
+      >
+        <Layout
+          flex
+          grow
+          style="--gap:16px;"
+        >
+          <Link
+            :to="{ name: 'login' }"
             solid
             icon="bi-box-arrow-in-right"
             style="flex-grow:1"
@@ -112,8 +142,10 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
           >
             {{ t('components.common.UserMenu.link.login') }}
           </Link>
-          <Link :to="{ name: 'signup' }"
-            default solid
+          <Link
+            :to="{ name: 'signup' }"
+            default
+            solid
             icon="bi-person-square"
             style="flex-grow:1"
           >
@@ -124,104 +156,126 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
       </div>
 
       <nav style="display:contents;">
-      <Link to="/library"
+        <Link
+          to="/library"
           ghost
           full
           align-text="left"
           icon="bi-compass"
-          thickWhenActive
+          thick-when-active
         >
           {{ t('components.Sidebar.header.explore') }}
-      </Link>
+        </Link>
 
-      <Link to="/library/artists"
+        <Link
+          to="/library/artists"
           ghost
           full
           align-text="left"
-          thinFont
+          thin-font
           icon="bi-person-circle"
-          thickWhenActive
+          thick-when-active
         >
           {{ t('components.Sidebar.link.artists') }}
-      </Link>
+        </Link>
 
-      <Link to="/channels"
+        <Link
+          to="/channels"
           ghost
           full
           align-text="left"
-          thinFont
+          thin-font
           icon="bi-person-square"
-          thickWhenActive
+          thick-when-active
         >
           {{ t('components.Sidebar.link.channels') }}
-      </Link>
+        </Link>
 
-      <Link to="/library/albums"
+        <Link
+          to="/library/albums"
           ghost
           full
           align-text="left"
-          thinFont
+          thin-font
           icon="bi-disc"
-          thickWhenActive
+          thick-when-active
         >
           {{ t('components.Sidebar.link.albums') }}
-      </Link>
+        </Link>
 
-      <Link to="/library/playlists"
+        <Link
+          to="/library/playlists"
           ghost
           full
           align-text="left"
-          thinFont
+          thin-font
           icon="bi-music-note-list"
-          thickWhenActive
+          thick-when-active
         >
           {{ t('components.Sidebar.link.playlists') }}
-      </Link>
-      <Link to="/library/radios"
+        </Link>
+        <Link
+          to="/library/radios"
           ghost
           full
           align-text="left"
-          thinFont
+          thin-font
           icon="bi-boombox-fill"
-          thickWhenActive
+          thick-when-active
         >
           {{ t('components.Sidebar.link.radios') }}
-      </Link>
-      <Link to="/library/podcasts"
+        </Link>
+        <Link
+          to="/library/podcasts"
           ghost
           full
           align-text="left"
-          thinFont
+          thin-font
           icon="bi-mic"
-          thickWhenActive
+          thick-when-active
         >
           {{ t('components.Sidebar.link.podcasts') }}
-      </Link>
-      <Link to="/favorites"
+        </Link>
+        <Link
+          to="/favorites"
           ghost
           full
           align-text="left"
-          thinFont
+          thin-font
           icon="bi-heart"
-          thickWhenActive
+          thick-when-active
         >
           {{ t('components.Sidebar.link.favorites') }}
-      </Link>
-    </nav>
-    <Spacer grow />
-    <Layout nav flex no-gap style="justify-content: center">
-      <Link thinFont to="/about">
-        {{ t('components.Sidebar.link.about') }}
-      </Link>
-      <Spacer shrink />
-      <Link thinFont to="/privacy">
-        Privacy
-      </Link>
-      <Spacer shrink />
-      <Link thinFont to="/legal">
-        Legal
-      </Link>
-    </Layout>
+        </Link>
+      </nav>
+      <Spacer grow />
+      <Layout
+        nav
+        flex
+        no-gap
+        style="justify-content: center"
+      >
+        <Link
+          thin-font
+          to="/about"
+        >
+          {{ t('components.Sidebar.link.about') }}
+        </Link>
+        <Spacer shrink />
+        <Link
+          thin-font
+          to="/privacy"
+        >
+          Privacy
+        </Link>
+        <Spacer shrink />
+        <Link
+          thin-font
+          to="/legal"
+        >
+          Legal
+        </Link>
+      </Layout>
     </Layout>
   </Layout>
 </template>

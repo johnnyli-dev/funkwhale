@@ -174,8 +174,8 @@ const isOpen = ref(false)
       <Popover v-model:open="isOpen">
         <template #default="{ toggleOpen }">
           <OptionsButton
-            @click="toggleOpen"
             ghost
+            @click="toggleOpen"
           />
         </template>
         <template #items>
@@ -286,9 +286,9 @@ const isOpen = ref(false)
       <span>
         {{ t('views.content.remote.Card.meta.tracks', library.uploads_count) }}
       </span>
-      </template>
+    </template>
 
-      <template #actions>
+    <template #actions>
       <div
         v-if="displayFollow || radioPlayable"
         :class="['ui', {two: displayFollow && radioPlayable}, 'bottom', 'attached', 'buttons']"

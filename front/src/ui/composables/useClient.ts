@@ -20,120 +20,120 @@ const logger = useLogger()
 const store = useStore()
 const router = useRouter()
 
-const prefix = "/api/v2/" as const;
+const prefix = '/api/v2/' as const
 
-const client = createClient<paths>({ baseUrl: `${store.state.instance.instanceUrl}${prefix}` });
+const client = createClient<paths>({ baseUrl: `${store.state.instance.instanceUrl}${prefix}` })
 client.use({
-      /*
+  /*
         TODO: Check if we need these:
         axios.defaults.xsrfCookieName = 'csrftoken'
         axios.defaults.xsrfHeaderName = 'X-CSRFToken'
       */
 
-      async onRequest({ request, options }) {
-        if (store.state.auth.oauth.accessToken) {
-          request.headers.set("Authorization", store.getters['auth/header'])
+  async onRequest ({ request, options }) {
+    if (store.state.auth.oauth.accessToken) {
+      request.headers.set('Authorization', store.getters['auth/header'])
+    }
+    return request
+  },
+
+  async onResponse ({ request, response, options }) {
+    return response
+  },
+
+  async onError ({ error: unknownError }) {
+    const error = unknownError as BackendError
+    error.backendErrors = []
+    error.isHandled = false
+
+    if (store.state.auth.authenticated && !store.state.auth.oauth.accessToken && error.response?.status === 401) {
+      store.commit('auth/authenticated', false)
+      logger.warn('Received 401 response from API, redirecting to login form', router.currentRoute.value.fullPath)
+      await router.push({ name: 'login', query: { next: router.currentRoute.value.fullPath } })
+    }
+
+    switch (error.response?.status) {
+      case 404:
+        if (error.response?.data === 'Radio doesn\'t have more candidates') {
+          error.backendErrors.push(error.response.data)
+          break
         }
-        return request;
-      },
 
-      async onResponse({ request, response, options }) {
-        return response
-      },
+        error.backendErrors.push('Resource not found')
+        error.isHandled = true
+        store.commit('ui/addMessage', {
+          // @ts-expect-error TS does not know about .data structure
+          content: error.response?.data?.detail ?? error.response?.data ?? 'Resource not found',
+          class: 'error'
+        })
+        break
 
-      async onError({ error: unknownError }) {
-        const error = unknownError as BackendError
-        error.backendErrors = []
-        error.isHandled = false
+      case 403:
+        error.backendErrors.push('Permission denied')
+        break
 
-        if (store.state.auth.authenticated && !store.state.auth.oauth.accessToken && error.response?.status === 401) {
-          store.commit('auth/authenticated', false)
-          logger.warn('Received 401 response from API, redirecting to login form', router.currentRoute.value.fullPath)
-          await router.push({ name: 'login', query: { next: router.currentRoute.value.fullPath } })
+      case 429: {
+        let message
+        const rateLimitStatus: RateLimitStatus = {
+          limit: error.response?.headers['x-ratelimit-limit'],
+          description: error.response?.headers['x-ratelimit-scope'],
+          remaining: error.response?.headers['x-ratelimit-remaining'],
+          duration: error.response?.headers['x-ratelimit-duration'],
+          available_seconds: parseInt(error.response?.headers['retry-after'] ?? '60'),
+          reset: error.response?.headers['x-ratelimit-reset'],
+          reset_seconds: error.response?.headers['x-ratelimit-resetseconds'],
+          /* The following threewere not defined. TODO: research correct values */
+          id: '',
+          available: 100,
+          rate: ''
         }
 
-        switch (error.response?.status) {
-          case 404:
-            if (error.response?.data === 'Radio doesn\'t have more candidates') {
-              error.backendErrors.push(error.response.data)
-              break
-            }
+        if (rateLimitStatus.available_seconds) {
+          const tryAgain = moment().add(rateLimitStatus.available_seconds, 's').toNow(true)
+          message = t('init.axios.rateLimitDelay', { delay: tryAgain })
+        } else {
+          message = t('init.axios.rateLimitLater')
+        }
 
-            error.backendErrors.push('Resource not found')
-            error.isHandled = true
-            store.commit('ui/addMessage', {
-              // @ts-expect-error TS does not know about .data structure
-              content: error.response?.data?.detail ?? error.response?.data ?? 'Resource not found',
-              class: 'error'
-            })
-            break
+        error.backendErrors.push(message)
+        error.isHandled = true
+        store.commit('ui/addMessage', {
+          content: message,
+          date: new Date(),
+          class: 'error'
+        })
 
-          case 403:
-            error.backendErrors.push('Permission denied')
-            break
+        logger.error('This client is rate-limited!', rateLimitStatus)
+        break
+      }
 
-          case 429: {
-            let message
-            const rateLimitStatus: RateLimitStatus = {
-              limit: error.response?.headers['x-ratelimit-limit'],
-              description: error.response?.headers['x-ratelimit-scope'],
-              remaining: error.response?.headers['x-ratelimit-remaining'],
-              duration: error.response?.headers['x-ratelimit-duration'],
-              available_seconds: parseInt(error.response?.headers['retry-after'] ?? '60'),
-              reset: error.response?.headers['x-ratelimit-reset'],
-              reset_seconds: error.response?.headers['x-ratelimit-resetseconds'],
-              /* The following threewere not defined. TODO: research correct values */
-              id: '',
-              available: 100,
-              rate: ''
-            }
+      case 500:
+        error.backendErrors.push('A server error occurred')
+        break
 
-            if (rateLimitStatus.available_seconds) {
-              const tryAgain = moment().add(rateLimitStatus.available_seconds, 's').toNow(true)
-              message = t('init.axios.rateLimitDelay', { delay: tryAgain })
-            } else {
-              message = t('init.axios.rateLimitLater')
-            }
-
-            error.backendErrors.push(message)
-            error.isHandled = true
-            store.commit('ui/addMessage', {
-              content: message,
-              date: new Date(),
-              class: 'error'
-            })
-
-            logger.error('This client is rate-limited!', rateLimitStatus)
-            break
+      default:
+        if (error.response?.data as object) {
+          const data = error.response?.data as Record<string, unknown>
+          if (data?.detail) {
+            error.backendErrors.push(data.detail as string)
+          } else {
+            error.rawPayload = data as APIErrorResponse
+            const parsedErrors = parseAPIErrors(data as APIErrorResponse)
+            error.backendErrors = [...error.backendErrors, ...parsedErrors]
           }
-
-          case 500:
-            error.backendErrors.push('A server error occurred')
-            break
-
-          default:
-            if (error.response?.data as object) {
-              const data = error.response?.data as Record<string, unknown>
-              if (data?.detail) {
-                error.backendErrors.push(data.detail as string)
-              } else {
-                error.rawPayload = data as APIErrorResponse
-                const parsedErrors = parseAPIErrors(data as APIErrorResponse)
-                error.backendErrors = [...error.backendErrors, ...parsedErrors]
-              }
-            }
         }
+    }
 
-        if (error.backendErrors.length === 0) {
-          error.backendErrors.push('An unknown error occurred, ensure your are connected to the internet and your funkwhale instance is up and running')
-        }
+    if (error.backendErrors.length === 0) {
+      error.backendErrors.push('An unknown error occurred, ensure your are connected to the internet and your funkwhale instance is up and running')
+    }
 
-        // Do something with response error
-        return Promise.reject(error)
-      },
+    // Do something with response error
+    return Promise.reject(error)
+  }
 
-      /* TODO: Check if we need to handle refreshAuth = async (failedRequest: AxiosError) */
-    })
+  /* TODO: Check if we need to handle refreshAuth = async (failedRequest: AxiosError) */
+})
 
 /**
  *
@@ -153,12 +153,12 @@ export const useClient = ({
 
   get: client.GET,
 
-  post:client.POST,
+  post: client.POST,
 
   put: client.PUT,
 
   patch: client.PATCH,
 
-  delete: client.DELETE,
+  delete: client.DELETE
 
 })

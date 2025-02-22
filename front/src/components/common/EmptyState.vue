@@ -22,7 +22,10 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <Alert blue align-items="center">
+  <Alert
+    blue
+    align-items="center"
+  >
     <h4 class="ui header">
       <div class="content">
         <slot name="title">
@@ -33,10 +36,10 @@ withDefaults(defineProps<Props>(), {
     </h4>
     <div class="inline center aligned text">
       <slot />
-      <Spacer :size="16"/>
+      <Spacer :size="16" />
       <Button
-        primary
         v-if="refresh"
+        primary
         @click="emit('refresh')"
       >
         {{ t('components.common.EmptyState.button.refresh') }}

@@ -2,47 +2,53 @@
 import { ref, onMounted } from 'vue'
 import { type ColorProps, type PastelProps, type VariantProps, type RaisedProps, color } from '~/composables/color'
 
-
-const input = ref();
+const input = ref()
 const emit = defineEmits<{
   click: [event: MouseEvent]
 }>()
 const handleClick = (event: MouseEvent) => {
-  emit('click', event);
+  emit('click', event)
   if (model.value !== undefined) {
-    (input.value as HTMLInputElement).focus();
+    (input.value as HTMLInputElement).focus()
   }
 }
-const props = defineProps<{ noUnderline?:true, autofocus? : boolean } & (PastelProps | ColorProps) & VariantProps & RaisedProps>()
+const props = defineProps<{ noUnderline?:true, autofocus? : boolean } &(PastelProps | ColorProps) & VariantProps & RaisedProps>()
 const model = defineModel<string>()
 
 onMounted(() => {
-  if (props.autofocus) input.value.focus();
+  if (props.autofocus) input.value.focus()
 })
 </script>
 
 <template>
   <component
+    :is="model ? 'label' : 'button'"
     class="funkwhale pill"
     :class="props.noUnderline && 'no-underline'"
-    :is="model ? 'label' : 'button'"
     v-bind="color(props, ['interactive', 'secondary'])()"
     @click.stop="handleClick"
   >
-    <div v-if="!!$slots.image" class="pill-image">
+    <div
+      v-if="!!$slots.image"
+      class="pill-image"
+    >
       <slot name="image" />
     </div>
     <!-- TODO: Sanitize text on blur? -->
-    <span contenteditable
+    <span
       v-if="model !== undefined"
       ref="input"
+      contenteditable
       class="pill-content"
       @keydown.enter="(e) => (e.target as HTMLInputElement).blur()"
       @blur="(e) => model = (e.target as HTMLInputElement).innerText.trim()"
     >
       {{ model }}
     </span>
-    <div class="pill-content" v-if="!!$slots.default">
+    <div
+      v-if="!!$slots.default"
+      class="pill-content"
+    >
       <slot />
     </div>
   </component>

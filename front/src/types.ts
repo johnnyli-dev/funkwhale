@@ -44,7 +44,6 @@ export interface ThemeEntry {
 // Track stuff
 export type ContentCategory = 'podcast' | 'music'
 
-
 // Use backend-defined schema types
 
 export type Actor = components['schemas']['APIActor']
@@ -64,12 +63,12 @@ export type Tag = components['schemas']['Tag']
 export type Track = components['schemas']['Track']
 export type Usage = components['schemas']['Usage']
 export type LibraryScan = components['schemas']['LibraryScan']
-export type LibraryFollow = components["schemas"]["LibraryFollow"]
-export type Cover = components["schemas"]["CoverField"]
-export type RateLimitStatus = components["schemas"]["RateLimit"]['scopes'][number]
-export type PaginatedAlbumList = components["schemas"]["PaginatedAlbumList"]
-export type PaginatedChannelList = components["schemas"]["PaginatedChannelList"]
-export type SimpleArtist = components["schemas"]["SimpleArtist"]
+export type LibraryFollow = components['schemas']['LibraryFollow']
+export type Cover = components['schemas']['CoverField']
+export type RateLimitStatus = components['schemas']['RateLimit']['scopes'][number]
+export type PaginatedAlbumList = components['schemas']['PaginatedAlbumList']
+export type PaginatedChannelList = components['schemas']['PaginatedChannelList']
+export type SimpleArtist = components['schemas']['SimpleArtist']
 
 export type Artist = components['schemas']['SimpleArtist']
 
@@ -87,7 +86,6 @@ export type ImportStatus = components['schemas']['ImportStatusEnum']
 //   target?: Actor
 // }
 
-
 // API stuff
 // eslint-disable-next-line
 export interface APIErrorResponse extends Record<string, APIErrorResponse | string | string[] | { code: string }[]> {}
@@ -98,7 +96,6 @@ export interface BackendError extends AxiosError {
   rawPayload?: APIErrorResponse
 }
 
-
 // Backend response now contains pagination fields.
 // Example: PaginatedArtistWithAlbumsList
 // Example: PaginatedAlbumsList
@@ -106,7 +103,6 @@ export interface BackendResponse<T> {
   count: number
   results: T[]
 }
-
 
 // WebSocket stuff
 

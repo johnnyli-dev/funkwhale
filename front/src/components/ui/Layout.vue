@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed } from 'vue'
 import { type ColorProps, type DefaultProps, type PastelProps, type RaisedProps, type VariantProps, color } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'
 
@@ -7,10 +7,10 @@ const props = defineProps<{
   columnWidth?: string,
   noRule?: true,
   noWrap?: true,
-} & { [P in "stack" | "grid" | "flex" | "columns" | "row" | "page"]?: true | string }
-  & { [C in "nav" | "aside" | "header" | "footer" | "main" | "label" | "form" | "h1" | "h2" | "h3" | "h4" | "h5"]?: true }
+} & { [P in 'stack' | 'grid' | 'flex' | 'columns' | 'row' | 'page']?: true | string }
+  & { [C in 'nav' | 'aside' | 'header' | 'footer' | 'main' | 'label' | 'form' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5']?: true }
   & { [G in 'no-gap' | `gap-${'4' | '8' | '12' | '16' | '24' | '32' | '48' | '64' | 'auto'}` ]?: true }
-  & (PastelProps | ColorProps | DefaultProps)
+  &(PastelProps | ColorProps | DefaultProps)
   & RaisedProps
   & VariantProps
   & WidthProps>()
@@ -18,17 +18,21 @@ const props = defineProps<{
 const columnWidth = props.columnWidth ?? '46px'
 
 const maybeGap = Object.entries(props).find(
-  ([key, value]) => value===true && key.startsWith('gap'))
+  ([key, value]) => value === true && key.startsWith('gap'))
 const gapWidth = maybeGap ? `${maybeGap[0].replace('gap', '')}px` : '32px'
 
 const attributes = computed(() => ({
   ...color(props)(width(props)()),
   layout:
-    props.grid === true ? 'grid' :
-      typeof props.grid === 'string' ? 'grid-custom' :
-        props.flex === true ? 'flex' :
-          props.columns=== true  ? 'columns' :
-            'stack'
+    props.grid === true
+      ? 'grid'
+      : typeof props.grid === 'string'
+        ? 'grid-custom'
+        : props.flex === true
+          ? 'flex'
+          : props.columns === true
+            ? 'columns'
+            : 'stack'
 }))
 </script>
 
@@ -39,7 +43,9 @@ const attributes = computed(() => ({
       $style.layout,
       ('noGap' in props && props.noGap === true) || $style.gap,
       noWrap || $style.wrap,
-    ]" v-bind="attributes">
+    ]"
+    v-bind="attributes"
+  >
     <slot />
   </component>
 </template>

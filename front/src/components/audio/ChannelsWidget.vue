@@ -26,7 +26,7 @@ interface Props {
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
-  limit: 5,
+  limit: 5
 })
 
 const result = ref<PaginatedChannelList>()
@@ -43,7 +43,7 @@ const fetchData = async (url = 'channels/') => {
   const params: operations['get_channels_2']['parameters']['query'] = {
     ...clone(props.filters),
     page: page.value,
-    page_size: props.limit,
+    page_size: props.limit
   }
 
   try {
@@ -75,14 +75,17 @@ watch([() => props.filters, page],
     small-items
     :h2="title || undefined"
   >
-    <Loader v-if="isLoading" style="grid-column: 1 / -1;" />
+    <Loader
+      v-if="isLoading"
+      style="grid-column: 1 / -1;"
+    />
     <template
       v-if="!isLoading && result?.count === 0"
     >
       <empty-state
         :refresh="true"
-        @refresh="fetchData('channels/')"
         style="grid-column: 1 / -1;"
+        @refresh="fetchData('channels/')"
       />
     </template>
     <Pagination

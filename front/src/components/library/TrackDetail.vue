@@ -98,7 +98,7 @@ const release_details: {
   },
   {
     label: t('components.library.TrackDetail.table.release.license'),
-    release_value: license?.name || t('components.library.TrackDetail.notApplicable'),
+    release_value: license.value?.name || t('components.library.TrackDetail.notApplicable')
   }
 ]
 
@@ -124,7 +124,7 @@ const track_details: {
     label:
     t('components.library.TrackDetail.table.track.bitrate.label'),
     track_value: upload?.value.bitrate
-      ? t('components.library.TrackDetail.table.track.bitrate.value', {bitrate: humanSize(upload.value.bitrate)})
+      ? t('components.library.TrackDetail.table.track.bitrate.value', { bitrate: humanSize(upload.value.bitrate) })
       : t('components.library.TrackDetail.notApplicable')
   },
   {
@@ -135,17 +135,26 @@ const track_details: {
 </script>
 
 <template>
-  <Layout stack v-if="track">
+  <Layout
+    v-if="track"
+    stack
+  >
     <TagsList
       v-if="track.tags && track.tags.length > 0"
       style="margin-top: -16px;"
       :tags="track.tags"
     />
 
-    <Layout flex style="gap: 24px;">
-      <Layout stack style="flex: 1; gap: 0;">
+    <Layout
+      flex
+      style="gap: 24px;"
+    >
+      <Layout
+        stack
+        style="flex: 1; gap: 0;"
+      >
         <Section
-          alignLeft
+          align-left
           h2="Release Details"
           :action="{
             text:'View on MusicBrainz',
@@ -153,28 +162,63 @@ const track_details: {
           }"
           icon="bi-box-arrow-up-right"
         />
-        <Layout flex class="details" v-for="item in release_details" key="label"
+        <Layout
+          v-for="item in release_details"
+          key="label"
+          flex
+          class="details"
           style="min-width: 120px;"
         >
           <span class="label">{{ item.label }}</span>
-          <Spacer h grow />
-          <Link v-if="item.link" class="value" :to="item.link">{{ item.release_value }}</Link>
-          <span v-else class="value">{{ item.release_value }}</span>
+          <Spacer
+            h
+            grow
+          />
+          <Link
+            v-if="item.link"
+            class="value"
+            :to="item.link"
+          >
+            {{ item.release_value }}
+          </Link>
+          <span
+            v-else
+            class="value"
+          >{{ item.release_value }}</span>
         </Layout>
       </Layout>
 
-      <Layout stack style="flex: 1; gap: 0;">
+      <Layout
+        stack
+        style="flex: 1; gap: 0;"
+      >
         <Section
-          alignLeft
+          align-left
           h2="Track Details"
         />
-        <Layout flex class="details" v-for="item in track_details" key="label"
+        <Layout
+          v-for="item in track_details"
+          key="label"
+          flex
+          class="details"
           style="min-width: 120px;"
         >
           <span class="label">{{ item.label }}</span>
-          <Spacer h grow />
-          <Link v-if="item.link" class="value" :to="item.link">{{ item.track_value }}</Link>
-          <span v-else class="value">{{ item.track_value }}</span>
+          <Spacer
+            h
+            grow
+          />
+          <Link
+            v-if="item.link"
+            class="value"
+            :to="item.link"
+          >
+            {{ item.track_value }}
+          </Link>
+          <span
+            v-else
+            class="value"
+          >{{ item.track_value }}</span>
         </Layout>
       </Layout>
     </Layout>

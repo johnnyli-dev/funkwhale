@@ -192,8 +192,8 @@ const move = (idx: number, increment: number) => {
         </table>
         <div class="ui hidden divider" />
         <Button
-          color = "primary"
           v-if="value.fields?.length < maxFields"
+          color="primary"
           @click.stop.prevent="addField"
         >
           {{ t('components.admin.SignupFormBuilder.button.add') }}

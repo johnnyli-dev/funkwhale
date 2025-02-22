@@ -40,8 +40,9 @@ const labels = computed(() => ({
         {{ t('components.auth.Logout.button.logout') }}
       </Button>
     </div>
-    <Alert yellow
+    <Alert
       v-else
+      yellow
     >
       <h2>
         {{ t('components.auth.Logout.header.unauthenticated') }}
@@ -49,7 +50,7 @@ const labels = computed(() => ({
       <Link
         solid
         secondary
-        buttonWidth
+        button-width
         to="/login"
       >
         {{ t('components.auth.Logout.link.login') }}

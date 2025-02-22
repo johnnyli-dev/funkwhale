@@ -114,8 +114,9 @@ whenever(() => props.clientId, fetchApplication, { immediate: true })
 </script>
 
 <template>
-  <layout main
+  <layout
     v-title="labels.title"
+    main
     class="main"
   >
     <section class="ui vertical stripe segment">
@@ -123,8 +124,9 @@ whenever(() => props.clientId, fetchApplication, { immediate: true })
         <h2>
           <i class="bi bi-unlock-fill" />{{ t('components.auth.Authorize.header.authorize') }}
         </h2>
-        <Alert red
+        <Alert
           v-if="errors.length > 0"
+          red
           role="alert"
         >
           <h4

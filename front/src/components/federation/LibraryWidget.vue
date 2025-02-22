@@ -69,9 +69,13 @@ watch(() => props.url, () => {
     align-left
     small-items
   >
-    <Loader v-if="isLoading" style="grid-column: 1 / -1;" />
-    <Alert blue
+    <Loader
+      v-if="isLoading"
+      style="grid-column: 1 / -1;"
+    />
+    <Alert
       v-if="!isLoading && libraries.length === 0"
+      blue
       style="grid-column: 1 / -1;"
     >
       {{ t('components.federation.LibraryWidget.empty.noMatch') }}

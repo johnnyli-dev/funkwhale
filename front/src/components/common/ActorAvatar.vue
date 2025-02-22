@@ -5,7 +5,7 @@ import { hashCode, intToRGB } from '~/utils/color'
 import { computed } from 'vue'
 
 interface Props {
-  actor: { full_username : string; preferred_username?:string; icon?:Actor["icon"] }
+  actor: { full_username : string; preferred_username?:string; icon?:Actor['icon'] }
 }
 
 const props = defineProps<Props>()

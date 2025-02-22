@@ -5,7 +5,6 @@ import type { Library } from '~/types'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-
 import store from '~/store'
 import axios from 'axios'
 
@@ -50,8 +49,9 @@ fetchLicenses()
 
 <template>
   <Header :h2="canEdit ? t('components.library.TrackEdit.header.edit') : t('components.library.TrackEdit.header.suggest')" />
-  <Alert yellow
+  <Alert
     v-if="!object.is_local"
+    yellow
   >
     {{ t('components.library.TrackEdit.message.remote') }}
   </Alert>

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
 import { slugify } from 'transliteration'
-import { useScroll } from '@vueuse/core';
+import { useScroll } from '@vueuse/core'
 
-const {heading='h1'} = defineProps<{heading?:'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'}>()
+const { heading = 'h1' } = defineProps<{heading?:'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'}>()
 
 const toc = ref()
 
@@ -29,15 +29,22 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div ref="toc" class="funkwhale toc">
+  <div
+    ref="toc"
+    class="funkwhale toc"
+  >
     <div class="toc-content">
       <slot />
     </div>
 
     <div class="toc-toc">
       <div class="toc-links">
-        <button v-for="h of headings" :key="h.id" :class="{ 'is-active': activeLink === h.id }"
-          @click.prevent="h.scrollIntoView({ behavior: 'smooth' })">
+        <button
+          v-for="h of headings"
+          :key="h.id"
+          :class="{ 'is-active': activeLink === h.id }"
+          @click.prevent="h.scrollIntoView({ behavior: 'smooth' })"
+        >
           {{ h.textContent }}
         </button>
       </div>

@@ -4,7 +4,7 @@ import { whenever, useElementBounding, onClickOutside } from '@vueuse/core'
 
 import { isMobileView, useScreenSize } from '~/composables/screen'
 import { POPOVER_INJECTION_KEY, POPOVER_CONTEXT_INJECTION_KEY } from '~/injection-keys'
-import { type ColorProps, type DefaultProps, type RaisedProps, color } from '~/composables/color';
+import { type ColorProps, type DefaultProps, type RaisedProps, color } from '~/composables/color'
 
 /* TODO: Basic accessibility
 
@@ -14,9 +14,9 @@ import { type ColorProps, type DefaultProps, type RaisedProps, color } from '~/c
 
 const open = defineModel('open', { default: false })
 
-const { positioning = 'vertical', ...colorProps }  = defineProps<{
+const { positioning = 'vertical', ...colorProps } = defineProps<{
   positioning?:'horizontal' | 'vertical'
-} & (ColorProps | DefaultProps) & RaisedProps>()
+} &(ColorProps | DefaultProps) & RaisedProps>()
 
 // Template refs
 const popover = ref()
@@ -126,14 +126,17 @@ watch(open, (isOpen) => {
     :style="$slots.default?.$el?.classList?.contains('button-group') ? 'display: inline-flex' : 'display: contents'"
   >
     <slot
-      :isOpen="open"
-      :toggleOpen="() => open = !open"
+      :is-open="open"
+      :toggle-open="() => open = !open"
       :open="() => open = true"
       :close="() => open = false"
     />
   </div>
 
-  <teleport v-if="open" to="body">
+  <teleport
+    v-if="open"
+    to="body"
+  >
     <div
       :class="{ 'is-mobile': isMobile }"
       class="funkwhale popover-outer"

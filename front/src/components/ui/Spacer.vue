@@ -1,32 +1,35 @@
 <script setup lang="ts">
-import { ref, watchEffect } from 'vue';
+import { ref, watchEffect } from 'vue'
 
-type Size = 'no-size' | `size-${ '4' | '8' | '12' | '16' | '32' | '46' | '64'}`
+type Size = 'no-size' | `size-${'4' | '8' | '12' | '16' | '32' | '46' | '64'}`
 
 const props = defineProps<{
   grow?:true;
   shrink?:true;
   title?:string;
 } & { [Direction in 'h' | 'v']? : true }
-  & ({ [S in Size]? : true } | {size?:number})>()
+  &({ [S in Size]? : true } | {size?:number})>()
 
-const minSize = 0;
+const minSize = 0
 
 const measure = ref()
 
 watchEffect(() => {
   const maybeSize = Object.entries(props).find(
-    ([key, value]) => value===true && key.startsWith('size'))
-  const size =
-    maybeSize ?
-      +(maybeSize[0].replace('size', ''))
-      : 'size' in props && props.size ? props.size
-      : 'noSize' in props && props.noSize ? 0
-      : 32
+    ([key, value]) => value === true && key.startsWith('size'))
+  const size
+    = maybeSize
+      ? +(maybeSize[0].replace('size', ''))
+      : 'size' in props && props.size
+        ? props.size
+        : 'noSize' in props && props.noSize
+          ? 0
+          : 32
   measure.value = {
     size: `${Math.max(size, minSize)}px`,
-    margin: `${(size-Math.max(size, minSize))/2}px`
-}})
+    margin: `${(size - Math.max(size, minSize)) / 2}px`
+  }
+})
 </script>
 
 <template>

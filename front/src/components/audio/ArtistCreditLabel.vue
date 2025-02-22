@@ -28,7 +28,11 @@ const getRoute = (ac: ArtistCredit) => {
       v-for="ac in props.artistCredit"
       :key="ac.artist.id"
     >
-      <Link solid secondary round min-content
+      <Link
+        solid
+        secondary
+        round
+        min-content
         :to="getRoute(ac)"
       >
         <img

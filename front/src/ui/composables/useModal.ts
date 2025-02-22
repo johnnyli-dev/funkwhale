@@ -1,5 +1,5 @@
-import { computed } from "vue";
-import { useRouter, type RouteLocationRaw, type LocationQuery } from "vue-router";
+import { computed } from 'vue'
+import { useRouter, type RouteLocationRaw, type LocationQuery } from 'vue-router'
 
 type Assignment<T> = { on: (value : T | null) => string | null, isOn: (value: LocationQuery[string]) => boolean }
 
@@ -20,10 +20,10 @@ export const useModal = <T> (
   flag: string,
   assignment: Assignment<T> = exactlyNull
 ) => {
-  const router = useRouter();
+  const router = useRouter()
   const query = computed(() =>
     router?.currentRoute.value ? router.currentRoute.value.query : {}
-  );
+  )
 
   /**
    * Visibility of this modal
@@ -49,21 +49,21 @@ export const useModal = <T> (
    * @returns a `ref`<boolean>
    */
   const isOpen = computed({
-    get() {
-      return flag in query.value && assignment.isOn(query.value[flag]);
+    get () {
+      return flag in query.value && assignment.isOn(query.value[flag])
     },
-    set(newValue: boolean) {
+    set (newValue: boolean) {
       router.push({
-          query: {
-            ...query.value,
-            [flag]: newValue ? assignment.on(null) : undefined,
-          },
-        })
+        query: {
+          ...query.value,
+          [flag]: newValue ? assignment.on(null) : undefined
+        }
+      })
         .catch((err) => {
-          throw new Error(`Problem pushing route query: ${err}.`);
-        });
-    },
-  });
+          throw new Error(`Problem pushing route query: ${err}.`)
+        })
+    }
+  })
 
   /**
    * Current value of the flag in the URL, normalized to a string.
@@ -73,21 +73,21 @@ export const useModal = <T> (
    * Use in inputs.
    */
   const value = computed({
-    get() {
-      const flagValue = flag in query.value ? query.value[flag] : '';
-      return typeof flagValue === 'string' ? flagValue : flagValue === null ? '' : flagValue.join(' ');
+    get () {
+      const flagValue = flag in query.value ? query.value[flag] : ''
+      return typeof flagValue === 'string' ? flagValue : flagValue === null ? '' : flagValue.join(' ')
     },
-    set(newValue: string) {
+    set (newValue: string) {
       router.push({
-          query: {
-            ...query.value,
-            [flag]: newValue,
-          },
-        })
+        query: {
+          ...query.value,
+          [flag]: newValue
+        }
+      })
         .catch((err) => {
-          throw new Error(`Problem pushing route query: ${err}.`);
-        });
-    },
+          throw new Error(`Problem pushing route query: ${err}.`)
+        })
+    }
   })
 
   /**
@@ -96,8 +96,8 @@ export const useModal = <T> (
    * @returns a `RouteLocationRaw` object to use in the `to` prop of a RouterLink component
    */
   const to: RouteLocationRaw = {
-    query: { ...query.value, [flag]: null },
-  };
+    query: { ...query.value, [flag]: null }
+  }
 
   /**
    * Use this function to bind a modal to an on/off attribute such as `aria-expanded` or `aria-pressed`
@@ -105,7 +105,7 @@ export const useModal = <T> (
    * @param flag Identifier for the modal
    * @returns a `ref`<true | undefined>
    */
-  const asAttribute = computed(() => isOpen.value || undefined);
+  const asAttribute = computed(() => isOpen.value || undefined)
 
   /**
    * Toggle the visibility of this modal
@@ -113,13 +113,13 @@ export const useModal = <T> (
    *
    * @param flag Identifier for the modal
    */
-  const toggle = () => (isOpen.value = !isOpen.value);
+  const toggle = () => (isOpen.value = !isOpen.value)
 
-  return { value, isOpen, to, asAttribute, toggle };
+  return { value, isOpen, to, asAttribute, toggle }
 }
 
 /* All possible useModals that produce a given `RouterLink` destination */
-export const fromProps = <T>({to} : { to?: RouteLocationRaw }, assignment: Assignment<T> = exactlyNull): ReturnType<typeof useModal>[] =>
-  to && typeof to !== 'string' && 'query' in to && to.query ?
-    Object.keys(to.query).map( k => useModal(k, assignment) )
-  : []
+export const fromProps = <T>({ to } : { to?: RouteLocationRaw }, assignment: Assignment<T> = exactlyNull): ReturnType<typeof useModal>[] =>
+  to && typeof to !== 'string' && 'query' in to && to.query
+    ? Object.keys(to.query).map(k => useModal(k, assignment))
+    : []

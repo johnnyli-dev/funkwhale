@@ -61,11 +61,10 @@ watchEffect(() => fetchData())
       :disabled="!previousPage"
       primary
       round
-      alignSelf="center"
+      align-self="center"
       icon="bi-chevron-left"
       @click="fetchData(previousPage)"
-    >
-    </Button>
+    />
     <Loader v-if="isLoading" />
     <edit-card
       v-for="obj in objects"
@@ -78,12 +77,11 @@ watchEffect(() => fetchData())
     <Button
       v-if="nextPage || previousPage"
       :disabled="!nextPage"
-      alignSelf="center"
+      align-self="center"
       primary
       round
       icon="bi-chevron-right"
       @click="fetchData(nextPage)"
-    >
-    </Button>
+    />
   </Layout>
 </template>

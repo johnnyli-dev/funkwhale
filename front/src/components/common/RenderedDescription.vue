@@ -119,8 +119,9 @@ const submit = async () => {
       v-if="isUpdating"
       @submit.prevent="submit()"
     >
-      <Alert red
+      <Alert
         v-if="errors.length > 0"
+        red
         title="{{ t('components.common.RenderedDescription.header.failure') }}"
         role="alert"
       >
@@ -139,9 +140,9 @@ const submit = async () => {
       />
       <Button
         class="left floated"
-        @click.prevent="isUpdating = false"
         solid
         secondary
+        @click.prevent="isUpdating = false"
       >
         {{ t('components.common.RenderedDescription.button.cancel') }}
       </Button>

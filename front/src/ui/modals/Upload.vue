@@ -35,11 +35,12 @@ type State =
 
 // initial state
 const init = () => (
-  store.state.channels.uploadModalConfig.channel ?
-    { page: 'uploadFiles',
+  store.state.channels.uploadModalConfig.channel
+    ? {
+      page: 'uploadFiles',
       uploadDestination: { type: 'channel', channel: store.state.channels.uploadModalConfig.channel }
     } as const
-  : { page : 'selectDestination' } as const
+    : { page: 'selectDestination' } as const
 )
 const state = ref<State>(init())
 
@@ -47,7 +48,7 @@ const pages = ['selectDestination', 'uploadFiles', 'uploadsInProgress'] as const
 
 // Step 1
 const destinationSelected = (destination: UploadDestination) =>
-   state.value = {...state.value, uploadDestination:destination, page:'uploadFiles' }
+  state.value = { ...state.value, uploadDestination: destination, page: 'uploadFiles' }
 
 // Wait for pablo: If no channel exists, auto-create an empty channel
 
@@ -57,103 +58,134 @@ const destinationSelected = (destination: UploadDestination) =>
 const privacyLevel = ref<PrivacyLevel>('me')
 
 // Lade User
-const url="`federation/actors/${object.full_username}/libraries/`"
+const url = '`federation/actors/${object.full_username}/libraries/`'
 
 // Step 2
-const filesSelected = (e: InputEvent)=>{
-    state.value = {...state.value, files: [] }
+const filesSelected = (e: InputEvent) => {
+  state.value = { ...state.value, files: [] }
 }
 
-const modalTitle = computed(()=>
-    ({ 'selectDestination' : 'Upload', 'uploadFiles' : 'Select files for upload', 'uploadsInProgress': 'Uploading...'}
+const modalTitle = computed(() =>
+  ({ selectDestination: 'Upload', uploadFiles: 'Select files for upload', uploadsInProgress: 'Uploading...' }
     [state.value.page])
 )
 
-const channelUpload = ref();
+const channelUpload = ref()
 </script>
 
 <template>
   <Modal
-    :title="modalTitle"
     v-model="isOpen"
+    :title="modalTitle"
   >
+    <!-- Page content -->
+    <!-- Page 1 -->
 
-  <!-- Page content -->
-  <!-- Page 1 -->
-
-  <Layout flex style="place-content:center" v-if="state.page === 'selectDestination'">
-    <Card
-      small
-      solid
-      title="Music"
-      icon="bi-upload"
-      @click="destinationSelected('library')"
+    <Layout
+      v-if="state.page === 'selectDestination'"
+      flex
+      style="place-content:center"
     >
-      <template #image>
-        <i class="bi bi-headphones solid secondary raised" :class="$style.icon"></i>
-      </template>
-      {{ "Host music you listen to" /* TODO: Translate */ }}
-    </Card>
-    <Card
-      small
-      title="Music"
-      solid
-      icon="bi-upload primary solid"
-      @click="destinationSelected('channel')"
+      <Card
+        small
+        solid
+        title="Music"
+        icon="bi-upload"
+        @click="destinationSelected('library')"
+      >
+        <template #image>
+          <i
+            class="bi bi-headphones solid secondary raised"
+            :class="$style.icon"
+          />
+        </template>
+        {{ "Host music you listen to" /* TODO: Translate */ }}
+      </Card>
+      <Card
+        small
+        title="Music"
+        solid
+        icon="bi-upload primary solid"
+        @click="destinationSelected('channel')"
+      >
+        <template #image>
+          <i
+            class="bi bi-music-note-beamed solid primary"
+            :class="$style.icon"
+          />
+        </template>
+        {{ "Publish music you make" /* TODO: Translate */ }}
+      </Card>
+      <Card
+        small
+        solid
+        title="Podcast"
+        icon="bi-upload primary solid"
+        @click="destinationSelected('podcast')"
+      >
+        <template #image>
+          <i
+            class="bi bi-mic-fill solid primary"
+            :class="$style.icon"
+          />
+        </template>
+        {{ "Publish podcasts you make" /* TODO: Translate */ }}
+      </Card>
+    </Layout>
+
+    <!-- Page 2 -->
+
+    <Layout
+      v-if="state.page === 'uploadFiles'"
+      stack
     >
-      <template #image>
-        <i class="bi bi-music-note-beamed solid primary" :class="$style.icon"></i>
-      </template>
-      {{ "Publish music you make" /* TODO: Translate */ }}
-    </Card>
-    <Card
-      small
-      solid
-      title="Podcast"
-      icon="bi-upload primary solid"
-      @click="destinationSelected('podcast')"
-    >
-      <template #image>
-        <i class="bi bi-mic-fill solid primary" :class="$style.icon"></i>
-      </template>
-      {{ "Publish podcasts you make" /* TODO: Translate */ }}
-    </Card>
-  </Layout>
+      <!--  -->
 
-  <!-- Page 2 -->
+      <ChannelUpload
+        v-if="state.uploadDestination === 'channel'"
+        ref="channelUpload"
+      />
 
-  <Layout stack v-if="state.page === 'uploadFiles'">
+      <!--  -->
 
-    <!--  -->
-
-    <ChannelUpload ref="channelUpload" v-if="state.uploadDestination === 'channel'" />
-
-    <!--  -->
-
-    <!-- Privacy Slider -->
-    <LibraryUpload
-      v-if="state.uploadDestination === 'library'"
-      v-model="privacyLevel">
-    </LibraryUpload>
-    {{ state.files }}
-  </Layout>
+      <!-- Privacy Slider -->
+      <LibraryUpload
+        v-if="state.uploadDestination === 'library'"
+        v-model="privacyLevel"
+      />
+      {{ state.files }}
+    </Layout>
 
     <template #actions>
-      <Button secondary
+      <Button
         v-if="state.page !== pages[0]"
-        :onClick="() => { state.page = pages[(pages.indexOf(state.page) || 1) - 1] }">
+        secondary
+        :on-click="() => { state.page = pages[(pages.indexOf(state.page) || 1) - 1] }"
+      >
         {{ t('components.channels.UploadModal.button.previous') }}
       </Button>
-      <Spacer h grow />
-      <Button secondary :onClick="() => { isOpen = false }">
+      <Spacer
+        h
+        grow
+      />
+      <Button
+        secondary
+        :on-click="() => { isOpen = false }"
+      >
         {{ t('components.channels.UploadModal.button.cancel') }}
       </Button>
       <Spacer size-16 />
-      <Button primary v-if="state.page === 'uploadFiles'">
+      <Button
+        v-if="state.page === 'uploadFiles'"
+        primary
+      >
         {{ t('components.channels.UploadModal.button.finishLater') }} /
         {{ t('components.channels.UploadModal.button.update') }}
       </Button>
-      <Button v-if="channelUpload" :onClick="() => channelUpload.publish()">
+      <Button
+        v-if="channelUpload"
+        :on-click="() => channelUpload.publish()"
+      >
         {{ t('components.channels.UploadModal.button.publish') }}
       </Button>
     </template>

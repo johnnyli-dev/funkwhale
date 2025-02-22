@@ -54,7 +54,7 @@ const submit = async () => {
   <main
     v-title="labels.changePassword"
     class="main"
->
+  >
     <h2>{{ labels.changePassword }}</h2>
     <form
       v-if="!success"
@@ -80,9 +80,10 @@ const submit = async () => {
       </Alert>
       <template v-if="token && uid">
         <div class="field">
-          <Input password
-            label = "t('views.auth.PasswordResetConfirm.label.newPassword')"
+          <Input
             v-model="newPassword"
+            password
+            label="t('views.auth.PasswordResetConfirm.label.newPassword')"
           />
         </div>
         <router-link :to="{path: '/login'}">
@@ -102,8 +103,9 @@ const submit = async () => {
         </p>
       </template>
     </form>
-    <Alert green
+    <Alert
       v-else
+      green
     >
       <h4 class="header">
         {{ t('views.auth.PasswordResetConfirm.header.success') }}

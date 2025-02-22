@@ -55,6 +55,5 @@ const title = computed(() => isFavorite.value
     :aria-label="title"
     :title="title"
     @click.stop="store.dispatch('favorites/toggle', track.id)"
-  >
-  </Button>
+  />
 </template>

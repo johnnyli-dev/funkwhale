@@ -28,7 +28,6 @@ import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 import Loader from '~/components/ui/Loader.vue'
 
-
 interface Events {
   (e: 'fetch-start'): void
 }
@@ -145,10 +144,10 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
       <div class="ui six wide field">
         <form @submit.prevent="console.log(search);query = search">
           <Input
-            search
             id="files-search"
-            :label="t('views.content.libraries.FilesTable.label.search')"
             v-model="search"
+            search
+            :label="t('views.content.libraries.FilesTable.label.search')"
             :placeholder="labels.searchPlaceholder"
           />
         </form>

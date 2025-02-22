@@ -67,7 +67,7 @@ const cover = computed(() => {
         v-lazy="cover.urls.medium_square_crop"
         :alt="artist.name"
         class="channel-image"
-      />
+      >
     </template>
 
     <template #footer>
@@ -85,7 +85,6 @@ const cover = computed(() => {
         discrete
       />
     </template>
-
   </Card>
 </template>
 

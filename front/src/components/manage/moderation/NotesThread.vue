@@ -67,9 +67,9 @@ const remove = async (note: Note) => {
           <dangerous-button
             :is-loading="isLoading"
             low-height
-            @confirm="remove(note)"
             icon="bi-trash"
             :title="t('components.manage.moderation.NotesThread.modal.delete.header')"
+            @confirm="remove(note)"
           >
             {{ t('components.manage.moderation.NotesThread.button.delete') }}
 

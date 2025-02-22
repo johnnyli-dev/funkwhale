@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { type ColorProps, type DefaultProps, color } from '~/composables/color';
-import { watchEffect, ref, nextTick } from 'vue';
-import onKeyboardShortcut from '~/composables/onKeyboardShortcut';
+import { type ColorProps, type DefaultProps, color } from '~/composables/color'
+import { watchEffect, ref, nextTick } from 'vue'
+import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/Spacer.vue'
@@ -14,19 +14,19 @@ const props = defineProps<{
   destructive?: true,
   cancel?: string,
   icon? : string
-} & (ColorProps | DefaultProps)>()
+} &(ColorProps | DefaultProps)>()
 
 const isOpen = defineModel<boolean>({ default: false })
 
-const previouslyFocusedElement = ref();
+const previouslyFocusedElement = ref()
 
 // Handle focus and inertness of the elements behind the modal
 watchEffect(() =>
   isOpen.value
-    ? ( previouslyFocusedElement.value = document.activeElement,
-        document.querySelector('#app')?.setAttribute('inert', 'true'))
-    : ( nextTick(()=> previouslyFocusedElement.value?.focus()),
-        document.querySelector('#app')?.removeAttribute('inert'))
+    ? (previouslyFocusedElement.value = document.activeElement,
+      document.querySelector('#app')?.setAttribute('inert', 'true'))
+    : (nextTick(() => previouslyFocusedElement.value?.focus()),
+      document.querySelector('#app')?.removeAttribute('inert'))
 )
 
 onKeyboardShortcut('escape', () => isOpen.value = false)
@@ -38,11 +38,12 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
 <template>
   <Teleport to="body">
     <Transition mode="out-in">
-      <div v-if="isOpen"
-        @click.exact.stop="isOpen = false"
+      <div
+        v-if="isOpen"
         class="funkwhale overlay"
+        @click.exact.stop="isOpen = false"
       >
-        <div @click.stop
+        <div
           class="funkwhale modal"
           :class="[
             { 'is-destructive': destructive,
@@ -51,21 +52,47 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
             }
           ]"
           v-bind="{...$attrs, ...color(props)}"
+          @click.stop
         >
-          <Layout flex gap-12 style="padding: 12px 12px 0 12px;">
-            <div style="width: 48px;" v-if="!$slots.topleft && !icon" />
-            <div v-if="icon" style="display: flex; justify-content: center; align-items: center; width: 48px;">
-              <i :class="['bi', icon]" style="font-size: 18px;"/>
+          <Layout
+            flex
+            gap-12
+            style="padding: 12px 12px 0 12px;"
+          >
+            <div
+              v-if="!$slots.topleft && !icon"
+              style="width: 48px;"
+            />
+            <div
+              v-if="icon"
+              style="display: flex; justify-content: center; align-items: center; width: 48px;"
+            >
+              <i
+                :class="['bi', icon]"
+                style="font-size: 18px;"
+              />
             </div>
             <slot name="topleft" />
-            <Spacer grow v-if="!$slots.topleft" />
-            <Heading :h2="title"
+            <Spacer
+              v-if="!$slots.topleft"
+              grow
+            />
+            <Heading
               v-if="title !== ''"
+              :h2="title"
               section-heading
               :class="{'destructive-header': destructive}"
             />
-            <Spacer grow v-if="!$slots.topleft" />
-            <Button icon="bi-x-lg" ghost @click="isOpen = false" align-self="baseline" />
+            <Spacer
+              v-if="!$slots.topleft"
+              grow
+            />
+            <Button
+              icon="bi-x-lg"
+              ghost
+              align-self="baseline"
+              @click="isOpen = false"
+            />
           </Layout>
 
           <!-- Content -->
@@ -74,7 +101,10 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
 
           <div class="modal-content">
             <Transition>
-              <div v-if="$slots.alert" class="alert-container">
+              <div
+                v-if="$slots.alert"
+                class="alert-container"
+              >
                 <div>
                   <slot name="alert" />
                 </div>
@@ -90,9 +120,20 @@ onKeyboardShortcut('escape', () => isOpen.value = false)
 
           <!-- Actions slot -->
 
-          <Layout flex gap-12 style="flex-wrap: wrap;" v-if="$slots.actions || cancel" class="modal-actions">
+          <Layout
+            v-if="$slots.actions || cancel"
+            flex
+            gap-12
+            style="flex-wrap: wrap;"
+            class="modal-actions"
+          >
             <slot name="actions" />
-            <Button v-if="cancel" secondary autofocus :onClick="()=>{ isOpen = false }">
+            <Button
+              v-if="cancel"
+              secondary
+              autofocus
+              :on-click="()=>{ isOpen = false }"
+            >
               {{ cancel }}
             </Button>
           </Layout>

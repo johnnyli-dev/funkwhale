@@ -59,8 +59,10 @@ const showSubscribeModal = ref(false)
 </script>
 
 <template>
-  <Layout stack main
+  <Layout
     v-title="labels.title"
+    stack
+    main
   >
     <Header
       :h1="labels.title"

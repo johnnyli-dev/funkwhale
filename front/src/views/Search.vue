@@ -226,7 +226,7 @@ const radioConfig = computed(() => {
     class="main"
   >
     <section class="ui vertical stripe segment">
-    /front/src/components/audio/Search.vue
+      /front/src/components/audio/Search.vue
       <div
         v-if="id"
         class="ui small text container"
@@ -265,8 +265,7 @@ const radioConfig = computed(() => {
                     :aria-label="labels.submitSearch"
                     type="submit"
                     icon="bi-search"
-                  >
-                  </Button>
+                  />
                 </div>
               </div>
             </form>

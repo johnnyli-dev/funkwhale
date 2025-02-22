@@ -69,14 +69,15 @@ const createForm = ref()
       </library-widget>
     </div>
 
-    <Modal v-model="isOpen"
+    <Modal
+      v-model="isOpen"
       :title="t(`views.auth.ProfileOverview.modal.createChannel.${
         step === 1 ?
           'header' :
-        category === 'podcast' ?
-          'podcast.header'
-        :
-          'artist.header'
+          category === 'podcast' ?
+            'podcast.header'
+            :
+            'artist.header'
       }`)"
     >
       <channel-form
@@ -90,29 +91,33 @@ const createForm = ref()
         @created="router.push({name: 'channels.detail', params: {id: $event.actor.preferred_username}})"
       />
       <template #actions>
-        <Button secondary
+        <Button
+          secondary
           autofocus
           @click="isOpen = false"
         >
           {{ t('views.auth.ProfileOverview.button.cancel') }}
         </Button>
-        <Button secondary
+        <Button
           v-if="step > 1"
+          secondary
           @click.stop.prevent="step -= 1"
         >
           {{ t('views.auth.ProfileOverview.button.previous') }}
         </Button>
-        <Button primary
+        <Button
           v-if="step === 1"
+          primary
           @click.stop.prevent="step += 1"
         >
           {{ t('views.auth.ProfileOverview.button.next') }}
         </Button>
-        <Button primary
+        <Button
           v-if="step === 2"
+          primary
           type="submit"
           :disabled="!submittable && !isLoading"
-          :isLoading="isLoading"
+          :is-loading="isLoading"
           @click.prevent.stop="createForm.submit"
         >
           {{ t('views.auth.ProfileOverview.button.createChannel') }}

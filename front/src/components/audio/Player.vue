@@ -51,9 +51,11 @@ const { t } = useI18n()
 /** Toggle between null and player */
 const togglePlayer = () => {
   store.commit('ui/queueFocused',
-    store.state.ui.queueFocused === 'queue' ? null
-    : store.state.ui.queueFocused === 'player' ? null
-    : 'player'
+    store.state.ui.queueFocused === 'queue'
+      ? null
+      : store.state.ui.queueFocused === 'player'
+        ? null
+        : 'player'
   )
 }
 
@@ -166,11 +168,11 @@ const hideArtist = () => {
             class="ui tiny image"
             @click.stop.prevent="router.push({name: 'library.tracks.detail', params: {id: currentTrack.id }})"
           >
-          <!-- TODO: Use smaller covers -->
+            <!-- TODO: Use smaller covers -->
             <img
               ref="cover"
-              alt=""
               v-lazy="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
+              alt=""
             >
           </div>
           <div
@@ -217,11 +219,11 @@ const hideArtist = () => {
         </div>
         <div class="controls track-controls queue-not-focused desktop-and-below">
           <div class="ui tiny image">
-          <!-- TODO: Use smaller covers -->
+            <!-- TODO: Use smaller covers -->
             <img
               ref="cover"
-              alt=""
               v-lazy="store.getters['instance/absoluteUrl'](currentTrack.coverUrl)"
+              alt=""
             >
           </div>
           <div class="middle aligned content ellipsis">
@@ -358,8 +360,7 @@ const hideArtist = () => {
               class="close-control desktop-and-below"
               icon="bi-x"
               @click.stop="store.commit('ui/queueFocused', null)"
-            >
-            </Button>
+            />
           </div>
         </div>
       </div>
