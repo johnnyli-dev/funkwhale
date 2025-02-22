@@ -2,7 +2,7 @@
 import type { ArtistCredit } from '~/types'
 import { useStore } from '~/store'
 
-import Link from '~/components/ui/Link.vue'
+import Pill from '~/components/ui/Pill.vue'
 
 const store = useStore()
 
@@ -23,31 +23,28 @@ const getRoute = (ac: ArtistCredit) => {
 </script>
 
 <template>
-  <div class="artist-label ui image label">
-    <template
-      v-for="ac in props.artistCredit"
-      :key="ac.artist.id"
+  <template
+    v-for="ac in props.artistCredit"
+    :key="ac.artist.id"
+  >
+    <router-link
+      :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
+      @click.stop.prevent=""
     >
-      <Link
-        solid
-        secondary
-        round
-        min-content
-        :to="getRoute(ac)"
-      >
-        <img
-          v-if="ac.index === 0 && ac.artist.cover && ac.artist.cover.urls.original"
-          v-lazy="store.getters['instance/absoluteUrl'](ac.artist.cover.urls.medium_square_crop)"
-          alt=""
-          :class="[{circular: ac.artist.content_category != 'podcast'}]"
-        >
-        <i
-          v-else-if="ac.index === 0"
-          :class="[ac.artist.content_category != 'podcast' ? 'circular' : 'bordered', 'inverted violet bi bi-users icon']"
-        />
+      <Pill>
+        <template #image>
+          <img
+            v-if="ac.artist.cover && ac.artist.cover.urls.original"
+            v-lazy="store.getters['instance/absoluteUrl'](ac.artist.cover.urls.small_square_crop)"
+            :alt="ac.artist.name"
+          />
+          <i
+            v-else
+            class="bi bi-person-circle"
+          />
+        </template>
         {{ ac.credit }}
-      </Link>
-      <span>{{ ac.joinphrase }}</span>
-    </template>
-  </div>
+      </Pill>
+    </router-link>
+  </template>
 </template>

@@ -25,6 +25,7 @@ import Layout from '~/components/ui/Layout.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
+
 interface Props {
   id: number
 }
@@ -55,7 +56,8 @@ const musicbrainzUrl = computed(() => object.value?.mbid ? `https://musicbrainz.
 const discogsUrl = computed(() => `https://discogs.com/search/?type=artist&title=${encodeURI(object.value?.name ?? '')}`)
 const publicLibraries = computed(() => libraries.value?.filter(library => library.privacy_level === 'everyone') ?? [])
 
-const cover = computed(() => {
+
+const cover =  computed(() => {
   const artistCover: Cover | undefined = object.value?.cover
 
   const albumCover: Cover | undefined = object.value?.albums
@@ -66,12 +68,12 @@ const cover = computed(() => {
   )?.cover
 
   const fallback : Cover = {
-    uuid: '',
-    urls: {
-      original: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
-      medium_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
-      large_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
-    }
+      uuid: '',
+      urls: {
+          original: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
+          medium_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
+          large_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
+      }
   }
 
   return artistCover
@@ -120,11 +122,7 @@ watch(() => props.id, fetchData, { immediate: true })
 </script>
 
 <template>
-  <Layout
-    v-title="labels.title"
-    stack
-    main
-  >
+  <Layout stack main v-title="labels.title">
     <Loader v-if="isLoading" />
     <template v-if="object && !isLoading">
       <Layout flex>
@@ -133,16 +131,9 @@ watch(() => props.id, fetchData, { immediate: true })
           :alt="object.name"
           class="channel-image"
         >
-        <Layout
-          stack
-          style="flex: 1; gap: 8px;"
-        >
-          <h1>{{ object.name }}</h1>
-          <Layout
-            flex
-            class="meta"
-            style="gap: 0;"
-          >
+        <Layout stack style="flex: 1; gap: 8px;">
+          <h1 style="margin-top: 64px; margin-bottom: 8px;">{{ object.name }}</h1>
+          <Layout flex class="meta" style="gap: 0;">
             <div
               v-if="albums"
             >
@@ -190,8 +181,8 @@ watch(() => props.id, fetchData, { immediate: true })
 
                 <PopoverItem
                   v-if="publicLibraries.length > 0"
-                  icon="bi-code-square"
                   @click="showEmbedModal = true"
+                  icon="bi-code-square"
                 >
                   {{ t('components.library.ArtistBase.button.embed') }}
                 </PopoverItem>
