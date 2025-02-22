@@ -91,7 +91,7 @@ This component has severe usability issues and cannot be used as-is.
 
 ---
 
-Common Ui libraries in the Vue ecosystem such as vuetify or shadcn-vue all implement these features. It may be prudent to use their components.
+Common UI libraries in the Vue ecosystem such as vuetify or shadcn-vue all implement these features. It may be prudent to use their components.
 
 ::: tip Quick mitigation tactics:
 

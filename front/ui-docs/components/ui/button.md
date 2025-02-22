@@ -295,7 +295,7 @@ You can force an active state by passing an `aria-pressed` prop.
 **Examples:**
 
 - Toggle a remote property
-- Open/close a section in the Ui
+- Open/close a section in the UI
 - Toolbar buttons that toggle through many options such as "Paragraph/Heading/List"
 
 **Use the [Toggle component](toggle) (a.k.a. switch)**

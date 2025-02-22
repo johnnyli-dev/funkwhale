@@ -12,7 +12,7 @@ docs](https://vitepress.dev/guide/using-vue#vs-code-intellisense-support):
 "vue.server.includeLanguages": ["vue", "markdown"]
 ```
 
-## Adding new Ui components
+## Adding new UI components
 
 ::: tip Prerequisites
 
@@ -20,7 +20,7 @@ docs](https://vitepress.dev/guide/using-vue#vs-code-intellisense-support):
 
 ✔ The pattern is not coupled with any funkwhale types
 
-✔ It's a conventional Ui pattern
+✔ It's a conventional UI pattern
 
 :::
 

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'Funkwhale Ui',
+  title: 'Funkwhale UI',
   cleanUrls: true,
   cacheDir: './.vitepress/.vite',
   themeConfig: {

@@ -3,7 +3,7 @@
 We distinguish between components that are coupled with funkwhale-specific datatypes and "pure" user interface components:
 
 - Funkwhale-specific components such as `Activity` or `AlbumCard` import from `types.ts`.
-- Pure Ui components (found in `src/components/ui`) are independent from Funkwhale. Think of `Button`, `Tabs` or `Layout`
+- Pure UI components (found in `src/components/ui`) are independent from Funkwhale. Think of `Button`, `Tabs` or `Layout`
 
 ---
 
@@ -60,7 +60,7 @@ As of now, class and variable names from the global styles are not available as 
 
 :::
 
-## Using Ui components in your views
+## Using UI components in your views
 
 ```vue
 <script setup>

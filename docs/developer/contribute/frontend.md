@@ -22,7 +22,7 @@ Make sure you have no add-ons in your browser that mess with the DOM. The best w
 
 <--! TODO: Mermaid diagrams -->
 
-### Ui styles
+### UI styles
 
 ```mermaid
 graph TD
@@ -49,7 +49,7 @@ graph TD
 
 ## Components
 
-Start the **Ui Live Docs** (vitepress) and follow the link:
+Start the **UI Live Docs** (vitepress) and follow the link:
 
 ```sh
 yarn dev:docs
@@ -57,7 +57,7 @@ yarn dev:docs
 
 - Example: [Button component in the live docs](http://localhost:5173/components/ui/button)
 
-- Find more details about the Ui library and [how to contributein the live docs](http://localhost:5173/contributing)
+- Find more details about the UI library and [how to contributein the live docs](http://localhost:5173/contributing)
 
 ## Testing
 

@@ -16,7 +16,7 @@ import Spacer from '../src/components/ui/Spacer.vue'
   />
 
 <Card default raised to="https://design.funkwhale.audio"
-      title="Ui designs" >
+      title="UI designs" >
 Check out the design system on our Penpot.
 </Card>
 
