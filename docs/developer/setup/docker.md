@@ -416,11 +416,11 @@ To build the documentation locally run:
 docker compose -f compose.docs.yml up -d
 ```
 
-The documentation is then accessible at [https://docs.funkwhale.test](https://docs.funkwhale.test). The OpenAPI schema is available at [https://openapi.funkwhale.test](https://openapi.funkwhale.test).
+The documentation is then accessible at [https://docs.funkwhale.test](https://docs.funkwhale.test). The OpenAPI schema is available at [https://openapi.funkwhale.test](https://openapi.funkwhale.test). The UI component library is available at [https://ui.funkwhale.test](https://ui.funkwhale.test).
 
 Fallback ports are available for the documentation at
-[http://localhost:8001/](http://localhost:8001/) and for the OpenAPI schema at
-[http://localhost:8002/](http://localhost:8002/).
+[http://localhost:8001/](http://localhost:8001/), for the OpenAPI schema at
+[http://localhost:8002/](http://localhost:8002/) and for the UI component library at [http://localhost:8003/](http://localhost:8003/).
 
 Maintain their life cycle with similar commands to those used to
 [set up auxiliary services (point 2.)](#set-up-auxiliary-services).
