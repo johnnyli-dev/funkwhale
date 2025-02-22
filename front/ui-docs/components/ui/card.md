@@ -10,7 +10,7 @@
 </script>
 
 ```ts
-import Card from "~/components/ui/Card.vue";
+import Card from "~/components/ui/Card.vue"
 ```
 
 # Card
@@ -356,6 +356,8 @@ Avoid adding buttons and links on top of a [linked card](#card-as-a-link). This 
 </Card>
 ```
 
+<!-- prettier-ignore-start -->
+
 <Card full title="Linked card with interactive elements"
   to="./card.md"
   :tags="['rock', 'folk', 'punk']"
@@ -364,6 +366,8 @@ Avoid adding buttons and links on top of a [linked card](#card-as-a-link). This 
   <Button primary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
   <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
 </Card>
+
+<!-- prettier-ignore-end -->
 
 Instead, use the [action area](#add-an-action) to offer the primary link:
 
@@ -380,6 +384,8 @@ Instead, use the [action area](#add-an-action) to offer the primary link:
 </Card>
 ```
 
+<!-- prettier-ignore-start -->
+
 <Card full title="Card with interactive elements"
   :tags="['rock', 'folk', 'punk']"
   icon="bi-check-lg large"
@@ -390,6 +396,8 @@ Instead, use the [action area](#add-an-action) to offer the primary link:
     <Link solid full primary to="./card.md" align-text="center">Details</Link>
   </template>
 </Card>
+
+<!-- prettier-ignore-end -->
 
 ## Add color
 

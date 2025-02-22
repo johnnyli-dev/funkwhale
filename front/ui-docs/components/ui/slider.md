@@ -14,7 +14,7 @@ const option = ref<keyof typeof options>('pod')
 </script>
 
 ```ts
-import Slider from "~/components/ui/Slider.vue";
+import Slider from "~/components/ui/Slider.vue"
 ```
 
 # Slider
@@ -28,7 +28,7 @@ Select a key from the `options` by setting `v-model`
 const options = {
   me: "Only I can find and edit this",
   pod: "Me and other users on the instance can find and edit this",
-  everyone: "Everyone can find and edit this",
+  everyone: "Everyone can find and edit this"
 } as const;
 
 const option = ref<keyof typeof options>("me");

@@ -9,7 +9,7 @@ const search = ref('')
 </script>
 
 ```ts
-import Tabs from "~/components/ui/Tabs.vue";
+import Tabs from "~/components/ui/Tabs.vue"
 ```
 
 # Tabs

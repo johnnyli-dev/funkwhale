@@ -31,7 +31,7 @@ Don't pollute the global namespace. Funkwhale compiles a single stylesheet (used
 <script setup>
 import { ref } from "vue";
 const theme = ref({
-  color: "red",
+  color: "red"
 });
 </script>
 
@@ -159,7 +159,7 @@ export const colorFromProps = (props: Record<string, unknown>) =>
     Object.keys(props)
       .filter(isColorProp)
       .join(" ")
-      .replace("-", " ") as ColorSelector,
+      .replace("-", " ") as ColorSelector
   );
 ````
 

@@ -31,7 +31,7 @@ const input = ref('Episcosaurus')
 </script>
 
 ```ts
-import Modal from "~/components/ui/Modal.vue";
+import Modal from "~/components/ui/Modal.vue"
 ```
 
 # Modal
@@ -118,8 +118,10 @@ Note that the Cancel button has `autofocus`. If you want another button to auto-
 
 Use the `icon` prop and/or the `#topleft` slot for indicators such as the user's photo or a search input. You can hide the title by setting it to `""`.
 
+<!-- prettier-ignore-start -->
+
 <Button primary @click="isOpen10 = true">
-    Open modal
+  Open modal
 </Button>
 <Modal v-model="isOpen10" title="" icon="bi-info-circle">
   <template #topleft>
@@ -128,6 +130,7 @@ Use the `icon` prop and/or the `#topleft` slot for indicators such as the user's
   No information pages found for <code>{{ input }}</code>
 </Modal>
 
+<!-- prettier-ignore-end -->
 
 ## Add a main alert
 
@@ -221,7 +224,7 @@ To visually distinguish the modal from standard modals
 ### Best Practices
 
 - Use the `destructive` prop sparingly
-- Clearly explain the consequences of the action unsing `<Alert red>`
+- Clearly explain the consequences of the action using `<Alert red>`
 - Provide a clear way to cancel the action. If you use the `cancel` prop, the Cancel button will have autofocus, preventing accidental confirmation.
 - Use descriptive action button labels
 
@@ -258,6 +261,8 @@ Delete my account
 </Modal>
 ```
 
+<!-- prettier-ignore-start -->
+
 <Button
   @click="isOpen4 = true"
   destructive
@@ -284,6 +289,8 @@ Delete my account
     </Button>
   </template>
 </Modal>
+
+<!-- prettier-ignore-end -->
 
 </Layout>
 

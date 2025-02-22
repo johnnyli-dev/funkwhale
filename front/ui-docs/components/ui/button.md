@@ -6,7 +6,7 @@ const click = ():Promise<void> => new Promise(resolve => setTimeout(resolve, 100
 </script>
 
 ```ts
-import Button from "~/components/ui/Button.vue";
+import Button from "~/components/ui/Button.vue"
 ```
 
 # Button

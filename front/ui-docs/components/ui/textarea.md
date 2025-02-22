@@ -14,7 +14,7 @@ const reset = () => { text.value = '' }
 </script>
 
 ```ts
-import Textarea from "~/components/ui/Textarea.vue";
+import Textarea from "~/components/ui/Textarea.vue"
 ```
 
 # Textarea

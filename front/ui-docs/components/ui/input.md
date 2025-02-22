@@ -16,7 +16,7 @@ const reset = () => { console.log("Hello"); value.value = 'Original value' }
 </script>
 
 ```ts
-import Input from "~/components/ui/Input.vue";
+import Input from "~/components/ui/Input.vue"
 ```
 
 # Input

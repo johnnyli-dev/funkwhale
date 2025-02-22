@@ -3,7 +3,7 @@
 </script>
 
 ```ts
-import Heading from "~/components/ui/Heading.vue";
+import Heading from "~/components/ui/Heading.vue"
 ```
 
 # Heading

@@ -29,7 +29,7 @@ const search = ref()
 </script>
 
 ```ts
-import Pills from "~/components/ui/Pills.vue";
+import Pills from "~/components/ui/Pills.vue"
 ```
 
 # Pills
@@ -53,7 +53,7 @@ If you place custom pills into `others`, the user will be able to select, edit a
 
 ```ts
 const nullModel = ref({
-  current: [],
+  current: []
 });
 ```
 
@@ -69,7 +69,7 @@ const nullModel = ref({
 
 ```ts
 const staticModel = ref({
-  current: ["#Noise", "#FieldRecording", "#Experiment"],
+  current: ["#Noise", "#FieldRecording", "#Experiment"]
 });
 ```
 
@@ -88,7 +88,7 @@ Select a set of pills from presets, and add and remove custom ones
 ```ts
 const interactiveModel = ref({
   current: ["#Noise", "#FieldRecording", "#Experiment"],
-  others: ["#Melody", "#Rhythm"],
+  others: ["#Melody", "#Rhythm"]
 });
 ```
 
@@ -108,7 +108,7 @@ Use [reactive](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#r
 const customModel = ref({
   current: ["custom", "#FieldRecording", "#Experiment"],
   others: ["#Melody", "#Rhythm"],
-  custom: ["custom"],
+  custom: ["custom"]
 });
 ```
 

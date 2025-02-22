@@ -9,7 +9,7 @@ const isDeleted = computed(() => customTag.value==='' ? 'Pill was deleted' : '')
 </script>
 
 ```ts
-import Pill from "~/components/ui/Pill.vue";
+import Pill from "~/components/ui/Pill.vue"
 ```
 
 # Pill
@@ -159,8 +159,8 @@ Image pills contain a small circular image on their left. These can be used for 
 Add `v-model="..."` to link the pill content to a `ref`.
 
 ```ts
-import { ref } from "vue";
-const customTag = ref("Custom Tag");
+import { ref } from "vue"
+const customTag = ref("Custom Tag")
 ```
 
 ```vue-html
@@ -179,9 +179,13 @@ const customTag = ref("Custom Tag");
 
 Edit the text, then hit Enter or click outside. The button will show the updated text.
 
+<!-- prettier-ignore-start -->
+
 <Button primary low-height
   :disabled="customTag === ''"
   :onClick="() => customTag = ''"
-> 
+>
   Reset: {{ customTag }}
 </Button>
+
+<!-- prettier-ignore-end -->
