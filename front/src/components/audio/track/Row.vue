@@ -15,6 +15,7 @@ import PlayButton from '~/components/audio/PlayButton.vue'
 
 import Button from '~/components/ui/Button.vue'
 
+
 const store = useStore()
 
 interface Props extends PlayOptionsProps {
@@ -66,15 +67,15 @@ const hover = ref(false)
 <template>
   <div
     :class="[{ active }, 'track-row row', $style.row]"
-    style="display: contents;"
     @dblclick="activateTrack(track, index)"
     @mousemove="hover = true"
     @mouseout="hover = false"
+    style="display: contents;"
   >
     <!-- 1. column: Play button or track position -->
 
     <div
-      class="one wide column"
+      class="actions one wide left floated column"
       role="button"
       @click.prevent.exact="activateTrack(track, index)"
     >
@@ -92,8 +93,8 @@ const hover = ref(false)
             active &&
             !hover
         "
-        :icon="isPlaying && active && hover ? 'bi-play-fill' : 'bi-pause-fill'"
-        :class="[{ paused: isPlaying && active && hover }, 'ui', 'play-button']"
+        ghost
+        icon="bi-play-fill"
       />
       <Button
         v-else-if="
@@ -101,13 +102,13 @@ const hover = ref(false)
             active &&
             hover
         "
+        ghost
         icon="bi-pause-fill"
-        class="ui play-button"
       />
       <Button
         v-else-if="hover"
+        ghost
         icon="bi-play-fill"
-        class="ui play-button"
       />
       <span
         v-else-if="showPosition"
@@ -117,10 +118,8 @@ const hover = ref(false)
       </span>
     </div>
 
-    <!-- 2. column: Cover art or nothing -->
-
     <div
-      class="image column"
+      class="image left floated column"
       role="button"
       @click.prevent.exact="activateTrack(track, index)"
     >
@@ -144,67 +143,62 @@ const hover = ref(false)
       >
     </div>
 
-    <!-- third column: title ! -->
-    <div
-      tabindex="0"
-      class="content ellipsis column"
-    >
-      <a
-        @click="activateTrack(track, index)"
+      <div
+        tabindex="0"
+        class="content ellipsis column left floated column"
       >
-        {{ track.title }}
-      </a>
-    </div>
+        <a
+          @click="activateTrack(track, index)"
+        >
+          {{ track.title }}
+        </a>
+      </div>
 
-    <!-- 4. column: album link -->
-
-    <div
-      class="content ellipsis column"
-    >
-      <router-link
-        v-if="showAlbum"
-        :to="{ name: 'library.albums.detail', params: { id: track.album?.id } }"
-      >
-        {{ track.album?.title }}
-      </router-link>
-    </div>
-
-    <!-- 5. column: artist link -->
-    <div
-      class="content ellipsis column"
-    >
-      <template
-        v-for="ac in track.artist_credit"
-        v-if="showArtist"
-        :key="ac.artist.id"
+      <div
+        class="content ellipsis left floated column"
       >
         <router-link
-          class="artist link"
-          :to="{
-            name: 'library.artists.detail',
-            params: { id: ac.artist?.id },
-          }"
+          v-if="showAlbum"
+          :to="{ name: 'library.albums.detail', params: { id: track.album?.id } }"
         >
-          {{ ac.credit }}
+          {{ track.album?.title }}
         </router-link>
-        <span>{{ ac.joinphrase }}</span>
-      </template>
-    </div>
+      </div>
 
-    <!-- 6. column: favorite icon -->
-    <div
-      class="meta column"
-    >
-      <track-favorite-icon
-        v-if="store.state.auth.authenticated"
-        ghost
-        :track="track"
-      />
-    </div>
+      <div
+        class="content ellipsis left floated column"
+      >
+        <template
+          v-if="showArtist"
+          v-for="ac in track.artist_credit"
+          :key="ac.artist.id"
+        >
+          <router-link
+            class="artist link"
+            :to="{
+              name: 'library.artists.detail',
+              params: { id: ac.artist?.id },
+            }"
+          >
+            {{ ac.credit }}
+          </router-link>
+          <span>{{ ac.joinphrase }}</span>
+        </template>
+      </div>
 
-    <!-- 7. column: duration -->
+
+      <div
+        class="meta right floated column"
+      >
+        <track-favorite-icon
+          v-if="store.state.auth.authenticated"
+          ghost
+          :track="track"
+        />
+      </div>
+
     <div
-      class="meta column"
+      class="meta right floated column"
     >
       <human-duration
         v-if="showDuration && track.uploads[0] && track.uploads[0].duration"
@@ -212,15 +206,16 @@ const hover = ref(false)
       />
     </div>
 
-    <!-- 8. column: play button dropdown menu -->
     <div
       v-if="displayActions"
-      class="meta column"
+      class="meta right floated column"
     >
       <PlayButton
         :dropdown-only="true"
         :is-playable="track.is_playable"
         :track="track"
+        class="ui floating dropdown"
+        ghost
       />
     </div>
   </div>

@@ -244,7 +244,7 @@ const deletePlaylist = async () => {
       </template>
       <template v-else-if="tracks.length > 0">
         <track-table
-          :display-position="true"
+          :show-position="true"
           :tracks="tracks"
           :unique="false"
         />
