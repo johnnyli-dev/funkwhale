@@ -274,5 +274,6 @@ const updatePage = (page: number) => {
 <style scoped>
   [table-header] > label {
     padding-left: 4px;
+    align-self: center !important;
   }
 </style>
