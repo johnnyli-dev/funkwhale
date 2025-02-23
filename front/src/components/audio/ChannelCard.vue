@@ -55,7 +55,6 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
     <template #topright>
       <PlayButton
         icon-only
-        :is-playable="object.artist?.is_playable"
         :artist="object.artist"
       />
     </template>
@@ -66,11 +65,16 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
         v-lazy="imageUrl"
         :alt="object.artist?.name"
         class="channel-image"
-      >
+      />
+      <i
+        v-else
+        class="bi bi-person-circle"
+        style="font-size: 167px; margin: 16px;"
+      />
     </template>
 
     <template #default>
-      <Spacer :size="8" />
+      <Spacer :size="8"/>
     </template>
 
     <template #footer>
@@ -89,10 +93,7 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
       <span v-else>
         {{ t('components.audio.ChannelCard.meta.tracks', object.artist?.tracks_count ?? 0) }}
       </span>
-      <Spacer
-        h
-        grow
-      />
+      <Spacer h grow />
       <PlayButton
         :dropdown-only="true"
         :is-playable="true"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { type operations } from '~/generated/types.ts'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Card from '~/components/ui/Card.vue'
@@ -21,29 +22,6 @@ const props = defineProps<Props>()
 
 const { artist } = props
 
-const cover = computed(() => {
-  const artistCover = artist.cover ?? undefined
-
-  const albumCover = albums.value?.find(
-    (album: Album) => album.cover?.urls
-  )?.cover
-
-  const trackCover = tracks.value?.find(
-    (track: Track) => track.cover?.urls
-  )?.cover
-
-  const fallback: Cover = {
-    uuid: '',
-    urls: {
-      original: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
-      medium_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
-      large_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
-    }
-  }
-
-  return artistCover || albumCover || trackCover || fallback
-})
-
 </script>
 
 <template>
@@ -53,6 +31,7 @@ const cover = computed(() => {
     :tags="artist.tags"
     :to="{name: 'library.artists.detail', params: {id: artist.id}}"
     small
+    style="align-self: flex-start;"
   >
     <template #topright>
       <PlayButton
@@ -64,10 +43,16 @@ const cover = computed(() => {
 
     <template #image>
       <img
-        v-lazy="cover.urls.medium_square_crop"
+        v-if="artist.cover"
+        v-lazy="artist.cover.urls.medium_square_crop"
         :alt="artist.name"
         class="channel-image"
-      >
+      />
+      <i
+        v-else
+        class="bi bi-person-circle"
+        style="font-size: 167px; margin: 16px;"
+      />
     </template>
 
     <template #footer>
@@ -85,6 +70,7 @@ const cover = computed(() => {
         discrete
       />
     </template>
+
   </Card>
 </template>
 
