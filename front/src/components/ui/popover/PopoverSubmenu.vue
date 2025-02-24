@@ -19,7 +19,7 @@ watchEffect(() => {
 
 <template>
   <Popover
-    v-model:open="open"
+    v-model="open"
     positioning="horizontal"
   >
     <PopoverItem

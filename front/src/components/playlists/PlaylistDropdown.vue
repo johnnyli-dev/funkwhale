@@ -102,7 +102,7 @@ const showDeleteModal = ref(false)
 </script>
 <template>
   <span>
-    <Popover v-model:open="open">
+    <Popover v-model="open">
       <template #default="{ toggleOpen }">
         <OptionsButton @click="toggleOpen" />
       </template>

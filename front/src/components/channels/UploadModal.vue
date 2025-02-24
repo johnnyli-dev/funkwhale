@@ -130,7 +130,7 @@ const title = computed(() =>
           {{ t('components.channels.UploadModal.button.publish') }}
         </Button>
 
-        <Popover v-model:open="open">
+        <Popover v-model="open">
           <template #default="{ toggleOpen }">
             <Button
               color="primary"

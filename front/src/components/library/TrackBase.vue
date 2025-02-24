@@ -234,7 +234,7 @@ watch(showDeleteModal, (newValue) => {
               v-if="store.state.auth.authenticated"
               :track="track"
             />
-            <Popover v-model:open="open">
+            <Popover v-model="open">
               <template #default="{ toggleOpen }">
                 <OptionsButton @click="toggleOpen" />
               </template>

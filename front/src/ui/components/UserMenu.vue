@@ -46,7 +46,7 @@ const labels = computed(() => ({
 
 <template>
   <Popover
-    v-model:open="isOpen"
+    v-model="isOpen"
     raised
   >
     <Button

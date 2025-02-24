@@ -104,7 +104,7 @@ const isOpen = ref(false)
 <template>
   <Popover
     v-if="split || (!iconOnly && dropdownOnly)"
-    v-model:open="isOpen"
+    v-model="isOpen"
   >
     <OptionsButton
       v-if="dropdownOnly"

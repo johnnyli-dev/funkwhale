@@ -75,7 +75,7 @@ const open = ref(false)
         </div>
       </div>
     </Modal>
-    <Popover v-model:open="open">
+    <Popover v-model="open">
       <template #default="{ toggleOpen }">
         <OptionsButton
           :title="labels.more"
