@@ -32,6 +32,8 @@ const sanitizeAndBlur = () =>
     :is="model ? 'label' : 'button'"
     class="funkwhale pill"
     :class="props.noUnderline && 'no-underline'"
+    :is="model ? 'label' : 'button'"
+    :type="model ? undefined : 'button'"
     v-bind="color(props, ['interactive', 'secondary'])()"
     @click.stop="handleClick"
   >
