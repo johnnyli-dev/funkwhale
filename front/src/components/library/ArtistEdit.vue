@@ -14,7 +14,7 @@ import Alert from '~/components/ui/Alert.vue'
 interface Props {
   objectType: EditObjectType
   object: Artist
-  libraries: Library[]
+  libraries?: Library[]
 }
 
 defineProps<Props>()
