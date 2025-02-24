@@ -34,7 +34,7 @@ interface Events {
 
 interface Props {
   channel: Channel | null,
-  filter: 'podcast' | 'music'
+  filter: 'podcast' | 'music' | undefined,
 }
 
 interface QuotaStatus {
