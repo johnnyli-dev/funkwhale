@@ -14,8 +14,17 @@ const emit = defineEmits<{ play: [track: Track] }>()
 
 const { track, user } = defineProps<{ track: Track, user: User }>()
 
-const artist_credit = track.artist_credit || []
-const firstArtist = artist_credit.length > 0 ? artist_credit[0].artist : null
+const router = useRouter()
+
+const navigate = (to: 'track' | 'artist' | 'user') =>
+  to === 'track'
+    ? router.push({ name: 'library.tracks.detail', params: { id: track.id } })
+    : to === 'artist'
+      ? router.push({ name: 'library.artists.detail', params: { id: track.artist.id } })
+      : router.push({ name: 'profile.full', params: profileParams.value })
+
+const artistCredit = track.artist_credit || []
+const firstArtist = artistCredit.length > 0 ? artistCredit[0].artist : null
 
 const profileParams = computed(() => {
   const [username, domain] = user.full_username.split('@')

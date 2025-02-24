@@ -39,7 +39,14 @@ const props = defineProps<{
 const slots = useSlots()
 
 // TODO: Refactor this once upload button progress indicator can be tested (in Sidebar.vue)
-const isIconOnly = computed(() => !!props.icon && (!slots.default || 'square' in props && props.square || 'squareSmall' in props && props.squareSmall))
+const isIconOnly = computed(() =>
+  !!props.icon
+    && (!slots.default
+        || ('square' in props && props.square)
+        || ('squareSmall' in props && props.squareSmall)
+      )
+    )
+
 const isSplitIconOnly = computed(() => !!props.splitIcon && !props.splitTitle)
 
 const internalLoader = ref(false)

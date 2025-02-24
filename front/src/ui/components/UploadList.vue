@@ -32,7 +32,7 @@ defineProps<{
           <div class="track-title">
             {{ track.metadata.tags.title }}
           </div>
-          {{ track.metadata.tags.artist }} / {{ track.metadata.tags.album }}
+          {{ `${track.metadata.tags.artist} / ${track.metadata.tags.album}` }}
         </div>
         <div
           v-else
@@ -84,9 +84,9 @@ defineProps<{
           v-else
           class="track-progress"
         >
-          {{ bytesToHumanSize(track.file.size / 100 * track.progress) }}
-          / {{ bytesToHumanSize(track.file.size) }}
-          ⋅ {{ track.progress }}%
+          {{ `${bytesToHumanSize(track.file.size / 100 * track.progress)}
+          / ${bytesToHumanSize(track.file.size)}
+          ⋅ ${track.progress}%` }}
         </div>
       </div>
       <FwButton

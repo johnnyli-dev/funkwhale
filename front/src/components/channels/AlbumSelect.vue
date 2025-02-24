@@ -27,7 +27,6 @@ const fetchAlbums = async () => {
     }
   })
 
-  console.log('I found another album with artist', model.value.channel.artist.name, ':', response.data.results)
   albums.value = response.data.results
   isLoading.value = false
 }

@@ -4,12 +4,15 @@ import { useUploadsStore } from '~/ui/stores/upload'
 import { bytesToHumanSize } from '~/ui/composables/bytes'
 import { useRouter } from 'vue-router'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
 import UploadList from '~/ui/components/UploadList.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Input from '~/components/ui/Input.vue'
 import FileUploadWidget from '~/components/library/FileUploadWidget.vue'
+
+const { t } = useI18n()
 
 const uploads = useUploadsStore()
 
@@ -95,15 +98,10 @@ const isOpen = computed({
     v-model="isOpen"
     title="Upload..."
   >
-    <template #alert="closeAlert">
+    <template #alert>
       <Alert yellow>
-        Before uploading, please ensure your files are tagged properly.
-        We recommend using Picard for that purpose.
-        <template #actions>
-          <Button @click="closeAlert">
-            Got it
-          </Button>
-        </template>
+        {{ `${t('components.library.FileUpload.message.tag')}
+        ${t('components.library.FileUpload.link.picard')}` }}
       </Alert>
     </template>
 

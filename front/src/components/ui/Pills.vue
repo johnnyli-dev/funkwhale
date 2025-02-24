@@ -50,36 +50,39 @@ whenInteractive(() =>
 
 // Pill clicked --> edit or unselect label
 
-const pillClicked = (value: string) =>
+const pillClicked = (value: string) => {
   model.value.custom?.includes(value)
     ? edit(value)
     : unselect(value)
+}
 
-const edit = (value: string) =>
-  editingValue.value = (console.log('edit', value), value)
+const edit = (value: string) => {
+  editingValue.value = value
+}
 
-const unselect = (value: string) =>
-  model.value
-    = {
-      ...model.value,
-      current: model.value.current.filter(v => v !== value),
-      others: [value, ...(model.value.others || [])]
-    }
+const unselect = (value: string) => {
+  model.value = {
+    ...model.value,
+    current: model.value.current.filter(v => v !== value),
+    others: [value, ...(model.value.others || [])]
+  }
+}
 
 // Editing value changed --> remove, add or replace a label
 
-const remove = (value: string) =>
+const remove = (value: string) => {
   model.value = {
     ...model.value,
-    current: model.value.current.filter(v => v !== (console.log('remove', value), value)),
+    current: model.value.current.filter(v => v !== value),
     custom: model.value.custom?.filter(v => v !== value)
   }
+}
 
 const add = (value: string) => {
   if (model.value.current.includes(value)) return
   model.value = {
     ...model.value,
-    current: [...model.value.current, (console.log('add', value), value)],
+    current: [...model.value.current, value],
     custom: [...(model.value.custom || []), value]
   }
   additionalValue.value = ''
@@ -90,7 +93,7 @@ const add = (value: string) => {
 
 const replace = (value: string) => {
   model.value = {
-    ...(console.log('replace', value), model.value),
+    ...model.value,
     current: model.value.current.map(v => v === value ? editingValue.value : v),
     custom: model.value.custom?.map(v => v === value ? editingValue.value : v)
   }
@@ -160,17 +163,21 @@ watch(model, () => {
         v-model="selectedLabel"
         name="dropdown"
         :class="$style.dropdown"
-        @change="e => e.target.value='+'"
+        @change="e => { (e.target as HTMLInputElement).value='+' }"
       >
         <option value="+" />
         <option
           v-for="value in model.others"
+          :key="value"
           :value="value"
         >
           {{ value }}
         </option>
       </select>
-      <template v-for="value in model.current">
+      <template
+        v-for="value in model.current"
+        :key="value"
+      >
         <!-- List of current pills -->
 
         <Pill
@@ -200,11 +207,12 @@ watch(model, () => {
 
       <!-- TODO: Add error state (or mitigation) if new label is already in `custom[]` -->
 
-      <Pill solid no-underline
+      <Pill
         v-if="model.custom"
         :key="componentKey"
         v-model="additionalValue"
-        :key = "componentKey"
+        solid
+        no-underline
         style="margin-right: 40px; height:32px; flex-grow: 1;"
       />
     </Layout>

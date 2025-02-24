@@ -231,8 +231,7 @@ const resetField = (fieldId: string) => {
         {{ t('components.library.EditForm.message.noPermission') }}
       </Alert>
       <Layout
-        v-for="fieldConfig in config.fields"
-        v-if="values"
+        v-for="fieldConfig in (values ? config.fields : [])"
         :key="fieldConfig.id"
         stack
         gap-8

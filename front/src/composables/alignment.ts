@@ -43,8 +43,7 @@ const getStyle = (props : Partial<AlignmentProps>) => ([key, value]: Entry<Align
   (
     typeof styles[key] === 'function'
       ? (styles[key](
-          // We know that props[key] is a value accepted by styles[key]. The ts compiler is not so smart.
-          // @ts-ignore
+          // @ts-expect-error We know that props[key] is a value accepted by styles[key]. The ts compiler is not so smart.
           (key in props && props[key])
             ? props[((props[key]), (key))]
             : value

@@ -131,6 +131,8 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       v-else
       :h1="t('views.playlists.List.header.browse')"
     />
+
+    <!-- Search-bar -->
     <Layout
       form
       flex
@@ -215,42 +217,46 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         </select>
       </Layout>
     </Layout>
-    <template
-      v-if="result && result.results.length > 0"
-      style="display:flex; flex-wrap:wrap; gap: 32px; margin-top:32px;"
-    >
+
+    <Spacer v-if="result && result.results.length > 0" />
+
+    <!-- Search results -->
+    <Section small-items>
       <Loader v-if="isLoading" />
+      <Alert
+        v-if="result && result.results.length === 0"
+        yellow
+        style="grid-column: 1 / -1;"
+      >
+        {{ t('views.playlists.List.empty.noResults') }}
+        <Button
+          v-if="store.state.auth.authenticated"
+          icon="bi-list"
+          primary
+          @click="store.commit('playlists/showModal', true)"
+        >
+          {{ t('views.playlists.List.button.create') }}
+        </Button>
+      </Alert>
       <Pagination
         v-if="result && result.count > paginateBy"
         v-model:page="page"
+        style="grid-column: 1 / -1;"
         :pages="Math.ceil(result.count/paginateBy)"
       />
-      <playlist-card-list
-        v-if="result && result.results.length > 0"
-        :playlists="result.results"
+      <PlaylistsCard
+        v-for="playlist in (result && result.results.length > 0 ? result.results : [])"
+        :key="playlist.id"
+        :playlist="playlist"
       />
-    </template>
-    <Layout
-      v-else-if="result && result.results.length === 0"
-      stack
-    >
-      <Alert yellow>
-        {{ t('views.playlists.List.empty.noResults') }}
-      </Alert>
-      <Button
-        v-if="store.state.auth.authenticated"
-        icon="bi-list"
-        primary
-        @click="store.commit('playlists/showModal', true)"
-      >
-        {{ t('views.playlists.List.button.create') }}
-      </Button>
-    </Layout>
-    <Spacer grow />
-    <Pagination
-      v-if="result && result.count > paginateBy"
-      v-model:page="page"
-      :pages="Math.ceil(result.count/paginateBy)"
-    />
+      <Spacer grow />
+      <Pagination
+        v-if="result && result.count > paginateBy"
+        v-model:page="page"
+        style="grid-column: 1 / -1;"
+        :pages="Math.ceil(result.count/paginateBy)"
+      />
+    </Section>
+
   </Layout>
 </template>

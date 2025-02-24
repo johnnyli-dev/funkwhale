@@ -24,7 +24,8 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   search: false,
   header: true,
-  limit: 12
+  limit: 12,
+  title: undefined
 })
 
 const store = useStore()

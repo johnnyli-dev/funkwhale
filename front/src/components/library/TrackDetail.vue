@@ -53,19 +53,18 @@ const fetchLicense = async (licenseId: string) => {
 
 watchEffect(() => {
   if (props.track.license) {
-    // @ts-expect-error For some reason, track.license is id instead of License here
     fetchLicense(props.track.license)
   }
 })
 
-const release_details: {
+const releaseDetails: {
   label: string;
-  release_value: string;
+  releaseValue: string;
   link?: { name: string; params: { id: number } };
 }[] = [
   {
     label: t('components.library.TrackDetail.table.release.artist'),
-    release_value: props.track.artist_credit.map(ac => ac.credit).join(', '),
+    releaseValue: props.track.artist_credit.map(ac => ac.credit).join(', '),
     link: props.track.artist_credit.length > 0
       ? {
           name: 'library.artists.detail',
@@ -78,7 +77,7 @@ const release_details: {
       props.track.album?.artist_credit?.[0].artist.content_category === 'music'
         ? t('components.library.TrackDetail.table.release.album')
         : t('components.library.TrackDetail.table.release.series'),
-    release_value: props.track.album?.title || t('components.library.TrackDetail.notApplicable'),
+    releaseValue: props.track.album?.title || t('components.library.TrackDetail.notApplicable'),
     link: props.track.album
       ? {
           name: 'library.albums.detail',
@@ -88,48 +87,48 @@ const release_details: {
   },
   {
     label: t('components.library.TrackDetail.table.release.year'),
-    release_value: props.track.album?.release_date
+    releaseValue: props.track.album?.release_date
       ? momentFormat(new Date(props.track.album.release_date), 'Y')
       : t('components.library.TrackDetail.notApplicable')
   },
   {
     label: t('components.library.TrackDetail.table.release.copyright'),
-    release_value: props.track.copyright || t('components.library.TrackDetail.notApplicable')
+    releaseValue: props.track.copyright || t('components.library.TrackDetail.notApplicable')
   },
   {
     label: t('components.library.TrackDetail.table.release.license'),
-    release_value: license.value?.name || t('components.library.TrackDetail.notApplicable')
+    releaseValue: license.value?.name || t('components.library.TrackDetail.notApplicable')
   }
 ]
 
-const track_details: {
+const trackDetails: {
   label: string;
-  track_value: string | number;
+  trackValue: string | number;
   link?: { name: string; params: { id: number } };
 }[] = [
   {
     label: t('components.library.TrackDetail.table.track.duration'),
-    track_value: upload?.value.duration ? time.parse(upload.value.duration) : t('components.library.TrackDetail.notApplicable')
+    trackValue: upload?.value.duration ? time.parse(upload.value.duration) : t('components.library.TrackDetail.notApplicable')
   },
   {
     label:
     t('components.library.TrackDetail.table.track.size'),
-    track_value: upload?.value.size ? humanSize(upload.value.size) : t('components.library.TrackDetail.notApplicable')
+    trackValue: upload?.value.size ? humanSize(upload.value.size) : t('components.library.TrackDetail.notApplicable')
   },
   {
     label: t('components.library.TrackDetail.table.track.codec'),
-    track_value: upload?.value.extension || t('components.library.TrackDetail.notApplicable')
+    trackValue: upload?.value.extension || t('components.library.TrackDetail.notApplicable')
   },
   {
     label:
     t('components.library.TrackDetail.table.track.bitrate.label'),
-    track_value: upload?.value.bitrate
+    trackValue: upload?.value.bitrate
       ? t('components.library.TrackDetail.table.track.bitrate.value', { bitrate: humanSize(upload.value.bitrate) })
       : t('components.library.TrackDetail.notApplicable')
   },
   {
     label: t('components.library.TrackDetail.table.track.downloads'),
-    track_value: props.track.downloads_count
+    trackValue: props.track.downloads_count
   }
 ]
 </script>
@@ -156,15 +155,15 @@ const track_details: {
         <Section
           align-left
           h2="Release Details"
-          :action="{
-            text:'View on MusicBrainz',
+          :action="musicbrainzUrl ? {
+            text: 'View on MusicBrainz',
             to: musicbrainzUrl
-          }"
+          } : undefined"
           icon="bi-box-arrow-up-right"
         />
         <Layout
-          v-for="item in release_details"
-          key="label"
+          v-for="item in releaseDetails"
+          :key="item.label"
           flex
           class="details"
           style="min-width: 120px;"
@@ -179,12 +178,12 @@ const track_details: {
             class="value"
             :to="item.link"
           >
-            {{ item.release_value }}
+            {{ item.releaseValue }}
           </Link>
           <span
             v-else
             class="value"
-          >{{ item.release_value }}</span>
+          >{{ item.releaseValue }}</span>
         </Layout>
       </Layout>
 
@@ -197,8 +196,8 @@ const track_details: {
           h2="Track Details"
         />
         <Layout
-          v-for="item in track_details"
-          key="label"
+          v-for="item in trackDetails"
+          :key="item.label"
           flex
           class="details"
           style="min-width: 120px;"
@@ -213,12 +212,12 @@ const track_details: {
             class="value"
             :to="item.link"
           >
-            {{ item.track_value }}
+            {{ item.trackValue }}
           </Link>
           <span
             v-else
             class="value"
-          >{{ item.track_value }}</span>
+          >{{ item.trackValue }}</span>
         </Layout>
       </Layout>
     </Layout>

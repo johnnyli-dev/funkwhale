@@ -72,7 +72,6 @@ const labels = computed(() => ({
 
 <template>
   <div>
-    /front/src/components/audio/Search.vue
     <h2>
       {{ t('components.audio.Search.header.search') }}
     </h2>

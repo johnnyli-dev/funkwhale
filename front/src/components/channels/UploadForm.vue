@@ -129,10 +129,8 @@ const createEmptyChannel = async () => {
       'channels/',
       (emptyChannelCreateRequest satisfies operations['create_channel_2']['requestBody']['content']['application/json'])
     )
-    console.log('Created Channel: ', response.data)
   } catch (error) {
     errors.value = (error as BackendError).backendErrors
-    console.log('Error:', error)
   }
 }
 
@@ -149,21 +147,16 @@ const fetchChannels = async () => {
 }
 
 // Albums
-const albumSelection = ref<{channel: Channel, albumId: Album['id'] | '', albums: Album[]}>
+const albumSelection = ref<{channel: Channel, albumId: Album['id'] | '', albums: Album[]}>()
 
-watch(selectedChannel, (channel) =>
-  albumSelection.value
-      = {
-      channel,
-      albumId: '',
-      albums: []
-    }
-)
-
-const channelChange = async (channelId) => {
-  selectedChannel.value = channelId
-  await fetchAlbums(channelId)
-}
+watch(selectedChannel, channel => {
+  if (!channel) return
+  albumSelection.value = {
+    channel,
+    albumId: '',
+    albums: []
+  }
+})
 
 // Quota and space
 //
@@ -412,7 +405,6 @@ const labels = computed(() => ({
 }))
 
 const publish = async () => {
-  console.log('starting publish...')
   isLoading.value = true
 
   errors.value = []
@@ -435,24 +427,17 @@ const publish = async () => {
     //   headers: { 'Authorization': `Bearer ${store.state.auth.oauth}` }
     // })
 
-    console.log('Channels Store Before: ', store.state.channels)
-
     // Tell the store that the uploaded files are pending import
     store.commit('channels/publish', {
       uploads: uploadedFiles.value.map((file) => ({ ...file.response, import_status: 'pending' })),
       channel: selectedChannel.value
     })
-
-    console.log('Channels Store After: ', store.state.channels)
   } catch (error) {
     // TODO: Use inferred error type instead of typecasting
     errors.value = (error as BackendError).backendErrors
-    console.log('Error:', error)
   }
 
   isLoading.value = false
-
-  console.log('...finished publish')
 }
 
 defineExpose({
@@ -552,7 +537,7 @@ ChannelCreateRequest: {
         v-if="availableChannels.length === 1"
         for="channel-dropdown"
       >
-        {{ t('components.channels.UploadForm.label.channel') }}: {{ selectedChannel?.artist.name }}
+        {{ `${t('components.channels.UploadForm.label.channel')}: ${selectedChannel?.artist.name}` }}
       </label>
       <label
         v-else
@@ -567,15 +552,16 @@ ChannelCreateRequest: {
         class="dropdown"
       >
         <option
-          v-for="channel in availableChannels"
-          :value="channel.artist.id"
+          v-for="availableChannel in availableChannels"
+          :key="availableChannel.artist.id"
+          :value="availableChannel.artist.id"
         >
-          {{ channel.artist.name }}
+          {{ availableChannel.artist.name }}
         </option>
       </select>
     </div>
     <album-select
-      v-if="selectedChannel"
+      v-if="selectedChannel && albumSelection"
       v-model="albumSelection"
       :class="['ui', 'field']"
     />

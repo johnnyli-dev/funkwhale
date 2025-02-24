@@ -20,9 +20,7 @@ const index = computed({
     return keys.value.indexOf(model.value)
   },
   set (newIndex) {
-    console.log('NEW', newIndex)
     model.value = keys.value[newIndex]
-    console.log('=', keys.value[newIndex])
   }
 })
 
@@ -66,6 +64,7 @@ onMounted(() => {
     >
       <button
         v-for="key in keys"
+        :key="key"
         :class="[$style.key, {[$style.current]: key===model}]"
         style="flex-basis:var(--step-size)"
         type="button"
@@ -99,6 +98,7 @@ onMounted(() => {
       <span style="display: inline-flex; margin-right: -100%; width: 100%; visibility: hidden;">
         <span
           v-for="key in keys"
+          :key="key"
           :class="$style.description"
           :style="`margin-right: -20%; --current-step: 0; color: magenta;`"
         ><Markdown :md="options[key]" /></span>

@@ -38,7 +38,8 @@ watch(() => tabs.length, (_, from) => {
     <div class="tabs-header">
       <component
         :is="tab.to ? Link : Button"
-        v-for="(tab, _) in tabs"
+        v-for="tab in tabs"
+        :key="tab.title"
         ghost
         :class="{ 'is-active': actualCurrentTitle === tab.title }"
         v-bind="tab"

@@ -12,14 +12,10 @@ defineProps<Props>()
 </script>
 
 <template>
-  <Layout
-    v-if="playlists.length > 0"
-    grid
-  >
-    <PlaylistsCard
-      v-for="playlist in playlists"
-      :key="playlist.id"
-      :playlist="playlist"
-    />
-  </Layout>
+  <!-- TODO: Remove this module -->
+  <PlaylistsCard
+    v-for="playlist in playlists"
+    :key="playlist.id"
+    :playlist="playlist"
+  />
 </template>

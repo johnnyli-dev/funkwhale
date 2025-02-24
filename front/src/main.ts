@@ -1,5 +1,7 @@
 import type { InitModule, InitModuleContext } from '~/types'
 
+import VueDOMPurifyHTML from 'vue-dompurify-html'
+
 import store, { key } from '~/store'
 import router from '~/router'
 
@@ -43,6 +45,7 @@ const pinia = createPinia()
 app.use(router)
 app.use(pinia)
 app.use(store, key)
+app.use(VueDOMPurifyHTML)
 
 const modules: Record<string | 'axios', { install?: InitModule }> = import.meta.glob('./init/*.ts', { eager: true })
 const moduleContext: InitModuleContext = {

@@ -45,7 +45,7 @@ const libraryCreated = (library: Library) => {
 
 <template>
   <section class="ui vertical aligned stripe segment">
-    front/src/views/content/libraries/Home.vue
+    <!-- TODO: Modernise to new Ui -->
     <div
       v-if="isLoading"
       :class="['ui', {'active': isLoading}, 'inverted', 'dimmer']"

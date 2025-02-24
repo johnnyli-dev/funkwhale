@@ -15,7 +15,7 @@ import Input from '~/components/ui/Input.vue'
 const { t } = useI18n()
 
 const channel = defineModel<Channel>({ required: true })
-defineEmits(['created'])
+const emit = defineEmits(['created'])
 const newAlbumTitle = ref<string>('')
 
 const isLoading = ref(false)
@@ -58,7 +58,7 @@ const submit = async () => {
 <template>
   <Modal
     v-model="show"
-    :title="t(channel?.artist?.content_category === 'podcast' ? 'components.channels.AlbumModal.header.newSeries' : 'components.channels.AlbumModal.header.newAlbum')"
+    :title="channel?.artist?.content_category === 'podcast' ? t('components.channels.AlbumModal.header.newSeries') : t('components.channels.AlbumModal.header.newAlbum')"
     class="small"
     :cancel="t('components.channels.AlbumModal.button.cancel')"
   >

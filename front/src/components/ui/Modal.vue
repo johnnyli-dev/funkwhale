@@ -21,15 +21,17 @@ const isOpen = defineModel<boolean>({ default: false })
 const previouslyFocusedElement = ref()
 
 // Handle focus and inertness of the elements behind the modal
-watchEffect(() =>
-  isOpen.value
-    ? (previouslyFocusedElement.value = document.activeElement,
-      document.querySelector('#app')?.setAttribute('inert', 'true'))
-    : (nextTick(() => previouslyFocusedElement.value?.focus()),
-      document.querySelector('#app')?.removeAttribute('inert'))
-)
+watchEffect(() => {
+  if (isOpen.value) {
+    previouslyFocusedElement.value = document.activeElement
+    document.querySelector('#app')?.setAttribute('inert', 'true')
+  } else {
+    nextTick(() => previouslyFocusedElement.value?.focus())
+    document.querySelector('#app')?.removeAttribute('inert')
+  }
+})
 
-onKeyboardShortcut('escape', () => isOpen.value = false)
+onKeyboardShortcut('escape', () => { isOpen.value = false })
 
 // TODO:
 // When overflowing content: Add inset shadow to indicate scrollability

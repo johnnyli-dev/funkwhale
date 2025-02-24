@@ -79,7 +79,7 @@ const fetchData = async () => {
     page: page.value,
     page_size: paginateBy.value,
     q: query.value,
-    // @ts-ignore
+    // @ts-expect-error TODO: add strict types to useOrdering
     ordering: orderingString.value,
     playable: true,
     tag: tags.value,

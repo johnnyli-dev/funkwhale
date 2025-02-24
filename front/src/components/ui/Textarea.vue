@@ -83,7 +83,7 @@ const splice = async (start: number, deleteCount: number, items?: string) => {
   textarea.value.setSelectionRange(selectionStart, selectionEnd)
 }
 
-const newLineOperations = new Map<RegExp, (event: KeyboardEvent, line: string, groups: string[]) => void>()
+const newLineOperations = new Map<RegExp, ((event: KeyboardEvent, line: string, groups: string[]) => void)>()
 const newline = async (event: KeyboardEvent) => {
   const line = currentLine.value
   for (const regexp of newLineOperations.keys()) {
@@ -217,20 +217,20 @@ onMounted(() => {
         class="preview"
       />
       <textarea
-        ref="textarea"
-        :maxlength="charLimit"
         v-bind="$attrs"
+        id="textarea_id"
+        ref="textarea"
+        v-model="model"
+        :maxlength="charLimit"
         :autofocus="autofocus || undefined"
         :required="required"
         :placeholder="placeholder"
-        @click="updateLineNumber"
-        v-model="model"
-        @mousedown.stop
-        id="textarea_id"
-        @mouseup.stop
         :rows="initialLines"
-        @keydown.left="updateLineNumber"
         :style="`min-height:${((typeof(initialLines) === 'string' ? parseInt(initialLines) : (initialLines ?? 3)) + 1.2) * 1.5}rem`"
+        @click="updateLineNumber"
+        @mousedown.stop
+        @mouseup.stop
+        @keydown.left="updateLineNumber"
         @keydown.right="updateLineNumber"
         @keydown.up="updateLineNumber"
         @keydown.down="updateLineNumber"
@@ -350,7 +350,7 @@ onMounted(() => {
           :aria-pressed="preview || undefined"
           @click="preview = !preview"
         >
-          Preview
+          {{ t('components.common.ContentForm.button.preview') }}
         </Button>
       </label>
     </div>

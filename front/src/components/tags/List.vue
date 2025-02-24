@@ -48,7 +48,7 @@ const tags = computed(() => {
       :class="props.labelClasses"
     >
       <Pill raised>
-        #{{ truncate(tag, props.truncateSize) }}
+        {{ `#${truncate(tag, props.truncateSize)}` }}
       </Pill>
     </router-link>
     <Pill

@@ -19,12 +19,16 @@ onMounted(() => {
   if (props.autofocus) input.value?.focus()
 })
 
-const sanitize = () =>
-  model.value = (console.log("SANITIZE"), model.value?.replace(',', '')?.trim())
+const sanitize = () => {
+  console.log('SANITIZE')
+  model.value = model.value?.replace(',', '')?.trim()
+}
 
-const sanitizeAndBlur = () =>
-  sanitize() || input.value?.blur()
-
+const sanitizeAndBlur = () => {
+  sanitize()
+  input.value?.blur()
+  /* and bubble a confirmation event */
+}
 </script>
 
 <template>
@@ -32,7 +36,6 @@ const sanitizeAndBlur = () =>
     :is="model ? 'label' : 'button'"
     class="funkwhale pill"
     :class="props.noUnderline && 'no-underline'"
-    :is="model ? 'label' : 'button'"
     :type="model ? undefined : 'button'"
     v-bind="color(props, ['interactive', 'secondary'])()"
     @click.stop="handleClick"

@@ -41,7 +41,8 @@ const props = withDefaults(defineProps<Props>(), {
   isActivity: true,
   limit: 9,
   itemClasses: '',
-  websocketHandlers: () => []
+  websocketHandlers: () => [],
+  title: undefined
 })
 
 const store = useStore()
@@ -92,7 +93,7 @@ watch(count, (to) => emit('count', to))
 
 watch(() => props.websocketHandlers.includes('Listen'), (to) => {
   if (to) {
-    useWebSocketHandler('Listen', (event) => {
+    useWebSocketHandler('Listen', (event: unknown) => {
       // Handle WebSocket events for "Listen"
 
       // Add the event to `objects` reactively
@@ -102,10 +103,6 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
       if (objects.length > props.limit) {
         objects.pop()
       }
-
-      // Recompute coverUrl for the updated `objects`
-      console.log('WebSocket event received:', event)
-      console.log('Updated cover URL:', coverUrl.value)
     })
   }
 }, { immediate: true })
@@ -134,8 +131,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
     </Alert>
     <!-- TODO: Use activity.vue -->
     <div
-      v-for="object in objects"
-      v-if="count > 0"
+      v-for="object in (count > 0 ? objects : [])"
       :key="object.id"
       class="funkwhale activity"
       :class="['item', itemClasses]"

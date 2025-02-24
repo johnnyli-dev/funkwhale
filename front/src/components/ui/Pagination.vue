@@ -52,12 +52,11 @@ const setPage = () => {
   page.value = pageFromInput(goTo.value)
 }
 
-watch(goTo, (potentiallyWrongValue) =>
-  goTo.value
-  = typeof potentiallyWrongValue === 'string'
-      ? ''
-      : pageFromInput(potentiallyWrongValue)
-)
+watch(goTo, potentiallyWrongValue => {
+  goTo.value = typeof potentiallyWrongValue === 'string'
+    ? ''
+    : pageFromInput(potentiallyWrongValue)
+})
 
 const pageFromInput = (input: string | number): number =>
   input === 'NaN'
@@ -98,8 +97,7 @@ watch(page, (_) => {
       </li>
 
       <template
-        v-for="(i, index) in renderPages"
-        v-if="!isSmall"
+        v-for="(i, index) in (isSmall ? [] : renderPages)"
         :key="i"
       >
         <li>
@@ -114,10 +112,10 @@ watch(page, (_) => {
           </Button>
         </li>
         <li v-if="i + 1 < renderPages[index + 1]">
-          …
+          {{ (() => '…')() }}
         </li>
       </template>
-      <template v-else>
+      <template v-if="isSmall">
         <li>
           <Button
             square-small
@@ -125,11 +123,11 @@ watch(page, (_) => {
             :secondary="page !== 1"
             @click="page = 1"
           >
-            1
+            {{ (() => '1')() }}
           </Button>
         </li>
         <li v-if="page === 1 || page === pages">
-          …
+          {{ (() => '…')() }}
         </li>
         <li v-else>
           <Button

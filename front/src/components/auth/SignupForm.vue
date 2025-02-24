@@ -185,7 +185,7 @@ fetchInstanceSettings()
       field-id="password-field"
     />
     <Input
-      v-if="!store.state.instance.settings.users.registration_enabled.value"
+      v-if="!store.state.instance.settings.users.registration_enabled.value && payload.invitation"
       id="invitation-code"
       v-model="payload.invitation"
       :label="t('components.auth.SignupForm.label.invitation')"
@@ -195,23 +195,26 @@ fetchInstanceSettings()
       :placeholder="labels.placeholder"
     />
     <div
-      v-for="(field, idx) in formCustomization?.fields"
-      v-if="signupRequiresApproval && (formCustomization?.fields.length ?? 0) > 0"
+      v-for="(field, idx) in
+      ( signupRequiresApproval && formCustomization && (formCustomization.fields.length ?? 0) > 0
+        ? formCustomization.fields
+        : []
+      )"
       :key="idx"
       :class="[{required: field.required}, 'field']"
     >
       <Textarea
         v-if="field.input_type === 'long_text'"
         :id="`custom-field-${idx}`"
-        v-model="payload.request_fields[field.label]"
+        v-model="payload.request_fields[field.label] as string"
         :label="field.label"
-        :required="field.required"
+        :required="field.required || undefined"
         rows="5"
       />
       <Input
         v-else
         :id="`custom-field-${idx}`"
-        v-model="payload.request_fields[field.label]"
+        v-model="payload.request_fields[field.label] as string"
         :label="field.label"
         type="text"
         :required="field.required"

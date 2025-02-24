@@ -12,7 +12,7 @@ import { type ColorProps, type DefaultProps, type RaisedProps, color } from '~/c
 
 */
 
-const open = defineModel('open', { default: false })
+const open = defineModel<boolean>({ default: false })
 
 const { positioning = 'vertical', ...colorProps } = defineProps<{
   positioning?:'horizontal' | 'vertical'
@@ -21,6 +21,7 @@ const { positioning = 'vertical', ...colorProps } = defineProps<{
 // Template refs
 const popover = ref()
 const slot = ref()
+const inSlot = ref()
 
 // Click outside
 const mobileClickOutside = (event: MouseEvent) => {
@@ -122,10 +123,11 @@ watch(open, (isOpen) => {
 <template>
   <div
     ref="slot"
-    :class="['funkwhale popover-container', { 'split-button': $slots.default?.$el?.classList?.contains('button-group') }]"
-    :style="$slots.default?.$el?.classList?.contains('button-group') ? 'display: inline-flex' : 'display: contents'"
+    :class="['funkwhale popover-container', { 'split-button': inSlot?.classList?.contains('button-group') }]"
+    :style="inSlot?.classList?.contains('button-group') ? 'display: inline-flex' : 'display: contents'"
   >
     <slot
+      ref="inSlot"
       :is-open="open"
       :toggle-open="() => open = !open"
       :open="() => open = true"

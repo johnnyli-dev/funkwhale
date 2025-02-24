@@ -21,6 +21,7 @@ import ShortcutsModal from '~/ui/modals/Shortcuts.vue'
 import LanguagesModal from '~/ui/modals/Language.vue'
 import SearchModal from '~/ui/modals/Search.vue'
 import UploadModal from '~/ui/modals/Upload.vue'
+import Loader from '~/components/ui/Loader.vue'
 
 // Fake content
 onMounted(async () => {
@@ -93,7 +94,7 @@ store.dispatch('auth/fetchUser')
           <Suspense>
             <component :is="Component" />
             <template #fallback>
-              FALLBACK
+              <Loader />
             </template>
           </Suspense>
         </KeepAlive>

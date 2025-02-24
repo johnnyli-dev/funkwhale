@@ -18,6 +18,8 @@ const update = (value: boolean) => store.commit('channels/showUploadModal', { sh
 
 const { t } = useI18n()
 
+const { filter } = defineProps<{ filter: 'podcast' | 'music' }>()
+
 const uploadForm = ref()
 
 const statusData = ref()
@@ -50,17 +52,27 @@ const step = ref(1)
 const isLoading = ref(false)
 
 const open = ref(false)
+
+const title = computed(() =>
+  [t('components.channels.UploadModal.header'),
+    t('components.channels.UploadModal.header.publish'),
+    t('components.channels.UploadModal.header.uploadFiles'),
+    t('components.channels.UploadModal.header.uploadDetails'),
+    t('components.channels.UploadModal.header.processing')
+  ][step.value]
+)
 </script>
 
 <template>
   <Modal
     v-model="store.state.channels.showUploadModal"
-    :title="t(`components.channels.UploadModal.header.${['', 'publish', 'uploadFiles', 'uploadDetails', 'processing'][step]}`)"
+    :title="title"
     class="small"
   >
     <div class="scrolling content">
       <channel-upload-form
         ref="uploadForm"
+        :filter="filter"
         :channel="store.state.channels.uploadModalConfig.channel ?? null"
         @step="step = $event"
         @loading="isLoading = $event"

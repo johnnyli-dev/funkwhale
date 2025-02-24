@@ -102,6 +102,7 @@ const openModal = (object_: Library | Channel) => {
 </script>
 
 <template>
+  <!-- TODO: Remove this module -->
   <section
     v-title="labels.title"
     class="ui vertical aligned stripe segment"

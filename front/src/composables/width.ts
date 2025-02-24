@@ -43,12 +43,12 @@ const styles = {
 } as const satisfies Record<Key, string | ((w: string) => string)>
 
 const getStyle = (props: Partial<WidthProps>) => (key: Key): string =>
-  // @ts-ignore
+  // @ts-expect-error Typescript is hard
   typeof styles[key] === 'function' && key in props
-    // @ts-ignore
+    // @ts-expect-error Typescript is hard
     ? styles[key](
       // TODO: Make the typescript compiler understand `key in props`
-      // @ts-ignore
+      // @ts-expect-error Typescript is hard
       props[key]
     )
 

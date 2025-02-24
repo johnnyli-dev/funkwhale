@@ -47,7 +47,7 @@ const { artist } = props
         v-lazy="artist.cover.urls.medium_square_crop"
         :alt="artist.name"
         class="channel-image"
-      />
+      >
       <i
         v-else
         class="bi bi-person-circle"
@@ -70,7 +70,6 @@ const { artist } = props
         discrete
       />
     </template>
-
   </Card>
 </template>
 

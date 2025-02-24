@@ -147,7 +147,7 @@ const federationEnabled = computed(() => {
         </div>
 
         <div
-          v-else
+          v-if="!(store.state.auth.authenticated || openRegistrations)"
           class="signup-form content"
         >
           <h3 class="header">
@@ -219,14 +219,14 @@ const federationEnabled = computed(() => {
                   <span class="statistics-figure ui text">
                     <span class="ui big text"><strong>{{ stats.users?.toLocaleString(store.state.ui.momentLocale) }}</strong></span>
                     <br>
-                    {{ stats.users ? t('components.About.stat.activeUsers', stats.users) : "—" }}
+                    {{ stats.users ? t('components.About.stat.activeUsers', stats.users) : "" }}
                   </span>
                 </div>
                 <div class="column">
                   <span class="statistics-figure ui text">
-                    <span class="ui big text"><strong>{{ stats.hours ? stats.hours.toLocaleString(store.state.ui.momentLocale) : "—" }}</strong></span>
+                    <span class="ui big text"><strong>{{ stats.hours ? stats.hours.toLocaleString(store.state.ui.momentLocale) : "" }}</strong></span>
                     <br>
-                    {{ stats.hours ? t('components.About.stat.hoursOfMusic', stats.hours) : "—" }}
+                    {{ stats.hours ? t('components.About.stat.hoursOfMusic', stats.hours) : "" }}
                   </span>
                 </div>
               </div>

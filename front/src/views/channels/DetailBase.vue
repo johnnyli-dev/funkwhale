@@ -150,8 +150,10 @@ const updateSubscriptionCount = (delta: number) => {
 </script>
 
 <template>
-  <Layout stack main
+  <Layout
     v-title="labels.title"
+    stack
+    main
   >
     <Loader v-if="isLoading" />
     <template v-if="object && !isLoading">
@@ -164,18 +166,28 @@ const updateSubscriptionCount = (delta: number) => {
             alt=""
             class="huge channel-image"
             :src="store.getters['instance/absoluteUrl'](object.artist.cover.urls.large_square_crop)"
-          />
+          >
           <i
             v-else
             class="bi bi-person-circle"
             style="font-size: 300px; margin-top: -32px;"
           />
-          <Layout stack style="flex: 1; gap: 16px;">
+          <Layout
+            stack
+            style="flex: 1; gap: 16px;"
+          >
             <h1 style="margin-top: 64px; margin-bottom: 8px;">
               {{ object.artist?.name }}
             </h1>
-            <Layout stack class="meta" style="gap: 8px;">
-              <Layout flex noGap>
+            <Layout
+              stack
+              class="meta"
+              style="gap: 8px;"
+            >
+              <Layout
+                flex
+                no-gap
+              >
                 <template v-if="totalTracks > 0">
                   <span
                     v-if="object.artist?.content_category === 'podcast'"
@@ -203,7 +215,10 @@ const updateSubscriptionCount = (delta: number) => {
                   />
                 </div>
               </Layout>
-              <Layout flex noGap>
+              <Layout
+                flex
+                no-gap
+              >
                 <template v-if="object.artist?.content_category === 'podcast'">
                   <span>
                     {{ t('views.channels.DetailBase.header.podcastChannel') }}
@@ -231,7 +246,10 @@ const updateSubscriptionCount = (delta: number) => {
                   <i class="bi bi-dot" />
                   {{ t('views.library.LibraryBase.link.owner') }}
                 </span>
-                <Spacer h :size="4" />
+                <Spacer
+                  h
+                  :size="4"
+                />
                 <ActorLink
                   v-if="object.actor"
                   discrete
@@ -241,13 +259,16 @@ const updateSubscriptionCount = (delta: number) => {
                 />
               </Layout>
             </Layout>
-              <rendered-description
-                :content="object.artist?.description"
-                :update-url="`channels/${object.uuid}/`"
-                :can-update="false"
-                @updated="object = $event"
-              />
-            <Layout flex class="header-buttons">
+            <rendered-description
+              :content="object.artist?.description"
+              :update-url="`channels/${object.uuid}/`"
+              :can-update="false"
+              @updated="object = $event"
+            />
+            <Layout
+              flex
+              class="header-buttons"
+            >
               <Link
                 v-if="isOwner"
                 solid
@@ -295,8 +316,8 @@ const updateSubscriptionCount = (delta: number) => {
                   <hr>
                   <PopoverItem
                     v-for="obj in getReportableObjects({account: object.attributed_to, channel: object})"
-                    icon="bi-share"
                     :key="obj.target.type + obj.target.id"
+                    icon="bi-share"
                     @click.stop.prevent="report(obj)"
                   >
                     {{ obj.label }}
@@ -317,7 +338,8 @@ const updateSubscriptionCount = (delta: number) => {
                       :is-loading="isLoading"
                       icon="bi-trash"
                       @confirm="remove()"
-                    > {{ t('views.channels.DetailBase.button.confirm') }}
+                    >
+                      {{ t('views.channels.DetailBase.button.confirm') }}
                       <template #modal-content>
                         {{ t('views.channels.DetailBase.modal.delete.content.warning') }}
                       </template>
@@ -339,7 +361,10 @@ const updateSubscriptionCount = (delta: number) => {
                   </template>
                 </template>
               </Popover>
-              <Spacer h grow />
+              <Spacer
+                h
+                grow
+              />
               <subscribe-button
                 :channel="object"
                 @subscribed="updateSubscriptionCount(1)"
@@ -347,9 +372,9 @@ const updateSubscriptionCount = (delta: number) => {
               />
 
               <Modal
-                :title="t('views.channels.DetailBase.modal.embed.header')"
                 v-if="totalTracks > 0"
                 v-model="showEmbedModal"
+                :title="t('views.channels.DetailBase.modal.embed.header')"
                 :cancel="t('views.channels.DetailBase.button.cancel')"
               >
                 <div class="scrolling content">
@@ -367,11 +392,13 @@ const updateSubscriptionCount = (delta: number) => {
                 </template>
               </Modal>
               <Modal
-                :title="t(`views.channels.DetailBase.header.${
-                  object.artist?.content_category === 'podcast' ? 'podcastChannel' : 'artistChannel'
-                }`)"
                 v-if="isOwner"
                 v-model="showEditModal"
+                :title="
+                  object.artist?.content_category === 'podcast'
+                    ? t('views.channels.DetailBase.header.podcastChannel')
+                    : t('views.channels.DetailBase.header.artistChannel')
+                "
               >
                 <div class="scrolling content">
                   <channel-form
@@ -387,7 +414,7 @@ const updateSubscriptionCount = (delta: number) => {
                   <Button
                     primary
                     autofocus
-                    :isLoading="edit.loading"
+                    :is-loading="edit.loading"
                     :disabled="!edit.submittable"
                     @click.stop="editForm?.submit"
                   >
@@ -401,8 +428,8 @@ const updateSubscriptionCount = (delta: number) => {
                 @click.stop.prevent="showSubscribeModal = true"
               />
               <Modal
-                :title="t('views.channels.DetailBase.modal.subscribe.header')"
                 v-model:show="showSubscribeModal"
+                :title="t('views.channels.DetailBase.modal.subscribe.header')"
                 class="tiny"
                 :cancel="t('views.channels.DetailBase.button.cancel')"
               >
@@ -453,7 +480,7 @@ const updateSubscriptionCount = (delta: number) => {
           v-if="object.artist?.tags && object.artist?.tags.length > 0"
           :tags="object.artist.tags"
           :limit="5"
-          showMore="true"
+          show-more="true"
         />
         <Tabs>
           <Tab

@@ -25,8 +25,8 @@ const props = defineProps<Props>()
 
 const { album } = props
 
-const artist_credit = album.artist_credit || []
-const firstArtist = artist_credit.length > 0 ? artist_credit[0].artist : null
+const artistCredit = album.artist_credit || []
+const firstArtist = artistCredit.length > 0 ? artistCredit[0].artist : null
 
 const store = useStore()
 const imageUrl = computed(() => props.album.cover?.urls.original
@@ -53,7 +53,6 @@ const imageUrl = computed(() => props.album.cover?.urls.original
 
     <template
       v-for="ac in album.artist_credit"
-      #default
       :key="ac.artist.id"
     >
       <Link

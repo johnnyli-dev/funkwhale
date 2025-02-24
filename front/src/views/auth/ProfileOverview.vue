@@ -71,14 +71,13 @@ const createForm = ref()
 
     <Modal
       v-model="isOpen"
-      :title="t(`views.auth.ProfileOverview.modal.createChannel.${
-        step === 1 ?
-          'header' :
-          category === 'podcast' ?
-            'podcast.header'
-            :
-            'artist.header'
-      }`)"
+      :title="
+        step === 1
+          ? t('views.auth.ProfileOverview.modal.createChannel.header')
+          : category === 'podcast'
+            ? t('views.auth.ProfileOverview.modal.createChannel.podcast.header')
+            : t('views.auth.ProfileOverview.modal.createChannel.artist.header')
+      "
     >
       <channel-form
         ref="createForm"

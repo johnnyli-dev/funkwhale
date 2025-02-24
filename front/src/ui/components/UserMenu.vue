@@ -78,7 +78,6 @@ const labels = computed(() => ({
       <PopoverItem v-if="store.state.ui.notifications.inbox /* TODO: Check: + additionalNotifications */ > 0">
         <Link :to="{name: 'notifications'}">
           <i class="bi bi-inbox-fill" />
-          >
           {{ store.state.ui.notifications.inbox /* TODO: Check: + additionalNotifications */ }}
           {{ labels.notifications }}
         </Link>
@@ -100,7 +99,7 @@ const labels = computed(() => ({
       <hr v-if="store.state.auth.authenticated">
       <PopoverItem :to="useModal('language').to">
         <i class="bi bi-translate" />
-        {{ labels.language }}...
+        {{ `${labels.language}...` }}
       </PopoverItem>
       <PopoverSubmenu>
         <i class="bi bi-palette-fill" />

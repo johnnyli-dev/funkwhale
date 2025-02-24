@@ -20,13 +20,14 @@ interface Events {
 
 interface Props {
   filters: object
-  limit?: number,
-  title?: string,
+  limit?: number
+  title?: string
 }
 
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
-  limit: 5
+  limit: 5,
+  title: undefined
 })
 
 const result = ref<PaginatedChannelList>()
