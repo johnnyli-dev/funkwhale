@@ -26,7 +26,7 @@ import Modal from '~/components/ui/Modal.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
 interface Props {
-  id: number
+  id: number | string
 }
 
 const props = defineProps<Props>()
