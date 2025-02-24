@@ -218,29 +218,29 @@ onMounted(() => {
       />
       <textarea
         ref="textarea"
-        @click="updateLineNumber"
-        @mousedown.stop
-        @mouseup.stop
-        @keydown.left="updateLineNumber"
-        @keydown.right="updateLineNumber"
-        @keydown.up="updateLineNumber"
         :maxlength="charLimit"
-        @keydown.down="updateLineNumber"
-        @keydown.enter="newline"
         v-bind="$attrs"
         :autofocus="autofocus || undefined"
-        @keydown.ctrl.shift.z.exact.prevent="redo"
         :required="required"
-        @keydown.ctrl.z.exact.prevent="undo"
         :placeholder="placeholder"
-        @keydown.ctrl.b.exact.prevent="bold"
+        @click="updateLineNumber"
         v-model="model"
-        @keydown.ctrl.i.exact.prevent="italics"
+        @mousedown.stop
         id="textarea_id"
-        @keydown.ctrl.shift.x.exact.prevent="strikethrough"
+        @mouseup.stop
         :rows="initialLines"
-        @keydown.ctrl.k.exact.prevent="link"
+        @keydown.left="updateLineNumber"
         :style="`min-height:${((typeof(initialLines) === 'string' ? parseInt(initialLines) : (initialLines ?? 3)) + 1.2) * 1.5}rem`"
+        @keydown.right="updateLineNumber"
+        @keydown.up="updateLineNumber"
+        @keydown.down="updateLineNumber"
+        @keydown.enter="newline"
+        @keydown.ctrl.shift.z.exact.prevent="redo"
+        @keydown.ctrl.z.exact.prevent="undo"
+        @keydown.ctrl.b.exact.prevent="bold"
+        @keydown.ctrl.i.exact.prevent="italics"
+        @keydown.ctrl.shift.x.exact.prevent="strikethrough"
+        @keydown.ctrl.k.exact.prevent="link"
       />
       <label
         class="textarea-buttons"

@@ -79,71 +79,85 @@ const channelUpload = ref()
     :cancel="t('components.channels.UploadModal.button.cancel')"
     :title="modalTitle"
   >
+    <!-- Page content -->
+    <!-- Page 1 -->
 
-  <!-- Page content -->
-  <!-- Page 1 -->
-
-  <Layout flex style="place-content:center" v-if="state.page === 'selectDestination'">
-    <Card
-      small
-      solid
-      title="Music"
-      icon="bi-upload"
-      @click="destinationSelected({ type: 'library' })"
+    <Layout
+      v-if="state.page === 'selectDestination'"
+      flex
+      style="place-content:center"
     >
-      <template #image>
-        <i class="bi bi-headphones solid secondary raised" :class="$style.icon"></i>
-      </template>
-      {{ "Host music you listen to" /* TODO: Translate */ }}
-    </Card>
-    <Card
-      small
-      title="Music"
-      solid
-      icon="bi-upload primary solid"
-      @click="destinationSelected({ type: 'channel', filter: 'music' })"
+      <Card
+        small
+        solid
+        title="Music"
+        icon="bi-upload"
+        @click="destinationSelected({ type: 'library' })"
+      >
+        <template #image>
+          <i
+            class="bi bi-headphones solid secondary raised"
+            :class="$style.icon"
+          />
+        </template>
+        {{ "Host music you listen to" /* TODO: Translate */ }}
+      </Card>
+      <Card
+        small
+        title="Music"
+        solid
+        icon="bi-upload primary solid"
+        @click="destinationSelected({ type: 'channel', filter: 'music' })"
+      >
+        <template #image>
+          <i
+            class="bi bi-music-note-beamed solid primary"
+            :class="$style.icon"
+          />
+        </template>
+        {{ "Publish music you make" /* TODO: Translate */ }}
+      </Card>
+      <Card
+        small
+        solid
+        title="Podcast"
+        icon="bi-upload primary solid"
+        @click="destinationSelected({ type: 'channel', filter: 'podcast' })"
+      >
+        <template #image>
+          <i
+            class="bi bi-mic-fill solid primary"
+            :class="$style.icon"
+          />
+        </template>
+        {{ "Publish podcasts you make" /* TODO: Translate */ }}
+      </Card>
+    </Layout>
+
+    <!-- Page 2 -->
+
+    <Layout
+      v-if="state.page === 'uploadFiles'"
+      stack
     >
-      <template #image>
-        <i class="bi bi-music-note-beamed solid primary" :class="$style.icon"></i>
-      </template>
-      {{ "Publish music you make" /* TODO: Translate */ }}
-    </Card>
-    <Card
-      small
-      solid
-      title="Podcast"
-      icon="bi-upload primary solid"
-      @click="destinationSelected({ type: 'channel', filter: 'podcast' })"
-    >
-      <template #image>
-        <i class="bi bi-mic-fill solid primary" :class="$style.icon"></i>
-      </template>
-      {{ "Publish podcasts you make" /* TODO: Translate */ }}
-    </Card>
-  </Layout>
+      <!--  -->
 
-  <!-- Page 2 -->
-
-  <Layout stack v-if="state.page === 'uploadFiles'">
-
-    <!--  -->
-
-    <ChannelUpload
-      ref="channelUpload"
-      v-if="state.uploadDestination?.type === 'channel'"
-      :filter="state.uploadDestination.filter"
-      :channel="null"
+      <ChannelUpload
+        v-if="state.uploadDestination?.type === 'channel'"
+        ref="channelUpload"
+        :filter="state.uploadDestination.filter"
+        :channel="null"
       />
 
       <!--  -->
 
-    <!-- Privacy Slider -->
-    <LibraryUpload
-      v-if="state.uploadDestination?.type === 'library'"
-      v-model="privacyLevel">
-    </LibraryUpload>
-    {{ state.files }}
-  </Layout>
+      <!-- Privacy Slider -->
+      <LibraryUpload
+        v-if="state.uploadDestination?.type === 'library'"
+        v-model="privacyLevel"
+      />
+      {{ state.files }}
+    </Layout>
 
     <template #actions>
       <Button
@@ -153,7 +167,10 @@ const channelUpload = ref()
       >
         {{ t('components.channels.UploadModal.button.previous') }}
       </Button>
-      <Spacer h grow />
+      <Spacer
+        h
+        grow
+      />
       <Spacer size-16 />
       <Button
         v-if="state.page === 'uploadFiles'"
