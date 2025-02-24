@@ -13,7 +13,7 @@ import { useStore } from '~/store'
 
 import axios from 'axios'
 
-import PlaylistCardList from '~/components/playlists/CardList.vue'
+import PlaylistsCard from '~/components/playlists/Card.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
@@ -21,6 +21,7 @@ import Input from '~/components/ui/Input.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Header from '~/components/ui/Header.vue'
+import Section from '~/components/ui/Section.vue'
 import Loader from '~/components/ui/Loader.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
