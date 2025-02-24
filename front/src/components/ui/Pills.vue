@@ -200,15 +200,12 @@ watch(model, () => {
 
       <!-- TODO: Add error state (or mitigation) if new label is already in `custom[]` -->
 
-      <Pill
+      <Pill solid no-underline
         v-if="model.custom"
         :key="componentKey"
         v-model="additionalValue"
-        outline
-        raised
-        no-underline
-        :class="$style.pill"
-        style="margin-right: 40px; height:32px;"
+        :key = "componentKey"
+        style="margin-right: 40px; height:32px; flex-grow: 1;"
       />
     </Layout>
   </Layout>

@@ -23,8 +23,8 @@
       min-width: 28px;
       border-radius: inherit;
       &:focus-visible, &:focus {
-        outline: 2px solid var(--focus-ring-color);
-        outline-offset: 5px;
+        outline: 1px solid var(--focus-ring-color);
+        outline-offset: 2px;
       }
     }
 
