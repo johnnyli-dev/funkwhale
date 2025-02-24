@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { nextTick, computed, ref, type ComputedRef, onMounted } from 'vue'
 import { useTextareaAutosize, computedWithControl, useManualRefHistory, watchDebounced } from '@vueuse/core'
+import { useI18n } from "vue-i18n"
 
 import Button from './Button.vue'
 import Spacer from './Spacer.vue'
 import Markdown from './Markdown.vue'
 import Layout from './Layout.vue'
+
+const { t } = useI18n()
 
 const { charLimit = Infinity, placeholder = '', initialLines: minLines = 3, ...props } = defineProps<{
   label?: string,
