@@ -22,9 +22,7 @@ import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 const { t } = useI18n()
 const store = useStore()
 
-const { isOpen, toggle } = useModal('upload')
-
-onKeyboardShortcut('u', toggle)
+const { isOpen } = useModal('upload')
 
 type UploadDestination =
   | { type: 'channel', channel?: Channel | null, filter?: 'podcast' | 'music' }
