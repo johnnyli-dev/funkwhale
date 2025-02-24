@@ -14,7 +14,7 @@ const { t } = useI18n()
 
 const isOpen = useModal('shortcuts').isOpen
 
-onKeyboardShortcut('h', useModal('shortcuts').toggle)
+onKeyboardShortcut('h', (() => { isOpen.value = !isOpen.value }))
 
 const general = computed(() => [
   {
