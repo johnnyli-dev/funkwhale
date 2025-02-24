@@ -165,7 +165,6 @@ const resetField = (fieldId: string) => {
     <edit-list
       :filters="editListFilters"
       :url="mutationsUrl"
-      :obj="object"
       :current-state="currentState"
     >
       <div>
