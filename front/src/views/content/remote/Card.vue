@@ -171,7 +171,7 @@ const isOpen = ref(false)
       >
         <i class="bi bi-globe" />
       </span>
-      <Popover v-model:open="isOpen">
+      <Popover v-model="isOpen">
         <template #default="{ toggleOpen }">
           <OptionsButton
             ghost
