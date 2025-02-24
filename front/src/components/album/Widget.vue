@@ -86,7 +86,10 @@ watch(
       style="grid-column: 1 / -1;"
       @search="performSearch"
     />
-    <Loader v-if="isLoading" />
+    <Loader
+      v-if="isLoading"
+      style="grid-column: 1 / -1;"
+    />
     <template v-if="!isLoading && albums.length > 0">
       <album-card
         v-for="album in albums"
