@@ -103,6 +103,7 @@ ARG PIP_NO_CACHE_DIR=1
 RUN set -eux; \
   apk add --no-cache \
   bash \
+  curl \
   ffmpeg \
   gettext \
   jpeg-dev \
@@ -132,6 +133,8 @@ RUN --mount=type=cache,target=~/.cache/pip; \
   set -eux; \
   pip3 install --no-deps --editable .
 
-ENV IS_DOCKER_SETUP=true
+ADD --chown=0:0 --chmod=u+x ./entrypoint.sh /
+ENTRYPOINT [ "/entrypoint.sh" ]
 
-CMD ["./docker/server.sh"]
+HEALTHCHECK --start-period=60s --interval=10s --timeout=5s --retries=3 \
+  CMD curl -o /dev/null -s -w "%{http_code}" http://localhost:5000/api/v1 | grep "301" || exit 1
