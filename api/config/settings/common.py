@@ -38,6 +38,8 @@ Available levels:
 
 IS_DOCKER_SETUP = env.bool("IS_DOCKER_SETUP", False)
 
+# allows makemigrations and superuser creation
+FORCE = env.bool("FORCE", False)
 
 if env("FUNKWHALE_SENTRY_DSN", default=None) is not None:
     import sentry_sdk
