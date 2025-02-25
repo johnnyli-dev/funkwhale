@@ -4,7 +4,7 @@ upstream funkwhale-api {
 }
 
 upstream funkwhale-front {
-    server ${FUNKWHALE_FRONT_IP}:${FUNKWHALE_FRONT_PORT};
+    server ${FUNKWHALE_FRONT_HOST}:${FUNKWHALE_FRONT_PORT};
 }
 
 # Required for websocket support.
