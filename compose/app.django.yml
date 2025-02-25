@@ -5,11 +5,11 @@ x-django: &django
   volumes:
     - ../api:/app
     - ../.env:/app/.env
-    - '${MUSIC_DIRECTORY_SERVE_PATH:-../.state/music}:/music:ro'
-    - '../.state/plugins:/srv/funkwhale/plugins'
-    - '../.state/staticfiles:/staticfiles'
-    - '../.state/media:/protected/media'
-    - '../.state/${COMPOSE_PROJECT_NAME:-funkwhale}/media:/data/media'
+    - "${MUSIC_DIRECTORY_SERVE_PATH:-../.state/music}:/music:ro"
+    - "../.state/plugins:/srv/funkwhale/plugins"
+    - "../.state/staticfiles:/staticfiles"
+    - "../.state/media:/protected/media"
+    - "../.state/${COMPOSE_PROJECT_NAME:-funkwhale}/media:/data/media"
   depends_on:
     postgres:
       condition: service_healthy
@@ -55,10 +55,11 @@ services:
       context: ../api
       dockerfile: Dockerfile.debian
     healthcheck:
-      test: ['CMD-SHELL', 'docker compose logs api | grep -q "Uvicorn running on" || exit 0']
-      interval: 3s
+      test: 'curl -o /dev/null -s -w "%{http_code}" http://localhost:5000/api/v1 | grep "301" || exit 1'
+      interval: 10s
       timeout: 5s
       retries: 3
+      start_period: 60s
     command: >
       sh -c "
         funkwhale-manage collectstatic --no-input &&
@@ -72,6 +73,3 @@ services:
         pip install watchdog[watchmedo] &&
         watchmedo auto-restart --patterns="*.py" --recursive -- celery -A funkwhale_api.taskapp worker -l debug -B --concurrency=${CELERYD_CONCURRENCY}
       '
-    depends_on:
-      api:
-        condition: service_healthy

@@ -4,26 +4,19 @@ networks:
     external: true
 
 x-django: &django
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
   dns: 172.17.0.1
   dns_search: funkwhale.test
 
 services:
   front:
-    build:
-      context: ./front
-      dockerfile: Dockerfile.dev
-    ports:
-      - "${VUE_PORT:-8080}:${VUE_PORT:-8080}"
-    environment:
-      - HOST
-      - VUE_PORT
-    volumes:
-      - "./front:/app"
-      - "/app/node_modules"
-      - "./po:/po"
-    networks:
-      - internal
-    command: "yarn dev --host"
+    extends:
+      file: ./compose/app.vue.yml
+      service: app
 
   api:
     extends:
@@ -41,26 +34,14 @@ services:
     extends:
       file: ./compose/app.nginx.yml
       service: nginx
-    environment:
-      - "MUSIC_DIRECTORY_PATH=${MUSIC_DIRECTORY_PATH:-/music}"
-      - "FUNKWHALE_HOSTNAME=${COMPOSE_PROJECT_NAME:-funkwhale}.${FUNKWHALE_DOMAIN}"
-
-      - FUNKWHALE_PROTOCOL
-
-      - FUNKWHALE_API_HOST
-      - FUNKWHALE_API_PORT
-
-      - FUNKWHALE_FRONT_IP
-      - FUNKWHALE_FRONT_PORT
-
-      - NGINX_MAX_BODY_SIZE
-
-      - STATIC_ROOT
-      - "MEDIA_ROOT=${MEDIA_ROOT:-/data/media}"
+    depends_on:
+      front:
+        condition: service_healthy
+      api:
+        condition: service_healthy
     networks:
       - web
       - internal
-
     labels:
       - "traefik.enable=true"
 

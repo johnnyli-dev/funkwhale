@@ -16,4 +16,11 @@ VOLUME /app
 VOLUME /app/node_modules
 EXPOSE 8080
 
+<<<<<<< HEAD
 CMD ["yarn", "dev", "--host"]
+=======
+CMD ["yarn", "serve"]
+
+HEALTHCHECK --start-period=30s --interval=10s --timeout=5s \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/ || exit 1
+>>>>>>> afceb5bf3 (chore(compose): dependencies, environments and healthchecks)
