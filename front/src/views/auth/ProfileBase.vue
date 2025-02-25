@@ -105,7 +105,7 @@ const recentActivity = ref(0)
       <!-- TODO: Translate Edit Link -->
       <Section
         no-items
-        :h1="store.state.auth.username"
+        :h1="props.username"
         :action="{ text:'Edit profile', to:'/settings' }"
         solid
         primary
