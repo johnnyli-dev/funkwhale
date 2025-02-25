@@ -1,22 +1,18 @@
 x-django: &django
   image: funkwhale-api
+  init: true
   networks:
     - internal
   volumes:
     - ../api:/app
-    - ../.env:/app/.env
     - "${MUSIC_DIRECTORY_SERVE_PATH:-../.state/music}:/music:ro"
     - "../.state/plugins:/srv/funkwhale/plugins"
     - "../.state/staticfiles:/staticfiles"
     - "../.state/media:/protected/media"
     - "../.state/${COMPOSE_PROJECT_NAME:-funkwhale}/media:/data/media"
-  depends_on:
-    postgres:
-      condition: service_healthy
-    redis:
-      condition: service_healthy
   environment:
     - DEBUG
+    - FORCE
     - DEFAULT_FROM_EMAIL
 
     - DJANGO_SETTINGS_MODULE
