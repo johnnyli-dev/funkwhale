@@ -706,6 +706,15 @@ class Track(APIModelMixin):
         track[0].artist_credit.set(artists_credits)
         return track
 
+    @classmethod
+    def create_from_api(cls, **kwargs):
+        if kwargs.get("id"):
+            raw_data = cls.api.get(id=kwargs["id"], includes=cls.api_includes)
+        else:
+            raw_data = cls.api.search(**kwargs)[0]
+        cleaned_data = cls.clean_musicbrainz_data(raw_data)
+        return importers.load(cls, cleaned_data, raw_data, cls.import_hooks)
+
     @property
     def listen_url(self) -> str:
         # Not using reverse because this is slow

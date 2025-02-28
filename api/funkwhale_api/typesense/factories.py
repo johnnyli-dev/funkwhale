@@ -9,6 +9,7 @@ recording_list = [
     ),
     Recording(
         name="Untouchable",
+        mbid="87dfa566-21c3-45ed-bc42-1d345b8563fa",
         artist_credit=ArtistCredit(artists=[Artist(name="Another lol")]),
     ),
     Recording(
@@ -41,7 +42,7 @@ class DummyElement(Element):
             Recording(
                 name="I Want It That Way", mbid="87dfa566-21c3-45ed-bc42-1d345b8563fa"
             ),
-            Recording(name="Untouchable"),
+            Recording(name="Untouchable", mbid="87dfa566-21c3-45ed-bc42-1d345b8563fa"),
             Recording(
                 name="The Perfect Kiss", mbid="ec0da94e-fbfe-4eb0-968e-024d4c32d1d0"
             ),

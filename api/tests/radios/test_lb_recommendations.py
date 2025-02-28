@@ -34,6 +34,7 @@ def test_can_build_radio_queryset_with_fw_db(factories, mocker):
     assert list(
         Track.objects.all().filter(Q(mbid__in=recommended_recording_mbids))
     ) == list(radio_qs)
+    assert Track.objects.filter(mbid="395bd5a1-79cc-4e04-8869-ca9eabc78d09").exists()
 
 
 def test_build_radio_queryset_without_fw_db(mocker):

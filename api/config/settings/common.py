@@ -1541,3 +1541,10 @@ Each api request to playlist tracks or radio tracks trigger the hook if tracks u
 If your instance is big your ip might get rate limited.
 """
 THIRD_PARTY_UPLOAD_MAX_UPLOADS = env.int("THIRD_PARTY_UPLOAD_MAX_UPLOADS", default=10)
+
+
+"""
+This will enable the creation of metadata for tracks recommended by troi but missing in the db.
+If you have a lot of user using the troi radios this might generate a lot of metadata.
+"""
+TROI_CREATE_METADATA = env.bool("TROI_CREATE_METADATA", default=True)

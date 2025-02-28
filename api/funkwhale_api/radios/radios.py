@@ -1,5 +1,4 @@
 import datetime
-import json
 import logging
 import random
 from typing import List, Optional, Tuple
@@ -487,6 +486,6 @@ class Troi(SessionRadio):
 
     def get_queryset(self, **kwargs):
         qs = super().get_queryset(**kwargs)
-        config = self.append_lb_config(json.loads(kwargs["config"]))
+        config = self.append_lb_config(kwargs["config"])
 
         return lb_recommendations.run(config, candidates=qs)

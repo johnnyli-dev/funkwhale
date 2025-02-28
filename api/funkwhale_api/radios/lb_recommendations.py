@@ -3,11 +3,13 @@ import time
 
 import troi
 import troi.core
+from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Q
 from requests.exceptions import ConnectTimeout
 
+from config import plugins
 from funkwhale_api.music import models as music_models
 from funkwhale_api.typesense import utils
 
@@ -36,6 +38,18 @@ def validate(config):
         )
 
     return True
+
+
+def create_and_fetch_troi_tracks(recommended_recordings):
+    """Create a track in Funkwhale database from a troi recording"""
+    # to do : settings.THIRD_PARTY_UPLOAD_MAX_UPLOADS
+    for recording in recommended_recordings:
+        track, created = music_models.Track.create_from_api(recording.mbid)
+
+        plugins.trigger_hook(
+            plugins.TRIGGER_THIRD_PARTY_UPLOAD,
+            track=track,
+        )
 
 
 def build_radio_queryset(patch, radio_qs):
@@ -102,11 +116,13 @@ def build_radio_queryset(patch, radio_qs):
     end_time_resolv = time.time()
 
     logger.info(
-        "Resolving "
+        "Resolved "
         + str(len(recommended_recordings_not_found))
         + " tracks in "
         + str(end_time_resolv - start_time_resolv)
     )
+    if settings.TROI_CREATE_METADATA:
+        create_and_fetch_troi_tracks(recommended_recordings_not_found)
 
     cached_match = cache.get_many(recommended_mbids)
 
