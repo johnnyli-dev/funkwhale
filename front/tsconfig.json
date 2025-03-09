@@ -4,6 +4,7 @@
     "baseUrl": ".",
     "sourceMap": true,
     "noUnusedLocals": true,
+    "noImplicitAny": true,
     "experimentalDecorators": true,
     "typeRoots": ["node_modules", "node_modules/@types"],
     "types": [
