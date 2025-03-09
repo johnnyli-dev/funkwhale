@@ -293,8 +293,11 @@ class AlbumViewSet(
 
 
 class LibraryViewSet(
+    mixins.CreateModelMixin,
     mixins.ListModelMixin,
     mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
     viewsets.GenericViewSet,
 ):
     lookup_field = "uuid"
@@ -328,6 +331,42 @@ class LibraryViewSet(
             qs = qs.viewable_by(actor)
 
         return qs
+
+    def perform_create(self, serializer):
+        serializer.save(actor=self.request.user.actor)
+
+    @transaction.atomic
+    def perform_destroy(self, instance):
+        routes.outbox.dispatch(
+            {"type": "Delete", "object": {"type": "Library"}},
+            context={"library": instance},
+        )
+        instance.delete()
+
+    @extend_schema(
+        responses=federation_api_serializers.LibraryFollowSerializer(many=True)
+    )
+    @action(
+        methods=["get"],
+        detail=True,
+    )
+    @transaction.non_atomic_requests
+    def follows(self, request, *args, **kwargs):
+        library = self.get_object()
+        queryset = (
+            library.received_follows.filter(target__actor=self.request.user.actor)
+            .prefetch_related("actor", "target__actor")
+            .order_by("-creation_date")
+        )
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = federation_api_serializers.LibraryFollowSerializer(
+                page, many=True, required=False
+            )
+            return self.get_paginated_response(serializer.data)
+
+        serializer = self.get_serializer(queryset, many=True, required=False)
+        return Response(serializer.data)
 
     # TODO quickfix, basically specifying the response would be None
     @extend_schema(responses=None)

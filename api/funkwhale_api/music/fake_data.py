@@ -12,7 +12,7 @@ from funkwhale_api.federation import factories as federation_factories
 from funkwhale_api.history import factories as history_factories
 from funkwhale_api.music import factories as music_factories
 from funkwhale_api.playlists import factories as playlist_factories
-from funkwhale_api.users import models, serializers
+from funkwhale_api.users import serializers
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +39,6 @@ def create_data(super_user_name=None):
                     print(
                         f"Superuser {super_user_name} already in db. Skipping superuser creation"
                     )
-                    super_user = models.User.objects.get(username=super_user_name)
                     continue
                 else:
                     raise e
