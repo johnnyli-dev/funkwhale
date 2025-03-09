@@ -19,7 +19,7 @@ const columnWidth = props.columnWidth ?? '46px'
 
 const maybeGap = Object.entries(props).find(
   ([key, value]) => value === true && key.startsWith('gap'))
-const gapWidth = maybeGap ? `${maybeGap[0].replace('gap', '')}px` : '32px'
+const gapWidth = maybeGap ? `${maybeGap[0].replace('gap', '').replace('-', '')}px` : '32px'
 
 const attributes = computed(() => ({
   ...color(props)(width(props)()),

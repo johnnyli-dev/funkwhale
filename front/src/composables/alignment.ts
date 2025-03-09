@@ -93,8 +93,3 @@ export const align = <TProps extends Partial<AlignmentProps>>(
     (Object.entries(defaults)) as Entries<Partial<AlignmentProps>>
     )).map(getStyle(props))
   )
-
-const trace = <T extends unknown>(a:T):T => {
-  console.log(a)
-  return a
-}

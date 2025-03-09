@@ -117,7 +117,7 @@ const model = defineModel<string|number>({ required: true })
       class="input-right show-password"
       title="toggle visibility"
       @click="showPassword = !showPassword"
-      @blur="(e) => { console.log(e.relatedTarget); if (e.relatedTarget && 'value' in e.relatedTarget && e.relatedTarget.value === model) showPassword = showPassword; else showPassword = false; }"
+      @blur="(e) => { if (e.relatedTarget && 'value' in e.relatedTarget && e.relatedTarget.value === model) showPassword = showPassword; else showPassword = false; }"
     >
       <i class="bi bi-eye" />
     </button>

@@ -190,7 +190,7 @@ const bcPrivacy = ref("pod");
 <Popover v-model="isOpen">
   <template #default="{ toggleOpen }">
     <Pill
-    @click="(e) => {
+    @click="() => {
       console.log('Pill clicked');
       console.log('Before toggleOpen:', isOpen);
       toggleOpen();
@@ -397,12 +397,12 @@ To create more complex menus, you can use submenus (`PopoverSubmenu`). Submenus 
 ```vue{10-18}
 <script setup lang="ts">
 const bc = ref(false)
-const open = ref(false)
+const isOpen = ref(false)
 </script>
 
 <template>
-  <Popover v-model="open">
-    <OptionsButton @click="open = !open" />
+  <Popover v-model="isOpen">
+    <OptionsButton @click="isOpen = !isOpen" />
     <template #items>
       <PopoverSubmenu>
         <i class="bi bi-collection" />
@@ -442,12 +442,12 @@ You can add extra items to the right hand side of a popover item by nesting them
 const bc = ref(false)
 const privacyChoices = ['public', 'private', 'pod']
 const bcPrivacy = ref('pod')
-const open = ref(false)
+const isOpen = ref(false)
 </script>
 
 <template>
-  <Popover v-model="open">
-    <OptionsButton @click="open = !open" />
+  <Popover v-model="isOpen">
+    <OptionsButton @click="isOpen = !isOpen" />
     <template #items>
       <PopoverSubmenu>
         <i class="bi bi-collection" />
@@ -552,7 +552,7 @@ Here is an example of a completed menu containing all supported features.
 
 ```vue
 <script setup lang="ts">
-const open = ref(false);
+const isOpen = ref(false);
 const bc = ref(false);
 const cc = ref(false);
 const share = ref(false);
@@ -562,8 +562,8 @@ const privacyChoices = ["private", "pod", "public"];
 </script>
 
 <template>
-  <Popover v-model="open">
-    <OptionsButton @click="open = !open" />
+  <Popover v-model="isOpen">
+    <OptionsButton @click="isOpen = !isOpen" />
     <template #items>
       <PopoverSubmenu>
         <i class="bi bi-music-note-list" />

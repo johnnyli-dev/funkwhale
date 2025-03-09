@@ -12,7 +12,7 @@ import { type ColorProps, type DefaultProps, type RaisedProps, color } from '~/c
 
 */
 
-const open = defineModel<boolean>({ default: false })
+const isOpen = defineModel<boolean>({ default: false })
 
 const { positioning = 'vertical', ...colorProps } = defineProps<{
   positioning?:'horizontal' | 'vertical'
@@ -27,13 +27,13 @@ const inSlot = ref()
 const mobileClickOutside = (event: MouseEvent) => {
   const inPopover = !!(event.target as HTMLElement).closest('.funkwhale.popover')
   if (isMobile.value && !inPopover) {
-    open.value = false
+    isOpen.value = false
   }
 }
 onClickOutside(popover, async (event) => {
   const inPopover = !!(event.target as HTMLElement).closest('.funkwhale.popover')
   if (!isMobile.value && !inPopover) {
-    open.value = false
+    isOpen.value = false
   }
 }, { ignore: [slot] })
 
@@ -44,7 +44,7 @@ const { width: popoverWidth, height: popoverHeight } = useElementBounding(popove
   windowScroll: false
 })
 
-whenever(open, update, { immediate: true })
+whenever(isOpen, update, { immediate: true })
 
 const { width: screenWidth, height: screenHeight } = useScreenSize()
 
@@ -93,9 +93,9 @@ if (!stack) {
   provide(POPOVER_INJECTION_KEY, stack = shallowReactive([]))
 }
 
-stack.push(open)
+stack.push(isOpen)
 onScopeDispose(() => {
-  stack?.splice(stack.indexOf(open), 1)
+  stack?.splice(stack.indexOf(isOpen), 1)
 })
 
 // Provide context for child items
@@ -107,14 +107,14 @@ provide(POPOVER_CONTEXT_INJECTION_KEY, {
 
 // Closing
 const closeChild = () => {
-  const ref = stack?.[stack.indexOf(open) + 1]
+  const ref = stack?.[stack.indexOf(isOpen) + 1]
   if (!ref) return
 
   ref.value = false
 }
 
 // Recursively close popover tree
-watch(open, (isOpen) => {
+watch(isOpen, (isOpen) => {
   if (isOpen) return
   closeChild()
 })
@@ -128,15 +128,15 @@ watch(open, (isOpen) => {
   >
     <slot
       ref="inSlot"
-      :is-open="open"
-      :toggle-open="() => open = !open"
-      :open="() => open = true"
-      :close="() => open = false"
+      :is-open="isOpen"
+      :toggle-open="() => isOpen = !isOpen"
+      :open="() => isOpen = true"
+      :close="() => isOpen = false"
     />
   </div>
 
   <teleport
-    v-if="open"
+    v-if="isOpen"
     to="body"
   >
     <div

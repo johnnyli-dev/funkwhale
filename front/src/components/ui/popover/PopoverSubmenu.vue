@@ -10,22 +10,22 @@ const context = inject(POPOVER_CONTEXT_INJECTION_KEY, {
   hoveredItem: ref(-2)
 })
 
-const open = ref(false)
+const isOpen = ref(false)
 const id = ref(-1)
 watchEffect(() => {
-  open.value = context.hoveredItem.value === id.value
+  isOpen.value = context.hoveredItem.value === id.value
 })
 </script>
 
 <template>
   <Popover
-    v-model="open"
+    v-model="isOpen"
     positioning="horizontal"
   >
     <PopoverItem
       :parent-popover-context="context"
       class="submenu"
-      @click="open = !open"
+      @click="isOpen = !isOpen"
       @internal:id="id = $event"
     >
       <slot />

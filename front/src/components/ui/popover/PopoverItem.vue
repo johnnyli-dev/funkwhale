@@ -5,7 +5,7 @@ import { POPOVER_CONTEXT_INJECTION_KEY, type PopoverContext } from '~/injection-
 
 import Button from '~/components/ui/Button.vue'
 
-const setId = defineEmit<[value: number]>('internal:id')
+const emit = defineEmits<{ setId: [value: number] }>()
 
 const { parentPopoverContext, to } = defineProps<{
   parentPopoverContext?: PopoverContext;
@@ -18,7 +18,7 @@ const { items, hoveredItem } = parentPopoverContext ?? inject(POPOVER_CONTEXT_IN
 })
 
 const id = items.value++
-setId(id)
+emit('setId', id)
 </script>
 
 <template>
@@ -34,8 +34,9 @@ setId(id)
     />
     <slot />
 
-    <div class="after" />
-    <slot name="after" />
+    <div class="after">
+      <slot name="after" />
+    </div>
   </a>
   <RouterLink
     v-else-if="to"
@@ -49,13 +50,15 @@ setId(id)
     />
     <slot />
 
-    <div class="after" />
-    <slot name="after" />
+    <div class="after">
+      <slot name="after" />
+    </div>
   </RouterLink>
   <Button
     v-else
     ghost
     thin-font
+    v-bind="$attrs"
     style="
       width: 100%;
       textAlign: left;
@@ -80,7 +83,6 @@ setId(id)
 <style lang="scss">
 .popover .popover-item {
   cursor: pointer;
-  color: var(--color) !important;
   text-decoration: none;
   padding: 0px 8px;
   height: 32px;
@@ -116,6 +118,7 @@ setId(id)
   }
   span {
     width: 100%;
+    position: relative;
     i {
       font-size: 14px;
     }
@@ -123,8 +126,13 @@ setId(id)
       margin-right: 14px !important;
     }
     .after {
-      margin-right: 0px;
-      float: right;
+      position: absolute;
+      right: -12px;
+      top: 0;
+      height: 100%;
+      display: flex;
+      place-items: center;
+      gap: 8px;
     }
   }
 }
