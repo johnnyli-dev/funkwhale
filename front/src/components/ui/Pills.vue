@@ -234,13 +234,14 @@ watch(model, () => {
       margin: 0 -4px;
 
       padding:4px;
-      border-radius: 24px;
+      border-radius: 22px;
 
       min-height: 48px;
       min-width: 160px;
 
+      gap: 4px;
+
       > .pill {
-        margin: 4px;
         padding: 2px;
         &.static {
           text-decoration: none;
