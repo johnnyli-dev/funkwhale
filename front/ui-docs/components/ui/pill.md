@@ -4,8 +4,14 @@ import { computed, ref } from 'vue'
 import Pill from '~/components/ui/Pill.vue'
 import Button from '~/components/ui/Button.vue'
 
-const customTag=ref('Custom Tag')
-const isDeleted = computed(() => customTag.value==='' ? 'Pill was deleted' : '')
+const customTag = ref({
+  current: { type: 'custom', label: 'I-am-custom.-Change-me!' },
+  others: [
+    { type: 'preset', label: 'Preset-1' },
+    { type: 'preset', label: 'Preset-2' },
+    { type: 'preset', label: 'Preset-3' },
+  ]
+})
 </script>
 
 ```ts
@@ -141,7 +147,7 @@ Image pills contain a small circular image on their left. These can be used for 
 ```vue-html{2-4}
 <Pill>
   <template #image>
-    <div style="background-color: #0004" />
+    <div style="background-color: #ff0" />
   </template>
   Awesome artist
 </Pill>
@@ -149,43 +155,71 @@ Image pills contain a small circular image on their left. These can be used for 
 
 <Pill>
   <template #image>
-    <div style="background-color: #0004" />
+    <div style="background-color: #ff0" />
   </template>
   Awesome artist
 </Pill>
 
 ## Editable pill
 
-Add `v-model="..."` to link the pill content to a `ref`.
+Add `v-model="..."` to link the pill content to a `ref` with one `current` item and zero or more `others`. Set each item's `type` to `preset` or `custom`.
+
+- The `current` item can be changed by the user.
+- The `other` items can be selected instead of the `current`.
+- Items with type `custom` can be edited and deleted by the user. `preset` items can only be selected or deselected.
 
 ```ts
 import { ref } from "vue"
-const customTag = ref("Custom Tag")
+const customTag = ref({
+  current: { type: 'custom', label: 'I-am-custom.-Change-me!' },
+  others: [
+    { type: 'preset', label: 'Preset-1' },
+    { type: 'preset', label: 'Preset-2' },
+    { type: 'preset', label: 'Preset-3' },
+  ]
+})
 ```
 
 ```vue-html
 <Pill v-model="customTag" />
-
-<Button primary low-height
-  :disabled="customTag === ''"
-  :onClick="() => customTag = ''"
->
-  Reset: {{ customTag }}
-</Button>
-
 ```
 
 <Pill no-underline v-model="customTag" />
 
-Edit the text, then hit Enter or click outside. The button will show the updated text.
+## Add an action
+
+<Button primary ghost icon="bi-trash"/>
+
+```vue-html
+<Pill v-model="customTag">
+  <template #action>
+    <Button ghost primary round icon="bi-x"
+      title="Deselect"
+      @click.stop.prevent="() => {
+        if (customTag.current.type === 'custom')
+          customTag.others.push({...customTag.current});
+        customTag.current = {label: '', type: 'custom'}
+      }"
+    />
+  </template>
+</Pill>
+```
 
 <!-- prettier-ignore-start -->
 
-<Button primary low-height
-  :disabled="customTag === ''"
-  :onClick="() => customTag = ''"
->
-  Reset: {{ customTag }}
-</Button>
+<Pill v-model="customTag">
+  <template #action>
+    <Button ghost primary round icon="bi-x"
+      title="Deselect"
+      @click.stop.prevent="() => {
+        if (customTag.current.type === 'custom')
+          customTag.others.push({...customTag.current});
+        customTag.current = {label: '', type: 'custom'}
+      }"
+    />
+  </template>
+</Pill>
+
+{{ customTag }}
 
 <!-- prettier-ignore-end -->
