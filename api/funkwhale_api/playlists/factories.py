@@ -13,6 +13,9 @@ class PlaylistFactory(NoUpdateOnCreate, factory.django.DjangoModelFactory):
     actor = factory.SubFactory(ActorFactory)
     fid = factory.Faker("federation_url")
     uuid = factory.Faker("uuid4")
+    library = factory.SubFactory(
+        "funkwhale_api.federation.factories.MusicLibraryFactory"
+    )
 
     class Meta:
         model = "playlists.Playlist"
