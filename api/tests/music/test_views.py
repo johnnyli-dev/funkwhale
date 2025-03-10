@@ -1572,7 +1572,7 @@ def test_can_patch_upload_list(factories, logged_in_api_client):
     actor = logged_in_api_client.user.create_actor()
     upload = factories["music.Upload"](library__actor=actor)
     upload2 = factories["music.Upload"](library__actor=actor)
-    factories["music.Library"](actor=actor, privacy_level="everyone")
+    factories["music.Library"](actor=actor, privacy_level="everyone", name="everyone")
 
     response = logged_in_api_client.patch(
         url,
