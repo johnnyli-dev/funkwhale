@@ -106,9 +106,7 @@ class PrivacyLevelPermission(BasePermission):
         elif privacy_level == "me" and obj_actor == request_actor:
             return True
 
-        elif privacy_level == "followers" and (
-            request_actor in obj.user.actor.get_approved_followers()
-        ):
+        elif request_actor in obj.user.actor.get_approved_followers():
             return True
         else:
             return False
