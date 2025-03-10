@@ -85,6 +85,7 @@ def test_playlist_serializer(factories, to_api_date):
         "duration": 0,
         "tracks_count": 0,
         "album_covers": [],
+        "library": playlist.library.fid,
     }
     serializer = serializers.PlaylistSerializer(playlist)
 

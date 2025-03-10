@@ -549,9 +549,8 @@ class UploadBulkUpdateSerializer(serializers.Serializer):
             raise serializers.ValidationError(
                 f"Upload with uuid {data['uuid']} does not exist"
             )
-
         upload.library = upload.library.actor.libraries.get(
-            privacy_level=data["privacy_level"]
+            privacy_level=data["privacy_level"], name=data["privacy_level"]
         )
         return upload
 
