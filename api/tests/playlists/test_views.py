@@ -108,6 +108,40 @@ def test_deleting_plt_updates_indexes(mocker, factories, logged_in_api_client):
     assert plt1.index == 0
 
 
+def test_deleting_plt_updates_pl_lib(mocker, factories, logged_in_api_client):
+    actor = logged_in_api_client.user.create_actor()
+    factories["music.Track"]()
+    playlist = factories["playlists.Playlist"](actor=actor)
+    # playlist.library.uploads.add(plt0.track.uploads.all()[0])
+    # playlist.library.uploads.add(plt1.track.uploads.all()[0])
+
+    tracks = factories["music.Track"].create_batch(size=5)
+    for track in tracks:
+        factories["music.Upload"](track=track, library__actor=actor)
+
+    not_user_actor = factories["federation.Actor"]()
+    not_user_upload = factories["music.Upload"](
+        track=tracks[0], library__actor=not_user_actor
+    )
+
+    track_ids = [t.id for t in tracks]
+    url = reverse("api:v1:playlists-add", kwargs={"pk": playlist.pk})
+    logged_in_api_client.post(url, {"tracks": track_ids})
+
+    assert not_user_upload not in playlist.library.uploads.all()
+    for plt in playlist.playlist_tracks.all():
+        for upload in playlist.library.uploads.all():
+            assert upload.tracks.filter(id=plt.track.id).exists()
+
+    url = reverse("api:v1:playlists-remove", kwargs={"pk": playlist.pk})
+    logged_in_api_client.delete(url, {"index": 0})
+    playlist.library.refresh_from_db()
+
+    for plt in playlist.playlist_tracks.all():
+        for upload in playlist.library.uploads.all():
+            assert not upload.tracks.filter(id=plt.track.id).exists()
+
+
 @pytest.mark.parametrize("level", ["instance", "me", "followers"])
 def test_playlist_privacy_respected_in_list_anon(
     preferences, level, factories, api_client
@@ -149,6 +183,35 @@ def test_can_add_multiple_tracks_at_once_via_api(
         assert plt.track == tracks[plt.index]
 
 
+def test_add_multiple_tracks_at_once_update_pl_library(
+    factories, mocker, logged_in_api_client
+):
+    actor = logged_in_api_client.user.create_actor()
+    playlist = factories["playlists.Playlist"](actor=actor)
+    tracks = factories["music.Track"].create_batch(size=5)
+    not_user_actor = factories["federation.Actor"]()
+    not_user_track = factories["music.Track"]()
+    not_user_upload = factories["music.Upload"](
+        size=5, track=not_user_track, library__actor=not_user_actor
+    )
+    for track in tracks:
+        factories["music.Upload"](track=track, library__actor=actor)
+
+    track_ids = [t.id for t in tracks]
+    track_ids.append(not_user_track.id)
+    mocker.spy(playlist, "insert_many")
+    url = reverse("api:v1:playlists-add", kwargs={"pk": playlist.pk})
+    response = logged_in_api_client.post(url, {"tracks": track_ids})
+
+    assert response.status_code == 201
+    assert playlist.playlist_tracks.count() == len(track_ids)
+    assert playlist.playlist_tracks.filter(track=not_user_track).exists()
+    assert not_user_upload not in playlist.library.uploads.all()
+    for plt in playlist.playlist_tracks.all():
+        for upload in playlist.library.uploads.all():
+            upload.tracks.filter(id=plt.track.id).exists()
+
+
 def test_honor_max_playlist_size(factories, mocker, logged_in_api_client, preferences):
     actor = logged_in_api_client.user.create_actor()
     preferences["playlists__max_tracks"] = 3
@@ -173,6 +236,22 @@ def test_can_clear_playlist_from_api(factories, mocker, logged_in_api_client):
 
     assert response.status_code == 204
     assert playlist.playlist_tracks.count() == 0
+
+
+def test_clear_playlist_from_api_remove_pl_lib_uploads(
+    factories, mocker, logged_in_api_client
+):
+    actor = logged_in_api_client.user.create_actor()
+    playlist = factories["playlists.Playlist"](actor=actor)
+    factories["playlists.PlaylistTrack"].create_batch(size=5, playlist=playlist)
+    for upload in playlist.library.uploads.all():
+        assert upload.playlist_libraries.filter(playlist=playlist).exists()
+        assert upload.playlist_libraries.get(playlist=playlist).actor == actor
+    url = reverse("api:v1:playlists-clear", kwargs={"pk": playlist.pk})
+    response = logged_in_api_client.delete(url)
+
+    assert response.status_code == 204
+    assert not playlist.library.uploads.all()
 
 
 def test_update_playlist_from_api(factories, mocker, logged_in_api_client):

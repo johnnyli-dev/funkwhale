@@ -19,7 +19,7 @@ def insert_tracks_to_playlist(apps, playlist, uploads):
             uuid=(new_uuid := uuid.uuid4()),
             fid=federation_utils.full_url(
                 reverse(
-                    f"federation:music:playlists-detail",
+                    f"federation:music:playlist-tracks-detail",
                     kwargs={"uuid": new_uuid},
                 )
             ),

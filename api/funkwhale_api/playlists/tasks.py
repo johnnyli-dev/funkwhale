@@ -1,3 +1,5 @@
+import logging
+
 import requests
 from django.db.models import F
 from django.utils import timezone
@@ -8,6 +10,8 @@ from funkwhale_api.federation import serializers, signing
 from funkwhale_api.taskapp import celery
 
 from . import models
+
+logger = logging.getLogger(__name__)
 
 
 def get_playlist_data(playlist_url, actor):
@@ -24,7 +28,11 @@ def get_playlist_data(playlist_url, actor):
     if scode == 401:
         return {"errors": ["This playlist requires authentication"]}
     elif scode == 403:
-        return {"errors": ["Permission denied while scanning playlist"]}
+        return {
+            "errors": [
+                f"Permission denied while scanning playlist. Error : {scode}. PLaylist url = {playlist_url}"
+            ]
+        }
     elif scode >= 400:
         return {"errors": [f"Error {scode} while fetching the playlist"]}
     serializer = serializers.PlaylistCollectionSerializer(data=response.json())
@@ -59,7 +67,6 @@ def get_playlist_page(playlist, page_url, actor):
     "playlist_scan",
 )
 def start_playlist_scan(playlist_scan):
-    playlist_scan.playlist.playlist_tracks.all().delete()
     try:
         data = get_playlist_data(playlist_scan.playlist.fid, actor=playlist_scan.actor)
     except Exception:
@@ -92,9 +99,14 @@ def scan_playlist_page(playlist_scan, page_url):
     data = get_playlist_page(playlist_scan.playlist, page_url, playlist_scan.actor)
     tracks = []
     for item_serializer in data["items"]:
-        print(" item_serializer is " + str(item_serializer))
-        track = item_serializer.save(playlist=playlist_scan.playlist.fid)
-        tracks.append(track)
+        try:
+            track = item_serializer.save(playlist=playlist_scan.playlist.fid)
+            tracks.append(track)
+        except Exception as e:
+            logger.info(
+                f"Error while saving track to playlist {playlist_scan.playlist}: {e}"
+            )
+            continue
 
     playlist_scan.processed_files = F("processed_files") + len(tracks)
     playlist_scan.modification_date = timezone.now()

@@ -34,6 +34,7 @@ class PlaylistSerializer(serializers.ModelSerializer):
     album_covers = serializers.SerializerMethodField(read_only=True)
     is_playable = serializers.SerializerMethodField()
     actor = APIActorSerializer(read_only=True)
+    library = serializers.SerializerMethodField()
 
     class Meta:
         model = models.Playlist
@@ -50,8 +51,13 @@ class PlaylistSerializer(serializers.ModelSerializer):
             "is_playable",
             "actor",
             "description",
+            "library",
         )
         read_only_fields = ["id", "modification_date", "creation_date"]
+
+    @extend_schema_field(OpenApiTypes.UUID)
+    def get_library(self, obj):
+        return obj.library.fid
 
     @extend_schema_field(OpenApiTypes.BOOL)
     def get_is_playable(self, obj):
