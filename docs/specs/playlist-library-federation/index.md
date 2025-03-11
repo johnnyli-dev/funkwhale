@@ -24,6 +24,7 @@ Users will be able to click on a "Request access to playlist audios files" butto
 
 ### Follow up
 
+- [ ] Add the frontend playlist button in the new ui
 - [ ] Finish library drop (delete libraries endpoints)
 - [ ] Playlist discovery : fetch federation endpoint for playlists
 - [ ] Playlist discovery : add the playlist to my playlist collection = follow request to playlist
