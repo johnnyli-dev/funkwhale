@@ -107,8 +107,6 @@ def test_migrate_libraries_to_playlist(migrator):
     domain = Domain.objects.create()
     domain2 = Domain.objects.create(pk=2)
     actor = Actor.objects.create(name="Test Actor", domain=domain)
-    existing_urls = Actor.objects.values_list("fid", flat=True)
-    print(existing_urls)
     target_actor = Actor.objects.create(
         name="Test Actor 2",
         domain=domain2,
@@ -152,9 +150,7 @@ def test_migrate_libraries_to_playlist(migrator):
     new_apps = migrator.loader.project_state([music_final_migration]).apps
     Playlist = new_apps.get_model("playlists", "Playlist")
     PlaylistTrack = new_apps.get_model("playlists", "PlaylistTrack")
-    Follow = new_apps.get_model("federation", "Follow")
     LibraryFollow = new_apps.get_model("federation", "LibraryFollow")
-    Follow = new_apps.get_model("federation", "Follow")
 
     # Assertions
 
@@ -172,13 +168,17 @@ def test_migrate_libraries_to_playlist(migrator):
     for i, playlist_track in enumerate(playlist_tracks):
         assert playlist_track.track.pk == uploads[i].track.pk
 
-    # Verify User Follow creation
-    follow = Follow.objects.get(target__pk=target_actor.pk)
+    # Verify playlist.library Follow creation
+    follow = LibraryFollow.objects.get(target__pk=playlist.library.pk)
     assert follow.actor.pk == actor.pk
     assert follow.approved == library_follow.approved
+    assert follow.target == playlist.library
 
-    # Verify LibraryFollow deletion and library creation
-    assert LibraryFollow.objects.count() == 0
+    # Verify uploads are migrated in lib.playlist_uploads
+    for upload in uploads:
+        assert upload.pk in [u.pk for u in playlist.library.playlist_uploads.all()]
+        assert upload.pk not in [u.pk for u in playlist.library.uploads.all()]
+        assert not playlist.library.uploads.all()
 
     # Test fail but works on real db I don't get why
     # no library are found in the new app

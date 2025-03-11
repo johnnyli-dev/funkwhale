@@ -15,14 +15,15 @@ Users will be able to click on a "Request access to playlist audios files" butto
 
 #### Backend
 
-- [x] ``PlaylistViewSet` `add` `clear` `remove` update the uploads.playlist_libraries relationships
-- [x] ``PlaylistViewSet` `add` `clear` `remove` -> `schedule_scan` -> Update activity to remote -> playlist.library scan on remote
+- [x] `PlaylistViewSet` `add` `clear` `remove` update the uploads.playlist_libraries relationships
+- [x] `PlaylistViewSet` `add` `clear` `remove` -> `schedule_scan` -> Update activity to remote -> playlist.library scan on remote
 - [x] library and playlist scan delay are long (24h), force on ap update
-- [ ] make sure only owned upload are added to the playlist.library
-- [ ] update the "drop library" migrations to use the playlist.library instead of user follow
+- [x] make sure only owned upload are added to the playlist.library
+- [x] update the "drop library" migrations to use the playlist.library instead of user follow
 - [ ] make sure user get the new libraries created after library drop
 
 ### Follow up
 
+- [ ] Finish library drop (delete libraries endpoints)
 - [ ] Playlist discovery : fetch federation endpoint for playlists
 - [ ] Playlist discovery : add the playlist to my playlist collection = follow request to playlist

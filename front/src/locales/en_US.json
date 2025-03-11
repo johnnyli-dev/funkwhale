@@ -3201,7 +3201,7 @@
     },
     "useErrorHandler": {
       "errorReportMessage": "To help us understand why it happened, please attach a detailed description of what you did that has triggered the error.",
-      "errorReportTitle": "An unexpected error occured.",
+      "errorReportTitle": "An unexpected error occurred.",
       "leaveFeedback": "Leave feedback",
       "unexpectedError": "An unexpected error occurred."
     },
