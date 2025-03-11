@@ -12,14 +12,8 @@ import { useRoute } from 'vue-router'
 import SettingsGroup from '~/components/admin/SettingsGroup.vue'
 
 import Layout from '~/components/ui/Layout.vue'
-import Toc from '~/components/ui/Toc.vue'
-import Section from '~/components/ui/Section.vue'
-import Header from '~/components/ui/Header.vue'
-import Button from '~/components/ui/Button.vue'
-import Alert from '~/components/ui/Alert.vue'
-import Spacer from '~/components/ui/Spacer.vue'
-import Pills from '~/components/ui/Pills.vue'
 import Loader from '~/components/ui/Loader.vue'
+import Toc from '~/components/ui/Toc.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
@@ -197,6 +191,7 @@ await nextTick()
     stack
     :class="['ui', {'loading': isLoading}]"
   >
+    <Loader v-if="isLoading" />
     <div
       v-if="settingsData"
       id="settings-grid"
