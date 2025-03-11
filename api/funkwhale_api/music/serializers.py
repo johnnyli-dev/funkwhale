@@ -549,9 +549,12 @@ class UploadBulkUpdateSerializer(serializers.Serializer):
             raise serializers.ValidationError(
                 f"Upload with uuid {data['uuid']} does not exist"
             )
-        upload.library = upload.library.actor.libraries.get(
+        if lib := upload.library.actor.libraries.filter(
             privacy_level=data["privacy_level"], name=data["privacy_level"]
-        )
+        ).exclude(playlist__isnull=False):
+            upload.library = lib
+        else:
+            raise serializers.ValidationError("Built-in library not found.")
         return upload
 
 
