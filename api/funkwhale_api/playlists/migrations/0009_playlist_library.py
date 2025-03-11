@@ -16,18 +16,21 @@ def create_playlist_libraries(apps, schema_editor):
     for playlist in Playlist.objects.all():
         library = playlist.library
         if library is None:
-            library = Library.objects.create(
-                name=playlist.name, privacy_level="me", actor=playlist.actor
-            )
-            library.save()
-            playlist.library = library
-            playlist.save()
-            add_uploads_to_pl_library(playlist, library)
+            try:
+                library = Library.objects.create(
+                    name=playlist.name, privacy_level="me", actor=playlist.actor
+                )
+                library.save()
+                playlist.library = library
+                playlist.save()
+                add_uploads_to_pl_library(playlist, library)
+            except Exception as e:
+                print(f"An error occurred during playlist.library creation {e}")
+                continue
 
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("music", "0063_upload_third_party_provider"),
         ("playlists", "0008_playlist_library_drop"),
     ]
 
