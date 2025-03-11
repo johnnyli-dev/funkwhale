@@ -20,6 +20,7 @@ import PasswordInput from '~/components/forms/PasswordInput.vue'
 
 import Input from '~/components/ui/Input.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Alert from '~/components/ui/Alert.vue'
 import Header from '~/components/ui/Header.vue'
 import Button from '~/components/ui/Button.vue'
 import Link from '~/components/ui/Link.vue'
