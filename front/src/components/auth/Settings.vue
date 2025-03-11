@@ -685,12 +685,14 @@ fetchOwnedApps()
       <p>
         {{ t('components.auth.Settings.description.plugins') }}
       </p>
-      <Button
+      <Link
         primary
+        solid
         :to="{name: 'settings.plugins'}"
+        icon="bi-puzzle-fill"
       >
         {{ t('components.auth.Settings.link.managePlugins') }}
-      </Button>
+      </Link>
     </section>
     <section class="ui text container">
       <div class="ui hidden divider" />
