@@ -47,7 +47,8 @@ const newValues = reactive({
 })
 
 const tagList = computed(() => ({
-  custom: newValues.tags
+  currents: newValues.tags.map(tag => ({ type: 'custom' as const, label: tag })),
+  others: [].map(tag => ({ type: 'custom' as const, label: tag }))
 }))
 
 const creating = computed(() => props.object === null)
