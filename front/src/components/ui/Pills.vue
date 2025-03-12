@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watchEffect, watch, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 
 import { color } from '~/composables/color'
 
@@ -13,17 +13,13 @@ const props = defineProps<{
 }>()
 
 const model = defineModel<{
-  current: string[],
-  others?: string[],
-  custom?: string[],
+  currents: Item[],
+  others?: Item[],
 }>({ required: true })
 
-const whenInteractive = (then:() => void) => {
-  if (!model.value.others) return; then()
-}
+type Item = { type: 'custom' | 'preset', label: string }
 
-const editingValue = ref('')
-const additionalValue = ref('')
+// Manually trigger rerendering
 const componentKey = ref(0)
 const forceRerender = () => componentKey.value++
 
@@ -31,99 +27,51 @@ const isStatic = computed(() =>
   !model.value.others
 )
 
-const selectedLabel = ref('+')
+const emptyItem = {
+  label: '', type: 'custom'
+} as const
 
-// Dropdown changed -> select label
+const pills = computed({
 
-whenInteractive(() =>
-  watchEffect(() => {
-    if (!model.value.others) return
-    const newLabel = selectedLabel.value
-    selectedLabel.value = '+'
-    if (!newLabel || newLabel === '+') return
-    if (!model.value.current.includes(newLabel)) {
-      model.value.current.push(newLabel)
-      model.value.others = model.value.others.filter(value => value !== newLabel)
-    }
-  })
-)
-
-// Pill clicked --> edit or unselect label
-
-const pillClicked = (value: string) => {
-  model.value.custom?.includes(value)
-    ? edit(value)
-    : unselect(value)
-}
-
-const edit = (value: string) => {
-  editingValue.value = value
-}
-
-const unselect = (value: string) => {
-  model.value = {
-    ...model.value,
-    current: model.value.current.filter(v => v !== value),
-    others: [value, ...(model.value.others || [])]
+  get: () => {
+    console.log("OTHERS", model.value.others)
+    return [...model.value.currents, { ...emptyItem }].map(
+    (item) => ({ current: { ...item }, others: model.value.others ? model.value.others.map(item => ({ ...item })) : [] })
+  )
+  },
+  set: (pills) => {
+    console.log("SETTING PILLS", pills)
+    model.value.currents = pills
+      .filter(({ current }) => current.label !== '')
+      .map(({ current }) => ({ ...current }))
   }
-}
+})
 
-// Editing value changed --> remove, add or replace a label
+const changed = (index: number, pill: (typeof pills.value)[number]) => {
+  /*reduce<U>(
+    callbackfn: (previousValue: U, currentValue: Item, currentIndex: number, array: Item[]) => U,
+    initialValue: U): U */
 
-const remove = (value: string) => {
-  model.value = {
-    ...model.value,
-    current: model.value.current.filter(v => v !== value),
-    custom: model.value.custom?.filter(v => v !== value)
-  }
-}
+  console.log("NEW: #", index, "=", pills.value[index].current)
+  console.log("OLD: #", index, "=", pill.current)
+  // model.value.currents.push({ ...emptyItem })
+  // console.log(model.value.currents.length)
 
-const add = (value: string) => {
-  if (model.value.current.includes(value)) return
-  model.value = {
-    ...model.value,
-    current: [...model.value.current, value],
-    custom: [...(model.value.custom || []), value]
-  }
-  additionalValue.value = ''
+  model.value.currents[index] = { ...pills.value[index].current }
+  model.value.others = { ...pills.value[index].others }
 
-  // We have to force rerender because else, Vue keeps the previous additionalValue for the new "additionalValue" input pill :-(
   forceRerender()
 }
 
-const replace = (value: string) => {
-  model.value = {
-    ...model.value,
-    current: model.value.current.map(v => v === value ? editingValue.value : v),
-    custom: model.value.custom?.map(v => v === value ? editingValue.value : v)
-  }
-}
-
-watch(editingValue, (newValue, oldValue) => {
-  if (oldValue === '') return
-  if (newValue === '') {
-    remove(oldValue)
-  } else {
-    replace(oldValue)
-  }
+// Add empty current item if none is inside
+watch( model, () => {
+  console.log("MODEL CHANGED", model.value)
 })
 
-watch(additionalValue, (newValue, oldValue) => {
-  if (newValue !== '') {
-    additionalValue.value = ''
-    add(newValue)
-  }
-})
+// Remove duplicates on each CONFIRM
 
-// Remove duplicates
-
-const unique = (a:string[]) => [...new Set(a)]
-
-watch(model, () => {
-  model.value.current = unique(model.value.current)
-  model.value.others = model.value.others ? unique(model.value.others) : undefined
-  model.value.custom = model.value.custom ? unique(model.value.custom) : undefined
-})
+// const unique = (list:Item[]) =>
+//   list.reduce((acc, a) => ([a, ...acc]), [])
 </script>
 
 <template>
@@ -146,75 +94,33 @@ watch(model, () => {
       :class="$style.label"
     >
       {{ props.label }}
+      <div>PILLS       {{ pills.map(({ current })=>current.label) }}</div>
+      <div>MODEL {{ model.currents.map(({ label })=>label) }}</div>
     </span>
 
     <!-- List of Pills -->
 
     <Layout
       flex
-      no-gap
+      gap-4
       v-bind="color({}, ['solid', 'default', 'secondary'])()"
       :class="$style.list"
     >
-      <!-- Add predefined or previously unselected pill -->
-
-      <select
-        v-if="model.others"
-        v-model="selectedLabel"
-        name="dropdown"
-        :class="$style.dropdown"
-        @change="e => { (e.target as HTMLInputElement).value='+' }"
-      >
-        <option value="+" />
-        <option
-          v-for="value in model.others"
-          :key="value"
-          :value="value"
-        >
-          {{ value }}
-        </option>
-      </select>
-      <template
-        v-for="value in model.current"
-        :key="value"
-      >
-        <!-- List of current pills -->
-
-        <Pill
-          v-if="value !== editingValue"
-          outline
-          raised
-          no-underline
-          :class="[$style.pill, $style[isStatic ? 'static' : model.custom?.includes(value) ? 'custom' : 'preset']]"
-          @click="!isStatic && pillClicked(value)"
-        >
-          <span :class="$style['pill-content']">{{ value }}</span>
-        </Pill>
-
-        <Pill
-          v-if="value === editingValue"
-          v-model="editingValue"
-          outline
-          raised
-          no-underline
-          autofocus
-          :class="[$style.pill, $style.custom]"
-          @click="!isStatic && pillClicked(value)"
-        />
-      </template>
-
-      <!-- Empty pill to add custom label -->
-
-      <!-- TODO: Add error state (or mitigation) if new label is already in `custom[]` -->
-
       <Pill
-        v-if="model.custom"
-        :key="componentKey"
-        v-model="additionalValue"
-        solid
+        v-for="(pill, index) in pills"
+        :key="index*1000+componentKey"
+        v-model="pills[index]"
+        outline
         no-underline
-        style="margin-right: 40px; height:32px; flex-grow: 1;"
-      />
+        :class="[$style.pill, $style[isStatic ? 'static' : pill.current.label === '' ? 'empty' : pill.current.type === 'custom' ? 'custom' : 'preset']]"
+        @changed="() => { console.log('CCCCCC', index); changed(index, pill) }"
+      >
+        <span
+          v-if="isStatic"
+          :class="$style['pill-content']"
+        >{{ pill.current.label }}</span>
+        {{ `${index} ${componentKey}` }}
+      </Pill>
     </Layout>
   </Layout>
 </template>
@@ -233,47 +139,14 @@ watch(model, () => {
       // Compensation for round shapes -> https://en.wikipedia.org/wiki/Overshoot_(typography)
       margin: 0 -4px;
 
-      padding:4px;
+      // padding: 4px;
       border-radius: 22px;
 
-      min-height: 48px;
-      min-width: 160px;
+      gap: 8px;
+      padding: 2px;
 
-      gap: 4px;
-
-      > .pill {
-        padding: 2px;
-        &.static {
-          text-decoration: none;
-        }
-        &.preset {
-          &:is(:hover, :focus-visible) .pill-content {
-            text-decoration: line-through;
-          }
-          .pill-content::after{
-            content:'×';
-            margin-left: 8px;
-          }
-        }
-        &.custom {
-          text-decoration: none;
-        }
-
-      }
-      >.dropdown{
-        position: absolute;
-        inset: 0;
-
-        border-radius: 15px;
-        padding: 2px 11.25px;
-        text-align: right;
-        background: transparent;
-        appearance: auto;
-        margin-right: 12px;
-
-        // From vitepress default, needed for app
-        border: 0;
-        color: inherit;
+      .empty {
+        flex-grow: 1;
       }
     }
     &:hover:has(select)>.list {

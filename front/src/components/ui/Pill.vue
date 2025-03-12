@@ -8,6 +8,12 @@ import Input from './Input.vue'
 import Popover from './Popover.vue'
 import PopoverItem from './popover/PopoverItem.vue'
 
+/* Event */
+
+const emit = defineEmits<{
+  changed: []
+}>()
+
 /* Model */
 
 const props = defineProps<{
@@ -51,6 +57,8 @@ watch(isEditing, (isTrue, wasTrue) => {
       model.value.current = { ...matchInOthers }
     }
     model.value.others = model.value.others.filter(({ label }) => label !== model.value?.current.label)
+
+    emit('changed')
   }
 })
 
@@ -249,7 +257,7 @@ const current = computed(() => (
       <!-- Preset content -->
       <div :class="$style['pill-content']">
         <slot />
-        {{ model?.current?.label }}
+        {{ model?.current?.label }} &ZeroWidthSpace;
         <Popover
           v-if="model"
           v-model="isEditing"

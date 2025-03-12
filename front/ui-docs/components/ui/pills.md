@@ -1,38 +1,41 @@
-<script setup>
-import { computed, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 
-import Pill from '~/components/ui/Pill.vue';
 import Pills from '~/components/ui/Pills.vue';
-import Spacer from '~/components/ui/Spacer.vue';
-import Layout from '~/components/ui/Layout.vue';
-import Input from '~/components/ui/Input.vue';
+
+type Item = { type: 'custom' | 'preset', label: string }
+type Model = {
+  currents: Item[],
+  others?: Item[],
+}
 
 const nullModel = ref({
-  current: [],
-});
+  currents: []
+} satisfies Model)
 
 const staticModel = ref({
-  current: ["#Noise", "#FieldRecording", "#Experiment"],
-});
+  currents: [
+    { label: "#Noise", type: 'preset' },
+    { label: "#FieldRecording", type: 'preset' },
+    { label: "#Experiment", type: 'preset' }
+  ]
+} satisfies Model);
 
 const interactiveModel = ref({
-  current: ["#Noise", "#FieldRecording", "#Experiment"],
-  others: ["#Melody", "#Rhythm"],
-});
+  ...staticModel.value,
+  others: [
+    { label: "#Melody", type: 'preset' },
+    { label: "#Rhythm", type: 'preset' }
+  ]
+} satisfies Model);
 
 const customModel = ref({
-  current: ["custom", "#FieldRecording", "#Experiment"],
-  others: ["#Melody", "#Rhythm"],
-  custom: ["custom"],
-});
-
-const search = ref()
-
-const countryInput = ref("")
-
-const inputModel = ref({ input: "Custom", isEditing: false })
-
-const update = (e)=>{console.log(e)}
+  ...staticModel.value,
+  others: [
+    { label: "#MyTag1", type: 'custom' },
+    { label: "#MyTag2", type: 'custom' }
+  ]
+} satisfies Model);
 </script>
 
 ```ts
@@ -46,133 +49,66 @@ Users can select a subset of given options and create new ones.
 
 The model you provide will be mutated by this component:
 
-- `current`: these pills are currently selected
-- `others`: these pills are currently not selected (but can be selected by the user). This prop is optional. By adding it, you allow users to change the selection.
-- `custom`: these pills were created by the user. This prop is optional. Users can edit, add and remove any pill defined in this array. Note that the `custom` array should only contain pills that are either in `current` or in `others`.
+- `currents`: these items are currently selected
+- `others`: these items are currently not selected (but can be selected by the user). This prop is optional. By adding it, you allow users to change the selection.
 
-::: warning
+Each item has a `label` of type `string` as well as a `type` of either:
 
-If you place custom pills into `others`, the user will be able to select, edit and delete them but not to deselect them. If there is a use case for this, we have to design a good UX for deselecting custom pills.
-
-:::
-
-## Test
-
-<label for="selectTag">
-
-<b>Select tag</b>
-
-<Layout flex gap-12 style="background:transparent;padding:12px; outline-inset: -4px; border-radius: 24px;">
-
-  <Pill>
-    #Pell
-  </Pill>
-
-<input autocomplete="off" style="flex-grow: 1; min-width: 44px; flex-basis: 44px; padding: 12px 22px; margin: -12px; border-radius: inherit; outline: 1px solid red;" value="pill"></input>
-
-  <Pill>
-    VeryLongPill
-  </Pill>
-
-  <Pill>
-    VeryLongEvenLongerPill
-  </Pill>
-
-  <Pill v-model="inputModel"/>
-
-<input id="selectTag" size="50" list="tags" autocomplete="off" style="flex-grow: 1; min-width: 44px; flex-basis: 44px; padding: 12px 22px; margin: -12px; border-radius: inherit; outline: 1px solid red;" @input="update">
-</input>
-
-  <!-- https://www.sitepoint.com/html5-datalist-autocomplete/ -->
-
-  <datalist id="tags">
-    <option>Russia</option>
-    <option>Germany</option>
-    <option>UnitedKingdom</option>
-  </datalist>
-
-  <style scoped>
-    *:has(> input){
-      outline: 4px solid transparent;
-    }
-    *:has(> input:focus){
-      outline-color:var(--focus-ring-color)
-    }
-    input:focus+datalist {
-      position: absolute;
-      max-height: 20em;
-      border: 0 none;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-    datalist option {
-      font-size: 0.8em;
-      padding: 0.3em 1em;
-      background-color: #ccc;
-      cursor: pointer;
-    }
-
-    datalist option:hover, datalist option:focus {
-      color: #fff;
-      background-color: #036;
-      outline: 0 none;
-    }
-  </style>
-
-</Layout>
-
-</label>
+- `custom`: the user can edit its label or
+- `preset`: the user cannot edit its label
 
 ## No pills
 
 ```ts
 const nullModel = ref({
-  current: []
-});
+  currents: []
+}) as { currents: Item[] };
 ```
 
 ```vue-html
 <Pills v-model="nullModel" />
 ```
 
-<Layout class="preview" style="padding:16px">
-  <Pills v-model="nullModel" />
-</Layout>
+<Pills v-model="nullModel" />
 
 ## Predefined list of pills
 
 ```ts
 const staticModel = ref({
-  current: ["#Noise", "#FieldRecording", "#Experiment"]
+  currents: [
+    { label: "#Noise", type: 'preset' },
+    { label: "#FieldRecording", type: 'preset' },
+    { label: "#Experiment", type: 'preset' }
+  ]
 });
 ```
 
 ```vue-html
-<Pills v-model="staticModel" label="Tags" />
+<Pills v-model="staticModel" label="Static Tags" />
 ```
 
-<Layout class="preview" style="padding:16px">
-  <Pills v-model="staticModel" label="Tags" />
-</Layout>
+<Pills v-model="staticModel" label="Static Tags" />
 
 ## Let users select and unselect pills
 
 Select a set of pills from presets, and add and remove custom ones
 
 ```ts
+
 const interactiveModel = ref({
-  current: ["#Noise", "#FieldRecording", "#Experiment"],
-  others: ["#Melody", "#Rhythm"]
+  ...staticModel,
+  others: [
+    { label: "#Melody", type: 'preset' },
+    { label: "#Rhythm", type: 'preset' }
+  ]
 });
 ```
 
 ```vue-html
-<Pills v-model="interactiveModel" label="Tags" />
+<Pills v-model="interactiveModel" label="Interactive Tags" />
 ```
 
-<Layout class="preview" style="padding:16px">
-  <Pills v-model="interactiveModel" label="Tags" />
-</Layout>
+<Pills v-model="interactiveModel" label="Interactive Tags" />
 
 ## Let users add, remove and edit custom pills
 
@@ -180,48 +116,16 @@ Use [reactive](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#r
 
 ```ts
 const customModel = ref({
-  current: ["custom", "#FieldRecording", "#Experiment"],
-  others: ["#Melody", "#Rhythm"],
-  custom: ["custom"]
+  ...staticModel,
+  others: [
+    { label: "#MyTag1", type: 'custom' },
+    { label: "#MyTag2", type: 'custom' }
+  ]
 });
 ```
 
 ```vue-html
-<Pills v-model="customModel" label="Custom" />
+<Pills v-model="customModel" label="Custom Tags" />
 ```
 
-<Layout class="preview" style="padding:16px">
-  <Pills v-model="customModel" label="Custom" />
-</Layout>
-
-## Combine Pills with other input fields
-
-<Spacer />
-<Layout form flex>
-  <Input
-    v-model="search"
-    label="Search"
-    style="max-width: 150px;"
-  />
-  <Pills
-    v-model="customModel"
-    label="Filter by tags"
-    style="max-width: 250px;"
-  />
-  <Layout stack noGap label>
-    <span class="label"> Ordering </span>
-    <select>
-      <option
-        v-for="key in ['by date', 'by duration']"
-        :value="key"
-      >
-        key
-      </option>
-    </select>
-  </Layout>
-  <Input
-    v-model="search"
-    label="Option"
-    style="max-width: 50px;"
-  />
-</Layout>
+<Pills v-model="customModel" label="Custom Tags" />
