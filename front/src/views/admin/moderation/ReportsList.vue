@@ -13,7 +13,12 @@ import axios from 'axios'
 
 import ReportCategoryDropdown from '~/components/moderation/ReportCategoryDropdown.vue'
 import ReportCard from '~/components/manage/moderation/ReportCard.vue'
-import Pagination from '~/components/vui/Pagination.vue'
+
+import Layout from '~/components/ui/Layout.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+import Header from '~/components/ui/Header.vue'
+import Input from '~/components/ui/Input.vue'
+import Pagination from '~/components/ui/Pagination.vue'
 
 import useSmartSearch from '~/composables/navigation/useSmartSearch'
 import useSharedLabels from '~/composables/locale/useSharedLabels'
@@ -99,27 +104,31 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <main v-title="labels.reports">
-    <section class="ui vertical stripe segment">
-      <h2 class="ui header">
-        {{ t('views.admin.moderation.ReportsList.header.reports') }}
-      </h2>
-      <div class="ui hidden divider" />
-      <div class="ui inline form">
-        <div class="fields">
-          <div class="ui field">
-            <label for="reports-search">{{ t('views.admin.moderation.ReportsList.label.search') }}</label>
-            <form @submit.prevent="query = search.value">
-              <input
-                id="reports-search"
-                ref="search"
-                name="search"
-                type="text"
-                :value="query"
-                :placeholder="labels.searchPlaceholder"
-              >
-            </form>
-          </div>
+  <Layout
+    v-title="labels.reports"
+    stack
+  >
+    <Header :h1="t('views.admin.moderation.ReportsList.header.reports')" />
+    <div class="ui inline form">
+      <div class="fields">
+        <div class="ui field">
+          <label for="reports-search">{{ t('views.admin.moderation.ReportsList.label.search') }}</label>
+          <form @submit.prevent="query = search.value">
+            <Input
+              id="reports-search"
+              ref="search"
+              name="search"
+              search
+              :value="query"
+              :placeholder="labels.searchPlaceholder"
+            />
+          </form>
+        </div>
+        <Spacer :size="16" />
+        <Layout
+          flex
+        >
+          <Spacer grow />
           <div class="field">
             <label for="reports-status">{{ t('views.admin.moderation.ReportsList.label.status') }}</label>
             <select
@@ -177,36 +186,35 @@ const labels = computed(() => ({
               </option>
             </select>
           </div>
-        </div>
+        </Layout>
       </div>
-      <div
-        v-if="isLoading"
-        class="ui active inverted dimmer"
-      >
-        <div class="ui loader" />
-      </div>
-      <div v-else-if="!result || result.count === 0">
-        <empty-state
-          :refresh="true"
-          @refresh="fetchData()"
-        />
-      </div>
-      <div v-else-if="mode === 'card'">
-        <report-card
-          v-for="obj in result.results"
-          :key="obj.uuid"
-          :init-obj="obj"
-          @handled="fetchData"
-        />
-      </div>
-      <div class="ui center aligned basic segment">
-        <pagination
-          v-if="result && result.count > paginateBy"
-          v-model:current="page"
-          :paginate-by="paginateBy"
-          :total="result.count"
-        />
-      </div>
-    </section>
-  </main>
+    </div>
+    <div
+      v-if="isLoading"
+      class="ui active inverted dimmer"
+    >
+      <div class="ui loader" />
+    </div>
+    <div v-else-if="!result || result.count === 0">
+      <empty-state
+        :refresh="true"
+        @refresh="fetchData()"
+      />
+    </div>
+    <div v-else-if="mode === 'card'">
+      <report-card
+        v-for="obj in result.results"
+        :key="obj.uuid"
+        :init-obj="obj"
+        @handled="fetchData"
+      />
+    </div>
+    <div class="ui center aligned basic segment">
+      <Pagination
+        v-if="result && result.count > paginateBy"
+        v-model:current="page"
+        :paginate-by="paginateBy"
+      />
+    </div>
+  </Layout>
 </template>

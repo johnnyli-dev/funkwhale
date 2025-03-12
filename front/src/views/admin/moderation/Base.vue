@@ -7,6 +7,11 @@ import { useRoute } from 'vue-router'
 
 import axios from 'axios'
 
+import Layout from '~/components/ui/Layout.vue'
+import Tabs from '~/components/ui/Tabs.vue'
+import Tab from '~/components/ui/Tab.vue'
+
+
 const store = useStore()
 const { t } = useI18n()
 const route = useRoute()
@@ -26,55 +31,50 @@ fetchNodeInfo()
 </script>
 
 <template>
-  <div
+<!-- TODO: Replace with Tabs component -->
+  <Layout
     v-title="labels.moderation"
-    class="main"
+    main
+    no-gap
   >
-    <nav
-      class="ui secondary pointing menu"
+    <Tabs
       role="navigation"
       :aria-label="labels.secondaryMenu"
     >
-      <router-link
-        class="ui item"
+      <Tab
+        :title="t('views.admin.moderation.Base.link.reports')"
         :to="{name: 'manage.moderation.reports.list', query: {q: 'resolved:no'}}"
       >
-        {{ t('views.admin.moderation.Base.link.reports') }}
         <div
           v-if="store.state.ui.notifications.pendingReviewReports > 0"
           :class="['ui', 'circular', 'mini', 'right floated', 'accent', 'label']"
         >
           {{ store.state.ui.notifications.pendingReviewReports }}
         </div>
-      </router-link>
-      <router-link
-        class="ui item"
+      </Tab>
+      <Tab
+        :title="t('views.admin.moderation.Base.link.userRequests')"
         :to="{name: 'manage.moderation.requests.list', query: {q: 'status:pending'}}"
       >
-        {{ t('views.admin.moderation.Base.link.userRequests') }}
         <div
           v-if="store.state.ui.notifications.pendingReviewRequests > 0"
           :class="['ui', 'circular', 'mini', 'right floated', 'accent', 'label']"
         >
           {{ store.state.ui.notifications.pendingReviewRequests }}
         </div>
-      </router-link>
-      <router-link
-        class="ui item"
+      </Tab>
+      <Tab
+        :title="t('views.admin.moderation.Base.link.domains')"
         :to="{name: 'manage.moderation.domains.list'}"
-      >
-        {{ t('views.admin.moderation.Base.link.domains') }}
-      </router-link>
-      <router-link
-        class="ui item"
+      />
+      <Tab
+        :title="t('views.admin.moderation.Base.link.accounts')"
         :to="{name: 'manage.moderation.accounts.list'}"
-      >
-        {{ t('views.admin.moderation.Base.link.accounts') }}
-      </router-link>
-    </nav>
+      />
+    </Tabs>
     <router-view
       :key="route.fullPath"
       :allow-list-enabled="allowListEnabled"
     />
-  </div>
+  </Layout>
 </template>

@@ -208,6 +208,7 @@ const launchAction = async () => {
                   :disabled="checked.length === 0 || undefined"
                   :is-loading="isLoading"
                   :confirm-color="currentAction?.confirmColor ?? 'success'"
+                  style="margin-top: 7px;"
                   :aria-label="labels.performAction"
                   :title="t('components.common.ActionTable.modal.performAction.header', { action: currentActionName }, affectedObjectsCount)"
                   @confirm="launchAction"
