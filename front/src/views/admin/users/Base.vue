@@ -2,6 +2,10 @@
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 
+import Layout from '~/components/ui/Layout.vue'
+import Tabs from '~/components/ui/Tabs.vue'
+import Tab from '~/components/ui/Tab.vue'
+
 const { t } = useI18n()
 
 const labels = computed(() => ({
@@ -11,28 +15,22 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <div
+  <Layout
     v-title="labels.manageUsers"
-    class="main"
+    main
+    stack
   >
-    <nav
-      class="ui secondary pointing menu"
-      role="navigation"
-      :aria-label="labels.secondaryMenu"
-    >
-      <router-link
-        class="ui item"
+    <Tabs>
+      <Tab
+        :title="t('views.admin.users.Base.link.users')"
         :to="{name: 'manage.users.users.list'}"
-      >
-        {{ t('views.admin.users.Base.link.users') }}
-      </router-link>
-      <router-link
-        class="ui item"
+      />
+
+      <Tab
+        :title="t('views.admin.users.Base.link.invitations')"
         :to="{name: 'manage.users.invitations.list'}"
-      >
-        {{ t('views.admin.users.Base.link.invitations') }}
-      </router-link>
-    </nav>
+      />
+    </Tabs>
     <router-view :key="$route.fullPath" />
-  </div>
+  </Layout>
 </template>

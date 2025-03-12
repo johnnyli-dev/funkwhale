@@ -10,7 +10,11 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
 import ActionTable from '~/components/common/ActionTable.vue'
-import Pagination from '~/components/vui/Pagination.vue'
+import Pagination from '~/components/ui/Pagination.vue'
+
+import Layout from '~/components/ui/Layout.vue'
+import Input from '~/components/ui/Input.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -102,19 +106,25 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <div>
-    <div class="ui inline form">
-      <div class="fields">
-        <div class="ui field">
-          <label for="users-search">{{ t('components.manage.users.UsersTable.label.search') }}</label>
-          <input
-            id="users-search"
-            v-model="query"
-            name="search"
-            type="text"
-            :placeholder="labels.searchPlaceholder"
-          >
-        </div>
+  <Layout
+    form
+    class="ui form"
+  >
+    <div class="fields">
+      <div class="ui field">
+        <Input
+          id="users-search"
+          v-model="query"
+          search
+          :label="t('components.manage.users.UsersTable.label.search')"
+          name="search"
+          type="text"
+          :placeholder="labels.searchPlaceholder"
+        />
+      </div>
+      <Spacer :size="16" />
+      <Layout flex>
+        <Spacer grow />
         <div class="field">
           <label for="users-ordering">{{ t('components.manage.users.UsersTable.ordering.label') }}</label>
           <select
@@ -146,7 +156,7 @@ const labels = computed(() => ({
             </option>
           </select>
         </div>
-      </div>
+      </Layout>
     </div>
     <div class="dimmable">
       <div
@@ -257,17 +267,15 @@ const labels = computed(() => ({
       </action-table>
     </div>
     <div>
-      <pagination
+      <Pagination
         v-if="result && result.count > paginateBy"
         v-model:current="page"
-        :compact="true"
         :paginate-by="paginateBy"
-        :total="result.count"
       />
 
       <span v-if="result && result.results.length > 0">
         {{ t('components.manage.users.UsersTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}, result.results.length) }}
       </span>
     </div>
-  </div>
+  </Layout>
 </template>

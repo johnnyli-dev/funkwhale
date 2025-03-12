@@ -5,6 +5,8 @@ import { ref, computed, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import DangerousButton from '~/components/common/DangerousButton.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Button from '~/components/ui/Button.vue'
 
 import axios from 'axios'
 
@@ -171,72 +173,71 @@ const launchAction = async () => {
               <span v-if="needsRefresh">
                 {{ t('components.common.ActionTable.message.needsRefresh') }}
               </span>
-              <button
-                class="ui basic icon button"
+              <Button
+                tiny
+                icon="bi-arrow-clockwise"
                 :title="labels.refresh"
                 :aria-label="labels.refresh"
                 @click="$emit('refresh')"
-              >
-                <i class="refresh icon" />
-              </button>
+              />
             </div>
 
-            <div
+            <Layout
               v-if="actionUrl && actions.length > 0"
-              class="ui small left floated form"
+              stack
+              no-gap
+              class="ui form"
             >
-              <div class="ui inline fields">
-                <div class="field">
-                  <label for="actions-select">{{ t('components.common.ActionTable.label.actions') }}</label>
-                  <select
-                    id="actions-select"
-                    v-model="currentActionName"
-                    class="ui dropdown"
+              <label for="actions-select">{{ t('components.common.ActionTable.label.actions') }}</label>
+              <Layout flex>
+                <select
+                  id="actions-select"
+                  v-model="currentActionName"
+                  class="ui dropdown"
+                >
+                  <option
+                    v-for="action in actions"
+                    :key="action.name"
+                    :value="action.name"
                   >
-                    <option
-                      v-for="action in actions"
-                      :key="action.name"
-                      :value="action.name"
-                    >
-                      {{ action.label }}
-                    </option>
-                  </select>
-                </div>
-                <div class="field">
-                  <dangerous-button
-                    v-if="selectAll || currentAction?.isDangerous"
-                    :disabled="checked.length === 0 || undefined"
-                    :is-loading="isLoading"
-                    :confirm-color="currentAction?.confirmColor ?? 'success'"
-                    :aria-label="labels.performAction"
-                    :title="t('components.common.ActionTable.modal.performAction.header', { action: currentActionName }, affectedObjectsCount)"
-                    @confirm="launchAction"
-                  >
-                    {{ t('components.common.ActionTable.button.go') }}
-                    <template #modal-content>
-                      <template v-if="currentAction?.confirmationMessage">
-                        {{ currentAction?.confirmationMessage }}
-                      </template>
-                      <span v-else>
-                        {{ t('components.common.ActionTable.modal.performAction.content.warning') }}
-                      </span>
+                    {{ action.label }}
+                  </option>
+                </select>
+                <dangerous-button
+                  v-if="selectAll || currentAction?.isDangerous"
+                  :disabled="checked.length === 0 || undefined"
+                  :is-loading="isLoading"
+                  :confirm-color="currentAction?.confirmColor ?? 'success'"
+                  :aria-label="labels.performAction"
+                  :title="t('components.common.ActionTable.modal.performAction.header', { action: currentActionName }, affectedObjectsCount)"
+                  @confirm="launchAction"
+                >
+                  {{ t('components.common.ActionTable.button.go') }}
+                  <template #modal-content>
+                    <template v-if="currentAction?.confirmationMessage">
+                      {{ currentAction?.confirmationMessage }}
                     </template>
-                    <template #modal-confirm>
-                      <span :aria-label="labels.performAction">
-                        {{ t('components.common.ActionTable.button.launch') }}
-                      </span>
-                    </template>
-                  </dangerous-button>
-                  <button
-                    v-else
-                    :disabled="checked.length === 0"
-                    :aria-label="labels.performAction"
-                    :class="['ui', {disabled: checked.length === 0}, {'loading': isLoading}, 'button']"
-                    @click="launchAction"
-                  >
-                    {{ t('components.common.ActionTable.button.go') }}
-                  </button>
-                </div>
+                    <span v-else>
+                      {{ t('components.common.ActionTable.modal.performAction.content.warning') }}
+                    </span>
+                  </template>
+                  <template #modal-confirm>
+                    <span :aria-label="labels.performAction">
+                      {{ t('components.common.ActionTable.button.launch') }}
+                    </span>
+                  </template>
+                </dangerous-button>
+                <Button
+                  v-else
+                  primary
+                  :disabled="checked.length === 0"
+                  :aria-label="labels.performAction"
+                  :class="[{disabled: checked.length === 0}, {'loading': isLoading}]"
+                  style="margin-top: 7px;"
+                  @click="launchAction"
+                >
+                  {{ t('components.common.ActionTable.button.go') }}
+                </Button>
                 <div class="count field">
                   <span v-if="selectAll">
                     {{ t('components.common.ActionTable.button.allSelected', objectsData.count) }}
@@ -265,11 +266,10 @@ const launchAction = async () => {
                     </a>
                   </template>
                 </div>
-              </div>
-              <div
+              </Layout>
+              <Alert
                 v-if="errors.length > 0"
-                role="alert"
-                class="ui negative message"
+                red
               >
                 <h4 class="header">
                   {{ t('components.common.ActionTable.header.error') }}
@@ -282,10 +282,10 @@ const launchAction = async () => {
                     {{ error }}
                   </li>
                 </ul>
-              </div>
-              <div
+              </Alert>
+              <Alert
                 v-if="result"
-                class="ui positive message"
+                green
               >
                 <p>
                   <span>
@@ -297,8 +297,8 @@ const launchAction = async () => {
                   name="action-success-footer"
                   :result="result"
                 />
-              </div>
-            </div>
+              </Alert>
+            </Layout>
           </th>
         </tr>
         <tr>
