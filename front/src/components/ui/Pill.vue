@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, nextTick, computed } from 'vue'
+import { ref, watch, nextTick, computed, onMounted } from 'vue'
 import { type ColorProps, type PastelProps, type VariantProps, type RaisedProps, color } from '~/composables/color'
 
 import Layout from './Layout.vue'
@@ -11,13 +11,16 @@ import PopoverItem from './popover/PopoverItem.vue'
 /* Event */
 
 const emit = defineEmits<{
-  changed: []
+  confirmed: [],
+  closed: []
 }>()
 
 /* Model */
 
 const props = defineProps<{
-  noUnderline?:true
+  noUnderline?: true,
+  cancel?: string,
+  autofocus?: boolean
 } & (PastelProps | ColorProps)
   & VariantProps
   & RaisedProps
@@ -25,25 +28,34 @@ const props = defineProps<{
 
 type Item = { type: 'custom' | 'preset', label: string }
 
-const model = defineModel<{
-  current: Item,
-  others: Item[]
-}>()
+const currentItem = defineModel<Item>('current'),
+      otherItems = defineModel<Item[]>('others')
 
 const isEditing = ref<boolean>(false)
+
+/* Lifecycle */
+
+onMounted(() => {
+  if (props.autofocus) {
+    nextTick(() => {
+      if (!currentItem.value || !otherItems.value) return
+      clicked()
+    })
+  }
+})
 
 let previousValue: Item | undefined
 
 let previouslyFocusedElement: Element | null
 
 watch(isEditing, (isTrue, wasTrue) => {
-  if (!model.value) return
+  if (!currentItem.value || !otherItems.value) return
   // Cache the previous value, in case the user cancels later
   if (isTrue && !wasTrue) {
-    previousValue = { ...model.value.current }
-    if (model.value.current.type === 'preset') {
-      model.value.others.push({...model.value.current})
-      model.value.current.type = 'custom'
+    previousValue = { ...currentItem.value }
+    if (currentItem.value.type === 'preset') {
+      otherItems.value.push({...currentItem.value})
+      currentItem.value.type = 'custom'
     }
   // Shift focus between the input and the previously focused element
     previouslyFocusedElement = document.activeElement
@@ -51,29 +63,28 @@ watch(isEditing, (isTrue, wasTrue) => {
     nextTick(() => (previouslyFocusedElement as HTMLElement)?.focus())
 
     const matchInOthers
-      = model.value?.others.find(({ label })=>label === model.value?.current.label.trim())
+      = otherItems.value.find(({ label }) => label === currentItem.value?.label.trim())
 
     if (matchInOthers) {
-      model.value.current = { ...matchInOthers }
+      currentItem.value = { ...matchInOthers }
     }
-    model.value.others = model.value.others.filter(({ label }) => label !== model.value?.current.label)
+    otherItems.value = otherItems.value.filter(({ label }) => label !== currentItem.value?.label)
 
-    emit('changed')
+    emit('closed')
   }
 })
-
 
 /* Update */
 
 const clicked = () => {
-  if (!model.value) return
+  if (!currentItem.value || !otherItems.value) return
   if (!isEditing.value) {
     isEditing.value = true
   }
 }
 
 const pressedKey = (e: KeyboardEvent) => {
-  if (!model.value) return
+  if (!currentItem.value || !otherItems.value) return
 
   // confirm or cancel
   switch (e.key) {
@@ -90,14 +101,19 @@ const pressedKey = (e: KeyboardEvent) => {
   }
 }
 
+const releasedKey = () => {
+  if (!otherItems.value || !currentItem.value) return
+    currentItem.value.label = currentItem.value.label.replace(',', '').replace(' ', '').trim()
+}
+
 const canceled = () => {
-  if (!previousValue || !model.value) return
+  if (!previousValue || !currentItem.value || !otherItems.value) return
 
   const matchInOthers
-    = model.value?.others.find(({ label })=>label === model.value?.current.label.trim())
+    = otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
 
   // Reset current label
-  model.value.current
+  currentItem.value
     = matchInOthers
     || {...previousValue}
 
@@ -106,35 +122,37 @@ const canceled = () => {
 }
 
 const confirmed = () => {
-  if (!previousValue || !model.value) return;
+  if (!previousValue || !currentItem.value || !otherItems.value) return
 
-  const matchInOthers
-    = model.value?.others.find(({ label })=>label === model.value?.current.label.trim())
+  // Sanitize label
+  currentItem.value.label = currentItem.value.label.replace(',', '').replace(' ', '').trim()
 
-  // Use the best match; otherwise the current input, sanitized
-  model.value.current
-    = matchInOthers
+  // Apply the identical, otherwise the best match, if available
+  currentItem.value
+    = otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
       || match.value
-      || { ...model.value.current,
-        label : model.value.current.label.replace(',', '').replace(' ', '').trim()
-      }
+      || currentItem.value
 
   // Close dropdown
   isEditing.value = false
+
+  // Tell parent component
+  if (previousValue !== currentItem.value)
+    emit('confirmed')
 }
 
 const sortedOthers = computed(()=>
-  model.value
-    ? model.value.others.map((item) =>
-      item.label.toLowerCase().includes(model.value?.current.label.toLowerCase() || '')
-        ? [item.label.length - (model.value?.current.label.length || 0), item] as const
+  otherItems.value && currentItem.value
+    ? otherItems.value.map((item) =>
+      item.label.toLowerCase().includes(currentItem.value?.label.toLowerCase() || '')
+        ? [item.label.length - (currentItem.value?.label.length || 0), item] as const /* TODO: Use a more sophisticated algorithm for suggestions */
         : [99, item] as const
     )
     .sort(([deltaA, a], [deltaB, b]) =>
       deltaA - deltaB
     )
     .map(([delta, item], index) =>
-      index===0 && delta < 99 && model.value && model.value.current.label.length>0 &&  model.value.current.label !== previousValue?.label
+      index===0 && delta < 99 && currentItem.value && currentItem.value.label.length>0 &&  currentItem.value.label !== previousValue?.label
         ? [-1, item] as const /* It's a match */
         : [delta, item] as const /* It's not a match */
       )
@@ -147,95 +165,83 @@ const match = computed(()=>
     : undefined
 )
 
-const other = computed(() => (option: Item) => (
-  {
-    item: {
-      onClick: () => {
-        if (!model.value) return;
-        model.value = {
-          current: { ...option, type: 'custom' },
-          others: [...(
-              model.value.current.label.trim() === '' || model.value.others.find(({ label })=>label === model.value?.current.label.trim())
-                ? []
-                : [{ ...model.value.current }]
-            ), ...model.value.others.filter(
-              ({ label, type }) => label !== option.label || type === 'preset'
-            )]
-        }
-        isEditing.value = false
-      },
-      isMatch: match.value?.label === option.label,
-      isSame: option.label === model.value?.current.label
+const other = computed(() => (option: Item) => ({
+  item: {
+    onClick: () => {
+      if (!currentItem.value || !otherItems.value) return;
+      currentItem.value = { ...option, type: 'custom' }
+      otherItems.value = [...(
+            currentItem.value.label.trim() === '' || otherItems.value.find(({ label }) => label === currentItem.value?.label.trim())
+              ? []
+              : [{ ...currentItem.value }]
+          ), ...otherItems.value.filter(
+            ({ label, type }) => label !== option.label || type === 'preset'
+          )]
+      isEditing.value = false
     },
-    action: option.type === 'custom'
-      ? {
-        title: 'Delete custom',
-        icon: 'bi-trash',
-        onClick: () => {
-          if (!model.value) return;
-          model.value = {
-            ...model.value,
-            others: model.value.others.filter(({ label }) => label !== option.label)
-          }
-        }
+    isMatch: match.value?.label === option.label,
+    isSame: option.label === currentItem.value?.label
+  },
+  action: option.type === 'custom'
+    ? {
+      title: 'Delete custom',
+      icon: 'bi-trash',
+      onClick: () => {
+        if (!currentItem.value || !otherItems.value) return;
+        otherItems.value = otherItems.value.filter(({ label }) => label !== option.label)
       }
-    : undefined
-  } as const
-))
+    }
+  : undefined
+} as const))
 
 const current = computed(() => (
-  !model.value
+  !currentItem.value || !otherItems.value
     ? undefined
-    : model.value.current.label === '' && previousValue?.label !== ''
+    : currentItem.value.label === '' && previousValue?.label !== ''
       ? {
         attributes: {
-          title: `Reset to ${previousValue?.label || model.value.current}`,
+          title: `Reset to ${previousValue?.label || currentItem.value}`,
           icon: 'bi-arrow-counterclockwise'
         },
         onClick: () => {
-          if (!model.value) return;
-          model.value = {
-            ...model.value,
-            current: previousValue || model.value.current
-          }
+          if (!currentItem.value || !otherItems.value) return;
+          currentItem.value = previousValue || currentItem.value
         }
       } as const
-    : model.value.current.label === previousValue?.label && model.value.current.type==='custom' && !model.value?.others.find(({ label })=>label === model.value?.current.label.trim()) && model.value.current.label !== ''
+    : currentItem.value.label === previousValue?.label && currentItem.value.type==='custom' && !otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim()) && currentItem.value.label !== ''
       ? {
         attributes: {
-          title: `Delete ${model.value.current.label}`,
+          title: `Delete ${currentItem.value.label}`,
           icon: 'bi-trash',
           destructive: true
         },
         onClick: () => {
-          if (!model.value) return;
-          model.value.current.label = ''
+          if (!currentItem.value || !otherItems.value) return;
+          currentItem.value.label = ''
           isEditing.value = false
         }
       } as const
-      : model.value.current.label !== match.value?.label && model.value.current.type === 'custom' && model.value.current.label.trim() !== '' && !model.value?.others.find(({ label })=>label === model.value?.current.label.trim())
+      : currentItem.value.label !== match.value?.label && currentItem.value.type === 'custom' && currentItem.value.label.trim() !== '' && !otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
       ? {
         attributes: {
-          title: `Add ${model.value.current.label}`,
+          title: `Add ${currentItem.value.label}`,
           icon: 'bi-plus',
           'aria-pressed': !match.value,
           primary: true
         },
         onClick: () => {
-          if (!model.value
-            || model.value.others.find(({ label })=>label === model.value?.current.label.trim())
-          ) return
-          model.value.others.push({...model.value.current})
+          if (!otherItems.value || !currentItem.value || otherItems.value.find(({ label })=>label === currentItem.value?.label.trim())) return
+          otherItems.value.push({...currentItem.value})
         }
       } as const
       : undefined
-    ))
+))
 
 </script>
 
 <template>
   <button
-    :class="['funkwhale', $style.pill, props.noUnderline && $style['no-underline']]"
+    :class="['funkwhale', $style.pill, (props.noUnderline || currentItem) && $style['no-underline']]"
     type="button"
     @click="clicked"
   >
@@ -257,9 +263,9 @@ const current = computed(() => (
       <!-- Preset content -->
       <div :class="$style['pill-content']">
         <slot />
-        {{ model?.current?.label }} &ZeroWidthSpace;
+        {{ currentItem?.label }} {{ `&ZeroWidthSpace;${''}` }}
         <Popover
-          v-if="model"
+          v-if="currentItem && otherItems"
           v-model="isEditing"
         >
           <div />
@@ -268,12 +274,13 @@ const current = computed(() => (
 
             <PopoverItem>
               <Input
-                v-model="model.current.label"
+                v-model="currentItem.label"
                 autofocus
                 low-height
                 :class="$style.input"
                 @keydown.enter.stop.prevent="pressedKey"
                 @keydown="pressedKey"
+                @keyup="releasedKey"
               />
               <template #after>
                 <Button
@@ -317,9 +324,10 @@ const current = computed(() => (
             <hr>
 
             <PopoverItem
+              v-if="cancel"
               @click.stop.prevent="canceled"
             >
-              Cancel
+              {{ cancel }}
             </PopoverItem>
           </template>
         </Popover>

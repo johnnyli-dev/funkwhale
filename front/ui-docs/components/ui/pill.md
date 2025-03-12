@@ -4,14 +4,12 @@ import { computed, ref } from 'vue'
 import Pill from '~/components/ui/Pill.vue'
 import Button from '~/components/ui/Button.vue'
 
-const customTag = ref({
-  current: { type: 'custom', label: 'I-am-custom.-Change-me!' },
-  others: [
+const current = ref({ type: 'custom', label: 'I-am-custom.-Change-me!' })
+const others = ref([
     { type: 'preset', label: 'Preset-1' },
     { type: 'preset', label: 'Preset-2' },
     { type: 'preset', label: 'Preset-3' },
-  ]
-})
+  ])
 </script>
 
 ```ts
@@ -170,28 +168,35 @@ Add `v-model="..."` to link the pill content to a `ref` with one `current` item 
 
 ```ts
 import { ref } from "vue"
-const customTag = ref({
-  current: { type: 'custom', label: 'I-am-custom.-Change-me!' },
-  others: [
+const current = ref({ type: 'custom', label: 'I-am-custom.-Change-me!' })
+const others = ref([
     { type: 'preset', label: 'Preset-1' },
     { type: 'preset', label: 'Preset-2' },
     { type: 'preset', label: 'Preset-3' },
-  ]
-})
+  ])
 ```
 
 ```vue-html
-<Pill v-model="customTag" />
+<Pill
+  v-model:current="current"
+  v-model:others="others"
+/>
 ```
 
-<Pill no-underline v-model="customTag" />
+<Pill
+  v-model:current="current"
+  v-model:others="others"
+/>
 
 ## Add an action
 
 <Button primary ghost icon="bi-trash"/>
 
 ```vue-html
-<Pill v-model="customTag">
+<Pill
+  v-model:current="current"
+  v-model:others="others"
+>
   <template #action>
     <Button ghost primary round icon="bi-x"
       title="Deselect"
@@ -207,19 +212,22 @@ const customTag = ref({
 
 <!-- prettier-ignore-start -->
 
-<Pill v-model="customTag">
+<Pill
+  v-model:current="current"
+  v-model:others="others"
+>
   <template #action>
     <Button ghost primary round icon="bi-x"
       title="Deselect"
       @click.stop.prevent="() => {
-        if (customTag.current.type === 'custom')
-          customTag.others.push({...customTag.current});
-        customTag.current = {label: '', type: 'custom'}
+        if (current.type === 'custom')
+          others.push({...current});
+        current = {label: '', type: 'custom'}
       }"
     />
   </template>
 </Pill>
 
-{{ customTag }}
+{{ current }} (+ {{ others.length }} other options)
 
 <!-- prettier-ignore-end -->

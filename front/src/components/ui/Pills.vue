@@ -1,27 +1,23 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
 import { color } from '~/composables/color'
 
 import Pill from './Pill.vue'
 import Layout from './Layout.vue'
+import Button from './Button.vue'
 
 const props = defineProps<{
   icon?: string,
   placeholder?: string,
   label?: string,
+  cancel?: string,
 }>()
 
-const model = defineModel<{
-  currents: Item[],
-  others?: Item[],
-}>({ required: true })
+const model = defineModel<Model>({ required: true })
 
 type Item = { type: 'custom' | 'preset', label: string }
-
-// Manually trigger rerendering
-const componentKey = ref(0)
-const forceRerender = () => componentKey.value++
+type Model = { currents: Item[], others?: Item[] }
 
 const isStatic = computed(() =>
   !model.value.others
@@ -31,47 +27,20 @@ const emptyItem = {
   label: '', type: 'custom'
 } as const
 
-const pills = computed({
+const nextIndex = ref<number | undefined>(undefined)
 
-  get: () => {
-    console.log("OTHERS", model.value.others)
-    return [...model.value.currents, { ...emptyItem }].map(
-    (item) => ({ current: { ...item }, others: model.value.others ? model.value.others.map(item => ({ ...item })) : [] })
-  )
-  },
-  set: (pills) => {
-    console.log("SETTING PILLS", pills)
-    model.value.currents = pills
-      .filter(({ current }) => current.label !== '')
-      .map(({ current }) => ({ ...current }))
-  }
-})
-
-const changed = (index: number, pill: (typeof pills.value)[number]) => {
-  /*reduce<U>(
-    callbackfn: (previousValue: U, currentValue: Item, currentIndex: number, array: Item[]) => U,
-    initialValue: U): U */
-
-  console.log("NEW: #", index, "=", pills.value[index].current)
-  console.log("OLD: #", index, "=", pill.current)
-  // model.value.currents.push({ ...emptyItem })
-  // console.log(model.value.currents.length)
-
-  model.value.currents[index] = { ...pills.value[index].current }
-  model.value.others = { ...pills.value[index].others }
-
-  forceRerender()
+const sanitize = () => {
+  if (model.value.others)
+    model.value.currents = [...model.value.currents.filter(({ label }) => label !== ''), { ...emptyItem }]
 }
 
-// Add empty current item if none is inside
-watch( model, () => {
-  console.log("MODEL CHANGED", model.value)
+const next = (index: number) => nextTick(() => { nextIndex.value = index + 1 })
+
+watch(model, () => {
+  sanitize()
 })
 
-// Remove duplicates on each CONFIRM
-
-// const unique = (list:Item[]) =>
-//   list.reduce((acc, a) => ([a, ...acc]), [])
+sanitize();
 </script>
 
 <template>
@@ -94,8 +63,6 @@ watch( model, () => {
       :class="$style.label"
     >
       {{ props.label }}
-      <div>PILLS       {{ pills.map(({ current })=>current.label) }}</div>
-      <div>MODEL {{ model.currents.map(({ label })=>label) }}</div>
     </span>
 
     <!-- List of Pills -->
@@ -107,19 +74,46 @@ watch( model, () => {
       :class="$style.list"
     >
       <Pill
-        v-for="(pill, index) in pills"
-        :key="index*1000+componentKey"
-        v-model="pills[index]"
+        v-for="(_, index) in model.currents"
+        :key="index+1000*(nextIndex || 0)"
+        v-model:current="model.currents[index]"
+        v-model:others="model.others"
+        :cancel="cancel"
+        :autofocus="index === nextIndex && nextIndex < model.currents.length"
         outline
         no-underline
-        :class="[$style.pill, $style[isStatic ? 'static' : pill.current.label === '' ? 'empty' : pill.current.type === 'custom' ? 'custom' : 'preset']]"
-        @changed="() => { console.log('CCCCCC', index); changed(index, pill) }"
+        :class="[$style.pill, $style[
+          isStatic
+            ? 'static'
+            : model.currents[index].label === ''
+              ? 'empty'
+              : model.currents[index].type
+        ]]"
+        @closed="() => { sanitize() }"
+        @confirmed="() => { next(index) }"
       >
         <span
           v-if="isStatic"
           :class="$style['pill-content']"
-        >{{ pill.current.label }}</span>
-        {{ `${index} ${componentKey}` }}
+        >{{ model.currents[index].label }}</span>
+        <template
+          v-if="model.others && model.currents[index].label !== ''"
+          #action
+        >
+          <Button
+            ghost
+            primary
+            round
+            icon="bi-x"
+            title="Deselect"
+            @click.stop.prevent="() => {
+              if (!model.others) return
+              model.others.push({...model.currents[index]});
+              model.currents[index] = {label: '', type: 'custom'}
+              sanitize()
+            }"
+          />
+        </template>
       </Pill>
     </Layout>
   </Layout>
