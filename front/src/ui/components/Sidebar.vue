@@ -310,7 +310,7 @@ const isOpen = ref(false)
           thin-font
           icon="bi-heart"
           thick-when-active
-          :disabled="!store.state.auth.authenticated"
+          :disabled="!store.state.auth.authenticated || undefined"
         >
           {{ t('components.Sidebar.link.favorites') }}
         </Link>

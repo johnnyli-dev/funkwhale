@@ -51,7 +51,7 @@ const page = usePage()
 const tags = useRouteQuery<string[]>('tag', [])
 
 const tagList = computed(() => ({
-  current: [].map(tag => ({ type: 'custom' as const, label: tag })),
+  currents: [].map(tag => ({ type: 'custom' as const, label: tag })),
   others: tags.value.map(tag => ({ type: 'custom' as const, label: tag }))
 }))
 
