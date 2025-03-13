@@ -128,7 +128,9 @@ onMounted(() => {
 
     // Decoration
 
-    cursor: pointer;
+    &:not([disabled]) {
+      cursor: pointer;
+    }
 
     transform: translateX(var(--fw-translate-x)) translateY(var(--fw-translate-y)) scale(var(--fw-scale));
     transition:background-color .2s, border-color .3s;

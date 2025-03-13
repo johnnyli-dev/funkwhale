@@ -217,7 +217,10 @@ onMounted(() => {
     white-space: nowrap;
     justify-content: space-between;
     align-items: center;
-    cursor: pointer;
+
+    &:not([disabled]) {
+      cursor: pointer;
+    }
 
     padding: calc(var(--padding) / 2 - var(--shift-by)) var(--padding) calc(var(--padding) / 2 + var(--shift-by)) var(--padding);
     &.is-icon-only {

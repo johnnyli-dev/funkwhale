@@ -533,6 +533,9 @@
     &:hover {
       color:var(--link-hover-color);
     }
+    &[disabled] {
+      cursor: default;
+    }
   }
 
   // Fallback for `active` indicators (pressed)
@@ -570,9 +573,9 @@
     border: 1px solid var(--background-color);
 
     &.interactive {
-      &:hover:not(:has(.interactive:hover)) {
-        color:var(--hover-color, var(--color));
-        background-color:var(--hover-background-color);
+      &:hover:not(:has(.interactive:hover)):not([disabled]) {
+        color: var(--hover-color, var(--color));
+        background-color: var(--hover-background-color);
         border-color: var(--hover-background-color);
       }
       &[aria-pressed=true] {
@@ -599,7 +602,7 @@
     border: 1px solid transparent;
 
     &.interactive {
-      &:hover:not(:has(.interactive:hover)) {
+      &:hover:not(:has(.interactive:hover)):not([disabled]) {
         color: var(--hover-color, var(--color));
         background-color: var(--hover-background-color);
         border-color: var(--hover-background-color);
@@ -634,7 +637,7 @@
     border: 1px solid var(--border-color);
 
     &.interactive, button {
-      &:hover {
+      &:hover:not([disabled]) {
         color:var(--hover-color, var(--color));
         border-color: var(--hover-border-color);
       }
