@@ -90,6 +90,8 @@ class Playlist(federation_models.FederationMixin):
     federation_namespace = "playlists"
     library = models.OneToOneField(
         "music.Library",
+        null=True,
+        blank=True,
         on_delete=models.CASCADE,
         related_name="playlist",
     )
