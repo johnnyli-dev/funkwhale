@@ -1,11 +1,17 @@
 <script setup lang="ts">
 import type { VueUploadItem } from 'vue-upload-component'
 
+import type { components } from '~/generated/types'
+
 import { useCookies } from '@vueuse/integrations/useCookies'
 import { computed, ref, watch, getCurrentInstance } from 'vue'
 import { useStore } from '~/store'
 
 import FileUpload from 'vue-upload-component'
+
+const props = defineProps<{
+    channel: components['schemas']['Channel']['uuid'];
+}>()
 
 const { get } = useCookies()
 const instance = getCurrentInstance()
@@ -36,12 +42,14 @@ const patchFileData = (file: VueUploadItem, data: Record<string, unknown> = {}) 
 
   if (metadata) {
     metadata = { ...metadata }
-    if (data.channel && !metadata.title) {
+    if (!('title' in metadata)) {
       metadata.title = filename.replace(/\.[^/.]+$/, '')
     }
 
     data.import_metadata = JSON.stringify(metadata)
   }
+
+  data.channel = props.channel
 
   return data
 }
