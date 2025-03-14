@@ -1,32 +1,43 @@
 import django.db.models.deletion
-from django.db import migrations, models
+from django.db import migrations, models, transaction
+from funkwhale_api.federation import utils as federation_utils
 
 
 # to do : test migration
 def add_uploads_to_pl_library(playlist, library):
     for plt in playlist.playlist_tracks.all():
         for upload in plt.track.uploads.filter(library__actor=playlist.actor):
-            library.uploads.add(upload)
+            library.playlist_uploads.add(upload)
 
 
+@transaction.atomic
 def create_playlist_libraries(apps, schema_editor):
     Playlist = apps.get_model("playlists", "Playlist")
     Library = apps.get_model("music", "Library")
 
     for playlist in Playlist.objects.all():
+        if not federation_utils.is_local(playlist.fid):
+            continue
         library = playlist.library
-        if library is None:
+        if not library:
             try:
+                # we don't want to get_or_create in case it's a channel lib
                 library = Library.objects.create(
-                    name=playlist.name, privacy_level="me", actor=playlist.actor
+                    name="playlist_" + playlist.name,
+                    privacy_level="me",
+                    actor=playlist.actor,
                 )
                 library.save()
                 playlist.library = library
                 playlist.save()
-                add_uploads_to_pl_library(playlist, library)
+                with transaction.atomic():
+                    add_uploads_to_pl_library(playlist, library)
             except Exception as e:
-                print(f"An error occurred during playlist.library creation {e}")
-                continue
+                print(
+                    f"An error occurred during playlist.library creation, raising since we want\
+                      to enforce one lib per playlist"
+                )
+                raise e
 
 
 class Migration(migrations.Migration):
@@ -48,14 +59,5 @@ class Migration(migrations.Migration):
         ),
         migrations.RunPython(
             create_playlist_libraries, reverse_code=migrations.RunPython.noop
-        ),
-        migrations.AlterField(
-            model_name="playlist",
-            name="library",
-            field=models.OneToOneField(
-                on_delete=django.db.models.deletion.CASCADE,
-                related_name="playlist",
-                to="music.library",
-            ),
         ),
     ]
