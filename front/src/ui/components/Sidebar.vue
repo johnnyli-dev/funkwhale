@@ -37,6 +37,11 @@ const logoUrl = computed(() => store.state.auth.authenticated ? 'library.index' 
 
 const isOpen = ref(false)
 
+// Search bar focus
+
+const search = ref<HTMLInputElement>()
+onKeyboardShortcut(['shift', 'f'], () => search.value?.focus(), true)
+onKeyboardShortcut(['ctrl', 'k'], () => search.value?.focus(), true)
 
 // Admin notifications
 
