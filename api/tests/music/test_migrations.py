@@ -122,6 +122,16 @@ def test_migrate_libraries_to_playlist(migrator):
         description="This is a description",
     )
 
+    library_not_local = Library.objects.create(
+        name="This should becane playlist name",
+        fid="https://asupernotlocal.acab/federation/music/libraries/8505207e-45da-449a-9ec8-ed12a848fcea",
+        actor=target_actor,
+        creation_date=now(),
+        privacy_level="everyone",
+        uuid=uuid4(),
+        description="This is a description recalling to eat the rich",
+    )
+
     Track.objects.create()
     Track.objects.create()
     track = Track.objects.create()
@@ -133,6 +143,10 @@ def test_migrate_libraries_to_playlist(migrator):
         Upload.objects.create(library=library, track=track2),
         Upload.objects.create(library=library, track=track3),
     ]
+
+    Upload.objects.create(library=library_not_local, track=track),
+    Upload.objects.create(library=library_not_local, track=track2),
+    Upload.objects.create(library=library_not_local, track=track3),
 
     library_follow = LibraryFollow.objects.create(
         uuid=uuid4(),
@@ -151,6 +165,7 @@ def test_migrate_libraries_to_playlist(migrator):
     Playlist = new_apps.get_model("playlists", "Playlist")
     PlaylistTrack = new_apps.get_model("playlists", "PlaylistTrack")
     LibraryFollow = new_apps.get_model("federation", "LibraryFollow")
+    Library = new_apps.get_model("music", "Library")
 
     # Assertions
 
@@ -179,6 +194,10 @@ def test_migrate_libraries_to_playlist(migrator):
         assert upload.pk in [u.pk for u in playlist.library.playlist_uploads.all()]
         assert upload.pk not in [u.pk for u in playlist.library.uploads.all()]
         assert not playlist.library.uploads.all()
+
+    # Not local
+    library_not_local = Library.objects.get(fid=library_not_local.fid)
+    assert not library_not_local.playlist_uploads.all()
 
     # Test fail but works on real db I don't get why
     # no library are found in the new app
