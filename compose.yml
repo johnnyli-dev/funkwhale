@@ -13,7 +13,7 @@ x-django: &django
   dns_search: funkwhale.test
 
 services:
-  front:
+  app:
     extends:
       file: ./compose/app.vue.yml
       service: app
@@ -35,7 +35,7 @@ services:
       file: ./compose/app.nginx.yml
       service: nginx
     depends_on:
-      front:
+      app:
         condition: service_healthy
       api:
         condition: service_healthy
