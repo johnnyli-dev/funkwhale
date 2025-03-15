@@ -135,6 +135,3 @@ RUN --mount=type=cache,target=~/.cache/pip; \
 
 ADD --chown=0:0 --chmod=0755 ./entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]
-
-HEALTHCHECK --start-period=60s --interval=10s --timeout=5s --retries=3 \
-  CMD curl -o /dev/null -s -w "%{http_code}" http://localhost:5000/api/v1 | grep "301" || exit 1

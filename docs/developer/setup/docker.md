@@ -284,7 +284,7 @@ Username `funkwhale` is not permitted. You need to export COMPOSE_PROJECT_NAME t
 Recycle individual containers:
 
 ```sh
-docker compose rm -sf api celeryworker; docker compose up -d api celeryworker
+docker compose rm -sf api worker; docker compose up -d api worker
 ```
 
 Once you're done with the containers, you can stop them all:
