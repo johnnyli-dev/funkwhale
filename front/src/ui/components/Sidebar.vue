@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, watch, computed } from 'vue'
+import { ref, onMounted, watch, computed, nextTick } from 'vue'
 import { useUploadsStore } from '../stores/upload'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
@@ -39,9 +39,16 @@ const isOpen = ref(false)
 
 // Search bar focus
 
-const search = ref<HTMLInputElement>()
-onKeyboardShortcut(['shift', 'f'], () => search.value?.focus(), true)
-onKeyboardShortcut(['ctrl', 'k'], () => search.value?.focus(), true)
+const isFocusingSearch = ref<true | undefined>(undefined)
+const focusSearch = () => {
+  isFocusingSearch.value = undefined
+  nextTick(() => {
+    isFocusingSearch.value = true
+  })
+}
+onKeyboardShortcut(['shift', 'f'], focusSearch, true)
+onKeyboardShortcut(['ctrl', 'k'], focusSearch, true)
+onKeyboardShortcut(['/'], focusSearch, true)
 
 // Admin notifications
 
@@ -194,8 +201,9 @@ const moderationNotifications = computed(() =>
       :class="[$style['menu-links'], isCollapsed && 'hide-on-mobile']"
     >
       <Input
-        ref="search"
+        :key="isFocusingSearch ? 1 : 0"
         v-model="searchParameter"
+        :autofocus="isFocusingSearch"
         raised
         autocomplete="search"
         type="search"

@@ -13,9 +13,12 @@ const actionComponents
 
 const props = defineProps<{
   [M in 'no-items' | 'tiny-items' | 'small-items' | 'medium-items']?: true }
-  & { alignLeft?: boolean;}
+  & {
+    alignLeft?: boolean;
+    collapsed?: boolean;
+  }
   & { [H in 'h1' | 'h2' | 'h3']?: string }
-  & { action?: { text: string } &(RouterLinkProps | { onClick: (...args: any[]) => void | Promise<void> }) }>()
+  & { action?: { text: string } & (RouterLinkProps | { onClick: (...args: any[]) => void | Promise<void> }) }>()
 
 const heading
   = props.h1
@@ -54,6 +57,7 @@ const headerGrid
           style="align-self: baseline;"
         />
         <Heading
+          v-if="heading"
           v-bind="heading"
           style="align-self: baseline; padding:0  0 24px 0; margin:0;"
         />
@@ -64,22 +68,52 @@ const headerGrid
           v-if="action"
           ghost
           thin-font
-          min-content
           align-self="baseline"
-          :style="`margin-right: ${('primary' in props || 'secondary' in props || 'destructive' in props) ? '0px' : '-16px'}`"
-          v-bind="{...fallthroughProps, ...action}"
+          :align-text="'collapsed' in props ? 'start' : undefined"
+          :aria-pressed="props.collapsed === false || undefined"
+          :class="{
+            [$style.action]: true,
+            [$style.transparent]: 'primary' in props || 'secondary' in props || 'destructive' in props,
+            [$style.full]: 'collapsed' in props
+          }"
+          v-bind="{...fallthroughProps, ...action, ['collapsed' in props ? 'full' : 'min-content']: true}"
         >
           {{ action?.text }}
         </component>
       </Layout>
     </Layout>
+
+    <!-- Love: https://css-tricks.com/css-grid-can-do-auto-height-transitions/ -->
+
     <Layout
       main
-      style="position:relative;"
-      :style="'alignLeft' in props && props.alignLeft ? 'justify-content: start' : ''"
+      :style="`${
+        'alignLeft' in props && props.alignLeft
+          ? 'justify-content: start;'
+          : ''
+      }  ${
+        'collapsed' in props && props.collapsed
+          ? 'grid-template-rows: 0fr; overflow: hidden; max-height: 0;'
+          : 'max-height: 4000px;'
+      }
+        position: relative;
+        transition: max-height .5s, grid-template-rows .3s;`
+      "
       grid="auto / repeat(auto-fit, 46px)"
     >
       <slot />
     </Layout>
   </section>
 </template>
+
+<style module lang="scss">
+
+  .action {
+    &.transparent {
+    margin-right: 16px;
+    }
+    &.full {
+      min-width: 100%;
+    }
+  }
+</style>

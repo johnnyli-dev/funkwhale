@@ -3330,7 +3330,9 @@
         "radios": "Radios",
         "series": "Series",
         "tags": "Tags",
-        "tracks": "Tracks"
+        "tracks": "Tracks",
+        "rss": "RSS feeds",
+        "federation": "Federation"
       }
     },
     "admin": {

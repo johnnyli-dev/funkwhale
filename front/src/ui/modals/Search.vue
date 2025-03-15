@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type components } from '~/generated/types.ts'
+import { type components, type paths } from '~/generated/types.ts'
 import axios from 'axios'
 import { ref, watch, computed } from 'vue'
 import { refDebounced } from '@vueuse/core'
@@ -9,12 +9,21 @@ import useErrorHandler from '~/composables/useErrorHandler'
 import { useI18n } from 'vue-i18n'
 import { useModal } from '~/ui/composables/useModal.ts'
 
+import ArtistCard from '~/components/artist/Card.vue'
+import PlaylistCard from '~/components/playlists/Card.vue'
+import TrackTable from '~/components/audio/track/Table.vue'
+import AlbumCard from '~/components/album/Card.vue'
+import RadioCard from '~/components/radios/Card.vue'
+import TagsList from '~/components/tags/List.vue'
+
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Input from '~/components/ui/Input.vue'
 import Section from '~/components/ui/Section.vue'
-import ArtistCard from '~/components/artist/Card.vue'
+import Loader from '~/components/ui/Loader.vue'
+import Alert from '~/components/ui/Alert.vue'
+import EmptyState from '~/components/common/EmptyState.vue'
 
 const { t } = useI18n()
 
@@ -40,11 +49,25 @@ const trimmedQuery = computed(() => trim(trim(queryDebounced.value), '@'))
 const isUri = computed(() => trimmedQuery.value.startsWith('http://') || trimmedQuery.value.startsWith('https://') || trimmedQuery.value.includes('@'))
 
 const isLoading = ref(false)
-const results = ref<null | components['schemas']['SearchResult']>(null)
 
 // Filter
 
 type Category = 'artists' | 'albums' | 'tracks' | 'playlists' | 'tags' | 'radios' | 'podcasts' | 'series' | 'rss' | 'federation'
+
+type Results = {
+  artists: components['schemas']['SearchResult']['artists'],
+  albums: components['schemas']['SearchResult']['albums'],
+  tracks: components['schemas']['SearchResult']['tracks'],
+  tags: components['schemas']['SearchResult']['tags'],
+  playlists: components['schemas']['Playlist'][],
+  radios: components['schemas']['Radio'][],
+  podcasts: components['schemas']['Artist'][],
+  series: components['schemas']['Album'][],
+  rss: components['schemas']['Channel'][],
+  federation: components['schemas']['Fetch'][]
+}
+
+const results = ref<Partial<Results>>()
 
 const categories = computed(() => [
   {
@@ -71,6 +94,11 @@ const categories = computed(() => [
     endpoint: '/search'
   },
   {
+    type: 'tags',
+    label: t('views.Search.label.tags'),
+    endpoint: '/search'
+  },
+  {
     type: 'playlists',
     label: t('views.Search.label.playlists'),
     endpoint: '/TODO'
@@ -79,11 +107,6 @@ const categories = computed(() => [
     type: 'radios',
     label: t('views.Search.label.radios'),
     endpoint: '/radios/radios'
-  },
-  {
-    type: 'tags',
-    label: t('views.Search.label.tags'),
-    endpoint: '/search'
   },
   {
     type: 'podcasts',
@@ -138,83 +161,110 @@ const availableCategories = computed(() =>
       : !federatedCategories.includes(type)
 ))
 
-const currentCategory = computed(() => categories.value.find(({ type }) => type === openSection.value.at(0)))
+/**
+ * Get the results for a given category
+ * @param category The category to get the results for
+ * @returns The results for the given category
+ */
+const resultsPerCategory = (category: Category) =>
+  results.value?.[category] || []
+
+const isCategoryQueried = (category: Category) =>
+  results.value?.[category] ? true : false
 
 // Display
+// At most one section is open ('current') at a given moment. It determines which category is 'current'.
+
+const currentCategory = computed(() => categories.value.find(({ type }) => type === openSectionHistory.value.at(0)))
 
 // Parse the category to match a field in the SearchResults type
-type ExpectedCategory = keyof components['schemas']['SearchResult']
-const expectedCategories: ExpectedCategory[] = ['artists', 'albums', 'tracks', 'tags'] satisfies Category[]
-const parseCategoryExpected = (category: Category | undefined): ExpectedCategory | undefined =>
-  expectedCategories.find(expected => category === expected)
+type SearchResultCategories = keyof components['schemas']['SearchResult']
+const searchResultCategories: SearchResultCategories[] = ['artists', 'albums', 'tracks', 'tags'] satisfies Category[]
+const parseCategoryExpected = (category: Category | undefined): SearchResultCategories | undefined =>
+  searchResultCategories.find(expected => category === expected)
 
-// If currently open section has no items, or no section is open, then switch to the first section with any results:
 watch(results, () => {
-  if (!results.value || results.value === null) return;
+  // Currently open section has some items?
+  if ((currentCategory.value && results.value?.[currentCategory.value.type]?.length) || 0 > 0)
+    return
 
-  const noOpenSection = openSection.value.length === 0
+  // Any other section has some items?
+  const firstCategoryWithResults = categories.value.find(category =>
+    (results.value?.[category.type]?.length || 0) > 0
+  )
 
-  const currentSectionExpected = parseCategoryExpected(openSection.value.at(0))
-
-  const currentImplementedSectionIsEmpty = () => currentSectionExpected && results.value?.[currentSectionExpected].length === 0
-
-  if (noOpenSection || currentImplementedSectionIsEmpty()) {
-    const firstCategoryWithResults = categories.value.find(({ type }) => {
-      const categoryExpectedInResults = parseCategoryExpected(type)
-      return categoryExpectedInResults && results.value?.[categoryExpectedInResults].length && results.value?.[categoryExpectedInResults].length > 0
-    })
-    if (firstCategoryWithResults)
-      openSection.value.unshift(firstCategoryWithResults.type)
-  }
+  // Then open it!
+  if (firstCategoryWithResults)
+      openSectionHistory.value.unshift(firstCategoryWithResults.type)
 })
 
-// Show one section at a time (Accordion behaviour; clicking an open section navigates to the previous section)
+// Showing one section at a time (Accordion behaviour; clicking an open section navigates to the previous section)
 
-const openSection = ref<Category[]>([])
+const openSectionHistory = ref<Category[]>([])
 
-const toggle = (id: Category): void => {
-  if (id === openSection.value.at(0)) {
-    openSection.value.shift()
+const toggleSection = (id: Category): void => {
+  if (id === openSectionHistory.value.at(0)) {
+    openSectionHistory.value.shift()
   } else {
-    openSection.value.unshift(id)
+    openSectionHistory.value.unshift(id)
   }
 }
 
 const search = async () => {
 
-// Close if query is empty
-if (trimmedQuery.value.length < 1) {
-  isOpen.value = false
-  return
-}
+  // Close if query is empty
+  if (trimmedQuery.value.length < 1) {
+    isOpen.value = false
+    return
+  }
 
-// If query has the shape of an Uri, search the federation
-// Else, use the user database endpoint to search
+  // If query has the shape of an Uri, search the federation
+  // Else, use the user database endpoint to search
 
-const params = new URLSearchParams({
-  q: queryDebounced.value,
-  page: page.value.toString(),
-  page_size: paginateBy.value.toString(),
-  ...(currentCategory.value && 'params' in currentCategory.value && currentCategory.value.params
-    ? currentCategory.value.params
-    : {}
-  )
-})
+  const params = new URLSearchParams({
+    q: queryDebounced.value,
+    page: page.value.toString(),
+    page_size: paginateBy.value.toString(),
+    ...(currentCategory.value && 'params' in currentCategory.value && currentCategory.value.params
+      ? currentCategory.value.params
+      : {}
+    )
+  })
 
-isLoading.value = true
+  // Query either the user-secelcted category or the first one that is compatible with the query
+  const category = currentCategory.value || availableCategories.value[0]
 
-try {
-  const response = await axios.get<components['schemas']['SearchResult']>(
-    currentCategory.value?.endpoint || availableCategories.value[0].endpoint,
-    { params }
-  )
-  results.value = response.data
-} catch (error) {
-  useErrorHandler(error as Error)
-  results.value = null
-}
+  isLoading.value = true
 
-isLoading.value = false
+  try {
+    const searchResultCategory = parseCategoryExpected(category.type)
+
+    if (searchResultCategory) {
+
+      const response = await axios.get<components['schemas']['SearchResult']>(
+        category.endpoint,
+        { params }
+      )
+      results.value = {
+        ...results.value,
+        ...response.data
+      }
+    } else {
+      const response = await axios.get<Results[typeof category.type][0]>(
+          category.endpoint,
+          { params }
+      )
+      results.value = {
+        ...results.value,
+        [category.type]: response.data
+      }
+    }
+
+  } catch (error) {
+    useErrorHandler(error as Error)
+  }
+
+  isLoading.value = false
 }
 
 watch(queryDebounced, search, { immediate: true })
@@ -242,35 +292,86 @@ watch(queryDebounced, search, { immediate: true })
       </Button>
     </template>
     <Spacer />
+
+    <Loader
+      v-if="isLoading"
+    />
+
     <template
       v-for="category in availableCategories"
       :key="category.type"
     >
+      <!-- Each section collapses if it is not current -->
       <Section
-        :action="{ text: category.label, onClick: () => { toggle(category.type) } }"
-        tiny-items
-        align-left
+        :action="{
+          text: `${
+            !isCategoryQueried(category.type)
+              ? '...'
+              : resultsPerCategory(category.type).length > 0
+                ? `${resultsPerCategory(category.type).length} `
+                : ''
+          }${category.label}`,
+          onClick: () => {
+            toggleSection(category.type)
+          }
+        }"
+        no-items
+        :collapsed="currentCategory?.type !== category.type"
       >
+        <EmptyState
+          v-if="resultsPerCategory(category.type).length === 0"
+          style="grid-column: 1 / -1"
+          :refresh="true"
+          @refresh="search"
+        />
+
+        <!-- Categories that have one list-style item -->
+
+        <TrackTable
+          v-if="category.type === 'tracks'"
+          style="grid-column: 1 / -1"
+          :tracks="resultsPerCategory('tracks') as components['schemas']['SearchResult']['tracks']"
+        />
+        <TagsList
+          v-else-if="category.type === 'tags'"
+          style="grid-column: 1 / -1"
+          :truncate-size="200"
+          :limit="paginateBy"
+          :tags="(resultsPerCategory('tags') as components['schemas']['SearchResult']['tags']).map(t => t.name)"
+        />
+
+        <!-- Categories that show individual cards -->
         <!-- If the category is expected to yield results, display the results in Cards or Activities -->
         <template
-          v-for="(result, index) in (results && parseCategoryExpected(category.type) ? results[category.type as ExpectedCategory] : [])"
-          :key="category.type+index"
+          v-for="(result, index) in (resultsPerCategory(category.type))"
+          :key="category.type + index"
         >
-          {{ result }}
-
           <ArtistCard
-            v-if="category.type === 'artists'"
+            v-if="category.type === 'artists' || category.type === 'podcasts'"
             :artist="result"
           />
 
-          <!-- TODO: Implement all the other cards here -->
+          <AlbumCard
+            v-else-if="category.type === 'albums' || category.type === 'series'"
+            :album="result as components['schemas']['SearchResult']['albums'][0]"
+          />
+
+          <PlaylistCard
+            v-else-if="category.type === 'playlists'"
+            :playlist="result as components['schemas']['Playlist']"
+          />
+
+          <RadioCard
+            v-else-if="category.type === 'radios'"
+            type="custom"
+            :custom-radio="result as components['schemas']['Radio']"
+          />
         </template>
 
-        <!-- TODO: Implement unexpected results here (federated/uri results etc.) -->
+        <!-- TODO: Implement results from non-`/v2/search` requests (federated/uri results etc.) here -->
 
         <!-- If response has "url": "webfinger://node1@node1.funkwhale.test" -> Link to go directly to the federation page -->
       </Section>
-      <Spacer />
     </template>
   </Modal>
 </template>
