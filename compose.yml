@@ -30,10 +30,10 @@ services:
       service: worker
     <<: *django
 
-  nginx:
+  web:
     extends:
       file: ./compose/app.nginx.yml
-      service: nginx
+      service: web
     depends_on:
       app:
         condition: service_healthy
