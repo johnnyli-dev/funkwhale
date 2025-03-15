@@ -30,7 +30,7 @@ case "${1}" in
     ${0} collectstatic
     ${0} uvicorn
     ;;
-  develop-celery)
+  develop-worker)
     export CELERYD_CONCURRENCY=0
     watchmedo auto-restart \
       --patterns="*.py" \
