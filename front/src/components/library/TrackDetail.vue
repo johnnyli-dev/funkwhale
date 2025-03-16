@@ -108,7 +108,7 @@ const trackDetails: {
 }[] = [
   {
     label: t('components.library.TrackDetail.table.track.duration'),
-    trackValue: upload?.value.duration ? time.parse(upload.value.duration) : t('components.library.TrackDetail.notApplicable')
+    trackValue: upload?.value?.duration ? time.parse(upload.value.duration) : t('components.library.TrackDetail.notApplicable')
   },
   {
     label:
