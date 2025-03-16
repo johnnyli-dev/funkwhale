@@ -117,9 +117,9 @@ const labels = computed(() => ({
             <Input
               id="reports-search"
               ref="search"
+              v-model="query"
               name="search"
               search
-              :value="query"
               :placeholder="labels.searchPlaceholder"
             />
           </form>
