@@ -5,7 +5,6 @@ from django.urls import reverse
 import uuid
 
 
-# to do : test migration
 def add_uploads_to_pl_library(playlist, library):
     for plt in playlist.playlist_tracks.all():
         for upload in plt.track.uploads.filter(library__actor=playlist.actor):
