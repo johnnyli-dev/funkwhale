@@ -1,6 +1,8 @@
 import django.db.models.deletion
 from django.db import migrations, models, transaction
 from funkwhale_api.federation import utils as federation_utils
+from django.urls import reverse
+import uuid
 
 
 # to do : test migration
@@ -26,6 +28,13 @@ def create_playlist_libraries(apps, schema_editor):
                     name="playlist_" + playlist.name,
                     privacy_level="me",
                     actor=playlist.actor,
+                    uuid=(new_uuid := uuid.uuid4()),
+                    fid=federation_utils.full_url(
+                        reverse(
+                            "federation:music:playlist-tracks-detail",
+                            kwargs={"uuid": new_uuid},
+                        )
+                    ),
                 )
                 library.save()
                 playlist.library = library
