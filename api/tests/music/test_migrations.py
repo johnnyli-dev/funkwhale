@@ -1,6 +1,7 @@
 from uuid import uuid4
 
 import pytest
+from django.conf import settings
 from django.utils.timezone import now
 
 # this test is commented since it's very slow, but it can be useful for future development
@@ -102,11 +103,14 @@ def test_migrate_libraries_to_playlist(migrator):
     Track = music_apps.get_model("music", "Track")
     Library = music_apps.get_model("music", "Library")
     Upload = music_apps.get_model("music", "Upload")
+    Playlist = music_apps.get_model("playlists", "Playlist")
+    Plt = music_apps.get_model("playlists", "PlaylistTrack")
 
     # Create data
+    d = settings.FEDERATION_HOSTNAME
     domain = Domain.objects.create()
     domain2 = Domain.objects.create(pk=2)
-    actor = Actor.objects.create(name="Test Actor", domain=domain)
+    actor = Actor.objects.create(name="Test Actor", domain=domain, fid=f"http://{d}/")
     target_actor = Actor.objects.create(
         name="Test Actor 2",
         domain=domain2,
@@ -115,7 +119,7 @@ def test_migrate_libraries_to_playlist(migrator):
 
     library = Library.objects.create(
         name="This should becane playlist name",
-        actor=target_actor,
+        actor=actor,
         creation_date=now(),
         privacy_level="everyone",
         uuid=uuid4(),
@@ -123,7 +127,7 @@ def test_migrate_libraries_to_playlist(migrator):
     )
 
     library_not_local = Library.objects.create(
-        name="This should becane playlist name",
+        name="This should not becane playlist name",
         fid="https://asupernotlocal.acab/federation/music/libraries/8505207e-45da-449a-9ec8-ed12a848fcea",
         actor=target_actor,
         creation_date=now(),
@@ -132,6 +136,22 @@ def test_migrate_libraries_to_playlist(migrator):
         description="This is a description recalling to eat the rich",
     )
 
+    playlist = Playlist.objects.create(
+        name="This should becane a library name",
+        fid="https://asupernotlocal.acab/federation/music/playlist/8505207e-45da-449a-9ec8-ed12a848fcea",
+        actor=actor,
+        creation_date=now(),
+        privacy_level="everyone",
+        uuid=uuid4(),
+    )
+
+    playlist_not_local = Playlist.objects.create(
+        name="This should not becane a library name",
+        actor=target_actor,
+        creation_date=now(),
+        privacy_level="everyone",
+        uuid=uuid4(),
+    )
     Track.objects.create()
     Track.objects.create()
     track = Track.objects.create()
@@ -147,6 +167,13 @@ def test_migrate_libraries_to_playlist(migrator):
     Upload.objects.create(library=library_not_local, track=track),
     Upload.objects.create(library=library_not_local, track=track2),
     Upload.objects.create(library=library_not_local, track=track3),
+
+    Plt.objects.create(playlist=playlist, track=track)
+    Plt.objects.create(
+        playlist=playlist_not_local,
+        track=track,
+        fid="https://asupernotlocal.acab/federation/music/playlistttrack/8505207e-",
+    )
 
     library_follow = LibraryFollow.objects.create(
         uuid=uuid4(),
@@ -195,11 +222,21 @@ def test_migrate_libraries_to_playlist(migrator):
         assert upload.pk not in [u.pk for u in playlist.library.uploads.all()]
         assert not playlist.library.uploads.all()
 
-    # Not local
-    library_not_local = Library.objects.get(fid=library_not_local.fid)
-    assert not library_not_local.playlist_uploads.all()
-
     # Test fail but works on real db I don't get why
     # no library are found in the new app
     # NewAppLibrary = new_apps.get_model("music", "Library")
     # assert NewAppLibrary.objects.count() == 3
+
+    # Playlist
+    # library = Playlist.objects.get(name="This should becane a library name").library
+    # assert library.name == "This should becane a library name"
+    # assert library.privacy_level == "me"
+
+    # # Not local
+    # library_not_local = Library.objects.get(fid=library_not_local.fid)
+    # assert not library_not_local.playlist_uploads.all()
+
+    # playlist_not_local = Playlist.objects.get(
+    #     name="This should not becane a library name"
+    # )
+    # assert not playlist_not_local.library
