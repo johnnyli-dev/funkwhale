@@ -814,11 +814,12 @@ def inbox_update_playlist(payload, context):
     serializer = serializers.PlaylistSerializer(data=payload["object"])
     if serializer.is_valid(raise_exception=True):
         playlist = serializer.save()
-        # we trigger a scan since we use this activity to avoid sending many PlaylistTracks activities
-        playlist.schedule_scan(actors.get_service_actor(), force=True)
-        # we update the playlist.library
+        # we update the playlist.library to get the plt.track.uploads locally
         if follows := playlist.library.received_follows.filter(approved=True):
             playlist.library.schedule_scan(follows[0].actor, force=True)
+        # we trigger a scan since we use this activity to avoid sending many PlaylistTracks activities
+        playlist.schedule_scan(actors.get_service_actor(), force=True)
+
         return
     else:
         logger.debug(

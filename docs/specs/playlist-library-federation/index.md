@@ -19,7 +19,13 @@ Users will be able to click on a "Request access to playlist audios files" butto
 
 `Playlist` one_to_one with `Library` through `library` field
 `Upload` many_to_one with `Library` through `library` (reverse is `library.uploads`)
-`Upload` has also a many_to_many with `Library` through `playlist_libraries` (the same upload can be share various time in through various playlists). Reverse relation is `library.playlist_uploads`
+`Upload` has also a many_to_many with `Library` through `playlist_libraries` (the same upload can be share various time through various playlists). Reverse relation is `library.playlist_uploads`
+
+We could migrate from O2M to M2M, but this is super complicated since : - it adds a lot of extra logic (you can't query the m2m if the instance is not save -> this generated problem to validate incoming AP objects) - having a built-in lib and playlist libs make verifications easier (only three built-in lib, playlist_lib are always private)
+
+##### Workflow
+
+Playlist activity -> library_scan(get the uploads) -> playlist_scan (set the upload.playlist_relation and create plts)
 
 ##### Federation
 
@@ -41,7 +47,12 @@ There is no other reason to share the playlit.library to remote.
 - [x] make sure only owned upload are added to the playlist.library
 - [x] update the "drop library" migrations to use the playlist.library instead of user follow
 - [ ] make sure user get the new libraries created after library drop
-- [ ] update the federation api to send the playlist_library info
+- [x] update the federation api : when we receive a fetch for a library the upload serializer need to know which lib (playlist lib or user lib)
+- [x] Support library.playlist_uploads in library scan -> add playlist_uploads in items in library federation viewset
+- [x] investigate library scan bug : don't delete old content of the lib (local cache?): we need to empty the playlist before the scan(not ideal but less work)
+- [ ] if the user change the upload to another built-in lib, make sure the upload is not delete (we would loose the playlist_library relation) but only updated.
+- [ ] enforce actor.libraries to only have three entries.
+- [ ] enforce upload.playlist_libraries to always be private
 
 ### Follow up
 
@@ -49,3 +60,5 @@ There is no other reason to share the playlit.library to remote.
 - [ ] Finish library drop (delete libraries endpoints)
 - [ ] Playlist discovery : fetch federation endpoint for playlists
 - [ ] Playlist discovery : add the playlist to my playlist collection = follow request to playlist
+- [ ] PLaylist Track activity (to avoid having to refetch the whole playlist)
+- [ ] Document : The user that want to federate need to activate remote activities in it's user settings. Even if the library is public the playlist activities will not be sended to remote -> We need to implement a followers activity setting

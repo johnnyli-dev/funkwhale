@@ -42,6 +42,7 @@ def migrate_libraries_to_playlist(apps, schema_editor):
             or library.name.startswith("playlist_")
             or Playlist.objects.filter(library=library).exists()
             or not federation_utils.is_local(library.fid)
+            or library.name in ["me", "instance", "everyone"]
         ):
             continue
 
@@ -74,7 +75,7 @@ def migrate_libraries_to_playlist(apps, schema_editor):
 
     # migrate uploads to new built-in libraries
     for actor in Actor.objects.all():
-        if not federation_utils.is_local(actor.fid):
+        if not federation_utils.is_local(actor.fid) or actor.name == "service":
             continue
 
         privacy_levels = ["me", "instance", "everyone"]
