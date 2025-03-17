@@ -28,6 +28,8 @@ def insert_tracks_to_playlist(apps, playlist, uploads):
             upload.library = None
             upload.save()
 
+    playlist.library.playlist_uploads.set(uploads)
+
 
 @transaction.atomic
 def migrate_libraries_to_playlist(apps, schema_editor):
@@ -38,8 +40,23 @@ def migrate_libraries_to_playlist(apps, schema_editor):
 
     for library in Library.objects.all():
         if (
+            not federation_utils.is_local(library.actor.fid)
+            or library.actor.name == "service"
+        ):
+            continue
+
+        if (
+            hasattr(library, "playlist")
+            and library.playlist
+            and library.uploads.all().exists()
+        ):
+            uploads = library.uploads.all()
+            with transaction.atomic():
+                insert_tracks_to_playlist(apps, library.playlist, uploads)
+            continue
+
+        if (
             Channel.objects.filter(library=library).exists()
-            or library.name.startswith("playlist_")
             or Playlist.objects.filter(library=library).exists()
             or not federation_utils.is_local(library.fid)
             or library.name in ["me", "instance", "everyone"]
@@ -68,7 +85,7 @@ def migrate_libraries_to_playlist(apps, schema_editor):
                 uploads = library.uploads.all()
                 with transaction.atomic():
                     insert_tracks_to_playlist(apps, playlist, uploads)
-                playlist.library.playlist_uploads.set(uploads)
+
         except Exception as e:
             print(f"An error occurred during library.playlist creation : {e}")
             continue
@@ -94,6 +111,7 @@ def migrate_libraries_to_playlist(apps, schema_editor):
             )
             for library in actor.libraries.filter(privacy_level=privacy_level):
                 library.uploads.all().update(library=build_in_lib)
+                library.delete
 
 
 class Migration(migrations.Migration):
