@@ -38,6 +38,9 @@ def migrate_libraries_to_playlist(apps, schema_editor):
     Actor = apps.get_model("federation", "Actor")
     Channel = apps.get_model("audio", "Channel")
 
+    to_instance_libs = []
+    to_public_libs = []
+    to_me_libs = []
     for library in Library.objects.all():
         if (
             not federation_utils.is_local(library.actor.fid)
@@ -86,6 +89,15 @@ def migrate_libraries_to_playlist(apps, schema_editor):
                 with transaction.atomic():
                     insert_tracks_to_playlist(apps, playlist, uploads)
 
+            if library.privacy_level == "me":
+                to_me_libs.append(library)
+            if library.privacy_level == "instance":
+                to_instance_libs.append(library)
+            if library.privacy_level == "everyone":
+                to_public_libs.append(library)
+
+            library.privacy_level = "me"
+            library.save()
         except Exception as e:
             print(f"An error occurred during library.playlist creation : {e}")
             continue
@@ -113,6 +125,35 @@ def migrate_libraries_to_playlist(apps, schema_editor):
                 library.uploads.all().update(library=build_in_lib)
                 library.delete
 
+            if privacy_level == "everyone":
+                for lib in to_public_libs:
+                    lib.uploads.all().update(library=build_in_lib)
+            if privacy_level == "instance":
+                for lib in to_instance_libs:
+                    lib.uploads.all().update(library=build_in_lib)
+            if privacy_level == "me":
+                for lib in to_me_libs:
+                    lib.uploads.all().update(library=build_in_lib)
+
+
+def check_succefull_migration(apps, schema_editor):
+    Actor = apps.get_model("federation", "Actor")
+    Playlist = apps.get_model("playlists", "Playlist")
+
+    for actor in Actor.objects.all():
+        not_build_in_libs = len(actor.playlists.all()) + len(
+            actor.libraries.filter(channel__isnull=False)
+        )
+        if len(actor.libraries.all()) - 2 != not_build_in_libs:
+            raise Exception(
+                "Incoherent library database state, check for errors in log and share them to the funkwhale team. Migration was abordted to prevent data loss"
+            )
+    for playlist in Playlist.objects.all():
+        if playlist.library.privacy_level != "me":
+            raise Exception(
+                "Incoherent playlist database state, check for errors in log and share them to the funkwhale team. Migration was abordted to prevent data loss"
+            )
+
 
 class Migration(migrations.Migration):
     dependencies = [
@@ -131,5 +172,8 @@ class Migration(migrations.Migration):
         ),
         migrations.RunPython(
             migrate_libraries_to_playlist, reverse_code=migrations.RunPython.noop
+        ),
+        migrations.RunPython(
+            check_succefull_migration, reverse_code=migrations.RunPython.noop
         ),
     ]
