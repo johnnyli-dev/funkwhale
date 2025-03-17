@@ -46,13 +46,11 @@ There is no other reason to share the playlit.library to remote.
 - [x] library and playlist scan delay are long (24h), force on ap update
 - [x] make sure only owned upload are added to the playlist.library
 - [x] update the "drop library" migrations to use the playlist.library instead of user follow
-- [ ] make sure user get the new libraries created after library drop
+- [x] make sure user get the new libraries created after library drop
 - [x] update the federation api : when we receive a fetch for a library the upload serializer need to know which lib (playlist lib or user lib)
 - [x] Support library.playlist_uploads in library scan -> add playlist_uploads in items in library federation viewset
 - [x] investigate library scan bug : don't delete old content of the lib (local cache?): we need to empty the playlist before the scan(not ideal but less work)
-- [ ] if the user change the upload to another built-in lib, make sure the upload is not delete (we would loose the playlist_library relation) but only updated.
-- [ ] enforce actor.libraries to only have three entries.
-- [ ] enforce upload.playlist_libraries to always be private
+- [x] check actor has only have three built-in libs and upload.playlist_libraries is private after migration
 
 ### Follow up
 
@@ -62,3 +60,4 @@ There is no other reason to share the playlit.library to remote.
 - [ ] Playlist discovery : add the playlist to my playlist collection = follow request to playlist
 - [ ] Playlist Track activity (to avoid having to refetch the whole playlist)
 - [ ] Document : The user that want to federate need to activate remote activities in it's user settings. Even if the library is public the playlist activities will not be sended to remote -> We need to implement a followers activity setting (#2362)
+- [ ] allow users to change the upload to another built-in lib, make sure the upload is not delete (we would loose the playlist_library relation) but only updated
