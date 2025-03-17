@@ -850,7 +850,7 @@ class Upload(models.Model):
     )
     playlist_libraries = models.ManyToManyField(
         "library",
-        null=True,
+        blank=True,
         related_name="playlist_uploads",
     )
 
