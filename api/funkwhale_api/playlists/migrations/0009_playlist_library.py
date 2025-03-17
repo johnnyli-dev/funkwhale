@@ -9,7 +9,7 @@ import uuid
 def add_uploads_to_pl_library(playlist, library):
     for plt in playlist.playlist_tracks.all():
         for upload in plt.track.uploads.filter(library__actor=playlist.actor):
-            library.playlist_uploads.add(upload)
+            library.uploads.add(upload)
 
 
 @transaction.atomic
@@ -31,7 +31,7 @@ def create_playlist_libraries(apps, schema_editor):
                     uuid=(new_uuid := uuid.uuid4()),
                     fid=federation_utils.full_url(
                         reverse(
-                            "federation:music:playlist-tracks-detail",
+                            "federation:music:libraries-detail",
                             kwargs={"uuid": new_uuid},
                         )
                     ),
