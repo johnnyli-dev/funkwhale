@@ -87,6 +87,7 @@ const headerGrid
 
     <Layout
       main
+      :inert="'collapsed' in props && props.collapsed"
       :style="`${
         'alignLeft' in props && props.alignLeft
           ? 'justify-content: start;'

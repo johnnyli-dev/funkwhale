@@ -3332,7 +3332,7 @@
         "tags": "Tags",
         "tracks": "Tracks",
         "rss": "RSS feeds",
-        "federation": "Federation"
+        "fetches": "Federation fetches"
       }
     },
     "admin": {
