@@ -2,7 +2,7 @@
 
 ### The Issue
 
-- Has a user I want to share a list of tracks privately to mmy friends
+- Has a user I want to share a list of tracks privately to my friends
 - Has a user I want to have a single container to curate my content (not playlist and libraries, only playlists)
 
 ### Proposed Solution
@@ -60,5 +60,5 @@ There is no other reason to share the playlit.library to remote.
 - [ ] Finish library drop (delete libraries endpoints)
 - [ ] Playlist discovery : fetch federation endpoint for playlists
 - [ ] Playlist discovery : add the playlist to my playlist collection = follow request to playlist
-- [ ] PLaylist Track activity (to avoid having to refetch the whole playlist)
-- [ ] Document : The user that want to federate need to activate remote activities in it's user settings. Even if the library is public the playlist activities will not be sended to remote -> We need to implement a followers activity setting
+- [ ] Playlist Track activity (to avoid having to refetch the whole playlist)
+- [ ] Document : The user that want to federate need to activate remote activities in it's user settings. Even if the library is public the playlist activities will not be sended to remote -> We need to implement a followers activity setting (#2362)
