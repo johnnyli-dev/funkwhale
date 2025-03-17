@@ -55,6 +55,7 @@ def get_playlist_page(playlist, page_url, actor):
         context={
             "playlist": playlist,
             "item_serializer": serializers.PlaylistTrackSerializer,
+            "conf": {"library": playlist.library},
         },
     )
     serializer.is_valid(raise_exception=True)
@@ -67,6 +68,8 @@ def get_playlist_page(playlist, page_url, actor):
     "playlist_scan",
 )
 def start_playlist_scan(playlist_scan):
+    playlist_scan.playlist.playlist_tracks.all().delete()
+
     try:
         data = get_playlist_data(playlist_scan.playlist.fid, actor=playlist_scan.actor)
     except Exception:
@@ -97,18 +100,30 @@ def start_playlist_scan(playlist_scan):
 )
 def scan_playlist_page(playlist_scan, page_url):
     data = get_playlist_page(playlist_scan.playlist, page_url, playlist_scan.actor)
-    tracks = []
+    plts = []
     for item_serializer in data["items"]:
         try:
-            track = item_serializer.save(playlist=playlist_scan.playlist.fid)
-            tracks.append(track)
+            plt = item_serializer.save(playlist=playlist_scan.playlist.fid)
+            # we get any upload owned by the playlist.actor and add a m2m with playlist_libraries
+            upload_qs = plt.track.uploads.filter(
+                library__actor=playlist_scan.playlist.actor
+            )
+            if not upload_qs:
+                logger.debug(
+                    f"Could not find a upload for the playlist track {plt.track.title}. Probably the \
+                    playlist.library library_scan failed or was not launched by inbox_update_playlist ?"
+                )
+            else:
+                upload_qs[0].playlist_libraries.add(playlist_scan.playlist.library)
+                logger.debug(f"Added {plt.track.title} to playlist library")
+            plts.append(plt)
         except Exception as e:
             logger.info(
                 f"Error while saving track to playlist {playlist_scan.playlist}: {e}"
             )
             continue
 
-    playlist_scan.processed_files = F("processed_files") + len(tracks)
+    playlist_scan.processed_files = F("processed_files") + len(plts)
     playlist_scan.modification_date = timezone.now()
     update_fields = ["modification_date", "processed_files"]
 

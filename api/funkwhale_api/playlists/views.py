@@ -170,7 +170,7 @@ class PlaylistViewSet(
         playlist.playlist_tracks.all().delete()
         playlist.save(update_fields=["modification_date"])
         playlist.library.uploads.filter().delete()
-        playlist.schedule_scan(playlist.actor)
+        playlist.schedule_scan(playlist.actor, force=True)
         return Response(status=204)
 
     def get_queryset(self):
