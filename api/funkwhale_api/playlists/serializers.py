@@ -53,9 +53,12 @@ class PlaylistSerializer(serializers.ModelSerializer):
         )
         read_only_fields = ["id", "modification_date", "creation_date"]
 
-    @extend_schema_field(OpenApiTypes.UUID)
+    @extend_schema_field(OpenApiTypes.URI)
     def get_library(self, obj):
-        return obj.library.fid
+        if obj.library:
+            return obj.library.fid
+        else:
+            return None
 
     @extend_schema_field(OpenApiTypes.BOOL)
     def get_is_playable(self, obj):

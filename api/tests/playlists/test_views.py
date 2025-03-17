@@ -197,8 +197,15 @@ def test_add_multiple_tracks_at_once_update_pl_library(
     for track in tracks:
         factories["music.Upload"](track=track, library__actor=actor)
 
+    track_already_in_playlist = factories["music.Track"]()
+    upload_already_in_playlist = factories["music.Upload"](
+        track=track_already_in_playlist, library__actor=actor
+    )
+    upload_already_in_playlist.playlist_libraries.add(playlist.library)
+
     track_ids = [t.id for t in tracks]
     track_ids.append(not_user_track.id)
+    track_ids.append(track_already_in_playlist.id)
     mocker.spy(playlist, "insert_many")
     url = reverse("api:v1:playlists-add", kwargs={"pk": playlist.pk})
     response = logged_in_api_client.post(url, {"tracks": track_ids})
@@ -209,7 +216,8 @@ def test_add_multiple_tracks_at_once_update_pl_library(
     assert not_user_upload not in playlist.library.uploads.all()
     for plt in playlist.playlist_tracks.all():
         for upload in playlist.library.uploads.all():
-            upload.tracks.filter(id=plt.track.id).exists()
+            assert upload.tracks.filter(id=plt.track.id).exists()
+            assert len(upload.playlist_libraries.all()) == 1
 
 
 def test_honor_max_playlist_size(factories, mocker, logged_in_api_client, preferences):

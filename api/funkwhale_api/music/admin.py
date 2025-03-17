@@ -1,5 +1,4 @@
 from funkwhale_api.common import admin
-from funkwhale_api.playlists import models as playlist_models
 
 from . import models
 
@@ -85,9 +84,9 @@ class UploadAdmin(admin.ModelAdmin):
     def formfield_for_manytomany(self, db_field, request, **kwargs):
         if db_field.name == "playlist_libraries":
             object_id = request.resolver_match.kwargs.get("object_id")
-            kwargs["queryset"] = playlist_models.Playlist.objects.filter(
-                playlist_tracks__track__uploads=object_id
-            )
+            kwargs["queryset"] = models.Library.objects.filter(
+                playlist_uploads=object_id
+            ).distinct()
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
 

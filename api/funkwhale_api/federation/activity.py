@@ -346,6 +346,7 @@ def activity_pass_object_privacy_level(context, routing):
     if object_type in MUSIC_OBJECT_TYPE:
         return True
 
+    # to do : support sending activity to followers only
     if object and obj_privacy_level and obj_privacy_level in ["me", "instance"]:
         return False
 
