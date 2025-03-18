@@ -99,6 +99,7 @@ def migrate_libraries_to_playlist(apps, schema_editor):
                 to_public_libs.append(library)
 
             library.privacy_level = "me"
+            library.playlist = playlist
             library.save()
         except Exception as e:
             print(f"An error occurred during library.playlist creation : {e}")
@@ -161,8 +162,7 @@ def check_succefull_migration(apps, schema_editor):
 
         elif actor.playlists.filter(library__isnull=True).count() > 0:
             raise Exception(
-                f"Incoherent playlist database state : all playlists do not have lib or too many libs\
-                    actor.playlists.filter(library__isnull=True).count() = {actor.playlists.filter(library__isnull=True).count()} "
+                f"Incoherent playlist database state : all local playlists do not have lib or too many libs"
             )
         elif actor.libraries.count() - 3 != not_build_in_libs or (
             hasattr(actor, "channel") and actor.libraries.count() > 1
@@ -171,7 +171,7 @@ def check_succefull_migration(apps, schema_editor):
                 f"Incoherent library database state, check for errors in log and share them to the funkwhale team. Migration was abordted to prevent data loss.\
                     actor libs = {actor.libraries.count()} and acto not built-in lib = {not_build_in_libs} \
                     and acto pl ={actor.playlists.count()} and not channel lib = {actor.libraries.filter(channel__isnull=False).count()} \
-                    and {actor.name} actor_playlist_lib {actor_playlist_lib}"
+                    and actor.nae = {actor.name}"
             )
     for playlist in Playlist.objects.all():
         if not federation_utils.is_local(playlist.fid):
