@@ -944,6 +944,9 @@ def get_additional_fields(data):
         v = data.get(field, UNSET)
         if v == UNSET:
             continue
+        # in some cases we use the serializer context to pass objects instances, we don't want to add them
+        if not isinstance(v, str) or isinstance(v, dict):
+            continue
         additional_fields[field] = v
 
     return additional_fields
@@ -2434,7 +2437,7 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
         if not actor.is_local:
             ap_to_fw_data["privacy_level"] = (
                 contexts.AS.Public
-                if validated_data["privacy_level"] == "everyone"
+                if validated_data.get("privacy_level", "") == "everyone"
                 else ""
             )
 
