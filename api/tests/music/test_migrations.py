@@ -104,7 +104,6 @@ def test_migrate_libraries_to_playlist(migrator):
     Library = music_apps.get_model("music", "Library")
     Upload = music_apps.get_model("music", "Upload")
     Playlist = music_apps.get_model("playlists", "Playlist")
-    Plt = music_apps.get_model("playlists", "PlaylistTrack")
 
     # Create data
     d = settings.FEDERATION_HOSTNAME
@@ -125,6 +124,15 @@ def test_migrate_libraries_to_playlist(migrator):
         uuid=uuid4(),
         description="This is a description",
     )
+    Library.objects.create(
+        name="me",
+        actor=actor,
+        creation_date=now(),
+        privacy_level="me",
+        uuid=uuid4(),
+        description="This is a description",
+        fid=f"http://{d}/mylocallob",
+    )
 
     library_not_local = Library.objects.create(
         name="This should not becane playlist name",
@@ -136,22 +144,6 @@ def test_migrate_libraries_to_playlist(migrator):
         description="This is a description recalling to eat the rich",
     )
 
-    playlist = Playlist.objects.create(
-        name="This should becane a library name",
-        fid="https://asupernotlocal.acab/federation/music/playlist/8505207e-45da-449a-9ec8-ed12a848fcea",
-        actor=actor,
-        creation_date=now(),
-        privacy_level="everyone",
-        uuid=uuid4(),
-    )
-
-    playlist_not_local = Playlist.objects.create(
-        name="This should not becane a library name",
-        actor=target_actor,
-        creation_date=now(),
-        privacy_level="everyone",
-        uuid=uuid4(),
-    )
     Track.objects.create()
     Track.objects.create()
     track = Track.objects.create()
@@ -167,13 +159,29 @@ def test_migrate_libraries_to_playlist(migrator):
     Upload.objects.create(library=library_not_local, track=track),
     Upload.objects.create(library=library_not_local, track=track2),
     Upload.objects.create(library=library_not_local, track=track3),
+    # Plt = music_apps.get_model("playlists", "PlaylistTrack")
+    # playlist = Playlist.objects.create(
+    #     name="This should becane a library name",
+    #     fid="https://asupernotlocal.acab/federation/music/playlist/8505207e-45da-449a-9ec8-ed12a848fcea",
+    #     actor=actor,
+    #     creation_date=now(),
+    #     privacy_level="everyone",
+    #     uuid=uuid4(),
+    # )
 
-    Plt.objects.create(playlist=playlist, track=track)
-    Plt.objects.create(
-        playlist=playlist_not_local,
-        track=track,
-        fid="https://asupernotlocal.acab/federation/music/playlistttrack/8505207e-",
-    )
+    # playlist_not_local = Playlist.objects.create(
+    #     name="This should not becane a library name",
+    #     actor=target_actor,
+    #     creation_date=now(),
+    #     privacy_level="everyone",
+    #     uuid=uuid4(),
+    # )
+    # Plt.objects.create(playlist=playlist, track=track)
+    # Plt.objects.create(
+    #     playlist=playlist_not_local,
+    #     track=track,
+    #     fid="https://asupernotlocal.acab/federation/music/playlistttrack/8505207e-",
+    # )
 
     library_follow = LibraryFollow.objects.create(
         uuid=uuid4(),
@@ -203,6 +211,10 @@ def test_migrate_libraries_to_playlist(migrator):
     assert playlist.creation_date == library.creation_date
     assert playlist.privacy_level == library.privacy_level
     assert playlist.description == library.description
+
+    # Verify Playlist me creation skipped
+    assert not Playlist.objects.filter(name="me")
+    assert playlist.actor.libraries.filter(name="me").count() == 1
 
     # Verify PlaylistTrack creation
     playlist_tracks = PlaylistTrack.objects.filter(playlist=playlist).order_by("index")
