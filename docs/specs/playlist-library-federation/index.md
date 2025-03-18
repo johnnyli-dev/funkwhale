@@ -51,13 +51,15 @@ There is no other reason to share the playlit.library to remote.
 - [x] Support library.playlist_uploads in library scan -> add playlist_uploads in items in library federation viewset
 - [x] investigate library scan bug : don't delete old content of the lib (local cache?): we need to empty the playlist before the scan(not ideal but less work)
 - [x] check actor has only have three built-in libs and upload.playlist_libraries is private after migration
+- [x] Playlist discovery : fetch federation endpoint for playlists
+- [ ] Seem like the federation fetch (either with fetch endpoint or retreive_ap_obj) is deleting the `privacy_level` since `audience` can only be public or null. Avoid `privacy_level` to be updated if it a local playlist.
 
 ### Follow up
 
 - [ ] Add the frontend playlist button in the new ui
-- [ ] Finish library drop (delete libraries endpoints)
-- [ ] Playlist discovery : fetch federation endpoint for playlists
-- [ ] Playlist discovery : add the playlist to my playlist collection = follow request to playlist
-- [ ] Playlist Track activity (to avoid having to refetch the whole playlist)
+- [ ] Playlist discovery : display playlist fid in the frontend
 - [ ] Document : The user that want to federate need to activate remote activities in it's user settings. Even if the library is public the playlist activities will not be sended to remote -> We need to implement a followers activity setting (#2362)
 - [ ] allow users to change the upload to another built-in lib, make sure the upload is not delete (we would loose the playlist_library relation) but only updated
+
+- [ ] Playlist discovery : add the playlist to my playlist collection = follow request to playlist
+- [ ] Playlist Track activity (to avoid having to refetch the whole playlist)

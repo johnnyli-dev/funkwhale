@@ -13,6 +13,7 @@ from funkwhale_api.audio import models as audio_models
 from funkwhale_api.common import fields as common_fields
 from funkwhale_api.common import serializers as common_serializers
 from funkwhale_api.music import models as music_models
+from funkwhale_api.playlists import models as playlist_models
 from funkwhale_api.users import serializers as users_serializers
 
 from . import filters, models
@@ -200,6 +201,7 @@ FETCH_OBJECT_CONFIG = {
     "upload": {"queryset": music_models.Upload.objects.all(), "id_attr": "uuid"},
     "account": {"queryset": models.Actor.objects.all(), "id_attr": "full_username"},
     "channel": {"queryset": audio_models.Channel.objects.all(), "id_attr": "uuid"},
+    "playlist": {"queryset": playlist_models.Playlist.objects.all(), "id_attr": "uuid"},
 }
 FETCH_OBJECT_FIELD = common_fields.GenericRelation(FETCH_OBJECT_CONFIG)
 
