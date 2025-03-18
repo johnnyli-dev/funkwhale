@@ -39,7 +39,8 @@ class PlaylistSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Playlist
         fields = (
-            "id",
+            "uuid",
+            "fid",
             "name",
             "actor",
             "modification_date",
@@ -53,7 +54,7 @@ class PlaylistSerializer(serializers.ModelSerializer):
             "description",
             "library",
         )
-        read_only_fields = ["id", "modification_date", "creation_date"]
+        read_only_fields = ["uuid", "fid", "modification_date", "creation_date"]
 
     @extend_schema_field(OpenApiTypes.URI)
     def get_library(self, obj):
