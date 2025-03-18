@@ -100,7 +100,7 @@ class Playlist(federation_models.FederationMixin):
         return self.name
 
     def get_absolute_url(self):
-        return f"/library/playlists/{self.pk}"
+        return f"/library/playlists/{self.uuid}"
 
     def get_federation_id(self):
         if self.fid:
