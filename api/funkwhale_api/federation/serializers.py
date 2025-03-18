@@ -940,7 +940,7 @@ OBJECT_SERIALIZERS = {t: ObjectSerializer for t in activity.OBJECT_TYPES}
 def get_additional_fields(data):
     UNSET = object()
     additional_fields = {}
-    for field in ["name", "summary"]:
+    for field in ["name", "summary", "library", "audience", "published"]:
         v = data.get(field, UNSET)
         if v == UNSET:
             continue
@@ -2399,7 +2399,6 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
             "name": playlist.name,
             "attributedTo": playlist.actor.fid,
             "published": playlist.creation_date.isoformat(),
-            "audience": playlist.privacy_level,
             "library": playlist.library.fid,
         }
         payload["audience"] = (
@@ -2430,9 +2429,15 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
             "actor": actor,
             "name": validated_data["name"],
             "creation_date": validated_data["published"],
-            "privacy_level": validated_data["audience"],
             "library": library,
         }
+        if not actor.is_local:
+            ap_to_fw_data["privacy_level"] = (
+                contexts.AS.Public
+                if validated_data["privacy_level"] == "everyone"
+                else ""
+            )
+
         playlist, created = playlists_models.Playlist.objects.update_or_create(
             defaults=ap_to_fw_data,
             **{
@@ -2445,16 +2450,8 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
 
         return playlist
 
-    def validate(self, data):
-        validated_data = super().validate(data)
-        if validated_data["audience"] not in [
-            "https://www.w3.org/ns/activitystreams#Public",
-            "everyone",
-        ]:
-            raise serializers.ValidationError("Privacy_level must be everyone")
-
-        validated_data["audience"] = "everyone"
-        return validated_data
+    def update(self, instance, validated_data):
+        return self.create(validated_data)
 
 
 class PlaylistCollectionSerializer(PaginatedCollectionSerializer):
@@ -2474,6 +2471,8 @@ class PlaylistCollectionSerializer(PaginatedCollectionSerializer):
                 "tracks",
             ),
             "type": "Playlist",
+            "library": playlist.library.fid,
+            "published": playlist.creation_date.isoformat(),
         }
         r = super().to_representation(conf)
         return r
