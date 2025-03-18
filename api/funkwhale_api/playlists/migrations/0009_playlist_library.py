@@ -3,6 +3,7 @@ from django.db import migrations, models, transaction
 from funkwhale_api.federation import utils as federation_utils
 from django.urls import reverse
 import uuid
+from django.conf import settings
 
 
 def add_uploads_to_pl_library(playlist, library):
@@ -15,9 +16,13 @@ def add_uploads_to_pl_library(playlist, library):
 def create_playlist_libraries(apps, schema_editor):
     Playlist = apps.get_model("playlists", "Playlist")
     Library = apps.get_model("music", "Library")
+    Actor = apps.get_model("federation", "Actor")
+    playlist_with_lib_count = 0
 
     for playlist in Playlist.objects.all():
-        if not federation_utils.is_local(playlist.fid):
+        if not federation_utils.is_local(playlist.fid) or not federation_utils.is_local(
+            playlist.actor.fid
+        ):
             continue
         library = playlist.library
         if not library:
@@ -46,6 +51,18 @@ def create_playlist_libraries(apps, schema_editor):
                       to enforce one lib per playlist"
                 )
                 raise e
+        playlist_with_lib_count = playlist_with_lib_count + 1
+        local_actors = Actor.objects.filter(domain_id=settings.FEDERATION_HOSTNAME)
+
+        if (
+            Library.objects.filter(
+                playlist__isnull=False, actor__in=local_actors
+            ).count()
+            != playlist_with_lib_count
+        ):
+            raise Exception(
+                "Should have the same amount of local playlist and libraries with playlist"
+            )
 
 
 class Migration(migrations.Migration):
