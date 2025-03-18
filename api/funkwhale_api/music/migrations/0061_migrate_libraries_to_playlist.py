@@ -144,7 +144,7 @@ def check_succefull_migration(apps, schema_editor):
         not_build_in_libs = len(actor.playlists.all()) + len(
             actor.libraries.filter(channel__isnull=False)
         )
-        if len(actor.libraries.all()) - 2 != not_build_in_libs:
+        if len(actor.libraries.all()) - 3 != not_build_in_libs:
             raise Exception(
                 "Incoherent library database state, check for errors in log and share them to the funkwhale team. Migration was abordted to prevent data loss"
             )
