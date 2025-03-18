@@ -4,6 +4,8 @@ import { computed } from 'vue'
 
 import EditsCardList from '~/components/manage/library/EditsCardList.vue'
 
+import Header from '~/components/ui/Header.vue'
+
 interface Props {
   defaultQuery?: string
 }
@@ -19,16 +21,13 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <main v-title="labels.title">
-    <section class="ui vertical stripe segment">
-      <edits-card-list
-        :update-url="true"
-        :default-query="defaultQuery"
-      >
-        <h2 class="ui header">
-          {{ t('views.admin.library.EditsList.header.edits') }}
-        </h2>
-      </edits-card-list>
-    </section>
-  </main>
+  <Header
+    align-left
+    no-items
+    :h1="t('views.admin.library.EditsList.header.edits')"
+  />
+  <edits-card-list
+    :update-url="true"
+    :default-query="defaultQuery"
+  />
 </template>
