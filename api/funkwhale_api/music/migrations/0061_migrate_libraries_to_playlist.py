@@ -155,17 +155,15 @@ def check_succefull_migration(apps, schema_editor):
             actor.playlists.count()
             + actor.libraries.filter(channel__isnull=False).count()
         )
-        actor_playlist_lib = actor.playlists.filter(library__isnull=False).count()
-
-        if actor.playlists.count() != actor_playlist_lib:
-            raise Exception(
-                f"Incoherent playlist database state : all playlists do not have lib or too many libs\
-                    actor_playlist_lib = {actor_playlist_lib} actor.playlists.count()={actor.playlists.count()}"
-            )
 
         if actor.name == "service" or not federation_utils.is_local(actor.fid):
             continue
 
+        elif actor.playlists.filter(library__isnull=True).count() > 0:
+            raise Exception(
+                f"Incoherent playlist database state : all playlists do not have lib or too many libs\
+                    actor.playlists.filter(library__isnull=True).count() = {actor.playlists.filter(library__isnull=True).count()} "
+            )
         elif actor.libraries.count() - 3 != not_build_in_libs or (
             hasattr(actor, "channel") and actor.libraries.count() > 1
         ):
