@@ -18,14 +18,14 @@ const size = ref(32)
 </style>
 
 ```ts
-import Spacer from "~/components/ui/Spacer.vue";
+import Spacer from '~/components/ui/Spacer.vue'
 ```
 
 # Spacer
 
 Add a 16px gap between adjacent items.
 
-##### Without spacer:
+##### Without spacer
 
 <Layout flex>
 
@@ -43,7 +43,7 @@ Add a 16px gap between adjacent items.
 
 </Layout>
 
-##### With spacer:
+##### With spacer
 
 <Layout flex>
 
@@ -61,7 +61,7 @@ Add a 16px gap between adjacent items.
 
 </Layout>
 
-##### Spacers can also be added for horizontal space:
+##### Spacers can also be added for horizontal space
 
 <Layout flex>
 

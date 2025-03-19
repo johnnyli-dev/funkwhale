@@ -102,7 +102,7 @@ const user: User = {
 </script>
 
 ```ts
-import Section from "~/components/ui/Section.vue";
+import Section from '~/components/ui/Section.vue'
 ```
 
 # Layout section

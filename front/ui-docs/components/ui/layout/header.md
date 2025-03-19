@@ -6,7 +6,7 @@ import Button from '~/components/ui/Button.vue'
 </script>
 
 ```ts
-import Header from "~/components/ui/Header.vue";
+import Header from '~/components/ui/Header.vue'
 ```
 
 # Page header

@@ -5,7 +5,7 @@ import Button from "~/components/ui/Button.vue"; // Need to import this, else vi
 </script>
 
 ```ts
-import Table from "~/components/ui/Table.vue";
+import Table from '~/components/ui/Table.vue'
 ```
 
 # Table
