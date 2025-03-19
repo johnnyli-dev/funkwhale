@@ -20,9 +20,7 @@ def create_playlist_libraries(apps, schema_editor):
     playlist_with_lib_count = 0
 
     for playlist in Playlist.objects.all():
-        if not federation_utils.is_local(playlist.fid) or not federation_utils.is_local(
-            playlist.actor.fid
-        ):
+        if not federation_utils.is_local(playlist.actor.fid):
             continue
         library = playlist.library
         if not library:
