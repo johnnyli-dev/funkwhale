@@ -10,7 +10,7 @@ import { useStore } from '~/store'
 import FileUpload from 'vue-upload-component'
 
 const props = defineProps<{
-    channel: components['schemas']['Channel']['uuid'];
+    channel?: components['schemas']['Channel']['uuid'];
 }>()
 
 const { get } = useCookies()
@@ -94,6 +94,7 @@ export default { inheritAttrs: false }
   <file-upload
     ref="upload"
     v-bind="$attrs"
+    :class="$style.uploader"
     :post-action="store.getters['instance/absoluteUrl']('/api/v2/uploads/')"
     :multiple="true"
     :thread="1"
@@ -106,3 +107,10 @@ export default { inheritAttrs: false }
     <slot />
   </file-upload>
 </template>
+
+<style module lang="scss">
+  .uploader label {
+    background: transparent;
+    cursor: pointer;
+  }
+</style>

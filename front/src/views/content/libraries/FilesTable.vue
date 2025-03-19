@@ -28,6 +28,8 @@ import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 import Loader from '~/components/ui/Loader.vue'
 
+// This is the 'processing' tab in the old upload process
+
 interface Events {
   (e: 'fetch-start'): void
 }
@@ -141,17 +143,6 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
 <template>
   <Layout form>
     <div class="fields">
-      <div class="ui six wide field">
-        <form @submit.prevent="console.log(search);query = search">
-          <Input
-            id="files-search"
-            v-model="search"
-            search
-            :label="t('views.content.libraries.FilesTable.label.search')"
-            :placeholder="labels.searchPlaceholder"
-          />
-        </form>
-      </div>
       <div class="field">
         <label for="import-status">
           {{ t('views.content.libraries.FilesTable.label.importStatus') }}

@@ -18,7 +18,7 @@ interface Action {
   label: string
   isDangerous?: boolean
   allowAll?: boolean
-  confirmColor?: string
+  confirmColor?: 'success' | 'danger'
   confirmationMessage?: string
   filterChackable?: (item: any) => boolean
 }
@@ -60,6 +60,13 @@ const checkable = computed(() => {
     .filter(currentAction.value.filterChackable ?? (() => true))
     .map(item => item[props.idField] as string)
 })
+
+// objects is `any`.
+// Can we narrow down this type?
+// TODO: Search `action-table` globally and narrow all
+// `objectsData` props
+
+// Type Custom = A | B | C
 
 const objects = computed(() => props.objectsData.results.map(object => {
   return props.customObjects.find(custom => custom[props.idField] === object[props.idField])
@@ -178,27 +185,27 @@ const gridColumns = computed(() => {
     columns += 1
   }
 
-  return Array.from({ length: columns }, () => 'auto' as 'auto')
+  return Array.from({ length: columns }, () => 'auto' as const)
 })
 </script>
 
 <template>
   <div class="table-wrapper component-action-table">
-      <Table
+    <Table
       v-if="objectsData.count > 0"
       :grid-template-columns="gridColumns"
       class="ui compact very basic unstackable table"
-      >
+    >
       <template #header>
         <label v-if="actions.length > 0">
           <div class="ui checkbox">
             <!-- TODO (wvffle): Check if we don't have to migrate to v-model -->
             <input
-            type="checkbox"
-            :aria-label="labels.selectAllItems"
-            :disabled="checkable.length === 0"
-            :checked="checkable.length > 0 && checked.length === checkable.length"
-            @change="toggleCheckAll"
+              type="checkbox"
+              :aria-label="labels.selectAllItems"
+              :disabled="checkable.length === 0"
+              :checked="checkable.length > 0 && checked.length === checkable.length"
+              @change="toggleCheckAll"
             >
           </div>
         </label>
@@ -209,14 +216,16 @@ const gridColumns = computed(() => {
         v-if="actionUrl && actions.length > 0 || refreshable"
         :style="{ gridColumn: `span ${gridColumns.length}`, height: '128px' }"
       >
-
         <Layout
+          v-if="actionUrl && actions.length > 0"
           stack
           no-gap
-          v-if="actionUrl && actions.length > 0"
         >
           <label for="actions-select">{{ t('components.common.ActionTable.label.actions') }}</label>
-          <Layout flex class="ui form">
+          <Layout
+            flex 
+            class="ui form"
+          >
             <select
               id="actions-select"
               v-model="currentActionName"
@@ -331,8 +340,8 @@ const gridColumns = computed(() => {
         <Spacer grow />
 
         <Layout
-          label
           v-if="refreshable"
+          label
           class="right floated"
         >
           <span v-if="needsRefresh">
@@ -343,10 +352,10 @@ const gridColumns = computed(() => {
             icon="bi-arrow-clockwise"
             :title="labels.refresh"
             :aria-label="labels.refresh"
-            @click="$emit('refresh')"
             style="align-self: end;"
+            @click="$emit('refresh')"
           >
-            {{  labels.refresh }}
+            {{ labels.refresh }}
           </Button>
         </Layout>
       </div>
