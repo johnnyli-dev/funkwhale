@@ -9,6 +9,7 @@ import useLogger from '~/composables/useLogger'
 import { useI18n } from 'vue-i18n'
 
 import Section from '~/components/ui/Section.vue'
+import Layout from '~/components/ui/Layout.vue'
 import Toggle from '~/components/ui/Toggle.vue'
 import Input from '~/components/ui/Input.vue'
 import Alert from '~/components/ui/Alert.vue'
@@ -117,28 +118,6 @@ const save = async () => {
       style="grid-column: 1 / -1;"
       @submit.prevent="save"
     >
-      <Alert
-        v-if="errors.length > 0"
-        red
-      >
-        <h4 class="header">
-          {{ t('components.admin.SettingsGroup.header.error') }}
-        </h4>
-        <ul class="list">
-          <li
-            v-for="(error, key) in errors"
-            :key="key"
-          >
-            {{ error }}
-          </li>
-        </ul>
-      </Alert>
-      <Alert
-        v-if="result"
-        green
-      >
-        {{ t('components.admin.SettingsGroup.message.success') }}
-      </Alert>
       <Spacer :size="16" />
       <div
         v-for="(setting, key) in settings"
@@ -255,13 +234,40 @@ const save = async () => {
         </div>
         <Spacer />
       </div>
-      <Button
-        type="submit"
-        :class="['ui', {'loading': isLoading}, 'right', 'floated', 'success', 'button']"
-        primary
+      <Layout flex>
+        <Spacer grow />
+        <Button
+          type="submit"
+          :class="[{'loading': isLoading}]"
+          primary
+        >
+          {{ t('components.admin.SettingsGroup.button.save') }}
+        </Button>
+      </Layout>
+      <Spacer />
+      <Alert
+        v-if="errors.length > 0"
+        red
       >
-        {{ t('components.admin.SettingsGroup.button.save') }}
-      </Button>
+        <h4 class="header">
+          {{ group.label }}:
+          {{ t('components.admin.SettingsGroup.header.error') }}
+        </h4>
+        <ul class="list">
+          <li
+            v-for="(error, key) in errors"
+            :key="key"
+          >
+            {{ error }}
+          </li>
+        </ul>
+      </Alert>
+      <Alert
+        v-if="result"
+        green
+      >
+        {{ t('components.admin.SettingsGroup.message.success') }}
+      </Alert>
     </form>
   </Section>
   <Spacer />
