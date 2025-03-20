@@ -69,7 +69,7 @@ const headerGrid
           ghost
           thin-font
           align-self="baseline"
-          :align-text="'collapsed' in props ? 'start' : undefined"
+          :align-text="'collapsed' in props ? 'left' : undefined"
           :aria-pressed="props.collapsed === false || undefined"
           :class="{
             [$style.action]: true,
