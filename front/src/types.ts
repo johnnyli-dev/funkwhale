@@ -68,9 +68,8 @@ export type Cover = components['schemas']['CoverField']
 export type RateLimitStatus = components['schemas']['RateLimit']['scopes'][number]
 export type PaginatedAlbumList = components['schemas']['PaginatedAlbumList']
 export type PaginatedChannelList = components['schemas']['PaginatedChannelList']
-export type SimpleArtist = components['schemas']['SimpleArtist']
 
-export type Artist = components['schemas']['SimpleArtist']
+export type Artist = components['schemas']['Artist']
 
 export type PrivacyLevel = components['schemas']['LibraryPrivacyLevelEnum']
 

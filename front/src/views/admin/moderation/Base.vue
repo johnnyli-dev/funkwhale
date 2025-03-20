@@ -31,7 +31,7 @@ fetchNodeInfo()
 </script>
 
 <template>
-<!-- TODO: Replace with Tabs component -->
+  <!-- TODO: Replace with Tabs component -->
   <Layout
     v-title="labels.moderation"
     main

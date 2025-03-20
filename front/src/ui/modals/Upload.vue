@@ -74,7 +74,7 @@ const channelUpload = ref()
 <template>
   <Modal
     v-model="isOpen"
-    :cancel="t('components.channels.UploadModal.button.cancel')"
+    :cancel="t('components.channels.UploadModal.button.close')"
     :title="modalTitle"
   >
     <!-- Page content -->
@@ -181,6 +181,7 @@ const channelUpload = ref()
         v-if="channelUpload"
         :on-click="() => channelUpload.publish()"
       >
+        <!-- Set update import_metadata from 'draft' to 'public' -->
         {{ t('components.channels.UploadModal.button.publish') }}
       </Button>
     </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { type operations } from '~/generated/types.ts'
+import type { components, operations } from '~/generated/types.ts'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Card from '~/components/ui/Card.vue'
@@ -13,7 +13,7 @@ const albums = ref([] as Album[])
 const tracks = ref([] as Track[])
 
 interface Props {
-  artist: Artist;
+  artist: Artist | components['schemas']['ArtistWithAlbums'];
 }
 
 const { t } = useI18n()
@@ -56,10 +56,10 @@ const { artist } = props
     </template>
 
     <template #footer>
-      <span v-if="artist.content_category === 'music'">
+      <span v-if="artist.content_category === 'music' && 'tracks_count' in artist">
         {{ t('components.audio.artist.Card.meta.tracks', artist.tracks_count) }}
       </span>
-      <span v-else>
+      <span v-else-if="'tracks_count' in artist">
         {{ t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
       </span>
       <Spacer style="flex-grow: 1" />

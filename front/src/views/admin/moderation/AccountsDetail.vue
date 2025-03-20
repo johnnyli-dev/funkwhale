@@ -167,7 +167,7 @@ const updatePolicy = (newPolicy: InstancePolicy) => {
         <Layout flex>
           <h2 class="ui header">
             <i class="bi-person-circle" />
-              {{ object.full_username }}
+            {{ object.full_username }}
             <div class="sub header">
               <template v-if="object.user">
                 <span class="ui tiny accent label">
