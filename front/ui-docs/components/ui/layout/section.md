@@ -99,6 +99,8 @@ const user: User = {
   is_superuser: true,
   privacy_level: "everyone"
 }
+
+const sections = ref<boolean[]>([false, false, false])
 </script>
 
 ```ts
@@ -238,13 +240,13 @@ Note the spacer above the layout. By default, sections begin at the baseline of 
 <Layout stack gap-64 class="preview" style="margin: 0 -40px; padding: 0 25px;">
 
 <Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'Documentation on Cards', to:'../card' }">
-    <Card small title="Relatively Long Album Name">
+    <Card small default solid raised title="Relatively Long Album Name">
         Artist Name
     </Card>
-    <Card small title="Relatively Long Album Name">
+    <Card small default solid raised title="Relatively Long Album Name">
         Artist Name
     </Card>
-    <Card small title="Relatively Long Album Name">
+    <Card small default solid raised title="Relatively Long Album Name">
         Artist Name
     </Card>
 </Section>
@@ -256,6 +258,48 @@ Note the spacer above the layout. By default, sections begin at the baseline of 
 </Section>
 
 </Layout>
+
+## Collapse and expand the section
+
+By adding either `collapse` or `expand` to the props, you add Accordion behavior to the section.
+The heading will become clickable.
+
+```ts
+const sections = ref([false, false, false])
+```
+
+```vue-html
+<Section
+  v-for="(section, index) in sections"
+  :key="`${index}${section}`"
+  :h3="`Section ${index} (${section})`"
+  v-bind="
+    section
+      ? { collapse: () => { console.log('collapse!'); sections[index] = false } }
+      : { expand: () => { console.log('expand!'); sections[index] = true } }
+  "
+>
+  Content {{ section }}
+</Section>
+```
+
+<Section
+  v-for="(section, index) in sections"
+  :key="`${index}${section}`"
+  :h3="`Section ${index}`"
+  align-left
+  no-items
+  v-bind="
+    section
+      ? { collapse: () => { console.log('collapse!'); sections[index] = false } }
+      : { expand: () => { console.log('expand!'); sections[index] = true } }
+  "
+>
+  <Card
+    title="Content"
+    full
+  />
+</Section>
 
 ## Responsivity
 
