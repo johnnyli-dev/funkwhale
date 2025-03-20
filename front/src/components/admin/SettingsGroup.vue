@@ -8,7 +8,7 @@ import { useStore } from '~/store'
 import useLogger from '~/composables/useLogger'
 import { useI18n } from 'vue-i18n'
 
-import Layout from '~/components/ui/Layout.vue'
+import Section from '~/components/ui/Section.vue'
 import Toggle from '~/components/ui/Toggle.vue'
 import Input from '~/components/ui/Input.vue'
 import Alert from '~/components/ui/Alert.vue'
@@ -106,157 +106,164 @@ const save = async () => {
 </script>
 
 <template>
-  <Layout
-    :id="group.id"
-    form
-    class="ui form component-settings-group"
-    @submit.prevent="save"
+  <Section
+    align-left
+    no-items
+    :h2="group.label"
   >
-    <h2>
-      {{ group.label }}
-    </h2>
-    <Alert
-      v-if="errors.length > 0"
-      red
+    <form
+      :id="group.id"
+      class="ui form component-settings-group"
+      style="grid-column: 1 / -1;"
+      @submit.prevent="save"
     >
-      <h4 class="header">
-        {{ t('components.admin.SettingsGroup.header.error') }}
-      </h4>
-      <ul class="list">
-        <li
-          v-for="(error, key) in errors"
-          :key="key"
-        >
-          {{ error }}
-        </li>
-      </ul>
-    </Alert>
-    <Alert
-      v-if="result"
-      green
-    >
-      {{ t('components.admin.SettingsGroup.message.success') }}
-    </Alert>
-    <div
-      v-for="(setting, key) in settings"
-      :key="key"
-      class="ui field"
-    >
-      <template v-if="setting.field.widget.class !== 'CheckboxInput'">
-        <label :for="setting.identifier">{{ setting.verbose_name }}</label>
-        <p v-if="setting.help_text">
-          {{ setting.help_text }}
-        </p>
-      </template>
-      <content-form
-        v-if="setting.fieldType === 'markdown'"
-        v-bind="setting.fieldParams"
-        v-model="values[setting.identifier]"
-      />
-      <!-- eslint-disable vue/valid-v-model -->
-      <signup-form-builder
-        v-else-if="setting.fieldType === 'formBuilder'"
-        v-model="values[setting.identifier] as Form"
-        :signup-approval-enabled="!!values.moderation__signup_approval_enabled"
-      />
-      <!-- eslint-enable vue/valid-v-model -->
-      <Input
-        v-else-if="setting.field.widget.class === 'PasswordInput'"
-        v-model="values[setting.identifier]"
-        password
-        type="password"
-        class="ui input"
-      />
-      <Input
-        v-else-if="setting.field.widget.class === 'TextInput'"
-        v-model="values[setting.identifier]"
-        type="text"
-        class="ui input"
-      />
-      <Input
-        v-else-if="setting.field.class === 'IntegerField'"
-        v-model.number="values[setting.identifier]"
-        type="number"
-        class="ui input"
-      />
-      <!-- eslint-disable vue/valid-v-model -->
-      <textarea
-        v-else-if="setting.field.widget.class === 'Textarea'"
-        v-model="values[setting.identifier] as string"
-        type="text"
-        class="ui input"
-      />
-      <!-- eslint-enable vue/valid-v-model -->
-      <div
-        v-else-if="setting.field.widget.class === 'CheckboxInput'"
+      <Alert
+        v-if="errors.length > 0"
+        red
       >
+        <h4 class="header">
+          {{ t('components.admin.SettingsGroup.header.error') }}
+        </h4>
+        <ul class="list">
+          <li
+            v-for="(error, key) in errors"
+            :key="key"
+          >
+            {{ error }}
+          </li>
+        </ul>
+      </Alert>
+      <Alert
+        v-if="result"
+        green
+      >
+        {{ t('components.admin.SettingsGroup.message.success') }}
+      </Alert>
+      <Spacer :size="16" />
+      <div
+        v-for="(setting, key) in settings"
+        :key="key"
+        class="ui field"
+      >
+        <template v-if="setting.field.widget.class !== 'CheckboxInput'">
+          <label :for="setting.identifier">{{ setting.verbose_name }}</label>
+          <p v-if="setting.help_text">
+            {{ setting.help_text }}
+          </p>
+        </template>
+        <content-form
+          v-if="setting.fieldType === 'markdown'"
+          v-bind="setting.fieldParams"
+          v-model="values[setting.identifier]"
+        />
         <!-- eslint-disable vue/valid-v-model -->
-        <Toggle
-          v-model="values[setting.identifier] as boolean"
-          big
-          :label="setting.verbose_name"
+        <signup-form-builder
+          v-else-if="setting.fieldType === 'formBuilder'"
+          v-model="values[setting.identifier] as Form"
+          :signup-approval-enabled="!!values.moderation__signup_approval_enabled"
         />
         <!-- eslint-enable vue/valid-v-model -->
-        <p v-if="setting.help_text">
-          {{ setting.help_text }}
-        </p>
-      </div>
-      <select
-        v-else-if="setting.field.class === 'MultipleChoiceField'"
-        :id="setting.identifier"
-        v-model="values[setting.identifier]"
-        multiple
-        class="ui search selection dropdown"
-        style="height: 150px;"
-      >
-        <option
-          v-for="v in setting.additional_data?.choices"
-          :key="v[0]"
-          :value="v[0]"
-        >
-          {{ v[1] }}
-        </option>
-      </select>
-      <select
-        v-else-if="setting.field.class === 'ChoiceField'"
-        :id="setting.identifier"
-        v-model="values[setting.identifier]"
-        class="ui search selection dropdown"
-      >
-        <option
-          v-for="v in setting.additional_data?.choices"
-          :key="v[0]"
-          :value="v[0]"
-        >
-          {{ v[1] }}
-        </option>
-      </select>
-      <div v-else-if="setting.field.widget.class === 'ImageWidget'">
         <Input
-          :id="setting.identifier"
-          :ref="setFileRef(setting.identifier)"
-          type="file"
+          v-else-if="setting.field.widget.class === 'PasswordInput'"
+          v-model="values[setting.identifier]"
+          password
+          type="password"
+          class="ui input"
         />
-        <div v-if="values[setting.identifier]">
-          <h3 class="ui header">
-            {{ t('components.admin.SettingsGroup.header.image') }}
-          </h3>
-          <img
-            v-if="values[setting.identifier]"
-            class="ui image"
-            alt=""
-            :src="store.getters['instance/absoluteUrl'](values[setting.identifier])"
-          >
+        <Input
+          v-else-if="setting.field.widget.class === 'TextInput'"
+          v-model="values[setting.identifier]"
+          type="text"
+          class="ui input"
+        />
+        <Input
+          v-else-if="setting.field.class === 'IntegerField'"
+          v-model.number="values[setting.identifier]"
+          type="number"
+          class="ui input"
+        />
+        <!-- eslint-disable vue/valid-v-model -->
+        <textarea
+          v-else-if="setting.field.widget.class === 'Textarea'"
+          v-model="values[setting.identifier] as string"
+          type="text"
+          class="ui input"
+        />
+        <!-- eslint-enable vue/valid-v-model -->
+        <div
+          v-else-if="setting.field.widget.class === 'CheckboxInput'"
+        >
+          <!-- eslint-disable vue/valid-v-model -->
+          <Toggle
+            v-model="values[setting.identifier] as boolean"
+            big
+            :label="setting.verbose_name"
+          />
+          <!-- eslint-enable vue/valid-v-model -->
+          <Spacer :size="8" />
+          <p v-if="setting.help_text">
+            {{ setting.help_text }}
+          </p>
         </div>
+        <select
+          v-else-if="setting.field.class === 'MultipleChoiceField'"
+          :id="setting.identifier"
+          v-model="values[setting.identifier]"
+          multiple
+          class="ui search selection dropdown"
+          style="height: 150px;"
+        >
+          <option
+            v-for="v in setting.additional_data?.choices"
+            :key="v[0]"
+            :value="v[0]"
+          >
+            {{ v[1] }}
+          </option>
+        </select>
+        <select
+          v-else-if="setting.field.class === 'ChoiceField'"
+          :id="setting.identifier"
+          v-model="values[setting.identifier]"
+          class="ui search selection dropdown"
+        >
+          <option
+            v-for="v in setting.additional_data?.choices"
+            :key="v[0]"
+            :value="v[0]"
+          >
+            {{ v[1] }}
+          </option>
+        </select>
+        <div v-else-if="setting.field.widget.class === 'ImageWidget'">
+          <Input
+            :id="setting.identifier"
+            :ref="setFileRef(setting.identifier)"
+            type="file"
+          />
+          <div v-if="values[setting.identifier]">
+            <h3 class="ui header">
+              {{ t('components.admin.SettingsGroup.header.image') }}
+            </h3>
+            <img
+              v-if="values[setting.identifier]"
+              class="ui image"
+              alt=""
+              :src="store.getters['instance/absoluteUrl'](values[setting.identifier])"
+            >
+          </div>
+        </div>
+        <Spacer />
       </div>
-    </div>
-    <Button
-      type="submit"
-      :class="['ui', {'loading': isLoading}, 'right', 'floated', 'success', 'button']"
-      primary
-    >
-      {{ t('components.admin.SettingsGroup.button.save') }}
-    </Button>
-    <Spacer :size="32" />
-  </Layout>
+      <Button
+        type="submit"
+        :class="['ui', {'loading': isLoading}, 'right', 'floated', 'success', 'button']"
+        primary
+      >
+        {{ t('components.admin.SettingsGroup.button.save') }}
+      </Button>
+    </form>
+  </Section>
+  <Spacer />
+  <Spacer />
 </template>

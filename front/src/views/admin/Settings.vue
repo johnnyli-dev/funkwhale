@@ -2,10 +2,8 @@
 import type { SettingsGroup as SettingsGroupType } from '~/types'
 
 import axios from 'axios'
-import $ from 'jquery'
 
-import { ref, nextTick, onMounted, computed, watch } from 'vue'
-import { useCurrentElement } from '@vueuse/core'
+import { ref, nextTick, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
@@ -13,6 +11,7 @@ import SettingsGroup from '~/components/admin/SettingsGroup.vue'
 
 import Layout from '~/components/ui/Layout.vue'
 import Loader from '~/components/ui/Loader.vue'
+import Header from '~/components/ui/Header.vue'
 import Toc from '~/components/ui/Toc.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -156,17 +155,6 @@ if (route.hash) {
   scrollTo(route.hash.slice(1))
 }
 
-const el = useCurrentElement()
-onMounted(async () => {
-  await nextTick()
-  $(el.value).find('select.dropdown').dropdown()
-})
-
-watch(settingsData, async () => {
-  await nextTick()
-  $(el.value).find('.sticky').sticky({ context: '#settings-grid' })
-})
-
 const isLoading = ref(false)
 const fetchSettings = async () => {
   isLoading.value = true
@@ -192,6 +180,7 @@ await nextTick()
     :class="['ui', {'loading': isLoading}]"
   >
     <Loader v-if="isLoading" />
+    <Header :h1="labels.settings" />
     <div
       v-if="settingsData"
       id="settings-grid"
