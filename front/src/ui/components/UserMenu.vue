@@ -13,7 +13,8 @@ import Button from '~/components/ui/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import PopoverSubmenu from '~/components/ui/popover/PopoverSubmenu.vue'
-import Link from '~/components/ui/Link.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+import Pill from '~/components/ui/Pill.vue'
 
 const route = useRoute()
 const store = useStore()
@@ -75,19 +76,32 @@ const labels = computed(() => ({
       />
     </Button>
     <template #items>
-      <PopoverItem v-if="store.state.ui.notifications.inbox /* TODO: Check: + additionalNotifications */ > 0">
-        <Link :to="{name: 'notifications'}">
-          <i class="bi bi-inbox-fill" />
-          {{ store.state.ui.notifications.inbox /* TODO: Check: + additionalNotifications */ }}
-          {{ labels.notifications }}
-        </Link>
-      </PopoverItem>
       <PopoverItem
         v-if="store.state.auth.authenticated"
         :to="{name: 'profile.overview', params: { username: store.state.auth.username },}"
       >
         <i class="bi bi-person-fill" />
         {{ labels.profile }}
+      </PopoverItem>
+      <PopoverItem
+        v-if="store.state.auth.authenticated"
+        :to="{name: 'notifications'}"
+      >
+        <i class="bi bi-inbox-fill" />
+        {{ labels.notifications }}
+        <Spacer grow />
+        <div
+          v-if="store.state.ui.notifications.inbox > 0"
+          :title="labels.notifications"
+          style="
+            background: var(--fw-gray-400);
+            color: var(--fw-gray-800);
+            padding: 2px 7px;
+            border-radius: 10px;
+          "
+        >
+          {{ store.state.ui.notifications.inbox }}
+      </div>
       </PopoverItem>
       <PopoverItem
         v-if="store.state.auth.authenticated"
