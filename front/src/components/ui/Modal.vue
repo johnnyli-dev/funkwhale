@@ -13,7 +13,8 @@ const props = defineProps<{
   overPopover?: true,
   destructive?: true,
   cancel?: string,
-  icon? : string
+  icon?: string,
+  autofocus?: true | 'off'
 } &(ColorProps | DefaultProps)>()
 
 const isOpen = defineModel<boolean>({ default: false })
@@ -23,8 +24,11 @@ const previouslyFocusedElement = ref()
 // Handle focus and inertness of the elements behind the modal
 watchEffect(() => {
   if (isOpen.value) {
-    previouslyFocusedElement.value = document.activeElement
-    document.querySelector('#app')?.setAttribute('inert', 'true')
+    nextTick(()=>{
+      previouslyFocusedElement.value = document.activeElement
+      previouslyFocusedElement.value?.blur()
+      document.querySelector('#app')?.setAttribute('inert', 'true')
+    })
   } else {
     nextTick(() => previouslyFocusedElement.value?.focus())
     document.querySelector('#app')?.removeAttribute('inert')
@@ -93,6 +97,7 @@ onKeyboardShortcut('escape', () => { isOpen.value = false })
               icon="bi-x-lg"
               ghost
               align-self="baseline"
+              :autofocus="props.autofocus === undefined ? ($slots.actions || cancel ? undefined : true) : props.autofocus !== 'off'"
               @click="isOpen = false"
             />
           </Layout>

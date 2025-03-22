@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, useSlots, onMounted } from 'vue'
+import { ref, computed, useSlots, onMounted, watch, onUnmounted, nextTick } from 'vue'
 
 import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'
@@ -65,9 +65,18 @@ const click = async (...args: any[]) => {
     internalLoader.value = false
   }
 }
-onMounted(() => {
-  if (props.autofocus) button.value.focus()
-})
+
+const previouslyFocusedElement = ref()
+
+onMounted(() => props.autofocus && nextTick(() => {
+  previouslyFocusedElement.value = document.activeElement
+  previouslyFocusedElement.value?.blur()
+  button.value.focus()
+}))
+
+onUnmounted(() =>
+  previouslyFocusedElement.value?.focus()
+)
 </script>
 
 <template>

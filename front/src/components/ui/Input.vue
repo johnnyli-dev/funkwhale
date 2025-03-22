@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from '~/composables/color.ts'
@@ -41,9 +41,17 @@ const { t } = useI18n()
 
 const input = ref()
 
-onMounted(() => {
-  if (props.autofocus) input.value.focus()
-})
+const previouslyFocusedElement = ref()
+
+onMounted(() => props.autofocus && nextTick(() => {
+  previouslyFocusedElement.value = document.activeElement
+  previouslyFocusedElement.value?.blur()
+  input.value.focus()
+}))
+
+onUnmounted(() =>
+  previouslyFocusedElement.value?.focus()
+)
 
 const model = defineModel<string|number>({ required: true })
 </script>

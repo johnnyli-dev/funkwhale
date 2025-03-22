@@ -335,6 +335,12 @@ primary
 
 </Layout>
 
+## Auto-focus the close button
+
+If there are no action slots and no cancel button, the close button is auto-focused.
+
+The `autofocus` prop, when set to `off`, overrides this behavior.
+
 ## Responsivity
 
 ### Designing for small screens
