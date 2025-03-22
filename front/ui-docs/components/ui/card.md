@@ -352,7 +352,7 @@ Avoid adding buttons and links on top of a [linked card](#card-as-a-link). This 
   icon="bi-exclamation large"
 >
   <Button primary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
-  <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
+  <Link secondary to="./card.md" align-text="end">Open this file in a new window</Link>
 </Card>
 ```
 
@@ -364,7 +364,7 @@ Avoid adding buttons and links on top of a [linked card](#card-as-a-link). This 
   icon="bi-exclamation large"
 >
   <Button primary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
-  <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
+  <Link secondary to="./card.md" align-text="end">Open this file in a new window</Link>
 </Card>
 
 <!-- prettier-ignore-end -->
@@ -377,7 +377,7 @@ Instead, use the [action area](#add-an-action) to offer the primary link:
   icon="bi-check-lg large"
 >
   <Button secondary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
-  <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
+  <Link secondary to="./card.md" align-text="end">Open this file in a new window</Link>
   <template #action>
     <Link solid full primary to="./card.md" align-text="center">Details</Link>
   </template>
@@ -391,7 +391,7 @@ Instead, use the [action area](#add-an-action) to offer the primary link:
   icon="bi-check-lg large"
 >
   <Button secondary low-height :onClick="()=>alert('Button clicked')">Click me!</Button>
-  <Link secondary to="./card.md" align-text="right">Open this file in a new window</Link>
+  <Link secondary to="./card.md" align-text="end">Open this file in a new window</Link>
   <template #action>
     <Link solid full primary to="./card.md" align-text="center">Details</Link>
   </template>

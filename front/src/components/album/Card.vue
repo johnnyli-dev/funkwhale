@@ -56,7 +56,7 @@ const imageUrl = computed(() => props.album.cover?.urls.original
       :key="ac.artist.id"
     >
       <Link
-        align-text="left"
+        align-text="start"
         :to="{ name: 'library.artists.detail', params: { id: ac.artist.id }}"
       >
         {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}

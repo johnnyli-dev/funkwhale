@@ -63,7 +63,7 @@ const headerGrid
         <template v-if="expand || collapse">
           <Button
             full
-            align-text="left"
+            align-text="start"
             align-self="end"
             :class="$style.summary"
             :aria-pressed="!!collapse"
@@ -111,7 +111,7 @@ const headerGrid
           ghost
           thin-font
           align-self="baseline"
-          :align-text="expand || collapse ? 'left' : undefined"
+          :align-text="expand || collapse ? 'start' : undefined"
           :aria-pressed="collapse"
           :class="{
             [$style.action]: true,

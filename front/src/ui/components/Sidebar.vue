@@ -251,7 +251,7 @@ const moderationNotifications = computed(() =>
           to="/library"
           ghost
           full
-          align-text="left"
+          align-text="start"
           icon="bi-compass"
           thick-when-active
         >
@@ -262,7 +262,7 @@ const moderationNotifications = computed(() =>
           to="/library/artists"
           ghost
           full
-          align-text="left"
+          align-text="start"
           thin-font
           icon="bi-person-circle"
           thick-when-active
@@ -274,7 +274,7 @@ const moderationNotifications = computed(() =>
           to="/channels"
           ghost
           full
-          align-text="left"
+          align-text="start"
           thin-font
           icon="bi-person-square"
           thick-when-active
@@ -286,7 +286,7 @@ const moderationNotifications = computed(() =>
           to="/library/albums"
           ghost
           full
-          align-text="left"
+          align-text="start"
           thin-font
           icon="bi-disc"
           thick-when-active
@@ -298,7 +298,7 @@ const moderationNotifications = computed(() =>
           to="/library/playlists"
           ghost
           full
-          align-text="left"
+          align-text="start"
           thin-font
           icon="bi-music-note-list"
           thick-when-active
@@ -309,7 +309,7 @@ const moderationNotifications = computed(() =>
           to="/library/radios"
           ghost
           full
-          align-text="left"
+          align-text="start"
           thin-font
           icon="bi-boombox-fill"
           thick-when-active
@@ -320,7 +320,7 @@ const moderationNotifications = computed(() =>
           to="/library/podcasts"
           ghost
           full
-          align-text="left"
+          align-text="start"
           thin-font
           icon="bi-mic"
           thick-when-active
@@ -331,7 +331,7 @@ const moderationNotifications = computed(() =>
           to="/favorites"
           ghost
           full
-          align-text="left"
+          align-text="start"
           thin-font
           icon="bi-heart"
           thick-when-active

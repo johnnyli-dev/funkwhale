@@ -44,17 +44,17 @@ _
 <Layout flex class="preview">
 
 ```vue-html
-  <Button align-text="left">🐌</Button>
+  <Button align-text="start">🐌</Button>
   <Button align-text="center">🐌</Button>
-  <Button align-text="right">🐌</Button>
+  <Button align-text="end">🐌</Button>
   <Button icon="bi-star" align-text="stretch">🐌</Button>
   <Button icon="bi-star" align-text="space-out">🐌</Button>
 ```
 
   <Layout class="preview solid primary" stack no-gap>
-    <Button align-text="left">🐌</Button>
+    <Button align-text="start">🐌</Button>
     <Button align-text="center">🐌</Button>
-    <Button align-text="right">🐌</Button>
+    <Button align-text="end">🐌</Button>
     <Button icon="bi-star" align-text="stretch">🐌</Button>
     <Button icon="bi-star" align-text="space-out">🐌</Button>
   </Layout>
