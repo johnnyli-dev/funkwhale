@@ -29,6 +29,10 @@ const general = computed(() => [
         summary: t('components.ShortcutsModal.shortcut.general.focus')
       },
       {
+        key: '/',
+        summary: t('components.ShortcutsModal.shortcut.general.focus')
+      },
+      {
         key: 'esc',
         summary: t('components.ShortcutsModal.shortcut.general.unfocus')
       }
@@ -134,7 +138,7 @@ const player = computed(() => [
               >{{ shortcut.summary }}</span>
               <Spacer grow />
               <Button
-                style="pointer-events:none;"
+                style="pointer-events: none;"
                 min-content
               >
                 {{ shortcut.key }}
