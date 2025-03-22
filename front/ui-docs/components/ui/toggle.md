@@ -57,9 +57,14 @@ Pass a `big` prop to create a larger toggle.
 <Toggle
    big
    v-model="toggle"
+   label="I am big"
 />
 ```
 
-<Toggle big v-model="toggle" />
+<Toggle
+   big
+   v-model="toggle"
+   label="I am big"
+/>
 
 </Layout>
