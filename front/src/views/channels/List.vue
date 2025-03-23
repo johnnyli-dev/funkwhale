@@ -148,10 +148,11 @@ const showCreateModal = ref(false)
       :h1="t('views.channels.SubscriptionsList.title')"
       :action="{
         text: t('views.channels.SubscriptionsList.link.addNew'),
-        onClick: ()=> showSubscribeModal = true
+        onClick: () => { showSubscribeModal = true },
+        primary: true,
+        icon: 'bi-plus'
       }"
-      icon="bi-plus"
-      primary
+      page-heading
     />
     <Modal
       v-model="showSubscribeModal"
@@ -203,10 +204,11 @@ const showCreateModal = ref(false)
       :h1="t('views.auth.ProfileOverview.header.channels')"
       :action="{
         text: t('views.channels.SubscriptionsList.link.addNew'),
-        onClick: ()=> showCreateModal = true
+        onClick: () => { showCreateModal = true },
+        primary: true,
+        icon: 'bi-plus'
       }"
-      icon="bi-plus"
-      primary
+      page-heading
     />
     <Layout
       form

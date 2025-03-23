@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { RouterLinkProps } from 'vue-router'
-import { useAttrs } from 'vue'
+import type { ComponentProps } from 'vue-component-type-helpers'
 
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
@@ -12,54 +11,45 @@ const actionComponents
   = { Button, Link }
 
 const props = defineProps<{
-  [M in 'no-items' | 'tiny-items' | 'small-items' | 'medium-items']?: true
-  }
-  & {
-    alignLeft?: boolean;
-    action?: { text: string } & (RouterLinkProps | { onClick: (...args: any[]) => void | Promise<void> })
-  }
-  & {
-    [Operation in 'expand' | 'collapse']?: () => void
-  }
-  & { [H in 'h1' | 'h2' | 'h3']?: string }
-  >()
+  columnsPerItem?: 1 | 2 | 3 | 4
+  alignLeft?: boolean
+  action?: { text: string } & (ComponentProps<typeof Link> | ComponentProps<typeof Button>)
+  icon?: string
+} & {
+  [H in `h${ '1' | '2' | '3' | '4' | '5' | '6' }`]? : string
+} & {
+  [S in 'page-heading' | 'section-heading' | 'subsection-heading' | 'caption' | 'title' | 'radio' | 'secondary' ]? : true
+} & {
+  [Operation in 'expand' | 'collapse']?: () => void
+}>()
 
-const heading
-  = props.h1
-    ? ({ h1: props.h1, pageHeading: true }) as const
-    : props.h2
-      ? ({ h2: props.h2 }) as const
-      : ({ h3: props.h3 }) as const
-
-const numberOfColumnsPerItem
-  = 'noItems' in props && props.noItems ? 1 : 'tinyItems' in props && props.tinyItems ? 2 : 'smallItems' in props && props.smallItems ? 3 : 4
-
-const { style, ...fallthroughProps } = useAttrs()
-
-const headerGrid
-  = `auto / repeat(auto-fit, calc(46px * ${numberOfColumnsPerItem} + 32px * ${numberOfColumnsPerItem - 1}))`
 </script>
 
 <template>
   <section style="flex-grow: 1;">
     <Layout
       header
-      :grid="headerGrid"
-      :style="`
-        ${ 'alignLeft' in props && props.alignLeft ? 'justify-content: start' : '' };
-        ${ expand || collapse ? '' : 'margin-top: -64px;' }`
+      v-bind="columnsPerItem
+        ? { grid: `auto / repeat(auto-fit, calc(46px * ${columnsPerItem} + 32px * ${(columnsPerItem) - 1}))` }
+        : { flex: true }
       "
+      :class="[alignLeft && $style.left, expand || collapse ? $style.collapsible : $style.uncollapsible]"
     >
       <!-- The title row's width is a multiple of the expected items' column span -->
+
       <Layout
         flex
         no-gap
         style="
           grid-column: 1 / -1;
           align-self: baseline;
+          align-items: baseline;
           position: relative;
+          flex-grow: 1;
         "
       >
+        <!-- Accordion? -->
+
         <template v-if="expand || collapse">
           <Button
             full
@@ -67,14 +57,12 @@ const headerGrid
             align-self="end"
             :class="$style.summary"
             :aria-pressed="!!collapse"
+            v-bind="action"
             raised
             @click="() => expand ? expand() : collapse ? collapse() : (() => { return })()"
           >
-            <Heading
-              v-if="heading"
-              v-bind="heading"
-              caption
-            />
+            <slot name="topleft" />
+            <Heading v-bind="props" />
           </Button>
           <i
             :class="!!expand ? 'bi bi-chevron-down' : 'bi bi-chevron-up'"
@@ -86,18 +74,28 @@ const headerGrid
             "
           />
         </template>
+
+        <!-- Normal (non-accordion)? -->
+
         <template v-else>
           <!-- Set distance between baseline and previous row -->
           <Spacer
             v
             :size="64"
-            style="align-self: baseline;"
           />
+          <div
+            v-if="icon"
+            style="display: flex; justify-content: center; align-items: center; width: 48px;"
+          >
+            <i
+              :class="['bi', icon]"
+              style="font-size: 18px;"
+            />
+          </div>
+          <slot name="topleft" />
           <Heading
-            v-if="heading"
-            v-bind="heading"
+            v-bind="props"
             style="
-              align-self: baseline;
               padding: 0 0 24px 0;
               margin: 0;
             "
@@ -108,17 +106,11 @@ const headerGrid
         <component
           :is="'onClick' in action ? actionComponents.Button : actionComponents.Link"
           v-if="action"
-          ghost
           thin-font
+          min-content
           align-self="baseline"
-          :align-text="expand || collapse ? 'start' : undefined"
-          :aria-pressed="collapse"
-          :class="{
-            [$style.action]: true,
-            [$style.transparent]: 'primary' in props || 'secondary' in props || 'destructive' in props,
-            [$style.full]: expand || collapse
-          }"
-          v-bind="{ ...fallthroughProps, ...action, [expand || collapse ? 'full' : 'min-content']: true }"
+          :class="$style.action"
+          v-bind="action"
         >
           {{ action?.text }}
         </component>
@@ -144,9 +136,12 @@ const headerGrid
           : ''
       }
         position: relative;
-        transition: max-height .5s, grid-template-rows .3s, padding .2s;`
+        transition: max-height .5s, grid-template-rows .3s, padding .2s;
+      `"
+      v-bind="columnsPerItem
+        ? { grid: `auto / repeat(auto-fit, 46px)` }
+        : { flex: true }
       "
-      grid="auto / repeat(auto-fit, 46px)"
     >
       <slot />
     </Layout>
@@ -154,6 +149,15 @@ const headerGrid
 </template>
 
 <style module lang="scss">
+  // Thank you, css, for offering this weird alternative to !important
+  header.left.left {
+    justify-content: start;
+  }
+
+  .uncollapsible {
+    margin-top: -64px;
+  }
+
   .summary {
     align-self: baseline;
     min-width: calc(100% + 32px);
@@ -161,12 +165,8 @@ const headerGrid
     --fw-border-radius: 32px;
   }
 
-  .action {
-    &.transparent {
-    margin-right: 16px;
-    }
-    &.full {
-      min-width: 100%;
-    }
+  // Visually push ghost link and non-solid button to the edge
+  .action:global(.interactive:not(:is(.primary, .solid, .destructive, .secondary)):is(button, a.ghost)) {
+    margin-right: -16px;
   }
 </style>

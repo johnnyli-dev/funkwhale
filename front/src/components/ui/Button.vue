@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, useSlots, onMounted, watch, onUnmounted, nextTick } from 'vue'
+import { ref, computed, useSlots, onMounted, onUnmounted, nextTick } from 'vue'
 
 import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'

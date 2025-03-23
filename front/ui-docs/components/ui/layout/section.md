@@ -7,6 +7,7 @@ import Card from '~/components/ui/Card.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Toggle from '~/components/ui/Toggle.vue'
 import Spacer from '~/components/ui/Spacer.vue'
+import Pill from '~/components/ui/Pill.vue'
 import Activity from '~/components/ui/Activity.vue'
 import Section from '~/components/ui/Section.vue'
 
@@ -109,89 +110,190 @@ import Section from '~/components/ui/Section.vue'
 
 # Layout section
 
-Sections divide the page vertically. Choose an appropriate heading level for each section: `h1` or `h2` or `h3`.
+Sections divide the page vertically. Choose an appropriate heading level for each section.
+You can use all props for [Heading](../heading.md), including `h1` to `h6` and [stylistic variants](../heading.md#visual-sizes-for-page-sections-and-subsections) such as `radio` or `page-heading`.
 
 ```vue-html
-<Section h3="My title" />
+<Section h1="My title" />
 ```
 
-### Align the section to the page
+<Spacer />
+
+<Section h1="My title" />
 
 ```vue-html
-<Section h3="My title" alignLeft />
+<Section
+  h2="My title"
+  radio
+/>
+```
+
+<Spacer />
+
+<Section
+  h2="My title"
+  radio
+/>
+
+## Align the section
+
+```vue-html
+<Section h2="My title" alignLeft />
 ```
 
 ### Make the section header align with the section contents
 
-The section aligns its title and items to a grid, following the designs. To make sure the header of a section exactly aligns with its contents, set the item width:
+The section aligns its title and items to a grid, following the designs. To make sure the header of a section exactly aligns with its contents, set the item width (in number of columns). For example,
 
-Do you want to align the header to
+<style module>
+  .table {
+    margin: 0 -184px;
+    transform: scale(80%);
+  }
+  .table div[class*='language-'] {
+    margin: -8px -16px !important;
+  }
+</style>
 
-- `no-items` (mixed content),
-- `tiny-items` (each item is one column wide),
-- `small-items` (each item is two columns wide, e.g. default cards),
-- `medium-items` (each item is three columns wide, such as Activities or medium cards)?
-
-If all items stretch all columns (`style=grid-column: 1 / -1`), use `no-items`.
+<Layout grid :class="$style.table">
+<Card title="Mixed content">
 
 ```vue-html
-<Section medium-items />
+  :columns-per-item="1"
 ```
 
-### Provide an action
-
-The link or button will be shown on the right side of the header.
+</Card>
+<Card title="Normal cards">
 
 ```vue-html
-<Layout stack gap-64>
-  <Spacer />
-  <Section h3="With a link"
-    :action="{ text:'My library', to:'/' }" />
+  :columns-per-item="3"
+```
 
-  <Section h3="With a button"
-    :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+</Card>
+<Card title="Large cards, Activities">
+
+```vue-html
+  :columns-per-item="4"
+```
+
+</Card>
+</Layout>
+
+For a complete overview of column widths for common funkwhale components, see [the table in using-width](../using-width.md#widths-in-the-grid)
+
+### Move individual items within and across grid-cells
+
+For child items, you can use all known CSS grid placement techniques:
+
+<Layout grid :class="$style.table">
+<Card title="Stretch over all columns">
+
+```css
+  grid-column: 1 / -1;
+```
+
+Fill the whole grid, no matter how wide the screen is
+
+</Card>
+<Card title="Span multiple rows/columns">
+
+```css
+  grid-row: span 3
+```
+
+</Card>
+<Card title="Move within grid cell">
+
+```css
+  align-self: start;
+  justify-self: center;
+```
+
+Place individual items to the edge of their current cell or cells
+
+</Card>
+</Layout>
+
+## Provide an action
+
+The link or button will be shown on the right side of the header. Use `action.text` to set the label (required).
+You can use all [`Link` props](../link.md) or [`Button` props](../button.md) inside the `action` prop! Note that the button or link label will be in line with the heading.
+
+```vue-html
+<Spacer />
+<Layout stack gap-64>
+  <Section
+    h2="With a link"
+    :action="{
+      text: 'My library',
+      to: '/',
+      icon: 'bi-star'
+    }"
+  />
+  <Section
+    h2="With a button"
+    :action="{
+        text: 'Say hello!',
+        onClick: ()=>console.log('Hello'),
+        primary: true,
+        solid: true
+    }"
+  />
 </Layout>
 ```
 
 <Spacer />
 <Layout stack gap-64>
-<Section h3="With a link" :action="{ text:'My library', to:'/' }" />
-<Section h3="With a button" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+  <Section
+    h2="With a link"
+    :action="{
+      text: 'My library',
+      to: '/',
+      icon: 'bi-star'
+    }"
+  />
+  <Section
+    h2="With a button"
+    :action="{
+        text: 'Say hello!',
+        onClick: ()=>console.log('Hello'),
+        primary: true,
+        solid: true
+    }"
+  />
 </Layout>
 
-You can add props to the Link or Button, for example to make them `primary` or add an icon:
+## Add icons and slots
 
-```vue-html{1}
-<Section solid primary icon="bi-star"
-    h3="Example" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+```vue-html
+<Section
+  icon="bi-heart"
+>
+  <template #topleft>
+    <Pill>#Audiology</Pill>
+    <Spacer size-12 />
+    <Pill>#Phonologics</Pill>
+  </template>
+</Section>
 ```
 
-<Spacer :size="40"/>
+<Spacer />
 
-<Section solid primary icon="bi-star"
-    h3="Example" :action="{ text:'Say hello!', onClick:()=>console.log('Hello') }" />
+<Section
+  icon="bi-heart"
+>
+  <template #topleft>
+    <Pill>#Audiology</Pill>
+    <Spacer size-12 />
+    <Pill>#Phonologics</Pill>
+  </template>
+</Section>
 
 ## Set gaps between consecutive sections
 
 Place consecutive sections into a [Layout stack](../layout) with a 64px gap (`gap-64`) to give them a regular vertical rhythm. Use different sizes for very small or very large headings.
 
 Note the spacer above the layout. By default, sections begin at the baseline of the heading. This enables us to explicitly define the vertical rhythm, independently of the heading's line height.
-
-```vue-html
-<Spacer/>
-<Layout stack gap-64>
-  <Section h3="Section 1" />
-  <Section h3="Section 2" />
-</Layout>
-```
-
-<Spacer />
-<Layout stack gap-64>
-  <Section h3="Section 1" />
-  <Section h3="Section 2" />
-</Layout>
-
-<Spacer />
 
 ## Mix sections of different item widths
 
@@ -204,28 +306,40 @@ Note the spacer above the layout. By default, sections begin at the baseline of 
 
 <Layout stack gap-64>
 
-<Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'more...', to:'/' }">
-    <Card small title="Relatively Long Album Name">
-        Artist Name
-    </Card>
-    <Card small title="Relatively Long Album Name">
-        Artist Name
-    </Card>
-    <Card small title="Relatively Long Album Name">
-        Artist Name
-    </Card>
-</Section>
-
-<Section
+  <Section
     :alignLeft="alignLeft"
-    medium-items
-    h3="Activities (medium items)"
-    :action="{ text:'more...', to:'/' }"
->
+    :columns-per-item="2"
+    h2="Cards (2-wide items)"
+    :action="{
+      text:'Documentation on Cards',
+      to:'../card'
+    }"
+  >
+    <Card small default solid raised title="Relatively Long Album Name">
+        Artist Name
+    </Card>
+    <Card small default solid raised title="Relatively Long Album Name">
+        Artist Name
+    </Card>
+    <Card small default solid raised title="Relatively Long Album Name">
+        Artist Name
+    </Card>
+  </Section>
+
+  <Section
+    :alignLeft="alignLeft"
+    :columns-per-item="3"
+    h2="Activities (3-wide items)"
+    :action="{
+      text:'Delete selected items',
+      onClick:()=>console.log('Deleted :-)')
+    }"
+  >
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
-</Section>
+  </Section>
+
 </Layout>
 ```
 
@@ -239,7 +353,15 @@ Note the spacer above the layout. By default, sections begin at the baseline of 
 
 <Layout stack gap-64 class="preview" style="margin: 0 -40px; padding: 0 25px;">
 
-<Section :alignLeft="alignLeft" small-items h3="Cards (small items)" :action="{ text:'Documentation on Cards', to:'../card' }">
+  <Section
+    :alignLeft="alignLeft"
+    :columns-per-item="3"
+    h2="Cards (2-wide items)"
+    :action="{
+      text:'Documentation on Cards',
+      to:'../card'
+    }"
+  >
     <Card small default solid raised title="Relatively Long Album Name">
         Artist Name
     </Card>
@@ -249,20 +371,28 @@ Note the spacer above the layout. By default, sections begin at the baseline of 
     <Card small default solid raised title="Relatively Long Album Name">
         Artist Name
     </Card>
-</Section>
+  </Section>
 
-<Section :alignLeft="alignLeft" medium-items h3="Activities (medium items)" :action="{ text:'Delete selected items', onClick:()=>console.log('Deleted :-)') }">
+  <Section
+    :alignLeft="alignLeft"
+    :columns-per-item="4"
+    h2="Activities (3-wide items)"
+    :action="{
+      text:'Delete selected items',
+      onClick:()=>console.log('Deleted :-)')
+    }"
+  >
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
     <Activity :track="track" :user="user" />
-</Section>
+  </Section>
 
 </Layout>
 
 ## Collapse and expand the section
 
 By adding either `collapse` or `expand` to the props, you add Accordion behavior to the section.
-The heading will become clickable.
+The heading will become a clickable button.
 
 ```ts
 const sections = ref([false, false, false])
@@ -272,11 +402,12 @@ const sections = ref([false, false, false])
 <Section
   v-for="(section, index) in sections"
   :key="`${index}${section}`"
-  :h3="`Section ${index} (${section})`"
+  :h2="`Section ${index} (${section})`"
+  align-left
   v-bind="
     section
-      ? { collapse: () => { console.log('collapse!'); sections[index] = false } }
-      : { expand: () => { console.log('expand!'); sections[index] = true } }
+      ? { collapse: () => { sections[index] = false } }
+      : { expand: () => { sections[index] = true } }
   "
 >
   Content {{ section }}
@@ -286,13 +417,12 @@ const sections = ref([false, false, false])
 <Section
   v-for="(section, index) in sections"
   :key="`${index}${section}`"
-  :h3="`Section ${index}`"
+  :h2="`Section ${index}`"
   align-left
-  no-items
   v-bind="
     section
-      ? { collapse: () => { console.log('collapse!'); sections[index] = false } }
-      : { expand: () => { console.log('expand!'); sections[index] = true } }
+      ? { collapse: () => { sections[index] = false } }
+      : { expand: () => { sections[index] = true } }
   "
 >
   <Card

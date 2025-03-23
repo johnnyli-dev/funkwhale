@@ -2,8 +2,10 @@
 import { computed } from 'vue'
 
 const props = defineProps<{
-  [H in `h${'1' | '2' | '3' | '4' | '5' | '6' | '7'}`]? : string
-} & {[S in 'page-heading' | 'section-heading' | 'subsection-heading' | 'caption' | 'title' | 'radio' | 'secondary' ]? : true}>()
+  [H in `h${ '1' | '2' | '3' | '4' | '5' | '6' }`]? : string
+} & {
+  [S in 'page-heading' | 'section-heading' | 'subsection-heading' | 'caption' | 'title' | 'radio' | 'secondary' ]? : true
+}>()
 
 const [level, title] = Object.entries(props).find(([key, value]) => value && key.startsWith('h')) || ['h1', '']
 const size = computed(() => (Object.entries(props).find(([key, value]) => value && key !== level)?.[0] || 'section-heading').replace('-', '').toLowerCase())

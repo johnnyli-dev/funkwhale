@@ -25,7 +25,15 @@ The page grid consists of 46px wide tracks, separated by 32px wide gaps. [See ex
 Use the [Layout Section component](/components/ui/layout/section) to structure the page into separate sections, each with a heading. Make sure the heading level hierarchy makes sense.
 
 ```vue-html
-<Section :alignLeft="alignLeft" small-items h3="My albums" :action="{ text:'Go to library', to:'/' }">
+<Section
+    :alignLeft="alignLeft"
+    :columns-per-item="3"
+    h2="My albums"
+    :action="{
+        text:'Go to library',
+        to:'/'
+    }"
+>
     <Card small solid yellow title="Album 1" />
     <Card small solid green title="Album 2" />
     <Card small solid blue title="Album 3" />
@@ -34,7 +42,15 @@ Use the [Layout Section component](/components/ui/layout/section) to structure t
 
 <Spacer :size="32" />
 
-<Section :alignLeft="alignLeft" small-items h3="My albums" :action="{ text:'Go to library', to:'/' }">
+<Section
+    :alignLeft="alignLeft"
+    :columns-per-item="3"
+    h2="My albums"
+    :action="{
+        text:'Go to library',
+        to:'/'
+    }"
+>
     <Card small solid yellow title="Album 1" />
     <Card small solid green title="Album 2" />
     <Card small solid blue title="Album 3" />

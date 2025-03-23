@@ -29,7 +29,6 @@ const canEdit = store.state.auth.availablePermissions.library
   <Layout stack>
     <Spacer />
     <Section
-      no-items
       align-left
       :h2="canEdit
         ? t('components.library.ArtistEdit.header.edit')

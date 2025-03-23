@@ -68,10 +68,11 @@ const showSubscribeModal = ref(false)
       :h1="labels.title"
       :action="{
         text: t('views.channels.SubscriptionsList.link.addNew'),
-        onClick: ()=> showSubscribeModal = true
+        onClick: () => { showSubscribeModal = true },
+        primary: true,
+        icon: 'bi-plus'
       }"
-      icon="bi-plus"
-      primary
+      page-heading
     />
     <Modal
       v-model="showSubscribeModal"

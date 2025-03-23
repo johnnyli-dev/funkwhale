@@ -579,7 +579,6 @@ const isServerDisclosureOpen = ref(false)
   <Section
     :h2="t('components.library.FileUpload.header.server')"
     align-left
-    no-items
     v-bind="
       isServerDisclosureOpen
         ? { collapse: () => { isServerDisclosureOpen = false } }

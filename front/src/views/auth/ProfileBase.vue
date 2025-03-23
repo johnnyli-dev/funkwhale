@@ -104,7 +104,6 @@ const recentActivity = ref(0)
       </span>
       <!-- TODO: Translate Edit Link -->
       <Section
-        no-items
         :h1="props.username"
         :action="{ text:'Edit profile', to:'/settings' }"
         solid

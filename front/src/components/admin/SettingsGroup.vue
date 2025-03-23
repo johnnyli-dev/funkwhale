@@ -109,7 +109,6 @@ const save = async () => {
 <template>
   <Section
     align-left
-    no-items
     :h2="group.label"
   >
     <form

@@ -123,13 +123,14 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       :action="{
         onClick: () => { store.commit('playlists/showModal', true) },
         text: t('views.playlists.List.button.manage'),
+        primary: true,
+        icon: 'bi-music-note-list',
+        ariaPressed: store.state.playlists.showModal
       }"
-      icon="bi-music-note-list"
-      primary
-      :aria-pressed="store.state.playlists.showModal"
     />
     <Header
       v-else
+      page-heading
       :h1="t('views.playlists.List.header.browse')"
     />
 
@@ -222,7 +223,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     <Spacer v-if="result && result.results.length > 0" />
 
     <!-- Search results -->
-    <Section small-items>
+    <Section :columns-per-item="3">
       <Loader v-if="isLoading" />
       <Alert
         v-if="result && result.results.length === 0"
