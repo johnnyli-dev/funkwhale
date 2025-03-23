@@ -114,7 +114,6 @@ store.dispatch('auth/fetchUser')
   <ReportModal />
   <UploadModal v-if="store.state.auth.authenticated" />
   <SearchModal />
-  <ServiceMessages />
 </template>
 
 <style scoped lang="scss">
