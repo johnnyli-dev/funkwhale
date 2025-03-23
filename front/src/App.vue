@@ -100,6 +100,7 @@ store.dispatch('auth/fetchUser')
         </KeepAlive>
       </Transition>
     </RouterView>
+    <ServiceMessages />
     <transition name="queue">
       <Queue v-show="store.state.ui.queueFocused" />
     </transition>
