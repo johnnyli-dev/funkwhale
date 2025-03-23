@@ -110,9 +110,9 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
 
 <template>
   <Section
-    :h2="title"
-    medium-items
     align-left
+    :h2="title"
+    :columns-per-item="4"
   >
     <Loader
       v-if="isLoading"

@@ -249,7 +249,7 @@ const getCurrentState = (target?: StateTarget): ReviewState => {
   <Loader v-if="isLoading" />
   <Section
     v-else-if="(result?.count ?? 0) > 0"
-    small-items
+    :columns-per-item="3"
   >
     <edit-card
       v-for="obj in result?.results ?? []"

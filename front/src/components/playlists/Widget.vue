@@ -70,7 +70,7 @@ watch(
 <template>
   <Section
     align-left
-    small-items
+    :columns-per-item="3"
     :h2="title"
   >
     <Loader

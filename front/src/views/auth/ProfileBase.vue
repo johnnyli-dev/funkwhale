@@ -105,10 +105,13 @@ const recentActivity = ref(0)
       <!-- TODO: Translate Edit Link -->
       <Section
         :h1="props.username"
-        :action="{ text:'Edit profile', to:'/settings' }"
-        solid
-        primary
-        icon="bi-pencil-fill"
+        :action="{
+          text:'Edit profile',
+          to:'/settings',
+          primary: true,
+          solid: true,
+          icon: 'bi-pencil-fill'
+        }"
         style="margin-top: 58px;"
       >
         <span style="grid-column: 1 / -1">

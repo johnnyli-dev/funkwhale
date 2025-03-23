@@ -76,9 +76,9 @@ watch(
 
 <template>
   <Section
-    :h2="title"
     align-left
-    small-items
+    :h2="title"
+    :columns-per-item="3"
   >
     <inline-search-bar
       v-if="search"

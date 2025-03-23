@@ -65,9 +65,9 @@ watch(() => props.url, () => {
 
 <template>
   <Section
-    :h2="title"
     align-left
-    small-items
+    :h2="title"
+    :columns-per-item="3"
   >
     <Loader
       v-if="isLoading"
