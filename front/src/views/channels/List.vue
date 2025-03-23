@@ -299,9 +299,11 @@ const showCreateModal = ref(false)
       </Layout>
     </Layout>
     <Spacer />
-    <artist-widget
+    <channels-widget
+      :key="widgetKey"
       :limit="paginateBy"
-      :filters="{q: query, playable: true, ordering: ordering, include_channels: true, content_category: 'music', tags: tags}"
+      :show-modification-date="true"
+      :filters="{q: subscribedQuery, subscribed: 'false'}"
     />
 
     <Modal

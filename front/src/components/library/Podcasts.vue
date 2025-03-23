@@ -80,7 +80,6 @@ const fetchData = async () => {
     page_size: paginateBy.value,
     q: query.value,
     ordering: orderingString.value,
-    playable: 'true',
     tag: tags.value,
     include_channels: 'true',
     content_category: 'podcast'
