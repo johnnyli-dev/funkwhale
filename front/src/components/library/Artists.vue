@@ -135,7 +135,9 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     stack
     main
   >
-    <Header :h1="t('components.library.Artists.header.browse')" />
+    <Header :h1="t('components.library.Artists.header.browse')"
+      page-heading
+    />
     <Layout
       form
       flex

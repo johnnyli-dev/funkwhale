@@ -70,7 +70,10 @@ fetchData()
     main
     stack
   >
-    <Header :h1="t('components.Sidebar.header.explore')" />
+    <Header
+      page-heading
+      :h1="t('components.Sidebar.header.explore')"
+    />
     <album-widget
       :filters="{scope: scope, playable: true, ordering: '-creation_date', ...qualityFilters}"
       :limit="4"

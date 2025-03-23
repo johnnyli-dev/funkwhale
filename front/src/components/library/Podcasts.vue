@@ -137,6 +137,7 @@ const { to: upload } = useModal('upload')
     main
   >
     <Header
+      page-heading
       :h1="t('components.library.Podcasts.header.browse')"
     />
     <Layout

@@ -84,6 +84,7 @@ const deleteRadio = async () => {
     <Header
       v-if="!isLoading && radio"
       v-title="radio.name"
+      page-heading
       :h1="radio.name"
     />
     <h2 class="sub header">

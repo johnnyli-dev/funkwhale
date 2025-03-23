@@ -278,7 +278,10 @@ fetchOwnedApps()
     main
     stack
   >
-    <Header :h1="t('components.auth.Settings.header.accountSettings')" />
+    <Header
+      page-heading
+      :h1="t('components.auth.Settings.header.accountSettings')"
+    />
     <Layout
       form
       @submit.prevent="submitSettings()"

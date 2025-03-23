@@ -22,8 +22,7 @@ const labels = computed(() => ({
 
 <template>
   <Header
-    align-left
-    no-items
+    page-heading
     :h1="t('views.admin.library.EditsList.header.edits')"
   />
   <edits-card-list

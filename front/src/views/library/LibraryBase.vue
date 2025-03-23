@@ -99,7 +99,10 @@ const updateUploads = (count: number) => {
     main
   >
     <Loader v-if="isLoading" />
-    <Header :h1="object.name">
+    <Header
+      page-heading
+      :h1="object.name"
+    >
       <template #action>
         <Popover>
           <template #default="{ toggleOpen }">

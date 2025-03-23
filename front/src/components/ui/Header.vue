@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RouterLinkProps } from 'vue-router'
+import type { ComponentProps } from 'vue-component-type-helpers'
 import { useAttrs } from 'vue'
 
 import Layout from '~/components/ui/Layout.vue'
@@ -12,18 +12,17 @@ const actionComponents
   = { Button, Link }
 
 const props = defineProps<{
-  [M in 'no-items' | 'tiny-items' | 'small-items' | 'medium-items']?: true }
-  & { [H in 'h1' | 'h2' | 'h3']?: string }
-  & { action?: { text: string } &(RouterLinkProps | { onClick: (...args: any[]) => void | Promise<void> }) }>()
-
-const heading
-  = props.h1
-    ? ({ h1: props.h1, pageHeading: true }) as const
-    : props.h2
-      ? ({ h2: props.h2 }) as const
-      : ({ h3: props.h3 }) as const
-
-const { style, ...fallthroughProps } = useAttrs()
+  columnsPerItem?: 1 | 2 | 3 | 4
+  alignLeft?: boolean
+  action?: { text: string } & (ComponentProps<typeof Link> | ComponentProps<typeof Button>)
+  icon?: string
+} & {
+  [H in `h${ '1' | '2' | '3' | '4' | '5' | '6' }`]? : string
+} & {
+  [S in 'page-heading' | 'section-heading' | 'subsection-heading' | 'caption' | 'title' | 'radio' | 'secondary' ]? : true
+} & {
+  [Operation in 'expand' | 'collapse']?: () => void
+}>()
 </script>
 
 <template>
@@ -51,20 +50,34 @@ const { style, ...fallthroughProps } = useAttrs()
           :size="68"
           style="align-self: baseline;"
         />
+        <div
+          v-if="icon"
+          style="display: flex; justify-content: center; align-items: center; width: 48px;"
+        >
+          <i
+            :class="['bi', icon]"
+            style="font-size: 18px;"
+          />
+        </div>
+        <slot name="topleft" />
         <Heading
-          v-bind="heading"
-          style="align-self: baseline; padding:0  0 24px 0; margin:0;"
+          v-bind="props"
+          style="
+            align-self: baseline;
+            padding: 0 0 24px 0;
+            margin: 0;
+          "
         />
         <Spacer grow />
         <!-- Action! You can either specify `to` or `onClick`. -->
         <component
           :is="'onClick' in action ? actionComponents.Button : actionComponents.Link"
           v-if="action"
-          :style="`margin-right: ${('primary' in props || 'secondary' in props || 'destructive' in props) ? '0px' : '-16px'}`"
           thin-font
           min-content
           align-self="baseline"
-          v-bind="{...fallthroughProps, ...action}"
+          :class="$style.action"
+          v-bind="action"
         >
           {{ action?.text }}
         </component>
@@ -79,3 +92,10 @@ const { style, ...fallthroughProps } = useAttrs()
     </Layout>
   </Layout>
 </template>
+
+<style module lang="scss">
+  // Visually push ghost link and non-solid button to the edge
+  .action:global(.interactive:not(:is(.primary, .solid, .destructive, .secondary)):is(button, a.ghost)) {
+    margin-right: -16px;
+  }
+</style>

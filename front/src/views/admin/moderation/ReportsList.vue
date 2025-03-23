@@ -108,7 +108,10 @@ const labels = computed(() => ({
     v-title="labels.reports"
     stack
   >
-    <Header :h1="t('views.admin.moderation.ReportsList.header.reports')" />
+    <Header
+      page-heading
+      :h1="t('views.admin.moderation.ReportsList.header.reports')"
+    />
     <div class="ui inline form">
       <div class="fields">
         <div class="ui field">

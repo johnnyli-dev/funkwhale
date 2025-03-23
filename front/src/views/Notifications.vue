@@ -100,15 +100,18 @@ const markAllAsRead = async () => {
 
 <template>
   <Layout
+    v-title="labels.title"
     main
     stack
-    v-title="labels.title"
     class="main page-notifications"
   >
     <div
       v-if="additionalNotifications"
     >
-      <Header :h1="t('views.Notifications.header.messages')" />
+      <Header
+        page-heading
+        :h1="t('views.Notifications.header.messages')"
+      />
       <Layout flex>
         <div
           v-if="showInstanceSupportMessage"
@@ -223,7 +226,10 @@ const markAllAsRead = async () => {
         </Alert>
       </Layout>
     </div>
-    <Header :h1="t('views.Notifications.header.notifications')" />
+    <Header
+      page-heading
+      :h1="t('views.Notifications.header.notifications')"
+    />
     <Toggle
       id="show-read-notifications"
       v-model="filters.is_read"

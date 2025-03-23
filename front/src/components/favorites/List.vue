@@ -121,7 +121,10 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
     no-gap
     align-left
   >
-    <Header :h1="labels.title">
+    <Header
+      page-heading
+      :h1="labels.title"
+    >
       <template #action>
         <RadioButton
           v-if="store.state.favorites.count > 0"

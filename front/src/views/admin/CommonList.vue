@@ -45,7 +45,10 @@ const title = computed(() => labels.value[props.type])
 </script>
 
 <template>
-  <Header :h1="title" />
+  <Header
+    page-heading
+    :h1="title"
+  />
   <invitation-form v-if="type === 'invitations'" />
   <accounts-table
     v-if="type === 'accounts'"

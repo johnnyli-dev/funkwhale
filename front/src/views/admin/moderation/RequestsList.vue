@@ -98,7 +98,10 @@ const labels = computed(() => ({
 </script>
 
 <template>
-  <Header :h1="t('views.admin.moderation.RequestsList.header.userRequests')" />
+  <Header
+    page-heading
+    :h1="t('views.admin.moderation.RequestsList.header.userRequests')"
+  />
   <Spacer />
   <div class="ui inline form">
     <div class="fields">

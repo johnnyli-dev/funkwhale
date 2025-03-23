@@ -180,7 +180,10 @@ await nextTick()
     :class="['ui', {'loading': isLoading}]"
   >
     <Loader v-if="isLoading" />
-    <Header :h1="labels.settings" />
+    <Header
+      page-heading
+      :h1="labels.settings"
+    />
     <div
       v-if="settingsData"
       id="settings-grid"

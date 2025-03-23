@@ -33,7 +33,8 @@ const { t } = useI18n()
   >
     <Header
       align-left
-      medium-items
+      page-heading
+      :columns-per-item="4"
       :h1="t('views.auth.ProfileBase.link.overview')"
     >
       <template #action>

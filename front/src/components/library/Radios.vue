@@ -119,7 +119,10 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
     stack
     gap-64
   >
-    <Header :h1="t('components.library.Radios.header.browse')" />
+    <Header
+      page-heading
+      :h1="t('components.library.Radios.header.browse')"
+    />
     <Section
       align-left
       :h2="t('components.library.Radios.header.instance')"

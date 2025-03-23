@@ -60,7 +60,10 @@ const createDomain = async () => {
       form
       @submit.prevent="createDomain"
     >
-      <Header :h1="t('views.admin.moderation.DomainsList.header.domains')" />
+      <Header
+        page-heading
+        :h1="t('views.admin.moderation.DomainsList.header.domains')"
+      />
       <Alert
         v-if="errors && errors.length > 0"
         red
