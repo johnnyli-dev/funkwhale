@@ -84,6 +84,7 @@ store.dispatch('auth/fetchUser')
     <RouterView
       v-slot="{ Component }"
       v-bind="color({}, ['default', 'solid'])()"
+      :class="$style.layout"
     >
       <Transition
         v-if="Component"
@@ -133,5 +134,10 @@ store.dispatch('auth/fetchUser')
   /* Make inert pages (behind modals) unscrollable */
   body:has(#app[inert="true"]) {
     overflow:hidden;
+  }
+</style>
+<style module>
+  .layout {
+    padding: 32px;
   }
 </style>

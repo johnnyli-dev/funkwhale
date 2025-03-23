@@ -122,7 +122,7 @@ const save = async () => {
       <div
         v-for="(setting, key) in settings"
         :key="key"
-        class="ui field"
+        :class="[$style.field, 'ui', 'field']"
       >
         <template v-if="setting.field.widget.class !== 'CheckboxInput'">
           <label :for="setting.identifier">{{ setting.verbose_name }}</label>
@@ -270,6 +270,16 @@ const save = async () => {
       </Alert>
     </form>
   </Section>
-  <Spacer />
-  <Spacer />
+  <hr :class="$style.separator">
+  <Spacer size-64 />
 </template>
+
+<style module>
+  .field > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .separator:last-of-type {
+    display: none;
+  }
+</style>
