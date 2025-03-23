@@ -2,7 +2,7 @@ import type { Entries, Entry, KeysOfUnion } from 'type-fest'
 import type { HTMLAttributes } from 'vue'
 
 export type AlignmentProps = {
-  alignText?: 'left' | 'center' | 'right' | 'stretch' | 'space-out',
+  alignText?: 'start' | 'center' | 'end' | 'stretch' | 'space-out',
   alignSelf?: 'start' | 'center' | 'end' | 'auto' | 'baseline' | 'stretch',
   alignItems?: 'start' | 'center' | 'end' | 'auto' | 'baseline' | 'stretch'
 } & {
@@ -14,10 +14,10 @@ const styles = {
   center: 'place-content: center center; place-self: center center;',
   stretch: 'place-content: stretch stretch; place-self: stretch stretch;',
   alignText: (a:AlignmentProps['alignText']) => ({
-    left: 'justify-content: flex-start;',
+    start: 'justify-content: flex-start;',
     center: 'place-content: center;',
     baseline: 'align-items: baseline;',
-    right: 'justify-content: flex-end;',
+    end: 'justify-content: flex-end;',
     stretch: 'place-content: stretch;',
     'space-out': 'place-content: space-between;'
   }[a!]),

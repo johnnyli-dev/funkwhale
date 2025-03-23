@@ -101,32 +101,32 @@ store.dispatch('auth/fetchUser')
         </KeepAlive>
       </Transition>
     </RouterView>
-    <ServiceMessages />
-    <transition name="queue">
-      <Queue v-show="store.state.ui.queueFocused" />
-    </transition>
-    <AudioPlayer />
-    <LanguagesModal />
-    <ShortcutsModal />
-    <PlaylistModal v-if="store.state.auth.authenticated" />
-    <FilterModal v-if="store.state.auth.authenticated" />
-    <ReportModal />
-    <UploadModal v-if="store.state.auth.authenticated" />
-    <SearchModal />
-    <ServiceMessages />
   </div>
+  <ServiceMessages />
+  <transition name="queue">
+    <Queue v-show="store.state.ui.queueFocused" />
+  </transition>
+  <AudioPlayer class="funkwhale" v-bind="color({}, ['default', 'solid'])()" />
+  <LanguagesModal />
+  <ShortcutsModal />
+  <PlaylistModal v-if="store.state.auth.authenticated" />
+  <FilterModal v-if="store.state.auth.authenticated" />
+  <ReportModal />
+  <UploadModal v-if="store.state.auth.authenticated" />
+  <SearchModal />
+  <ServiceMessages />
 </template>
 
 <style scoped lang="scss">
 .responsive {
   display: grid !important;
-  grid-template-columns: 100%;
+  grid-template-columns: 100% 0 0;
   grid-template-rows: min-content;
-  min-height: 100vh;
+  min-height: calc(100vh - 64px);
 
   @media screen and (min-width: 1024px) {
-    grid-template-columns: 300px 5fr;
-    grid-template-rows: 100%;
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: 100% 0 0;
   }
 }
 </style>
