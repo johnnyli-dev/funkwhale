@@ -100,13 +100,13 @@ store.dispatch('auth/fetchUser')
           </Suspense>
         </KeepAlive>
       </Transition>
+      <transition name="queue">
+        <Queue v-show="store.state.ui.queueFocused" />
+      </transition>
     </RouterView>
   </div>
-  <ServiceMessages />
-  <transition name="queue">
-    <Queue v-show="store.state.ui.queueFocused" />
-  </transition>
   <AudioPlayer class="funkwhale" v-bind="color({}, ['default', 'solid'])()" />
+  <ServiceMessages />
   <LanguagesModal />
   <ShortcutsModal />
   <PlaylistModal v-if="store.state.auth.authenticated" />
