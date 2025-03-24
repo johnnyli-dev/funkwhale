@@ -9,7 +9,7 @@ import Loader from '~/components/ui/Loader.vue'
 
 const props = defineProps<{
   thinFont?: true
-  lowHeight? : true
+  lowHeight?: true
 
   isActive?: boolean
   isLoading?: boolean

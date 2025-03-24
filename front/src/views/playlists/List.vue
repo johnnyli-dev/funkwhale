@@ -125,7 +125,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         text: t('views.playlists.List.button.manage'),
         primary: true,
         icon: 'bi-music-note-list',
-        ariaPressed: store.state.playlists.showModal
+        ariaPressed: store.state.playlists.showModal || undefined
       }"
     />
     <Header
