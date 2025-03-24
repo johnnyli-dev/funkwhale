@@ -205,15 +205,15 @@ const labels = computed(() => ({
         </template>
       </td>
       <td>
-        <router-link :to="{name: 'manage.library.artists.detail', params: {id: scope.obj.artist.id }}">
+        <router-link :to="{name: 'manage.library.artists.detail', params: {id: scope.obj.artist_credit[0].artist.id }}">
           <i class="wrench icon" />
         </router-link>
         <a
           href=""
           class="discrete link"
-          :title="scope.obj.artist.name"
-          @click.prevent="addSearchToken('artist_id', scope.obj.artist.id)"
-        >{{ scope.obj.artist.name }}</a>
+          :title="scope.obj.artist_credit[0].artist.name"
+          @click.prevent="addSearchToken('artist_id', scope.obj.artist_credit[0].artist.id)"
+        >{{ scope.obj.artist_credit[0].artist.name }}</a>
       </td>
       <td>
         <template v-if="!scope.obj.is_local">

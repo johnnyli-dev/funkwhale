@@ -2,6 +2,7 @@
 import type { ArtistCredit } from '~/types'
 import { useStore } from '~/store'
 
+import Layout from '~/components/ui/Layout.vue'
 import Pill from '~/components/ui/Pill.vue'
 
 const store = useStore()
@@ -23,28 +24,30 @@ const getRoute = (ac: ArtistCredit) => {
 </script>
 
 <template>
-  <template
-    v-for="ac in props.artistCredit"
-    :key="ac.artist.id"
-  >
-    <router-link
-      :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
-      @click.stop.prevent=""
+  <Layout flex>
+    <template
+      v-for="ac in props.artistCredit"
+      :key="ac.artist.id"
     >
-      <Pill>
-        <template #image>
-          <img
-            v-if="ac.artist.cover && ac.artist.cover.urls.original"
-            v-lazy="store.getters['instance/absoluteUrl'](ac.artist.cover.urls.small_square_crop)"
-            :alt="ac.artist.name"
-          >
-          <i
-            v-else
-            class="bi bi-person-circle"
-          />
-        </template>
-        {{ ac.credit }}
-      </Pill>
-    </router-link>
-  </template>
+      <router-link
+        :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
+        @click.stop.prevent=""
+      >
+        <Pill>
+          <template #image>
+            <img
+              v-if="ac.artist.cover && ac.artist.cover.urls.original"
+              v-lazy="store.getters['instance/absoluteUrl'](ac.artist.cover.urls.small_square_crop)"
+              :alt="ac.artist.name"
+            >
+            <i
+              v-else
+              class="bi bi-person-circle"
+            />
+          </template>
+          {{ ac.credit }}
+        </Pill>
+      </router-link>
+    </template>
+  </Layout>
 </template>

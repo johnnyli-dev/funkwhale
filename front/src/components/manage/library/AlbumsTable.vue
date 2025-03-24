@@ -194,16 +194,16 @@ const labels = computed(() => ({
         </router-link>
       </td>
       <td>
-        <router-link :to="{name: 'manage.library.artists.detail', params: {id: scope.obj.artist.id }}">
+        <router-link :to="{name: 'manage.library.artists.detail', params: {id: scope.obj.artist_credit[0].artist.id }}">
           <i class="wrench icon" />
           <span class="visually-hidden">{{ labels.openModeration }}</span>
         </router-link>
         <a
           href=""
           class="discrete link"
-          :title="scope.obj.artist.name"
-          @click.prevent="addSearchToken('artist', scope.obj.artist.name)"
-        >{{ scope.obj.artist.name }}</a>
+          :title="scope.obj.artist_credit[0].artist.name"
+          @click.prevent="addSearchToken('artist', scope.obj.artist_credit[0].artist.name)"
+        >{{ scope.obj.artist_credit[0].artist.name }}</a>
       </td>
       <td>
         <template v-if="!scope.obj.is_local">

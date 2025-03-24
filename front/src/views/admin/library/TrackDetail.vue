@@ -246,22 +246,22 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
 
                   <tr>
                     <td>
-                      <router-link :to="{name: 'manage.library.artists.detail', params: {id: track.artist.id }}">
+                      <router-link :to="{name: 'manage.library.artists.detail', params: {id: track.artist_credit[0].artist.id }}">
                         {{ t('views.admin.library.TrackDetail.link.artist') }}
                       </router-link>
                     </td>
                     <td>
-                      {{ track.artist.name }}
+                      {{ track.artist_credit[0].artist.name }}
                     </td>
                   </tr>
                   <tr v-if="track.album">
                     <td>
-                      <router-link :to="{name: 'manage.library.artists.detail', params: {id: track.album.artist.id }}">
+                      <router-link :to="{name: 'manage.library.artists.detail', params: {id: track.album.artist_credit[0].artist.id }}">
                         {{ t('views.admin.library.TrackDetail.link.albumArtist') }}
                       </router-link>
                     </td>
                     <td>
-                      {{ track.album.artist.name }}
+                      {{ track.album.artist_credit[0].artist.name }}
                     </td>
                   </tr>
                   <tr>

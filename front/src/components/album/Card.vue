@@ -26,7 +26,6 @@ const props = defineProps<Props>()
 const { album } = props
 
 const artistCredit = album.artist_credit || []
-const firstArtist = artistCredit.length > 0 ? artistCredit[0].artist : null
 
 const store = useStore()
 const imageUrl = computed(() => props.album.cover?.urls.original

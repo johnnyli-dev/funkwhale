@@ -39,15 +39,15 @@ const url = computed(() => {
     return { name: 'manage.moderation.accounts.detail', params: { id: actor.value.full_username } }
   }
 
-  if (actor.value.is_local) {
-    return { name: 'profile.overview', params: { username: actor.value.preferred_username } }
+  if (actor.value?.is_local) {
+    return { name: 'profile.overview', params: { username: actor.value?.preferred_username } }
   }
 
   return {
     name: 'profile.full.overview',
     params: {
-      username: actor.value.preferred_username,
-      domain: actor.value.domain
+      username: actor.value?.preferred_username,
+      domain: actor.value?.domain
     }
   }
 })
@@ -56,7 +56,7 @@ const url = computed(() => {
 <template>
   <Link
     :to="url"
-    :title="actor.full_username"
+    :title="actor?.full_username"
     class="username"
     :solid="!discrete"
     :secondary="!discrete"
