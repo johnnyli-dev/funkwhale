@@ -4,14 +4,14 @@
  */
 
 export interface paths {
-    '/api/v1/activity/': {
+    "/api/v1/activity/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_activity'];
+        get: operations["get_activity"];
         put?: never;
         post?: never;
         delete?: never;
@@ -20,94 +20,62 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/albums/': {
+    "/api/v1/albums/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_albums'];
+        get: operations["get_albums"];
         put?: never;
-        post: operations['create_album'];
+        post: operations["create_album"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/albums/{id}/': {
+    "/api/v1/albums/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_album'];
+        get: operations["get_album"];
         put?: never;
         post?: never;
-        delete: operations['delete_album'];
+        delete: operations["delete_album"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/albums/{id}/fetches/': {
+    "/api/v1/albums/{id}/fetches/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_album_fetches'];
+        get: operations["get_album_fetches"];
         put?: never;
-        post: operations['create_album_fetch'];
+        post: operations["create_album_fetch"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/albums/{id}/libraries/': {
+    "/api/v1/albums/{id}/libraries/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_album_libraries'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/albums/{id}/mutations/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_album_mutations'];
-        put?: never;
-        post: operations['create_album_mutation'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/artists/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_artists'];
+        get: operations["get_album_libraries"];
         put?: never;
         post?: never;
         delete?: never;
@@ -116,14 +84,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/artists/{id}/': {
+    "/api/v1/albums/{id}/mutations/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_artist'];
+        get: operations["get_album_mutations"];
+        put?: never;
+        post: operations["create_album_mutation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/artists/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_artists"];
         put?: never;
         post?: never;
         delete?: never;
@@ -132,30 +116,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/artists/{id}/fetches/': {
+    "/api/v1/artists/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_artist_fetches'];
-        put?: never;
-        post: operations['create_artist_fetch'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/artists/{id}/libraries/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_artist_libraries'];
+        get: operations["get_artist"];
         put?: never;
         post?: never;
         delete?: never;
@@ -164,23 +132,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/artists/{id}/mutations/': {
+    "/api/v1/artists/{id}/fetches/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_artist_mutations'];
+        get: operations["get_artist_fetches"];
         put?: never;
-        post: operations['create_artist_mutation'];
+        post: operations["create_artist_fetch"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/attachments/': {
+    "/api/v1/artists/{id}/libraries/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_artist_libraries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/artists/{id}/mutations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_artist_mutations"];
+        put?: never;
+        post: operations["create_artist_mutation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attachments/": {
         parameters: {
             query?: never;
             header?: never;
@@ -189,37 +189,37 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_attachment'];
+        post: operations["create_attachment"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/attachments/{uuid}/': {
+    "/api/v1/attachments/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_attachment'];
+        get: operations["get_attachment"];
         put?: never;
         post?: never;
-        delete: operations['delete_attachment'];
+        delete: operations["delete_attachment"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/attachments/{uuid}/proxy/': {
+    "/api/v1/attachments/{uuid}/proxy/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_attachment_proxy'];
+        get: operations["get_attachment_proxy"];
         put?: never;
         post?: never;
         delete?: never;
@@ -228,7 +228,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/auth/password/change/': {
+    "/api/v1/auth/password/change/": {
         parameters: {
             query?: never;
             header?: never;
@@ -237,18 +237,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Calls Django Auth SetPasswordForm save method.
-         *
-         *     Accepts the following POST parameters: new_password1, new_password2
-         *     Returns the success/fail message. */
-        post: operations['change_password'];
+        /** @description The type of the None singleton. */
+        post: operations["change_password"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/auth/password/reset/': {
+    "/api/v1/auth/password/reset/": {
         parameters: {
             query?: never;
             header?: never;
@@ -257,18 +254,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Calls Django Auth PasswordResetForm save method.
-         *
-         *     Accepts the following POST parameters: email
-         *     Returns the success/fail message. */
-        post: operations['reset_password'];
+        /** @description The type of the None singleton. */
+        post: operations["reset_password"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/auth/password/reset/confirm/': {
+    "/api/v1/auth/password/reset/confirm/": {
         parameters: {
             query?: never;
             header?: never;
@@ -277,20 +271,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Password reset e-mail link is confirmed, therefore
-         *     this resets the user's password.
-         *
-         *     Accepts the following POST parameters: token, uid,
-         *         new_password1, new_password2
-         *     Returns the success/fail message. */
-        post: operations['confirm_password_reset'];
+        /** @description The type of the None singleton. */
+        post: operations["confirm_password_reset"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/auth/registration/': {
+    "/api/v1/auth/registration/": {
         parameters: {
             query?: never;
             header?: never;
@@ -299,17 +288,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Registers a new user.
-         *
-         *     Accepts the following POST parameters: username, email, password1, password2. */
-        post: operations['register'];
+        /** @description The type of the None singleton. */
+        post: operations["register"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/auth/registration/change-password/': {
+    "/api/v1/auth/registration/change-password/": {
         parameters: {
             query?: never;
             header?: never;
@@ -318,18 +305,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Calls Django Auth SetPasswordForm save method.
-         *
-         *     Accepts the following POST parameters: new_password1, new_password2
-         *     Returns the success/fail message. */
-        post: operations['change_password_2'];
+        /** @description The type of the None singleton. */
+        post: operations["change_password_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/auth/registration/verify-email/': {
+    "/api/v1/auth/registration/verify-email/": {
         parameters: {
             query?: never;
             header?: never;
@@ -338,17 +322,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Verifies the email associated with the provided key.
-         *
-         *     Accepts the following POST parameter: key. */
-        post: operations['verify_email'];
+        /** @description The type of the None singleton. */
+        post: operations["verify_email"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/auth/user/': {
+    "/api/v1/auth/user/": {
         parameters: {
             query?: never;
             header?: never;
@@ -363,7 +345,7 @@ export interface paths {
          *     Read-only fields: pk, email
          *
          *     Returns UserModel fields. */
-        get: operations['get_auth_user'];
+        get: operations["get_auth_user"];
         /** @description Reads and updates UserModel fields
          *     Accepts GET, PUT, PATCH methods.
          *
@@ -372,7 +354,7 @@ export interface paths {
          *     Read-only fields: pk, email
          *
          *     Returns UserModel fields. */
-        put: operations['update_auth_user'];
+        put: operations["update_auth_user"];
         post?: never;
         delete?: never;
         options?: never;
@@ -385,97 +367,49 @@ export interface paths {
          *     Read-only fields: pk, email
          *
          *     Returns UserModel fields. */
-        patch: operations['partial_update_auth_user'];
+        patch: operations["partial_update_auth_user"];
         trace?: never;
     };
-    '/api/v1/channels/': {
+    "/api/v1/channels/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_channels'];
+        get: operations["get_channels"];
         put?: never;
-        post: operations['create_channel'];
+        post: operations["create_channel"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/channels/{composite}/': {
+    "/api/v1/channels/{composite}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_channel'];
-        put: operations['update_channel'];
+        get: operations["get_channel"];
+        put: operations["update_channel"];
         post?: never;
-        delete: operations['delete_channel'];
+        delete: operations["delete_channel"];
         options?: never;
         head?: never;
-        patch: operations['partial_update_channel'];
+        patch: operations["partial_update_channel"];
         trace?: never;
     };
-    '/api/v1/channels/{composite}/rss/': {
+    "/api/v1/channels/{composite}/rss/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_channel_rss'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/channels/{composite}/subscribe/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations['subscribe_channel'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/channels/{composite}/unsubscribe/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations['unsubscribe_channel_2'];
-        delete: operations['unsubscribe_channel'];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/channels/metadata-choices/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_channel_metadata_choices'];
+        get: operations["get_channel_rss"];
         put?: never;
         post?: never;
         delete?: never;
@@ -484,7 +418,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/channels/rss-subscribe/': {
+    "/api/v1/channels/{composite}/subscribe/": {
         parameters: {
             query?: never;
             header?: never;
@@ -493,30 +427,78 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['subscribe_channel_rss'];
+        post: operations["subscribe_channel"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/favorites/tracks/': {
+    "/api/v1/channels/{composite}/unsubscribe/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_favorite_tracks'];
+        get?: never;
         put?: never;
-        post: operations['favorite_track'];
+        post: operations["unsubscribe_channel_2"];
+        delete: operations["unsubscribe_channel"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/channels/metadata-choices/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_channel_metadata_choices"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/favorites/tracks/{id}/': {
+    "/api/v1/channels/rss-subscribe/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["subscribe_channel_rss"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/favorites/tracks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_favorite_tracks"];
+        put?: never;
+        post: operations["favorite_track"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/favorites/tracks/{id}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -526,13 +508,13 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations['delete_favorite_track'];
+        delete: operations["delete_favorite_track"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/favorites/tracks/all/': {
+    "/api/v1/favorites/tracks/all/": {
         parameters: {
             query?: never;
             header?: never;
@@ -542,7 +524,7 @@ export interface paths {
         /** @description Return all the favorites of the current user, with only limited data
          *     to have a performant endpoint and avoid lots of queries just to display
          *     favorites status in the UI */
-        get: operations['get_all_favorite_tracks'];
+        get: operations["get_all_favorite_tracks"];
         put?: never;
         post?: never;
         delete?: never;
@@ -551,7 +533,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/favorites/tracks/remove/': {
+    "/api/v1/favorites/tracks/remove/": {
         parameters: {
             query?: never;
             header?: never;
@@ -560,21 +542,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['unfavorite_track_2'];
-        delete: operations['unfavorite_track'];
+        post: operations["unfavorite_track_2"];
+        delete: operations["unfavorite_track"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/actors/{full_username}/': {
+    "/api/v1/federation/actors/{full_username}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_actor'];
+        get: operations["get_federation_actor"];
         put?: never;
         post?: never;
         delete?: never;
@@ -583,14 +565,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/actors/{full_username}/libraries/': {
+    "/api/v1/federation/actors/{full_username}/libraries/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_actor_library'];
+        get: operations["get_federation_actor_library"];
         put?: never;
         post?: never;
         delete?: never;
@@ -599,14 +581,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/domains/': {
+    "/api/v1/federation/domains/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_domains'];
+        get: operations["get_federation_domains"];
         put?: never;
         post?: never;
         delete?: never;
@@ -615,14 +597,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/domains/{name}/': {
+    "/api/v1/federation/domains/{name}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_domain'];
+        get: operations["get_federation_domain"];
         put?: never;
         post?: never;
         delete?: never;
@@ -631,7 +613,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/fetches/': {
+    "/api/v1/federation/fetches/": {
         parameters: {
             query?: never;
             header?: never;
@@ -640,21 +622,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_federation_fetch'];
+        post: operations["create_federation_fetch"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/fetches/{id}/': {
+    "/api/v1/federation/fetches/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_fetch'];
+        get: operations["get_federation_fetch"];
         put?: never;
         post?: never;
         delete?: never;
@@ -663,39 +645,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/library/': {
+    "/api/v1/federation/follows/library/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_library_follows'];
+        get: operations["get_federation_library_follows"];
         put?: never;
-        post: operations['create_federation_library_follow'];
+        post: operations["create_federation_library_follow"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/library/{uuid}/': {
+    "/api/v1/federation/follows/library/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_library_follow'];
+        get: operations["get_federation_library_follow"];
         put?: never;
         post?: never;
-        delete: operations['delete_federation_library_follow'];
+        delete: operations["delete_federation_library_follow"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/library/{uuid}/accept/': {
+    "/api/v1/federation/follows/library/{uuid}/accept/": {
         parameters: {
             query?: never;
             header?: never;
@@ -704,14 +686,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['accept_federation_library_follow'];
+        post: operations["accept_federation_library_follow"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/library/{uuid}/reject/': {
+    "/api/v1/federation/follows/library/{uuid}/reject/": {
         parameters: {
             query?: never;
             header?: never;
@@ -720,14 +702,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['reject_federation_library_follow'];
+        post: operations["reject_federation_library_follow"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/library/all/': {
+    "/api/v1/federation/follows/library/all/": {
         parameters: {
             query?: never;
             header?: never;
@@ -737,7 +719,7 @@ export interface paths {
         /** @description Return all the subscriptions of the current user, with only limited data
          *     to have a performant endpoint and avoid lots of queries just to display
          *     subscription status in the UI */
-        get: operations['get_all_federation_library_follows'];
+        get: operations["get_all_federation_library_follows"];
         put?: never;
         post?: never;
         delete?: never;
@@ -746,39 +728,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/user/': {
+    "/api/v1/federation/follows/user/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_received_follows'];
+        get: operations["get_federation_received_follows"];
         put?: never;
-        post: operations['create_federation_user_follow'];
+        post: operations["create_federation_user_follow"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/user/{uuid}/': {
+    "/api/v1/federation/follows/user/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_user_follow'];
+        get: operations["get_federation_user_follow"];
         put?: never;
         post?: never;
-        delete: operations['delete_federation_user_follow'];
+        delete: operations["delete_federation_user_follow"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/user/{uuid}/accept/': {
+    "/api/v1/federation/follows/user/{uuid}/accept/": {
         parameters: {
             query?: never;
             header?: never;
@@ -787,14 +769,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['accept_federation_user_follow'];
+        post: operations["accept_federation_user_follow"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/user/{uuid}/reject/': {
+    "/api/v1/federation/follows/user/{uuid}/reject/": {
         parameters: {
             query?: never;
             header?: never;
@@ -803,14 +785,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['reject_federation_user_follow'];
+        post: operations["reject_federation_user_follow"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/follows/user/all/': {
+    "/api/v1/federation/follows/user/all/": {
         parameters: {
             query?: never;
             header?: never;
@@ -820,7 +802,7 @@ export interface paths {
         /** @description Return all the subscriptions of the current user, with only limited data
          *     to have a performant endpoint and avoid lots of queries just to display
          *     subscription status in the UI */
-        get: operations['get_all_federation_library_follows_2'];
+        get: operations["get_all_federation_library_follows_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -829,14 +811,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/inbox/': {
+    "/api/v1/federation/inbox/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_inboxes'];
+        get: operations["get_federation_inboxes"];
         put?: never;
         post?: never;
         delete?: never;
@@ -845,23 +827,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/inbox/{id}/': {
+    "/api/v1/federation/inbox/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_inbox'];
-        put: operations['update_federation_inbox'];
+        get: operations["get_federation_inbox"];
+        put: operations["update_federation_inbox"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['partial_update_federation_inbox'];
+        patch: operations["partial_update_federation_inbox"];
         trace?: never;
     };
-    '/api/v1/federation/inbox/action/': {
+    "/api/v1/federation/inbox/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -878,23 +860,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['create_federation_inbox_action'];
+        post: operations["create_federation_inbox_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/libraries/{uuid}/': {
+    "/api/v1/federation/libraries/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_library'];
+        get: operations["get_federation_library"];
         put?: never;
         post?: never;
         delete?: never;
@@ -903,7 +885,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/libraries/{uuid}/scan/': {
+    "/api/v1/federation/libraries/{uuid}/scan/": {
         parameters: {
             query?: never;
             header?: never;
@@ -912,14 +894,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_federation_library_scan'];
+        post: operations["create_federation_library_scan"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/federation/libraries/fetch/': {
+    "/api/v1/federation/libraries/fetch/": {
         parameters: {
             query?: never;
             header?: never;
@@ -928,57 +910,37 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_federation_library_fetch'];
+        post: operations["create_federation_library_fetch"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/history/listenings/': {
+    "/api/v1/history/listenings/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_history_listenings'];
+        get: operations["get_history_listenings"];
         put?: never;
-        post: operations['create_history_listening'];
+        post: operations["create_history_listening"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/history/listenings/{id}/': {
+    "/api/v1/history/listenings/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_history_listening'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/instance/admin/settings/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description - list preferences
-         *     - detail given preference
-         *     - batch update preferences
-         *     - update a single preference */
-        get: operations['get_instance_admin_settings'];
+        get: operations["get_history_listening"];
         put?: never;
         post?: never;
         delete?: never;
@@ -987,7 +949,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/instance/admin/settings/{id}/': {
+    "/api/v1/instance/admin/settings/": {
         parameters: {
             query?: never;
             header?: never;
@@ -998,12 +960,32 @@ export interface paths {
          *     - detail given preference
          *     - batch update preferences
          *     - update a single preference */
-        get: operations['get_instance_admin_setting'];
+        get: operations["get_instance_admin_settings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/admin/settings/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
         /** @description - list preferences
          *     - detail given preference
          *     - batch update preferences
          *     - update a single preference */
-        put: operations['update_instance_admin_setting'];
+        get: operations["get_instance_admin_setting"];
+        /** @description - list preferences
+         *     - detail given preference
+         *     - batch update preferences
+         *     - update a single preference */
+        put: operations["update_instance_admin_setting"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1012,10 +994,10 @@ export interface paths {
          *     - detail given preference
          *     - batch update preferences
          *     - update a single preference */
-        patch: operations['partial_update_instance_admin_setting'];
+        patch: operations["partial_update_instance_admin_setting"];
         trace?: never;
     };
-    '/api/v1/instance/admin/settings/bulk/': {
+    "/api/v1/instance/admin/settings/bulk/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1028,21 +1010,21 @@ export interface paths {
          *
          *     this is a long method because we ensure everything is valid
          *     before actually persisting the changes */
-        post: operations['create_instance_admin_setting_bulk'];
+        post: operations["create_instance_admin_setting_bulk"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/instance/nodeinfo/2.0/': {
+    "/api/v1/instance/nodeinfo/2.0/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['getNodeInfo20'];
+        get: operations["getNodeInfo20"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1051,14 +1033,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/instance/settings/': {
+    "/api/v1/instance/settings/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_instance_settings'];
+        get: operations["get_instance_settings"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1067,14 +1049,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/instance/spa-manifest.json': {
+    "/api/v1/instance/spa-manifest.json": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_spa_manifest'];
+        get: operations["get_spa_manifest"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1083,14 +1065,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/libraries/': {
+    "/api/v1/libraries/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_libraries'];
+        get: operations["get_libraries"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1099,14 +1081,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/libraries/{uuid}/': {
+    "/api/v1/libraries/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_library'];
+        get: operations["get_library"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1115,46 +1097,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/libraries/fs-import/': {
+    "/api/v1/libraries/fs-import/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_library_fs_import'];
+        get: operations["get_library_fs_import"];
         put?: never;
-        post: operations['create_library_fs_import'];
-        delete: operations['delete_library_fs_import'];
+        post: operations["create_library_fs_import"];
+        delete: operations["delete_library_fs_import"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/licenses/': {
+    "/api/v1/licenses/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_licenses'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/licenses/{code}/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_license'];
+        get: operations["get_licenses"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1163,14 +1129,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/listen/{uuid}/': {
+    "/api/v1/licenses/{code}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_listen'];
+        get: operations["get_license"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1179,14 +1145,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/accounts/': {
+    "/api/v1/listen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_accounts'];
+        get: operations["get_listen"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1195,14 +1161,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/accounts/{id}/': {
+    "/api/v1/manage/accounts/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_account'];
+        get: operations["admin_get_accounts"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1211,14 +1177,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/accounts/{id}/stats/': {
+    "/api/v1/manage/accounts/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_account_stats'];
+        get: operations["admin_get_account"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1227,7 +1193,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/accounts/action/': {
+    "/api/v1/manage/accounts/{id}/stats/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_account_stats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/accounts/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1244,23 +1226,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_account_action'];
+        post: operations["admin_create_account_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/channels/': {
+    "/api/v1/manage/channels/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_channels'];
+        get: operations["admin_get_channels"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1269,78 +1251,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/channels/{composite}/': {
+    "/api/v1/manage/channels/{composite}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_channel'];
+        get: operations["admin_get_channel"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_channel'];
+        delete: operations["admin_delete_channel"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/channels/{composite}/stats/': {
+    "/api/v1/manage/channels/{composite}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_channel_stats'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/manage/federation/domains/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['admin_get_federation_domains'];
-        put?: never;
-        post: operations['admin_create_federation_domain'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/manage/federation/domains/{name}/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['admin_get_federation_domain'];
-        put: operations['admin_update_federation_domain'];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations['admin_partial_update_federation_domain'];
-        trace?: never;
-    };
-    '/api/v1/manage/federation/domains/{name}/nodeinfo/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['admin_get_federation_domain_nodeinfo'];
+        get: operations["admin_get_channel_stats"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1349,14 +1283,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/federation/domains/{name}/stats/': {
+    "/api/v1/manage/federation/domains/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_federation_domain_stats'];
+        get: operations["admin_get_federation_domains"];
+        put?: never;
+        post: operations["admin_create_federation_domain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/federation/domains/{name}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_federation_domain"];
+        put: operations["admin_update_federation_domain"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admin_partial_update_federation_domain"];
+        trace?: never;
+    };
+    "/api/v1/manage/federation/domains/{name}/nodeinfo/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_federation_domain_nodeinfo"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1365,7 +1331,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/federation/domains/action/': {
+    "/api/v1/manage/federation/domains/{name}/stats/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_federation_domain_stats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/federation/domains/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1382,23 +1364,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_federation_domain_action'];
+        post: operations["admin_create_federation_domain_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/albums/': {
+    "/api/v1/manage/library/albums/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_albums'];
+        get: operations["admin_get_albums"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1407,30 +1389,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/albums/{id}/': {
+    "/api/v1/manage/library/albums/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_album'];
+        get: operations["admin_get_album"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_album'];
+        delete: operations["admin_delete_album"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/albums/{id}/stats/': {
+    "/api/v1/manage/library/albums/{id}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_library_album_stats'];
+        get: operations["admin_get_library_album_stats"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1439,7 +1421,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/albums/action/': {
+    "/api/v1/manage/library/albums/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1456,23 +1438,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_album_action'];
+        post: operations["admin_create_album_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/artists/': {
+    "/api/v1/manage/library/artists/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_artists'];
+        get: operations["admin_get_artists"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1481,30 +1463,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/artists/{id}/': {
+    "/api/v1/manage/library/artists/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_artist'];
+        get: operations["admin_get_artist"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_artist'];
+        delete: operations["admin_delete_artist"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/artists/{id}/stats/': {
+    "/api/v1/manage/library/artists/{id}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_library_artist_stats'];
+        get: operations["admin_get_library_artist_stats"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1513,7 +1495,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/artists/action/': {
+    "/api/v1/manage/library/artists/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1530,23 +1512,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_artist_action'];
+        post: operations["admin_create_artist_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/libraries/': {
+    "/api/v1/manage/library/libraries/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_libraries'];
+        get: operations["admin_get_libraries"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1555,30 +1537,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/libraries/{uuid}/': {
+    "/api/v1/manage/library/libraries/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_library'];
-        put: operations['admin_update_library'];
+        get: operations["admin_get_library"];
+        put: operations["admin_update_library"];
         post?: never;
-        delete: operations['admin_delete_library'];
+        delete: operations["admin_delete_library"];
         options?: never;
         head?: never;
-        patch: operations['admin_partial_update_library'];
+        patch: operations["admin_partial_update_library"];
         trace?: never;
     };
-    '/api/v1/manage/library/libraries/{uuid}/stats/': {
+    "/api/v1/manage/library/libraries/{uuid}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_library_stats'];
+        get: operations["admin_get_library_stats"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1587,7 +1569,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/libraries/action/': {
+    "/api/v1/manage/library/libraries/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1604,23 +1586,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_library_action'];
+        post: operations["admin_create_library_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/tracks/': {
+    "/api/v1/manage/library/tracks/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_tracks'];
+        get: operations["admin_get_tracks"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1629,30 +1611,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/tracks/{id}/': {
+    "/api/v1/manage/library/tracks/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_track'];
+        get: operations["admin_get_track"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_track'];
+        delete: operations["admin_delete_track"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/tracks/{id}/stats/': {
+    "/api/v1/manage/library/tracks/{id}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_track_stats'];
+        get: operations["admin_get_track_stats"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1661,7 +1643,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/tracks/action/': {
+    "/api/v1/manage/library/tracks/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1678,23 +1660,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_track_action'];
+        post: operations["admin_create_track_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/uploads/': {
+    "/api/v1/manage/library/uploads/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_uploads'];
+        get: operations["admin_get_uploads"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1703,23 +1685,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/uploads/{uuid}/': {
+    "/api/v1/manage/library/uploads/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_upload'];
+        get: operations["admin_get_upload"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_upload'];
+        delete: operations["admin_delete_upload"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/library/uploads/action/': {
+    "/api/v1/manage/library/uploads/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1736,119 +1718,87 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_upload_action'];
+        post: operations["admin_create_upload_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/moderation/instance-policies/': {
+    "/api/v1/manage/moderation/instance-policies/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_instance_policies'];
+        get: operations["moderation_get_instance_policies"];
         put?: never;
-        post: operations['moderation_create_instance_policy'];
+        post: operations["moderation_create_instance_policy"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/moderation/instance-policies/{id}/': {
+    "/api/v1/manage/moderation/instance-policies/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_instance_policy'];
-        put: operations['moderation_update_instance_policy'];
+        get: operations["moderation_get_instance_policy"];
+        put: operations["moderation_update_instance_policy"];
         post?: never;
-        delete: operations['moderation_delete_instance_policy'];
+        delete: operations["moderation_delete_instance_policy"];
         options?: never;
         head?: never;
-        patch: operations['moderation_partial_update_instance_policy'];
+        patch: operations["moderation_partial_update_instance_policy"];
         trace?: never;
     };
-    '/api/v1/manage/moderation/notes/': {
+    "/api/v1/manage/moderation/notes/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_notes'];
+        get: operations["moderation_get_notes"];
         put?: never;
-        post: operations['moderation_create_note'];
+        post: operations["moderation_create_note"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/moderation/notes/{uuid}/': {
+    "/api/v1/manage/moderation/notes/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_note'];
-        put?: never;
-        post?: never;
-        delete: operations['moderation_delete_note'];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/manage/moderation/reports/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['moderation_get_reports'];
+        get: operations["moderation_get_note"];
         put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["moderation_delete_note"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/moderation/reports/{uuid}/': {
+    "/api/v1/manage/moderation/reports/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_report'];
-        put: operations['moderation_update_report'];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations['moderation_partial_update_report'];
-        trace?: never;
-    };
-    '/api/v1/manage/moderation/requests/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['moderation_get_requests'];
+        get: operations["moderation_get_reports"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1857,55 +1807,87 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/moderation/requests/{uuid}/': {
+    "/api/v1/manage/moderation/reports/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_request'];
-        put: operations['moderation_update_request'];
+        get: operations["moderation_get_report"];
+        put: operations["moderation_update_report"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['moderation_partial_update_request'];
+        patch: operations["moderation_partial_update_report"];
         trace?: never;
     };
-    '/api/v1/manage/tags/': {
+    "/api/v1/manage/moderation/requests/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_tags'];
+        get: operations["moderation_get_requests"];
         put?: never;
-        post: operations['admin_create_tag'];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/tags/{name}/': {
+    "/api/v1/manage/moderation/requests/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_tag'];
-        put?: never;
+        get: operations["moderation_get_request"];
+        put: operations["moderation_update_request"];
         post?: never;
-        delete: operations['admin_delete_tag'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["moderation_partial_update_request"];
+        trace?: never;
+    };
+    "/api/v1/manage/tags/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_tags"];
+        put?: never;
+        post: operations["admin_create_tag"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/tags/action/': {
+    "/api/v1/manage/tags/{name}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_tag"];
+        put?: never;
+        post?: never;
+        delete: operations["admin_delete_tag"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/tags/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1922,48 +1904,48 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_tag_action'];
+        post: operations["admin_create_tag_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/users/invitations/': {
+    "/api/v1/manage/users/invitations/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_invitations'];
+        get: operations["admin_get_invitations"];
         put?: never;
-        post: operations['admin_create_invitation'];
+        post: operations["admin_create_invitation"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/users/invitations/{id}/': {
+    "/api/v1/manage/users/invitations/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_invitation'];
-        put: operations['admin_update_invitation'];
+        get: operations["admin_get_invitation"];
+        put: operations["admin_update_invitation"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['admin_partial_update_invitation'];
+        patch: operations["admin_partial_update_invitation"];
         trace?: never;
     };
-    '/api/v1/manage/users/invitations/action/': {
+    "/api/v1/manage/users/invitations/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1980,23 +1962,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_invitation_action'];
+        post: operations["admin_create_invitation_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/users/users/': {
+    "/api/v1/manage/users/users/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_users'];
+        get: operations["admin_get_users"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2005,55 +1987,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/manage/users/users/{id}/': {
+    "/api/v1/manage/users/users/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_user'];
-        put: operations['admin_update_user'];
+        get: operations["admin_get_user"];
+        put: operations["admin_update_user"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['admin_partial_update_user'];
+        patch: operations["admin_partial_update_user"];
         trace?: never;
     };
-    '/api/v1/moderation/content-filters/': {
+    "/api/v1/moderation/content-filters/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_moderation_content_filters'];
+        get: operations["get_moderation_content_filters"];
         put?: never;
-        post: operations['create_moderation_content_filter'];
+        post: operations["create_moderation_content_filter"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/moderation/content-filters/{uuid}/': {
+    "/api/v1/moderation/content-filters/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_moderation_content_filter'];
+        get: operations["get_moderation_content_filter"];
         put?: never;
         post?: never;
-        delete: operations['delete_moderation_content_filter'];
+        delete: operations["delete_moderation_content_filter"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/moderation/reports/': {
+    "/api/v1/moderation/reports/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2062,21 +2044,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_moderation_report'];
+        post: operations["create_moderation_report"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/mutations/': {
+    "/api/v1/mutations/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_mutations'];
+        get: operations["get_mutations"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2085,23 +2067,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/mutations/{uuid}/': {
+    "/api/v1/mutations/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_mutation'];
+        get: operations["get_mutation"];
         put?: never;
         post?: never;
-        delete: operations['delete_mutation'];
+        delete: operations["delete_mutation"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/mutations/{uuid}/approve/': {
+    "/api/v1/mutations/{uuid}/approve/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2110,14 +2092,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['approve_mutation'];
+        post: operations["approve_mutation"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/mutations/{uuid}/reject/': {
+    "/api/v1/mutations/{uuid}/reject/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2126,46 +2108,46 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['reject_mutation'];
+        post: operations["reject_mutation"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/oauth/apps/': {
+    "/api/v1/oauth/apps/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_oauth_apps'];
+        get: operations["get_oauth_apps"];
         put?: never;
-        post: operations['create_oauth_app'];
+        post: operations["create_oauth_app"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/oauth/apps/{client_id}/': {
+    "/api/v1/oauth/apps/{client_id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_oauth_app'];
-        put: operations['update_oauth_app'];
+        get: operations["get_oauth_app"];
+        put: operations["update_oauth_app"];
         post?: never;
-        delete: operations['delete_oauth_app'];
+        delete: operations["delete_oauth_app"];
         options?: never;
         head?: never;
-        patch: operations['partial_update_oauth_app'];
+        patch: operations["partial_update_oauth_app"];
         trace?: never;
     };
-    '/api/v1/oauth/apps/{client_id}/refresh-token/': {
+    "/api/v1/oauth/apps/{client_id}/refresh-token/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2174,14 +2156,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['refresh_oauth_token'];
+        post: operations["refresh_oauth_token"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/oauth/grants/': {
+    "/api/v1/oauth/grants/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2190,7 +2172,7 @@ export interface paths {
         };
         /** @description This is a viewset that list applications that have access to the request user
          *     account, to allow revoking tokens easily. */
-        get: operations['get_oauth_grants'];
+        get: operations["get_oauth_grants"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2199,7 +2181,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/oauth/grants/{client_id}/': {
+    "/api/v1/oauth/grants/{client_id}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2208,25 +2190,25 @@ export interface paths {
         };
         /** @description This is a viewset that list applications that have access to the request user
          *     account, to allow revoking tokens easily. */
-        get: operations['get_oauth_grant'];
+        get: operations["get_oauth_grant"];
         put?: never;
         post?: never;
         /** @description This is a viewset that list applications that have access to the request user
          *     account, to allow revoking tokens easily. */
-        delete: operations['delete_oauth_grant'];
+        delete: operations["delete_oauth_grant"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/oembed/': {
+    "/api/v1/oembed/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_oembed'];
+        get: operations["get_oembed"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2235,39 +2217,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/playlists/': {
+    "/api/v1/playlists/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlists'];
+        get: operations["get_playlists"];
         put?: never;
-        post: operations['create_playlist'];
+        post: operations["create_playlist"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/playlists/{id}/': {
+    "/api/v1/playlists/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlist'];
-        put: operations['update_playlist'];
+        get: operations["get_playlist"];
+        put: operations["update_playlist"];
         post?: never;
-        delete: operations['delete_playlist'];
+        delete: operations["delete_playlist"];
         options?: never;
         head?: never;
-        patch: operations['partial_update_playlist'];
+        patch: operations["partial_update_playlist"];
         trace?: never;
     };
-    '/api/v1/playlists/{id}/add/': {
+    "/api/v1/playlists/{id}/add/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2276,21 +2258,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['add_to_playlist'];
+        post: operations["add_to_playlist"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/playlists/{id}/albums/': {
+    "/api/v1/playlists/{id}/albums/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlist_albums'];
+        get: operations["get_playlist_albums"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2299,14 +2281,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/playlists/{id}/artists/': {
+    "/api/v1/playlists/{id}/artists/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlist_artits'];
+        get: operations["get_playlist_artits"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2315,7 +2297,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/playlists/{id}/clear/': {
+    "/api/v1/playlists/{id}/clear/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2325,13 +2307,13 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations['clear_playlist'];
+        delete: operations["clear_playlist"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/playlists/{id}/move/': {
+    "/api/v1/playlists/{id}/move/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2340,14 +2322,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['reorder_track_in_playlist'];
+        post: operations["reorder_track_in_playlist"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/playlists/{id}/remove/': {
+    "/api/v1/playlists/{id}/remove/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2356,21 +2338,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['remove_from_playlist_2'];
-        delete: operations['remove_from_playlist'];
+        post: operations["remove_from_playlist_2"];
+        delete: operations["remove_from_playlist"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/playlists/{id}/tracks/': {
+    "/api/v1/playlists/{id}/tracks/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlist_tracks'];
+        get: operations["get_playlist_tracks"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2379,30 +2361,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/plugins/': {
+    "/api/v1/plugins/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_plugins'];
+        get: operations["get_plugins"];
         put?: never;
-        post: operations['create_plugin'];
+        post: operations["create_plugin"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/plugins/{id}/': {
+    "/api/v1/plugins/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_plugin'];
+        get: operations["get_plugin"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2411,7 +2393,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/plugins/{id}/disable/': {
+    "/api/v1/plugins/{id}/disable/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2420,14 +2402,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['disable_plugin'];
+        post: operations["disable_plugin"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/plugins/{id}/enable/': {
+    "/api/v1/plugins/{id}/enable/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2436,14 +2418,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['enable_plugin'];
+        post: operations["enable_plugin"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/plugins/{id}/scan/': {
+    "/api/v1/plugins/{id}/scan/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2452,69 +2434,53 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_plugin_scan'];
+        post: operations["create_plugin_scan"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/radios/radios/': {
+    "/api/v1/radios/radios/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_radios'];
+        get: operations["get_radios"];
         put?: never;
-        post: operations['create_radio'];
+        post: operations["create_radio"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/radios/radios/{id}/': {
+    "/api/v1/radios/radios/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_radio'];
-        put: operations['update_radio'];
+        get: operations["get_radio"];
+        put: operations["update_radio"];
         post?: never;
-        delete: operations['delete_radio'];
+        delete: operations["delete_radio"];
         options?: never;
         head?: never;
-        patch: operations['partial_update_radio'];
+        patch: operations["partial_update_radio"];
         trace?: never;
     };
-    '/api/v1/radios/radios/{id}/tracks/': {
+    "/api/v1/radios/radios/{id}/tracks/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_radio_track'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/radios/radios/filters/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_radio_filter'];
+        get: operations["get_radio_track"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2523,7 +2489,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/radios/radios/validate/': {
+    "/api/v1/radios/radios/filters/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_radio_filter"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/radios/radios/validate/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2532,14 +2514,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['validate_radio'];
+        post: operations["validate_radio"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/radios/sessions/': {
+    "/api/v1/radios/sessions/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2548,21 +2530,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_radio_session'];
+        post: operations["create_radio_session"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/radios/sessions/{id}/': {
+    "/api/v1/radios/sessions/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_radio_session'];
+        get: operations["get_radio_session"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2571,7 +2553,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/radios/tracks/': {
+    "/api/v1/radios/tracks/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2580,21 +2562,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['get_next_radio_track'];
+        post: operations["get_next_radio_track"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/rate-limit/': {
+    "/api/v1/rate-limit/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_rate_limit'];
+        get: operations["get_rate_limit"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2603,14 +2585,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/search': {
+    "/api/v1/search": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_search_results'];
+        get: operations["get_search_results"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2619,14 +2601,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/stream/{uuid}/': {
+    "/api/v1/stream/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_track_stream'];
+        get: operations["get_track_stream"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2635,14 +2617,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/subscriptions/': {
+    "/api/v1/subscriptions/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_subscriptions'];
+        get: operations["get_subscriptions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2651,14 +2633,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/subscriptions/{uuid}/': {
+    "/api/v1/subscriptions/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_subscription'];
+        get: operations["get_subscription"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2667,7 +2649,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/subscriptions/all/': {
+    "/api/v1/subscriptions/all/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2677,7 +2659,7 @@ export interface paths {
         /** @description Return all the subscriptions of the current user, with only limited data
          *     to have a performant endpoint and avoid lots of queries just to display
          *     subscription status in the UI */
-        get: operations['get_all_subscriptions'];
+        get: operations["get_all_subscriptions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2686,14 +2668,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/tags/': {
+    "/api/v1/tags/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_tags'];
+        get: operations["get_tags"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2702,14 +2684,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/tags/{name}/': {
+    "/api/v1/tags/{name}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_tag'];
+        get: operations["get_tag"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2718,7 +2700,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/text-preview/': {
+    "/api/v1/text-preview/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2727,14 +2709,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['preview_text'];
+        post: operations["preview_text"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/tracks/': {
+    "/api/v1/tracks/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2742,7 +2724,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_tracks'];
+        get: operations["get_tracks"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2751,7 +2733,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/tracks/{id}/': {
+    "/api/v1/tracks/{id}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2759,17 +2741,17 @@ export interface paths {
             cookie?: never;
         };
         /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_track'];
+        get: operations["get_track"];
         put?: never;
         post?: never;
         /** @description A simple ViewSet for viewing and editing accounts. */
-        delete: operations['delete_track'];
+        delete: operations["delete_track"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/tracks/{id}/fetches/': {
+    "/api/v1/tracks/{id}/fetches/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2777,17 +2759,17 @@ export interface paths {
             cookie?: never;
         };
         /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_track_fetches'];
+        get: operations["get_track_fetches"];
         put?: never;
         /** @description A simple ViewSet for viewing and editing accounts. */
-        post: operations['create_track_fetch'];
+        post: operations["create_track_fetch"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/tracks/{id}/libraries/': {
+    "/api/v1/tracks/{id}/libraries/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2795,73 +2777,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_track_libraries'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/tracks/{id}/mutations/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_track_mutations'];
-        put?: never;
-        /** @description A simple ViewSet for viewing and editing accounts. */
-        post: operations['create_track_mutation'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/uploads/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_uploads'];
-        put?: never;
-        post: operations['create_upload'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v1/uploads/{uuid}/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_upload'];
-        put: operations['update_upload'];
-        post?: never;
-        delete: operations['delete_upload'];
-        options?: never;
-        head?: never;
-        patch: operations['partial_update_upload'];
-        trace?: never;
-    };
-    '/api/v1/uploads/{uuid}/audio-file-metadata/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_upload_metadata'];
+        get: operations["get_track_libraries"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2870,7 +2786,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/uploads/action/': {
+    "/api/v1/tracks/{id}/mutations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description A simple ViewSet for viewing and editing accounts. */
+        get: operations["get_track_mutations"];
+        put?: never;
+        /** @description A simple ViewSet for viewing and editing accounts. */
+        post: operations["create_track_mutation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/uploads/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_uploads"];
+        put?: never;
+        post: operations["create_upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/uploads/{uuid}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_upload"];
+        put: operations["update_upload"];
+        post?: never;
+        delete: operations["delete_upload"];
+        options?: never;
+        head?: never;
+        patch: operations["partial_update_upload"];
+        trace?: never;
+    };
+    "/api/v1/uploads/{uuid}/audio-file-metadata/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_upload_metadata"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/uploads/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2887,16 +2869,16 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['create_upload_action'];
+        post: operations["create_upload_action"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/uploads/bulk_update/': {
+    "/api/v1/uploads/bulk_update/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2910,10 +2892,10 @@ export interface paths {
         options?: never;
         head?: never;
         /** @description Used to move an upload from one library to another. Receive a upload uuid and a privacy_level */
-        patch: operations['partial_update_upload_bulk_update'];
+        patch: operations["partial_update_upload_bulk_update"];
         trace?: never;
     };
-    '/api/v1/users/{username}/': {
+    "/api/v1/users/{username}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2921,31 +2903,31 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations['update_user'];
+        put: operations["update_user"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['partial_update_user'];
+        patch: operations["partial_update_user"];
         trace?: never;
     };
-    '/api/v1/users/{username}/subsonic-token/': {
+    "/api/v1/users/{username}/subsonic-token/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_user_subsonic_token'];
+        get: operations["get_user_subsonic_token"];
         put?: never;
-        post: operations['create_user_subsonic_token'];
-        delete: operations['delete_user_subsonic_token'];
+        post: operations["create_user_subsonic_token"];
+        delete: operations["delete_user_subsonic_token"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/users/change-email/': {
+    "/api/v1/users/change-email/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2954,14 +2936,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['change_email'];
+        post: operations["change_email"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/users/me/': {
+    "/api/v1/users/me/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2969,17 +2951,17 @@ export interface paths {
             cookie?: never;
         };
         /** @description Return information about the current user or delete it */
-        get: operations['get_authenticated_user'];
+        get: operations["get_authenticated_user"];
         put?: never;
         post?: never;
         /** @description Return information about the current user or delete it */
-        delete: operations['delete_authenticated_user'];
+        delete: operations["delete_authenticated_user"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v1/users/settings/': {
+    "/api/v1/users/settings/": {
         parameters: {
             query?: never;
             header?: never;
@@ -2989,21 +2971,21 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Return information about the current user or delete it */
-        post: operations['update_settings'];
+        post: operations["update_settings"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/activity/': {
+    "/api/v2/activity/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_activity_2'];
+        get: operations["get_activity_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3012,94 +2994,62 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/albums/': {
+    "/api/v2/albums/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_albums_2'];
+        get: operations["get_albums_2"];
         put?: never;
-        post: operations['create_album_2'];
+        post: operations["create_album_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/albums/{id}/': {
+    "/api/v2/albums/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_album_2'];
+        get: operations["get_album_2"];
         put?: never;
         post?: never;
-        delete: operations['delete_album_2'];
+        delete: operations["delete_album_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/albums/{id}/fetches/': {
+    "/api/v2/albums/{id}/fetches/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_album_fetches_2'];
+        get: operations["get_album_fetches_2"];
         put?: never;
-        post: operations['create_album_fetch_2'];
+        post: operations["create_album_fetch_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/albums/{id}/libraries/': {
+    "/api/v2/albums/{id}/libraries/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_album_libraries_2'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/albums/{id}/mutations/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_album_mutations_2'];
-        put?: never;
-        post: operations['create_album_mutation_2'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/artists/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_artists_2'];
+        get: operations["get_album_libraries_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3108,14 +3058,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/artists/{id}/': {
+    "/api/v2/albums/{id}/mutations/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_artist_2'];
+        get: operations["get_album_mutations_2"];
+        put?: never;
+        post: operations["create_album_mutation_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/artists/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_artists_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3124,30 +3090,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/artists/{id}/fetches/': {
+    "/api/v2/artists/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_artist_fetches_2'];
-        put?: never;
-        post: operations['create_artist_fetch_2'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/artists/{id}/libraries/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_artist_libraries_2'];
+        get: operations["get_artist_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3156,23 +3106,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/artists/{id}/mutations/': {
+    "/api/v2/artists/{id}/fetches/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_artist_mutations_2'];
+        get: operations["get_artist_fetches_2"];
         put?: never;
-        post: operations['create_artist_mutation_2'];
+        post: operations["create_artist_fetch_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/attachments/': {
+    "/api/v2/artists/{id}/libraries/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_artist_libraries_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/artists/{id}/mutations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_artist_mutations_2"];
+        put?: never;
+        post: operations["create_artist_mutation_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/attachments/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3181,37 +3163,37 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_attachment_2'];
+        post: operations["create_attachment_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/attachments/{uuid}/': {
+    "/api/v2/attachments/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_attachment_2'];
+        get: operations["get_attachment_2"];
         put?: never;
         post?: never;
-        delete: operations['delete_attachment_2'];
+        delete: operations["delete_attachment_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/attachments/{uuid}/proxy/': {
+    "/api/v2/attachments/{uuid}/proxy/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_attachment_proxy_2'];
+        get: operations["get_attachment_proxy_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3220,7 +3202,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/auth/password/change/': {
+    "/api/v2/auth/password/change/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3229,18 +3211,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Calls Django Auth SetPasswordForm save method.
-         *
-         *     Accepts the following POST parameters: new_password1, new_password2
-         *     Returns the success/fail message. */
-        post: operations['change_password_3'];
+        /** @description The type of the None singleton. */
+        post: operations["change_password_3"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/auth/password/reset/': {
+    "/api/v2/auth/password/reset/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3249,18 +3228,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Calls Django Auth PasswordResetForm save method.
-         *
-         *     Accepts the following POST parameters: email
-         *     Returns the success/fail message. */
-        post: operations['reset_password_2'];
+        /** @description The type of the None singleton. */
+        post: operations["reset_password_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/auth/password/reset/confirm/': {
+    "/api/v2/auth/password/reset/confirm/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3269,20 +3245,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Password reset e-mail link is confirmed, therefore
-         *     this resets the user's password.
-         *
-         *     Accepts the following POST parameters: token, uid,
-         *         new_password1, new_password2
-         *     Returns the success/fail message. */
-        post: operations['confirm_password_reset_2'];
+        /** @description The type of the None singleton. */
+        post: operations["confirm_password_reset_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/auth/registration/': {
+    "/api/v2/auth/registration/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3291,17 +3262,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Registers a new user.
-         *
-         *     Accepts the following POST parameters: username, email, password1, password2. */
-        post: operations['register_2'];
+        /** @description The type of the None singleton. */
+        post: operations["register_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/auth/registration/change-password/': {
+    "/api/v2/auth/registration/change-password/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3310,18 +3279,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Calls Django Auth SetPasswordForm save method.
-         *
-         *     Accepts the following POST parameters: new_password1, new_password2
-         *     Returns the success/fail message. */
-        post: operations['change_password_4'];
+        /** @description The type of the None singleton. */
+        post: operations["change_password_4"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/auth/registration/verify-email/': {
+    "/api/v2/auth/registration/verify-email/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3330,17 +3296,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Verifies the email associated with the provided key.
-         *
-         *     Accepts the following POST parameter: key. */
-        post: operations['verify_email_2'];
+        /** @description The type of the None singleton. */
+        post: operations["verify_email_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/auth/user/': {
+    "/api/v2/auth/user/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3355,7 +3319,7 @@ export interface paths {
          *     Read-only fields: pk, email
          *
          *     Returns UserModel fields. */
-        get: operations['get_auth_user_2'];
+        get: operations["get_auth_user_2"];
         /** @description Reads and updates UserModel fields
          *     Accepts GET, PUT, PATCH methods.
          *
@@ -3364,7 +3328,7 @@ export interface paths {
          *     Read-only fields: pk, email
          *
          *     Returns UserModel fields. */
-        put: operations['update_auth_user_2'];
+        put: operations["update_auth_user_2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3377,97 +3341,49 @@ export interface paths {
          *     Read-only fields: pk, email
          *
          *     Returns UserModel fields. */
-        patch: operations['partial_update_auth_user_2'];
+        patch: operations["partial_update_auth_user_2"];
         trace?: never;
     };
-    '/api/v2/channels/': {
+    "/api/v2/channels/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_channels_2'];
+        get: operations["get_channels_2"];
         put?: never;
-        post: operations['create_channel_2'];
+        post: operations["create_channel_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/channels/{composite}/': {
+    "/api/v2/channels/{composite}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_channel_2'];
-        put: operations['update_channel_2'];
+        get: operations["get_channel_2"];
+        put: operations["update_channel_2"];
         post?: never;
-        delete: operations['delete_channel_2'];
+        delete: operations["delete_channel_2"];
         options?: never;
         head?: never;
-        patch: operations['partial_update_channel_2'];
+        patch: operations["partial_update_channel_2"];
         trace?: never;
     };
-    '/api/v2/channels/{composite}/rss/': {
+    "/api/v2/channels/{composite}/rss/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_channel_rss_2'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/channels/{composite}/subscribe/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations['subscribe_channel_2'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/channels/{composite}/unsubscribe/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations['unsubscribe_channel_4'];
-        delete: operations['unsubscribe_channel_3'];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/channels/metadata-choices/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_channel_metadata_choices_2'];
+        get: operations["get_channel_rss_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3476,7 +3392,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/channels/rss-subscribe/': {
+    "/api/v2/channels/{composite}/subscribe/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3485,30 +3401,78 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['subscribe_channel_rss_2'];
+        post: operations["subscribe_channel_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/favorites/tracks/': {
+    "/api/v2/channels/{composite}/unsubscribe/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_favorite_tracks_2'];
+        get?: never;
         put?: never;
-        post: operations['favorite_track_2'];
+        post: operations["unsubscribe_channel_4"];
+        delete: operations["unsubscribe_channel_3"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/channels/metadata-choices/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_channel_metadata_choices_2"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/favorites/tracks/{id}/': {
+    "/api/v2/channels/rss-subscribe/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["subscribe_channel_rss_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/favorites/tracks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_favorite_tracks_2"];
+        put?: never;
+        post: operations["favorite_track_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/favorites/tracks/{id}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3518,13 +3482,13 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations['delete_favorite_track_2'];
+        delete: operations["delete_favorite_track_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/favorites/tracks/all/': {
+    "/api/v2/favorites/tracks/all/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3534,7 +3498,7 @@ export interface paths {
         /** @description Return all the favorites of the current user, with only limited data
          *     to have a performant endpoint and avoid lots of queries just to display
          *     favorites status in the UI */
-        get: operations['get_all_favorite_tracks_2'];
+        get: operations["get_all_favorite_tracks_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3543,7 +3507,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/favorites/tracks/remove/': {
+    "/api/v2/favorites/tracks/remove/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3552,21 +3516,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['unfavorite_track_4'];
-        delete: operations['unfavorite_track_3'];
+        post: operations["unfavorite_track_4"];
+        delete: operations["unfavorite_track_3"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/actors/{full_username}/': {
+    "/api/v2/federation/actors/{full_username}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_actor_2'];
+        get: operations["get_federation_actor_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3575,14 +3539,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/actors/{full_username}/libraries/': {
+    "/api/v2/federation/actors/{full_username}/libraries/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_actor_library_2'];
+        get: operations["get_federation_actor_library_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3591,14 +3555,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/domains/': {
+    "/api/v2/federation/domains/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_domains_2'];
+        get: operations["get_federation_domains_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3607,14 +3571,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/domains/{name}/': {
+    "/api/v2/federation/domains/{name}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_domain_2'];
+        get: operations["get_federation_domain_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3623,7 +3587,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/fetches/': {
+    "/api/v2/federation/fetches/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3632,21 +3596,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_federation_fetch_2'];
+        post: operations["create_federation_fetch_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/fetches/{id}/': {
+    "/api/v2/federation/fetches/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_fetch_2'];
+        get: operations["get_federation_fetch_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3655,39 +3619,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/library/': {
+    "/api/v2/federation/follows/library/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_library_follows_2'];
+        get: operations["get_federation_library_follows_2"];
         put?: never;
-        post: operations['create_federation_library_follow_2'];
+        post: operations["create_federation_library_follow_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/library/{uuid}/': {
+    "/api/v2/federation/follows/library/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_library_follow_2'];
+        get: operations["get_federation_library_follow_2"];
         put?: never;
         post?: never;
-        delete: operations['delete_federation_library_follow_2'];
+        delete: operations["delete_federation_library_follow_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/library/{uuid}/accept/': {
+    "/api/v2/federation/follows/library/{uuid}/accept/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3696,14 +3660,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['accept_federation_library_follow_2'];
+        post: operations["accept_federation_library_follow_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/library/{uuid}/reject/': {
+    "/api/v2/federation/follows/library/{uuid}/reject/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3712,14 +3676,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['reject_federation_library_follow_2'];
+        post: operations["reject_federation_library_follow_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/library/all/': {
+    "/api/v2/federation/follows/library/all/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3729,7 +3693,7 @@ export interface paths {
         /** @description Return all the subscriptions of the current user, with only limited data
          *     to have a performant endpoint and avoid lots of queries just to display
          *     subscription status in the UI */
-        get: operations['get_all_federation_library_follows_3'];
+        get: operations["get_all_federation_library_follows_3"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3738,39 +3702,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/user/': {
+    "/api/v2/federation/follows/user/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_received_follows_2'];
+        get: operations["get_federation_received_follows_2"];
         put?: never;
-        post: operations['create_federation_user_follow_2'];
+        post: operations["create_federation_user_follow_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/user/{uuid}/': {
+    "/api/v2/federation/follows/user/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_user_follow_2'];
+        get: operations["get_federation_user_follow_2"];
         put?: never;
         post?: never;
-        delete: operations['delete_federation_user_follow_2'];
+        delete: operations["delete_federation_user_follow_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/user/{uuid}/accept/': {
+    "/api/v2/federation/follows/user/{uuid}/accept/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3779,14 +3743,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['accept_federation_user_follow_2'];
+        post: operations["accept_federation_user_follow_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/user/{uuid}/reject/': {
+    "/api/v2/federation/follows/user/{uuid}/reject/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3795,14 +3759,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['reject_federation_user_follow_2'];
+        post: operations["reject_federation_user_follow_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/follows/user/all/': {
+    "/api/v2/federation/follows/user/all/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3812,7 +3776,7 @@ export interface paths {
         /** @description Return all the subscriptions of the current user, with only limited data
          *     to have a performant endpoint and avoid lots of queries just to display
          *     subscription status in the UI */
-        get: operations['get_all_federation_library_follows_4'];
+        get: operations["get_all_federation_library_follows_4"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3821,14 +3785,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/inbox/': {
+    "/api/v2/federation/inbox/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_inboxes_2'];
+        get: operations["get_federation_inboxes_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3837,23 +3801,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/inbox/{id}/': {
+    "/api/v2/federation/inbox/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_inbox_2'];
-        put: operations['update_federation_inbox_2'];
+        get: operations["get_federation_inbox_2"];
+        put: operations["update_federation_inbox_2"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['partial_update_federation_inbox_2'];
+        patch: operations["partial_update_federation_inbox_2"];
         trace?: never;
     };
-    '/api/v2/federation/inbox/action/': {
+    "/api/v2/federation/inbox/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3870,23 +3834,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['create_federation_inbox_action_2'];
+        post: operations["create_federation_inbox_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/libraries/{uuid}/': {
+    "/api/v2/federation/libraries/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_federation_library_2'];
+        get: operations["get_federation_library_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3895,7 +3859,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/libraries/{uuid}/scan/': {
+    "/api/v2/federation/libraries/{uuid}/scan/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3904,14 +3868,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_federation_library_scan_2'];
+        post: operations["create_federation_library_scan_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/federation/libraries/fetch/': {
+    "/api/v2/federation/libraries/fetch/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3920,57 +3884,37 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_federation_library_fetch_2'];
+        post: operations["create_federation_library_fetch_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/history/listenings/': {
+    "/api/v2/history/listenings/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_history_listenings_2'];
+        get: operations["get_history_listenings_2"];
         put?: never;
-        post: operations['create_history_listening_2'];
+        post: operations["create_history_listening_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/history/listenings/{id}/': {
+    "/api/v2/history/listenings/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_history_listening_2'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/instance/admin/settings/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description - list preferences
-         *     - detail given preference
-         *     - batch update preferences
-         *     - update a single preference */
-        get: operations['get_instance_admin_settings_2'];
+        get: operations["get_history_listening_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3979,7 +3923,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/instance/admin/settings/{id}/': {
+    "/api/v2/instance/admin/settings/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3990,12 +3934,32 @@ export interface paths {
          *     - detail given preference
          *     - batch update preferences
          *     - update a single preference */
-        get: operations['get_instance_admin_setting_2'];
+        get: operations["get_instance_admin_settings_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/instance/admin/settings/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
         /** @description - list preferences
          *     - detail given preference
          *     - batch update preferences
          *     - update a single preference */
-        put: operations['update_instance_admin_setting_2'];
+        get: operations["get_instance_admin_setting_2"];
+        /** @description - list preferences
+         *     - detail given preference
+         *     - batch update preferences
+         *     - update a single preference */
+        put: operations["update_instance_admin_setting_2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4004,10 +3968,10 @@ export interface paths {
          *     - detail given preference
          *     - batch update preferences
          *     - update a single preference */
-        patch: operations['partial_update_instance_admin_setting_2'];
+        patch: operations["partial_update_instance_admin_setting_2"];
         trace?: never;
     };
-    '/api/v2/instance/admin/settings/bulk/': {
+    "/api/v2/instance/admin/settings/bulk/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4020,21 +3984,21 @@ export interface paths {
          *
          *     this is a long method because we ensure everything is valid
          *     before actually persisting the changes */
-        post: operations['create_instance_admin_setting_bulk_2'];
+        post: operations["create_instance_admin_setting_bulk_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/instance/nodeinfo/2.1/': {
+    "/api/v2/instance/nodeinfo/2.1/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['getNodeInfo20_2'];
+        get: operations["getNodeInfo21"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4043,14 +4007,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/instance/settings/': {
+    "/api/v2/instance/settings/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_instance_settings_2'];
+        get: operations["get_instance_settings_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4059,14 +4023,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/instance/spa-manifest.json': {
+    "/api/v2/instance/spa-manifest.json": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_spa_manifest_2'];
+        get: operations["get_spa_manifest_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4075,14 +4039,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/libraries/': {
+    "/api/v2/libraries/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_libraries_2'];
+        get: operations["get_libraries_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4091,14 +4055,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/libraries/{uuid}/': {
+    "/api/v2/libraries/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_library_2'];
+        get: operations["get_library_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4107,46 +4071,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/libraries/fs-import/': {
+    "/api/v2/libraries/fs-import/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_library_fs_import_2'];
+        get: operations["get_library_fs_import_2"];
         put?: never;
-        post: operations['create_library_fs_import_2'];
-        delete: operations['delete_library_fs_import_2'];
+        post: operations["create_library_fs_import_2"];
+        delete: operations["delete_library_fs_import_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/licenses/': {
+    "/api/v2/licenses/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_licenses_2'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/licenses/{code}/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_license_2'];
+        get: operations["get_licenses_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4155,14 +4103,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/listen/{uuid}/': {
+    "/api/v2/licenses/{code}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_listen_2'];
+        get: operations["get_license_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4171,14 +4119,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/accounts/': {
+    "/api/v2/listen/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_accounts_2'];
+        get: operations["get_listen_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4187,14 +4135,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/accounts/{id}/': {
+    "/api/v2/manage/accounts/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_account_2'];
+        get: operations["admin_get_accounts_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4203,14 +4151,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/accounts/{id}/stats/': {
+    "/api/v2/manage/accounts/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_account_stats_2'];
+        get: operations["admin_get_account_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4219,7 +4167,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/accounts/action/': {
+    "/api/v2/manage/accounts/{id}/stats/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_account_stats_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/manage/accounts/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4236,23 +4200,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_account_action_2'];
+        post: operations["admin_create_account_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/channels/': {
+    "/api/v2/manage/channels/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_channels_2'];
+        get: operations["admin_get_channels_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4261,78 +4225,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/channels/{composite}/': {
+    "/api/v2/manage/channels/{composite}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_channel_2'];
+        get: operations["admin_get_channel_2"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_channel_2'];
+        delete: operations["admin_delete_channel_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/channels/{composite}/stats/': {
+    "/api/v2/manage/channels/{composite}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_channel_stats_2'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/manage/federation/domains/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['admin_get_federation_domains_2'];
-        put?: never;
-        post: operations['admin_create_federation_domain_2'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/manage/federation/domains/{name}/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['admin_get_federation_domain_2'];
-        put: operations['admin_update_federation_domain_2'];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations['admin_partial_update_federation_domain_2'];
-        trace?: never;
-    };
-    '/api/v2/manage/federation/domains/{name}/nodeinfo/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['admin_get_federation_domain_nodeinfo_2'];
+        get: operations["admin_get_channel_stats_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4341,14 +4257,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/federation/domains/{name}/stats/': {
+    "/api/v2/manage/federation/domains/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_federation_domain_stats_2'];
+        get: operations["admin_get_federation_domains_2"];
+        put?: never;
+        post: operations["admin_create_federation_domain_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/manage/federation/domains/{name}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_federation_domain_2"];
+        put: operations["admin_update_federation_domain_2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admin_partial_update_federation_domain_2"];
+        trace?: never;
+    };
+    "/api/v2/manage/federation/domains/{name}/nodeinfo/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_federation_domain_nodeinfo_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4357,7 +4305,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/federation/domains/action/': {
+    "/api/v2/manage/federation/domains/{name}/stats/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_federation_domain_stats_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/manage/federation/domains/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4374,23 +4338,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_federation_domain_action_2'];
+        post: operations["admin_create_federation_domain_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/albums/': {
+    "/api/v2/manage/library/albums/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_albums_2'];
+        get: operations["admin_get_albums_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4399,30 +4363,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/albums/{id}/': {
+    "/api/v2/manage/library/albums/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_album_2'];
+        get: operations["admin_get_album_2"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_album_2'];
+        delete: operations["admin_delete_album_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/albums/{id}/stats/': {
+    "/api/v2/manage/library/albums/{id}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_library_album_stats_2'];
+        get: operations["admin_get_library_album_stats_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4431,7 +4395,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/albums/action/': {
+    "/api/v2/manage/library/albums/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4448,23 +4412,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_album_action_2'];
+        post: operations["admin_create_album_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/artists/': {
+    "/api/v2/manage/library/artists/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_artists_2'];
+        get: operations["admin_get_artists_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4473,30 +4437,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/artists/{id}/': {
+    "/api/v2/manage/library/artists/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_artist_2'];
+        get: operations["admin_get_artist_2"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_artist_2'];
+        delete: operations["admin_delete_artist_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/artists/{id}/stats/': {
+    "/api/v2/manage/library/artists/{id}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_library_artist_stats_2'];
+        get: operations["admin_get_library_artist_stats_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4505,7 +4469,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/artists/action/': {
+    "/api/v2/manage/library/artists/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4522,23 +4486,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_artist_action_2'];
+        post: operations["admin_create_artist_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/libraries/': {
+    "/api/v2/manage/library/libraries/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_libraries_2'];
+        get: operations["admin_get_libraries_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4547,30 +4511,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/libraries/{uuid}/': {
+    "/api/v2/manage/library/libraries/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_library_2'];
-        put: operations['admin_update_library_2'];
+        get: operations["admin_get_library_2"];
+        put: operations["admin_update_library_2"];
         post?: never;
-        delete: operations['admin_delete_library_2'];
+        delete: operations["admin_delete_library_2"];
         options?: never;
         head?: never;
-        patch: operations['admin_partial_update_library_2'];
+        patch: operations["admin_partial_update_library_2"];
         trace?: never;
     };
-    '/api/v2/manage/library/libraries/{uuid}/stats/': {
+    "/api/v2/manage/library/libraries/{uuid}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_library_stats_2'];
+        get: operations["admin_get_library_stats_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4579,7 +4543,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/libraries/action/': {
+    "/api/v2/manage/library/libraries/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4596,23 +4560,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_library_action_2'];
+        post: operations["admin_create_library_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/tracks/': {
+    "/api/v2/manage/library/tracks/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_tracks_2'];
+        get: operations["admin_get_tracks_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4621,30 +4585,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/tracks/{id}/': {
+    "/api/v2/manage/library/tracks/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_track_2'];
+        get: operations["admin_get_track_2"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_track_2'];
+        delete: operations["admin_delete_track_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/tracks/{id}/stats/': {
+    "/api/v2/manage/library/tracks/{id}/stats/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_track_stats_2'];
+        get: operations["admin_get_track_stats_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4653,7 +4617,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/tracks/action/': {
+    "/api/v2/manage/library/tracks/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4670,23 +4634,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_track_action_2'];
+        post: operations["admin_create_track_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/uploads/': {
+    "/api/v2/manage/library/uploads/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_uploads_2'];
+        get: operations["admin_get_uploads_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4695,23 +4659,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/uploads/{uuid}/': {
+    "/api/v2/manage/library/uploads/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_upload_2'];
+        get: operations["admin_get_upload_2"];
         put?: never;
         post?: never;
-        delete: operations['admin_delete_upload_2'];
+        delete: operations["admin_delete_upload_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/library/uploads/action/': {
+    "/api/v2/manage/library/uploads/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4728,119 +4692,87 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_upload_action_2'];
+        post: operations["admin_create_upload_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/moderation/instance-policies/': {
+    "/api/v2/manage/moderation/instance-policies/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_instance_policies_2'];
+        get: operations["moderation_get_instance_policies_2"];
         put?: never;
-        post: operations['moderation_create_instance_policy_2'];
+        post: operations["moderation_create_instance_policy_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/moderation/instance-policies/{id}/': {
+    "/api/v2/manage/moderation/instance-policies/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_instance_policy_2'];
-        put: operations['moderation_update_instance_policy_2'];
+        get: operations["moderation_get_instance_policy_2"];
+        put: operations["moderation_update_instance_policy_2"];
         post?: never;
-        delete: operations['moderation_delete_instance_policy_2'];
+        delete: operations["moderation_delete_instance_policy_2"];
         options?: never;
         head?: never;
-        patch: operations['moderation_partial_update_instance_policy_2'];
+        patch: operations["moderation_partial_update_instance_policy_2"];
         trace?: never;
     };
-    '/api/v2/manage/moderation/notes/': {
+    "/api/v2/manage/moderation/notes/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_notes_2'];
+        get: operations["moderation_get_notes_2"];
         put?: never;
-        post: operations['moderation_create_note_2'];
+        post: operations["moderation_create_note_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/moderation/notes/{uuid}/': {
+    "/api/v2/manage/moderation/notes/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_note_2'];
-        put?: never;
-        post?: never;
-        delete: operations['moderation_delete_note_2'];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/manage/moderation/reports/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['moderation_get_reports_2'];
+        get: operations["moderation_get_note_2"];
         put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["moderation_delete_note_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/moderation/reports/{uuid}/': {
+    "/api/v2/manage/moderation/reports/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_report_2'];
-        put: operations['moderation_update_report_2'];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations['moderation_partial_update_report_2'];
-        trace?: never;
-    };
-    '/api/v2/manage/moderation/requests/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['moderation_get_requests_2'];
+        get: operations["moderation_get_reports_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4849,55 +4781,87 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/moderation/requests/{uuid}/': {
+    "/api/v2/manage/moderation/reports/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['moderation_get_request_2'];
-        put: operations['moderation_update_request_2'];
+        get: operations["moderation_get_report_2"];
+        put: operations["moderation_update_report_2"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['moderation_partial_update_request_2'];
+        patch: operations["moderation_partial_update_report_2"];
         trace?: never;
     };
-    '/api/v2/manage/tags/': {
+    "/api/v2/manage/moderation/requests/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_tags_2'];
+        get: operations["moderation_get_requests_2"];
         put?: never;
-        post: operations['admin_create_tag_2'];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/tags/{name}/': {
+    "/api/v2/manage/moderation/requests/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_tag_2'];
-        put?: never;
+        get: operations["moderation_get_request_2"];
+        put: operations["moderation_update_request_2"];
         post?: never;
-        delete: operations['admin_delete_tag_2'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["moderation_partial_update_request_2"];
+        trace?: never;
+    };
+    "/api/v2/manage/tags/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_tags_2"];
+        put?: never;
+        post: operations["admin_create_tag_2"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/tags/action/': {
+    "/api/v2/manage/tags/{name}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin_get_tag_2"];
+        put?: never;
+        post?: never;
+        delete: operations["admin_delete_tag_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/manage/tags/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4914,48 +4878,48 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_tag_action_2'];
+        post: operations["admin_create_tag_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/users/invitations/': {
+    "/api/v2/manage/users/invitations/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_invitations_2'];
+        get: operations["admin_get_invitations_2"];
         put?: never;
-        post: operations['admin_create_invitation_2'];
+        post: operations["admin_create_invitation_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/users/invitations/{id}/': {
+    "/api/v2/manage/users/invitations/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_invitation_2'];
-        put: operations['admin_update_invitation_2'];
+        get: operations["admin_get_invitation_2"];
+        put: operations["admin_update_invitation_2"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['admin_partial_update_invitation_2'];
+        patch: operations["admin_partial_update_invitation_2"];
         trace?: never;
     };
-    '/api/v2/manage/users/invitations/action/': {
+    "/api/v2/manage/users/invitations/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -4972,23 +4936,23 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['admin_create_invitation_action_2'];
+        post: operations["admin_create_invitation_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/users/users/': {
+    "/api/v2/manage/users/users/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_users_2'];
+        get: operations["admin_get_users_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4997,55 +4961,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/manage/users/users/{id}/': {
+    "/api/v2/manage/users/users/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['admin_get_user_2'];
-        put: operations['admin_update_user_2'];
+        get: operations["admin_get_user_2"];
+        put: operations["admin_update_user_2"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['admin_partial_update_user_2'];
+        patch: operations["admin_partial_update_user_2"];
         trace?: never;
     };
-    '/api/v2/moderation/content-filters/': {
+    "/api/v2/moderation/content-filters/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_moderation_content_filters_2'];
+        get: operations["get_moderation_content_filters_2"];
         put?: never;
-        post: operations['create_moderation_content_filter_2'];
+        post: operations["create_moderation_content_filter_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/moderation/content-filters/{uuid}/': {
+    "/api/v2/moderation/content-filters/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_moderation_content_filter_2'];
+        get: operations["get_moderation_content_filter_2"];
         put?: never;
         post?: never;
-        delete: operations['delete_moderation_content_filter_2'];
+        delete: operations["delete_moderation_content_filter_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/moderation/reports/': {
+    "/api/v2/moderation/reports/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5054,21 +5018,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_moderation_report_2'];
+        post: operations["create_moderation_report_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/mutations/': {
+    "/api/v2/mutations/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_mutations_2'];
+        get: operations["get_mutations_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5077,23 +5041,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/mutations/{uuid}/': {
+    "/api/v2/mutations/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_mutation_2'];
+        get: operations["get_mutation_2"];
         put?: never;
         post?: never;
-        delete: operations['delete_mutation_2'];
+        delete: operations["delete_mutation_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/mutations/{uuid}/approve/': {
+    "/api/v2/mutations/{uuid}/approve/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5102,14 +5066,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['approve_mutation_2'];
+        post: operations["approve_mutation_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/mutations/{uuid}/reject/': {
+    "/api/v2/mutations/{uuid}/reject/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5118,46 +5082,46 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['reject_mutation_2'];
+        post: operations["reject_mutation_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/oauth/apps/': {
+    "/api/v2/oauth/apps/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_oauth_apps_2'];
+        get: operations["get_oauth_apps_2"];
         put?: never;
-        post: operations['create_oauth_app_2'];
+        post: operations["create_oauth_app_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/oauth/apps/{client_id}/': {
+    "/api/v2/oauth/apps/{client_id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_oauth_app_2'];
-        put: operations['update_oauth_app_2'];
+        get: operations["get_oauth_app_2"];
+        put: operations["update_oauth_app_2"];
         post?: never;
-        delete: operations['delete_oauth_app_2'];
+        delete: operations["delete_oauth_app_2"];
         options?: never;
         head?: never;
-        patch: operations['partial_update_oauth_app_2'];
+        patch: operations["partial_update_oauth_app_2"];
         trace?: never;
     };
-    '/api/v2/oauth/apps/{client_id}/refresh-token/': {
+    "/api/v2/oauth/apps/{client_id}/refresh-token/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5166,14 +5130,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['refresh_oauth_token_2'];
+        post: operations["refresh_oauth_token_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/oauth/authorize/': {
+    "/api/v2/oauth/authorize/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5181,18 +5145,18 @@ export interface paths {
             cookie?: never;
         };
         /** @description Handle GET requests: instantiate a blank version of the form. */
-        get: operations['get_oauth_authorize'];
-        put: operations['update_oauth_authorize'];
+        get: operations["get_oauth_authorize"];
+        put: operations["update_oauth_authorize"];
         /** @description Handle POST requests: instantiate a form instance with the passed
          *     POST variables and then check if it's valid. */
-        post: operations['create_oauth_authorize'];
+        post: operations["create_oauth_authorize"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/oauth/grants/': {
+    "/api/v2/oauth/grants/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5201,7 +5165,7 @@ export interface paths {
         };
         /** @description This is a viewset that list applications that have access to the request user
          *     account, to allow revoking tokens easily. */
-        get: operations['get_oauth_grants_2'];
+        get: operations["get_oauth_grants_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5210,7 +5174,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/oauth/grants/{client_id}/': {
+    "/api/v2/oauth/grants/{client_id}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5219,25 +5183,25 @@ export interface paths {
         };
         /** @description This is a viewset that list applications that have access to the request user
          *     account, to allow revoking tokens easily. */
-        get: operations['get_oauth_grant_2'];
+        get: operations["get_oauth_grant_2"];
         put?: never;
         post?: never;
         /** @description This is a viewset that list applications that have access to the request user
          *     account, to allow revoking tokens easily. */
-        delete: operations['delete_oauth_grant_2'];
+        delete: operations["delete_oauth_grant_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/oembed/': {
+    "/api/v2/oembed/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_oembed_2'];
+        get: operations["get_oembed_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5246,39 +5210,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/playlists/': {
+    "/api/v2/playlists/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlists_2'];
+        get: operations["get_playlists_2"];
         put?: never;
-        post: operations['create_playlist_2'];
+        post: operations["create_playlist_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/playlists/{id}/': {
+    "/api/v2/playlists/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlist_2'];
-        put: operations['update_playlist_2'];
+        get: operations["get_playlist_2"];
+        put: operations["update_playlist_2"];
         post?: never;
-        delete: operations['delete_playlist_2'];
+        delete: operations["delete_playlist_2"];
         options?: never;
         head?: never;
-        patch: operations['partial_update_playlist_2'];
+        patch: operations["partial_update_playlist_2"];
         trace?: never;
     };
-    '/api/v2/playlists/{id}/add/': {
+    "/api/v2/playlists/{id}/add/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5287,21 +5251,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['add_to_playlist_2'];
+        post: operations["add_to_playlist_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/playlists/{id}/albums/': {
+    "/api/v2/playlists/{id}/albums/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlist_albums_2'];
+        get: operations["get_playlist_albums_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5310,14 +5274,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/playlists/{id}/artists/': {
+    "/api/v2/playlists/{id}/artists/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlist_artits_2'];
+        get: operations["get_playlist_artits_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5326,7 +5290,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/playlists/{id}/clear/': {
+    "/api/v2/playlists/{id}/clear/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5336,13 +5300,13 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations['clear_playlist_2'];
+        delete: operations["clear_playlist_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/playlists/{id}/move/': {
+    "/api/v2/playlists/{id}/move/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5351,14 +5315,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['reorder_track_in_playlist_2'];
+        post: operations["reorder_track_in_playlist_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/playlists/{id}/remove/': {
+    "/api/v2/playlists/{id}/remove/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5367,21 +5331,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['remove_from_playlist_4'];
-        delete: operations['remove_from_playlist_3'];
+        post: operations["remove_from_playlist_4"];
+        delete: operations["remove_from_playlist_3"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/playlists/{id}/tracks/': {
+    "/api/v2/playlists/{id}/tracks/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_playlist_tracks_2'];
+        get: operations["get_playlist_tracks_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5390,30 +5354,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/plugins/': {
+    "/api/v2/plugins/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_plugins_2'];
+        get: operations["get_plugins_2"];
         put?: never;
-        post: operations['create_plugin_2'];
+        post: operations["create_plugin_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/plugins/{id}/': {
+    "/api/v2/plugins/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_plugin_2'];
+        get: operations["get_plugin_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5422,7 +5386,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/plugins/{id}/disable/': {
+    "/api/v2/plugins/{id}/disable/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5431,14 +5395,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['disable_plugin_2'];
+        post: operations["disable_plugin_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/plugins/{id}/enable/': {
+    "/api/v2/plugins/{id}/enable/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5447,14 +5411,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['enable_plugin_2'];
+        post: operations["enable_plugin_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/plugins/{id}/scan/': {
+    "/api/v2/plugins/{id}/scan/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5463,21 +5427,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['create_plugin_scan_2'];
+        post: operations["create_plugin_scan_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/providers/musicbrainz/artists/{uuid}/': {
+    "/api/v2/providers/musicbrainz/artists/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_provider_musicbrainz_artist'];
+        get: operations["get_provider_musicbrainz_artist"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5486,14 +5450,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/providers/musicbrainz/release-groups/browse/{artist_uuid}/': {
+    "/api/v2/providers/musicbrainz/release-groups/browse/{artist_uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_provider_musicbrainz_release_group_browse'];
+        get: operations["get_provider_musicbrainz_release_group_browse"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5502,14 +5466,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/providers/musicbrainz/releases/{uuid}/': {
+    "/api/v2/providers/musicbrainz/releases/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_provider_musicbrainz_release'];
+        get: operations["get_provider_musicbrainz_release"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5518,14 +5482,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/providers/musicbrainz/releases/browse/{release_group_uuid}/': {
+    "/api/v2/providers/musicbrainz/releases/browse/{release_group_uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_provider_musicbrainz_release_browse'];
+        get: operations["get_provider_musicbrainz_release_browse"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5534,14 +5498,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/providers/musicbrainz/search/artists/': {
+    "/api/v2/providers/musicbrainz/search/artists/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_provider_musicbrainz_search_artist'];
+        get: operations["get_provider_musicbrainz_search_artist"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5550,14 +5514,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/providers/musicbrainz/search/recordings/': {
+    "/api/v2/providers/musicbrainz/search/recordings/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_provider_musicbrainz_search_recording'];
+        get: operations["get_provider_musicbrainz_search_recording"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5566,14 +5530,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/providers/musicbrainz/search/releases/': {
+    "/api/v2/providers/musicbrainz/search/releases/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_provider_musicbrainz_search_release'];
+        get: operations["get_provider_musicbrainz_search_release"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5582,62 +5546,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/radios/radios/': {
+    "/api/v2/radios/radios/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_radios_2'];
+        get: operations["get_radios_2"];
         put?: never;
-        post: operations['create_radio_2'];
+        post: operations["create_radio_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/radios/radios/{id}/': {
+    "/api/v2/radios/radios/{id}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_radio_2'];
-        put: operations['update_radio_2'];
+        get: operations["get_radio_2"];
+        put: operations["update_radio_2"];
         post?: never;
-        delete: operations['delete_radio_2'];
+        delete: operations["delete_radio_2"];
         options?: never;
         head?: never;
-        patch: operations['partial_update_radio_2'];
+        patch: operations["partial_update_radio_2"];
         trace?: never;
     };
-    '/api/v2/radios/radios/{id}/tracks/': {
+    "/api/v2/radios/radios/{id}/tracks/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_radio_track_2'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/radios/radios/filters/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_radio_filter_2'];
+        get: operations["get_radio_track_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5646,7 +5594,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/radios/radios/validate/': {
+    "/api/v2/radios/radios/filters/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_radio_filter_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/radios/radios/validate/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5655,14 +5619,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['validate_radio_2'];
+        post: operations["validate_radio_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/radios/sessions/': {
+    "/api/v2/radios/sessions/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5672,14 +5636,14 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Returns a list of RadioSessions */
-        post: operations['create_radio_session_2'];
+        post: operations["create_radio_session_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/radios/sessions/{id}/': {
+    "/api/v2/radios/sessions/{id}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5687,7 +5651,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Returns a list of RadioSessions */
-        get: operations['get_radio_session_2'];
+        get: operations["get_radio_session_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5696,7 +5660,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/radios/sessions/{id}/tracks/': {
+    "/api/v2/radios/sessions/{id}/tracks/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5704,7 +5668,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Returns a list of RadioSessions */
-        get: operations['get_radio_session_track'];
+        get: operations["get_radio_session_track"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5713,7 +5677,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/radios/tracks/': {
+    "/api/v2/radios/tracks/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5722,21 +5686,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['get_next_radio_track_2'];
+        post: operations["get_next_radio_track_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/rate-limit/': {
+    "/api/v2/rate-limit/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_rate_limit_2'];
+        get: operations["get_rate_limit_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5745,14 +5709,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/search': {
+    "/api/v2/search": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_search_results_2'];
+        get: operations["get_search_results_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5761,14 +5725,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/stream/{uuid}/': {
+    "/api/v2/stream/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_track_stream_2'];
+        get: operations["get_track_stream_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5777,14 +5741,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/subscriptions/': {
+    "/api/v2/subscriptions/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_subscriptions_2'];
+        get: operations["get_subscriptions_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5793,14 +5757,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/subscriptions/{uuid}/': {
+    "/api/v2/subscriptions/{uuid}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_subscription_2'];
+        get: operations["get_subscription_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5809,7 +5773,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/subscriptions/all/': {
+    "/api/v2/subscriptions/all/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5819,7 +5783,7 @@ export interface paths {
         /** @description Return all the subscriptions of the current user, with only limited data
          *     to have a performant endpoint and avoid lots of queries just to display
          *     subscription status in the UI */
-        get: operations['get_all_subscriptions_2'];
+        get: operations["get_all_subscriptions_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5828,14 +5792,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/tags/': {
+    "/api/v2/tags/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_tags_2'];
+        get: operations["get_tags_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5844,14 +5808,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/tags/{name}/': {
+    "/api/v2/tags/{name}/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_tag_2'];
+        get: operations["get_tag_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5860,7 +5824,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/text-preview/': {
+    "/api/v2/text-preview/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5869,14 +5833,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['preview_text_2'];
+        post: operations["preview_text_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/tracks/': {
+    "/api/v2/tracks/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5884,7 +5848,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_tracks_2'];
+        get: operations["get_tracks_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5893,7 +5857,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/tracks/{id}/': {
+    "/api/v2/tracks/{id}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5901,17 +5865,17 @@ export interface paths {
             cookie?: never;
         };
         /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_track_2'];
+        get: operations["get_track_2"];
         put?: never;
         post?: never;
         /** @description A simple ViewSet for viewing and editing accounts. */
-        delete: operations['delete_track_2'];
+        delete: operations["delete_track_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/tracks/{id}/fetches/': {
+    "/api/v2/tracks/{id}/fetches/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5919,17 +5883,17 @@ export interface paths {
             cookie?: never;
         };
         /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_track_fetches_2'];
+        get: operations["get_track_fetches_2"];
         put?: never;
         /** @description A simple ViewSet for viewing and editing accounts. */
-        post: operations['create_track_fetch_2'];
+        post: operations["create_track_fetch_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/tracks/{id}/libraries/': {
+    "/api/v2/tracks/{id}/libraries/": {
         parameters: {
             query?: never;
             header?: never;
@@ -5937,73 +5901,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_track_libraries_2'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/tracks/{id}/mutations/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description A simple ViewSet for viewing and editing accounts. */
-        get: operations['get_track_mutations_2'];
-        put?: never;
-        /** @description A simple ViewSet for viewing and editing accounts. */
-        post: operations['create_track_mutation_2'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/uploads/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_uploads_2'];
-        put?: never;
-        post: operations['create_upload_2'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/api/v2/uploads/{uuid}/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_upload_2'];
-        put: operations['update_upload_2'];
-        post?: never;
-        delete: operations['delete_upload_2'];
-        options?: never;
-        head?: never;
-        patch: operations['partial_update_upload_2'];
-        trace?: never;
-    };
-    '/api/v2/uploads/{uuid}/audio-file-metadata/': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations['get_upload_metadata_2'];
+        get: operations["get_track_libraries_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6012,7 +5910,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v2/uploads/action/': {
+    "/api/v2/tracks/{id}/mutations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description A simple ViewSet for viewing and editing accounts. */
+        get: operations["get_track_mutations_2"];
+        put?: never;
+        /** @description A simple ViewSet for viewing and editing accounts. */
+        post: operations["create_track_mutation_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/uploads/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_uploads_2"];
+        put?: never;
+        post: operations["create_upload_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/uploads/{uuid}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_upload_2"];
+        put: operations["update_upload_2"];
+        post?: never;
+        delete: operations["delete_upload_2"];
+        options?: never;
+        head?: never;
+        patch: operations["partial_update_upload_2"];
+        trace?: never;
+    };
+    "/api/v2/uploads/{uuid}/audio-file-metadata/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_upload_metadata_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/uploads/action/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6029,16 +5993,16 @@ export interface paths {
          *     that will be decoded using the given encoding and error handler.
          *     Otherwise, returns the result of object.__str__() (if defined)
          *     or repr(object).
-         *     encoding defaults to sys.getdefaultencoding().
+         *     encoding defaults to 'utf-8'.
          *     errors defaults to 'strict'. */
-        post: operations['create_upload_action_2'];
+        post: operations["create_upload_action_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/uploads/bulk_update/': {
+    "/api/v2/uploads/bulk_update/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6052,10 +6016,10 @@ export interface paths {
         options?: never;
         head?: never;
         /** @description Used to move an upload from one library to another. Receive a upload uuid and a privacy_level */
-        patch: operations['partial_update_upload_bulk_update_2'];
+        patch: operations["partial_update_upload_bulk_update_2"];
         trace?: never;
     };
-    '/api/v2/users/{username}/': {
+    "/api/v2/users/{username}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6063,31 +6027,31 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations['update_user_3'];
+        put: operations["update_user_3"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['partial_update_user_3'];
+        patch: operations["partial_update_user_3"];
         trace?: never;
     };
-    '/api/v2/users/{username}/subsonic-token/': {
+    "/api/v2/users/{username}/subsonic-token/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_user_subsonic_token_3'];
+        get: operations["get_user_subsonic_token_3"];
         put?: never;
-        post: operations['create_user_subsonic_token_3'];
-        delete: operations['delete_user_subsonic_token_3'];
+        post: operations["create_user_subsonic_token_3"];
+        delete: operations["delete_user_subsonic_token_3"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/users/change-email/': {
+    "/api/v2/users/change-email/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6096,14 +6060,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['change_email_2'];
+        post: operations["change_email_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/users/me/': {
+    "/api/v2/users/me/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6111,17 +6075,17 @@ export interface paths {
             cookie?: never;
         };
         /** @description Return information about the current user or delete it */
-        get: operations['get_authenticated_user_2'];
+        get: operations["get_authenticated_user_2"];
         put?: never;
         post?: never;
         /** @description Return information about the current user or delete it */
-        delete: operations['delete_authenticated_user_2'];
+        delete: operations["delete_authenticated_user_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/users/settings/': {
+    "/api/v2/users/settings/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6131,14 +6095,14 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Return information about the current user or delete it */
-        post: operations['update_settings_2'];
+        post: operations["update_settings_2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/users/users/{username}/': {
+    "/api/v2/users/users/{username}/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6146,31 +6110,31 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations['update_user_2'];
+        put: operations["update_user_2"];
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations['partial_update_user_2'];
+        patch: operations["partial_update_user_2"];
         trace?: never;
     };
-    '/api/v2/users/users/{username}/subsonic-token/': {
+    "/api/v2/users/users/{username}/subsonic-token/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations['get_user_subsonic_token_2'];
+        get: operations["get_user_subsonic_token_2"];
         put?: never;
-        post: operations['create_user_subsonic_token_2'];
-        delete: operations['delete_user_subsonic_token_2'];
+        post: operations["create_user_subsonic_token_2"];
+        delete: operations["delete_user_subsonic_token_2"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/users/users/change-email/': {
+    "/api/v2/users/users/change-email/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6179,14 +6143,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations['change_email_3'];
+        post: operations["change_email_3"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/users/users/me/': {
+    "/api/v2/users/users/me/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6194,17 +6158,17 @@ export interface paths {
             cookie?: never;
         };
         /** @description Return information about the current user or delete it */
-        get: operations['get_authenticated_user_3'];
+        get: operations["get_authenticated_user_3"];
         put?: never;
         post?: never;
         /** @description Return information about the current user or delete it */
-        delete: operations['delete_authenticated_user_3'];
+        delete: operations["delete_authenticated_user_3"];
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    '/api/v2/users/users/settings/': {
+    "/api/v2/users/users/settings/": {
         parameters: {
             query?: never;
             header?: never;
@@ -6214,7 +6178,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Return information about the current user or delete it */
-        post: operations['update_settings_3'];
+        post: operations["update_settings_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6238,7 +6202,7 @@ export interface components {
             /** Format: date-time */
             last_fetch_date?: string;
             domain: string;
-            type?: components['schemas']['FederationChoiceEnum'];
+            type?: components["schemas"]["FederationChoiceEnum"];
             manually_approves_followers?: boolean | null;
             readonly full_username: string;
             readonly is_local: boolean;
@@ -6256,7 +6220,7 @@ export interface components {
             /** Format: date-time */
             last_fetch_date?: string;
             domain: string;
-            type?: components['schemas']['FederationChoiceEnum'];
+            type?: components["schemas"]["FederationChoiceEnum"];
             manually_approves_followers?: boolean | null;
         };
         APIMutation: {
@@ -6271,7 +6235,7 @@ export interface components {
             applied_date?: string | null;
             is_approved?: boolean | null;
             readonly is_applied: boolean | null;
-            readonly created_by: components['schemas']['APIActor'];
+            readonly created_by: components["schemas"]["APIActor"];
             readonly approved_by: number | null;
             summary?: string | null;
             payload: unknown;
@@ -6293,7 +6257,7 @@ export interface components {
             uuid?: string;
             /** Format: uri */
             fid?: string | null;
-            actor: components['schemas']['APIActor'];
+            actor: components["schemas"]["APIActor"];
             payload?: unknown;
             readonly object: {
                 [key: string]: unknown;
@@ -6313,19 +6277,19 @@ export interface components {
             uuid?: string;
             /** Format: uri */
             fid?: string | null;
-            actor: components['schemas']['APIActorRequest'];
+            actor: components["schemas"]["APIActorRequest"];
             payload?: unknown;
             /** Format: date-time */
             creation_date?: string;
             type?: string | null;
         };
         Album: {
-            artist_credit: components['schemas']['ArtistCredit'][];
-            cover: components['schemas']['CoverField'] | null;
+            artist_credit: components["schemas"]["ArtistCredit"][];
+            cover: components["schemas"]["CoverField"] | null;
             readonly is_playable: boolean;
             readonly tags: string[];
             readonly tracks_count: number;
-            attributed_to: components['schemas']['APIActor'];
+            attributed_to: components["schemas"]["APIActor"];
             id: number;
             /** Format: uri */
             fid: string;
@@ -6338,15 +6302,15 @@ export interface components {
             creation_date: string;
             is_local: boolean;
             readonly duration: number;
-            tracks: components['schemas']['Track'][] | null;
-            description?: components['schemas']['Content'] | null;
+            tracks: components["schemas"]["Track"][] | null;
+            description?: components["schemas"]["Content"] | null;
         };
         AlbumCreate: {
             title: string;
             /** Format: date */
             release_date?: string | null;
             tags?: string[];
-            description?: components['schemas']['Content'] | null;
+            description?: components["schemas"]["Content"] | null;
             artist_credit: string[];
         };
         AlbumCreateRequest: {
@@ -6355,13 +6319,13 @@ export interface components {
             /** Format: date */
             release_date?: string | null;
             tags?: string[];
-            description?: components['schemas']['ContentRequest'] | null;
+            description?: components["schemas"]["ContentRequest"] | null;
             artist_credit: string[];
         };
         AlbumRequest: {
-            artist_credit: components['schemas']['ArtistCreditRequest'][];
-            cover: components['schemas']['CoverFieldRequest'] | null;
-            attributed_to: components['schemas']['APIActorRequest'];
+            artist_credit: components["schemas"]["ArtistCreditRequest"][];
+            cover: components["schemas"]["CoverFieldRequest"] | null;
+            attributed_to: components["schemas"]["APIActorRequest"];
             id: number;
             /** Format: uri */
             fid: string;
@@ -6373,15 +6337,15 @@ export interface components {
             /** Format: date-time */
             creation_date: string;
             is_local: boolean;
-            tracks: components['schemas']['TrackRequest'][] | null;
-            description?: components['schemas']['ContentRequest'] | null;
+            tracks: components["schemas"]["TrackRequest"][] | null;
+            description?: components["schemas"]["ContentRequest"] | null;
         };
         AllFavorite: {
-            results: components['schemas']['SimpleFavorite'][];
+            results: components["schemas"]["SimpleFavorite"][];
             readonly count: number;
         };
         AllSubscriptions: {
-            results: components['schemas']['InlineSubscription'][];
+            results: components["schemas"]["InlineSubscription"][];
             readonly count: number;
         };
         AllowListStat: {
@@ -6414,22 +6378,22 @@ export interface components {
             /** Format: date-time */
             modification_date?: string;
             readonly is_local: boolean;
-            content_category?: components['schemas']['ContentCategoryEnum'];
-            description?: components['schemas']['Content'] | null;
-            cover?: components['schemas']['CoverField'] | null;
+            content_category?: components["schemas"]["ContentCategoryEnum"];
+            description?: components["schemas"]["Content"] | null;
+            cover?: components["schemas"]["CoverField"] | null;
             /** Format: uuid */
             channel?: string | null;
             attributed_to?: number | null;
             readonly tags: string[];
         };
         ArtistCredit: {
-            artist: components['schemas']['Artist'];
+            artist: components["schemas"]["Artist"];
             credit?: string | null;
             joinphrase?: string | null;
             index?: number | null;
         };
         ArtistCreditRequest: {
-            artist: components['schemas']['ArtistRequest'];
+            artist: components["schemas"]["ArtistRequest"];
             credit?: string | null;
             joinphrase?: string | null;
             index?: number | null;
@@ -6444,9 +6408,9 @@ export interface components {
             creation_date?: string;
             /** Format: date-time */
             modification_date?: string;
-            content_category?: components['schemas']['ContentCategoryEnum'];
-            description?: components['schemas']['ContentRequest'] | null;
-            cover?: components['schemas']['CoverFieldRequest'] | null;
+            content_category?: components["schemas"]["ContentCategoryEnum"];
+            description?: components["schemas"]["ContentRequest"] | null;
+            cover?: components["schemas"]["CoverFieldRequest"] | null;
             /** Format: uuid */
             channel?: string | null;
             attributed_to?: number | null;
@@ -6454,8 +6418,8 @@ export interface components {
         ArtistWithAlbums: {
             readonly albums: string;
             readonly tags: string[];
-            attributed_to: components['schemas']['APIActor'] | null;
-            channel: components['schemas']['ArtistWithAlbumsInlineChannel'] | null;
+            attributed_to: components["schemas"]["APIActor"] | null;
+            channel: components["schemas"]["ArtistWithAlbumsInlineChannel"] | null;
             readonly tracks_count: number;
             id: number;
             /** Format: uri */
@@ -6467,19 +6431,19 @@ export interface components {
             /** Format: date-time */
             creation_date: string;
             is_local: boolean;
-            cover: components['schemas']['CoverField'] | null;
+            cover: components["schemas"]["CoverField"] | null;
         };
         ArtistWithAlbumsInlineChannel: {
             uuid: string;
-            actor: components['schemas']['InlineActor'];
+            actor: components["schemas"]["InlineActor"];
         };
         ArtistWithAlbumsInlineChannelRequest: {
             uuid: string;
-            actor: components['schemas']['InlineActorRequest'];
+            actor: components["schemas"]["InlineActorRequest"];
         };
         ArtistWithAlbumsRequest: {
-            attributed_to: components['schemas']['APIActorRequest'] | null;
-            channel: components['schemas']['ArtistWithAlbumsInlineChannelRequest'] | null;
+            attributed_to: components["schemas"]["APIActorRequest"] | null;
+            channel: components["schemas"]["ArtistWithAlbumsInlineChannelRequest"] | null;
             id: number;
             /** Format: uri */
             fid: string;
@@ -6490,7 +6454,7 @@ export interface components {
             /** Format: date-time */
             creation_date: string;
             is_local: boolean;
-            cover: components['schemas']['CoverFieldRequest'] | null;
+            cover: components["schemas"]["CoverFieldRequest"] | null;
         };
         Attachment: {
             /** Format: uuid */
@@ -6513,9 +6477,9 @@ export interface components {
         Channel: {
             /** Format: uuid */
             uuid?: string;
-            artist: components['schemas']['SimpleChannelArtist'];
-            attributed_to: components['schemas']['APIActor'];
-            readonly actor: components['schemas']['APIActor'];
+            artist: components["schemas"]["SimpleChannelArtist"];
+            attributed_to: components["schemas"]["APIActor"];
+            readonly actor: components["schemas"]["APIActor"];
             /** Format: date-time */
             creation_date?: string;
             metadata?: unknown;
@@ -6527,9 +6491,9 @@ export interface components {
         ChannelCreate: {
             name: string;
             username: string;
-            description: components['schemas']['Content'] | null;
+            description: components["schemas"]["Content"] | null;
             tags: string[];
-            content_category: components['schemas']['ContentCategoryEnum'];
+            content_category: components["schemas"]["ContentCategoryEnum"];
             metadata?: {
                 [key: string]: unknown;
             };
@@ -6538,9 +6502,9 @@ export interface components {
             cover?: string | null;
             name: string;
             username: string;
-            description: components['schemas']['ContentRequest'] | null;
+            description: components["schemas"]["ContentRequest"] | null;
             tags: string[];
-            content_category: components['schemas']['ContentCategoryEnum'];
+            content_category: components["schemas"]["ContentCategoryEnum"];
             metadata?: {
                 [key: string]: unknown;
             };
@@ -6548,8 +6512,8 @@ export interface components {
         ChannelRequest: {
             /** Format: uuid */
             uuid?: string;
-            artist: components['schemas']['SimpleChannelArtistRequest'];
-            attributed_to: components['schemas']['APIActorRequest'];
+            artist: components["schemas"]["SimpleChannelArtistRequest"];
+            attributed_to: components["schemas"]["APIActorRequest"];
             /** Format: date-time */
             creation_date?: string;
             metadata?: unknown;
@@ -6557,9 +6521,9 @@ export interface components {
         };
         ChannelUpdate: {
             name: string;
-            description: components['schemas']['Content'] | null;
+            description: components["schemas"]["Content"] | null;
             tags: string[];
-            content_category: components['schemas']['ContentCategoryEnum'];
+            content_category: components["schemas"]["ContentCategoryEnum"];
             metadata?: {
                 [key: string]: unknown;
             };
@@ -6567,16 +6531,16 @@ export interface components {
         ChannelUpdateRequest: {
             cover?: string | null;
             name: string;
-            description: components['schemas']['ContentRequest'] | null;
+            description: components["schemas"]["ContentRequest"] | null;
             tags: string[];
-            content_category: components['schemas']['ContentCategoryEnum'];
+            content_category: components["schemas"]["ContentCategoryEnum"];
             metadata?: {
                 [key: string]: unknown;
             };
         };
         Content: {
             text: string | null;
-            content_type: components['schemas']['ContentTypeEnum'];
+            content_type: components["schemas"]["ContentTypeEnum"];
             readonly html: string;
         };
         /**
@@ -6585,10 +6549,10 @@ export interface components {
          *     * `other` - other
          * @enum {string}
          */
-        ContentCategoryEnum: 'music' | 'podcast' | 'other';
+        ContentCategoryEnum: "music" | "podcast" | "other";
         ContentRequest: {
             text: string | null;
-            content_type: components['schemas']['ContentTypeEnum'];
+            content_type: components["schemas"]["ContentTypeEnum"];
         };
         /**
          * @description * `text/html` - text/html
@@ -6596,7 +6560,7 @@ export interface components {
          *     * `text/plain` - text/plain
          * @enum {string}
          */
-        ContentTypeEnum: 'text/html' | 'text/markdown' | 'text/plain';
+        ContentTypeEnum: "text/html" | "text/markdown" | "text/plain";
         CoverField: {
             /** Format: uuid */
             readonly uuid: string;
@@ -6661,13 +6625,13 @@ export interface components {
          *     * `Service` - Service
          * @enum {string}
          */
-        FederationChoiceEnum: 'Person' | 'Tombstone' | 'Application' | 'Group' | 'Organization' | 'Service';
+        FederationChoiceEnum: "Person" | "Tombstone" | "Application" | "Group" | "Organization" | "Service";
         Fetch: {
             readonly id: number;
             /** Format: uri */
             readonly url: string;
-            readonly actor: components['schemas']['APIActor'];
-            readonly status: components['schemas']['FetchStatusEnum'];
+            readonly actor: components["schemas"]["APIActor"];
+            readonly status: components["schemas"]["FetchStatusEnum"];
             readonly detail: unknown;
             /** Format: date-time */
             readonly creation_date: string;
@@ -6686,7 +6650,7 @@ export interface components {
          *     * `skipped` - Skipped
          * @enum {string}
          */
-        FetchStatusEnum: 'pending' | 'errored' | 'finished' | 'skipped';
+        FetchStatusEnum: "pending" | "errored" | "finished" | "skipped";
         Filter: {
             type: string;
             label: string;
@@ -6696,7 +6660,7 @@ export interface components {
         Follow: {
             /** Format: date-time */
             readonly creation_date: string;
-            readonly actor: components['schemas']['APIActor'];
+            readonly actor: components["schemas"]["APIActor"];
             /** Format: uuid */
             readonly uuid: string;
             target: string;
@@ -6709,7 +6673,7 @@ export interface components {
          * @description * `json` - json
          * @enum {string}
          */
-        FormatEnum: 'json';
+        FormatEnum: "json";
         FullActor: {
             /** Format: uri */
             fid: string;
@@ -6727,9 +6691,9 @@ export interface components {
             is_local: boolean;
             readonly is_channel: boolean;
             manually_approves_followers: boolean;
-            user: components['schemas']['UserBasic'];
-            summary: components['schemas']['Content'];
-            icon: components['schemas']['Attachment'];
+            user: components["schemas"]["UserBasic"];
+            summary: components["schemas"]["Content"];
+            icon: components["schemas"]["Attachment"];
         };
         GlobalPreference: {
             readonly section: string;
@@ -6757,15 +6721,15 @@ export interface components {
          *     * `skipped` - Skipped
          * @enum {string}
          */
-        ImportStatusEnum: 'draft' | 'pending' | 'finished' | 'errored' | 'skipped';
+        ImportStatusEnum: "draft" | "pending" | "finished" | "errored" | "skipped";
         InboxItem: {
             readonly id: number;
-            readonly type: components['schemas']['InboxItemTypeEnum'];
-            activity: components['schemas']['Activity'];
+            readonly type: components["schemas"]["InboxItemTypeEnum"];
+            activity: components["schemas"]["Activity"];
             is_read?: boolean;
         };
         InboxItemRequest: {
-            activity: components['schemas']['ActivityRequest'];
+            activity: components["schemas"]["ActivityRequest"];
             is_read?: boolean;
         };
         /**
@@ -6773,7 +6737,7 @@ export interface components {
          *     * `cc` - cc
          * @enum {string}
          */
-        InboxItemTypeEnum: 'to' | 'cc';
+        InboxItemTypeEnum: "to" | "cc";
         InlineActor: {
             full_username: string;
             preferred_username: string;
@@ -6795,19 +6759,19 @@ export interface components {
             fid: string;
             /** Format: uuid */
             uuid?: string;
-            actor: components['schemas']['APIActor'];
+            actor: components["schemas"]["APIActor"];
             name: string;
             /** Format: date-time */
             creation_date?: string;
             readonly uploads_count: number;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
-            follow?: components['schemas']['NestedLibraryFollow'] | null;
-            latest_scan?: components['schemas']['LibraryScan'] | null;
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            follow?: components["schemas"]["NestedLibraryFollow"] | null;
+            latest_scan?: components["schemas"]["LibraryScan"] | null;
         };
         LibraryFollow: {
             /** Format: date-time */
             readonly creation_date: string;
-            readonly actor: components['schemas']['APIActor'];
+            readonly actor: components["schemas"]["APIActor"];
             /** Format: uuid */
             readonly uuid: string;
             target: string;
@@ -6822,16 +6786,16 @@ export interface components {
             /** Format: uri */
             readonly fid: string;
             name: string;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
             readonly uploads_count: number;
             readonly size: number;
             /** Format: date-time */
             readonly creation_date: string;
-            readonly actor: components['schemas']['APIActor'];
+            readonly actor: components["schemas"]["APIActor"];
         };
         LibraryForOwnerRequest: {
             name: string;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
         };
         /**
          * @description * `me` - Only me
@@ -6839,19 +6803,19 @@ export interface components {
          *     * `everyone` - Everyone, including people on other instances
          * @enum {string}
          */
-        LibraryPrivacyLevelEnum: 'me' | 'instance' | 'everyone';
+        LibraryPrivacyLevelEnum: "me" | "instance" | "everyone";
         LibraryRequest: {
             /** Format: uri */
             fid: string;
             /** Format: uuid */
             uuid?: string;
-            actor: components['schemas']['APIActorRequest'];
+            actor: components["schemas"]["APIActorRequest"];
             name: string;
             /** Format: date-time */
             creation_date?: string;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
-            follow?: components['schemas']['NestedLibraryFollowRequest'] | null;
-            latest_scan?: components['schemas']['LibraryScanRequest'] | null;
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            follow?: components["schemas"]["NestedLibraryFollowRequest"] | null;
+            latest_scan?: components["schemas"]["LibraryScanRequest"] | null;
         };
         LibraryScan: {
             total_files?: number;
@@ -6887,14 +6851,14 @@ export interface components {
         };
         Listening: {
             readonly id: number;
-            readonly actor: components['schemas']['APIActor'];
-            readonly track: components['schemas']['Track'];
+            readonly actor: components["schemas"]["APIActor"];
+            readonly track: components["schemas"]["Track"];
             /** Format: date-time */
             creation_date?: string | null;
         };
         ListeningWrite: {
             readonly id: number;
-            readonly actor: components['schemas']['APIActor'];
+            readonly actor: components["schemas"]["APIActor"];
             track: number;
             /** Format: date-time */
             creation_date?: string | null;
@@ -6915,7 +6879,7 @@ export interface components {
             domain: string;
             name?: string | null;
             summary?: string | null;
-            type?: components['schemas']['FederationChoiceEnum'];
+            type?: components["schemas"]["FederationChoiceEnum"];
             /** Format: date-time */
             readonly creation_date: string;
             /** Format: date-time */
@@ -6929,7 +6893,7 @@ export interface components {
             manually_approves_followers?: boolean | null;
             readonly is_local: boolean;
             readonly uploads_count: number;
-            user: components['schemas']['ManageUser'] | null;
+            user: components["schemas"]["ManageUser"] | null;
             readonly instance_policy: number;
         };
         ManageActorRequest: {
@@ -6941,7 +6905,7 @@ export interface components {
             domain: string;
             name?: string | null;
             summary?: string | null;
-            type?: components['schemas']['FederationChoiceEnum'];
+            type?: components["schemas"]["FederationChoiceEnum"];
             /** Format: date-time */
             last_fetch_date?: string;
             /** Format: uri */
@@ -6951,7 +6915,7 @@ export interface components {
             /** Format: uri */
             shared_inbox_url?: string | null;
             manually_approves_followers?: boolean | null;
-            user: components['schemas']['ManageUserRequest'] | null;
+            user: components["schemas"]["ManageUserRequest"] | null;
         };
         ManageAlbum: {
             readonly id: number;
@@ -6964,12 +6928,12 @@ export interface components {
             creation_date?: string;
             /** Format: date */
             release_date?: string | null;
-            cover: components['schemas']['CoverField'];
+            cover: components["schemas"]["CoverField"];
             domain: string;
             readonly is_local: boolean;
             readonly tracks_count: number;
-            artist_credit: components['schemas']['ManageNestedArtistCredit'][];
-            attributed_to: components['schemas']['ManageBaseActor'];
+            artist_credit: components["schemas"]["ManageNestedArtistCredit"][];
+            attributed_to: components["schemas"]["ManageBaseActor"];
             readonly tags: string[];
         };
         ManageAlbumRequest: {
@@ -6982,10 +6946,10 @@ export interface components {
             creation_date?: string;
             /** Format: date */
             release_date?: string | null;
-            cover: components['schemas']['CoverFieldRequest'];
+            cover: components["schemas"]["CoverFieldRequest"];
             domain: string;
-            artist_credit: components['schemas']['ManageNestedArtistCreditRequest'][];
-            attributed_to: components['schemas']['ManageBaseActorRequest'];
+            artist_credit: components["schemas"]["ManageNestedArtistCreditRequest"][];
+            attributed_to: components["schemas"]["ManageBaseActorRequest"];
         };
         ManageArtist: {
             readonly id: number;
@@ -7000,11 +6964,11 @@ export interface components {
             readonly is_local: boolean;
             readonly tracks_count: number;
             readonly albums_count: number;
-            attributed_to: components['schemas']['ManageBaseActor'];
+            attributed_to: components["schemas"]["ManageBaseActor"];
             readonly tags: string[];
-            cover: components['schemas']['CoverField'] | null;
+            cover: components["schemas"]["CoverField"] | null;
             readonly channel: string;
-            content_category?: components['schemas']['ContentCategoryEnum'];
+            content_category?: components["schemas"]["ContentCategoryEnum"];
         };
         ManageArtistRequest: {
             /** Format: uri */
@@ -7015,9 +6979,9 @@ export interface components {
             /** Format: date-time */
             creation_date?: string;
             domain: string;
-            attributed_to: components['schemas']['ManageBaseActorRequest'];
-            cover: components['schemas']['CoverFieldRequest'] | null;
-            content_category?: components['schemas']['ContentCategoryEnum'];
+            attributed_to: components["schemas"]["ManageBaseActorRequest"];
+            cover: components["schemas"]["CoverFieldRequest"] | null;
+            content_category?: components["schemas"]["ContentCategoryEnum"];
         };
         ManageBaseActor: {
             readonly id: number;
@@ -7030,7 +6994,7 @@ export interface components {
             domain: string;
             name?: string | null;
             summary?: string | null;
-            type?: components['schemas']['FederationChoiceEnum'];
+            type?: components["schemas"]["FederationChoiceEnum"];
             /** Format: date-time */
             readonly creation_date: string;
             /** Format: date-time */
@@ -7053,7 +7017,7 @@ export interface components {
             domain: string;
             name?: string | null;
             summary?: string | null;
-            type?: components['schemas']['FederationChoiceEnum'];
+            type?: components["schemas"]["FederationChoiceEnum"];
             /** Format: date-time */
             last_fetch_date?: string;
             /** Format: uri */
@@ -7071,7 +7035,7 @@ export interface components {
             /** Format: date-time */
             readonly creation_date: string;
             summary: string;
-            readonly author: components['schemas']['ManageBaseActor'];
+            readonly author: components["schemas"]["ManageBaseActor"];
         };
         ManageBaseNoteRequest: {
             summary: string;
@@ -7082,9 +7046,9 @@ export interface components {
             readonly uuid: string;
             /** Format: date-time */
             readonly creation_date: string;
-            artist: components['schemas']['ManageArtist'];
-            attributed_to: components['schemas']['ManageBaseActor'];
-            actor: components['schemas']['ManageBaseActor'];
+            artist: components["schemas"]["ManageArtist"];
+            attributed_to: components["schemas"]["ManageBaseActor"];
+            actor: components["schemas"]["ManageBaseActor"];
             /** Format: uri */
             readonly rss_url: string | null;
             readonly metadata: unknown;
@@ -7126,7 +7090,7 @@ export interface components {
             readonly id: number;
             /** Format: uuid */
             readonly uuid: string;
-            target: components['schemas']['ManageTarget'];
+            target: components["schemas"]["ManageTarget"];
             /** Format: date-time */
             readonly creation_date: string;
             /** Format: email */
@@ -7139,7 +7103,7 @@ export interface components {
             reject_media?: boolean;
         };
         ManageInstancePolicyRequest: {
-            target: components['schemas']['ManageTargetRequest'];
+            target: components["schemas"]["ManageTargetRequest"];
             summary?: string | null;
             is_active?: boolean;
             block_all?: boolean;
@@ -7149,20 +7113,20 @@ export interface components {
         };
         ManageInvitation: {
             readonly id: number;
-            owner?: components['schemas']['ManageUserSimple'];
-            invited_user?: components['schemas']['ManageUserSimple'];
+            owner?: components["schemas"]["ManageUserSimple"];
+            invited_user?: components["schemas"]["ManageUserSimple"];
             code?: string | null;
             /** Format: date-time */
             readonly expiration_date: string;
             /** Format: date-time */
             readonly creation_date: string;
-            users?: components['schemas']['ManageUserSimple'][];
+            users?: components["schemas"]["ManageUserSimple"][];
         };
         ManageInvitationRequest: {
-            owner?: components['schemas']['ManageUserSimpleRequest'];
-            invited_user?: components['schemas']['ManageUserSimpleRequest'];
+            owner?: components["schemas"]["ManageUserSimpleRequest"];
+            invited_user?: components["schemas"]["ManageUserSimpleRequest"];
             code?: string | null;
-            users?: components['schemas']['ManageUserSimpleRequest'][];
+            users?: components["schemas"]["ManageUserSimpleRequest"][];
         };
         ManageLibrary: {
             readonly id: number;
@@ -7177,15 +7141,15 @@ export interface components {
             readonly is_local: boolean;
             /** Format: date-time */
             readonly creation_date: string;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
             readonly uploads_count: number;
-            actor: components['schemas']['ManageBaseActor'];
+            actor: components["schemas"]["ManageBaseActor"];
         };
         ManageLibraryRequest: {
             name: string;
             domain: string;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
-            actor: components['schemas']['ManageBaseActorRequest'];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            actor: components["schemas"]["ManageBaseActorRequest"];
         };
         ManageNestedArtist: {
             readonly id: number;
@@ -7200,10 +7164,10 @@ export interface components {
             readonly is_local: boolean;
         };
         ManageNestedArtistCredit: {
-            artist: components['schemas']['ManageNestedArtist'];
+            artist: components["schemas"]["ManageNestedArtist"];
         };
         ManageNestedArtistCreditRequest: {
-            artist: components['schemas']['ManageNestedArtistRequest'];
+            artist: components["schemas"]["ManageNestedArtistRequest"];
         };
         ManageNestedArtistRequest: {
             /** Format: uri */
@@ -7228,8 +7192,8 @@ export interface components {
             readonly is_local: boolean;
             /** Format: date-time */
             creation_date?: string;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
-            actor: components['schemas']['ManageBaseActor'];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            actor: components["schemas"]["ManageBaseActor"];
         };
         ManageNestedLibraryRequest: {
             /** Format: uuid */
@@ -7242,8 +7206,8 @@ export interface components {
             domain: string;
             /** Format: date-time */
             creation_date?: string;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
-            actor: components['schemas']['ManageBaseActorRequest'];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            actor: components["schemas"]["ManageBaseActorRequest"];
         };
         ManageNestedTrack: {
             readonly id: number;
@@ -7282,7 +7246,7 @@ export interface components {
             /** Format: date-time */
             readonly creation_date: string;
             summary: string;
-            readonly author: components['schemas']['ManageBaseActor'];
+            readonly author: components["schemas"]["ManageBaseActor"];
             target: unknown;
         };
         ManageNoteRequest: {
@@ -7300,27 +7264,27 @@ export interface components {
             /** Format: date-time */
             readonly handled_date: string | null;
             readonly summary: string | null;
-            type: components['schemas']['ReportTypeEnum'];
+            type: components["schemas"]["ReportTypeEnum"];
             target: unknown;
             readonly target_state: unknown;
             is_handled?: boolean;
-            assigned_to?: components['schemas']['ManageBaseActor'] | null;
-            target_owner?: components['schemas']['ManageBaseActor'];
-            submitter?: components['schemas']['ManageBaseActor'];
+            assigned_to?: components["schemas"]["ManageBaseActor"] | null;
+            target_owner?: components["schemas"]["ManageBaseActor"];
+            submitter?: components["schemas"]["ManageBaseActor"];
             /** Format: email */
             readonly submitter_email: string | null;
             /** @default [] */
-            notes: components['schemas']['ManageBaseNote'][];
+            notes: components["schemas"]["ManageBaseNote"][];
         };
         ManageReportRequest: {
-            type: components['schemas']['ReportTypeEnum'];
+            type: components["schemas"]["ReportTypeEnum"];
             target: unknown;
             is_handled?: boolean;
-            assigned_to?: components['schemas']['ManageBaseActorRequest'] | null;
-            target_owner?: components['schemas']['ManageBaseActorRequest'];
-            submitter?: components['schemas']['ManageBaseActorRequest'];
+            assigned_to?: components["schemas"]["ManageBaseActorRequest"] | null;
+            target_owner?: components["schemas"]["ManageBaseActorRequest"];
+            submitter?: components["schemas"]["ManageBaseActorRequest"];
             /** @default [] */
-            notes: components['schemas']['ManageBaseNoteRequest'][];
+            notes: components["schemas"]["ManageBaseNoteRequest"][];
         };
         ManageTag: {
             readonly id: number;
@@ -7337,11 +7301,11 @@ export interface components {
             creation_date?: string;
         };
         ManageTarget: {
-            type: components['schemas']['ManageTargetTypeEnum'];
+            type: components["schemas"]["ManageTargetTypeEnum"];
             id: string;
         };
         ManageTargetRequest: {
-            type: components['schemas']['ManageTargetTypeEnum'];
+            type: components["schemas"]["ManageTargetTypeEnum"];
             id: string;
         };
         /**
@@ -7349,7 +7313,7 @@ export interface components {
          *     * `actor` - actor
          * @enum {string}
          */
-        ManageTargetTypeEnum: 'domain' | 'actor';
+        ManageTargetTypeEnum: "domain" | "actor";
         ManageTrack: {
             readonly id: number;
             /** Format: uri */
@@ -7365,12 +7329,12 @@ export interface components {
             readonly is_local: boolean;
             copyright?: string | null;
             license?: string | null;
-            artist_credit: components['schemas']['ManageNestedArtistCredit'][];
-            album: components['schemas']['ManageTrackAlbum'] | null;
-            attributed_to: components['schemas']['ManageBaseActor'] | null;
+            artist_credit: components["schemas"]["ManageNestedArtistCredit"][];
+            album: components["schemas"]["ManageTrackAlbum"] | null;
+            attributed_to: components["schemas"]["ManageBaseActor"] | null;
             readonly uploads_count: number;
             readonly tags: string[];
-            cover: components['schemas']['CoverField'];
+            cover: components["schemas"]["CoverField"];
         };
         ManageTrackAlbum: {
             readonly id: number;
@@ -7383,11 +7347,11 @@ export interface components {
             creation_date?: string;
             /** Format: date */
             release_date?: string | null;
-            cover: components['schemas']['CoverField'];
+            cover: components["schemas"]["CoverField"];
             domain: string;
             readonly is_local: boolean;
             readonly tracks_count: number;
-            artist_credit: components['schemas']['ManageNestedArtistCredit'][];
+            artist_credit: components["schemas"]["ManageNestedArtistCredit"][];
         };
         ManageTrackAlbumRequest: {
             /** Format: uri */
@@ -7399,9 +7363,9 @@ export interface components {
             creation_date?: string;
             /** Format: date */
             release_date?: string | null;
-            cover: components['schemas']['CoverFieldRequest'];
+            cover: components["schemas"]["CoverFieldRequest"];
             domain: string;
-            artist_credit: components['schemas']['ManageNestedArtistCreditRequest'][];
+            artist_credit: components["schemas"]["ManageNestedArtistCreditRequest"][];
         };
         ManageTrackRequest: {
             /** Format: uri */
@@ -7416,10 +7380,10 @@ export interface components {
             domain: string;
             copyright?: string | null;
             license?: string | null;
-            artist_credit: components['schemas']['ManageNestedArtistCreditRequest'][];
-            album: components['schemas']['ManageTrackAlbumRequest'] | null;
-            attributed_to: components['schemas']['ManageBaseActorRequest'] | null;
-            cover: components['schemas']['CoverFieldRequest'];
+            artist_credit: components["schemas"]["ManageNestedArtistCreditRequest"][];
+            album: components["schemas"]["ManageTrackAlbumRequest"] | null;
+            attributed_to: components["schemas"]["ManageBaseActorRequest"] | null;
+            cover: components["schemas"]["CoverFieldRequest"];
         };
         ManageUpload: {
             readonly id: number;
@@ -7448,11 +7412,11 @@ export interface components {
             /** Format: date-time */
             import_date?: string | null;
             import_details?: unknown;
-            import_status?: components['schemas']['ImportStatusEnum'];
+            import_status?: components["schemas"]["ImportStatusEnum"];
             import_metadata?: unknown;
             import_reference?: string;
-            track: components['schemas']['ManageNestedTrack'];
-            library: components['schemas']['ManageNestedLibrary'];
+            track: components["schemas"]["ManageNestedTrack"];
+            library: components["schemas"]["ManageNestedLibrary"];
         };
         ManageUploadRequest: {
             /** Format: uuid */
@@ -7477,11 +7441,11 @@ export interface components {
             /** Format: date-time */
             import_date?: string | null;
             import_details?: unknown;
-            import_status?: components['schemas']['ImportStatusEnum'];
+            import_status?: components["schemas"]["ImportStatusEnum"];
             import_metadata?: unknown;
             import_reference?: string;
-            track: components['schemas']['ManageNestedTrackRequest'];
-            library: components['schemas']['ManageNestedLibraryRequest'];
+            track: components["schemas"]["ManageNestedTrackRequest"];
+            library: components["schemas"]["ManageNestedLibraryRequest"];
         };
         ManageUser: {
             readonly id: number;
@@ -7517,7 +7481,7 @@ export interface components {
             /** Format: date-time */
             readonly last_activity: string | null;
             upload_quota?: number | null;
-            readonly privacy_level: components['schemas']['PrivacyLevelEnum'];
+            readonly privacy_level: components["schemas"]["PrivacyLevelEnum"];
             readonly full_username: string;
         };
         ManageUserRequest: {
@@ -7541,10 +7505,10 @@ export interface components {
             upload_quota?: number | null;
         };
         ManageUserRequestRequest: {
-            type: components['schemas']['ManageUserRequestTypeEnum'];
-            status?: components['schemas']['ManageUserRequestStatusEnum'];
-            assigned_to: components['schemas']['ManageBaseActorRequest'];
-            submitter: components['schemas']['ManageBaseActorRequest'];
+            type: components["schemas"]["ManageUserRequestTypeEnum"];
+            status?: components["schemas"]["ManageUserRequestStatusEnum"];
+            assigned_to: components["schemas"]["ManageBaseActorRequest"];
+            submitter: components["schemas"]["ManageBaseActorRequest"];
         };
         /**
          * @description * `pending` - Pending
@@ -7552,12 +7516,12 @@ export interface components {
          *     * `approved` - Approved
          * @enum {string}
          */
-        ManageUserRequestStatusEnum: 'pending' | 'refused' | 'approved';
+        ManageUserRequestStatusEnum: "pending" | "refused" | "approved";
         /**
          * @description * `signup` - Sign-up
          * @enum {string}
          */
-        ManageUserRequestTypeEnum: 'signup';
+        ManageUserRequestTypeEnum: "signup";
         ManageUserSimple: {
             readonly id: number;
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
@@ -7588,7 +7552,7 @@ export interface components {
             date_joined?: string;
             /** Format: date-time */
             last_activity?: string | null;
-            privacy_level?: components['schemas']['PrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["PrivacyLevelEnum"];
             upload_quota?: number | null;
         };
         ManageUserSimpleRequest: {
@@ -7620,7 +7584,7 @@ export interface components {
             date_joined?: string;
             /** Format: date-time */
             last_activity?: string | null;
-            privacy_level?: components['schemas']['PrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["PrivacyLevelEnum"];
             upload_quota?: number | null;
         };
         Metadata20: {
@@ -7633,37 +7597,72 @@ export interface components {
             readonly banner: string;
             readonly defaultUploadQuota: number;
             supportedUploadExtensions: string[];
-            readonly allowList: components['schemas']['AllowListStat'];
+            readonly allowList: components["schemas"]["AllowListStat"];
             readonly funkwhaleSupportMessageEnabled: boolean;
             readonly instanceSupportMessage: string;
-            usage?: components['schemas']['MetadataUsage'];
-            readonly library: components['schemas']['NodeInfoLibrary'];
-            reportTypes: components['schemas']['ReportType'][];
-            endpoints: components['schemas']['Endpoints'];
+            usage?: components["schemas"]["MetadataUsage"];
+            readonly library: components["schemas"]["NodeInfoLibrary"];
+            reportTypes: components["schemas"]["ReportType"][];
+            endpoints: components["schemas"]["Endpoints"];
             readonly rules: string;
             readonly terms: string;
         };
+        Metadata21: {
+            actorId: string;
+            readonly private: boolean;
+            readonly shortDescription: string;
+            readonly longDescription: string;
+            readonly contactEmail: string;
+            readonly nodeName: string;
+            readonly banner: string;
+            readonly defaultUploadQuota: number;
+            supportedUploadExtensions: string[];
+            readonly allowList: components["schemas"]["AllowListStat"];
+            readonly funkwhaleSupportMessageEnabled: boolean;
+            readonly instanceSupportMessage: string;
+            usage?: components["schemas"]["MetadataUsage"];
+            languages: string[];
+            location: string;
+            content: components["schemas"]["MetadataContent"];
+            features: string[];
+            readonly codeOfConduct: string;
+        };
+        MetadataContent: {
+            local: components["schemas"]["MetadataContentLocal"];
+            topMusicCategories: components["schemas"]["MetadataContentCategory"][];
+            topPodcastCategories: components["schemas"]["MetadataContentCategory"][];
+        };
+        MetadataContentCategory: {
+            name: string;
+            count: number;
+        };
+        MetadataContentLocal: {
+            artists: number;
+            releases: number;
+            recordings: number;
+            hoursOfContent: number;
+        };
         MetadataUsage: {
-            favorites: components['schemas']['MetadataUsageFavorite'];
-            listenings: components['schemas']['TotalCount'];
-            downloads: components['schemas']['TotalCount'];
+            favorites: components["schemas"]["MetadataUsageFavorite"];
+            listenings: components["schemas"]["TotalCount"];
+            downloads: components["schemas"]["TotalCount"];
         };
         MetadataUsageFavorite: {
-            readonly tracks: components['schemas']['TotalCount'];
+            readonly tracks: components["schemas"]["TotalCount"];
         };
         ModerationTarget: {
-            type: components['schemas']['ModerationTargetTypeEnum'];
+            type: components["schemas"]["ModerationTargetTypeEnum"];
             id: string;
         };
         ModerationTargetRequest: {
-            type: components['schemas']['ModerationTargetTypeEnum'];
+            type: components["schemas"]["ModerationTargetTypeEnum"];
             id: string;
         };
         /**
          * @description * `artist` - artist
          * @enum {string}
          */
-        ModerationTargetTypeEnum: 'artist';
+        ModerationTargetTypeEnum: "artist";
         NestedLibraryFollow: {
             /** Format: date-time */
             creation_date?: string;
@@ -7686,16 +7685,29 @@ export interface components {
         };
         NodeInfo20: {
             readonly version: string;
-            software: components['schemas']['Software'];
+            software: components["schemas"]["Software"];
             readonly protocols: unknown[];
             /** @default {
              *       "inbound": [],
              *       "outbound": []
              *     } */
-            services: components['schemas']['Services'];
+            services: components["schemas"]["Services"];
             readonly openRegistrations: boolean;
-            readonly usage: components['schemas']['Usage'];
-            readonly metadata: components['schemas']['Metadata20'];
+            readonly usage: components["schemas"]["Usage"];
+            readonly metadata: components["schemas"]["Metadata20"];
+        };
+        NodeInfo21: {
+            readonly version: string;
+            software: components["schemas"]["SoftwareSerializer_v2"];
+            readonly protocols: unknown[];
+            /** @default {
+             *       "inbound": [],
+             *       "outbound": []
+             *     } */
+            services: components["schemas"]["Services"];
+            readonly openRegistrations: boolean;
+            readonly usage: components["schemas"]["Usage"];
+            readonly metadata: components["schemas"]["Metadata21"];
         };
         NodeInfoLibrary: {
             federationEnabled: boolean;
@@ -7703,22 +7715,22 @@ export interface components {
             /** @default {
              *       "total": 0
              *     } */
-            tracks: components['schemas']['TotalCount'];
+            tracks: components["schemas"]["TotalCount"];
             /** @default {
              *       "total": 0
              *     } */
-            artists: components['schemas']['TotalCount'];
+            artists: components["schemas"]["TotalCount"];
             /** @default {
              *       "total": 0
              *     } */
-            albums: components['schemas']['TotalCount'];
+            albums: components["schemas"]["TotalCount"];
             /** @default {
              *       "hours": 0
              *     } */
-            music: components['schemas']['TotalHours'];
+            music: components["schemas"]["TotalHours"];
         };
         Oembed: {
-            format: components['schemas']['FormatEnum'];
+            format: components["schemas"]["FormatEnum"];
             /** Format: uri */
             url: string;
             maxheight?: number;
@@ -7737,7 +7749,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['APIMutation'][];
+            results: components["schemas"]["APIMutation"][];
         };
         PaginatedAlbumList: {
             /** @example 123 */
@@ -7752,7 +7764,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Album'][];
+            results: components["schemas"]["Album"][];
         };
         PaginatedApplicationList: {
             /** @example 123 */
@@ -7767,7 +7779,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Application'][];
+            results: components["schemas"]["Application"][];
         };
         PaginatedArtistWithAlbumsList: {
             /** @example 123 */
@@ -7782,7 +7794,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ArtistWithAlbums'][];
+            results: components["schemas"]["ArtistWithAlbums"][];
         };
         PaginatedChannelList: {
             /** @example 123 */
@@ -7797,7 +7809,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Channel'][];
+            results: components["schemas"]["Channel"][];
         };
         PaginatedDomainList: {
             /** @example 123 */
@@ -7812,7 +7824,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Domain'][];
+            results: components["schemas"]["Domain"][];
         };
         PaginatedFetchList: {
             /** @example 123 */
@@ -7827,7 +7839,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Fetch'][];
+            results: components["schemas"]["Fetch"][];
         };
         PaginatedFollowList: {
             /** @example 123 */
@@ -7842,7 +7854,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Follow'][];
+            results: components["schemas"]["Follow"][];
         };
         PaginatedInboxItemList: {
             /** @example 123 */
@@ -7857,7 +7869,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['InboxItem'][];
+            results: components["schemas"]["InboxItem"][];
         };
         PaginatedLibraryFollowList: {
             /** @example 123 */
@@ -7872,7 +7884,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['LibraryFollow'][];
+            results: components["schemas"]["LibraryFollow"][];
         };
         PaginatedLibraryForOwnerList: {
             /** @example 123 */
@@ -7887,7 +7899,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['LibraryForOwner'][];
+            results: components["schemas"]["LibraryForOwner"][];
         };
         PaginatedLibraryList: {
             /** @example 123 */
@@ -7902,7 +7914,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Library'][];
+            results: components["schemas"]["Library"][];
         };
         PaginatedLicenseList: {
             /** @example 123 */
@@ -7917,7 +7929,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['License'][];
+            results: components["schemas"]["License"][];
         };
         PaginatedListeningList: {
             /** @example 123 */
@@ -7932,7 +7944,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Listening'][];
+            results: components["schemas"]["Listening"][];
         };
         PaginatedManageActorList: {
             /** @example 123 */
@@ -7947,7 +7959,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageActor'][];
+            results: components["schemas"]["ManageActor"][];
         };
         PaginatedManageAlbumList: {
             /** @example 123 */
@@ -7962,7 +7974,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageAlbum'][];
+            results: components["schemas"]["ManageAlbum"][];
         };
         PaginatedManageArtistList: {
             /** @example 123 */
@@ -7977,7 +7989,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageArtist'][];
+            results: components["schemas"]["ManageArtist"][];
         };
         PaginatedManageChannelList: {
             /** @example 123 */
@@ -7992,7 +8004,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageChannel'][];
+            results: components["schemas"]["ManageChannel"][];
         };
         PaginatedManageDomainList: {
             /** @example 123 */
@@ -8007,7 +8019,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageDomain'][];
+            results: components["schemas"]["ManageDomain"][];
         };
         PaginatedManageInstancePolicyList: {
             /** @example 123 */
@@ -8022,7 +8034,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageInstancePolicy'][];
+            results: components["schemas"]["ManageInstancePolicy"][];
         };
         PaginatedManageInvitationList: {
             /** @example 123 */
@@ -8037,7 +8049,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageInvitation'][];
+            results: components["schemas"]["ManageInvitation"][];
         };
         PaginatedManageLibraryList: {
             /** @example 123 */
@@ -8052,7 +8064,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageLibrary'][];
+            results: components["schemas"]["ManageLibrary"][];
         };
         PaginatedManageNoteList: {
             /** @example 123 */
@@ -8067,7 +8079,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageNote'][];
+            results: components["schemas"]["ManageNote"][];
         };
         PaginatedManageReportList: {
             /** @example 123 */
@@ -8082,7 +8094,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageReport'][];
+            results: components["schemas"]["ManageReport"][];
         };
         PaginatedManageTagList: {
             /** @example 123 */
@@ -8097,7 +8109,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageTag'][];
+            results: components["schemas"]["ManageTag"][];
         };
         PaginatedManageTrackList: {
             /** @example 123 */
@@ -8112,7 +8124,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageTrack'][];
+            results: components["schemas"]["ManageTrack"][];
         };
         PaginatedManageUploadList: {
             /** @example 123 */
@@ -8127,7 +8139,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageUpload'][];
+            results: components["schemas"]["ManageUpload"][];
         };
         PaginatedManageUserList: {
             /** @example 123 */
@@ -8142,7 +8154,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageUser'][];
+            results: components["schemas"]["ManageUser"][];
         };
         PaginatedManageUserRequestList: {
             /** @example 123 */
@@ -8157,7 +8169,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['ManageUserRequest'][];
+            results: components["schemas"]["ManageUserRequest"][];
         };
         PaginatedPlaylistList: {
             /** @example 123 */
@@ -8172,7 +8184,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Playlist'][];
+            results: components["schemas"]["Playlist"][];
         };
         PaginatedPlaylistTrackList: {
             /** @example 123 */
@@ -8187,7 +8199,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['PlaylistTrack'][];
+            results: components["schemas"]["PlaylistTrack"][];
         };
         PaginatedRadioList: {
             /** @example 123 */
@@ -8202,7 +8214,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Radio'][];
+            results: components["schemas"]["Radio"][];
         };
         PaginatedSubscriptionList: {
             /** @example 123 */
@@ -8217,7 +8229,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Subscription'][];
+            results: components["schemas"]["Subscription"][];
         };
         PaginatedTagList: {
             /** @example 123 */
@@ -8232,7 +8244,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Tag'][];
+            results: components["schemas"]["Tag"][];
         };
         PaginatedTrackList: {
             /** @example 123 */
@@ -8247,7 +8259,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['Track'][];
+            results: components["schemas"]["Track"][];
         };
         PaginatedUploadForOwnerList: {
             /** @example 123 */
@@ -8262,7 +8274,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['UploadForOwner'][];
+            results: components["schemas"]["UploadForOwner"][];
         };
         PaginatedUserFilterList: {
             /** @example 123 */
@@ -8277,7 +8289,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['UserFilter'][];
+            results: components["schemas"]["UserFilter"][];
         };
         PaginatedUserTrackFavoriteList: {
             /** @example 123 */
@@ -8292,7 +8304,7 @@ export interface components {
              * @example http://api.example.org/accounts/?page=2
              */
             previous?: string | null;
-            results: components['schemas']['UserTrackFavorite'][];
+            results: components["schemas"]["UserTrackFavorite"][];
         };
         PasswordChange: {
             new_password1: string;
@@ -8334,9 +8346,9 @@ export interface components {
         PatchedChannelUpdateRequest: {
             cover?: string | null;
             name?: string;
-            description?: components['schemas']['ContentRequest'] | null;
+            description?: components["schemas"]["ContentRequest"] | null;
             tags?: string[];
-            content_category?: components['schemas']['ContentCategoryEnum'];
+            content_category?: components["schemas"]["ContentCategoryEnum"];
             metadata?: {
                 [key: string]: unknown;
             };
@@ -8345,14 +8357,14 @@ export interface components {
             value?: string;
         };
         PatchedInboxItemRequest: {
-            activity?: components['schemas']['ActivityRequest'];
+            activity?: components["schemas"]["ActivityRequest"];
             is_read?: boolean;
         };
         PatchedManageDomainUpdateRequest: {
             allowed?: boolean | null;
         };
         PatchedManageInstancePolicyRequest: {
-            target?: components['schemas']['ManageTargetRequest'];
+            target?: components["schemas"]["ManageTargetRequest"];
             summary?: string | null;
             is_active?: boolean;
             block_all?: boolean;
@@ -8361,26 +8373,26 @@ export interface components {
             reject_media?: boolean;
         };
         PatchedManageInvitationRequest: {
-            owner?: components['schemas']['ManageUserSimpleRequest'];
-            invited_user?: components['schemas']['ManageUserSimpleRequest'];
+            owner?: components["schemas"]["ManageUserSimpleRequest"];
+            invited_user?: components["schemas"]["ManageUserSimpleRequest"];
             code?: string | null;
-            users?: components['schemas']['ManageUserSimpleRequest'][];
+            users?: components["schemas"]["ManageUserSimpleRequest"][];
         };
         PatchedManageLibraryRequest: {
             name?: string;
             domain?: string;
-            privacy_level?: components['schemas']['LibraryPrivacyLevelEnum'];
-            actor?: components['schemas']['ManageBaseActorRequest'];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            actor?: components["schemas"]["ManageBaseActorRequest"];
         };
         PatchedManageReportRequest: {
-            type?: components['schemas']['ReportTypeEnum'];
+            type?: components["schemas"]["ReportTypeEnum"];
             target?: unknown;
             is_handled?: boolean;
-            assigned_to?: components['schemas']['ManageBaseActorRequest'] | null;
-            target_owner?: components['schemas']['ManageBaseActorRequest'];
-            submitter?: components['schemas']['ManageBaseActorRequest'];
+            assigned_to?: components["schemas"]["ManageBaseActorRequest"] | null;
+            target_owner?: components["schemas"]["ManageBaseActorRequest"];
+            submitter?: components["schemas"]["ManageBaseActorRequest"];
             /** @default [] */
-            notes: components['schemas']['ManageBaseNoteRequest'][];
+            notes: components["schemas"]["ManageBaseNoteRequest"][];
         };
         PatchedManageUserRequest: {
             /** Name of User */
@@ -8403,14 +8415,14 @@ export interface components {
             upload_quota?: number | null;
         };
         PatchedManageUserRequestRequest: {
-            type?: components['schemas']['ManageUserRequestTypeEnum'];
-            status?: components['schemas']['ManageUserRequestStatusEnum'];
-            assigned_to?: components['schemas']['ManageBaseActorRequest'];
-            submitter?: components['schemas']['ManageBaseActorRequest'];
+            type?: components["schemas"]["ManageUserRequestTypeEnum"];
+            status?: components["schemas"]["ManageUserRequestStatusEnum"];
+            assigned_to?: components["schemas"]["ManageBaseActorRequest"];
+            submitter?: components["schemas"]["ManageBaseActorRequest"];
         };
         PatchedPlaylistRequest: {
             name?: string;
-            privacy_level?: components['schemas']['PrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["PrivacyLevelEnum"];
         };
         PatchedRadioRequest: {
             is_public?: boolean;
@@ -8420,11 +8432,11 @@ export interface components {
         };
         PatchedUploadForOwnerRequest: {
             filename?: string;
-            track?: components['schemas']['TrackRequest'] | null;
+            track?: components["schemas"]["TrackRequest"] | null;
             library?: string;
             channel?: string;
             /** @default pending */
-            import_status: components['schemas']['ImportStatusEnum'];
+            import_status: components["schemas"]["ImportStatusEnum"];
             import_metadata?: unknown;
             import_reference?: string;
             source?: string | null;
@@ -8441,23 +8453,23 @@ export interface components {
         PatchedUserWriteRequest: {
             /** Name of User */
             name?: string;
-            privacy_level?: components['schemas']['PrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["PrivacyLevelEnum"];
             avatar?: string;
             /** Format: date-time */
             instance_support_message_display_date?: string | null;
             /** Format: date-time */
             funkwhale_support_message_display_date?: string | null;
-            summary?: components['schemas']['ContentRequest'] | null;
+            summary?: components["schemas"]["ContentRequest"] | null;
         };
         Playlist: {
             readonly id: number;
             name: string;
-            readonly actor: components['schemas']['APIActor'];
+            readonly actor: components["schemas"]["APIActor"];
             /** Format: date-time */
             readonly modification_date: string;
             /** Format: date-time */
             readonly creation_date: string;
-            privacy_level?: components['schemas']['PrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["PrivacyLevelEnum"];
             readonly tracks_count: number;
             readonly album_covers: string[];
             readonly duration: number;
@@ -8469,7 +8481,7 @@ export interface components {
         };
         PlaylistRequest: {
             name: string;
-            privacy_level?: components['schemas']['PrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["PrivacyLevelEnum"];
         };
         PlaylistTrack: {
             readonly track: string;
@@ -8484,14 +8496,14 @@ export interface components {
          *     * `everyone` - Everyone, including people on other instances
          * @enum {string}
          */
-        PrivacyLevelEnum: 'me' | 'followers' | 'instance' | 'everyone';
+        PrivacyLevelEnum: "me" | "followers" | "instance" | "everyone";
         Radio: {
             readonly id: number;
             is_public?: boolean;
             name: string;
             /** Format: date-time */
             readonly creation_date: string;
-            readonly user: components['schemas']['UserBasic'];
+            readonly user: components["schemas"]["UserBasic"];
             config: unknown;
             description?: string;
         };
@@ -8530,8 +8542,8 @@ export interface components {
         };
         RateLimit: {
             enabled: boolean;
-            ident: components['schemas']['Ident'];
-            scopes: components['schemas']['Scopes'][];
+            ident: components["schemas"]["Ident"];
+            scopes: components["schemas"]["Scopes"][];
         };
         Register: {
             username: string;
@@ -8559,14 +8571,14 @@ export interface components {
             /** Format: email */
             submitter_email?: string | null;
             target: unknown;
-            type: components['schemas']['ReportTypeEnum'];
+            type: components["schemas"]["ReportTypeEnum"];
         };
         ReportRequest: {
             summary?: string | null;
             /** Format: email */
             submitter_email?: string | null;
             target: unknown;
-            type: components['schemas']['ReportTypeEnum'];
+            type: components["schemas"]["ReportTypeEnum"];
         };
         ReportType: {
             type: string;
@@ -8581,7 +8593,7 @@ export interface components {
          *     * `other` - Other
          * @enum {string}
          */
-        ReportTypeEnum: 'takedown_request' | 'invalid_metadata' | 'illegal_content' | 'offensive_content' | 'other';
+        ReportTypeEnum: "takedown_request" | "invalid_metadata" | "illegal_content" | "offensive_content" | "other";
         Scopes: {
             id: string;
             rate: string;
@@ -8595,10 +8607,10 @@ export interface components {
             reset_seconds: number;
         };
         SearchResult: {
-            artists: components['schemas']['ArtistWithAlbums'][];
-            tracks: components['schemas']['Track'][];
-            albums: components['schemas']['Album'][];
-            tags: components['schemas']['Tag'][];
+            artists: components["schemas"]["ArtistWithAlbums"][];
+            tracks: components["schemas"]["Track"][];
+            albums: components["schemas"]["Album"][];
+            tags: components["schemas"]["Tag"][];
         };
         Services: {
             /** @default [] */
@@ -8618,8 +8630,8 @@ export interface components {
             modification_date: string;
             is_local: boolean;
             content_category: string;
-            description?: components['schemas']['Content'] | null;
-            cover?: components['schemas']['CoverField'] | null;
+            description?: components["schemas"]["Content"] | null;
+            cover?: components["schemas"]["CoverField"] | null;
             /** Format: uuid */
             channel?: string | null;
             readonly tracks_count: number;
@@ -8637,8 +8649,8 @@ export interface components {
             modification_date: string;
             is_local: boolean;
             content_category: string;
-            description?: components['schemas']['ContentRequest'] | null;
-            cover?: components['schemas']['CoverFieldRequest'] | null;
+            description?: components["schemas"]["ContentRequest"] | null;
+            cover?: components["schemas"]["CoverFieldRequest"] | null;
             /** Format: uuid */
             channel?: string | null;
             tags?: string[];
@@ -8651,6 +8663,12 @@ export interface components {
             readonly name: string;
             version: string;
         };
+        SoftwareSerializer_v2: {
+            readonly name: string;
+            version: string;
+            readonly repository: string;
+            readonly homepage: string;
+        };
         SpaManifest: {
             /** @default Funkwhale */
             name: string;
@@ -8661,11 +8679,11 @@ export interface components {
             lang?: string;
             categories?: string[];
             description?: string;
-            icons?: components['schemas']['SpaManifestIcon'][];
+            icons?: components["schemas"]["SpaManifestIcon"][];
             start_url?: string;
             prefer_related_applications?: boolean;
-            related_applications?: components['schemas']['SpaManifestRelatedApplications'][];
-            shortcuts?: components['schemas']['SpaManifestShortcut'][];
+            related_applications?: components["schemas"]["SpaManifestRelatedApplications"][];
+            shortcuts?: components["schemas"]["SpaManifestShortcut"][];
         };
         SpaManifestIcon: {
             src: string;
@@ -8681,7 +8699,7 @@ export interface components {
         SpaManifestShortcut: {
             name: string;
             url: string;
-            icons?: components['schemas']['SpaManifestIcon'][];
+            icons?: components["schemas"]["SpaManifestIcon"][];
         };
         Subscription: {
             readonly approved: boolean;
@@ -8710,14 +8728,14 @@ export interface components {
             readonly hours: number;
         };
         Track: {
-            artist_credit: components['schemas']['ArtistCredit'][];
-            readonly album: components['schemas']['TrackAlbum'];
-            readonly uploads: components['schemas']['TrackUpload'][];
+            artist_credit: components["schemas"]["ArtistCredit"][];
+            readonly album: components["schemas"]["TrackAlbum"];
+            readonly uploads: components["schemas"]["TrackUpload"][];
             /** Format: uri */
             readonly listen_url: string;
             readonly tags: string[];
-            attributed_to: components['schemas']['APIActor'] | null;
-            description?: components['schemas']['Content'] | null;
+            attributed_to: components["schemas"]["APIActor"] | null;
+            description?: components["schemas"]["Content"] | null;
             id: number;
             /** Format: uri */
             fid: string;
@@ -8732,7 +8750,7 @@ export interface components {
             downloads_count: number;
             copyright: string;
             readonly license: string;
-            cover: components['schemas']['CoverField'] | null;
+            cover: components["schemas"]["CoverField"] | null;
             readonly is_playable: boolean;
         };
         TrackAlbum: {
@@ -8742,10 +8760,10 @@ export interface components {
             /** Format: uuid */
             mbid?: string | null;
             title: string;
-            artist_credit: components['schemas']['ArtistCredit'][];
+            artist_credit: components["schemas"]["ArtistCredit"][];
             /** Format: date */
             release_date?: string | null;
-            cover: components['schemas']['CoverField'] | null;
+            cover: components["schemas"]["CoverField"] | null;
             /** Format: date-time */
             creation_date?: string;
             readonly is_local: boolean;
@@ -8757,10 +8775,10 @@ export interface components {
             /** Format: uuid */
             mbid?: string | null;
             title: string;
-            artist_credit: components['schemas']['ArtistCreditRequest'][];
+            artist_credit: components["schemas"]["ArtistCreditRequest"][];
             /** Format: date */
             release_date?: string | null;
-            cover: components['schemas']['CoverFieldRequest'] | null;
+            cover: components["schemas"]["CoverFieldRequest"] | null;
             /** Format: date-time */
             creation_date?: string;
         };
@@ -8779,9 +8797,9 @@ export interface components {
             cover_data?: string;
         };
         TrackRequest: {
-            artist_credit: components['schemas']['ArtistCreditRequest'][];
-            attributed_to: components['schemas']['APIActorRequest'] | null;
-            description?: components['schemas']['ContentRequest'] | null;
+            artist_credit: components["schemas"]["ArtistCreditRequest"][];
+            attributed_to: components["schemas"]["APIActorRequest"] | null;
+            description?: components["schemas"]["ContentRequest"] | null;
             id: number;
             /** Format: uri */
             fid: string;
@@ -8795,7 +8813,7 @@ export interface components {
             disc_number: number;
             downloads_count: number;
             copyright: string;
-            cover: components['schemas']['CoverFieldRequest'] | null;
+            cover: components["schemas"]["CoverFieldRequest"] | null;
         };
         TrackUpload: {
             /** Format: uuid */
@@ -8816,7 +8834,7 @@ export interface components {
             /** Format: date-time */
             readonly creation_date: string;
             readonly mimetype: string | null;
-            track?: components['schemas']['Track'] | null;
+            track?: components["schemas"]["Track"] | null;
             library?: string;
             channel?: string;
             readonly duration: number | null;
@@ -8825,7 +8843,7 @@ export interface components {
             /** Format: date-time */
             readonly import_date: string | null;
             /** @default pending */
-            import_status: components['schemas']['ImportStatusEnum'];
+            import_status: components["schemas"]["ImportStatusEnum"];
             readonly import_details: unknown;
             import_metadata?: unknown;
             import_reference?: string;
@@ -8834,11 +8852,11 @@ export interface components {
         };
         UploadForOwnerRequest: {
             filename?: string;
-            track?: components['schemas']['TrackRequest'] | null;
+            track?: components["schemas"]["TrackRequest"] | null;
             library?: string;
             channel?: string;
             /** @default pending */
-            import_status: components['schemas']['ImportStatusEnum'];
+            import_status: components["schemas"]["ImportStatusEnum"];
             import_metadata?: unknown;
             import_reference?: string;
             source?: string | null;
@@ -8846,7 +8864,7 @@ export interface components {
             audio_file: string;
         };
         Usage: {
-            users: components['schemas']['UsersUsage'];
+            users: components["schemas"]["UsersUsage"];
             localPosts?: number;
             localComments?: number;
         };
@@ -8858,7 +8876,7 @@ export interface components {
             name?: string;
             /** Format: date-time */
             date_joined?: string;
-            avatar: components['schemas']['Attachment'] | null;
+            avatar: components["schemas"]["Attachment"] | null;
         };
         UserBasicRequest: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
@@ -8867,7 +8885,7 @@ export interface components {
             name?: string;
             /** Format: date-time */
             date_joined?: string;
-            avatar: components['schemas']['AttachmentRequest'] | null;
+            avatar: components["schemas"]["AttachmentRequest"] | null;
         };
         /** @description User model w/o password */
         UserDetails: {
@@ -8893,17 +8911,17 @@ export interface components {
         UserFilter: {
             /** Format: uuid */
             readonly uuid: string;
-            target: components['schemas']['ModerationTarget'];
+            target: components["schemas"]["ModerationTarget"];
             /** Format: date-time */
             readonly creation_date: string;
         };
         UserFilterRequest: {
-            target: components['schemas']['ModerationTargetRequest'];
+            target: components["schemas"]["ModerationTargetRequest"];
         };
         UserTrackFavorite: {
             readonly id: number;
-            readonly actor: components['schemas']['APIActor'];
-            readonly track: components['schemas']['Track'];
+            readonly actor: components["schemas"]["APIActor"];
+            readonly track: components["schemas"]["Track"];
             /** Format: date-time */
             creation_date?: string;
         };
@@ -8921,23 +8939,23 @@ export interface components {
         UserWrite: {
             /** Name of User */
             name?: string;
-            privacy_level?: components['schemas']['PrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["PrivacyLevelEnum"];
             /** Format: date-time */
             instance_support_message_display_date?: string | null;
             /** Format: date-time */
             funkwhale_support_message_display_date?: string | null;
-            summary?: components['schemas']['Content'] | null;
+            summary?: components["schemas"]["Content"] | null;
         };
         UserWriteRequest: {
             /** Name of User */
             name?: string;
-            privacy_level?: components['schemas']['PrivacyLevelEnum'];
+            privacy_level?: components["schemas"]["PrivacyLevelEnum"];
             avatar: string;
             /** Format: date-time */
             instance_support_message_display_date?: string | null;
             /** Format: date-time */
             funkwhale_support_message_display_date?: string | null;
-            summary?: components['schemas']['ContentRequest'] | null;
+            summary?: components["schemas"]["ContentRequest"] | null;
         };
         UsersUsage: {
             total: number;
@@ -9010,7 +9028,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-artist_credit__artist__modification_date' | '-creation_date' | '-random' | '-related' | '-release_date' | '-title' | 'artist_credit__artist__modification_date' | 'creation_date' | 'random' | 'related' | 'release_date' | 'title')[];
+                ordering?: ("-artist_credit__artist__modification_date" | "-creation_date" | "-random" | "-related" | "-release_date" | "-title" | "artist_credit__artist__modification_date" | "creation_date" | "random" | "related" | "release_date" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9032,7 +9050,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAlbumList'];
+                    "application/json": components["schemas"]["PaginatedAlbumList"];
                 };
             };
         };
@@ -9046,10 +9064,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['AlbumCreateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['AlbumCreateRequest'];
-                'multipart/form-data': components['schemas']['AlbumCreateRequest'];
-                'application/activity+json': components['schemas']['AlbumCreateRequest'];
+                "application/json": components["schemas"]["AlbumCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AlbumCreateRequest"];
+                "multipart/form-data": components["schemas"]["AlbumCreateRequest"];
+                "application/activity+json": components["schemas"]["AlbumCreateRequest"];
             };
         };
         responses: {
@@ -9058,7 +9076,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AlbumCreate'];
+                    "application/json": components["schemas"]["AlbumCreate"];
                 };
             };
         };
@@ -9080,7 +9098,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Album'];
+                    "application/json": components["schemas"]["Album"];
                 };
             };
         };
@@ -9135,7 +9153,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-artist_credit__artist__modification_date' | '-creation_date' | '-random' | '-related' | '-release_date' | '-title' | 'artist_credit__artist__modification_date' | 'creation_date' | 'random' | 'related' | 'release_date' | 'title')[];
+                ordering?: ("-artist_credit__artist__modification_date" | "-creation_date" | "-random" | "-related" | "-release_date" | "-title" | "artist_credit__artist__modification_date" | "creation_date" | "random" | "related" | "release_date" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9160,7 +9178,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedFetchList'];
+                    "application/json": components["schemas"]["PaginatedFetchList"];
                 };
             };
         };
@@ -9177,10 +9195,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['AlbumRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['AlbumRequest'];
-                'multipart/form-data': components['schemas']['AlbumRequest'];
-                'application/activity+json': components['schemas']['AlbumRequest'];
+                "application/json": components["schemas"]["AlbumRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AlbumRequest"];
+                "multipart/form-data": components["schemas"]["AlbumRequest"];
+                "application/activity+json": components["schemas"]["AlbumRequest"];
             };
         };
         responses: {
@@ -9189,7 +9207,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -9223,7 +9241,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-artist_credit__artist__modification_date' | '-creation_date' | '-random' | '-related' | '-release_date' | '-title' | 'artist_credit__artist__modification_date' | 'creation_date' | 'random' | 'related' | 'release_date' | 'title')[];
+                ordering?: ("-artist_credit__artist__modification_date" | "-creation_date" | "-random" | "-related" | "-release_date" | "-title" | "artist_credit__artist__modification_date" | "creation_date" | "random" | "related" | "release_date" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9248,7 +9266,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryList'];
+                    "application/json": components["schemas"]["PaginatedLibraryList"];
                 };
             };
         };
@@ -9282,7 +9300,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-artist_credit__artist__modification_date' | '-creation_date' | '-random' | '-related' | '-release_date' | '-title' | 'artist_credit__artist__modification_date' | 'creation_date' | 'random' | 'related' | 'release_date' | 'title')[];
+                ordering?: ("-artist_credit__artist__modification_date" | "-creation_date" | "-random" | "-related" | "-release_date" | "-title" | "artist_credit__artist__modification_date" | "creation_date" | "random" | "related" | "release_date" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9307,7 +9325,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAPIMutationList'];
+                    "application/json": components["schemas"]["PaginatedAPIMutationList"];
                 };
             };
         };
@@ -9324,10 +9342,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['AlbumRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['AlbumRequest'];
-                'multipart/form-data': components['schemas']['AlbumRequest'];
-                'application/activity+json': components['schemas']['AlbumRequest'];
+                "application/json": components["schemas"]["AlbumRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AlbumRequest"];
+                "multipart/form-data": components["schemas"]["AlbumRequest"];
+                "application/activity+json": components["schemas"]["AlbumRequest"];
             };
         };
         responses: {
@@ -9336,7 +9354,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -9369,7 +9387,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-creation_date' | '-id' | '-modification_date' | '-name' | '-random' | '-related' | 'creation_date' | 'id' | 'modification_date' | 'name' | 'random' | 'related')[];
+                ordering?: ("-creation_date" | "-id" | "-modification_date" | "-name" | "-random" | "-related" | "creation_date" | "id" | "modification_date" | "name" | "random" | "related")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9391,7 +9409,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedArtistWithAlbumsList'];
+                    "application/json": components["schemas"]["PaginatedArtistWithAlbumsList"];
                 };
             };
         };
@@ -9413,7 +9431,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ArtistWithAlbums'];
+                    "application/json": components["schemas"]["ArtistWithAlbums"];
                 };
             };
         };
@@ -9446,7 +9464,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-creation_date' | '-id' | '-modification_date' | '-name' | '-random' | '-related' | 'creation_date' | 'id' | 'modification_date' | 'name' | 'random' | 'related')[];
+                ordering?: ("-creation_date" | "-id" | "-modification_date" | "-name" | "-random" | "-related" | "creation_date" | "id" | "modification_date" | "name" | "random" | "related")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9471,7 +9489,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedFetchList'];
+                    "application/json": components["schemas"]["PaginatedFetchList"];
                 };
             };
         };
@@ -9488,10 +9506,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ArtistWithAlbumsRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ArtistWithAlbumsRequest'];
-                'multipart/form-data': components['schemas']['ArtistWithAlbumsRequest'];
-                'application/activity+json': components['schemas']['ArtistWithAlbumsRequest'];
+                "application/json": components["schemas"]["ArtistWithAlbumsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ArtistWithAlbumsRequest"];
+                "multipart/form-data": components["schemas"]["ArtistWithAlbumsRequest"];
+                "application/activity+json": components["schemas"]["ArtistWithAlbumsRequest"];
             };
         };
         responses: {
@@ -9500,7 +9518,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -9533,7 +9551,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-creation_date' | '-id' | '-modification_date' | '-name' | '-random' | '-related' | 'creation_date' | 'id' | 'modification_date' | 'name' | 'random' | 'related')[];
+                ordering?: ("-creation_date" | "-id" | "-modification_date" | "-name" | "-random" | "-related" | "creation_date" | "id" | "modification_date" | "name" | "random" | "related")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9558,7 +9576,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryList'];
+                    "application/json": components["schemas"]["PaginatedLibraryList"];
                 };
             };
         };
@@ -9591,7 +9609,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-creation_date' | '-id' | '-modification_date' | '-name' | '-random' | '-related' | 'creation_date' | 'id' | 'modification_date' | 'name' | 'random' | 'related')[];
+                ordering?: ("-creation_date" | "-id" | "-modification_date" | "-name" | "-random" | "-related" | "creation_date" | "id" | "modification_date" | "name" | "random" | "related")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9616,7 +9634,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAPIMutationList'];
+                    "application/json": components["schemas"]["PaginatedAPIMutationList"];
                 };
             };
         };
@@ -9633,10 +9651,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ArtistWithAlbumsRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ArtistWithAlbumsRequest'];
-                'multipart/form-data': components['schemas']['ArtistWithAlbumsRequest'];
-                'application/activity+json': components['schemas']['ArtistWithAlbumsRequest'];
+                "application/json": components["schemas"]["ArtistWithAlbumsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ArtistWithAlbumsRequest"];
+                "multipart/form-data": components["schemas"]["ArtistWithAlbumsRequest"];
+                "application/activity+json": components["schemas"]["ArtistWithAlbumsRequest"];
             };
         };
         responses: {
@@ -9645,7 +9663,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -9659,10 +9677,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['AttachmentRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['AttachmentRequest'];
-                'multipart/form-data': components['schemas']['AttachmentRequest'];
-                'application/activity+json': components['schemas']['AttachmentRequest'];
+                "application/json": components["schemas"]["AttachmentRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AttachmentRequest"];
+                "multipart/form-data": components["schemas"]["AttachmentRequest"];
+                "application/activity+json": components["schemas"]["AttachmentRequest"];
             };
         };
         responses: {
@@ -9671,7 +9689,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Attachment'];
+                    "application/json": components["schemas"]["Attachment"];
                 };
             };
         };
@@ -9692,7 +9710,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Attachment'];
+                    "application/json": components["schemas"]["Attachment"];
                 };
             };
         };
@@ -9733,7 +9751,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Attachment'];
+                    "application/json": components["schemas"]["Attachment"];
                 };
             };
         };
@@ -9747,10 +9765,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['PasswordChangeRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PasswordChangeRequest'];
-                'multipart/form-data': components['schemas']['PasswordChangeRequest'];
-                'application/activity+json': components['schemas']['PasswordChangeRequest'];
+                "application/json": components["schemas"]["PasswordChangeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PasswordChangeRequest"];
+                "multipart/form-data": components["schemas"]["PasswordChangeRequest"];
+                "application/activity+json": components["schemas"]["PasswordChangeRequest"];
             };
         };
         responses: {
@@ -9759,7 +9777,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PasswordChange'];
+                    "application/json": components["schemas"]["PasswordChange"];
                 };
             };
         };
@@ -9773,10 +9791,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['PasswordResetRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PasswordResetRequest'];
-                'multipart/form-data': components['schemas']['PasswordResetRequest'];
-                'application/activity+json': components['schemas']['PasswordResetRequest'];
+                "application/json": components["schemas"]["PasswordResetRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PasswordResetRequest"];
+                "multipart/form-data": components["schemas"]["PasswordResetRequest"];
+                "application/activity+json": components["schemas"]["PasswordResetRequest"];
             };
         };
         responses: {
@@ -9785,7 +9803,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PasswordReset'];
+                    "application/json": components["schemas"]["PasswordReset"];
                 };
             };
         };
@@ -9799,10 +9817,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['PasswordResetConfirmRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PasswordResetConfirmRequest'];
-                'multipart/form-data': components['schemas']['PasswordResetConfirmRequest'];
-                'application/activity+json': components['schemas']['PasswordResetConfirmRequest'];
+                "application/json": components["schemas"]["PasswordResetConfirmRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PasswordResetConfirmRequest"];
+                "multipart/form-data": components["schemas"]["PasswordResetConfirmRequest"];
+                "application/activity+json": components["schemas"]["PasswordResetConfirmRequest"];
             };
         };
         responses: {
@@ -9811,7 +9829,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PasswordResetConfirm'];
+                    "application/json": components["schemas"]["PasswordResetConfirm"];
                 };
             };
         };
@@ -9825,10 +9843,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RegisterRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RegisterRequest'];
-                'multipart/form-data': components['schemas']['RegisterRequest'];
-                'application/activity+json': components['schemas']['RegisterRequest'];
+                "application/json": components["schemas"]["RegisterRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RegisterRequest"];
+                "multipart/form-data": components["schemas"]["RegisterRequest"];
+                "application/activity+json": components["schemas"]["RegisterRequest"];
             };
         };
         responses: {
@@ -9837,7 +9855,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Register'];
+                    "application/json": components["schemas"]["Register"];
                 };
             };
         };
@@ -9851,10 +9869,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['PasswordChangeRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PasswordChangeRequest'];
-                'multipart/form-data': components['schemas']['PasswordChangeRequest'];
-                'application/activity+json': components['schemas']['PasswordChangeRequest'];
+                "application/json": components["schemas"]["PasswordChangeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PasswordChangeRequest"];
+                "multipart/form-data": components["schemas"]["PasswordChangeRequest"];
+                "application/activity+json": components["schemas"]["PasswordChangeRequest"];
             };
         };
         responses: {
@@ -9863,7 +9881,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PasswordChange'];
+                    "application/json": components["schemas"]["PasswordChange"];
                 };
             };
         };
@@ -9877,10 +9895,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['VerifyEmailRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['VerifyEmailRequest'];
-                'multipart/form-data': components['schemas']['VerifyEmailRequest'];
-                'application/activity+json': components['schemas']['VerifyEmailRequest'];
+                "application/json": components["schemas"]["VerifyEmailRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["VerifyEmailRequest"];
+                "multipart/form-data": components["schemas"]["VerifyEmailRequest"];
+                "application/activity+json": components["schemas"]["VerifyEmailRequest"];
             };
         };
         responses: {
@@ -9907,7 +9925,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserDetails'];
+                    "application/json": components["schemas"]["UserDetails"];
                 };
             };
         };
@@ -9921,10 +9939,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserDetailsRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserDetailsRequest'];
-                'multipart/form-data': components['schemas']['UserDetailsRequest'];
-                'application/activity+json': components['schemas']['UserDetailsRequest'];
+                "application/json": components["schemas"]["UserDetailsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserDetailsRequest"];
+                "multipart/form-data": components["schemas"]["UserDetailsRequest"];
+                "application/activity+json": components["schemas"]["UserDetailsRequest"];
             };
         };
         responses: {
@@ -9933,7 +9951,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserDetails'];
+                    "application/json": components["schemas"]["UserDetails"];
                 };
             };
         };
@@ -9947,10 +9965,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUserDetailsRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUserDetailsRequest'];
-                'multipart/form-data': components['schemas']['PatchedUserDetailsRequest'];
-                'application/activity+json': components['schemas']['PatchedUserDetailsRequest'];
+                "application/json": components["schemas"]["PatchedUserDetailsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUserDetailsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUserDetailsRequest"];
+                "application/activity+json": components["schemas"]["PatchedUserDetailsRequest"];
             };
         };
         responses: {
@@ -9959,7 +9977,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserDetails'];
+                    "application/json": components["schemas"]["UserDetails"];
                 };
             };
         };
@@ -9977,7 +9995,7 @@ export interface operations {
                  *     * `-modification_date` - Modification date (descending)
                  *     * `random` - Random
                  *     * `-random` - Random (descending) */
-                ordering?: ('-creation_date' | '-modification_date' | '-random' | 'creation_date' | 'modification_date' | 'random')[];
+                ordering?: ("-creation_date" | "-modification_date" | "-random" | "creation_date" | "modification_date" | "random")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -9998,7 +10016,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedChannelList'];
+                    "application/json": components["schemas"]["PaginatedChannelList"];
                 };
             };
         };
@@ -10012,10 +10030,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelCreateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelCreateRequest'];
-                'multipart/form-data': components['schemas']['ChannelCreateRequest'];
-                'application/activity+json': components['schemas']['ChannelCreateRequest'];
+                "application/json": components["schemas"]["ChannelCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelCreateRequest"];
+                "multipart/form-data": components["schemas"]["ChannelCreateRequest"];
+                "application/activity+json": components["schemas"]["ChannelCreateRequest"];
             };
         };
         responses: {
@@ -10024,7 +10042,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ChannelCreate'];
+                    "application/json": components["schemas"]["ChannelCreate"];
                 };
             };
         };
@@ -10045,7 +10063,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -10061,10 +10079,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelUpdateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelUpdateRequest'];
-                'multipart/form-data': components['schemas']['ChannelUpdateRequest'];
-                'application/activity+json': components['schemas']['ChannelUpdateRequest'];
+                "application/json": components["schemas"]["ChannelUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelUpdateRequest"];
+                "multipart/form-data": components["schemas"]["ChannelUpdateRequest"];
+                "application/activity+json": components["schemas"]["ChannelUpdateRequest"];
             };
         };
         responses: {
@@ -10073,7 +10091,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ChannelUpdate'];
+                    "application/json": components["schemas"]["ChannelUpdate"];
                 };
             };
         };
@@ -10109,10 +10127,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedChannelUpdateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedChannelUpdateRequest'];
-                'multipart/form-data': components['schemas']['PatchedChannelUpdateRequest'];
-                'application/activity+json': components['schemas']['PatchedChannelUpdateRequest'];
+                "application/json": components["schemas"]["PatchedChannelUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedChannelUpdateRequest"];
+                "multipart/form-data": components["schemas"]["PatchedChannelUpdateRequest"];
+                "application/activity+json": components["schemas"]["PatchedChannelUpdateRequest"];
             };
         };
         responses: {
@@ -10121,7 +10139,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ChannelUpdate'];
+                    "application/json": components["schemas"]["ChannelUpdate"];
                 };
             };
         };
@@ -10142,7 +10160,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -10158,10 +10176,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelRequest'];
-                'multipart/form-data': components['schemas']['ChannelRequest'];
-                'application/activity+json': components['schemas']['ChannelRequest'];
+                "application/json": components["schemas"]["ChannelRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelRequest"];
+                "multipart/form-data": components["schemas"]["ChannelRequest"];
+                "application/activity+json": components["schemas"]["ChannelRequest"];
             };
         };
         responses: {
@@ -10170,7 +10188,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -10186,10 +10204,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelRequest'];
-                'multipart/form-data': components['schemas']['ChannelRequest'];
-                'application/activity+json': components['schemas']['ChannelRequest'];
+                "application/json": components["schemas"]["ChannelRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelRequest"];
+                "multipart/form-data": components["schemas"]["ChannelRequest"];
+                "application/activity+json": components["schemas"]["ChannelRequest"];
             };
         };
         responses: {
@@ -10236,7 +10254,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -10250,10 +10268,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelRequest'];
-                'multipart/form-data': components['schemas']['ChannelRequest'];
-                'application/activity+json': components['schemas']['ChannelRequest'];
+                "application/json": components["schemas"]["ChannelRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelRequest"];
+                "multipart/form-data": components["schemas"]["ChannelRequest"];
+                "application/activity+json": components["schemas"]["ChannelRequest"];
             };
         };
         responses: {
@@ -10262,7 +10280,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -10291,7 +10309,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedUserTrackFavoriteList'];
+                    "application/json": components["schemas"]["PaginatedUserTrackFavoriteList"];
                 };
             };
         };
@@ -10305,10 +10323,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'multipart/form-data': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'application/activity+json': components['schemas']['UserTrackFavoriteWriteRequest'];
+                "application/json": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "application/activity+json": components["schemas"]["UserTrackFavoriteWriteRequest"];
             };
         };
         responses: {
@@ -10317,7 +10335,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserTrackFavoriteWrite'];
+                    "application/json": components["schemas"]["UserTrackFavoriteWrite"];
                 };
             };
         };
@@ -10357,7 +10375,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AllFavorite'];
+                    "application/json": components["schemas"]["AllFavorite"];
                 };
             };
         };
@@ -10371,10 +10389,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'multipart/form-data': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'application/activity+json': components['schemas']['UserTrackFavoriteWriteRequest'];
+                "application/json": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "application/activity+json": components["schemas"]["UserTrackFavoriteWriteRequest"];
             };
         };
         responses: {
@@ -10383,7 +10401,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserTrackFavoriteWrite'];
+                    "application/json": components["schemas"]["UserTrackFavoriteWrite"];
                 };
             };
         };
@@ -10422,7 +10440,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['FullActor'];
+                    "application/json": components["schemas"]["FullActor"];
                 };
             };
         };
@@ -10443,7 +10461,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryForOwner'];
+                    "application/json": components["schemas"]["LibraryForOwner"];
                 };
             };
         };
@@ -10469,7 +10487,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedDomainList'];
+                    "application/json": components["schemas"]["PaginatedDomainList"];
                 };
             };
         };
@@ -10491,7 +10509,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Domain'];
+                    "application/json": components["schemas"]["Domain"];
                 };
             };
         };
@@ -10505,10 +10523,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['FetchRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['FetchRequest'];
-                'multipart/form-data': components['schemas']['FetchRequest'];
-                'application/activity+json': components['schemas']['FetchRequest'];
+                "application/json": components["schemas"]["FetchRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FetchRequest"];
+                "multipart/form-data": components["schemas"]["FetchRequest"];
+                "application/activity+json": components["schemas"]["FetchRequest"];
             };
         };
         responses: {
@@ -10517,7 +10535,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -10539,7 +10557,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -10566,7 +10584,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryFollowList'];
+                    "application/json": components["schemas"]["PaginatedLibraryFollowList"];
                 };
             };
         };
@@ -10580,10 +10598,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryFollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryFollowRequest'];
-                'multipart/form-data': components['schemas']['LibraryFollowRequest'];
-                'application/activity+json': components['schemas']['LibraryFollowRequest'];
+                "application/json": components["schemas"]["LibraryFollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryFollowRequest"];
+                "multipart/form-data": components["schemas"]["LibraryFollowRequest"];
+                "application/activity+json": components["schemas"]["LibraryFollowRequest"];
             };
         };
         responses: {
@@ -10592,7 +10610,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryFollow'];
+                    "application/json": components["schemas"]["LibraryFollow"];
                 };
             };
         };
@@ -10613,7 +10631,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryFollow'];
+                    "application/json": components["schemas"]["LibraryFollow"];
                 };
             };
         };
@@ -10649,10 +10667,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryFollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryFollowRequest'];
-                'multipart/form-data': components['schemas']['LibraryFollowRequest'];
-                'application/activity+json': components['schemas']['LibraryFollowRequest'];
+                "application/json": components["schemas"]["LibraryFollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryFollowRequest"];
+                "multipart/form-data": components["schemas"]["LibraryFollowRequest"];
+                "application/activity+json": components["schemas"]["LibraryFollowRequest"];
             };
         };
         responses: {
@@ -10683,10 +10701,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryFollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryFollowRequest'];
-                'multipart/form-data': components['schemas']['LibraryFollowRequest'];
-                'application/activity+json': components['schemas']['LibraryFollowRequest'];
+                "application/json": components["schemas"]["LibraryFollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryFollowRequest"];
+                "multipart/form-data": components["schemas"]["LibraryFollowRequest"];
+                "application/activity+json": components["schemas"]["LibraryFollowRequest"];
             };
         };
         responses: {
@@ -10695,7 +10713,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryFollow'];
+                    "application/json": components["schemas"]["LibraryFollow"];
                 };
             };
         };
@@ -10714,7 +10732,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryFollow'];
+                    "application/json": components["schemas"]["LibraryFollow"];
                 };
             };
         };
@@ -10740,7 +10758,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedFollowList'];
+                    "application/json": components["schemas"]["PaginatedFollowList"];
                 };
             };
         };
@@ -10754,10 +10772,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['FollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['FollowRequest'];
-                'multipart/form-data': components['schemas']['FollowRequest'];
-                'application/activity+json': components['schemas']['FollowRequest'];
+                "application/json": components["schemas"]["FollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FollowRequest"];
+                "multipart/form-data": components["schemas"]["FollowRequest"];
+                "application/activity+json": components["schemas"]["FollowRequest"];
             };
         };
         responses: {
@@ -10766,7 +10784,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Follow'];
+                    "application/json": components["schemas"]["Follow"];
                 };
             };
         };
@@ -10787,7 +10805,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Follow'];
+                    "application/json": components["schemas"]["Follow"];
                 };
             };
         };
@@ -10823,10 +10841,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['FollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['FollowRequest'];
-                'multipart/form-data': components['schemas']['FollowRequest'];
-                'application/activity+json': components['schemas']['FollowRequest'];
+                "application/json": components["schemas"]["FollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FollowRequest"];
+                "multipart/form-data": components["schemas"]["FollowRequest"];
+                "application/activity+json": components["schemas"]["FollowRequest"];
             };
         };
         responses: {
@@ -10857,10 +10875,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['FollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['FollowRequest'];
-                'multipart/form-data': components['schemas']['FollowRequest'];
-                'application/activity+json': components['schemas']['FollowRequest'];
+                "application/json": components["schemas"]["FollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FollowRequest"];
+                "multipart/form-data": components["schemas"]["FollowRequest"];
+                "application/activity+json": components["schemas"]["FollowRequest"];
             };
         };
         responses: {
@@ -10869,7 +10887,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Follow'];
+                    "application/json": components["schemas"]["Follow"];
                 };
             };
         };
@@ -10888,7 +10906,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Follow'];
+                    "application/json": components["schemas"]["Follow"];
                 };
             };
         };
@@ -10918,7 +10936,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedInboxItemList'];
+                    "application/json": components["schemas"]["PaginatedInboxItemList"];
                 };
             };
         };
@@ -10940,7 +10958,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['InboxItem'];
+                    "application/json": components["schemas"]["InboxItem"];
                 };
             };
         };
@@ -10957,10 +10975,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['InboxItemRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['InboxItemRequest'];
-                'multipart/form-data': components['schemas']['InboxItemRequest'];
-                'application/activity+json': components['schemas']['InboxItemRequest'];
+                "application/json": components["schemas"]["InboxItemRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InboxItemRequest"];
+                "multipart/form-data": components["schemas"]["InboxItemRequest"];
+                "application/activity+json": components["schemas"]["InboxItemRequest"];
             };
         };
         responses: {
@@ -10969,7 +10987,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['InboxItem'];
+                    "application/json": components["schemas"]["InboxItem"];
                 };
             };
         };
@@ -10986,10 +11004,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedInboxItemRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedInboxItemRequest'];
-                'multipart/form-data': components['schemas']['PatchedInboxItemRequest'];
-                'application/activity+json': components['schemas']['PatchedInboxItemRequest'];
+                "application/json": components["schemas"]["PatchedInboxItemRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedInboxItemRequest"];
+                "multipart/form-data": components["schemas"]["PatchedInboxItemRequest"];
+                "application/activity+json": components["schemas"]["PatchedInboxItemRequest"];
             };
         };
         responses: {
@@ -10998,7 +11016,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['InboxItem'];
+                    "application/json": components["schemas"]["InboxItem"];
                 };
             };
         };
@@ -11012,10 +11030,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['InboxItemRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['InboxItemRequest'];
-                'multipart/form-data': components['schemas']['InboxItemRequest'];
-                'application/activity+json': components['schemas']['InboxItemRequest'];
+                "application/json": components["schemas"]["InboxItemRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InboxItemRequest"];
+                "multipart/form-data": components["schemas"]["InboxItemRequest"];
+                "application/activity+json": components["schemas"]["InboxItemRequest"];
             };
         };
         responses: {
@@ -11024,7 +11042,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['InboxItem'];
+                    "application/json": components["schemas"]["InboxItem"];
                 };
             };
         };
@@ -11045,7 +11063,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Library'];
+                    "application/json": components["schemas"]["Library"];
                 };
             };
         };
@@ -11061,10 +11079,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryRequest'];
-                'multipart/form-data': components['schemas']['LibraryRequest'];
-                'application/activity+json': components['schemas']['LibraryRequest'];
+                "application/json": components["schemas"]["LibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryRequest"];
+                "multipart/form-data": components["schemas"]["LibraryRequest"];
+                "application/activity+json": components["schemas"]["LibraryRequest"];
             };
         };
         responses: {
@@ -11073,7 +11091,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Library'];
+                    "application/json": components["schemas"]["Library"];
                 };
             };
         };
@@ -11087,10 +11105,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryRequest'];
-                'multipart/form-data': components['schemas']['LibraryRequest'];
-                'application/activity+json': components['schemas']['LibraryRequest'];
+                "application/json": components["schemas"]["LibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryRequest"];
+                "multipart/form-data": components["schemas"]["LibraryRequest"];
+                "application/activity+json": components["schemas"]["LibraryRequest"];
             };
         };
         responses: {
@@ -11099,7 +11117,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Library'];
+                    "application/json": components["schemas"]["Library"];
                 };
             };
         };
@@ -11129,7 +11147,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedListeningList'];
+                    "application/json": components["schemas"]["PaginatedListeningList"];
                 };
             };
         };
@@ -11143,10 +11161,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ListeningWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ListeningWriteRequest'];
-                'multipart/form-data': components['schemas']['ListeningWriteRequest'];
-                'application/activity+json': components['schemas']['ListeningWriteRequest'];
+                "application/json": components["schemas"]["ListeningWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ListeningWriteRequest"];
+                "multipart/form-data": components["schemas"]["ListeningWriteRequest"];
+                "application/activity+json": components["schemas"]["ListeningWriteRequest"];
             };
         };
         responses: {
@@ -11155,7 +11173,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ListeningWrite'];
+                    "application/json": components["schemas"]["ListeningWrite"];
                 };
             };
         };
@@ -11177,7 +11195,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Listening'];
+                    "application/json": components["schemas"]["Listening"];
                 };
             };
         };
@@ -11199,7 +11217,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'][];
+                    "application/json": components["schemas"]["GlobalPreference"][];
                 };
             };
         };
@@ -11221,7 +11239,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -11238,10 +11256,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['GlobalPreferenceRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['GlobalPreferenceRequest'];
-                'multipart/form-data': components['schemas']['GlobalPreferenceRequest'];
-                'application/activity+json': components['schemas']['GlobalPreferenceRequest'];
+                "application/json": components["schemas"]["GlobalPreferenceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GlobalPreferenceRequest"];
+                "multipart/form-data": components["schemas"]["GlobalPreferenceRequest"];
+                "application/activity+json": components["schemas"]["GlobalPreferenceRequest"];
             };
         };
         responses: {
@@ -11250,7 +11268,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -11267,10 +11285,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedGlobalPreferenceRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedGlobalPreferenceRequest'];
-                'multipart/form-data': components['schemas']['PatchedGlobalPreferenceRequest'];
-                'application/activity+json': components['schemas']['PatchedGlobalPreferenceRequest'];
+                "application/json": components["schemas"]["PatchedGlobalPreferenceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedGlobalPreferenceRequest"];
+                "multipart/form-data": components["schemas"]["PatchedGlobalPreferenceRequest"];
+                "application/activity+json": components["schemas"]["PatchedGlobalPreferenceRequest"];
             };
         };
         responses: {
@@ -11279,7 +11297,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -11293,10 +11311,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['GlobalPreferenceRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['GlobalPreferenceRequest'];
-                'multipart/form-data': components['schemas']['GlobalPreferenceRequest'];
-                'application/activity+json': components['schemas']['GlobalPreferenceRequest'];
+                "application/json": components["schemas"]["GlobalPreferenceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GlobalPreferenceRequest"];
+                "multipart/form-data": components["schemas"]["GlobalPreferenceRequest"];
+                "application/activity+json": components["schemas"]["GlobalPreferenceRequest"];
             };
         };
         responses: {
@@ -11305,7 +11323,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -11324,7 +11342,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['NodeInfo20'];
+                    "application/json": components["schemas"]["NodeInfo20"];
                 };
             };
         };
@@ -11343,7 +11361,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -11362,7 +11380,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/activity+json': components['schemas']['SpaManifest'];
+                    "application/activity+json": components["schemas"]["SpaManifest"];
                 };
             };
         };
@@ -11379,7 +11397,7 @@ export interface operations {
                 /** @description * `me` - Only me
                  *     * `instance` - Everyone on my instance, and my followers
                  *     * `everyone` - Everyone, including people on other instances */
-                privacy_level?: 'everyone' | 'instance' | 'me';
+                privacy_level?: "everyone" | "instance" | "me";
                 q?: string;
                 scope?: string;
             };
@@ -11394,7 +11412,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryForOwnerList'];
+                    "application/json": components["schemas"]["PaginatedLibraryForOwnerList"];
                 };
             };
         };
@@ -11415,7 +11433,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryForOwner'];
+                    "application/json": components["schemas"]["LibraryForOwner"];
                 };
             };
         };
@@ -11447,10 +11465,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryForOwnerRequest'];
-                'multipart/form-data': components['schemas']['LibraryForOwnerRequest'];
-                'application/activity+json': components['schemas']['LibraryForOwnerRequest'];
+                "application/json": components["schemas"]["LibraryForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["LibraryForOwnerRequest"];
+                "application/activity+json": components["schemas"]["LibraryForOwnerRequest"];
             };
         };
         responses: {
@@ -11502,7 +11520,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLicenseList'];
+                    "application/json": components["schemas"]["PaginatedLicenseList"];
                 };
             };
         };
@@ -11524,7 +11542,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['License'];
+                    "application/json": components["schemas"]["License"];
                 };
             };
         };
@@ -11545,7 +11563,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'audio/*': string;
+                    "audio/*": string;
                 };
             };
         };
@@ -11569,7 +11587,7 @@ export interface operations {
                  *     * `Group` - Group
                  *     * `Organization` - Organization
                  *     * `Service` - Service */
-                type?: 'Application' | 'Group' | 'Organization' | 'Person' | 'Service' | 'Tombstone';
+                type?: "Application" | "Group" | "Organization" | "Person" | "Service" | "Tombstone";
             };
             header?: never;
             path?: never;
@@ -11582,7 +11600,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageActorList'];
+                    "application/json": components["schemas"]["PaginatedManageActorList"];
                 };
             };
         };
@@ -11603,7 +11621,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageActor'];
+                    "application/json": components["schemas"]["ManageActor"];
                 };
             };
         };
@@ -11624,7 +11642,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageActor'];
+                    "application/json": components["schemas"]["ManageActor"];
                 };
             };
         };
@@ -11638,10 +11656,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageActorRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageActorRequest'];
-                'multipart/form-data': components['schemas']['ManageActorRequest'];
-                'application/activity+json': components['schemas']['ManageActorRequest'];
+                "application/json": components["schemas"]["ManageActorRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageActorRequest"];
+                "multipart/form-data": components["schemas"]["ManageActorRequest"];
+                "application/activity+json": components["schemas"]["ManageActorRequest"];
             };
         };
         responses: {
@@ -11650,7 +11668,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageActor'];
+                    "application/json": components["schemas"]["ManageActor"];
                 };
             };
         };
@@ -11677,7 +11695,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageChannelList'];
+                    "application/json": components["schemas"]["PaginatedManageChannelList"];
                 };
             };
         };
@@ -11698,7 +11716,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageChannel'];
+                    "application/json": components["schemas"]["ManageChannel"];
                 };
             };
         };
@@ -11739,7 +11757,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageChannel'];
+                    "application/json": components["schemas"]["ManageChannel"];
                 };
             };
         };
@@ -11768,7 +11786,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageDomainList'];
+                    "application/json": components["schemas"]["PaginatedManageDomainList"];
                 };
             };
         };
@@ -11782,10 +11800,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageDomainRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageDomainRequest'];
-                'multipart/form-data': components['schemas']['ManageDomainRequest'];
-                'application/activity+json': components['schemas']['ManageDomainRequest'];
+                "application/json": components["schemas"]["ManageDomainRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageDomainRequest"];
+                "multipart/form-data": components["schemas"]["ManageDomainRequest"];
+                "application/activity+json": components["schemas"]["ManageDomainRequest"];
             };
         };
         responses: {
@@ -11794,7 +11812,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -11816,7 +11834,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -11833,10 +11851,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageDomainUpdateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageDomainUpdateRequest'];
-                'multipart/form-data': components['schemas']['ManageDomainUpdateRequest'];
-                'application/activity+json': components['schemas']['ManageDomainUpdateRequest'];
+                "application/json": components["schemas"]["ManageDomainUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageDomainUpdateRequest"];
+                "multipart/form-data": components["schemas"]["ManageDomainUpdateRequest"];
+                "application/activity+json": components["schemas"]["ManageDomainUpdateRequest"];
             };
         };
         responses: {
@@ -11845,7 +11863,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomainUpdate'];
+                    "application/json": components["schemas"]["ManageDomainUpdate"];
                 };
             };
         };
@@ -11862,10 +11880,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageDomainUpdateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageDomainUpdateRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageDomainUpdateRequest'];
-                'application/activity+json': components['schemas']['PatchedManageDomainUpdateRequest'];
+                "application/json": components["schemas"]["PatchedManageDomainUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageDomainUpdateRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageDomainUpdateRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageDomainUpdateRequest"];
             };
         };
         responses: {
@@ -11874,7 +11892,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomainUpdate'];
+                    "application/json": components["schemas"]["ManageDomainUpdate"];
                 };
             };
         };
@@ -11896,7 +11914,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -11918,7 +11936,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -11932,10 +11950,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageDomainRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageDomainRequest'];
-                'multipart/form-data': components['schemas']['ManageDomainRequest'];
-                'application/activity+json': components['schemas']['ManageDomainRequest'];
+                "application/json": components["schemas"]["ManageDomainRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageDomainRequest"];
+                "multipart/form-data": components["schemas"]["ManageDomainRequest"];
+                "application/activity+json": components["schemas"]["ManageDomainRequest"];
             };
         };
         responses: {
@@ -11944,7 +11962,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -11975,7 +11993,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageAlbumList'];
+                    "application/json": components["schemas"]["PaginatedManageAlbumList"];
                 };
             };
         };
@@ -11997,7 +12015,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageAlbum'];
+                    "application/json": components["schemas"]["ManageAlbum"];
                 };
             };
         };
@@ -12040,7 +12058,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageAlbum'];
+                    "application/json": components["schemas"]["ManageAlbum"];
                 };
             };
         };
@@ -12054,10 +12072,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageAlbumRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageAlbumRequest'];
-                'multipart/form-data': components['schemas']['ManageAlbumRequest'];
-                'application/activity+json': components['schemas']['ManageAlbumRequest'];
+                "application/json": components["schemas"]["ManageAlbumRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageAlbumRequest"];
+                "multipart/form-data": components["schemas"]["ManageAlbumRequest"];
+                "application/activity+json": components["schemas"]["ManageAlbumRequest"];
             };
         };
         responses: {
@@ -12066,7 +12084,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageAlbum'];
+                    "application/json": components["schemas"]["ManageAlbum"];
                 };
             };
         };
@@ -12077,7 +12095,7 @@ export interface operations {
                 /** @description * `music` - music
                  *     * `podcast` - podcast
                  *     * `other` - other */
-                content_category?: 'music' | 'other' | 'podcast';
+                content_category?: "music" | "other" | "podcast";
                 fid?: string;
                 mbid?: string;
                 name?: string;
@@ -12100,7 +12118,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageArtistList'];
+                    "application/json": components["schemas"]["PaginatedManageArtistList"];
                 };
             };
         };
@@ -12122,7 +12140,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageArtist'];
+                    "application/json": components["schemas"]["ManageArtist"];
                 };
             };
         };
@@ -12165,7 +12183,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageArtist'];
+                    "application/json": components["schemas"]["ManageArtist"];
                 };
             };
         };
@@ -12179,10 +12197,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageArtistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageArtistRequest'];
-                'multipart/form-data': components['schemas']['ManageArtistRequest'];
-                'application/activity+json': components['schemas']['ManageArtistRequest'];
+                "application/json": components["schemas"]["ManageArtistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageArtistRequest"];
+                "multipart/form-data": components["schemas"]["ManageArtistRequest"];
+                "application/activity+json": components["schemas"]["ManageArtistRequest"];
             };
         };
         responses: {
@@ -12191,7 +12209,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageArtist'];
+                    "application/json": components["schemas"]["ManageArtist"];
                 };
             };
         };
@@ -12210,7 +12228,7 @@ export interface operations {
                  *     * `-uploads_count` - Uploads count (descending)
                  *     * `followers_count` - Followers count
                  *     * `-followers_count` - Followers count (descending) */
-                ordering?: ('-creation_date' | '-followers_count' | '-uploads_count' | 'creation_date' | 'followers_count' | 'uploads_count')[];
+                ordering?: ("-creation_date" | "-followers_count" | "-uploads_count" | "creation_date" | "followers_count" | "uploads_count")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -12218,7 +12236,7 @@ export interface operations {
                 /** @description * `me` - Only me
                  *     * `instance` - Everyone on my instance, and my followers
                  *     * `everyone` - Everyone, including people on other instances */
-                privacy_level?: 'everyone' | 'instance' | 'me';
+                privacy_level?: "everyone" | "instance" | "me";
                 q?: string;
             };
             header?: never;
@@ -12232,7 +12250,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageLibraryList'];
+                    "application/json": components["schemas"]["PaginatedManageLibraryList"];
                 };
             };
         };
@@ -12253,7 +12271,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -12269,10 +12287,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageLibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageLibraryRequest'];
-                'multipart/form-data': components['schemas']['ManageLibraryRequest'];
-                'application/activity+json': components['schemas']['ManageLibraryRequest'];
+                "application/json": components["schemas"]["ManageLibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageLibraryRequest"];
+                "multipart/form-data": components["schemas"]["ManageLibraryRequest"];
+                "application/activity+json": components["schemas"]["ManageLibraryRequest"];
             };
         };
         responses: {
@@ -12281,7 +12299,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -12317,10 +12335,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageLibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageLibraryRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageLibraryRequest'];
-                'application/activity+json': components['schemas']['PatchedManageLibraryRequest'];
+                "application/json": components["schemas"]["PatchedManageLibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageLibraryRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageLibraryRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageLibraryRequest"];
             };
         };
         responses: {
@@ -12329,7 +12347,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -12350,7 +12368,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -12364,10 +12382,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageLibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageLibraryRequest'];
-                'multipart/form-data': components['schemas']['ManageLibraryRequest'];
-                'application/activity+json': components['schemas']['ManageLibraryRequest'];
+                "application/json": components["schemas"]["ManageLibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageLibraryRequest"];
+                "multipart/form-data": components["schemas"]["ManageLibraryRequest"];
+                "application/activity+json": components["schemas"]["ManageLibraryRequest"];
             };
         };
         responses: {
@@ -12376,7 +12394,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -12409,7 +12427,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageTrackList'];
+                    "application/json": components["schemas"]["PaginatedManageTrackList"];
                 };
             };
         };
@@ -12431,7 +12449,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTrack'];
+                    "application/json": components["schemas"]["ManageTrack"];
                 };
             };
         };
@@ -12474,7 +12492,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTrack'];
+                    "application/json": components["schemas"]["ManageTrack"];
                 };
             };
         };
@@ -12488,10 +12506,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageTrackRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageTrackRequest'];
-                'multipart/form-data': components['schemas']['ManageTrackRequest'];
-                'application/activity+json': components['schemas']['ManageTrackRequest'];
+                "application/json": components["schemas"]["ManageTrackRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageTrackRequest"];
+                "multipart/form-data": components["schemas"]["ManageTrackRequest"];
+                "application/activity+json": components["schemas"]["ManageTrackRequest"];
             };
         };
         responses: {
@@ -12500,7 +12518,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTrack'];
+                    "application/json": components["schemas"]["ManageTrack"];
                 };
             };
         };
@@ -12516,7 +12534,7 @@ export interface operations {
                  *     * `finished` - Finished
                  *     * `errored` - Errored
                  *     * `skipped` - Skipped */
-                import_status?: 'draft' | 'errored' | 'finished' | 'pending' | 'skipped';
+                import_status?: "draft" | "errored" | "finished" | "pending" | "skipped";
                 mimetype?: string;
                 /** @description Ordering
                  *
@@ -12532,7 +12550,7 @@ export interface operations {
                  *     * `-bitrate` - Bitrate (descending)
                  *     * `duration` - Duration
                  *     * `-duration` - Duration (descending) */
-                ordering?: ('-accessed_date' | '-bitrate' | '-creation_date' | '-duration' | '-modification_date' | '-size' | 'accessed_date' | 'bitrate' | 'creation_date' | 'duration' | 'modification_date' | 'size')[];
+                ordering?: ("-accessed_date" | "-bitrate" | "-creation_date" | "-duration" | "-modification_date" | "-size" | "accessed_date" | "bitrate" | "creation_date" | "duration" | "modification_date" | "size")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -12551,7 +12569,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageUploadList'];
+                    "application/json": components["schemas"]["PaginatedManageUploadList"];
                 };
             };
         };
@@ -12572,7 +12590,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUpload'];
+                    "application/json": components["schemas"]["ManageUpload"];
                 };
             };
         };
@@ -12606,10 +12624,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageUploadRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageUploadRequest'];
-                'multipart/form-data': components['schemas']['ManageUploadRequest'];
-                'application/activity+json': components['schemas']['ManageUploadRequest'];
+                "application/json": components["schemas"]["ManageUploadRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageUploadRequest"];
+                "multipart/form-data": components["schemas"]["ManageUploadRequest"];
+                "application/activity+json": components["schemas"]["ManageUploadRequest"];
             };
         };
         responses: {
@@ -12618,7 +12636,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUpload'];
+                    "application/json": components["schemas"]["ManageUpload"];
                 };
             };
         };
@@ -12652,7 +12670,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageInstancePolicyList'];
+                    "application/json": components["schemas"]["PaginatedManageInstancePolicyList"];
                 };
             };
         };
@@ -12666,10 +12684,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageInstancePolicyRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInstancePolicyRequest'];
-                'multipart/form-data': components['schemas']['ManageInstancePolicyRequest'];
-                'application/activity+json': components['schemas']['ManageInstancePolicyRequest'];
+                "application/json": components["schemas"]["ManageInstancePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInstancePolicyRequest"];
+                "multipart/form-data": components["schemas"]["ManageInstancePolicyRequest"];
+                "application/activity+json": components["schemas"]["ManageInstancePolicyRequest"];
             };
         };
         responses: {
@@ -12678,7 +12696,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInstancePolicy'];
+                    "application/json": components["schemas"]["ManageInstancePolicy"];
                 };
             };
         };
@@ -12700,7 +12718,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInstancePolicy'];
+                    "application/json": components["schemas"]["ManageInstancePolicy"];
                 };
             };
         };
@@ -12717,10 +12735,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageInstancePolicyRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInstancePolicyRequest'];
-                'multipart/form-data': components['schemas']['ManageInstancePolicyRequest'];
-                'application/activity+json': components['schemas']['ManageInstancePolicyRequest'];
+                "application/json": components["schemas"]["ManageInstancePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInstancePolicyRequest"];
+                "multipart/form-data": components["schemas"]["ManageInstancePolicyRequest"];
+                "application/activity+json": components["schemas"]["ManageInstancePolicyRequest"];
             };
         };
         responses: {
@@ -12729,7 +12747,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInstancePolicy'];
+                    "application/json": components["schemas"]["ManageInstancePolicy"];
                 };
             };
         };
@@ -12767,10 +12785,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageInstancePolicyRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageInstancePolicyRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageInstancePolicyRequest'];
-                'application/activity+json': components['schemas']['PatchedManageInstancePolicyRequest'];
+                "application/json": components["schemas"]["PatchedManageInstancePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageInstancePolicyRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageInstancePolicyRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageInstancePolicyRequest"];
             };
         };
         responses: {
@@ -12779,7 +12797,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInstancePolicy'];
+                    "application/json": components["schemas"]["ManageInstancePolicy"];
                 };
             };
         };
@@ -12806,7 +12824,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageNoteList'];
+                    "application/json": components["schemas"]["PaginatedManageNoteList"];
                 };
             };
         };
@@ -12820,10 +12838,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageNoteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageNoteRequest'];
-                'multipart/form-data': components['schemas']['ManageNoteRequest'];
-                'application/activity+json': components['schemas']['ManageNoteRequest'];
+                "application/json": components["schemas"]["ManageNoteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageNoteRequest"];
+                "multipart/form-data": components["schemas"]["ManageNoteRequest"];
+                "application/activity+json": components["schemas"]["ManageNoteRequest"];
             };
         };
         responses: {
@@ -12832,7 +12850,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageNote'];
+                    "application/json": components["schemas"]["ManageNote"];
                 };
             };
         };
@@ -12853,7 +12871,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageNote'];
+                    "application/json": components["schemas"]["ManageNote"];
                 };
             };
         };
@@ -12895,7 +12913,7 @@ export interface operations {
                  *     * `illegal_content` - Illegal content
                  *     * `offensive_content` - Offensive content
                  *     * `other` - Other */
-                type?: 'illegal_content' | 'invalid_metadata' | 'offensive_content' | 'other' | 'takedown_request';
+                type?: "illegal_content" | "invalid_metadata" | "offensive_content" | "other" | "takedown_request";
             };
             header?: never;
             path?: never;
@@ -12908,7 +12926,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageReportList'];
+                    "application/json": components["schemas"]["PaginatedManageReportList"];
                 };
             };
         };
@@ -12929,7 +12947,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageReport'];
+                    "application/json": components["schemas"]["ManageReport"];
                 };
             };
         };
@@ -12945,10 +12963,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageReportRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageReportRequest'];
-                'multipart/form-data': components['schemas']['ManageReportRequest'];
-                'application/activity+json': components['schemas']['ManageReportRequest'];
+                "application/json": components["schemas"]["ManageReportRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageReportRequest"];
+                "multipart/form-data": components["schemas"]["ManageReportRequest"];
+                "application/activity+json": components["schemas"]["ManageReportRequest"];
             };
         };
         responses: {
@@ -12957,7 +12975,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageReport'];
+                    "application/json": components["schemas"]["ManageReport"];
                 };
             };
         };
@@ -12973,10 +12991,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageReportRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageReportRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageReportRequest'];
-                'application/activity+json': components['schemas']['PatchedManageReportRequest'];
+                "application/json": components["schemas"]["PatchedManageReportRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageReportRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageReportRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageReportRequest"];
             };
         };
         responses: {
@@ -12985,7 +13003,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageReport'];
+                    "application/json": components["schemas"]["ManageReport"];
                 };
             };
         };
@@ -13003,9 +13021,9 @@ export interface operations {
                 /** @description * `pending` - Pending
                  *     * `refused` - Refused
                  *     * `approved` - Approved */
-                status?: 'approved' | 'pending' | 'refused';
+                status?: "approved" | "pending" | "refused";
                 /** @description * `signup` - Sign-up */
-                type?: 'signup';
+                type?: "signup";
             };
             header?: never;
             path?: never;
@@ -13018,7 +13036,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageUserRequestList'];
+                    "application/json": components["schemas"]["PaginatedManageUserRequestList"];
                 };
             };
         };
@@ -13039,7 +13057,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUserRequest'];
+                    "application/json": components["schemas"]["ManageUserRequest"];
                 };
             };
         };
@@ -13055,10 +13073,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageUserRequestRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageUserRequestRequest'];
-                'multipart/form-data': components['schemas']['ManageUserRequestRequest'];
-                'application/activity+json': components['schemas']['ManageUserRequestRequest'];
+                "application/json": components["schemas"]["ManageUserRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageUserRequestRequest"];
+                "multipart/form-data": components["schemas"]["ManageUserRequestRequest"];
+                "application/activity+json": components["schemas"]["ManageUserRequestRequest"];
             };
         };
         responses: {
@@ -13067,7 +13085,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUserRequest'];
+                    "application/json": components["schemas"]["ManageUserRequest"];
                 };
             };
         };
@@ -13083,10 +13101,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageUserRequestRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageUserRequestRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageUserRequestRequest'];
-                'application/activity+json': components['schemas']['PatchedManageUserRequestRequest'];
+                "application/json": components["schemas"]["PatchedManageUserRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageUserRequestRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageUserRequestRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageUserRequestRequest"];
             };
         };
         responses: {
@@ -13095,7 +13113,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUserRequest'];
+                    "application/json": components["schemas"]["ManageUserRequest"];
                 };
             };
         };
@@ -13122,7 +13140,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageTagList'];
+                    "application/json": components["schemas"]["PaginatedManageTagList"];
                 };
             };
         };
@@ -13136,10 +13154,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageTagRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageTagRequest'];
-                'multipart/form-data': components['schemas']['ManageTagRequest'];
-                'application/activity+json': components['schemas']['ManageTagRequest'];
+                "application/json": components["schemas"]["ManageTagRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageTagRequest"];
+                "multipart/form-data": components["schemas"]["ManageTagRequest"];
+                "application/activity+json": components["schemas"]["ManageTagRequest"];
             };
         };
         responses: {
@@ -13148,7 +13166,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTag'];
+                    "application/json": components["schemas"]["ManageTag"];
                 };
             };
         };
@@ -13169,7 +13187,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTag'];
+                    "application/json": components["schemas"]["ManageTag"];
                 };
             };
         };
@@ -13203,10 +13221,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageTagRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageTagRequest'];
-                'multipart/form-data': components['schemas']['ManageTagRequest'];
-                'application/activity+json': components['schemas']['ManageTagRequest'];
+                "application/json": components["schemas"]["ManageTagRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageTagRequest"];
+                "multipart/form-data": components["schemas"]["ManageTagRequest"];
+                "application/activity+json": components["schemas"]["ManageTagRequest"];
             };
         };
         responses: {
@@ -13215,7 +13233,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTag'];
+                    "application/json": components["schemas"]["ManageTag"];
                 };
             };
         };
@@ -13243,7 +13261,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageInvitationList'];
+                    "application/json": components["schemas"]["PaginatedManageInvitationList"];
                 };
             };
         };
@@ -13257,10 +13275,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageInvitationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInvitationRequest'];
-                'multipart/form-data': components['schemas']['ManageInvitationRequest'];
-                'application/activity+json': components['schemas']['ManageInvitationRequest'];
+                "application/json": components["schemas"]["ManageInvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInvitationRequest"];
+                "multipart/form-data": components["schemas"]["ManageInvitationRequest"];
+                "application/activity+json": components["schemas"]["ManageInvitationRequest"];
             };
         };
         responses: {
@@ -13269,7 +13287,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -13291,7 +13309,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -13308,10 +13326,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageInvitationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInvitationRequest'];
-                'multipart/form-data': components['schemas']['ManageInvitationRequest'];
-                'application/activity+json': components['schemas']['ManageInvitationRequest'];
+                "application/json": components["schemas"]["ManageInvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInvitationRequest"];
+                "multipart/form-data": components["schemas"]["ManageInvitationRequest"];
+                "application/activity+json": components["schemas"]["ManageInvitationRequest"];
             };
         };
         responses: {
@@ -13320,7 +13338,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -13337,10 +13355,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageInvitationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageInvitationRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageInvitationRequest'];
-                'application/activity+json': components['schemas']['PatchedManageInvitationRequest'];
+                "application/json": components["schemas"]["PatchedManageInvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageInvitationRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageInvitationRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageInvitationRequest"];
             };
         };
         responses: {
@@ -13349,7 +13367,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -13363,10 +13381,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageInvitationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInvitationRequest'];
-                'multipart/form-data': components['schemas']['ManageInvitationRequest'];
-                'application/activity+json': components['schemas']['ManageInvitationRequest'];
+                "application/json": components["schemas"]["ManageInvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInvitationRequest"];
+                "multipart/form-data": components["schemas"]["ManageInvitationRequest"];
+                "application/activity+json": components["schemas"]["ManageInvitationRequest"];
             };
         };
         responses: {
@@ -13375,7 +13393,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -13399,7 +13417,7 @@ export interface operations {
                  *     * `followers` - Me and my followers
                  *     * `instance` - Everyone on my instance, and my followers
                  *     * `everyone` - Everyone, including people on other instances */
-                privacy_level?: 'everyone' | 'followers' | 'instance' | 'me';
+                privacy_level?: "everyone" | "followers" | "instance" | "me";
                 q?: string;
             };
             header?: never;
@@ -13413,7 +13431,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageUserList'];
+                    "application/json": components["schemas"]["PaginatedManageUserList"];
                 };
             };
         };
@@ -13435,7 +13453,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUser'];
+                    "application/json": components["schemas"]["ManageUser"];
                 };
             };
         };
@@ -13452,10 +13470,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageUserRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageUserRequest'];
-                'multipart/form-data': components['schemas']['ManageUserRequest'];
-                'application/activity+json': components['schemas']['ManageUserRequest'];
+                "application/json": components["schemas"]["ManageUserRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageUserRequest"];
+                "multipart/form-data": components["schemas"]["ManageUserRequest"];
+                "application/activity+json": components["schemas"]["ManageUserRequest"];
             };
         };
         responses: {
@@ -13464,7 +13482,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUser'];
+                    "application/json": components["schemas"]["ManageUser"];
                 };
             };
         };
@@ -13481,10 +13499,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageUserRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageUserRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageUserRequest'];
-                'application/activity+json': components['schemas']['PatchedManageUserRequest'];
+                "application/json": components["schemas"]["PatchedManageUserRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageUserRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageUserRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageUserRequest"];
             };
         };
         responses: {
@@ -13493,7 +13511,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUser'];
+                    "application/json": components["schemas"]["ManageUser"];
                 };
             };
         };
@@ -13519,7 +13537,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedUserFilterList'];
+                    "application/json": components["schemas"]["PaginatedUserFilterList"];
                 };
             };
         };
@@ -13533,10 +13551,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserFilterRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserFilterRequest'];
-                'multipart/form-data': components['schemas']['UserFilterRequest'];
-                'application/activity+json': components['schemas']['UserFilterRequest'];
+                "application/json": components["schemas"]["UserFilterRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserFilterRequest"];
+                "multipart/form-data": components["schemas"]["UserFilterRequest"];
+                "application/activity+json": components["schemas"]["UserFilterRequest"];
             };
         };
         responses: {
@@ -13545,7 +13563,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserFilter'];
+                    "application/json": components["schemas"]["UserFilter"];
                 };
             };
         };
@@ -13566,7 +13584,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserFilter'];
+                    "application/json": components["schemas"]["UserFilter"];
                 };
             };
         };
@@ -13600,10 +13618,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ReportRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ReportRequest'];
-                'multipart/form-data': components['schemas']['ReportRequest'];
-                'application/activity+json': components['schemas']['ReportRequest'];
+                "application/json": components["schemas"]["ReportRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportRequest"];
+                "multipart/form-data": components["schemas"]["ReportRequest"];
+                "application/activity+json": components["schemas"]["ReportRequest"];
             };
         };
         responses: {
@@ -13612,7 +13630,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Report'];
+                    "application/json": components["schemas"]["Report"];
                 };
             };
         };
@@ -13642,7 +13660,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAPIMutationList'];
+                    "application/json": components["schemas"]["PaginatedAPIMutationList"];
                 };
             };
         };
@@ -13663,7 +13681,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -13699,10 +13717,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['APIMutationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['APIMutationRequest'];
-                'multipart/form-data': components['schemas']['APIMutationRequest'];
-                'application/activity+json': components['schemas']['APIMutationRequest'];
+                "application/json": components["schemas"]["APIMutationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["APIMutationRequest"];
+                "multipart/form-data": components["schemas"]["APIMutationRequest"];
+                "application/activity+json": components["schemas"]["APIMutationRequest"];
             };
         };
         responses: {
@@ -13711,7 +13729,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -13727,10 +13745,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['APIMutationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['APIMutationRequest'];
-                'multipart/form-data': components['schemas']['APIMutationRequest'];
-                'application/activity+json': components['schemas']['APIMutationRequest'];
+                "application/json": components["schemas"]["APIMutationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["APIMutationRequest"];
+                "multipart/form-data": components["schemas"]["APIMutationRequest"];
+                "application/activity+json": components["schemas"]["APIMutationRequest"];
             };
         };
         responses: {
@@ -13739,7 +13757,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -13765,7 +13783,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedApplicationList'];
+                    "application/json": components["schemas"]["PaginatedApplicationList"];
                 };
             };
         };
@@ -13779,10 +13797,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['CreateApplicationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['CreateApplicationRequest'];
-                'multipart/form-data': components['schemas']['CreateApplicationRequest'];
-                'application/activity+json': components['schemas']['CreateApplicationRequest'];
+                "application/json": components["schemas"]["CreateApplicationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CreateApplicationRequest"];
+                "multipart/form-data": components["schemas"]["CreateApplicationRequest"];
+                "application/activity+json": components["schemas"]["CreateApplicationRequest"];
             };
         };
         responses: {
@@ -13791,7 +13809,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['CreateApplication'];
+                    "application/json": components["schemas"]["CreateApplication"];
                 };
             };
         };
@@ -13812,7 +13830,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'];
+                    "application/json": components["schemas"]["Application"];
                 };
             };
         };
@@ -13828,10 +13846,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ApplicationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ApplicationRequest'];
-                'multipart/form-data': components['schemas']['ApplicationRequest'];
-                'application/activity+json': components['schemas']['ApplicationRequest'];
+                "application/json": components["schemas"]["ApplicationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ApplicationRequest"];
+                "multipart/form-data": components["schemas"]["ApplicationRequest"];
+                "application/activity+json": components["schemas"]["ApplicationRequest"];
             };
         };
         responses: {
@@ -13840,7 +13858,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'];
+                    "application/json": components["schemas"]["Application"];
                 };
             };
         };
@@ -13876,10 +13894,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedApplicationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedApplicationRequest'];
-                'multipart/form-data': components['schemas']['PatchedApplicationRequest'];
-                'application/activity+json': components['schemas']['PatchedApplicationRequest'];
+                "application/json": components["schemas"]["PatchedApplicationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedApplicationRequest"];
+                "multipart/form-data": components["schemas"]["PatchedApplicationRequest"];
+                "application/activity+json": components["schemas"]["PatchedApplicationRequest"];
             };
         };
         responses: {
@@ -13888,7 +13906,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'];
+                    "application/json": components["schemas"]["Application"];
                 };
             };
         };
@@ -13904,10 +13922,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['CreateApplicationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['CreateApplicationRequest'];
-                'multipart/form-data': components['schemas']['CreateApplicationRequest'];
-                'application/activity+json': components['schemas']['CreateApplicationRequest'];
+                "application/json": components["schemas"]["CreateApplicationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CreateApplicationRequest"];
+                "multipart/form-data": components["schemas"]["CreateApplicationRequest"];
+                "application/activity+json": components["schemas"]["CreateApplicationRequest"];
             };
         };
         responses: {
@@ -13916,7 +13934,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['CreateApplication'];
+                    "application/json": components["schemas"]["CreateApplication"];
                 };
             };
         };
@@ -13938,7 +13956,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'][];
+                    "application/json": components["schemas"]["Application"][];
                 };
             };
         };
@@ -13959,7 +13977,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'];
+                    "application/json": components["schemas"]["Application"];
                 };
             };
         };
@@ -13998,7 +14016,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Oembed'];
+                    "application/json": components["schemas"]["Oembed"];
                 };
             };
         };
@@ -14008,7 +14026,7 @@ export interface operations {
             query?: {
                 album?: number;
                 artist?: number;
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
                 name?: string;
                 name__icontains?: string;
                 /** @description Which field to use when ordering the results. */
@@ -14033,8 +14051,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedPlaylistList'];
-                    'application/octet-stream': components['schemas']['PaginatedPlaylistList'];
+                    "application/json": components["schemas"]["PaginatedPlaylistList"];
+                    "application/octet-stream": components["schemas"]["PaginatedPlaylistList"];
                 };
             };
         };
@@ -14042,7 +14060,7 @@ export interface operations {
     create_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path?: never;
@@ -14050,10 +14068,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistRequest'];
-                'application/json': components['schemas']['PlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistRequest'];
-                'multipart/form-data': components['schemas']['PlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistRequest"];
+                "application/json": components["schemas"]["PlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistRequest"];
             };
         };
         responses: {
@@ -14062,8 +14080,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14071,7 +14089,7 @@ export interface operations {
     get_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14087,8 +14105,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14096,7 +14114,7 @@ export interface operations {
     update_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14107,10 +14125,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistRequest'];
-                'application/json': components['schemas']['PlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistRequest'];
-                'multipart/form-data': components['schemas']['PlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistRequest"];
+                "application/json": components["schemas"]["PlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistRequest"];
             };
         };
         responses: {
@@ -14119,8 +14137,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14128,7 +14146,7 @@ export interface operations {
     delete_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14151,7 +14169,7 @@ export interface operations {
     partial_update_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14162,10 +14180,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/octet-stream': components['schemas']['PatchedPlaylistRequest'];
-                'application/json': components['schemas']['PatchedPlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedPlaylistRequest'];
-                'multipart/form-data': components['schemas']['PatchedPlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PatchedPlaylistRequest"];
+                "application/json": components["schemas"]["PatchedPlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPlaylistRequest"];
             };
         };
         responses: {
@@ -14174,8 +14192,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14183,7 +14201,7 @@ export interface operations {
     add_to_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14194,10 +14212,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistAddManyRequest'];
-                'application/json': components['schemas']['PlaylistAddManyRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistAddManyRequest'];
-                'multipart/form-data': components['schemas']['PlaylistAddManyRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistAddManyRequest"];
+                "application/json": components["schemas"]["PlaylistAddManyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistAddManyRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistAddManyRequest"];
             };
         };
         responses: {
@@ -14206,8 +14224,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14215,7 +14233,7 @@ export interface operations {
     get_playlist_albums: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14231,8 +14249,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14240,7 +14258,7 @@ export interface operations {
     get_playlist_artits: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14256,8 +14274,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14265,7 +14283,7 @@ export interface operations {
     clear_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14288,7 +14306,7 @@ export interface operations {
     reorder_track_in_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14299,10 +14317,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistRequest'];
-                'application/json': components['schemas']['PlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistRequest'];
-                'multipart/form-data': components['schemas']['PlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistRequest"];
+                "application/json": components["schemas"]["PlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistRequest"];
             };
         };
         responses: {
@@ -14311,8 +14329,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14320,7 +14338,7 @@ export interface operations {
     remove_from_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14331,10 +14349,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistRequest'];
-                'application/json': components['schemas']['PlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistRequest'];
-                'multipart/form-data': components['schemas']['PlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistRequest"];
+                "application/json": components["schemas"]["PlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistRequest"];
             };
         };
         responses: {
@@ -14343,8 +14361,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -14352,7 +14370,7 @@ export interface operations {
     remove_from_playlist: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -14377,7 +14395,7 @@ export interface operations {
             query?: {
                 album?: number;
                 artist?: number;
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
                 name?: string;
                 name__icontains?: string;
                 /** @description Which field to use when ordering the results. */
@@ -14405,8 +14423,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedPlaylistTrackList'];
-                    'application/octet-stream': components['schemas']['PaginatedPlaylistTrackList'];
+                    "application/json": components["schemas"]["PaginatedPlaylistTrackList"];
+                    "application/octet-stream": components["schemas"]["PaginatedPlaylistTrackList"];
                 };
             };
         };
@@ -14565,7 +14583,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedRadioList'];
+                    "application/json": components["schemas"]["PaginatedRadioList"];
                 };
             };
         };
@@ -14579,10 +14597,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioRequest'];
-                'multipart/form-data': components['schemas']['RadioRequest'];
-                'application/activity+json': components['schemas']['RadioRequest'];
+                "application/json": components["schemas"]["RadioRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioRequest"];
+                "multipart/form-data": components["schemas"]["RadioRequest"];
+                "application/activity+json": components["schemas"]["RadioRequest"];
             };
         };
         responses: {
@@ -14591,7 +14609,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -14613,7 +14631,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -14630,10 +14648,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioRequest'];
-                'multipart/form-data': components['schemas']['RadioRequest'];
-                'application/activity+json': components['schemas']['RadioRequest'];
+                "application/json": components["schemas"]["RadioRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioRequest"];
+                "multipart/form-data": components["schemas"]["RadioRequest"];
+                "application/activity+json": components["schemas"]["RadioRequest"];
             };
         };
         responses: {
@@ -14642,7 +14660,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -14680,10 +14698,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedRadioRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedRadioRequest'];
-                'multipart/form-data': components['schemas']['PatchedRadioRequest'];
-                'application/activity+json': components['schemas']['PatchedRadioRequest'];
+                "application/json": components["schemas"]["PatchedRadioRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedRadioRequest"];
+                "multipart/form-data": components["schemas"]["PatchedRadioRequest"];
+                "application/activity+json": components["schemas"]["PatchedRadioRequest"];
             };
         };
         responses: {
@@ -14692,7 +14710,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -14714,7 +14732,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Track'];
+                    "application/json": components["schemas"]["Track"];
                 };
             };
         };
@@ -14733,7 +14751,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Filter'];
+                    "application/json": components["schemas"]["Filter"];
                 };
             };
         };
@@ -14747,10 +14765,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioRequest'];
-                'multipart/form-data': components['schemas']['RadioRequest'];
-                'application/activity+json': components['schemas']['RadioRequest'];
+                "application/json": components["schemas"]["RadioRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioRequest"];
+                "multipart/form-data": components["schemas"]["RadioRequest"];
+                "application/activity+json": components["schemas"]["RadioRequest"];
             };
         };
         responses: {
@@ -14759,7 +14777,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -14773,10 +14791,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioSessionRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioSessionRequest'];
-                'multipart/form-data': components['schemas']['RadioSessionRequest'];
-                'application/activity+json': components['schemas']['RadioSessionRequest'];
+                "application/json": components["schemas"]["RadioSessionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioSessionRequest"];
+                "multipart/form-data": components["schemas"]["RadioSessionRequest"];
+                "application/activity+json": components["schemas"]["RadioSessionRequest"];
             };
         };
         responses: {
@@ -14785,7 +14803,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RadioSession'];
+                    "application/json": components["schemas"]["RadioSession"];
                 };
             };
         };
@@ -14807,7 +14825,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RadioSession'];
+                    "application/json": components["schemas"]["RadioSession"];
                 };
             };
         };
@@ -14821,10 +14839,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioSessionTrackSerializerCreateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioSessionTrackSerializerCreateRequest'];
-                'multipart/form-data': components['schemas']['RadioSessionTrackSerializerCreateRequest'];
-                'application/activity+json': components['schemas']['RadioSessionTrackSerializerCreateRequest'];
+                "application/json": components["schemas"]["RadioSessionTrackSerializerCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioSessionTrackSerializerCreateRequest"];
+                "multipart/form-data": components["schemas"]["RadioSessionTrackSerializerCreateRequest"];
+                "application/activity+json": components["schemas"]["RadioSessionTrackSerializerCreateRequest"];
             };
         };
         responses: {
@@ -14833,7 +14851,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RadioSessionTrackSerializerCreate'];
+                    "application/json": components["schemas"]["RadioSessionTrackSerializerCreate"];
                 };
             };
         };
@@ -14852,7 +14870,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RateLimit'];
+                    "application/json": components["schemas"]["RateLimit"];
                 };
             };
         };
@@ -14871,7 +14889,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['SearchResult'];
+                    "application/json": components["schemas"]["SearchResult"];
                 };
             };
         };
@@ -14892,7 +14910,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'audio/mpeg': string;
+                    "audio/mpeg": string;
                 };
             };
         };
@@ -14918,7 +14936,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedSubscriptionList'];
+                    "application/json": components["schemas"]["PaginatedSubscriptionList"];
                 };
             };
         };
@@ -14939,7 +14957,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Subscription'];
+                    "application/json": components["schemas"]["Subscription"];
                 };
             };
         };
@@ -14958,7 +14976,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AllSubscriptions'];
+                    "application/json": components["schemas"]["AllSubscriptions"];
                 };
             };
         };
@@ -14975,7 +14993,7 @@ export interface operations {
                  *     * `-creation_date` - Creation date (descending)
                  *     * `length` - Length
                  *     * `-length` - Length (descending) */
-                ordering?: ('-creation_date' | '-length' | '-name' | 'creation_date' | 'length' | 'name')[];
+                ordering?: ("-creation_date" | "-length" | "-name" | "creation_date" | "length" | "name")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -14993,7 +15011,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedTagList'];
+                    "application/json": components["schemas"]["PaginatedTagList"];
                 };
             };
         };
@@ -15014,7 +15032,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Tag'];
+                    "application/json": components["schemas"]["Tag"];
                 };
             };
         };
@@ -15028,10 +15046,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['TextPreviewRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['TextPreviewRequest'];
-                'multipart/form-data': components['schemas']['TextPreviewRequest'];
-                'application/activity+json': components['schemas']['TextPreviewRequest'];
+                "application/json": components["schemas"]["TextPreviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TextPreviewRequest"];
+                "multipart/form-data": components["schemas"]["TextPreviewRequest"];
+                "application/activity+json": components["schemas"]["TextPreviewRequest"];
             };
         };
         responses: {
@@ -15040,7 +15058,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['TextPreview'];
+                    "application/json": components["schemas"]["TextPreview"];
                 };
             };
             400: {
@@ -15048,7 +15066,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ErrorDetail'];
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
         };
@@ -15091,7 +15109,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-album__release_date' | '-album__title' | '-artist_credit__artist__modification_date' | '-artist_credit__artist__name' | '-creation_date' | '-disc_number' | '-position' | '-random' | '-related' | '-size' | '-title' | 'album__release_date' | 'album__title' | 'artist_credit__artist__modification_date' | 'artist_credit__artist__name' | 'creation_date' | 'disc_number' | 'position' | 'random' | 'related' | 'size' | 'title')[];
+                ordering?: ("-album__release_date" | "-album__title" | "-artist_credit__artist__modification_date" | "-artist_credit__artist__name" | "-creation_date" | "-disc_number" | "-position" | "-random" | "-related" | "-size" | "-title" | "album__release_date" | "album__title" | "artist_credit__artist__modification_date" | "artist_credit__artist__name" | "creation_date" | "disc_number" | "position" | "random" | "related" | "size" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -15122,7 +15140,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedTrackList'];
+                    "application/json": components["schemas"]["PaginatedTrackList"];
                 };
             };
         };
@@ -15144,7 +15162,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Track'];
+                    "application/json": components["schemas"]["Track"];
                 };
             };
         };
@@ -15207,7 +15225,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-album__release_date' | '-album__title' | '-artist_credit__artist__modification_date' | '-artist_credit__artist__name' | '-creation_date' | '-disc_number' | '-position' | '-random' | '-related' | '-size' | '-title' | 'album__release_date' | 'album__title' | 'artist_credit__artist__modification_date' | 'artist_credit__artist__name' | 'creation_date' | 'disc_number' | 'position' | 'random' | 'related' | 'size' | 'title')[];
+                ordering?: ("-album__release_date" | "-album__title" | "-artist_credit__artist__modification_date" | "-artist_credit__artist__name" | "-creation_date" | "-disc_number" | "-position" | "-random" | "-related" | "-size" | "-title" | "album__release_date" | "album__title" | "artist_credit__artist__modification_date" | "artist_credit__artist__name" | "creation_date" | "disc_number" | "position" | "random" | "related" | "size" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -15241,7 +15259,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedFetchList'];
+                    "application/json": components["schemas"]["PaginatedFetchList"];
                 };
             };
         };
@@ -15258,10 +15276,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['TrackRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['TrackRequest'];
-                'multipart/form-data': components['schemas']['TrackRequest'];
-                'application/activity+json': components['schemas']['TrackRequest'];
+                "application/json": components["schemas"]["TrackRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TrackRequest"];
+                "multipart/form-data": components["schemas"]["TrackRequest"];
+                "application/activity+json": components["schemas"]["TrackRequest"];
             };
         };
         responses: {
@@ -15270,7 +15288,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -15312,7 +15330,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-album__release_date' | '-album__title' | '-artist_credit__artist__modification_date' | '-artist_credit__artist__name' | '-creation_date' | '-disc_number' | '-position' | '-random' | '-related' | '-size' | '-title' | 'album__release_date' | 'album__title' | 'artist_credit__artist__modification_date' | 'artist_credit__artist__name' | 'creation_date' | 'disc_number' | 'position' | 'random' | 'related' | 'size' | 'title')[];
+                ordering?: ("-album__release_date" | "-album__title" | "-artist_credit__artist__modification_date" | "-artist_credit__artist__name" | "-creation_date" | "-disc_number" | "-position" | "-random" | "-related" | "-size" | "-title" | "album__release_date" | "album__title" | "artist_credit__artist__modification_date" | "artist_credit__artist__name" | "creation_date" | "disc_number" | "position" | "random" | "related" | "size" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -15346,7 +15364,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryList'];
+                    "application/json": components["schemas"]["PaginatedLibraryList"];
                 };
             };
         };
@@ -15388,7 +15406,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-album__release_date' | '-album__title' | '-artist_credit__artist__modification_date' | '-artist_credit__artist__name' | '-creation_date' | '-disc_number' | '-position' | '-random' | '-related' | '-size' | '-title' | 'album__release_date' | 'album__title' | 'artist_credit__artist__modification_date' | 'artist_credit__artist__name' | 'creation_date' | 'disc_number' | 'position' | 'random' | 'related' | 'size' | 'title')[];
+                ordering?: ("-album__release_date" | "-album__title" | "-artist_credit__artist__modification_date" | "-artist_credit__artist__name" | "-creation_date" | "-disc_number" | "-position" | "-random" | "-related" | "-size" | "-title" | "album__release_date" | "album__title" | "artist_credit__artist__modification_date" | "artist_credit__artist__name" | "creation_date" | "disc_number" | "position" | "random" | "related" | "size" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -15422,7 +15440,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAPIMutationList'];
+                    "application/json": components["schemas"]["PaginatedAPIMutationList"];
                 };
             };
         };
@@ -15439,10 +15457,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['TrackRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['TrackRequest'];
-                'multipart/form-data': components['schemas']['TrackRequest'];
-                'application/activity+json': components['schemas']['TrackRequest'];
+                "application/json": components["schemas"]["TrackRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TrackRequest"];
+                "multipart/form-data": components["schemas"]["TrackRequest"];
+                "application/activity+json": components["schemas"]["TrackRequest"];
             };
         };
         responses: {
@@ -15451,7 +15469,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -15467,7 +15485,7 @@ export interface operations {
                  *     * `finished` - Finished
                  *     * `errored` - Errored
                  *     * `skipped` - Skipped */
-                import_status?: ('draft' | 'errored' | 'finished' | 'pending' | 'skipped')[];
+                import_status?: ("draft" | "errored" | "finished" | "pending" | "skipped")[];
                 include_channels?: boolean;
                 library?: string;
                 mimetype?: string;
@@ -15494,7 +15512,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedUploadForOwnerList'];
+                    "application/json": components["schemas"]["PaginatedUploadForOwnerList"];
                 };
             };
         };
@@ -15508,10 +15526,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['UploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['UploadForOwnerRequest'];
+                "application/json": components["schemas"]["UploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["UploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["UploadForOwnerRequest"];
             };
         };
         responses: {
@@ -15520,7 +15538,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -15541,7 +15559,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -15557,10 +15575,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['UploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['UploadForOwnerRequest'];
+                "application/json": components["schemas"]["UploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["UploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["UploadForOwnerRequest"];
             };
         };
         responses: {
@@ -15569,7 +15587,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -15605,10 +15623,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['PatchedUploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['PatchedUploadForOwnerRequest'];
+                "application/json": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["PatchedUploadForOwnerRequest"];
             };
         };
         responses: {
@@ -15617,7 +15635,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -15638,7 +15656,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['TrackMetadata'];
+                    "application/json": components["schemas"]["TrackMetadata"];
                 };
             };
         };
@@ -15652,10 +15670,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['UploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['UploadForOwnerRequest'];
+                "application/json": components["schemas"]["UploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["UploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["UploadForOwnerRequest"];
             };
         };
         responses: {
@@ -15664,7 +15682,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -15678,10 +15696,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['PatchedUploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['PatchedUploadForOwnerRequest'];
+                "application/json": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["PatchedUploadForOwnerRequest"];
             };
         };
         responses: {
@@ -15690,7 +15708,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -15706,10 +15724,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -15718,7 +15736,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -15734,10 +15752,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUserWriteRequest'];
-                'multipart/form-data': components['schemas']['PatchedUserWriteRequest'];
-                'application/activity+json': components['schemas']['PatchedUserWriteRequest'];
+                "application/json": components["schemas"]["PatchedUserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUserWriteRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUserWriteRequest"];
+                "application/activity+json": components["schemas"]["PatchedUserWriteRequest"];
             };
         };
         responses: {
@@ -15746,7 +15764,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -15767,7 +15785,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -15783,10 +15801,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -15795,7 +15813,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -15829,10 +15847,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -15866,7 +15884,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -15898,10 +15916,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -15910,7 +15928,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -15969,7 +15987,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-artist_credit__artist__modification_date' | '-creation_date' | '-random' | '-related' | '-release_date' | '-title' | 'artist_credit__artist__modification_date' | 'creation_date' | 'random' | 'related' | 'release_date' | 'title')[];
+                ordering?: ("-artist_credit__artist__modification_date" | "-creation_date" | "-random" | "-related" | "-release_date" | "-title" | "artist_credit__artist__modification_date" | "creation_date" | "random" | "related" | "release_date" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -15991,7 +16009,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAlbumList'];
+                    "application/json": components["schemas"]["PaginatedAlbumList"];
                 };
             };
         };
@@ -16005,10 +16023,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['AlbumCreateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['AlbumCreateRequest'];
-                'multipart/form-data': components['schemas']['AlbumCreateRequest'];
-                'application/activity+json': components['schemas']['AlbumCreateRequest'];
+                "application/json": components["schemas"]["AlbumCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AlbumCreateRequest"];
+                "multipart/form-data": components["schemas"]["AlbumCreateRequest"];
+                "application/activity+json": components["schemas"]["AlbumCreateRequest"];
             };
         };
         responses: {
@@ -16017,7 +16035,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AlbumCreate'];
+                    "application/json": components["schemas"]["AlbumCreate"];
                 };
             };
         };
@@ -16039,7 +16057,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Album'];
+                    "application/json": components["schemas"]["Album"];
                 };
             };
         };
@@ -16094,7 +16112,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-artist_credit__artist__modification_date' | '-creation_date' | '-random' | '-related' | '-release_date' | '-title' | 'artist_credit__artist__modification_date' | 'creation_date' | 'random' | 'related' | 'release_date' | 'title')[];
+                ordering?: ("-artist_credit__artist__modification_date" | "-creation_date" | "-random" | "-related" | "-release_date" | "-title" | "artist_credit__artist__modification_date" | "creation_date" | "random" | "related" | "release_date" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -16119,7 +16137,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedFetchList'];
+                    "application/json": components["schemas"]["PaginatedFetchList"];
                 };
             };
         };
@@ -16136,10 +16154,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['AlbumRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['AlbumRequest'];
-                'multipart/form-data': components['schemas']['AlbumRequest'];
-                'application/activity+json': components['schemas']['AlbumRequest'];
+                "application/json": components["schemas"]["AlbumRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AlbumRequest"];
+                "multipart/form-data": components["schemas"]["AlbumRequest"];
+                "application/activity+json": components["schemas"]["AlbumRequest"];
             };
         };
         responses: {
@@ -16148,7 +16166,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -16182,7 +16200,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-artist_credit__artist__modification_date' | '-creation_date' | '-random' | '-related' | '-release_date' | '-title' | 'artist_credit__artist__modification_date' | 'creation_date' | 'random' | 'related' | 'release_date' | 'title')[];
+                ordering?: ("-artist_credit__artist__modification_date" | "-creation_date" | "-random" | "-related" | "-release_date" | "-title" | "artist_credit__artist__modification_date" | "creation_date" | "random" | "related" | "release_date" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -16207,7 +16225,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryList'];
+                    "application/json": components["schemas"]["PaginatedLibraryList"];
                 };
             };
         };
@@ -16241,7 +16259,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-artist_credit__artist__modification_date' | '-creation_date' | '-random' | '-related' | '-release_date' | '-title' | 'artist_credit__artist__modification_date' | 'creation_date' | 'random' | 'related' | 'release_date' | 'title')[];
+                ordering?: ("-artist_credit__artist__modification_date" | "-creation_date" | "-random" | "-related" | "-release_date" | "-title" | "artist_credit__artist__modification_date" | "creation_date" | "random" | "related" | "release_date" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -16266,7 +16284,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAPIMutationList'];
+                    "application/json": components["schemas"]["PaginatedAPIMutationList"];
                 };
             };
         };
@@ -16283,10 +16301,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['AlbumRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['AlbumRequest'];
-                'multipart/form-data': components['schemas']['AlbumRequest'];
-                'application/activity+json': components['schemas']['AlbumRequest'];
+                "application/json": components["schemas"]["AlbumRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AlbumRequest"];
+                "multipart/form-data": components["schemas"]["AlbumRequest"];
+                "application/activity+json": components["schemas"]["AlbumRequest"];
             };
         };
         responses: {
@@ -16295,7 +16313,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -16328,7 +16346,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-creation_date' | '-id' | '-modification_date' | '-name' | '-random' | '-related' | 'creation_date' | 'id' | 'modification_date' | 'name' | 'random' | 'related')[];
+                ordering?: ("-creation_date" | "-id" | "-modification_date" | "-name" | "-random" | "-related" | "creation_date" | "id" | "modification_date" | "name" | "random" | "related")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -16350,7 +16368,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedArtistWithAlbumsList'];
+                    "application/json": components["schemas"]["PaginatedArtistWithAlbumsList"];
                 };
             };
         };
@@ -16372,7 +16390,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ArtistWithAlbums'];
+                    "application/json": components["schemas"]["ArtistWithAlbums"];
                 };
             };
         };
@@ -16405,7 +16423,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-creation_date' | '-id' | '-modification_date' | '-name' | '-random' | '-related' | 'creation_date' | 'id' | 'modification_date' | 'name' | 'random' | 'related')[];
+                ordering?: ("-creation_date" | "-id" | "-modification_date" | "-name" | "-random" | "-related" | "creation_date" | "id" | "modification_date" | "name" | "random" | "related")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -16430,7 +16448,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedFetchList'];
+                    "application/json": components["schemas"]["PaginatedFetchList"];
                 };
             };
         };
@@ -16447,10 +16465,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ArtistWithAlbumsRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ArtistWithAlbumsRequest'];
-                'multipart/form-data': components['schemas']['ArtistWithAlbumsRequest'];
-                'application/activity+json': components['schemas']['ArtistWithAlbumsRequest'];
+                "application/json": components["schemas"]["ArtistWithAlbumsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ArtistWithAlbumsRequest"];
+                "multipart/form-data": components["schemas"]["ArtistWithAlbumsRequest"];
+                "application/activity+json": components["schemas"]["ArtistWithAlbumsRequest"];
             };
         };
         responses: {
@@ -16459,7 +16477,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -16492,7 +16510,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-creation_date' | '-id' | '-modification_date' | '-name' | '-random' | '-related' | 'creation_date' | 'id' | 'modification_date' | 'name' | 'random' | 'related')[];
+                ordering?: ("-creation_date" | "-id" | "-modification_date" | "-name" | "-random" | "-related" | "creation_date" | "id" | "modification_date" | "name" | "random" | "related")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -16517,7 +16535,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryList'];
+                    "application/json": components["schemas"]["PaginatedLibraryList"];
                 };
             };
         };
@@ -16550,7 +16568,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-creation_date' | '-id' | '-modification_date' | '-name' | '-random' | '-related' | 'creation_date' | 'id' | 'modification_date' | 'name' | 'random' | 'related')[];
+                ordering?: ("-creation_date" | "-id" | "-modification_date" | "-name" | "-random" | "-related" | "creation_date" | "id" | "modification_date" | "name" | "random" | "related")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -16575,7 +16593,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAPIMutationList'];
+                    "application/json": components["schemas"]["PaginatedAPIMutationList"];
                 };
             };
         };
@@ -16592,10 +16610,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ArtistWithAlbumsRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ArtistWithAlbumsRequest'];
-                'multipart/form-data': components['schemas']['ArtistWithAlbumsRequest'];
-                'application/activity+json': components['schemas']['ArtistWithAlbumsRequest'];
+                "application/json": components["schemas"]["ArtistWithAlbumsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ArtistWithAlbumsRequest"];
+                "multipart/form-data": components["schemas"]["ArtistWithAlbumsRequest"];
+                "application/activity+json": components["schemas"]["ArtistWithAlbumsRequest"];
             };
         };
         responses: {
@@ -16604,7 +16622,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -16618,10 +16636,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['AttachmentRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['AttachmentRequest'];
-                'multipart/form-data': components['schemas']['AttachmentRequest'];
-                'application/activity+json': components['schemas']['AttachmentRequest'];
+                "application/json": components["schemas"]["AttachmentRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AttachmentRequest"];
+                "multipart/form-data": components["schemas"]["AttachmentRequest"];
+                "application/activity+json": components["schemas"]["AttachmentRequest"];
             };
         };
         responses: {
@@ -16630,7 +16648,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Attachment'];
+                    "application/json": components["schemas"]["Attachment"];
                 };
             };
         };
@@ -16651,7 +16669,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Attachment'];
+                    "application/json": components["schemas"]["Attachment"];
                 };
             };
         };
@@ -16692,7 +16710,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Attachment'];
+                    "application/json": components["schemas"]["Attachment"];
                 };
             };
         };
@@ -16706,10 +16724,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['PasswordChangeRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PasswordChangeRequest'];
-                'multipart/form-data': components['schemas']['PasswordChangeRequest'];
-                'application/activity+json': components['schemas']['PasswordChangeRequest'];
+                "application/json": components["schemas"]["PasswordChangeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PasswordChangeRequest"];
+                "multipart/form-data": components["schemas"]["PasswordChangeRequest"];
+                "application/activity+json": components["schemas"]["PasswordChangeRequest"];
             };
         };
         responses: {
@@ -16718,7 +16736,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PasswordChange'];
+                    "application/json": components["schemas"]["PasswordChange"];
                 };
             };
         };
@@ -16732,10 +16750,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['PasswordResetRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PasswordResetRequest'];
-                'multipart/form-data': components['schemas']['PasswordResetRequest'];
-                'application/activity+json': components['schemas']['PasswordResetRequest'];
+                "application/json": components["schemas"]["PasswordResetRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PasswordResetRequest"];
+                "multipart/form-data": components["schemas"]["PasswordResetRequest"];
+                "application/activity+json": components["schemas"]["PasswordResetRequest"];
             };
         };
         responses: {
@@ -16744,7 +16762,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PasswordReset'];
+                    "application/json": components["schemas"]["PasswordReset"];
                 };
             };
         };
@@ -16758,10 +16776,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['PasswordResetConfirmRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PasswordResetConfirmRequest'];
-                'multipart/form-data': components['schemas']['PasswordResetConfirmRequest'];
-                'application/activity+json': components['schemas']['PasswordResetConfirmRequest'];
+                "application/json": components["schemas"]["PasswordResetConfirmRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PasswordResetConfirmRequest"];
+                "multipart/form-data": components["schemas"]["PasswordResetConfirmRequest"];
+                "application/activity+json": components["schemas"]["PasswordResetConfirmRequest"];
             };
         };
         responses: {
@@ -16770,7 +16788,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PasswordResetConfirm'];
+                    "application/json": components["schemas"]["PasswordResetConfirm"];
                 };
             };
         };
@@ -16784,10 +16802,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RegisterRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RegisterRequest'];
-                'multipart/form-data': components['schemas']['RegisterRequest'];
-                'application/activity+json': components['schemas']['RegisterRequest'];
+                "application/json": components["schemas"]["RegisterRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RegisterRequest"];
+                "multipart/form-data": components["schemas"]["RegisterRequest"];
+                "application/activity+json": components["schemas"]["RegisterRequest"];
             };
         };
         responses: {
@@ -16796,7 +16814,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Register'];
+                    "application/json": components["schemas"]["Register"];
                 };
             };
         };
@@ -16810,10 +16828,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['PasswordChangeRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PasswordChangeRequest'];
-                'multipart/form-data': components['schemas']['PasswordChangeRequest'];
-                'application/activity+json': components['schemas']['PasswordChangeRequest'];
+                "application/json": components["schemas"]["PasswordChangeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PasswordChangeRequest"];
+                "multipart/form-data": components["schemas"]["PasswordChangeRequest"];
+                "application/activity+json": components["schemas"]["PasswordChangeRequest"];
             };
         };
         responses: {
@@ -16822,7 +16840,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PasswordChange'];
+                    "application/json": components["schemas"]["PasswordChange"];
                 };
             };
         };
@@ -16836,10 +16854,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['VerifyEmailRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['VerifyEmailRequest'];
-                'multipart/form-data': components['schemas']['VerifyEmailRequest'];
-                'application/activity+json': components['schemas']['VerifyEmailRequest'];
+                "application/json": components["schemas"]["VerifyEmailRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["VerifyEmailRequest"];
+                "multipart/form-data": components["schemas"]["VerifyEmailRequest"];
+                "application/activity+json": components["schemas"]["VerifyEmailRequest"];
             };
         };
         responses: {
@@ -16866,7 +16884,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserDetails'];
+                    "application/json": components["schemas"]["UserDetails"];
                 };
             };
         };
@@ -16880,10 +16898,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserDetailsRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserDetailsRequest'];
-                'multipart/form-data': components['schemas']['UserDetailsRequest'];
-                'application/activity+json': components['schemas']['UserDetailsRequest'];
+                "application/json": components["schemas"]["UserDetailsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserDetailsRequest"];
+                "multipart/form-data": components["schemas"]["UserDetailsRequest"];
+                "application/activity+json": components["schemas"]["UserDetailsRequest"];
             };
         };
         responses: {
@@ -16892,7 +16910,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserDetails'];
+                    "application/json": components["schemas"]["UserDetails"];
                 };
             };
         };
@@ -16906,10 +16924,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUserDetailsRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUserDetailsRequest'];
-                'multipart/form-data': components['schemas']['PatchedUserDetailsRequest'];
-                'application/activity+json': components['schemas']['PatchedUserDetailsRequest'];
+                "application/json": components["schemas"]["PatchedUserDetailsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUserDetailsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUserDetailsRequest"];
+                "application/activity+json": components["schemas"]["PatchedUserDetailsRequest"];
             };
         };
         responses: {
@@ -16918,7 +16936,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserDetails'];
+                    "application/json": components["schemas"]["UserDetails"];
                 };
             };
         };
@@ -16936,7 +16954,7 @@ export interface operations {
                  *     * `-modification_date` - Modification date (descending)
                  *     * `random` - Random
                  *     * `-random` - Random (descending) */
-                ordering?: ('-creation_date' | '-modification_date' | '-random' | 'creation_date' | 'modification_date' | 'random')[];
+                ordering?: ("-creation_date" | "-modification_date" | "-random" | "creation_date" | "modification_date" | "random")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -16957,7 +16975,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedChannelList'];
+                    "application/json": components["schemas"]["PaginatedChannelList"];
                 };
             };
         };
@@ -16971,10 +16989,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelCreateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelCreateRequest'];
-                'multipart/form-data': components['schemas']['ChannelCreateRequest'];
-                'application/activity+json': components['schemas']['ChannelCreateRequest'];
+                "application/json": components["schemas"]["ChannelCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelCreateRequest"];
+                "multipart/form-data": components["schemas"]["ChannelCreateRequest"];
+                "application/activity+json": components["schemas"]["ChannelCreateRequest"];
             };
         };
         responses: {
@@ -16983,7 +17001,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ChannelCreate'];
+                    "application/json": components["schemas"]["ChannelCreate"];
                 };
             };
         };
@@ -17004,7 +17022,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -17020,10 +17038,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelUpdateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelUpdateRequest'];
-                'multipart/form-data': components['schemas']['ChannelUpdateRequest'];
-                'application/activity+json': components['schemas']['ChannelUpdateRequest'];
+                "application/json": components["schemas"]["ChannelUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelUpdateRequest"];
+                "multipart/form-data": components["schemas"]["ChannelUpdateRequest"];
+                "application/activity+json": components["schemas"]["ChannelUpdateRequest"];
             };
         };
         responses: {
@@ -17032,7 +17050,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ChannelUpdate'];
+                    "application/json": components["schemas"]["ChannelUpdate"];
                 };
             };
         };
@@ -17068,10 +17086,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedChannelUpdateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedChannelUpdateRequest'];
-                'multipart/form-data': components['schemas']['PatchedChannelUpdateRequest'];
-                'application/activity+json': components['schemas']['PatchedChannelUpdateRequest'];
+                "application/json": components["schemas"]["PatchedChannelUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedChannelUpdateRequest"];
+                "multipart/form-data": components["schemas"]["PatchedChannelUpdateRequest"];
+                "application/activity+json": components["schemas"]["PatchedChannelUpdateRequest"];
             };
         };
         responses: {
@@ -17080,7 +17098,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ChannelUpdate'];
+                    "application/json": components["schemas"]["ChannelUpdate"];
                 };
             };
         };
@@ -17101,7 +17119,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -17117,10 +17135,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelRequest'];
-                'multipart/form-data': components['schemas']['ChannelRequest'];
-                'application/activity+json': components['schemas']['ChannelRequest'];
+                "application/json": components["schemas"]["ChannelRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelRequest"];
+                "multipart/form-data": components["schemas"]["ChannelRequest"];
+                "application/activity+json": components["schemas"]["ChannelRequest"];
             };
         };
         responses: {
@@ -17129,7 +17147,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -17145,10 +17163,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelRequest'];
-                'multipart/form-data': components['schemas']['ChannelRequest'];
-                'application/activity+json': components['schemas']['ChannelRequest'];
+                "application/json": components["schemas"]["ChannelRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelRequest"];
+                "multipart/form-data": components["schemas"]["ChannelRequest"];
+                "application/activity+json": components["schemas"]["ChannelRequest"];
             };
         };
         responses: {
@@ -17195,7 +17213,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -17209,10 +17227,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ChannelRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ChannelRequest'];
-                'multipart/form-data': components['schemas']['ChannelRequest'];
-                'application/activity+json': components['schemas']['ChannelRequest'];
+                "application/json": components["schemas"]["ChannelRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChannelRequest"];
+                "multipart/form-data": components["schemas"]["ChannelRequest"];
+                "application/activity+json": components["schemas"]["ChannelRequest"];
             };
         };
         responses: {
@@ -17221,7 +17239,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Channel'];
+                    "application/json": components["schemas"]["Channel"];
                 };
             };
         };
@@ -17250,7 +17268,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedUserTrackFavoriteList'];
+                    "application/json": components["schemas"]["PaginatedUserTrackFavoriteList"];
                 };
             };
         };
@@ -17264,10 +17282,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'multipart/form-data': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'application/activity+json': components['schemas']['UserTrackFavoriteWriteRequest'];
+                "application/json": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "application/activity+json": components["schemas"]["UserTrackFavoriteWriteRequest"];
             };
         };
         responses: {
@@ -17276,7 +17294,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserTrackFavoriteWrite'];
+                    "application/json": components["schemas"]["UserTrackFavoriteWrite"];
                 };
             };
         };
@@ -17316,7 +17334,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AllFavorite'];
+                    "application/json": components["schemas"]["AllFavorite"];
                 };
             };
         };
@@ -17330,10 +17348,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'multipart/form-data': components['schemas']['UserTrackFavoriteWriteRequest'];
-                'application/activity+json': components['schemas']['UserTrackFavoriteWriteRequest'];
+                "application/json": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserTrackFavoriteWriteRequest"];
+                "application/activity+json": components["schemas"]["UserTrackFavoriteWriteRequest"];
             };
         };
         responses: {
@@ -17342,7 +17360,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserTrackFavoriteWrite'];
+                    "application/json": components["schemas"]["UserTrackFavoriteWrite"];
                 };
             };
         };
@@ -17381,7 +17399,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['FullActor'];
+                    "application/json": components["schemas"]["FullActor"];
                 };
             };
         };
@@ -17402,7 +17420,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryForOwner'];
+                    "application/json": components["schemas"]["LibraryForOwner"];
                 };
             };
         };
@@ -17428,7 +17446,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedDomainList'];
+                    "application/json": components["schemas"]["PaginatedDomainList"];
                 };
             };
         };
@@ -17450,7 +17468,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Domain'];
+                    "application/json": components["schemas"]["Domain"];
                 };
             };
         };
@@ -17464,10 +17482,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['FetchRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['FetchRequest'];
-                'multipart/form-data': components['schemas']['FetchRequest'];
-                'application/activity+json': components['schemas']['FetchRequest'];
+                "application/json": components["schemas"]["FetchRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FetchRequest"];
+                "multipart/form-data": components["schemas"]["FetchRequest"];
+                "application/activity+json": components["schemas"]["FetchRequest"];
             };
         };
         responses: {
@@ -17476,7 +17494,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -17498,7 +17516,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -17525,7 +17543,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryFollowList'];
+                    "application/json": components["schemas"]["PaginatedLibraryFollowList"];
                 };
             };
         };
@@ -17539,10 +17557,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryFollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryFollowRequest'];
-                'multipart/form-data': components['schemas']['LibraryFollowRequest'];
-                'application/activity+json': components['schemas']['LibraryFollowRequest'];
+                "application/json": components["schemas"]["LibraryFollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryFollowRequest"];
+                "multipart/form-data": components["schemas"]["LibraryFollowRequest"];
+                "application/activity+json": components["schemas"]["LibraryFollowRequest"];
             };
         };
         responses: {
@@ -17551,7 +17569,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryFollow'];
+                    "application/json": components["schemas"]["LibraryFollow"];
                 };
             };
         };
@@ -17572,7 +17590,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryFollow'];
+                    "application/json": components["schemas"]["LibraryFollow"];
                 };
             };
         };
@@ -17608,10 +17626,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryFollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryFollowRequest'];
-                'multipart/form-data': components['schemas']['LibraryFollowRequest'];
-                'application/activity+json': components['schemas']['LibraryFollowRequest'];
+                "application/json": components["schemas"]["LibraryFollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryFollowRequest"];
+                "multipart/form-data": components["schemas"]["LibraryFollowRequest"];
+                "application/activity+json": components["schemas"]["LibraryFollowRequest"];
             };
         };
         responses: {
@@ -17642,10 +17660,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryFollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryFollowRequest'];
-                'multipart/form-data': components['schemas']['LibraryFollowRequest'];
-                'application/activity+json': components['schemas']['LibraryFollowRequest'];
+                "application/json": components["schemas"]["LibraryFollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryFollowRequest"];
+                "multipart/form-data": components["schemas"]["LibraryFollowRequest"];
+                "application/activity+json": components["schemas"]["LibraryFollowRequest"];
             };
         };
         responses: {
@@ -17654,7 +17672,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryFollow'];
+                    "application/json": components["schemas"]["LibraryFollow"];
                 };
             };
         };
@@ -17673,7 +17691,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryFollow'];
+                    "application/json": components["schemas"]["LibraryFollow"];
                 };
             };
         };
@@ -17699,7 +17717,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedFollowList'];
+                    "application/json": components["schemas"]["PaginatedFollowList"];
                 };
             };
         };
@@ -17713,10 +17731,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['FollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['FollowRequest'];
-                'multipart/form-data': components['schemas']['FollowRequest'];
-                'application/activity+json': components['schemas']['FollowRequest'];
+                "application/json": components["schemas"]["FollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FollowRequest"];
+                "multipart/form-data": components["schemas"]["FollowRequest"];
+                "application/activity+json": components["schemas"]["FollowRequest"];
             };
         };
         responses: {
@@ -17725,7 +17743,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Follow'];
+                    "application/json": components["schemas"]["Follow"];
                 };
             };
         };
@@ -17746,7 +17764,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Follow'];
+                    "application/json": components["schemas"]["Follow"];
                 };
             };
         };
@@ -17782,10 +17800,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['FollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['FollowRequest'];
-                'multipart/form-data': components['schemas']['FollowRequest'];
-                'application/activity+json': components['schemas']['FollowRequest'];
+                "application/json": components["schemas"]["FollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FollowRequest"];
+                "multipart/form-data": components["schemas"]["FollowRequest"];
+                "application/activity+json": components["schemas"]["FollowRequest"];
             };
         };
         responses: {
@@ -17816,10 +17834,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['FollowRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['FollowRequest'];
-                'multipart/form-data': components['schemas']['FollowRequest'];
-                'application/activity+json': components['schemas']['FollowRequest'];
+                "application/json": components["schemas"]["FollowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FollowRequest"];
+                "multipart/form-data": components["schemas"]["FollowRequest"];
+                "application/activity+json": components["schemas"]["FollowRequest"];
             };
         };
         responses: {
@@ -17828,7 +17846,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Follow'];
+                    "application/json": components["schemas"]["Follow"];
                 };
             };
         };
@@ -17847,7 +17865,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Follow'];
+                    "application/json": components["schemas"]["Follow"];
                 };
             };
         };
@@ -17877,7 +17895,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedInboxItemList'];
+                    "application/json": components["schemas"]["PaginatedInboxItemList"];
                 };
             };
         };
@@ -17899,7 +17917,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['InboxItem'];
+                    "application/json": components["schemas"]["InboxItem"];
                 };
             };
         };
@@ -17916,10 +17934,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['InboxItemRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['InboxItemRequest'];
-                'multipart/form-data': components['schemas']['InboxItemRequest'];
-                'application/activity+json': components['schemas']['InboxItemRequest'];
+                "application/json": components["schemas"]["InboxItemRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InboxItemRequest"];
+                "multipart/form-data": components["schemas"]["InboxItemRequest"];
+                "application/activity+json": components["schemas"]["InboxItemRequest"];
             };
         };
         responses: {
@@ -17928,7 +17946,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['InboxItem'];
+                    "application/json": components["schemas"]["InboxItem"];
                 };
             };
         };
@@ -17945,10 +17963,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedInboxItemRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedInboxItemRequest'];
-                'multipart/form-data': components['schemas']['PatchedInboxItemRequest'];
-                'application/activity+json': components['schemas']['PatchedInboxItemRequest'];
+                "application/json": components["schemas"]["PatchedInboxItemRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedInboxItemRequest"];
+                "multipart/form-data": components["schemas"]["PatchedInboxItemRequest"];
+                "application/activity+json": components["schemas"]["PatchedInboxItemRequest"];
             };
         };
         responses: {
@@ -17957,7 +17975,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['InboxItem'];
+                    "application/json": components["schemas"]["InboxItem"];
                 };
             };
         };
@@ -17971,10 +17989,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['InboxItemRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['InboxItemRequest'];
-                'multipart/form-data': components['schemas']['InboxItemRequest'];
-                'application/activity+json': components['schemas']['InboxItemRequest'];
+                "application/json": components["schemas"]["InboxItemRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InboxItemRequest"];
+                "multipart/form-data": components["schemas"]["InboxItemRequest"];
+                "application/activity+json": components["schemas"]["InboxItemRequest"];
             };
         };
         responses: {
@@ -17983,7 +18001,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['InboxItem'];
+                    "application/json": components["schemas"]["InboxItem"];
                 };
             };
         };
@@ -18004,7 +18022,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Library'];
+                    "application/json": components["schemas"]["Library"];
                 };
             };
         };
@@ -18020,10 +18038,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryRequest'];
-                'multipart/form-data': components['schemas']['LibraryRequest'];
-                'application/activity+json': components['schemas']['LibraryRequest'];
+                "application/json": components["schemas"]["LibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryRequest"];
+                "multipart/form-data": components["schemas"]["LibraryRequest"];
+                "application/activity+json": components["schemas"]["LibraryRequest"];
             };
         };
         responses: {
@@ -18032,7 +18050,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Library'];
+                    "application/json": components["schemas"]["Library"];
                 };
             };
         };
@@ -18046,10 +18064,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryRequest'];
-                'multipart/form-data': components['schemas']['LibraryRequest'];
-                'application/activity+json': components['schemas']['LibraryRequest'];
+                "application/json": components["schemas"]["LibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryRequest"];
+                "multipart/form-data": components["schemas"]["LibraryRequest"];
+                "application/activity+json": components["schemas"]["LibraryRequest"];
             };
         };
         responses: {
@@ -18058,7 +18076,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Library'];
+                    "application/json": components["schemas"]["Library"];
                 };
             };
         };
@@ -18088,7 +18106,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedListeningList'];
+                    "application/json": components["schemas"]["PaginatedListeningList"];
                 };
             };
         };
@@ -18102,10 +18120,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ListeningWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ListeningWriteRequest'];
-                'multipart/form-data': components['schemas']['ListeningWriteRequest'];
-                'application/activity+json': components['schemas']['ListeningWriteRequest'];
+                "application/json": components["schemas"]["ListeningWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ListeningWriteRequest"];
+                "multipart/form-data": components["schemas"]["ListeningWriteRequest"];
+                "application/activity+json": components["schemas"]["ListeningWriteRequest"];
             };
         };
         responses: {
@@ -18114,7 +18132,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ListeningWrite'];
+                    "application/json": components["schemas"]["ListeningWrite"];
                 };
             };
         };
@@ -18136,7 +18154,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Listening'];
+                    "application/json": components["schemas"]["Listening"];
                 };
             };
         };
@@ -18158,7 +18176,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'][];
+                    "application/json": components["schemas"]["GlobalPreference"][];
                 };
             };
         };
@@ -18180,7 +18198,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -18197,10 +18215,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['GlobalPreferenceRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['GlobalPreferenceRequest'];
-                'multipart/form-data': components['schemas']['GlobalPreferenceRequest'];
-                'application/activity+json': components['schemas']['GlobalPreferenceRequest'];
+                "application/json": components["schemas"]["GlobalPreferenceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GlobalPreferenceRequest"];
+                "multipart/form-data": components["schemas"]["GlobalPreferenceRequest"];
+                "application/activity+json": components["schemas"]["GlobalPreferenceRequest"];
             };
         };
         responses: {
@@ -18209,7 +18227,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -18226,10 +18244,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedGlobalPreferenceRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedGlobalPreferenceRequest'];
-                'multipart/form-data': components['schemas']['PatchedGlobalPreferenceRequest'];
-                'application/activity+json': components['schemas']['PatchedGlobalPreferenceRequest'];
+                "application/json": components["schemas"]["PatchedGlobalPreferenceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedGlobalPreferenceRequest"];
+                "multipart/form-data": components["schemas"]["PatchedGlobalPreferenceRequest"];
+                "application/activity+json": components["schemas"]["PatchedGlobalPreferenceRequest"];
             };
         };
         responses: {
@@ -18238,7 +18256,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -18252,10 +18270,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['GlobalPreferenceRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['GlobalPreferenceRequest'];
-                'multipart/form-data': components['schemas']['GlobalPreferenceRequest'];
-                'application/activity+json': components['schemas']['GlobalPreferenceRequest'];
+                "application/json": components["schemas"]["GlobalPreferenceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GlobalPreferenceRequest"];
+                "multipart/form-data": components["schemas"]["GlobalPreferenceRequest"];
+                "application/activity+json": components["schemas"]["GlobalPreferenceRequest"];
             };
         };
         responses: {
@@ -18264,12 +18282,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
     };
-    getNodeInfo20_2: {
+    getNodeInfo21: {
         parameters: {
             query?: never;
             header?: never;
@@ -18283,7 +18301,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['NodeInfo20'];
+                    "application/json": components["schemas"]["NodeInfo21"];
                 };
             };
         };
@@ -18302,7 +18320,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GlobalPreference'];
+                    "application/json": components["schemas"]["GlobalPreference"];
                 };
             };
         };
@@ -18321,7 +18339,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/activity+json': components['schemas']['SpaManifest'];
+                    "application/activity+json": components["schemas"]["SpaManifest"];
                 };
             };
         };
@@ -18338,7 +18356,7 @@ export interface operations {
                 /** @description * `me` - Only me
                  *     * `instance` - Everyone on my instance, and my followers
                  *     * `everyone` - Everyone, including people on other instances */
-                privacy_level?: 'everyone' | 'instance' | 'me';
+                privacy_level?: "everyone" | "instance" | "me";
                 q?: string;
                 scope?: string;
             };
@@ -18353,7 +18371,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryForOwnerList'];
+                    "application/json": components["schemas"]["PaginatedLibraryForOwnerList"];
                 };
             };
         };
@@ -18374,7 +18392,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['LibraryForOwner'];
+                    "application/json": components["schemas"]["LibraryForOwner"];
                 };
             };
         };
@@ -18406,10 +18424,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['LibraryForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['LibraryForOwnerRequest'];
-                'multipart/form-data': components['schemas']['LibraryForOwnerRequest'];
-                'application/activity+json': components['schemas']['LibraryForOwnerRequest'];
+                "application/json": components["schemas"]["LibraryForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LibraryForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["LibraryForOwnerRequest"];
+                "application/activity+json": components["schemas"]["LibraryForOwnerRequest"];
             };
         };
         responses: {
@@ -18461,7 +18479,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLicenseList'];
+                    "application/json": components["schemas"]["PaginatedLicenseList"];
                 };
             };
         };
@@ -18483,7 +18501,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['License'];
+                    "application/json": components["schemas"]["License"];
                 };
             };
         };
@@ -18504,7 +18522,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'audio/*': string;
+                    "audio/*": string;
                 };
             };
         };
@@ -18528,7 +18546,7 @@ export interface operations {
                  *     * `Group` - Group
                  *     * `Organization` - Organization
                  *     * `Service` - Service */
-                type?: 'Application' | 'Group' | 'Organization' | 'Person' | 'Service' | 'Tombstone';
+                type?: "Application" | "Group" | "Organization" | "Person" | "Service" | "Tombstone";
             };
             header?: never;
             path?: never;
@@ -18541,7 +18559,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageActorList'];
+                    "application/json": components["schemas"]["PaginatedManageActorList"];
                 };
             };
         };
@@ -18562,7 +18580,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageActor'];
+                    "application/json": components["schemas"]["ManageActor"];
                 };
             };
         };
@@ -18583,7 +18601,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageActor'];
+                    "application/json": components["schemas"]["ManageActor"];
                 };
             };
         };
@@ -18597,10 +18615,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageActorRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageActorRequest'];
-                'multipart/form-data': components['schemas']['ManageActorRequest'];
-                'application/activity+json': components['schemas']['ManageActorRequest'];
+                "application/json": components["schemas"]["ManageActorRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageActorRequest"];
+                "multipart/form-data": components["schemas"]["ManageActorRequest"];
+                "application/activity+json": components["schemas"]["ManageActorRequest"];
             };
         };
         responses: {
@@ -18609,7 +18627,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageActor'];
+                    "application/json": components["schemas"]["ManageActor"];
                 };
             };
         };
@@ -18636,7 +18654,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageChannelList'];
+                    "application/json": components["schemas"]["PaginatedManageChannelList"];
                 };
             };
         };
@@ -18657,7 +18675,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageChannel'];
+                    "application/json": components["schemas"]["ManageChannel"];
                 };
             };
         };
@@ -18698,7 +18716,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageChannel'];
+                    "application/json": components["schemas"]["ManageChannel"];
                 };
             };
         };
@@ -18727,7 +18745,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageDomainList'];
+                    "application/json": components["schemas"]["PaginatedManageDomainList"];
                 };
             };
         };
@@ -18741,10 +18759,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageDomainRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageDomainRequest'];
-                'multipart/form-data': components['schemas']['ManageDomainRequest'];
-                'application/activity+json': components['schemas']['ManageDomainRequest'];
+                "application/json": components["schemas"]["ManageDomainRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageDomainRequest"];
+                "multipart/form-data": components["schemas"]["ManageDomainRequest"];
+                "application/activity+json": components["schemas"]["ManageDomainRequest"];
             };
         };
         responses: {
@@ -18753,7 +18771,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -18775,7 +18793,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -18792,10 +18810,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageDomainUpdateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageDomainUpdateRequest'];
-                'multipart/form-data': components['schemas']['ManageDomainUpdateRequest'];
-                'application/activity+json': components['schemas']['ManageDomainUpdateRequest'];
+                "application/json": components["schemas"]["ManageDomainUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageDomainUpdateRequest"];
+                "multipart/form-data": components["schemas"]["ManageDomainUpdateRequest"];
+                "application/activity+json": components["schemas"]["ManageDomainUpdateRequest"];
             };
         };
         responses: {
@@ -18804,7 +18822,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomainUpdate'];
+                    "application/json": components["schemas"]["ManageDomainUpdate"];
                 };
             };
         };
@@ -18821,10 +18839,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageDomainUpdateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageDomainUpdateRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageDomainUpdateRequest'];
-                'application/activity+json': components['schemas']['PatchedManageDomainUpdateRequest'];
+                "application/json": components["schemas"]["PatchedManageDomainUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageDomainUpdateRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageDomainUpdateRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageDomainUpdateRequest"];
             };
         };
         responses: {
@@ -18833,7 +18851,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomainUpdate'];
+                    "application/json": components["schemas"]["ManageDomainUpdate"];
                 };
             };
         };
@@ -18855,7 +18873,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -18877,7 +18895,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -18891,10 +18909,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageDomainRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageDomainRequest'];
-                'multipart/form-data': components['schemas']['ManageDomainRequest'];
-                'application/activity+json': components['schemas']['ManageDomainRequest'];
+                "application/json": components["schemas"]["ManageDomainRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageDomainRequest"];
+                "multipart/form-data": components["schemas"]["ManageDomainRequest"];
+                "application/activity+json": components["schemas"]["ManageDomainRequest"];
             };
         };
         responses: {
@@ -18903,7 +18921,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageDomain'];
+                    "application/json": components["schemas"]["ManageDomain"];
                 };
             };
         };
@@ -18934,7 +18952,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageAlbumList'];
+                    "application/json": components["schemas"]["PaginatedManageAlbumList"];
                 };
             };
         };
@@ -18956,7 +18974,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageAlbum'];
+                    "application/json": components["schemas"]["ManageAlbum"];
                 };
             };
         };
@@ -18999,7 +19017,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageAlbum'];
+                    "application/json": components["schemas"]["ManageAlbum"];
                 };
             };
         };
@@ -19013,10 +19031,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageAlbumRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageAlbumRequest'];
-                'multipart/form-data': components['schemas']['ManageAlbumRequest'];
-                'application/activity+json': components['schemas']['ManageAlbumRequest'];
+                "application/json": components["schemas"]["ManageAlbumRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageAlbumRequest"];
+                "multipart/form-data": components["schemas"]["ManageAlbumRequest"];
+                "application/activity+json": components["schemas"]["ManageAlbumRequest"];
             };
         };
         responses: {
@@ -19025,7 +19043,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageAlbum'];
+                    "application/json": components["schemas"]["ManageAlbum"];
                 };
             };
         };
@@ -19036,7 +19054,7 @@ export interface operations {
                 /** @description * `music` - music
                  *     * `podcast` - podcast
                  *     * `other` - other */
-                content_category?: 'music' | 'other' | 'podcast';
+                content_category?: "music" | "other" | "podcast";
                 fid?: string;
                 mbid?: string;
                 name?: string;
@@ -19059,7 +19077,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageArtistList'];
+                    "application/json": components["schemas"]["PaginatedManageArtistList"];
                 };
             };
         };
@@ -19081,7 +19099,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageArtist'];
+                    "application/json": components["schemas"]["ManageArtist"];
                 };
             };
         };
@@ -19124,7 +19142,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageArtist'];
+                    "application/json": components["schemas"]["ManageArtist"];
                 };
             };
         };
@@ -19138,10 +19156,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageArtistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageArtistRequest'];
-                'multipart/form-data': components['schemas']['ManageArtistRequest'];
-                'application/activity+json': components['schemas']['ManageArtistRequest'];
+                "application/json": components["schemas"]["ManageArtistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageArtistRequest"];
+                "multipart/form-data": components["schemas"]["ManageArtistRequest"];
+                "application/activity+json": components["schemas"]["ManageArtistRequest"];
             };
         };
         responses: {
@@ -19150,7 +19168,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageArtist'];
+                    "application/json": components["schemas"]["ManageArtist"];
                 };
             };
         };
@@ -19169,7 +19187,7 @@ export interface operations {
                  *     * `-uploads_count` - Uploads count (descending)
                  *     * `followers_count` - Followers count
                  *     * `-followers_count` - Followers count (descending) */
-                ordering?: ('-creation_date' | '-followers_count' | '-uploads_count' | 'creation_date' | 'followers_count' | 'uploads_count')[];
+                ordering?: ("-creation_date" | "-followers_count" | "-uploads_count" | "creation_date" | "followers_count" | "uploads_count")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -19177,7 +19195,7 @@ export interface operations {
                 /** @description * `me` - Only me
                  *     * `instance` - Everyone on my instance, and my followers
                  *     * `everyone` - Everyone, including people on other instances */
-                privacy_level?: 'everyone' | 'instance' | 'me';
+                privacy_level?: "everyone" | "instance" | "me";
                 q?: string;
             };
             header?: never;
@@ -19191,7 +19209,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageLibraryList'];
+                    "application/json": components["schemas"]["PaginatedManageLibraryList"];
                 };
             };
         };
@@ -19212,7 +19230,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -19228,10 +19246,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageLibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageLibraryRequest'];
-                'multipart/form-data': components['schemas']['ManageLibraryRequest'];
-                'application/activity+json': components['schemas']['ManageLibraryRequest'];
+                "application/json": components["schemas"]["ManageLibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageLibraryRequest"];
+                "multipart/form-data": components["schemas"]["ManageLibraryRequest"];
+                "application/activity+json": components["schemas"]["ManageLibraryRequest"];
             };
         };
         responses: {
@@ -19240,7 +19258,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -19276,10 +19294,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageLibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageLibraryRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageLibraryRequest'];
-                'application/activity+json': components['schemas']['PatchedManageLibraryRequest'];
+                "application/json": components["schemas"]["PatchedManageLibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageLibraryRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageLibraryRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageLibraryRequest"];
             };
         };
         responses: {
@@ -19288,7 +19306,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -19309,7 +19327,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -19323,10 +19341,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageLibraryRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageLibraryRequest'];
-                'multipart/form-data': components['schemas']['ManageLibraryRequest'];
-                'application/activity+json': components['schemas']['ManageLibraryRequest'];
+                "application/json": components["schemas"]["ManageLibraryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageLibraryRequest"];
+                "multipart/form-data": components["schemas"]["ManageLibraryRequest"];
+                "application/activity+json": components["schemas"]["ManageLibraryRequest"];
             };
         };
         responses: {
@@ -19335,7 +19353,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageLibrary'];
+                    "application/json": components["schemas"]["ManageLibrary"];
                 };
             };
         };
@@ -19368,7 +19386,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageTrackList'];
+                    "application/json": components["schemas"]["PaginatedManageTrackList"];
                 };
             };
         };
@@ -19390,7 +19408,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTrack'];
+                    "application/json": components["schemas"]["ManageTrack"];
                 };
             };
         };
@@ -19433,7 +19451,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTrack'];
+                    "application/json": components["schemas"]["ManageTrack"];
                 };
             };
         };
@@ -19447,10 +19465,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageTrackRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageTrackRequest'];
-                'multipart/form-data': components['schemas']['ManageTrackRequest'];
-                'application/activity+json': components['schemas']['ManageTrackRequest'];
+                "application/json": components["schemas"]["ManageTrackRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageTrackRequest"];
+                "multipart/form-data": components["schemas"]["ManageTrackRequest"];
+                "application/activity+json": components["schemas"]["ManageTrackRequest"];
             };
         };
         responses: {
@@ -19459,7 +19477,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTrack'];
+                    "application/json": components["schemas"]["ManageTrack"];
                 };
             };
         };
@@ -19475,7 +19493,7 @@ export interface operations {
                  *     * `finished` - Finished
                  *     * `errored` - Errored
                  *     * `skipped` - Skipped */
-                import_status?: 'draft' | 'errored' | 'finished' | 'pending' | 'skipped';
+                import_status?: "draft" | "errored" | "finished" | "pending" | "skipped";
                 mimetype?: string;
                 /** @description Ordering
                  *
@@ -19491,7 +19509,7 @@ export interface operations {
                  *     * `-bitrate` - Bitrate (descending)
                  *     * `duration` - Duration
                  *     * `-duration` - Duration (descending) */
-                ordering?: ('-accessed_date' | '-bitrate' | '-creation_date' | '-duration' | '-modification_date' | '-size' | 'accessed_date' | 'bitrate' | 'creation_date' | 'duration' | 'modification_date' | 'size')[];
+                ordering?: ("-accessed_date" | "-bitrate" | "-creation_date" | "-duration" | "-modification_date" | "-size" | "accessed_date" | "bitrate" | "creation_date" | "duration" | "modification_date" | "size")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -19510,7 +19528,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageUploadList'];
+                    "application/json": components["schemas"]["PaginatedManageUploadList"];
                 };
             };
         };
@@ -19531,7 +19549,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUpload'];
+                    "application/json": components["schemas"]["ManageUpload"];
                 };
             };
         };
@@ -19565,10 +19583,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageUploadRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageUploadRequest'];
-                'multipart/form-data': components['schemas']['ManageUploadRequest'];
-                'application/activity+json': components['schemas']['ManageUploadRequest'];
+                "application/json": components["schemas"]["ManageUploadRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageUploadRequest"];
+                "multipart/form-data": components["schemas"]["ManageUploadRequest"];
+                "application/activity+json": components["schemas"]["ManageUploadRequest"];
             };
         };
         responses: {
@@ -19577,7 +19595,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUpload'];
+                    "application/json": components["schemas"]["ManageUpload"];
                 };
             };
         };
@@ -19611,7 +19629,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageInstancePolicyList'];
+                    "application/json": components["schemas"]["PaginatedManageInstancePolicyList"];
                 };
             };
         };
@@ -19625,10 +19643,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageInstancePolicyRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInstancePolicyRequest'];
-                'multipart/form-data': components['schemas']['ManageInstancePolicyRequest'];
-                'application/activity+json': components['schemas']['ManageInstancePolicyRequest'];
+                "application/json": components["schemas"]["ManageInstancePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInstancePolicyRequest"];
+                "multipart/form-data": components["schemas"]["ManageInstancePolicyRequest"];
+                "application/activity+json": components["schemas"]["ManageInstancePolicyRequest"];
             };
         };
         responses: {
@@ -19637,7 +19655,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInstancePolicy'];
+                    "application/json": components["schemas"]["ManageInstancePolicy"];
                 };
             };
         };
@@ -19659,7 +19677,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInstancePolicy'];
+                    "application/json": components["schemas"]["ManageInstancePolicy"];
                 };
             };
         };
@@ -19676,10 +19694,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageInstancePolicyRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInstancePolicyRequest'];
-                'multipart/form-data': components['schemas']['ManageInstancePolicyRequest'];
-                'application/activity+json': components['schemas']['ManageInstancePolicyRequest'];
+                "application/json": components["schemas"]["ManageInstancePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInstancePolicyRequest"];
+                "multipart/form-data": components["schemas"]["ManageInstancePolicyRequest"];
+                "application/activity+json": components["schemas"]["ManageInstancePolicyRequest"];
             };
         };
         responses: {
@@ -19688,7 +19706,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInstancePolicy'];
+                    "application/json": components["schemas"]["ManageInstancePolicy"];
                 };
             };
         };
@@ -19726,10 +19744,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageInstancePolicyRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageInstancePolicyRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageInstancePolicyRequest'];
-                'application/activity+json': components['schemas']['PatchedManageInstancePolicyRequest'];
+                "application/json": components["schemas"]["PatchedManageInstancePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageInstancePolicyRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageInstancePolicyRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageInstancePolicyRequest"];
             };
         };
         responses: {
@@ -19738,7 +19756,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInstancePolicy'];
+                    "application/json": components["schemas"]["ManageInstancePolicy"];
                 };
             };
         };
@@ -19765,7 +19783,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageNoteList'];
+                    "application/json": components["schemas"]["PaginatedManageNoteList"];
                 };
             };
         };
@@ -19779,10 +19797,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageNoteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageNoteRequest'];
-                'multipart/form-data': components['schemas']['ManageNoteRequest'];
-                'application/activity+json': components['schemas']['ManageNoteRequest'];
+                "application/json": components["schemas"]["ManageNoteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageNoteRequest"];
+                "multipart/form-data": components["schemas"]["ManageNoteRequest"];
+                "application/activity+json": components["schemas"]["ManageNoteRequest"];
             };
         };
         responses: {
@@ -19791,7 +19809,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageNote'];
+                    "application/json": components["schemas"]["ManageNote"];
                 };
             };
         };
@@ -19812,7 +19830,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageNote'];
+                    "application/json": components["schemas"]["ManageNote"];
                 };
             };
         };
@@ -19854,7 +19872,7 @@ export interface operations {
                  *     * `illegal_content` - Illegal content
                  *     * `offensive_content` - Offensive content
                  *     * `other` - Other */
-                type?: 'illegal_content' | 'invalid_metadata' | 'offensive_content' | 'other' | 'takedown_request';
+                type?: "illegal_content" | "invalid_metadata" | "offensive_content" | "other" | "takedown_request";
             };
             header?: never;
             path?: never;
@@ -19867,7 +19885,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageReportList'];
+                    "application/json": components["schemas"]["PaginatedManageReportList"];
                 };
             };
         };
@@ -19888,7 +19906,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageReport'];
+                    "application/json": components["schemas"]["ManageReport"];
                 };
             };
         };
@@ -19904,10 +19922,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageReportRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageReportRequest'];
-                'multipart/form-data': components['schemas']['ManageReportRequest'];
-                'application/activity+json': components['schemas']['ManageReportRequest'];
+                "application/json": components["schemas"]["ManageReportRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageReportRequest"];
+                "multipart/form-data": components["schemas"]["ManageReportRequest"];
+                "application/activity+json": components["schemas"]["ManageReportRequest"];
             };
         };
         responses: {
@@ -19916,7 +19934,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageReport'];
+                    "application/json": components["schemas"]["ManageReport"];
                 };
             };
         };
@@ -19932,10 +19950,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageReportRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageReportRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageReportRequest'];
-                'application/activity+json': components['schemas']['PatchedManageReportRequest'];
+                "application/json": components["schemas"]["PatchedManageReportRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageReportRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageReportRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageReportRequest"];
             };
         };
         responses: {
@@ -19944,7 +19962,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageReport'];
+                    "application/json": components["schemas"]["ManageReport"];
                 };
             };
         };
@@ -19962,9 +19980,9 @@ export interface operations {
                 /** @description * `pending` - Pending
                  *     * `refused` - Refused
                  *     * `approved` - Approved */
-                status?: 'approved' | 'pending' | 'refused';
+                status?: "approved" | "pending" | "refused";
                 /** @description * `signup` - Sign-up */
-                type?: 'signup';
+                type?: "signup";
             };
             header?: never;
             path?: never;
@@ -19977,7 +19995,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageUserRequestList'];
+                    "application/json": components["schemas"]["PaginatedManageUserRequestList"];
                 };
             };
         };
@@ -19998,7 +20016,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUserRequest'];
+                    "application/json": components["schemas"]["ManageUserRequest"];
                 };
             };
         };
@@ -20014,10 +20032,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageUserRequestRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageUserRequestRequest'];
-                'multipart/form-data': components['schemas']['ManageUserRequestRequest'];
-                'application/activity+json': components['schemas']['ManageUserRequestRequest'];
+                "application/json": components["schemas"]["ManageUserRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageUserRequestRequest"];
+                "multipart/form-data": components["schemas"]["ManageUserRequestRequest"];
+                "application/activity+json": components["schemas"]["ManageUserRequestRequest"];
             };
         };
         responses: {
@@ -20026,7 +20044,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUserRequest'];
+                    "application/json": components["schemas"]["ManageUserRequest"];
                 };
             };
         };
@@ -20042,10 +20060,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageUserRequestRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageUserRequestRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageUserRequestRequest'];
-                'application/activity+json': components['schemas']['PatchedManageUserRequestRequest'];
+                "application/json": components["schemas"]["PatchedManageUserRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageUserRequestRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageUserRequestRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageUserRequestRequest"];
             };
         };
         responses: {
@@ -20054,7 +20072,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUserRequest'];
+                    "application/json": components["schemas"]["ManageUserRequest"];
                 };
             };
         };
@@ -20081,7 +20099,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageTagList'];
+                    "application/json": components["schemas"]["PaginatedManageTagList"];
                 };
             };
         };
@@ -20095,10 +20113,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageTagRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageTagRequest'];
-                'multipart/form-data': components['schemas']['ManageTagRequest'];
-                'application/activity+json': components['schemas']['ManageTagRequest'];
+                "application/json": components["schemas"]["ManageTagRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageTagRequest"];
+                "multipart/form-data": components["schemas"]["ManageTagRequest"];
+                "application/activity+json": components["schemas"]["ManageTagRequest"];
             };
         };
         responses: {
@@ -20107,7 +20125,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTag'];
+                    "application/json": components["schemas"]["ManageTag"];
                 };
             };
         };
@@ -20128,7 +20146,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTag'];
+                    "application/json": components["schemas"]["ManageTag"];
                 };
             };
         };
@@ -20162,10 +20180,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ManageTagRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageTagRequest'];
-                'multipart/form-data': components['schemas']['ManageTagRequest'];
-                'application/activity+json': components['schemas']['ManageTagRequest'];
+                "application/json": components["schemas"]["ManageTagRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageTagRequest"];
+                "multipart/form-data": components["schemas"]["ManageTagRequest"];
+                "application/activity+json": components["schemas"]["ManageTagRequest"];
             };
         };
         responses: {
@@ -20174,7 +20192,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageTag'];
+                    "application/json": components["schemas"]["ManageTag"];
                 };
             };
         };
@@ -20202,7 +20220,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageInvitationList'];
+                    "application/json": components["schemas"]["PaginatedManageInvitationList"];
                 };
             };
         };
@@ -20216,10 +20234,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageInvitationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInvitationRequest'];
-                'multipart/form-data': components['schemas']['ManageInvitationRequest'];
-                'application/activity+json': components['schemas']['ManageInvitationRequest'];
+                "application/json": components["schemas"]["ManageInvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInvitationRequest"];
+                "multipart/form-data": components["schemas"]["ManageInvitationRequest"];
+                "application/activity+json": components["schemas"]["ManageInvitationRequest"];
             };
         };
         responses: {
@@ -20228,7 +20246,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -20250,7 +20268,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -20267,10 +20285,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageInvitationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInvitationRequest'];
-                'multipart/form-data': components['schemas']['ManageInvitationRequest'];
-                'application/activity+json': components['schemas']['ManageInvitationRequest'];
+                "application/json": components["schemas"]["ManageInvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInvitationRequest"];
+                "multipart/form-data": components["schemas"]["ManageInvitationRequest"];
+                "application/activity+json": components["schemas"]["ManageInvitationRequest"];
             };
         };
         responses: {
@@ -20279,7 +20297,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -20296,10 +20314,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageInvitationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageInvitationRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageInvitationRequest'];
-                'application/activity+json': components['schemas']['PatchedManageInvitationRequest'];
+                "application/json": components["schemas"]["PatchedManageInvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageInvitationRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageInvitationRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageInvitationRequest"];
             };
         };
         responses: {
@@ -20308,7 +20326,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -20322,10 +20340,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageInvitationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageInvitationRequest'];
-                'multipart/form-data': components['schemas']['ManageInvitationRequest'];
-                'application/activity+json': components['schemas']['ManageInvitationRequest'];
+                "application/json": components["schemas"]["ManageInvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInvitationRequest"];
+                "multipart/form-data": components["schemas"]["ManageInvitationRequest"];
+                "application/activity+json": components["schemas"]["ManageInvitationRequest"];
             };
         };
         responses: {
@@ -20334,7 +20352,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageInvitation'];
+                    "application/json": components["schemas"]["ManageInvitation"];
                 };
             };
         };
@@ -20358,7 +20376,7 @@ export interface operations {
                  *     * `followers` - Me and my followers
                  *     * `instance` - Everyone on my instance, and my followers
                  *     * `everyone` - Everyone, including people on other instances */
-                privacy_level?: 'everyone' | 'followers' | 'instance' | 'me';
+                privacy_level?: "everyone" | "followers" | "instance" | "me";
                 q?: string;
             };
             header?: never;
@@ -20372,7 +20390,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedManageUserList'];
+                    "application/json": components["schemas"]["PaginatedManageUserList"];
                 };
             };
         };
@@ -20394,7 +20412,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUser'];
+                    "application/json": components["schemas"]["ManageUser"];
                 };
             };
         };
@@ -20411,10 +20429,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['ManageUserRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ManageUserRequest'];
-                'multipart/form-data': components['schemas']['ManageUserRequest'];
-                'application/activity+json': components['schemas']['ManageUserRequest'];
+                "application/json": components["schemas"]["ManageUserRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageUserRequest"];
+                "multipart/form-data": components["schemas"]["ManageUserRequest"];
+                "application/activity+json": components["schemas"]["ManageUserRequest"];
             };
         };
         responses: {
@@ -20423,7 +20441,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUser'];
+                    "application/json": components["schemas"]["ManageUser"];
                 };
             };
         };
@@ -20440,10 +20458,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedManageUserRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedManageUserRequest'];
-                'multipart/form-data': components['schemas']['PatchedManageUserRequest'];
-                'application/activity+json': components['schemas']['PatchedManageUserRequest'];
+                "application/json": components["schemas"]["PatchedManageUserRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManageUserRequest"];
+                "multipart/form-data": components["schemas"]["PatchedManageUserRequest"];
+                "application/activity+json": components["schemas"]["PatchedManageUserRequest"];
             };
         };
         responses: {
@@ -20452,7 +20470,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ManageUser'];
+                    "application/json": components["schemas"]["ManageUser"];
                 };
             };
         };
@@ -20478,7 +20496,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedUserFilterList'];
+                    "application/json": components["schemas"]["PaginatedUserFilterList"];
                 };
             };
         };
@@ -20492,10 +20510,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserFilterRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserFilterRequest'];
-                'multipart/form-data': components['schemas']['UserFilterRequest'];
-                'application/activity+json': components['schemas']['UserFilterRequest'];
+                "application/json": components["schemas"]["UserFilterRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserFilterRequest"];
+                "multipart/form-data": components["schemas"]["UserFilterRequest"];
+                "application/activity+json": components["schemas"]["UserFilterRequest"];
             };
         };
         responses: {
@@ -20504,7 +20522,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserFilter'];
+                    "application/json": components["schemas"]["UserFilter"];
                 };
             };
         };
@@ -20525,7 +20543,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserFilter'];
+                    "application/json": components["schemas"]["UserFilter"];
                 };
             };
         };
@@ -20559,10 +20577,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ReportRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ReportRequest'];
-                'multipart/form-data': components['schemas']['ReportRequest'];
-                'application/activity+json': components['schemas']['ReportRequest'];
+                "application/json": components["schemas"]["ReportRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportRequest"];
+                "multipart/form-data": components["schemas"]["ReportRequest"];
+                "application/activity+json": components["schemas"]["ReportRequest"];
             };
         };
         responses: {
@@ -20571,7 +20589,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Report'];
+                    "application/json": components["schemas"]["Report"];
                 };
             };
         };
@@ -20601,7 +20619,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAPIMutationList'];
+                    "application/json": components["schemas"]["PaginatedAPIMutationList"];
                 };
             };
         };
@@ -20622,7 +20640,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -20658,10 +20676,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['APIMutationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['APIMutationRequest'];
-                'multipart/form-data': components['schemas']['APIMutationRequest'];
-                'application/activity+json': components['schemas']['APIMutationRequest'];
+                "application/json": components["schemas"]["APIMutationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["APIMutationRequest"];
+                "multipart/form-data": components["schemas"]["APIMutationRequest"];
+                "application/activity+json": components["schemas"]["APIMutationRequest"];
             };
         };
         responses: {
@@ -20670,7 +20688,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -20686,10 +20704,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['APIMutationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['APIMutationRequest'];
-                'multipart/form-data': components['schemas']['APIMutationRequest'];
-                'application/activity+json': components['schemas']['APIMutationRequest'];
+                "application/json": components["schemas"]["APIMutationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["APIMutationRequest"];
+                "multipart/form-data": components["schemas"]["APIMutationRequest"];
+                "application/activity+json": components["schemas"]["APIMutationRequest"];
             };
         };
         responses: {
@@ -20698,7 +20716,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -20724,7 +20742,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedApplicationList'];
+                    "application/json": components["schemas"]["PaginatedApplicationList"];
                 };
             };
         };
@@ -20738,10 +20756,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['CreateApplicationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['CreateApplicationRequest'];
-                'multipart/form-data': components['schemas']['CreateApplicationRequest'];
-                'application/activity+json': components['schemas']['CreateApplicationRequest'];
+                "application/json": components["schemas"]["CreateApplicationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CreateApplicationRequest"];
+                "multipart/form-data": components["schemas"]["CreateApplicationRequest"];
+                "application/activity+json": components["schemas"]["CreateApplicationRequest"];
             };
         };
         responses: {
@@ -20750,7 +20768,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['CreateApplication'];
+                    "application/json": components["schemas"]["CreateApplication"];
                 };
             };
         };
@@ -20771,7 +20789,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'];
+                    "application/json": components["schemas"]["Application"];
                 };
             };
         };
@@ -20787,10 +20805,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['ApplicationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['ApplicationRequest'];
-                'multipart/form-data': components['schemas']['ApplicationRequest'];
-                'application/activity+json': components['schemas']['ApplicationRequest'];
+                "application/json": components["schemas"]["ApplicationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ApplicationRequest"];
+                "multipart/form-data": components["schemas"]["ApplicationRequest"];
+                "application/activity+json": components["schemas"]["ApplicationRequest"];
             };
         };
         responses: {
@@ -20799,7 +20817,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'];
+                    "application/json": components["schemas"]["Application"];
                 };
             };
         };
@@ -20835,10 +20853,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedApplicationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedApplicationRequest'];
-                'multipart/form-data': components['schemas']['PatchedApplicationRequest'];
-                'application/activity+json': components['schemas']['PatchedApplicationRequest'];
+                "application/json": components["schemas"]["PatchedApplicationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedApplicationRequest"];
+                "multipart/form-data": components["schemas"]["PatchedApplicationRequest"];
+                "application/activity+json": components["schemas"]["PatchedApplicationRequest"];
             };
         };
         responses: {
@@ -20847,7 +20865,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'];
+                    "application/json": components["schemas"]["Application"];
                 };
             };
         };
@@ -20863,10 +20881,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['CreateApplicationRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['CreateApplicationRequest'];
-                'multipart/form-data': components['schemas']['CreateApplicationRequest'];
-                'application/activity+json': components['schemas']['CreateApplicationRequest'];
+                "application/json": components["schemas"]["CreateApplicationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CreateApplicationRequest"];
+                "multipart/form-data": components["schemas"]["CreateApplicationRequest"];
+                "application/activity+json": components["schemas"]["CreateApplicationRequest"];
             };
         };
         responses: {
@@ -20875,7 +20893,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['CreateApplication'];
+                    "application/json": components["schemas"]["CreateApplication"];
                 };
             };
         };
@@ -20951,7 +20969,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'][];
+                    "application/json": components["schemas"]["Application"][];
                 };
             };
         };
@@ -20972,7 +20990,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Application'];
+                    "application/json": components["schemas"]["Application"];
                 };
             };
         };
@@ -21011,7 +21029,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Oembed'];
+                    "application/json": components["schemas"]["Oembed"];
                 };
             };
         };
@@ -21021,7 +21039,7 @@ export interface operations {
             query?: {
                 album?: number;
                 artist?: number;
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
                 name?: string;
                 name__icontains?: string;
                 /** @description Which field to use when ordering the results. */
@@ -21046,8 +21064,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedPlaylistList'];
-                    'application/octet-stream': components['schemas']['PaginatedPlaylistList'];
+                    "application/json": components["schemas"]["PaginatedPlaylistList"];
+                    "application/octet-stream": components["schemas"]["PaginatedPlaylistList"];
                 };
             };
         };
@@ -21055,7 +21073,7 @@ export interface operations {
     create_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path?: never;
@@ -21063,10 +21081,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistRequest'];
-                'application/json': components['schemas']['PlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistRequest'];
-                'multipart/form-data': components['schemas']['PlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistRequest"];
+                "application/json": components["schemas"]["PlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistRequest"];
             };
         };
         responses: {
@@ -21075,8 +21093,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21084,7 +21102,7 @@ export interface operations {
     get_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21100,8 +21118,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21109,7 +21127,7 @@ export interface operations {
     update_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21120,10 +21138,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistRequest'];
-                'application/json': components['schemas']['PlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistRequest'];
-                'multipart/form-data': components['schemas']['PlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistRequest"];
+                "application/json": components["schemas"]["PlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistRequest"];
             };
         };
         responses: {
@@ -21132,8 +21150,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21141,7 +21159,7 @@ export interface operations {
     delete_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21164,7 +21182,7 @@ export interface operations {
     partial_update_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21175,10 +21193,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/octet-stream': components['schemas']['PatchedPlaylistRequest'];
-                'application/json': components['schemas']['PatchedPlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedPlaylistRequest'];
-                'multipart/form-data': components['schemas']['PatchedPlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PatchedPlaylistRequest"];
+                "application/json": components["schemas"]["PatchedPlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPlaylistRequest"];
             };
         };
         responses: {
@@ -21187,8 +21205,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21196,7 +21214,7 @@ export interface operations {
     add_to_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21207,10 +21225,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistAddManyRequest'];
-                'application/json': components['schemas']['PlaylistAddManyRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistAddManyRequest'];
-                'multipart/form-data': components['schemas']['PlaylistAddManyRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistAddManyRequest"];
+                "application/json": components["schemas"]["PlaylistAddManyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistAddManyRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistAddManyRequest"];
             };
         };
         responses: {
@@ -21219,8 +21237,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21228,7 +21246,7 @@ export interface operations {
     get_playlist_albums_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21244,8 +21262,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21253,7 +21271,7 @@ export interface operations {
     get_playlist_artits_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21269,8 +21287,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21278,7 +21296,7 @@ export interface operations {
     clear_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21301,7 +21319,7 @@ export interface operations {
     reorder_track_in_playlist_2: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21312,10 +21330,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistRequest'];
-                'application/json': components['schemas']['PlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistRequest'];
-                'multipart/form-data': components['schemas']['PlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistRequest"];
+                "application/json": components["schemas"]["PlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistRequest"];
             };
         };
         responses: {
@@ -21324,8 +21342,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21333,7 +21351,7 @@ export interface operations {
     remove_from_playlist_4: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21344,10 +21362,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/octet-stream': components['schemas']['PlaylistRequest'];
-                'application/json': components['schemas']['PlaylistRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PlaylistRequest'];
-                'multipart/form-data': components['schemas']['PlaylistRequest'];
+                "application/octet-stream": components["schemas"]["PlaylistRequest"];
+                "application/json": components["schemas"]["PlaylistRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlaylistRequest"];
+                "multipart/form-data": components["schemas"]["PlaylistRequest"];
             };
         };
         responses: {
@@ -21356,8 +21374,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Playlist'];
-                    'application/octet-stream': components['schemas']['Playlist'];
+                    "application/json": components["schemas"]["Playlist"];
+                    "application/octet-stream": components["schemas"]["Playlist"];
                 };
             };
         };
@@ -21365,7 +21383,7 @@ export interface operations {
     remove_from_playlist_3: {
         parameters: {
             query?: {
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
             };
             header?: never;
             path: {
@@ -21390,7 +21408,7 @@ export interface operations {
             query?: {
                 album?: number;
                 artist?: number;
-                format?: 'json' | 'xspf';
+                format?: "json" | "xspf";
                 name?: string;
                 name__icontains?: string;
                 /** @description Which field to use when ordering the results. */
@@ -21418,8 +21436,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedPlaylistTrackList'];
-                    'application/octet-stream': components['schemas']['PaginatedPlaylistTrackList'];
+                    "application/json": components["schemas"]["PaginatedPlaylistTrackList"];
+                    "application/octet-stream": components["schemas"]["PaginatedPlaylistTrackList"];
                 };
             };
         };
@@ -21712,7 +21730,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedRadioList'];
+                    "application/json": components["schemas"]["PaginatedRadioList"];
                 };
             };
         };
@@ -21726,10 +21744,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioRequest'];
-                'multipart/form-data': components['schemas']['RadioRequest'];
-                'application/activity+json': components['schemas']['RadioRequest'];
+                "application/json": components["schemas"]["RadioRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioRequest"];
+                "multipart/form-data": components["schemas"]["RadioRequest"];
+                "application/activity+json": components["schemas"]["RadioRequest"];
             };
         };
         responses: {
@@ -21738,7 +21756,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -21760,7 +21778,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -21777,10 +21795,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioRequest'];
-                'multipart/form-data': components['schemas']['RadioRequest'];
-                'application/activity+json': components['schemas']['RadioRequest'];
+                "application/json": components["schemas"]["RadioRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioRequest"];
+                "multipart/form-data": components["schemas"]["RadioRequest"];
+                "application/activity+json": components["schemas"]["RadioRequest"];
             };
         };
         responses: {
@@ -21789,7 +21807,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -21827,10 +21845,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedRadioRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedRadioRequest'];
-                'multipart/form-data': components['schemas']['PatchedRadioRequest'];
-                'application/activity+json': components['schemas']['PatchedRadioRequest'];
+                "application/json": components["schemas"]["PatchedRadioRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedRadioRequest"];
+                "multipart/form-data": components["schemas"]["PatchedRadioRequest"];
+                "application/activity+json": components["schemas"]["PatchedRadioRequest"];
             };
         };
         responses: {
@@ -21839,7 +21857,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -21861,7 +21879,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Track'];
+                    "application/json": components["schemas"]["Track"];
                 };
             };
         };
@@ -21880,7 +21898,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Filter'];
+                    "application/json": components["schemas"]["Filter"];
                 };
             };
         };
@@ -21894,10 +21912,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioRequest'];
-                'multipart/form-data': components['schemas']['RadioRequest'];
-                'application/activity+json': components['schemas']['RadioRequest'];
+                "application/json": components["schemas"]["RadioRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioRequest"];
+                "multipart/form-data": components["schemas"]["RadioRequest"];
+                "application/activity+json": components["schemas"]["RadioRequest"];
             };
         };
         responses: {
@@ -21906,7 +21924,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Radio'];
+                    "application/json": components["schemas"]["Radio"];
                 };
             };
         };
@@ -21920,10 +21938,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioSessionRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioSessionRequest'];
-                'multipart/form-data': components['schemas']['RadioSessionRequest'];
-                'application/activity+json': components['schemas']['RadioSessionRequest'];
+                "application/json": components["schemas"]["RadioSessionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioSessionRequest"];
+                "multipart/form-data": components["schemas"]["RadioSessionRequest"];
+                "application/activity+json": components["schemas"]["RadioSessionRequest"];
             };
         };
         responses: {
@@ -21932,7 +21950,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RadioSession'];
+                    "application/json": components["schemas"]["RadioSession"];
                 };
             };
         };
@@ -21954,7 +21972,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RadioSession'];
+                    "application/json": components["schemas"]["RadioSession"];
                 };
             };
         };
@@ -21976,7 +21994,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RadioSessionTrackSerializerCreate'];
+                    "application/json": components["schemas"]["RadioSessionTrackSerializerCreate"];
                 };
             };
         };
@@ -21990,10 +22008,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['RadioSessionTrackSerializerCreateRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['RadioSessionTrackSerializerCreateRequest'];
-                'multipart/form-data': components['schemas']['RadioSessionTrackSerializerCreateRequest'];
-                'application/activity+json': components['schemas']['RadioSessionTrackSerializerCreateRequest'];
+                "application/json": components["schemas"]["RadioSessionTrackSerializerCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RadioSessionTrackSerializerCreateRequest"];
+                "multipart/form-data": components["schemas"]["RadioSessionTrackSerializerCreateRequest"];
+                "application/activity+json": components["schemas"]["RadioSessionTrackSerializerCreateRequest"];
             };
         };
         responses: {
@@ -22002,7 +22020,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RadioSessionTrackSerializerCreate'];
+                    "application/json": components["schemas"]["RadioSessionTrackSerializerCreate"];
                 };
             };
         };
@@ -22021,7 +22039,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['RateLimit'];
+                    "application/json": components["schemas"]["RateLimit"];
                 };
             };
         };
@@ -22040,7 +22058,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['SearchResult'];
+                    "application/json": components["schemas"]["SearchResult"];
                 };
             };
         };
@@ -22061,7 +22079,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'audio/mpeg': string;
+                    "audio/mpeg": string;
                 };
             };
         };
@@ -22087,7 +22105,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedSubscriptionList'];
+                    "application/json": components["schemas"]["PaginatedSubscriptionList"];
                 };
             };
         };
@@ -22108,7 +22126,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Subscription'];
+                    "application/json": components["schemas"]["Subscription"];
                 };
             };
         };
@@ -22127,7 +22145,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AllSubscriptions'];
+                    "application/json": components["schemas"]["AllSubscriptions"];
                 };
             };
         };
@@ -22144,7 +22162,7 @@ export interface operations {
                  *     * `-creation_date` - Creation date (descending)
                  *     * `length` - Length
                  *     * `-length` - Length (descending) */
-                ordering?: ('-creation_date' | '-length' | '-name' | 'creation_date' | 'length' | 'name')[];
+                ordering?: ("-creation_date" | "-length" | "-name" | "creation_date" | "length" | "name")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -22162,7 +22180,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedTagList'];
+                    "application/json": components["schemas"]["PaginatedTagList"];
                 };
             };
         };
@@ -22183,7 +22201,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Tag'];
+                    "application/json": components["schemas"]["Tag"];
                 };
             };
         };
@@ -22197,10 +22215,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['TextPreviewRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['TextPreviewRequest'];
-                'multipart/form-data': components['schemas']['TextPreviewRequest'];
-                'application/activity+json': components['schemas']['TextPreviewRequest'];
+                "application/json": components["schemas"]["TextPreviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TextPreviewRequest"];
+                "multipart/form-data": components["schemas"]["TextPreviewRequest"];
+                "application/activity+json": components["schemas"]["TextPreviewRequest"];
             };
         };
         responses: {
@@ -22209,7 +22227,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['TextPreview'];
+                    "application/json": components["schemas"]["TextPreview"];
                 };
             };
             400: {
@@ -22217,7 +22235,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['ErrorDetail'];
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
         };
@@ -22260,7 +22278,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-album__release_date' | '-album__title' | '-artist_credit__artist__modification_date' | '-artist_credit__artist__name' | '-creation_date' | '-disc_number' | '-position' | '-random' | '-related' | '-size' | '-title' | 'album__release_date' | 'album__title' | 'artist_credit__artist__modification_date' | 'artist_credit__artist__name' | 'creation_date' | 'disc_number' | 'position' | 'random' | 'related' | 'size' | 'title')[];
+                ordering?: ("-album__release_date" | "-album__title" | "-artist_credit__artist__modification_date" | "-artist_credit__artist__name" | "-creation_date" | "-disc_number" | "-position" | "-random" | "-related" | "-size" | "-title" | "album__release_date" | "album__title" | "artist_credit__artist__modification_date" | "artist_credit__artist__name" | "creation_date" | "disc_number" | "position" | "random" | "related" | "size" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -22291,7 +22309,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedTrackList'];
+                    "application/json": components["schemas"]["PaginatedTrackList"];
                 };
             };
         };
@@ -22313,7 +22331,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Track'];
+                    "application/json": components["schemas"]["Track"];
                 };
             };
         };
@@ -22376,7 +22394,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-album__release_date' | '-album__title' | '-artist_credit__artist__modification_date' | '-artist_credit__artist__name' | '-creation_date' | '-disc_number' | '-position' | '-random' | '-related' | '-size' | '-title' | 'album__release_date' | 'album__title' | 'artist_credit__artist__modification_date' | 'artist_credit__artist__name' | 'creation_date' | 'disc_number' | 'position' | 'random' | 'related' | 'size' | 'title')[];
+                ordering?: ("-album__release_date" | "-album__title" | "-artist_credit__artist__modification_date" | "-artist_credit__artist__name" | "-creation_date" | "-disc_number" | "-position" | "-random" | "-related" | "-size" | "-title" | "album__release_date" | "album__title" | "artist_credit__artist__modification_date" | "artist_credit__artist__name" | "creation_date" | "disc_number" | "position" | "random" | "related" | "size" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -22410,7 +22428,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedFetchList'];
+                    "application/json": components["schemas"]["PaginatedFetchList"];
                 };
             };
         };
@@ -22427,10 +22445,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['TrackRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['TrackRequest'];
-                'multipart/form-data': components['schemas']['TrackRequest'];
-                'application/activity+json': components['schemas']['TrackRequest'];
+                "application/json": components["schemas"]["TrackRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TrackRequest"];
+                "multipart/form-data": components["schemas"]["TrackRequest"];
+                "application/activity+json": components["schemas"]["TrackRequest"];
             };
         };
         responses: {
@@ -22439,7 +22457,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Fetch'];
+                    "application/json": components["schemas"]["Fetch"];
                 };
             };
         };
@@ -22481,7 +22499,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-album__release_date' | '-album__title' | '-artist_credit__artist__modification_date' | '-artist_credit__artist__name' | '-creation_date' | '-disc_number' | '-position' | '-random' | '-related' | '-size' | '-title' | 'album__release_date' | 'album__title' | 'artist_credit__artist__modification_date' | 'artist_credit__artist__name' | 'creation_date' | 'disc_number' | 'position' | 'random' | 'related' | 'size' | 'title')[];
+                ordering?: ("-album__release_date" | "-album__title" | "-artist_credit__artist__modification_date" | "-artist_credit__artist__name" | "-creation_date" | "-disc_number" | "-position" | "-random" | "-related" | "-size" | "-title" | "album__release_date" | "album__title" | "artist_credit__artist__modification_date" | "artist_credit__artist__name" | "creation_date" | "disc_number" | "position" | "random" | "related" | "size" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -22515,7 +22533,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedLibraryList'];
+                    "application/json": components["schemas"]["PaginatedLibraryList"];
                 };
             };
         };
@@ -22557,7 +22575,7 @@ export interface operations {
                  *     * `-random` - Random (descending)
                  *     * `related` - Related
                  *     * `-related` - Related (descending) */
-                ordering?: ('-album__release_date' | '-album__title' | '-artist_credit__artist__modification_date' | '-artist_credit__artist__name' | '-creation_date' | '-disc_number' | '-position' | '-random' | '-related' | '-size' | '-title' | 'album__release_date' | 'album__title' | 'artist_credit__artist__modification_date' | 'artist_credit__artist__name' | 'creation_date' | 'disc_number' | 'position' | 'random' | 'related' | 'size' | 'title')[];
+                ordering?: ("-album__release_date" | "-album__title" | "-artist_credit__artist__modification_date" | "-artist_credit__artist__name" | "-creation_date" | "-disc_number" | "-position" | "-random" | "-related" | "-size" | "-title" | "album__release_date" | "album__title" | "artist_credit__artist__modification_date" | "artist_credit__artist__name" | "creation_date" | "disc_number" | "position" | "random" | "related" | "size" | "title")[];
                 /** @description A page number within the paginated result set. */
                 page?: number;
                 /** @description Number of results to return per page. */
@@ -22591,7 +22609,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedAPIMutationList'];
+                    "application/json": components["schemas"]["PaginatedAPIMutationList"];
                 };
             };
         };
@@ -22608,10 +22626,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['TrackRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['TrackRequest'];
-                'multipart/form-data': components['schemas']['TrackRequest'];
-                'application/activity+json': components['schemas']['TrackRequest'];
+                "application/json": components["schemas"]["TrackRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TrackRequest"];
+                "multipart/form-data": components["schemas"]["TrackRequest"];
+                "application/activity+json": components["schemas"]["TrackRequest"];
             };
         };
         responses: {
@@ -22620,7 +22638,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['APIMutation'];
+                    "application/json": components["schemas"]["APIMutation"];
                 };
             };
         };
@@ -22636,7 +22654,7 @@ export interface operations {
                  *     * `finished` - Finished
                  *     * `errored` - Errored
                  *     * `skipped` - Skipped */
-                import_status?: ('draft' | 'errored' | 'finished' | 'pending' | 'skipped')[];
+                import_status?: ("draft" | "errored" | "finished" | "pending" | "skipped")[];
                 include_channels?: boolean;
                 library?: string;
                 mimetype?: string;
@@ -22663,7 +22681,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['PaginatedUploadForOwnerList'];
+                    "application/json": components["schemas"]["PaginatedUploadForOwnerList"];
                 };
             };
         };
@@ -22677,10 +22695,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['UploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['UploadForOwnerRequest'];
+                "application/json": components["schemas"]["UploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["UploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["UploadForOwnerRequest"];
             };
         };
         responses: {
@@ -22689,7 +22707,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -22710,7 +22728,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -22726,10 +22744,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['UploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['UploadForOwnerRequest'];
+                "application/json": components["schemas"]["UploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["UploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["UploadForOwnerRequest"];
             };
         };
         responses: {
@@ -22738,7 +22756,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -22774,10 +22792,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['PatchedUploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['PatchedUploadForOwnerRequest'];
+                "application/json": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["PatchedUploadForOwnerRequest"];
             };
         };
         responses: {
@@ -22786,7 +22804,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -22807,7 +22825,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['TrackMetadata'];
+                    "application/json": components["schemas"]["TrackMetadata"];
                 };
             };
         };
@@ -22821,10 +22839,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['UploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['UploadForOwnerRequest'];
+                "application/json": components["schemas"]["UploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["UploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["UploadForOwnerRequest"];
             };
         };
         responses: {
@@ -22833,7 +22851,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -22847,10 +22865,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUploadForOwnerRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUploadForOwnerRequest'];
-                'multipart/form-data': components['schemas']['PatchedUploadForOwnerRequest'];
-                'application/activity+json': components['schemas']['PatchedUploadForOwnerRequest'];
+                "application/json": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["PatchedUploadForOwnerRequest"];
             };
         };
         responses: {
@@ -22859,7 +22877,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UploadForOwner'];
+                    "application/json": components["schemas"]["UploadForOwner"];
                 };
             };
         };
@@ -22875,10 +22893,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -22887,7 +22905,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -22903,10 +22921,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUserWriteRequest'];
-                'multipart/form-data': components['schemas']['PatchedUserWriteRequest'];
-                'application/activity+json': components['schemas']['PatchedUserWriteRequest'];
+                "application/json": components["schemas"]["PatchedUserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUserWriteRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUserWriteRequest"];
+                "application/activity+json": components["schemas"]["PatchedUserWriteRequest"];
             };
         };
         responses: {
@@ -22915,7 +22933,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -22936,7 +22954,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -22952,10 +22970,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -22964,7 +22982,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -22998,10 +23016,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -23035,7 +23053,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -23067,10 +23085,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -23079,7 +23097,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -23095,10 +23113,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -23107,7 +23125,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -23123,10 +23141,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                'application/json': components['schemas']['PatchedUserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['PatchedUserWriteRequest'];
-                'multipart/form-data': components['schemas']['PatchedUserWriteRequest'];
-                'application/activity+json': components['schemas']['PatchedUserWriteRequest'];
+                "application/json": components["schemas"]["PatchedUserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUserWriteRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUserWriteRequest"];
+                "application/activity+json": components["schemas"]["PatchedUserWriteRequest"];
             };
         };
         responses: {
@@ -23135,7 +23153,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -23156,7 +23174,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -23172,10 +23190,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -23184,7 +23202,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -23218,10 +23236,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -23255,7 +23273,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
@@ -23287,10 +23305,10 @@ export interface operations {
         };
         requestBody: {
             content: {
-                'application/json': components['schemas']['UserWriteRequest'];
-                'application/x-www-form-urlencoded': components['schemas']['UserWriteRequest'];
-                'multipart/form-data': components['schemas']['UserWriteRequest'];
-                'application/activity+json': components['schemas']['UserWriteRequest'];
+                "application/json": components["schemas"]["UserWriteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserWriteRequest"];
+                "multipart/form-data": components["schemas"]["UserWriteRequest"];
+                "application/activity+json": components["schemas"]["UserWriteRequest"];
             };
         };
         responses: {
@@ -23299,7 +23317,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserWrite'];
+                    "application/json": components["schemas"]["UserWrite"];
                 };
             };
         };
