@@ -296,30 +296,32 @@ if (!isWebGLSupported) {
             </template>
           </h2>
           <span>
-            <template
-              v-for="ac in currentTrack.artistCredit"
-              :key="ac.artist.id"
-            >
-              <router-link
-                :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
-                @click.stop.prevent=""
+            <Layout flex gap-8>
+              <template
+                v-for="ac in currentTrack.artistCredit"
+                :key="ac.artist.id"
               >
-                <Pill>
-                  <template #image>
-                    <img
-                      v-if="ac.artist.cover"
-                      v-lazy="ac.artist.cover?.urls.small_square_crop"
-                    >
-                    <i
-                      v-else
-                      class="bi bi-person-circle"
-                    />
-                  </template>
-                  {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
-                </Pill>
-              </router-link>
-              <span>{{ ac.joinphrase }}</span>
-            </template>
+                <router-link
+                  :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
+                  @click.stop.prevent=""
+                >
+                  <Pill>
+                    <template #image>
+                      <img
+                        v-if="ac.artist.cover"
+                        v-lazy="ac.artist.cover?.urls.small_square_crop"
+                      >
+                      <i
+                        v-else
+                        class="bi bi-person-circle"
+                      />
+                    </template>
+                    {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
+                  </Pill>
+                </router-link>
+                <span>{{ ac.joinphrase }}</span>
+              </template>
+            </Layout>
           </span>
           <div
             v-if="currentTrack && errored"
