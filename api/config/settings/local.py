@@ -72,7 +72,7 @@ DEBUG_TOOLBAR_PANELS = [
 # ------------------------------------------------------------------------------
 INSTALLED_APPS += ("django_extensions",)
 
-INSTALLED_APPS += ("drf_spectacular",)
+INSTALLED_APPS += ("drf_spectacular", "dj_rest_auth", "dj_rest_auth.registration")
 
 # Debug toolbar is slow, we disable it for tests
 DEBUG_TOOLBAR_ENABLED = env.bool("DEBUG_TOOLBAR_ENABLED", default=DEBUG)
