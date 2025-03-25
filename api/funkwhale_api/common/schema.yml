@@ -19683,20 +19683,6 @@ components:
           maxLength: 100
       required:
       - actor
-    AdditionalFields:
-      type: object
-      properties:
-        Additional field:
-          type: string
-          nullable: true
-          maxLength: 5000
-    AdditionalFieldsRequest:
-      type: object
-      properties:
-        Additional field:
-          type: string
-          nullable: true
-          maxLength: 5000
     Album:
       type: object
       properties:
@@ -24761,11 +24747,8 @@ components:
         invitation:
           type: string
           nullable: true
-        request_fields:
-          $ref: '#/components/schemas/AdditionalFields'
       required:
       - email
-      - request_fields
       - username
     RegisterRequest:
       type: object
@@ -24789,13 +24772,10 @@ components:
         invitation:
           type: string
           nullable: true
-        request_fields:
-          $ref: '#/components/schemas/AdditionalFieldsRequest'
       required:
       - email
       - password1
       - password2
-      - request_fields
       - username
     Report:
       type: object
