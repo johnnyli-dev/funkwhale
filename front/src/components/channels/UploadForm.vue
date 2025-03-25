@@ -404,6 +404,7 @@ const labels = computed(() => ({
 }))
 
 const publish = async () => {
+  console.log("TRYING TO PUBLISH")
   isLoading.value = true
 
   errors.value = []
@@ -414,17 +415,10 @@ const publish = async () => {
     /* { import_status: components["schemas"]["ImportStatusEnum"];
     audio_file: string;} */
 
-    // const theUpdate : components['schemas']['PatchedUploadForOwnerRequest'] = {
-    //   import_status: 'pending',
-    // }
-
-    // await axios.post('uploads/action/', {
-    //   action: 'publish',
-    //   objects: uploadedFiles.value.map((file) => file.response?.uuid)
-    // } satisfies paths['/api/v2/uploads/action/']['post']['requestBody']['content']['application/json'],
-    // {
-    //   headers: { 'Authorization': `Bearer ${store.state.auth.oauth}` }
-    // })
+    await axios.post<paths['/api/v2/uploads/action/']['post']['responses']['200']['content']['application/json']>('uploads/action/', {
+      action: 'publish',
+      objects: uploadedFiles.value.map((file) => file.response?.uuid)
+    })
 
     // Tell the store that the uploaded files are pending import
     store.commit('channels/publish', {

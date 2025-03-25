@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
@@ -13,6 +13,8 @@ import Alert from '~/components/ui/Alert.vue'
 import Card from '~/components/ui/Card.vue'
 
 import type { Actor, Channel, PrivacyLevel } from '~/types'
+import type { paths } from '~/generated/types'
+import axios from 'axios'
 import FileUploadWidget from '~/components/library/FileUploadWidget.vue'
 import type { VueUploadItem } from 'vue-upload-component'
 import ChannelUpload from '~/components/channels/UploadForm.vue'
@@ -144,7 +146,7 @@ const channelUpload = ref()
         v-if="state.uploadDestination?.type === 'channel'"
         ref="channelUpload"
         :filter="state.uploadDestination.filter"
-        :channel="null"
+        :channel="state.uploadDestination?.channel || null"
       />
 
       <!--  -->
@@ -179,7 +181,7 @@ const channelUpload = ref()
       </Button>
       <Button
         v-if="channelUpload"
-        :on-click="() => channelUpload.publish()"
+        @click="() => { channelUpload.publish(); isOpen = false }"
       >
         <!-- Set update import_metadata from 'draft' to 'public' -->
         {{ t('components.channels.UploadModal.button.publish') }}

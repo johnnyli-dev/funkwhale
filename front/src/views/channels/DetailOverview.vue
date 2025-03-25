@@ -124,20 +124,22 @@ const albumModal = ref()
         <h3 class="ui header">
           {{ t('views.channels.DetailOverview.header.uploadsFailure') }}
         </h3>
-        <Button
+        <Link
           v-if="skippedUploads.length > 0"
           secondary
+          solid
           :to="{name: 'content.libraries.files', query: {q: 'status:skipped'}}"
         >
           {{ t('views.channels.DetailOverview.link.skippedUploads') }}
-        </Button>
-        <Button
+        </Link>
+        <Link
           v-if="erroredUploads.length > 0"
           secondary
+          solid
           :to="{name: 'content.libraries.files', query: {q: 'status:errored'}}"
         >
           {{ t('views.channels.DetailOverview.link.erroredUploads') }}
-        </Button>
+        </Link>
       </template>
       <template v-else>
         <Loader />
