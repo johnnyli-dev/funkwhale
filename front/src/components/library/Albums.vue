@@ -12,6 +12,7 @@ import { syncRef } from '@vueuse/core'
 import { sortedUniq } from 'lodash-es'
 import { useStore } from '~/store'
 import { useModal } from '~/ui/composables/useModal.ts'
+import { useTags } from '~/ui/composables/useTags.ts'
 
 import axios from 'axios'
 
@@ -48,11 +49,7 @@ const props = withDefaults(defineProps<Props>(), {
 const page = usePage()
 
 const tags = useRouteQuery<string[]>('tag', [])
-
-const tagList = ref({
-  currents: [].map(tag => ({ type: 'custom' as const, label: tag })),
-  others: tags.value.map(tag => ({ type: 'custom' as const, label: tag }))
-})
+const tagList = useTags().model(tags.value)
 
 const q = useRouteQuery('query', '')
 const query = ref(q.value ?? '')
