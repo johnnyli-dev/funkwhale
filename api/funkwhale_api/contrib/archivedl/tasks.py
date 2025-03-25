@@ -18,13 +18,17 @@ from funkwhale_api.taskapp import celery
 logger = logging.getLogger(__name__)
 
 
+class TooManyQueriesError(Exception):
+    pass
+
+
 def check_existing_download_task(track):
     if models.Upload.objects.filter(
         track=track,
         import_status__in=["pending", "finished"],
         third_party_provider="archive-dl",
     ).exists():
-        raise Exception(
+        raise TooManyQueriesError(
             "Upload for this track already exist or is pending. Stopping task."
         )
 
@@ -43,7 +47,7 @@ def check_last_third_party_queries(track, count):
         time.sleep(2)
         count += 1
         if count > 3:
-            raise Exception(
+            raise TooManyQueriesError(
                 "Probably too many archivedl tasks are queue, stopping this task"
             )
         check_last_third_party_queries(track, count)
@@ -78,8 +82,12 @@ def create_upload(url, track, files_data):
 @celery.app.task(name="archivedl.archive_download")
 @celery.require_instance(models.Track.objects.select_related(), "track")
 def archive_download(track, conf):
-    check_existing_download_task(track)
-    check_last_third_party_queries(track, 0)
+    try:
+        check_existing_download_task(track)
+        check_last_third_party_queries(track, 0)
+    except TooManyQueriesError as e:
+        logger.error(e)
+        return
     artist_name = utils.get_artist_credit_string(track)
     query = f"mediatype:audio AND title:{track.title} AND creator:{artist_name}"
     with requests.Session() as session:
