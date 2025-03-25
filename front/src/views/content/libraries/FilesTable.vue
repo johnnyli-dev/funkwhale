@@ -82,7 +82,7 @@ const actions = computed(() => [
     label: t('views.content.libraries.FilesTable.action.delete'),
     isDangerous: true,
     allowAll: true,
-    confirmColor: 'danger'
+    confirmColor: 'danger' as const
   },
   {
     name: 'relaunch_import',
