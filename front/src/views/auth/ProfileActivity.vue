@@ -39,10 +39,10 @@ const { t } = useI18n()
     >
       <template #action>
         <radio-button
-          v-if="recentActivity > 0"
+          v-if="recentActivity > 0 && typeof object?.preferred_username === 'string' && typeof object?.full_username === 'string'"
           class="right floated"
           type="account"
-          :object-id="{username: object?.preferred_username, fullUsername: object?.full_username}"
+          :object-id="{ username: object?.preferred_username, fullUsername: object?.full_username }"
           :client-only="true"
         />
       </template>
