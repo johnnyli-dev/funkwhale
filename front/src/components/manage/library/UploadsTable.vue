@@ -69,7 +69,7 @@ const actions = computed(() => [
     confirmationMessage: t('components.manage.library.UploadsTable.action.delete.warning'),
     isDangerous: true,
     allowAll: false,
-    confirmColor: 'danger'
+    confirmColor: 'danger' as const
   }
 ])
 
@@ -132,10 +132,10 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
           <Input
             id="uploads-search"
             ref="search"
+            v-model="query"
             name="search"
             search
             :label="t('components.manage.library.UploadsTable.label.search')"
-            v-model="query"
             :placeholder="labels.searchPlaceholder"
           />
         </form>

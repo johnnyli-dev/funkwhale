@@ -4,6 +4,7 @@ import DefaultTheme from 'vitepress/theme'
 import en from '../../../src/locales/en_US.json'
 
 import Theme from './Theme.vue'
+import VueDOMPurifyHTML from 'vue-dompurify-html';
 
 import { createRouter, createWebHistory } from 'vue-router'
 
@@ -50,5 +51,6 @@ export default {
     }
     app.use(i18n)
     app.use(router)
+    app.use(VueDOMPurifyHTML);
   }
 }
