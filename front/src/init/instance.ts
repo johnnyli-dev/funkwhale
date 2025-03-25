@@ -15,7 +15,7 @@ export const install: InitModule = async ({ store, router }) => {
   const fetchNodeInfo = async () => {
     try {
       const [{ data }] = await Promise.all([
-        axios.get<components['schemas']['NodeInfo20']>('instance/nodeinfo/2.1/'),
+        axios.get<components['schemas']['NodeInfo21']>('instance/nodeinfo/2.1/'),
         store.dispatch('instance/fetchSettings')
       ])
 

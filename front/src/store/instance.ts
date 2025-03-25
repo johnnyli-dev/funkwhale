@@ -12,7 +12,7 @@ export interface State {
   frontSettings: FrontendSettings
   instanceUrl?: string
   knownInstances: string[]
-  nodeinfo: components['schemas']['NodeInfo20'] | null
+  nodeinfo: components['schemas']['NodeInfo21'] | null
   settings: Settings
 }
 
