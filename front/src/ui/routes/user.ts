@@ -28,6 +28,11 @@ export default [
         path: 'activity',
         name: `profile${route.suffix}.activity`,
         component: () => import('~/views/auth/ProfileActivity.vue')
+      },
+      {
+        path: 'manageUploads',
+        name: `profile${route.suffix}.manageUploads`,
+        component: () => import('~/views/auth/ManageUploads.vue')
       }
     ]
   }

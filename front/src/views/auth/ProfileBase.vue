@@ -155,6 +155,17 @@ const recentActivity = ref(0)
           @updated="fetchData"
         />
       </Tab>
+
+      <Tab
+        v-if="store.state.auth.authenticated && object && object.full_username === store.state.auth.fullUsername"
+        :title="t('views.auth.ProfileBase.link.manageUploads')"
+        :to="{ name: 'profile.manageUploads', params: routerParams }"
+      >
+        <router-view
+          :object="object"
+          @updated="fetchData"
+        />
+      </Tab>
     </Tabs>
   </Layout>
 </template>

@@ -4067,7 +4067,8 @@
           "activity": "Activity",
           "domainView": "View on {domain}",
           "moderation": "Open in moderation interface",
-          "overview": "Overview"
+          "overview": "Overview",
+          "manageUploads": "Manage uploads"
         },
         "title": "{username}'s profile"
       },
