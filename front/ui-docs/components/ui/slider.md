@@ -11,6 +11,8 @@ const options = {
 } as const
 
 const option = ref<keyof typeof options>('pod')
+
+const optionWithUndefined = ref<keyof typeof options | undefined>(undefined)
 </script>
 
 ```ts
@@ -49,25 +51,50 @@ You can either specify the `label` prop or add custom Html into the `#label` slo
 
 Add the prop `autofocus` to focus the slider as soon as it renders. Make sure to only autofocus one element per page.
 
+## Undefined state
+
+If you want to aggregate potentially mixed states, or start with no initial selection,
+you can set v-model to `undefined`.
+
+```ts
+const optionWithUndefined = ref<keyof typeof options | undefined>(undefined)
+```
+
+```vue-html
+<Slider
+  v-model="optionWithUndefined"
+  label="Privacy level?"
+  :options="options"
+/>
+```
+
+<Spacer />
+
+<Slider
+  v-model="optionWithUndefined"
+  label="Privacy level?"
+  :options="options"
+/>
+
 ---
 
-Functionality:
+**Functionality**
 
-- Define a list of `[value:string, description:markdown]` pairs (props)
-- Select one value as active (model)
+- Define a possible values
+- Select zero or one values as active (`v-model`)
 
-User interaction:
+**User interaction**
 
 - It mimics the functionality of a single `range` input:
   - to be operated with arrow keys or mouse
   - focus is indicated
   - ticks are indicated
 
-Design:
+**Design**
 
 - A pin (same as in the toggle component)
 - a range (very faint)
-- Ticks
+- Ticks?
 - Constant dimensions, fitting the largest text box
 
 - Not to be confused with a pearls navigation patterns (list of dots; indicates temporal range)

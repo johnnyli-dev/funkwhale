@@ -13,14 +13,18 @@ const props = defineProps<{
 
 const keys = computed(() => Object.keys(props.options) as T[])
 
-const model = defineModel<T>({ required: true })
+const model = defineModel<T | undefined>({ required: true })
 
 const index = computed({
   get () {
-    return keys.value.indexOf(model.value)
+    return model.value
+      ? keys.value.indexOf(model.value)
+      : undefined
   },
   set (newIndex) {
-    model.value = keys.value[newIndex]
+    model.value = newIndex
+      ? keys.value[newIndex]
+      : undefined
   }
 })
 
@@ -38,7 +42,8 @@ onMounted(() => {
     :style="`
       --step-size: calc(100% / ${keys.length + 2});
       --slider-width: calc(var(--step-size) * ${keys.length - 1} + 16px);
-      --current-step: ${index};
+      --slider-opacity: ${ index === undefined ? .5 : 1 };
+      --current-step: ${ index === undefined ? keys.length - 1 : index };
     `"
   >
     <!-- Label -->
@@ -65,8 +70,8 @@ onMounted(() => {
       <button
         v-for="key in keys"
         :key="key"
-        :class="[$style.key, {[$style.current]: key===model}]"
-        style="flex-basis:var(--step-size)"
+        :class="[$style.key, { [$style.current]: key === model } ]"
+        style="flex-basis: var(--step-size); padding-bottom: 8px;"
         type="button"
         tabindex="-1"
         @click="() => { model = key; input.focus(); }"
@@ -74,7 +79,6 @@ onMounted(() => {
         {{ key }}
       </button>
     </Layout>
-    <Spacer size-8 />
 
     <!-- Slider -->
 
@@ -83,12 +87,15 @@ onMounted(() => {
         ref="input"
         v-model="index"
         type="range"
-        style="width: var(--slider-width); opacity: .001;"
+        style="width: var(--slider-width); opacity: .001; cursor: pointer;"
         :max="keys.length - 1"
         :autofocus="autofocus || undefined"
       >
       <div :class="$style.range" />
-      <div :class="$style.pin" />
+      <div
+        v-if="model !== undefined"
+        :class="$style.pin"
+      />
     </span>
     <Spacer size-8 />
 
@@ -104,6 +111,7 @@ onMounted(() => {
         ><Markdown :md="options[key]" /></span>
       </span>
       <span
+        v-if="model !== undefined"
         style="position: absolute;"
         :class="$style.description"
       ><Markdown :md="options[model]" /></span>
@@ -147,6 +155,7 @@ onMounted(() => {
     top: 11px;
     transition: all .1s;
     pointer-events: none;
+    opacity: var(--slider-opacity);
   }
   input:focus~.range {
     // focused style
