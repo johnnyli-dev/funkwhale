@@ -271,7 +271,7 @@ const moderationNotifications = computed(() =>
         </Link>
 
         <Link
-          to="/channels"
+          to="/library/channels"
           ghost
           full
           align-text="start"
@@ -452,7 +452,8 @@ const moderationNotifications = computed(() =>
       line-height: 1.2;
     }
     .menu-links {
-      padding: 0 16px 32px;
+      // Bottom padding is mainly offsetting player-bar
+      padding: 0 16px 72px;
       flex-grow: 1;
     }
   }

@@ -59,6 +59,14 @@ export default [
         }
       },
       {
+        path: 'channels/',
+        name: 'library.channels.browse',
+        component: () => import('~/views/channels/List.vue'),
+        meta: {
+          paginateBy: 30
+        }
+      },
+      {
         path: 'radios/',
         name: 'library.radios.browse',
         component: () => import('~/components/library/Radios.vue'),
