@@ -30,7 +30,7 @@ interface Events {
 }
 
 interface Props {
-  id: number
+  id: number | string
 }
 
 const store = useStore()
@@ -80,12 +80,10 @@ const fetchData = async () => {
 
   artistCredit.value = albumResponse.data.artist_credit
 
+  // fetch the first artist of the album
   const artistResponse = await axios.get(`artists/${albumResponse.data.artist_credit[0].artist.id}/`)
 
   artist.value = artistResponse.data
-  if (artist.value?.channel) {
-    artist.value.channel.artist = artist.value
-  }
 
   object.value = albumResponse.data
   if (object.value) {
@@ -216,6 +214,7 @@ const remove = async () => {
           </Layout>
           <Layout flex>
             <PlayButton
+              v-if="object.tracks"
               split
               :tracks="object.tracks"
               :is-playable="object.is_playable"

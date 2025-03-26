@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ContentCategory, Channel, BackendError } from '~/types'
+import type { paths } from '~/generated/types'
 
 import { slugify } from 'transliteration'
 import { reactive, computed, ref, watchEffect, watch } from 'vue'
@@ -25,7 +26,7 @@ interface Events {
 
 interface Props {
   object?: Channel | null
-  step: number
+  step?: number
 }
 
 const emit = defineEmits<Events>()
@@ -51,6 +52,8 @@ const tagList = computed(() => ({
   others: [].map(tag => ({ type: 'custom' as const, label: tag }))
 }))
 
+// If props has an object, then this form edits, else it creates
+// TODO: rename to `process : 'creating' | 'editing'`
 const creating = computed(() => props.object === null)
 const categoryChoices = computed(() => [
   {
@@ -121,8 +124,11 @@ watchEffect(() => emit('submittable', submittable.value))
 // TODO (wvffle): Add loader / Use Suspense
 const fetchMetadataChoices = async () => {
   try {
-    const response = await axios.get('channels/metadata-choices')
-    metadataChoices.value = response.data
+    const response = await axios.get<paths['/api/v2/channels/metadata-choices/']['get']['responses']['200']['content']['application/json']>('channels/metadata-choices/')
+    // Old code expected as a response { language, itunes_category? }
+    // but actual response is Channel
+    if (response.data.metadata)
+      metadataChoices.value = response.data.metadata
   } catch (error) {
     errors.value = (error as BackendError).backendErrors
   }

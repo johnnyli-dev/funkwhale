@@ -67,11 +67,11 @@ const store = useStore()
 const errors = ref([] as string[])
 
 const values = reactive<{
-  channel: string; // Channel UUID
-  license: unknown;
+  channelUuid: string | null; // Channel UUID
+  license: string | null;
   album: unknown;
 }>({
-  channel: props.channel?.uuid ?? null,
+  channelUuid: props.channel?.uuid ?? null,
   license: null,
   album: null
 })
@@ -81,7 +81,7 @@ const files = ref([] as VueUploadItem[])
 //
 // Channels
 //
-const availableChannels = ref<Channel[]>([])
+const availableChannels = ref<Channel[] | null>(null)
 
 /*
           availableChannels>1?  :=1     :=0
@@ -110,14 +110,23 @@ const channelDropdownId = ref<Channel['artist']['id'] | null>(null)
 const isLoading = ref(false)
 
 const selectedChannel = computed(() =>
+  // Deeplink / Preset channel
   props.channel
     ? props.channel
-    : availableChannels.value.length === 0
-      ? (createEmptyChannel(), null)
-      : availableChannels.value.length === 1
-        ? availableChannels.value[0]
-        : availableChannels.value.find(({ artist }) => artist.id === channelDropdownId.value)
+    // Not yet loaded the available channels
+    : availableChannels.value === null
+      ? null
+      // No channels available
+      : availableChannels.value.length === 0
+        ? (createEmptyChannel(), null)
+        // Exactly one available channel
+        : availableChannels.value.length === 1
+          ? availableChannels.value[0]
+          // Multiple available channels
+          : availableChannels.value.find(({ artist }) => artist.id === channelDropdownId.value) || null
 )
+
+
 
 const emptyChannelCreateRequest:components['schemas']['ChannelCreateRequest'] = {
   name: store.state.auth.fullUsername,
@@ -141,9 +150,16 @@ const createEmptyChannel = async () => {
 const fetchChannels = async () => {
   isLoading.value = true
   try {
-    const response = await axios.get('channels/', { params: { scope: 'me' /* Ask Pablo: which param to filter for `music` | `podcast`?
-    Answer: const isPodcast = computed(() => channel.value?.artist?.content_category === 'podcast')*/ } })
-    availableChannels.value = response.data.results
+    const response = await axios.get<paths['/api/v2/channels/']['get']['responses']['200']['content']['application/json']>(
+      'channels/',
+      { params: { scope: 'me' } }
+    )
+    availableChannels.value = response.data.results.filter(channel =>
+      props.filter === undefined
+        ? true
+        : channel.artist?.content_category === props.filter
+    )
+
   } catch (error) {
     errors.value = (error as BackendError).backendErrors
   }
@@ -197,13 +213,13 @@ const remainingSpace = computed(() => Math.max(
 //
 const includeDraftUploads = ref()
 const draftUploads = ref([] as Upload[])
-whenever(() => values.channel !== null, async () => {
+whenever(() => values.channelUuid !== null, async () => {
   files.value = []
   draftUploads.value = []
 
   try {
     const response = await axios.get('uploads', {
-      params: { import_status: 'draft', channel: values.channel }
+      params: { import_status: 'draft', channel: values.channelUuid }
     })
 
     draftUploads.value = response.data.results as Upload[]
@@ -465,8 +481,7 @@ defineExpose({
 
     <div :class="['ui', 'required', 'field']">
       <label
-        v-if="availableChannels.length === 1"
-        for="channel-dropdown"
+        v-if="availableChannels !== null && availableChannels.length === 1"
       >
         {{ `${t('components.channels.UploadForm.label.channel')}: ${selectedChannel?.artist.name}` }}
       </label>
@@ -477,7 +492,7 @@ defineExpose({
         {{ t('components.channels.UploadForm.label.channel') }}
       </label>
       <select
-        v-if="availableChannels.length > 1"
+        v-if="availableChannels !== null && availableChannels.length > 1"
         id="channel-dropdown"
         v-model="channelDropdownId"
         class="dropdown"
@@ -492,12 +507,13 @@ defineExpose({
       </select>
     </div>
     <album-select
-      v-if="selectedChannel && albumSelection && albumSelection.albums.length > 0"
+      v-if="selectedChannel !== null && albumSelection && albumSelection.albums.length > 0"
       v-model="albumSelection"
       :class="['ui', 'field']"
     />
     <div>
       <license-select
+        v-if="values.license !== null"
         v-model="values.license"
         :class="['ui', 'field']"
       />

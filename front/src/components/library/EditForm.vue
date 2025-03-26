@@ -13,7 +13,7 @@ import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Input from '~/components/ui/Input.vue'
-import Textarea from '~/components/ui/Textarea.vue'
+// import Textarea from '~/components/ui/Textarea.vue'
 import Pills from '~/components/ui/Pills.vue'
 import Alert from '~/components/ui/Alert.vue'
 
@@ -268,12 +268,14 @@ const resetField = (fieldId: string) => {
           </select>
         </template>
         <template v-else-if="fieldConfig.type === 'content'">
-          <Textarea
+          TEXTAREA
+          <b> v-model: </b>{{ values[fieldConfig.id].text }}
+          <!-- <Textarea
             v-model="values[fieldConfig.id].text"
             :label="fieldConfig.label"
             :field-id="fieldConfig.id"
             initial-lines="3"
-          />
+          /> -->
         </template>
         <!-- TODO: Style Attachment Input -->
         <template v-else-if="fieldConfig.type === 'attachment'">
@@ -318,7 +320,9 @@ const resetField = (fieldId: string) => {
         </Button>
       </Layout>
       <Spacer />
-      <Textarea
+      TEXTAREA
+      <b> v-model: </b>{{ summary }}
+      <!-- <Textarea
         id="change-summary"
         v-model="summary"
         name="change-summary"
@@ -326,7 +330,7 @@ const resetField = (fieldId: string) => {
         :label="t('components.library.EditForm.label.summary')"
         :placeholder="labels.summaryPlaceholder"
       >
-        <Button
+        <Link
           v-if="objectType === 'track'"
           low-height
           secondary
@@ -334,8 +338,8 @@ const resetField = (fieldId: string) => {
           :to="{name: 'library.tracks.detail', params: {id: object.id }}"
         >
           {{ t('components.library.EditForm.button.cancel') }}
-        </Button>
-      </Textarea>
+        </Link>
+      </Textarea> -->
       <Button
         :is-loading="isLoading"
         primary
