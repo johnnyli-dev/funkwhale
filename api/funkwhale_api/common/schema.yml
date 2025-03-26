@@ -9291,16 +9291,25 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedUploadForOwnerRequest'
+              type: array
+              items:
+                $ref: '#/components/schemas/UploadBulkUpdateRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedUploadForOwnerRequest'
+              type: array
+              items:
+                $ref: '#/components/schemas/UploadBulkUpdateRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedUploadForOwnerRequest'
+              type: array
+              items:
+                $ref: '#/components/schemas/UploadBulkUpdateRequest'
           application/activity+json:
             schema:
-              $ref: '#/components/schemas/PatchedUploadForOwnerRequest'
+              type: array
+              items:
+                $ref: '#/components/schemas/UploadBulkUpdateRequest'
+        required: true
       security:
         - oauth2: []
         - ApplicationToken: []
@@ -18957,16 +18966,25 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedUploadForOwnerRequest'
+              type: array
+              items:
+                $ref: '#/components/schemas/UploadBulkUpdateRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedUploadForOwnerRequest'
+              type: array
+              items:
+                $ref: '#/components/schemas/UploadBulkUpdateRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedUploadForOwnerRequest'
+              type: array
+              items:
+                $ref: '#/components/schemas/UploadBulkUpdateRequest'
           application/activity+json:
             schema:
-              $ref: '#/components/schemas/PatchedUploadForOwnerRequest'
+              type: array
+              items:
+                $ref: '#/components/schemas/UploadBulkUpdateRequest'
+        required: true
       security:
         - oauth2: []
         - ApplicationToken: []
@@ -24609,6 +24627,8 @@ components:
           allOf:
             - $ref: '#/components/schemas/ImportStatusEnum'
           default: pending
+        privacy_level:
+          $ref: '#/components/schemas/LibraryPrivacyLevelEnum'
         import_metadata: {}
         import_reference:
           type: string
@@ -25667,6 +25687,17 @@ components:
         - mimetype
         - size
         - uuid
+    UploadBulkUpdateRequest:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        privacy_level:
+          $ref: '#/components/schemas/LibraryPrivacyLevelEnum'
+      required:
+        - privacy_level
+        - uuid
     UploadForOwner:
       type: object
       properties:
@@ -25713,6 +25744,8 @@ components:
           allOf:
             - $ref: '#/components/schemas/ImportStatusEnum'
           default: pending
+        privacy_level:
+          $ref: '#/components/schemas/LibraryPrivacyLevelEnum'
         import_details:
           readOnly: true
         import_metadata: {}
@@ -25733,6 +25766,7 @@ components:
         - import_details
         - metadata
         - mimetype
+        - privacy_level
         - size
         - uuid
     UploadForOwnerRequest:
@@ -25753,6 +25787,8 @@ components:
           allOf:
             - $ref: '#/components/schemas/ImportStatusEnum'
           default: pending
+        privacy_level:
+          $ref: '#/components/schemas/LibraryPrivacyLevelEnum'
         import_metadata: {}
         import_reference:
           type: string
@@ -25768,6 +25804,7 @@ components:
           writeOnly: true
       required:
         - audio_file
+        - privacy_level
     Usage:
       type: object
       properties:
