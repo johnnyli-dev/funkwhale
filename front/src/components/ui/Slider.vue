@@ -39,6 +39,7 @@ onMounted(() => {
   <Layout
     stack
     no-gap
+    :class="$style.slider"
     :style="`
       --step-size: calc(100% / ${keys.length + 2});
       --slider-width: calc(var(--step-size) * ${keys.length - 1} + 16px);
@@ -120,6 +121,7 @@ onMounted(() => {
 </template>
 
 <style module lang="scss">
+.slider {
   .label {
     margin-top: -18px;
     padding-bottom: 8px;
@@ -175,5 +177,12 @@ onMounted(() => {
     background-color: var(--focus-ring-color);
     outline: 2px solid currentcolor;
   }
+  &[disabled] .pin {
+    display: none;
+  }
+  &[disabled] * {
+    pointer-events: none;
+  }
+}
 
 </style>
