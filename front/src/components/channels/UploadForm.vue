@@ -126,8 +126,6 @@ const selectedChannel = computed(() =>
           : availableChannels.value.find(({ artist }) => artist.id === channelDropdownId.value) || null
 )
 
-
-
 const emptyChannelCreateRequest:components['schemas']['ChannelCreateRequest'] = {
   name: store.state.auth.fullUsername,
   username: store.state.auth.username,
@@ -138,7 +136,7 @@ const emptyChannelCreateRequest:components['schemas']['ChannelCreateRequest'] = 
 
 const createEmptyChannel = async () => {
   try {
-    const response = await axios.post(
+    await axios.post(
       'channels/',
       (emptyChannelCreateRequest satisfies operations['create_channel_2']['requestBody']['content']['application/json'])
     )
@@ -154,6 +152,7 @@ const fetchChannels = async () => {
       'channels/',
       { params: { scope: 'me' } }
     )
+
     availableChannels.value = response.data.results.filter(channel =>
       props.filter === undefined
         ? true
@@ -477,6 +476,7 @@ defineExpose({
         </li>
       </ul>
     </Alert>
+
     <!-- Select Album and License -->
 
     <div :class="['ui', 'required', 'field']">

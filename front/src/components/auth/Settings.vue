@@ -314,7 +314,7 @@ fetchOwnedApps()
       </Alert>
       <div
         v-for="f in orderedSettingsFields"
-        :key="f.id"
+        :key="f.id + sharedLabels.fields[f.id].help"
         class="field"
       >
         <Textarea

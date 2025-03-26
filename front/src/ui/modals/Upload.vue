@@ -57,14 +57,6 @@ const destinationSelected = (destination: UploadDestination) =>
 // Load the library for the chosen privacy level
 const privacyLevel = ref<PrivacyLevel>('me')
 
-// Lade User
-const url = '`federation/actors/${object.full_username}/libraries/`'
-
-// Step 2
-const filesSelected = (e: InputEvent) => {
-  state.value = { ...state.value, files: [] }
-}
-
 const modalTitle = computed(() =>
   ({ selectDestination: 'Upload', uploadFiles: 'Select files for upload', uploadsInProgress: 'Uploading...' }
     [state.value.page])
@@ -140,8 +132,6 @@ const channelUpload = ref()
       v-if="state.page === 'uploadFiles'"
       stack
     >
-      <!--  -->
-
       <ChannelUpload
         v-if="state.uploadDestination?.type === 'channel'"
         ref="channelUpload"
@@ -149,9 +139,6 @@ const channelUpload = ref()
         :channel="state.uploadDestination?.channel || null"
       />
 
-      <!--  -->
-
-      <!-- Privacy Slider -->
       <LibraryUpload
         v-if="state.uploadDestination?.type === 'library'"
         v-model="privacyLevel"

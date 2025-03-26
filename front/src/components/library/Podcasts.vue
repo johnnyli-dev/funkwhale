@@ -15,9 +15,16 @@ import { useModal } from '~/ui/composables/useModal.ts'
 import axios from 'axios'
 
 import RemoteSearchForm from '~/components/RemoteSearchForm.vue'
-import Modal from '~/components/ui/Modal.vue'
 import Card from '~/components/ui/Card.vue'
 import ArtistCard from '~/components/artist/Card.vue'
+
+import useSharedLabels from '~/composables/locale/useSharedLabels'
+import useOrdering from '~/composables/navigation/useOrdering'
+import useErrorHandler from '~/composables/useErrorHandler'
+import usePage from '~/composables/navigation/usePage'
+import useLogger from '~/composables/useLogger'
+import { useTags } from '~/ui/composables/useTags.ts'
+
 import Pagination from '~/components/ui/Pagination.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Header from '~/components/ui/Header.vue'
@@ -27,12 +34,7 @@ import Alert from '~/components/ui/Alert.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Pills from '~/components/ui/Pills.vue'
 import Loader from '~/components/ui/Loader.vue'
-
-import useSharedLabels from '~/composables/locale/useSharedLabels'
-import useOrdering from '~/composables/navigation/useOrdering'
-import useErrorHandler from '~/composables/useErrorHandler'
-import usePage from '~/composables/navigation/usePage'
-import useLogger from '~/composables/useLogger'
+import Modal from '~/components/ui/Modal.vue'
 
 interface Props extends OrderingProps {
   scope?: 'me' | 'all'
@@ -50,7 +52,9 @@ const page = usePage()
 
 const tags = useRouteQuery<string[]>('tag', [])
 
-const tagList = computed(() => ({
+const tagList = useTags(tags)
+
+computed(() => ({
   currents: [].map(tag => ({ type: 'custom' as const, label: tag })),
   others: tags.value.map(tag => ({ type: 'custom' as const, label: tag }))
 }))
