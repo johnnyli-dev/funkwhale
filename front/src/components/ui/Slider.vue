@@ -130,6 +130,7 @@ onMounted(() => {
   }
   .key {
     all: unset;
+    cursor: pointer;
     opacity: .7;
     &.current {
         opacity: 1;
