@@ -17,7 +17,7 @@ const { currentTitle, tabs } = inject(TABS_INJECTION_KEY, {
   tabs: []
 })
 
-whenever(() => !tabs.includes(props), () => {
+whenever(() => !tabs.some(tab => props.title === tab.title), () => {
   tabs.push(props)
 }, { immediate: true })
 </script>
