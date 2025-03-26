@@ -191,6 +191,7 @@ const moderationNotifications = computed(() =>
           icon="bi-list large"
           class="hide-on-desktop"
           :class="$style.menu"
+          :aria-pressed="isCollapsed ? undefined : true"
           @click="isCollapsed=!isCollapsed"
         />
       </Layout>
@@ -382,7 +383,6 @@ const moderationNotifications = computed(() =>
   }
 
   &.sticky-content {
-    max-height: 100dvh;
     overflow: auto;
     top: 0;
 
@@ -459,7 +459,8 @@ const moderationNotifications = computed(() =>
   }
 
   :global(.hide-on-mobile) {
-    display: none;
+    max-height: 0px;
+    pointer-events: none;
   }
 
   @media screen and (min-width: 1024px) {
@@ -470,12 +471,13 @@ const moderationNotifications = computed(() =>
     }
 
     :global(.hide-on-mobile) {
-      display: inherit;
+      max-height: 100dvh;
+      transition: all .8s;
     }
 
     &.sticky-content {
       position: sticky;
-      height: 100%;
+      max-height: 100dvh;
     }
   }
 }

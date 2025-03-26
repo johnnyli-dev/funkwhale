@@ -119,7 +119,6 @@ store.dispatch('auth/fetchUser')
 <style scoped lang="scss">
 .responsive {
   display: grid !important;
-  grid-template-columns: 100% 0 0;
   grid-template-rows: min-content;
   min-height: calc(100vh - 64px);
 
