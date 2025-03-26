@@ -24,8 +24,7 @@ import RadioButton from '~/components/radios/Button.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Button from '~/components/ui/Button.vue'
 import Link from '~/components/ui/Link.vue'
-import Tabs from '~/components/ui/Tabs.vue'
-import Tab from '~/components/ui/Tab.vue'
+import Nav from '~/components/ui/Nav.vue'
 import OptionsButton from '~/components/ui/button/Options.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
@@ -60,7 +59,6 @@ const showEditModal = ref(false)
 const showSubscribeModal = ref(false)
 
 const isOwner = computed(() => store.state.auth.authenticated && object.value?.attributed_to.full_username === store.state.auth.fullUsername)
-const isPodcast = computed(() => object.value?.artist?.content_category === 'podcast')
 const isPlayable = computed(() => totalTracks.value > 0)
 const externalDomain = computed(() => {
   const parser = document.createElement('a')
@@ -147,6 +145,18 @@ const updateSubscriptionCount = (delta: number) => {
     object.value.subscriptions_count += delta
   }
 }
+
+const tabs = ref([
+  {
+    title: t('views.channels.DetailBase.link.channelOverview'),
+    to: {name: 'channels.detail', params: { id: props.id }}
+
+  },
+  {
+    title: t('views.channels.DetailBase.link.channelEpisodes'),
+    to: {name: 'channels.detail.episodes', params: { id: props.id }}
+  }
+])
 </script>
 
 <template>
@@ -353,7 +363,7 @@ const updateSubscriptionCount = (delta: number) => {
                   <template v-if="store.state.auth.availablePermissions['library']">
                     <hr>
                     <PopoverItem
-                      :to="{name: 'manage.channels.detail', params: {id: object.uuid}}"
+                      :to="{ name: 'manage.channels.detail', params: { id: object.uuid } }"
                       icon="bi-wrench"
                     >
                       {{ t('views.channels.DetailBase.link.moderation') }}
@@ -482,28 +492,13 @@ const updateSubscriptionCount = (delta: number) => {
           :limit="5"
           :show-more="true"
         />
-        <Tabs>
-          <Tab
-            :title="t('views.channels.DetailBase.link.channelOverview')"
-            :to="{name: 'channels.detail', params: {id: id}}"
-          >
-            <router-view
-              v-if="object"
-              :object="object"
-              @tracks-loaded="totalTracks = $event"
-            />
-          </Tab>
-          <Tab
-            :title="t('views.channels.DetailBase.link.channelEpisodes')"
-            :to="{name: 'channels.detail.episodes', params: {id: id}}"
-          >
-            <router-view
-              v-if="object"
-              :object="object"
-              @tracks-loaded="totalTracks = $event"
-            />
-          </Tab>
-        </Tabs>
+        <Nav v-model="tabs" />
+
+        <router-view
+          v-if="object"
+          :object="object"
+          @tracks-loaded="totalTracks = $event"
+        />
       </section>
     </template>
   </Layout>

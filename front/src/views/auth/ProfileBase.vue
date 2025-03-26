@@ -16,8 +16,7 @@ import RenderedDescription from '~/components/common/RenderedDescription.vue'
 
 import Layout from '~/components/ui/Layout.vue'
 import Section from '~/components/ui/Section.vue'
-import Tabs from '~/components/ui/Tabs.vue'
-import Tab from '~/components/ui/Tab.vue'
+import Nav from '~/components/ui/Nav.vue'
 
 interface Events {
   (e: 'updated', value: Actor): void
@@ -79,6 +78,21 @@ const fetchData = async () => {
 
 watch(props, fetchData, { immediate: true })
 const recentActivity = ref(0)
+
+const tabs = ref([{
+  title:  t('views.auth.ProfileBase.link.overview') ,
+  to:  { name: 'profile.overview', params: routerParams }
+}, {
+  title:  t('views.auth.ProfileBase.link.activity') ,
+  to:  { name: 'profile.activity', params: routerParams }
+}, ...(
+  store.state.auth.authenticated && object.value && object.value.full_username === store.state.auth.fullUsername
+    ? [{
+        title: t('views.auth.ProfileBase.link.manageUploads') ,
+        to: { name: 'profile.manageUploads', params: routerParams }
+      }]
+    : []
+)])
 </script>
 
 <template>
@@ -135,38 +149,12 @@ const recentActivity = ref(0)
         />
       </Section>
     </Layout>
-    <Tabs>
-      <Tab
-        :title="t('views.auth.ProfileBase.link.overview')"
-        :to="{name: 'profile.overview', params: routerParams}"
-      >
-        <router-view
-          :object="object"
-          @updated="fetchData"
-        />
-      </Tab>
+    <Nav v-model="tabs" />
 
-      <Tab
-        :title="t('views.auth.ProfileBase.link.activity')"
-        :to="{name: 'profile.activity', params: routerParams}"
-      >
-        <router-view
-          :object="object"
-          @updated="fetchData"
-        />
-      </Tab>
-
-      <Tab
-        v-if="store.state.auth.authenticated && object && object.full_username === store.state.auth.fullUsername"
-        :title="t('views.auth.ProfileBase.link.manageUploads')"
-        :to="{ name: 'profile.manageUploads', params: routerParams }"
-      >
-        <router-view
-          :object="object"
-          @updated="fetchData"
-        />
-      </Tab>
-    </Tabs>
+    <router-view
+      :object="object"
+      @updated="fetchData"
+    />
   </Layout>
 </template>
 

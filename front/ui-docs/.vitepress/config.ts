@@ -29,6 +29,7 @@ export default defineConfig({
               { text: 'Pagination', link: '/components/ui/pagination' },
               { text: 'Table of Contents', link: '/components/ui/toc' },
               { text: 'Tabs', link: '/components/ui/tabs' },
+              { text: 'Nav', link: '/components/ui/nav' },
             ],
           },
           {

@@ -17,9 +17,7 @@ import OptionsButton from '~/components/ui/button/Options.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import Header from '~/components/ui/Header.vue'
-import Tabs from '~/components/ui/Tabs.vue'
-import Tab from '~/components/ui/Tab.vue'
-import Button from '~/components/ui/Button.vue'
+import Nav from '~/components/ui/Nav.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import useReport from '~/composables/moderation/useReport'
@@ -86,10 +84,22 @@ watchEffect(() => {
 })
 
 const updateUploads = (count: number) => {
-  if (object.value) {
-    object.value.uploads_count += count
-  }
+  object.value = object.value
+    ? { ...object.value, uploads_count: object.value.uploads_count + count }
+    : null
 }
+
+const tabs = ref([{
+  title: t('views.library.LibraryBase.link.artists'),
+  to: { name: 'library.detail' }
+}, {
+  title: t('views.library.LibraryBase.link.albums'),
+  to: { name: 'library.detail.albums' }
+}, {
+  title: t('views.library.LibraryBase.link.tracks'),
+  to: { name: 'library.detail.tracks' }
+}
+])
 </script>
 
 <template>
@@ -177,13 +187,16 @@ const updateUploads = (count: number) => {
         <i class="bi bi-globe" />
         {{ labels.visibility.everyone }}
       </span>
-      <span class="middledot icon">
+      <span
+        v-if="object"
+        class="middledot icon"
+      >
         <i class="bi bi-music-note-list" />
         {{ t('views.library.LibraryBase.meta.tracks', object.uploads_count) }}
       </span>
-      <span v-if="object?.size">
+      <span v-if="object && 'size' in object && object.size">
         <i class="bi bi-database-fill" />
-        {{ humanSize(object?.size) }}
+        {{ humanSize(object.size) }}
       </span>
     </Layout>
 
@@ -222,40 +235,13 @@ const updateUploads = (count: number) => {
         </p>
       </div>
     </Layout>
-    <Tabs>
-      <Tab
-        :title="t('views.library.LibraryBase.link.artists')"
-        :to="{name: 'library.detail'}"
-      >
-        <router-view
-          :is-owner="isOwner"
-          :object="object"
-          @updated="fetchData"
-          @uploads-finished="updateUploads"
-        />
-      </Tab>
-      <Tab
-        :title="t('views.library.LibraryBase.link.albums')"
-        :to="{name: 'library.detail.albums'}"
-      >
-        <router-view
-          :is-owner="isOwner"
-          :object="object"
-          @updated="fetchData"
-          @uploads-finished="updateUploads"
-        />
-      </Tab>
-      <Tab
-        :title="t('views.library.LibraryBase.link.tracks')"
-        :to="{name: 'library.detail.tracks'}"
-      >
-        <router-view
-          :is-owner="isOwner"
-          :object="object"
-          @updated="fetchData"
-          @uploads-finished="updateUploads"
-        />
-      </Tab>
-    </Tabs>
+    <Nav v-model="tabs" />
+
+    <router-view
+      :is-owner="isOwner"
+      :object="object"
+      @updated="fetchData"
+      @uploads-finished="updateUploads"
+    />
   </Layout>
 </template>
