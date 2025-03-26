@@ -373,7 +373,7 @@ class UploadSerializer(serializers.ModelSerializer):
         filters=lambda context: {"actor": context["user"].actor},
     )
     privacy_level = serializers.ChoiceField(
-        choices=models.LIBRARY_PRIVACY_LEVEL_CHOICES
+        choices=models.LIBRARY_PRIVACY_LEVEL_CHOICES, required=False
     )
     channel = common_serializers.RelatedField(
         "uuid",

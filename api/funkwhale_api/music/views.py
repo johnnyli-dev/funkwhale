@@ -814,7 +814,9 @@ class UploadViewSet(
         models.Upload.objects.bulk_update(serializer.validated_data, ["library"])
 
         return Response(
-            serializers.UploadForOwnerSerializer(serializer.validated_data).data,
+            serializers.UploadForOwnerSerializer(
+                serializer.validated_data, many=True
+            ).data,
             status=200,
         )
 
