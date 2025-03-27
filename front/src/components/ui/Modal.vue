@@ -89,10 +89,7 @@ onKeyboardShortcut('escape', () => { isOpen.value = false })
               section-heading
               :class="{'destructive-header': destructive}"
             />
-            <Spacer
-              v-if="!$slots.topleft"
-              grow
-            />
+            <Spacer grow />
             <Button
               icon="bi-x-lg"
               ghost
