@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 
 import Pill from '~/components/ui/Pill.vue'
 import Button from '~/components/ui/Button.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+import Layout from '~/components/ui/Layout.vue'
 
 const current = ref({ type: 'custom', label: 'I-am-custom.-Change-me!' })
 const others = ref([
@@ -156,6 +158,28 @@ Image pills contain a small circular image on their left. These can be used for 
     <div style="background-color: #ff0" />
   </template>
   Awesome artist
+</Pill>
+
+### Reduce space between image/icon and text
+
+```vue-html{5}
+<Pill>
+  <template #image>
+    <div style="background-color: currentcolor; width: 8px; height: 8px; margin: 8px;" />
+  </template>
+  <span style="margin-left: -12px;">
+    Awesome artist
+  </span>
+</Pill>
+```
+
+<Pill>
+  <template #image>
+    <div style="background-color: currentcolor; width: 8px; height: 8px; margin: 8px;" />
+  </template>
+  <span style="margin-left: -12px;">
+    Awesome artist
+  </span>
 </Pill>
 
 ## Editable pill

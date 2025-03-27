@@ -416,6 +416,13 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
 
       <Pill
         :title="t('components.manage.library.UploadsTable.table.upload.header.importStatus')"
+        v-bind="{ [{
+          draft: 'yellow',
+          pending: 'blue',
+          finished: 'green',
+          errored: 'red',
+          skipped: 'purple'
+        }[item.import_status]]: true }"
         @click="addSearchToken('import_status', item.import_status)"
       >
         {{ item.import_status }}
@@ -424,6 +431,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
             ghost
             primary
             round
+            icon="bi-info-circle-fill"
             :title="sharedLabels.fields.import_status.label"
             @click="detailedUpload = item; showUploadDetailModal = true"
           />
