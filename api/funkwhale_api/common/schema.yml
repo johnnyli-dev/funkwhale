@@ -20288,12 +20288,16 @@ components:
         downloads_count:
           type: integer
           readOnly: true
+        subscriptions_count:
+          type: integer
+          readOnly: true
       required:
         - actor
         - artist
         - attributed_to
         - downloads_count
         - rss_url
+        - subscriptions_count
         - url
     ChannelCreate:
       type: object
@@ -25766,7 +25770,6 @@ components:
         - import_details
         - metadata
         - mimetype
-        - privacy_level
         - size
         - uuid
     UploadForOwnerRequest:
@@ -25804,7 +25807,6 @@ components:
           writeOnly: true
       required:
         - audio_file
-        - privacy_level
     Usage:
       type: object
       properties:
