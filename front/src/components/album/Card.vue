@@ -50,7 +50,10 @@ const imageUrl = computed(() => props.album.cover?.urls.original
         :album="album"
       />
     </template>
-    <Layout flex>
+    <Layout
+      flex
+      style="overflow: hidden;"
+    >
       <template
         v-for="ac in album.artist_credit"
         :key="ac.artist.id"
