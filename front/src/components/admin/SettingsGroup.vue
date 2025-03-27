@@ -110,6 +110,7 @@ const save = async () => {
   <Section
     align-left
     :h2="group.label"
+    large-section-heading
   >
     <form
       :id="group.id"
