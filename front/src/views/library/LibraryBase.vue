@@ -19,7 +19,6 @@ import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import Header from '~/components/ui/Header.vue'
 import Tabs from '~/components/ui/Tabs.vue'
 import Tab from '~/components/ui/Tab.vue'
-import Button from '~/components/ui/Button.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import useReport from '~/composables/moderation/useReport'
@@ -179,7 +178,7 @@ const updateUploads = (count: number) => {
       </span>
       <span class="middledot icon">
         <i class="bi bi-music-note-list" />
-        {{ t('views.library.LibraryBase.meta.tracks', object.uploads_count) }}
+        {{ t('views.library.LibraryBase.meta.tracks', object?.uploads_count) }}
       </span>
       <span v-if="object?.size">
         <i class="bi bi-database-fill" />
@@ -200,17 +199,12 @@ const updateUploads = (count: number) => {
         v-if="!isOwner"
       >
         <library-follow-button
-          v-if="store.state.auth.authenticated"
+          v-if="store.state.auth.authenticated && object"
           :library="object"
         />
       </div>
     </Layout>
 
-    <rendered-description
-      :content="object?.description ? {html: object?.description} : null"
-      :update-url="`channels/${object?.uuid}/`"
-      :can-update="false"
-    />
     <Layout form>
       <div class="field">
         <copy-input
