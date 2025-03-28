@@ -66,6 +66,7 @@ const { copy, isSupported: canCopy, copied } = useClipboard({ source: value, cop
   .button {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
+    margin-right: 0px !important;
   }
 }
 p.message {
