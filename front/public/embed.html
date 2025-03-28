@@ -25,7 +25,7 @@
     const id = params.get('id')
 
     // Error
-    let error = reactive({ value: false })
+    const error = reactive({ value: false })
     if (!SUPPORTED_TYPES.includes(type)) {
       error.value = `The embed widget doesn't support this media type: ${type}.`
     }
@@ -38,7 +38,7 @@
     try {
       baseUrl = new URL(baseUrl).origin
     } catch (err) {
-      console.error(err)
+      // console.error(err)
       error.value = `The embed widget couldn't read the provided instance URL: ${baseUrl}.`
     }
 
@@ -147,7 +147,7 @@
 
         // NOTE: If we already have some tracks, let's fail silently
         if (tracks.length > 0) {
-          console.error(error.value)
+          // console.error(error.value)
           error.value = false
         }
 
@@ -181,7 +181,7 @@
     // NOTE: Fetch tracks only if there is no error
     if (error.value === false) {
       fetchTracks().catch(err => {
-        console.error(err)
+        // console.error(err)
         error.value = `An unknown error occurred while loading this ${type}.`
       })
     }

@@ -403,7 +403,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
       <!-- 2. privacy_level -->
 
       <Pill
-        :title="t('components.manage.library.UploadsTable.table.upload.header.privacyLevel')"
+        :title="t('components.manage.library.UploadsTable.table.upload.header.visibility')"
         v-bind="item.privacy_level
           ? { onClick: () => addSearchToken('privacy_level', item.privacy_level as PrivacyLevel) }
           : { disabled: true }

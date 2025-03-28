@@ -100,7 +100,7 @@ const isOpen = computed({
   >
     <template #alert>
       <Alert yellow>
-        {{ `${t('components.library.FileUpload.message.tag')}
+        {{ `${t('components.library.FileUpload.message.local.tag')}
         ${t('components.library.FileUpload.link.picard')}` }}
       </Alert>
     </template>

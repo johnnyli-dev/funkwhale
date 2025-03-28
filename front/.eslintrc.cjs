@@ -19,11 +19,13 @@ module.exports = {
     ecmaVersion: 2020
   },
   plugins: [
+    'html',
     'vue'
   ],
   ignorePatterns: [
     'src/locales/*.json',
-    'dist/'
+    'dist/',
+    'stats.html'
   ],
   rules: {
     // NOTE: Nicer for the eye
