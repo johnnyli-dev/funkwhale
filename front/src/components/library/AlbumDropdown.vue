@@ -12,7 +12,6 @@ import useReport from '~/composables/moderation/useReport'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 
 import Modal from '~/components/ui/Modal.vue'
-import Button from '~/components/ui/Button.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import DangerousButton from '~/components/common/DangerousButton.vue'
