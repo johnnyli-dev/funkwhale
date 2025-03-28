@@ -116,10 +116,10 @@ const getUrl = (artist: { channel?: number; id: number }) => {
           <Input
             id="artists-search"
             ref="search"
+            v-model="query"
             name="search"
             search
             :label="t('components.manage.library.ArtistsTable.label.search')"
-            v-model="query"
             :placeholder="labels.searchPlaceholder"
           />
         </form>

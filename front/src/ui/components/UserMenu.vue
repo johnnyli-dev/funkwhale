@@ -101,7 +101,7 @@ const labels = computed(() => ({
           "
         >
           {{ store.state.ui.notifications.inbox }}
-      </div>
+        </div>
       </PopoverItem>
       <PopoverItem
         v-if="store.state.auth.authenticated"

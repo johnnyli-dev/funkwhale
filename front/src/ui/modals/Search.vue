@@ -448,7 +448,6 @@ watch(queryDebounced, search, { immediate: true })
             : ({ expand: () => openSections.add(category.type) })
         "
       >
-
         <!-- Categories that have one list-style item -->
 
         <TrackTable

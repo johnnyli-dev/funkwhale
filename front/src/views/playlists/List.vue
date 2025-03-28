@@ -260,6 +260,5 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         :pages="Math.ceil(result.count/paginateBy)"
       />
     </Section>
-
   </Layout>
 </template>

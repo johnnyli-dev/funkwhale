@@ -191,14 +191,17 @@ const markAllAsRead = async () => {
               @submit.prevent="setDisplayDate('funkwhale_support_message_display_date', funkwhaleSupportMessageDelay)"
             >
               <Layout flex>
-                <label for="funkwhale-reminder-delay" style="align-self: center;">
+                <label
+                  for="funkwhale-reminder-delay"
+                  style="align-self: center;"
+                >
                   {{ t('views.Notifications.label.reminder') }}
                 </label>
                 <select
                   id="funkwhale-reminder-delay"
+                  v-model="funkwhaleSupportMessageDelay"
                   class="ui dropdown"
                   style="margin-top: 0px;"
-                  v-model="funkwhaleSupportMessageDelay"
                 >
                   <option :value="30">
                     {{ t('views.Notifications.option.delay.30') }}
@@ -238,8 +241,8 @@ const markAllAsRead = async () => {
     <Button
       v-if="filters.is_read === false && notifications.count > 0"
       secondary
-      @click.prevent="markAllAsRead"
       icon="bi-check-all"
+      @click.prevent="markAllAsRead"
     >
       {{ t('views.Notifications.button.read') }}
     </Button>
@@ -248,13 +251,13 @@ const markAllAsRead = async () => {
 
     <Table
       v-else-if="notifications.count > 0"
-      :gridTemplateColumns="['auto', 'auto', 'auto', 'auto']"
+      :grid-template-columns="['auto', 'auto', 'auto', 'auto']"
     >
-        <notification-row
-          v-for="item in notifications.results"
-          :key="item.id"
-          :initial-item="item"
-        />
+      <notification-row
+        v-for="item in notifications.results"
+        :key="item.id"
+        :initial-item="item"
+      />
     </Table>
     <p v-else-if="additionalNotifications === 0">
       {{ t('views.Notifications.empty.notifications') }}

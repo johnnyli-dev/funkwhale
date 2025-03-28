@@ -115,10 +115,10 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
           <Input
             id="libraries-search"
             ref="search"
+            v-model="query"
             name="search"
             search
             :label="t('components.manage.library.LibrariesTable.label.search')"
-            v-model="query"
             :placeholder="labels.searchPlaceholder"
           />
         </form>

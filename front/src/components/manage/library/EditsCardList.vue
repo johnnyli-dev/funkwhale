@@ -171,11 +171,11 @@ const getCurrentState = (target?: StateTarget): ReviewState => {
       <div class="ui field">
         <form @submit.prevent="query = search.value">
           <Input
-            search
             id="search-edits"
             ref="search"
-            name="search"
             v-model="query"
+            search
+            name="search"
             :label="t('components.manage.library.EditsCardList.label.search')"
             autofocus
             :placeholder="labels.searchPlaceholder"
@@ -266,9 +266,9 @@ const getCurrentState = (target?: StateTarget): ReviewState => {
     @refresh="fetchData()"
   />
   <Pagination
-  v-if="result && result.count > paginateBy"
-  v-model:page="page"
-  :pages="Math.ceil(result.count / paginateBy)"
+    v-if="result && result.count > paginateBy"
+    v-model:page="page"
+    :pages="Math.ceil(result.count / paginateBy)"
   />
 
   <span v-if="result && result.results.length > 0">

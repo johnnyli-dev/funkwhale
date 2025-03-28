@@ -142,8 +142,14 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
 </script>
 
 <template>
-  <Layout form class="ui form">
-    <Layout stack class="fields">
+  <Layout
+    form
+    class="ui form"
+  >
+    <Layout
+      stack
+      class="fields"
+    >
       <div class="field">
         <Input
           id="search"
@@ -154,7 +160,7 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
         />
       </div>
       <Layout flex>
-        <Spacer grow/>
+        <Spacer grow />
         <div class="field">
           <label for="import-status">
             {{ t('views.content.libraries.FilesTable.label.importStatus') }}

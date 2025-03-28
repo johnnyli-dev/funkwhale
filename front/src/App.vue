@@ -105,7 +105,10 @@ store.dispatch('auth/fetchUser')
       </transition>
     </RouterView>
   </div>
-  <AudioPlayer class="funkwhale" v-bind="color({}, ['default', 'solid'])()" />
+  <AudioPlayer
+    class="funkwhale"
+    v-bind="color({}, ['default', 'solid'])()"
+  />
   <ServiceMessages />
   <LanguagesModal />
   <ShortcutsModal />

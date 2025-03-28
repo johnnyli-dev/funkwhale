@@ -124,7 +124,7 @@ const getUrl = (code: string) => store.getters['instance/absoluteUrl'](router.re
           </tr>
         </tbody>
       </table>
-      <Spacer :size="8"/>
+      <Spacer :size="8" />
       <Button
         destructive
         icon="bi-trash"

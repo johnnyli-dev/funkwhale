@@ -109,10 +109,10 @@ const labels = computed(() => ({
           <Input
             id="tracks-search"
             ref="search"
+            v-model="query"
             name="search"
             search
             :label="t('components.manage.library.TracksTable.label.search')"
-            v-model="query"
             :placeholder="labels.searchPlaceholder"
           />
         </form>

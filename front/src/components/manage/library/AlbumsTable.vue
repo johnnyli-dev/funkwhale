@@ -112,10 +112,10 @@ const labels = computed(() => ({
           <Input
             id="albums-search"
             ref="search"
+            v-model="query"
             name="search"
             search
             :label="t('components.manage.library.AlbumsTable.label.search')"
-            v-model="query"
             :placeholder="labels.searchPlaceholder"
           />
         </form>

@@ -296,7 +296,10 @@ if (!isWebGLSupported) {
             </template>
           </h2>
           <span>
-            <Layout flex gap-8>
+            <Layout
+              flex
+              gap-8
+            >
               <template
                 v-for="ac in currentTrack.artistCredit"
                 :key="ac.artist.id"

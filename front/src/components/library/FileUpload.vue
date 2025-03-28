@@ -491,7 +491,7 @@ const isServerDisclosureOpen = ref(false)
 
     <!-- Retry row -->
     <template v-if="retryableFiles.length > 1">
-      <b> </b>
+      <b />
       <b />
       <b />
       <b>
