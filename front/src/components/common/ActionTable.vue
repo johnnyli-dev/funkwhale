@@ -223,7 +223,7 @@ const gridColumns = computed(() => {
         >
           <label for="actions-select">{{ t('components.common.ActionTable.label.actions') }}</label>
           <Layout
-            flex 
+            flex
             class="ui form"
           >
             <select
