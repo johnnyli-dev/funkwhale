@@ -33,7 +33,7 @@ const { copy, isSupported: canCopy, copied } = useClipboard({ source: value, cop
   </p>
   <Input
     :id="id"
-    :value="value"
+    v-model="value"
     readonly
     :name="id"
     type="text"
