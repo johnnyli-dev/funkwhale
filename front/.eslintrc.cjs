@@ -22,7 +22,8 @@ module.exports = {
     'vue'
   ],
   ignorePatterns: [
-    'src/locales/*.json'
+    'src/locales/*.json',
+    'dist/'
   ],
   rules: {
     // NOTE: Nicer for the eye
