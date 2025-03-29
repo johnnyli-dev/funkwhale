@@ -11,6 +11,7 @@ import Layout from '~/components/ui/Layout.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
+import Alert from '~/components/ui/Alert.vue'
 
 const { t } = useI18n()
 
