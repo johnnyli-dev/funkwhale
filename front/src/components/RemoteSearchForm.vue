@@ -231,6 +231,7 @@ watch(() => props.initialId, () => {
       name="object-id"
       :label="labels.fieldLabel"
       :placeholder="labels.fieldPlaceholder"
+      style="width: 100%;"
       required
     />
 
