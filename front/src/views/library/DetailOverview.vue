@@ -19,14 +19,6 @@ defineProps<Props>()
 
 <template>
   <section>
-    <template v-if="store.getters['ui/layoutVersion'] === 'small'">
-      <rendered-description
-        :content="object.description ? {html: object.description} : null"
-        :update-url="`channels/${object.uuid}/`"
-        :can-update="false"
-      />
-      <div class="ui hidden divider" />
-    </template>
     <artist-widget
       :key="object.uploads_count"
       ref="artists"
