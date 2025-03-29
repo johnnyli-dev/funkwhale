@@ -120,7 +120,7 @@ watch(() => store.state.moderation.lastUpdate, fetchData)
 
 const reloadWidget = () => (widgetKey.value = new Date().toLocaleString())
 
-watch([page, tags, q], fetchData)
+watch([page, tags, q, ordering, orderingDirection,], fetchData)
 
 const search = () => {
   page.value = 1

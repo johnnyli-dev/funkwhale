@@ -91,7 +91,7 @@ const store = useStore()
 const isAuthenticated = computed(() => store.state.auth.authenticated)
 const hasFavorites = computed(() => store.state.favorites.count > 0)
 
-watch([page, q, () => props.scope], fetchData)
+watch([page, q, ordering, orderingDirection, () => props.scope], fetchData)
 fetchData()
 
 const search = () => {

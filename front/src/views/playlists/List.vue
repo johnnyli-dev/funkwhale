@@ -90,7 +90,7 @@ const fetchData = async () => {
     isLoading.value = false
   }
 }
-watch([page, q, () => props.scope], fetchData)
+watch([page, q, ordering, orderingDirection, () => props.scope], fetchData)
 fetchData()
 
 const search = () => {
