@@ -248,7 +248,7 @@ const current = computed(() => (
     <Layout
       flex
       no-wrap
-      gap-4
+      no-gap
       :class="$style.container"
       v-bind="color(props, ['solid', 'interactive', 'secondary'])()"
     >
