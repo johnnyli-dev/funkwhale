@@ -24,7 +24,7 @@ const getRoute = (ac: ArtistCredit) => {
 </script>
 
 <template>
-  <Layout flex>
+  <Layout flex gap-8>
     <template
       v-for="ac in props.artistCredit"
       :key="ac.artist.id"
@@ -43,11 +43,13 @@ const getRoute = (ac: ArtistCredit) => {
             <i
               v-else
               class="bi bi-person-circle"
+              style="font-size: 24px;"
             />
           </template>
           {{ ac.credit }}
         </Pill>
       </router-link>
+      <span>{{ ac.joinphrase }}</span>
     </template>
   </Layout>
 </template>
