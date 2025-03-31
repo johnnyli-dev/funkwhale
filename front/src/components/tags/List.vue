@@ -38,7 +38,7 @@ const tags = computed(() => {
 <template>
   <Layout
     flex
-    gap-8
+    gap-16
     class="component-tags-list"
   >
     <router-link
@@ -46,6 +46,7 @@ const tags = computed(() => {
       :key="tag"
       :to="{name: props.detailRoute, params: { id: tag } }"
       :class="props.labelClasses"
+      style="text-decoration: none;"
     >
       <Pill raised>
         {{ `#${truncate(tag, props.truncateSize)}` }}

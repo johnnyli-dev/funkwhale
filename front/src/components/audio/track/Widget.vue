@@ -186,6 +186,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
             <span v-if="ac.joinphrase">{{ ac.joinphrase }}</span>
           </span>
         </div>
+        <Spacer :size="8" />
         <TagsList
           label-classes="tiny"
           :truncate-size="20"

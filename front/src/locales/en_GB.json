@@ -1866,13 +1866,18 @@
       },
       "TagDetail": {
         "header": {
+          "albums": "Albums",
+          "artists": "Artists",
           "channels": "Channels",
           "tracks": "Tracks"
         },
         "link": {
-          "albums": "Albums",
-          "artists": "Artists",
-          "moderation": "Open in moderation interface"
+          "albums": "View all Albums with this tag",
+          "artists": "View all Artists with this tag",
+          "channels": "View all Channels with this tag",
+          "django": "View in Django's admin",
+          "localProfile": "Open local profile",
+          "tracks": "View all Tracks with this tag"
         }
       },
       "TagSelector": {
@@ -3589,13 +3594,6 @@
             "activity": "Activity",
             "audioContent": "Audio content",
             "tagData": "Tag data"
-          },
-          "link": {
-            "albums": "Albums",
-            "artists": "Artists",
-            "django": "View in Django's admin",
-            "localProfile": "Open local profile",
-            "tracks": "Tracks"
           },
           "modal": {
             "delete": {

@@ -79,6 +79,7 @@ watch(
 <template>
   <Section
     align-left
+    columns-per-item=1
     :h2="title"
   >
     <Loader

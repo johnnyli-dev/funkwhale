@@ -78,7 +78,7 @@ watch(
   <Section
     align-left
     :h2="title"
-    :columns-per-item="3"
+    :columns-per-item="1"
   >
     <inline-search-bar
       v-if="search"

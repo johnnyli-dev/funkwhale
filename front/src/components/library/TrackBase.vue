@@ -354,7 +354,7 @@ watch(showDeleteModal, (newValue) => {
             {{ momentFormat(new Date(track.creation_date), 'LL') }}
           </time>
       </Layout>
-      <Spacer :size="32" />
+      <Spacer :size=16 />
 
       <Modal
         v-if="isEmbedable"
