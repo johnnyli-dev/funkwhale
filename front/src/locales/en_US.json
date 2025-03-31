@@ -529,9 +529,6 @@
           "previous": "Previous track"
         }
       },
-      "PlaylistCard": {
-        "title": "Updated on {date}"
-      },
       "Search": {
         "empty": {
           "noAlbums": "No album matched your query",

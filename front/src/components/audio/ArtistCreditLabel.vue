@@ -13,6 +13,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
+// TODO: Fix getRoute
 const getRoute = (ac: ArtistCredit) => {
   return {
     name: ac.artist.channel ? 'channels.detail' : 'library.artists.detail',
@@ -32,6 +33,7 @@ const getRoute = (ac: ArtistCredit) => {
       <router-link
         :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
         @click.stop.prevent=""
+        class="username"
       >
         <Pill>
           <template #image>
@@ -53,3 +55,9 @@ const getRoute = (ac: ArtistCredit) => {
     </template>
   </Layout>
 </template>
+
+<style lang="scss" scoped>
+a.username {
+  text-decoration: none;
+}
+</style>

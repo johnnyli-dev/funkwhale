@@ -6,6 +6,7 @@ import { computed } from 'vue'
 import { truncate } from '~/utils/filters'
 
 import Link from '~/components/ui/Link.vue'
+import Pill from '~/components/ui/Pill.vue'
 
 interface Props {
   actor: Actor
@@ -54,29 +55,30 @@ const url = computed(() => {
 </script>
 
 <template>
-  <Link
+  <router-link
     :to="url"
-    :title="actor?.full_username"
     class="username"
-    :solid="!discrete"
-    :secondary="!discrete"
-    :round="!discrete"
+    @click.stop.prevent=""
   >
-    <span class="center">
-      <actor-avatar
-        v-if="avatar"
-        :actor="actor"
-      />
-      <slot>{{ repr }}</slot>
-    </span>
-  </Link>
+    <Pill>
+      <template #image>
+        <actor-avatar
+          v-if="avatar"
+          :actor="actor"
+        />
+        <i
+          v-else
+          class="bi bi-person-circle"
+          style="font-size: 24px;"
+        />
+      </template>
+      {{ repr }}
+    </Pill>
+  </router-link>
 </template>
 
 <style lang="scss" scoped>
 a.username {
-  span.center {
-    display: flex;
-    align-items: center;
-  }
+  text-decoration: none;
 }
 </style>

@@ -4,11 +4,12 @@
   },
   "vui": {
     "radio": "Radio",
-    "by-user": "by {'@'}{username}",
+    "by-user": "by {username}",
     "go-to": "Go to",
     "pagination": {
-      "previous": "Previous",
-      "next": "Next"
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page"
     },
     "albums": "{n} album | {n} albums",
     "tracks": "{n} track | {n} tracks",
@@ -2812,6 +2813,7 @@
     },
     "playlists": {
       "Card": {
+        "title": "Updated on {date}",
         "meta": {
           "tracks": "No tracks | {n} track | {n} tracks"
         }
@@ -2945,13 +2947,6 @@
         "button": {
           "more": "Show 1 more tag | Show {n} more tags"
         }
-      }
-    },
-    "vui": {
-      "Pagination": {
-        "label": "Pagination",
-        "next": "Next Page",
-        "previous": "Previous Page"
       }
     }
   },

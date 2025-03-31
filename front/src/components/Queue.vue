@@ -18,6 +18,7 @@ import { useI18n } from 'vue-i18n'
 import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import PlayerControls from '~/components/audio/PlayerControls.vue'
+import ActorLink from '~/components/audio/ArtistCreditLabel.vue'
 
 import VirtualList from '~/components/vui/list/VirtualList.vue'
 import QueueItem from '~/components/QueueItem.vue'
@@ -27,6 +28,7 @@ import Spacer from '~/components/ui/Spacer.vue'
 import Link from '~/components/ui/Link.vue'
 import Button from '~/components/ui/Button.vue'
 import Pill from '~/components/ui/Pill.vue'
+import ArtistCreditLabel from '~/components/audio/ArtistCreditLabel.vue'
 
 const MilkDrop = defineAsyncComponent(() => import('~/components/audio/visualizer/MilkDrop.vue'))
 
@@ -296,35 +298,9 @@ if (!isWebGLSupported) {
             </template>
           </h2>
           <span>
-            <Layout
-              flex
-              gap-8
-            >
-              <template
-                v-for="ac in currentTrack.artistCredit"
-                :key="ac.artist.id"
-              >
-                <router-link
-                  :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
-                  @click.stop.prevent=""
-                >
-                  <Pill>
-                    <template #image>
-                      <img
-                        v-if="ac.artist.cover"
-                        v-lazy="ac.artist.cover?.urls.small_square_crop"
-                      >
-                      <i
-                        v-else
-                        class="bi bi-person-circle"
-                      />
-                    </template>
-                    {{ ac.credit ?? t('components.Queue.meta.unknownArtist') }}
-                  </Pill>
-                </router-link>
-                <span>{{ ac.joinphrase }}</span>
-              </template>
-            </Layout>
+            <ArtistCreditLabel
+              :artist-credit="currentTrack.artistCredit || undefined"
+            />
           </span>
           <div
             v-if="currentTrack && errored"

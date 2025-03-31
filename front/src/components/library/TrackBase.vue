@@ -334,8 +334,7 @@ watch(showDeleteModal, (newValue) => {
       </Layout>
 
       <hr>
-      <Layout flex>
-        <div>
+      <Layout flex gap-8>
           <span v-if="track.attributed_to">
             {{ t('components.library.TrackBase.subtitle.with-uploader') }}
           </span>
@@ -354,8 +353,8 @@ watch(showDeleteModal, (newValue) => {
           >
             {{ momentFormat(new Date(track.creation_date), 'LL') }}
           </time>
-        </div>
       </Layout>
+      <Spacer :size="32" />
 
       <Modal
         v-if="isEmbedable"

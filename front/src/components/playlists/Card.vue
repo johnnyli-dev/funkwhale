@@ -12,6 +12,7 @@ import { useI18n } from 'vue-i18n'
 import moment from 'moment'
 
 import Card from '~/components/ui/Card.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import ActorLink from '~/components/common/ActorLink.vue'
 
 interface Props {
@@ -59,7 +60,7 @@ const goToPlaylist = () => {
 
 const updatedTitle = computed(() => {
   const date = momentFormat(new Date(props.playlist.modification_date ?? '1970-01-01'))
-  return t('components.audio.PlaylistCard.title', { date })
+  return t('components.playlists.Card.title', { date })
 })
 const updatedAgo = computed(() => moment(props.playlist.modification_date).fromNow())
 </script>
@@ -93,6 +94,7 @@ const updatedAgo = computed(() => moment(props.playlist.modification_date).fromN
     <template #default>
       <div class="playlist-meta">
         <span>{{ t('vui.by-user') }}</span>
+        <Spacer :size="8" />
         <ActorLink
           :actor="playlist.actor"
           :avatar="false"

@@ -358,7 +358,8 @@ const current = computed(() => (
     display: block;
     appearance: none;
     background: transparent;
-    outline: transparent;
+    outline: 0px transparent;
+    border: 0px;
 
     font-size: 12px;
     line-height: 16px;
@@ -366,8 +367,8 @@ const current = computed(() => (
     border-radius: 100vh;
 
     // Negative margins for increased interactive area; visual correction for rounded shape
-    margin: -5px -7px;
-    padding: 5px;
+    margin: -4px -4px;
+    padding: 0px;
 
     border-radius: 100vh;
 
