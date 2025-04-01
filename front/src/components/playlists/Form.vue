@@ -152,6 +152,16 @@ const submit = async () => {
         :label="t('components.playlists.Form.label.visibility')"
       />
     </div>
+    <!-- TODO: Add description to model and types -->
+    <div class="field">
+      <Textarea
+        v-model="playlist?.description"
+        :label="t('components.playlists.Form.label.description')"
+        :placeholder="t('components.playlists.Form.placeholder.description')"
+        :rows="3"
+        :max-length="500"
+        />
+    </div>
     <div class="field">
       <span id="updatePlaylistLabel" />
       <Button

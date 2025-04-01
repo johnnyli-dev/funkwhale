@@ -147,9 +147,10 @@ const deletePlaylist = async () => {
         >
       </div>
       <Layout
-        stack
-        style="flex: 1; gap: 8px;"
+      stack
+      style="flex: 1; gap: 8px;"
       >
+        <Spacer />
         <h1>{{ playlist.name }}</h1>
         <div class="meta">
           {{ playlist.tracks_count }}
@@ -157,7 +158,7 @@ const deletePlaylist = async () => {
           <i class="bi bi-dot" />
           <Duration :seconds="playlist.duration" />
         </div>
-        <div class="meta">
+        <Layout flex gap-8>
           <!-- TODO: Translations -->
           by
           <ActorLink
@@ -170,7 +171,12 @@ const deletePlaylist = async () => {
           <HumanDate
             :date="playlist.modification_date"
           />
-        </div>
+        </Layout>
+        <RenderedDescription
+          :description="playlist.description"
+          :max-length="200"
+          :show-more="true"
+        />
         <Layout
           flex
           class="header-buttons"

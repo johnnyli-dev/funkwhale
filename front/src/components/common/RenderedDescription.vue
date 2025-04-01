@@ -35,7 +35,7 @@ const props = withDefaults(defineProps<Props>(), {
   canUpdate: true,
   fetchHtml: false,
   permissive: false,
-  truncateLength: 150
+  truncateLength: 200
 })
 
 const preview = ref('')
@@ -100,7 +100,7 @@ const submit = async () => {
       <a
         v-if="showMore === false"
         class="more"
-        style="float: right; margin-top: -32px; color: var(--fw-primary);"
+        style="align-self:end; color: var(--fw-primary);"
         href=""
         @click.stop.prevent="showMore = true"
       >
@@ -109,7 +109,7 @@ const submit = async () => {
       <a
         v-else
         class="more"
-        style="float: right; margin-top: -32px; color: var(--fw-primary);"
+        style="align-self:end; color: var(--fw-primary);"
         href=""
         @click.stop.prevent="showMore = false"
       >
