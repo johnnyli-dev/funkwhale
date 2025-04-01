@@ -50,8 +50,6 @@ const page = usePage()
 
 const tags = useRouteQuery<string[]>('tag', [], { transform: (param: string | string[] | null) => (param === null ? [] : Array.isArray(param) ? param : [param]).filter(p => p.trim() !== '') })
 
-const tagList = useTags(tags)
-
 const q = useRouteQuery('query', '')
 const query = ref(q.value ?? '')
 syncRef(q, query, { direction: 'ltr' })
@@ -153,9 +151,12 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         autofocus
         :placeholder="labels.searchPlaceholder"
       />
-      {{ tagList }}
       <Pills
-        v-model="tagList"
+        :get="model => { tags = model.currents.map(({ label }) => label) }"
+        :set="model => ({
+          ...model,
+          currents: tags.map(tag => ({ type: 'custom' as const, label: tag })),
+        })"
         :label="t('components.library.Albums.label.tags')"
         style="max-width: 150px;"
       />

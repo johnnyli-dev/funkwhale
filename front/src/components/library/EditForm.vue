@@ -294,7 +294,11 @@ const resetField = (fieldId: string) => {
           <Pills
             :id="fieldConfig.id"
             ref="tags"
-            v-model="values[fieldConfig.id]"
+            :get="model => { values[fieldConfig.id] = model.currents.map(({ label }) => label) }"
+            :set="model => ({
+              ...model,
+              currents: (values[fieldConfig.id] as string[]).map(tag => ({ type: 'custom' as const, label: tag })),
+            })"
             :label="fieldConfig.label"
             required="fieldConfig.required"
           >

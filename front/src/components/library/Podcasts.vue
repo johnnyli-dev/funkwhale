@@ -61,8 +61,6 @@ const submittable = ref(false)
 
 const tags = useRouteQuery<string[]>('tag', [])
 
-const tagList = useTags(tags)
-
 computed(() => ({
   currents: [].map(tag => ({ type: 'custom' as const, label: tag })),
   others: tags.value.map(tag => ({ type: 'custom' as const, label: tag }))
@@ -156,7 +154,7 @@ const { to: upload } = useModal('upload')
       :h1="t('components.library.Podcasts.header.browse')"
       :action="{
         text: t('views.channels.SubscriptionsList.link.addNew'),
-        onClick: ()=> channelIsOpen = true,
+        onClick: () => { channelIsOpen = true },
         icon: 'bi-plus',
         primary: true
       }"
@@ -177,7 +175,11 @@ const { to: upload } = useModal('upload')
         :placeholder="labels.searchPlaceholder"
       />
       <Pills
-        v-model="tagList"
+        :get="model => { tags = model.currents.map(({ label }) => label) }"
+        :set="model => ({
+          ...model,
+          currents: tags.map(tag => ({ type: 'custom' as const, label: tag })),
+        })"
         :label="t('components.library.Podcasts.label.tags')"
         style="max-width: 150px;"
       />
