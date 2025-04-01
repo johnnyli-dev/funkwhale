@@ -247,7 +247,7 @@ const moderationNotifications = computed(() =>
         <Spacer grow />
       </div>
 
-      <nav style="display:contents;">
+      <nav style="display:grid;">
         <Link
           to="/library"
           ghost
