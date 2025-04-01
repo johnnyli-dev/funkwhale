@@ -46,7 +46,7 @@ export type ContentCategory = 'podcast' | 'music'
 
 // Use backend-defined schema types
 
-export type Actor = components['schemas']['APIActor']
+export type Actor = components['schemas']['FullActor']
 export type Activity = components['schemas']['Activity']
 export type Album = components['schemas']['Album']
 export type ArtistCredit = components['schemas']['ArtistCredit']

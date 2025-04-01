@@ -1200,7 +1200,8 @@
           "copy": "Copy"
         },
         "message": {
-          "success": "Text copied to clipboard!"
+          "success": "Text copied to clipboard!",
+          "fail": "Failed to copy text to clipboard, maybe your browser doesn't support this feature."
         }
       },
       "DangerousButton": {
