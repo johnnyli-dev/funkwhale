@@ -172,7 +172,8 @@ const remove = async () => {
         >
         <Layout
           stack
-          style="flex: 1; gap: 8px;"
+          no-gap
+          style="flex: 1;"
         >
           <h1 style="margin-top: 64px; margin-bottom: 8px;">
             {{ object.title }}
