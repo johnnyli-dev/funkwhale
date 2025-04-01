@@ -22,7 +22,8 @@ const { charLimit = Infinity, placeholder = '', initialLines: minLines = 3, ...p
 const model = defineModel<string>({ required: true })
 
 const { undo, redo, commit: commitHistory, last } = useManualRefHistory(model)
-const { textarea, triggerResize } = useTextareaAutosize({ input: model })
+const textarea = ref()
+const { triggerResize } = useTextareaAutosize({ input: model, element: textarea })
 
 const commit = () => {
   triggerResize()
