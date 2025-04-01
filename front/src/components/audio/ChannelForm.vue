@@ -46,11 +46,6 @@ const newValues = reactive({
   metadata: { ...(props.object?.metadata ?? {}) } as Channel['metadata']
 })
 
-const tagList = computed(() => ({
-  currents: newValues.tags.map(tag => ({ type: 'custom' as const, label: tag })),
-  others: [].map(tag => ({ type: 'custom' as const, label: tag }))
-}))
-
 // If props has an object, then this form edits, else it creates
 // TODO: rename to `process : 'creating' | 'editing'`
 const creating = computed(() => props.object === null)
@@ -257,7 +252,11 @@ defineExpose({
           </attachment-input>
         </div>
         <Pills
-          v-model="tagList"
+          :get="model => { newValues.tags = model.currents.map(({ label }) => label) }"
+          :set="model => ({
+            currents: newValues.tags.map(tag => ({ type: 'custom' as const, label: tag })),
+            others: [].map(tag => ({ type: 'custom' as const, label: tag }))
+          })"
           :label="t('components.audio.ChannelForm.label.tags')"
         />
         <div

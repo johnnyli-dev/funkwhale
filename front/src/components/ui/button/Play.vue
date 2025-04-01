@@ -10,7 +10,7 @@ const play = defineEmits(['play'])
     class="play-button"
     shadow
     round
-    @click="play()"
+    @click="$emit('play')"
   />
 </template>
 

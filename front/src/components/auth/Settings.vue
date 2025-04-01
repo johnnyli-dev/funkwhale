@@ -3,9 +3,8 @@ import type { BackendError, Application, PrivacyLevel } from '~/types'
 import type { $ElementType } from 'utility-types'
 
 import axios from 'axios'
-import $ from 'jquery'
 
-import { computed, reactive, ref, onMounted } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useStore } from '~/store'

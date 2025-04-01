@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Actor } from '~/types'
+import type { components } from '~/generated/types'
 import { computed } from 'vue'
 
 import { useI18n } from 'vue-i18n'
@@ -15,7 +15,7 @@ interface Events {
 }
 
 interface Props {
-  actor: Actor
+  actor: components['schemas']['FullActor']
 }
 
 const emit = defineEmits<Events>()

@@ -26,8 +26,9 @@ const currentIndex = computed(() =>
   tabs.findIndex(({ title }) => title === actualCurrentTitle.value)
 )
 
-watch(() => tabs.length, (_, from) => {
-  if (from === 0) {
+// select first tab
+watch(tabs, () => {
+  if (tabs.length === 1) {
     currentTitle.value = tabs[0].title
   }
 })
@@ -43,7 +44,7 @@ watch(() => tabs.length, (_, from) => {
         ghost
         :class="{ 'is-active': actualCurrentTitle === tab.title }"
         v-bind="tab"
-        :on-click="() => { currentTitle = tab.title }"
+        :on-click="'to' in tab ? undefined : () => { currentTitle = tab.title }"
         class="tabs-item"
         @keydown.left="currentTitle = tabs[(currentIndex - 1 + tabs.length) % tabs.length].title"
         @keydown.right="currentTitle = tabs[(currentIndex + 1) % tabs.length].title"

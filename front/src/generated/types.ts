@@ -8437,6 +8437,7 @@ export interface components {
             channel?: string;
             /** @default pending */
             import_status: components["schemas"]["ImportStatusEnum"];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
             import_metadata?: unknown;
             import_reference?: string;
             source?: string | null;
@@ -8827,6 +8828,11 @@ export interface components {
             extension: string;
             readonly is_local: boolean;
         };
+        UploadBulkUpdateRequest: {
+            /** Format: uuid */
+            uuid: string;
+            privacy_level: components["schemas"]["LibraryPrivacyLevelEnum"];
+        };
         UploadForOwner: {
             /** Format: uuid */
             readonly uuid: string;
@@ -8844,6 +8850,7 @@ export interface components {
             readonly import_date: string | null;
             /** @default pending */
             import_status: components["schemas"]["ImportStatusEnum"];
+            privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
             readonly import_details: unknown;
             import_metadata?: unknown;
             import_reference?: string;
@@ -8857,6 +8864,7 @@ export interface components {
             channel?: string;
             /** @default pending */
             import_status: components["schemas"]["ImportStatusEnum"];
+            privacy_level: components["schemas"]["LibraryPrivacyLevelEnum"];
             import_metadata?: unknown;
             import_reference?: string;
             source?: string | null;
@@ -15694,12 +15702,12 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: {
+        requestBody: {
             content: {
-                "application/json": components["schemas"]["PatchedUploadForOwnerRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedUploadForOwnerRequest"];
-                "multipart/form-data": components["schemas"]["PatchedUploadForOwnerRequest"];
-                "application/activity+json": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/json": components["schemas"]["UploadBulkUpdateRequest"][];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadBulkUpdateRequest"][];
+                "multipart/form-data": components["schemas"]["UploadBulkUpdateRequest"][];
+                "application/activity+json": components["schemas"]["UploadBulkUpdateRequest"][];
             };
         };
         responses: {
@@ -22863,12 +22871,12 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: {
+        requestBody: {
             content: {
-                "application/json": components["schemas"]["PatchedUploadForOwnerRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedUploadForOwnerRequest"];
-                "multipart/form-data": components["schemas"]["PatchedUploadForOwnerRequest"];
-                "application/activity+json": components["schemas"]["PatchedUploadForOwnerRequest"];
+                "application/json": components["schemas"]["UploadBulkUpdateRequest"][];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadBulkUpdateRequest"][];
+                "multipart/form-data": components["schemas"]["UploadBulkUpdateRequest"][];
+                "application/activity+json": components["schemas"]["UploadBulkUpdateRequest"][];
             };
         };
         responses: {

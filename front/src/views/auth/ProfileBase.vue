@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { Actor } from '~/types'
+import type { components } from '~/generated/types'
 
 import { onBeforeRouteUpdate } from 'vue-router'
 import { computed, ref, watch } from 'vue'
+import { useClipboard } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 import { hashCode, intToRGB } from '~/utils/color'
@@ -15,11 +16,13 @@ import useReport from '~/composables/moderation/useReport'
 import RenderedDescription from '~/components/common/RenderedDescription.vue'
 
 import Layout from '~/components/ui/Layout.vue'
-import Section from '~/components/ui/Section.vue'
+import Header from '~/components/ui/Header.vue'
+import Button from '~/components/ui/Button.vue'
 import Nav from '~/components/ui/Nav.vue'
+import Alert from '~/components/ui/Alert.vue'
 
 interface Events {
-  (e: 'updated', value: Actor): void
+  (e: 'updated', value: components['schemas']['FullActor']): void
 }
 
 interface Props {
@@ -35,8 +38,7 @@ const props = withDefaults(defineProps<Props>(), {
 const { report, getReportableObjects } = useReport()
 const store = useStore()
 
-// We are working either with an Actor or null
-const object = ref<Actor | null>(null)
+const object = ref<components['schemas']['FullActor'] | null>(null)
 
 const actorColor = computed(() => intToRGB(hashCode(object.value?.full_username)))
 const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.value}` }))
@@ -79,6 +81,8 @@ const fetchData = async () => {
 watch(props, fetchData, { immediate: true })
 const recentActivity = ref(0)
 
+const { copy, copied, isSupported } = useClipboard()
+
 const tabs = ref([{
   title:  t('views.auth.ProfileBase.link.overview') ,
   to:  { name: 'profile.overview', params: routerParams }
@@ -86,7 +90,7 @@ const tabs = ref([{
   title:  t('views.auth.ProfileBase.link.activity') ,
   to:  { name: 'profile.activity', params: routerParams }
 }, ...(
-  store.state.auth.authenticated && object.value && object.value.full_username === store.state.auth.fullUsername
+  store.state.auth.authenticated && object.value?.full_username === store.state.auth.fullUsername
     ? [{
         title: t('views.auth.ProfileBase.link.manageUploads') ,
         to: { name: 'profile.manageUploads', params: routerParams }
@@ -101,54 +105,84 @@ const tabs = ref([{
     stack
     main
   >
-    <Layout flex>
-      <!-- Profile Picture -->
-      <img
-        v-if="object?.icon"
-        v-lazy="store.getters['instance/absoluteUrl'](object.icon.urls.large_square_crop)"
-        alt=""
-        class="avatar"
-      >
-      <span
-        v-else
-        :style="defaultAvatarStyle"
-        class="ui avatar circular label"
-      >
-        {{ store.state.auth.profile?.full_username?.[0] || "" }}
-      </span>
-      <!-- TODO: Translate Edit Link -->
-      <Section
-        :h1="props.username"
-        :action="{
-          text:'Edit profile',
-          to:'/settings',
-          primary: true,
-          solid: true,
-          icon: 'bi-pencil-fill'
-        }"
-        style="margin-top: 58px;"
-      >
+    <!-- TODO: Translate Edit Link -->
+    <Header
+      :h1="props.username"
+      :action="{
+        text:'Edit profile',
+        to:'/settings',
+        primary: true,
+        solid: true,
+        icon: 'bi-pencil-fill'
+      }"
+      style="margin-top: 58px;"
+      page-heading
+    >
+      <template #image>
+        <img
+          v-if="object?.user.avatar"
+          v-lazy="store.getters['instance/absoluteUrl'](object.user.avatar.urls.large_square_crop)"
+          alt=""
+          class="avatar"
+        >
+        <span
+          v-else
+          :style="defaultAvatarStyle"
+          class="ui avatar circular label"
+        >
+          {{ store.state.auth.profile?.full_username?.[0] || "" }}
+        </span>
+      </template>
+      <Layout flex>
         <span style="grid-column: 1 / -1">
           {{ object?.full_username }}
-          <i
-            class="bi bi-copy"
+          <Button
+            icon="bi-copy"
             style="margin-left: 8px;"
+            :aria-label="t('views.auth.ProfileBase.copyUsername')"
+            :title="t('components.common.CopyInput.button.copy')"
+            ghost
+            secondary
+            @click="copy(fullUsername)"
           />
         </span>
+        <Alert
+          v-if="isSupported && copied"
+          green
+        >
+          <Layout flex>
+            <i class="bi bi-check" />
+            {{ t('components.common.CopyInput.message.success') }}
+          </Layout>
+        </Alert>
+        <Alert
+          v-else-if="!isSupported && copied"
+          red
+        >
+          <Layout flex>
+            <i class="bi bi-x" />
+            {{ t('components.common.CopyInput.message.fail') }}
+          </Layout>
+        </Alert>
+      </Layout>
+      <Layout
+        flex
+        no-gap
+      >
         <RenderedDescription
-          style="grid-column: 1 / -1"
-          :content="object?.summary? {text: object.summary} : null"
+          :content="{ html: object?.summary.html || '' }"
           :field-name="'summary'"
           :update-url="`users/${store.state.auth.username}/`"
           :can-update="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
+          :truncate-length="100"
           @updated="emit('updated', $event)"
         />
-        <UserFollowButton
-          v-if="store.state.auth.authenticated && object && object.full_username !== store.state.auth.fullUsername"
-          :actor="object"
-        />
-      </Section>
-    </Layout>
+      </Layout>
+      <UserFollowButton
+        v-if="store.state.auth.authenticated && object && object.full_username !== store.state.auth.fullUsername"
+        :actor="object"
+      />
+    </Header>
     <Nav v-model="tabs" />
 
     <router-view
