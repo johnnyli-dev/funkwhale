@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch, onMounted } from 'vue'
 
 import { color } from '~/composables/color'
 
@@ -7,14 +7,20 @@ import Pill from './Pill.vue'
 import Layout from './Layout.vue'
 import Button from './Button.vue'
 
+/**
+ * Use `get` to read the pills into your app.
+ * Use `set` to write your app's state back into the pills.
+ */
 const props = defineProps<{
   icon?: string,
   placeholder?: string,
   label?: string,
   cancel?: string,
+  get: (v: Model) => void,
+  set: (v: Model) => Model
 }>()
 
-const model = defineModel<Model>({ required: true })
+const model = ref<Model>({ currents: [] })
 
 type Item = { type: 'custom' | 'preset', label: string }
 type Model = { currents: Item[], others?: Item[] }
@@ -30,8 +36,10 @@ const emptyItem = {
 const nextIndex = ref<number | undefined>(undefined)
 
 const sanitize = () => {
-  if (model.value.others)
+  if (model.value.others) {
     model.value.currents = [...model.value.currents.filter(({ label }) => label !== ''), { ...emptyItem }]
+    props.get({ ...model.value, currents: [...model.value.currents.filter(({ label }) => label !== '')] });
+  }
 }
 
 const next = (index: number) => nextTick(() => { nextIndex.value = index + 1 })
@@ -41,6 +49,10 @@ watch(model, () => {
 })
 
 sanitize();
+
+onMounted(() => {
+  model.value = props.set(model.value)
+})
 </script>
 
 <template>
@@ -89,7 +101,8 @@ sanitize();
               ? 'empty'
               : model.currents[index].type
         ]]"
-        @closed="() => { sanitize() }"
+        @opened="() => { model = props.set(model); }"
+        @closed="() => { sanitize(); }"
         @confirmed="() => { next(index) }"
       >
         <span
@@ -138,6 +151,8 @@ sanitize();
 
       gap: 8px;
       padding: 2px;
+
+      min-height: 36px;
 
       .empty {
         flex-grow: 1;

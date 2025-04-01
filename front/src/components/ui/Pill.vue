@@ -7,12 +7,14 @@ import Button from './Button.vue'
 import Input from './Input.vue'
 import Popover from './Popover.vue'
 import PopoverItem from './popover/PopoverItem.vue'
+import { uniqBy } from 'lodash-es'
 
 /* Event */
 
 const emit = defineEmits<{
   confirmed: [],
-  closed: []
+  closed: [],
+  opened: []
 }>()
 
 /* Model */
@@ -30,6 +32,9 @@ type Item = { type: 'custom' | 'preset', label: string }
 
 const currentItem = defineModel<Item>('current'),
       otherItems = defineModel<Item[]>('others')
+
+// Make sure there are no duplicate labels
+const unique = (value: Item[]) => uniqBy(value, item => item.label)
 
 const isEditing = ref<boolean>(false)
 
@@ -52,9 +57,11 @@ watch(isEditing, (isTrue, wasTrue) => {
   if (!currentItem.value || !otherItems.value) return
   // Cache the previous value, in case the user cancels later
   if (isTrue && !wasTrue) {
+    emit('opened')
     previousValue = { ...currentItem.value }
     if (currentItem.value.type === 'preset') {
       otherItems.value.push({...currentItem.value})
+      otherItems.value = unique(otherItems.value)
       currentItem.value.type = 'custom'
     }
   // Shift focus between the input and the previously focused element
@@ -170,13 +177,13 @@ const other = computed(() => (option: Item) => ({
     onClick: () => {
       if (!currentItem.value || !otherItems.value) return;
       currentItem.value = { ...option, type: 'custom' }
-      otherItems.value = [...(
+      otherItems.value = unique([...(
             currentItem.value.label.trim() === '' || otherItems.value.find(({ label }) => label === currentItem.value?.label.trim())
               ? []
               : [{ ...currentItem.value }]
           ), ...otherItems.value.filter(
             ({ label, type }) => label !== option.label || type === 'preset'
-          )]
+          )])
       isEditing.value = false
     },
     isMatch: match.value?.label === option.label,
@@ -232,6 +239,7 @@ const current = computed(() => (
         onClick: () => {
           if (!otherItems.value || !currentItem.value || otherItems.value.find(({ label })=>label === currentItem.value?.label.trim())) return
           otherItems.value.push({...currentItem.value})
+          otherItems.value = unique(otherItems.value)
         }
       } as const
       : undefined
