@@ -376,6 +376,7 @@ const tabs = ref([
                 grow
               />
               <subscribe-button
+                v-if="store.state.auth.authenticated && object?.attributed_to.full_username !== store.state.auth.fullUsername"
                 :channel="object"
                 @subscribed="updateSubscriptionCount(1)"
                 @unsubscribed="updateSubscriptionCount(-1)"
