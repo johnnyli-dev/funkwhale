@@ -142,7 +142,7 @@ const remove = async () => {
 
 const updateSubscriptionCount = (delta: number) => {
   if (object.value) {
-    object.value.subscriptions_count += delta
+    object.value.subscriptions_count -= delta
   }
 }
 
@@ -209,13 +209,11 @@ const tabs = ref([
                   >
                     {{ t('views.channels.DetailBase.meta.tracks', totalTracks) }}
                   </span>
-                </template>
-                <template v-if="object.attributed_to.full_username === store.state.auth.fullUsername || store.getters['channels/isSubscribed'](object.uuid)">
                   <i class="bi bi-dot" />
-                  {{ t('views.channels.DetailBase.meta.subscribers', object?.subscriptions_count ?? 0) }}
-                  <i class="bi bi-dot" />
-                  {{ t('views.channels.DetailBase.meta.listenings', object?.downloads_count ?? 0) }}
                 </template>
+                {{ t('views.channels.DetailBase.meta.subscribers', object?.subscriptions_count ?? 0) }}
+                <i class="bi bi-dot" />
+                {{ t('views.channels.DetailBase.meta.listenings', object?.downloads_count ?? 0) }}
 
                 <div v-if="totalTracks > 0">
                   <i class="bi bi-dot" />
