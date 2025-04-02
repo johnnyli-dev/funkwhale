@@ -172,8 +172,10 @@ onMounted(() => {
     pointer-events: none;
   }
   input[type="range"]::-moz-range-track {
-    background: var(--fw-gray-800);
     border-radius: 8px;
+    @include light-theme {
+      background: var(--fw-gray-400);
+    }
   }
   .pin {
     border-radius: 8px;
