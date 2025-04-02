@@ -152,7 +152,7 @@ onMounted(() => {
   }
   // Fake slider
   .range {
-    width: calc(var(--step-size) * var(--current-step) + 2px);
+    width: calc(var(--step-size) * var(--current-step) + 4px);
     position: absolute;
     top: 6px;
     left: 2.5px;
@@ -165,6 +165,15 @@ onMounted(() => {
   }
   input:focus~.range {
     // focused style
+  }
+  input[type=range]::-moz-range-thumb {
+    background-color: var(--fw-primary);
+    transition: all .1s;
+    pointer-events: none;
+  }
+  input[type="range"]::-moz-range-track {
+    background: var(--fw-gray-800);
+    border-radius: 8px;
   }
   .pin {
     border-radius: 8px;
