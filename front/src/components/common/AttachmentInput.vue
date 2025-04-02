@@ -169,7 +169,8 @@ const getAttachmentUrl = (uuid: string) => {
           </p>
           <Button
             v-if="value"
-            class="ui basic tiny button"
+            destructive
+            icon="bi-trash"
             @click.stop.prevent="remove(value as string)"
           >
             {{ t('components.common.AttachmentInput.button.remove') }}
