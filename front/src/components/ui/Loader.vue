@@ -7,14 +7,14 @@ const { container = true } = defineProps<{ container?: boolean }>()
     v-if="container"
     class="funkwhale loader-container"
   >
-    <div class="funkwhale loader">
+    <div class="funkwhale">
       <div class="loader" />
     </div>
   </div>
 
   <div
     v-else
-    class="funkwhale loader"
+    class="funkwhale"
   >
     <div class="loader" />
   </div>
