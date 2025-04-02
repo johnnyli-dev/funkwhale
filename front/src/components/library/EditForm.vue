@@ -278,10 +278,11 @@ const resetField = (fieldId: string) => {
           </select>
         </template>
         <template v-else-if="fieldConfig.type === 'content'">
-          <content-form
+          <Textarea
+            :id="fieldConfig.id"
+            :label="fieldConfig.label"
             v-model="values[fieldConfig.id].text"
-            :field-id="fieldConfig.id"
-            :rows="3"
+            initial-lines="3"
           />
         </template>
         <!-- TODO: Style Attachment Input -->
