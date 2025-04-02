@@ -46,7 +46,7 @@ const { artist } = props
         v-if="artist.cover"
         v-lazy="artist.cover.urls.medium_square_crop"
         :alt="artist.name"
-        class="channel-image"
+        :class="[artist.content_category === 'podcast' ? 'podcast-image' : 'channel-image']"
       >
       <i
         v-else
@@ -76,6 +76,12 @@ const { artist } = props
 <style lang="scss" scoped>
 .channel-image {
   border-radius: 50%;
+  width: 168px;
+  height: 168px;
+  margin: 16px;
+}
+
+.podcast-image {
   width: 168px;
   height: 168px;
   margin: 16px;

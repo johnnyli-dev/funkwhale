@@ -65,7 +65,7 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
         v-if="imageUrl"
         v-lazy="imageUrl"
         :alt="object.artist?.name"
-        class="channel-image"
+        :class="[object.artist?.content_category === 'podcast' ? 'podcast-image' : 'channel-image']"
       >
       <i
         v-else
@@ -117,6 +117,12 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
 <style lang="scss" scoped>
 .channel-image {
   border-radius: 50%;
+  width: 168px;
+  height: 168px;
+  margin: 16px;
+}
+
+.podcast-image {
   width: 168px;
   height: 168px;
   margin: 16px;

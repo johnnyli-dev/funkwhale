@@ -174,7 +174,7 @@ const tabs = ref([
           <img
             v-if="object.artist?.cover"
             alt=""
-            class="huge channel-image"
+            :class="['huge', object.artist?.content_category === 'podcast' ? 'podcast-image' : 'channel-image']"
             :src="store.getters['instance/absoluteUrl'](object.artist.cover.urls.large_square_crop)"
           >
           <i
@@ -261,7 +261,7 @@ const tabs = ref([
                 <ActorLink
                   v-if="object.actor"
                   discrete
-                  :avatar="false"
+                  :avatar="true"
                   :actor="object.attributed_to"
                   :display-name="true"
                 />
@@ -495,6 +495,10 @@ const tabs = ref([
 <style scoped>
   .channel-image {
     border-radius: 50%;
+  }
+  .huge {
+    width: 300px;
+    height: 300px;
   }
   .meta {
     line-height: 24px;
