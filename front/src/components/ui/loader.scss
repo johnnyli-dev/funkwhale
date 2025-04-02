@@ -17,7 +17,11 @@
   }
   .loader {
     font-size: 1.2em;
-    position: relative;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -0.75em;
+    margin-top: -0.75em;
     text-indent: -9999em;
 
     @include light-theme {
