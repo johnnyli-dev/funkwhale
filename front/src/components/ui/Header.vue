@@ -36,7 +36,7 @@ const props = defineProps<{
     </div>
     <Layout
       stack
-      no-gap
+      gap-8
       style="flex-grow: 1;"
     >
       <Layout
