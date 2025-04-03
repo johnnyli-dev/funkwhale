@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Track, SimpleArtist as Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
+import type { Track, Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
 import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
 
 import { useStore } from '~/store'

@@ -2,9 +2,8 @@
 import type { Track } from '~/types'
 
 import { useI18n } from 'vue-i18n'
-import { clone, uniqBy, sortedUniq } from 'lodash-es'
+import { clone, uniqBy } from 'lodash-es'
 import { ref, computed } from 'vue'
-import { useStore } from '~/store'
 
 import axios from 'axios'
 
@@ -91,7 +90,6 @@ const allTracks = computed(() => {
 const paginateResults = computed(() => props.paginateResults && allTracks.value.length < props.paginateBy)
 
 const { t } = useI18n()
-const store = useStore()
 
 const labels = computed(() => ({
   title: t('components.audio.track.Table.table.header.title'),

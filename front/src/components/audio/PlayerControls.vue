@@ -7,7 +7,8 @@ import { useQueue } from '~/composables/audio/queue'
 
 import Button from '~/components/ui/Button.vue'
 
-const { playPrevious, hasNext, playNext, currentTrack } = useQueue()
+// TODO: Check if we want to use `currentTrack` from useQueue() in order to disable some icon. Or not.
+const { playPrevious, hasNext, playNext } = useQueue()
 const { isPlaying } = usePlayer()
 
 const { t } = useI18n()

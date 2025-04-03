@@ -5,7 +5,6 @@ import { momentFormat } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 import { computed } from 'vue'
-import { useRouter } from 'vue-router'
 
 import moment from 'moment'
 
@@ -20,7 +19,6 @@ interface Props {
 
 const props = defineProps<Props>()
 const store = useStore()
-const router = useRouter()
 
 const imageUrl = computed(() => props.object.artist?.cover
   ? store.getters['instance/absoluteUrl'](props.object.artist.cover.urls.medium_square_crop)

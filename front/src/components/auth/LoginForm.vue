@@ -2,7 +2,7 @@
 import type { BackendError } from '~/types'
 import { onBeforeRouteLeave, type RouteLocationRaw, useRouter } from 'vue-router'
 
-import { ref, reactive, computed, onMounted, nextTick } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'

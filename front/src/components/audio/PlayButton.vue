@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { Track, SimpleArtist as Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
+import type { Track, Artist, Album, Playlist, Library, Channel, Actor } from '~/types'
+import type { components } from '~/generated/types'
 import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
 
 import { computed, ref } from 'vue'
@@ -29,12 +30,12 @@ interface Props extends PlayOptionsProps {
   isPlayable?: boolean
   tracks?: Track[]
   track?: Track | null
-  artist?: Artist | null
+  artist?: Artist | components["schemas"]["SimpleChannelArtist"] | components['schemas']['ArtistWithAlbums'] | null
   album?: Album | null
   playlist?: Playlist | null
   library?: Library | null
   channel?: Channel | null
-  account?: Actor | null
+  account?: Actor | components['schemas']['APIActor'] | null
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -201,7 +202,7 @@ const isOpen = ref(false)
         </span>
       </PopoverItem>
 
-      <hr v-if="filterableArtist || Object.keys(getReportableObjects({track, album, artist, playlist, account, channel})).length > 0">
+      <hr v-if="filterableArtist || Object.keys(getReportableObjects({ track, album, artist, playlist, account, channel })).length > 0">
 
       <PopoverItem
         v-if="filterableArtist"
@@ -214,7 +215,7 @@ const isOpen = ref(false)
       </PopoverItem>
 
       <PopoverItem
-        v-for="obj in getReportableObjects({track, album, artist, playlist, account, channel})"
+        v-for="obj in getReportableObjects({ track, album, artist, playlist, account, channel })"
         :key="obj.target.type + obj.target.id"
         icon="bi-exclamation-triangle-fill"
         @click.stop.prevent="report(obj)"

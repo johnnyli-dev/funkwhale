@@ -18,7 +18,10 @@ interface Props {
 const { t } = useI18n()
 
 const props = defineProps<Props>()
-const width = ref(null)
+
+// TODO: This used to be `null`. Is `0` correct?
+const width = ref(0)
+
 const height = ref(150)
 const minHeight = ref(100)
 

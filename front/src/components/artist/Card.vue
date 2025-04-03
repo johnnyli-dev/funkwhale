@@ -1,16 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { components, operations } from '~/generated/types.ts'
+import type { components } from '~/generated/types.ts'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
 import Card from '~/components/ui/Card.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
-import type { Artist, Cover, Track, Album } from '~/types'
+import type { Artist, Album } from '~/types'
 
 const albums = ref([] as Album[])
-const tracks = ref([] as Track[])
 
 interface Props {
   artist: Artist | components['schemas']['ArtistWithAlbums'];

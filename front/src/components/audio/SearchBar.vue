@@ -1,48 +1,11 @@
 <script setup lang="ts">
-import type { Artist, Track, Album, Tag } from '~/types'
-import type { RouteRecordName, RouteLocationNamedRaw } from 'vue-router'
 
-import jQuery from 'jquery'
-import { trim } from 'lodash-es'
-import { useFocus, useCurrentElement } from '@vueuse/core'
+import { useFocus } from '@vueuse/core'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { useStore } from '~/store'
-import { generateTrackCreditString } from '~/utils/utils'
 
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
-
-interface Events {
-  (e: 'search'): void
-}
-
-type CategoryCode = 'federation' | 'podcasts' | 'artists' | 'albums' | 'tracks' | 'tags' | 'more'
-interface Category {
-  code: CategoryCode,
-  name: string,
-  route: RouteRecordName
-  getId: (obj: unknown) => number
-  getTitle: (obj: unknown) => string
-  getDescription: (obj: unknown) => string
-}
-
-type SimpleCategory = Partial<Category> & Pick<Category, 'code' | 'name'>
-const isCategoryGuard = (object: Category | SimpleCategory): object is Category => typeof object.route === 'string'
-
-interface Results {
-  name: string,
-  results: Result[]
-}
-
-interface Result {
-  title: string
-  id?: number
-  description?: string
-  routerUrl: RouteLocationNamedRaw
-}
-
-const emit = defineEmits<Events>()
 
 const search = ref()
 const { focused } = useFocus(search)
@@ -60,8 +23,6 @@ const labels = computed(() => ({
 }))
 
 const router = useRouter()
-const store = useStore()
-const el = useCurrentElement()
 const query = ref()
 
 const enter = () => {
@@ -75,66 +36,6 @@ const enter = () => {
 const blur = () => {
   search.value.blur()
 }
-
-const categories = computed(() => [
-  {
-    code: 'federation',
-    name: t('components.audio.SearchBar.label.category.federation')
-  },
-  {
-    code: 'podcasts',
-    name: t('components.audio.SearchBar.label.category.podcasts')
-  },
-  {
-    code: 'artists',
-    route: 'library.artists.detail',
-    name: labels.value.artist,
-    getId: (obj: Artist) => obj.id,
-    getTitle: (obj: Artist) => obj.name,
-    getDescription: () => ''
-  },
-  {
-    code: 'albums',
-    route: 'library.albums.detail',
-    name: labels.value.album,
-    getId: (obj: Album) => obj.id,
-    getTitle: (obj: Album) => obj.title,
-    getDescription: (obj: Album) => generateTrackCreditString(obj)
-  },
-  {
-    code: 'tracks',
-    route: 'library.tracks.detail',
-    name: labels.value.track,
-    getId: (obj: Track) => obj.id,
-    getTitle: (obj: Track) => obj.title,
-    getDescription: (track: Track) => {
-      const album = track.album ?? null
-      return generateTrackCreditString(album) ?? generateTrackCreditString(track) ?? ''
-    }
-  },
-  {
-    code: 'tags',
-    route: 'library.tags.detail',
-    name: labels.value.tag,
-    getId: (obj: Tag) => obj.name,
-    getTitle: (obj: Tag) => `#${obj.name}`,
-    getDescription: (obj: Tag) => ''
-  },
-  {
-    code: 'more',
-    name: ''
-  }
-] as (Category | SimpleCategory)[])
-
-const objectId = computed(() => {
-  const trimmedQuery = trim(trim(query.value), '@')
-
-  if (trimmedQuery.startsWith('http://') || trimmedQuery.startsWith('https://') || trimmedQuery.includes('@')) {
-    return query.value
-  }
-
-  return null
-})
 
 onMounted(() => {
   // TODO: Find out what jQuery version supports `search`

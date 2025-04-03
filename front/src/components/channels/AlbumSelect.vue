@@ -33,7 +33,7 @@ const fetchAlbums = async () => {
 
 watch(() => model.value.channel, fetchAlbums, { immediate: true })
 watch(albums, (value) => {
-  if (value.length === 1) { selectedAlbumId.value = albums.value[0].id }
+  if (value.length === 1) { model.value.albumId = albums.value[0].id }
 })
 </script>
 

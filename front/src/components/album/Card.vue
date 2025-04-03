@@ -13,8 +13,6 @@ import Spacer from '~/components/ui/Spacer.vue'
 
 import { type Album } from '~/types'
 
-const play = defineEmit<[album: Album]>()
-
 interface Props {
   album: Album;
 }

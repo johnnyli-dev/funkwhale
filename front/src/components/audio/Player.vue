@@ -119,17 +119,18 @@ const loopingTitle = computed(() => {
       : t('components.audio.Player.label.loopingWholeQueue')
 })
 
-const hideArtist = () => {
-  if (currentTrack.value.artistId !== -1 && currentTrack.value.artistCredit) {
-    return store.dispatch('moderation/hide', {
-      type: 'artist',
-      target: {
-        id: currentTrack.value.artistCredit[0].artist.id,
-        name: currentTrack.value.artistCredit[0].artist.name
-      }
-    })
-  }
-}
+// TODO: check if still useful for filtering
+// const hideArtist = () => {
+//   if (currentTrack.value.artistId !== -1 && currentTrack.value.artistCredit) {
+//     return store.dispatch('moderation/hide', {
+//       type: 'artist',
+//       target: {
+//         id: currentTrack.value.artistCredit[0].artist.id,
+//         name: currentTrack.value.artistCredit[0].artist.name
+//       }
+//     })
+//   }
+// }
 </script>
 
 <template>

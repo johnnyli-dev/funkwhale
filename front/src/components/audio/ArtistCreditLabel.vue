@@ -14,6 +14,9 @@ interface Props {
 const props = defineProps<Props>()
 
 // TODO: Fix getRoute
+
+// TODO: check if still needed:
+/*
 const getRoute = (ac: ArtistCredit) => {
   return {
     name: ac.artist.channel ? 'channels.detail' : 'library.artists.detail',
@@ -22,6 +25,7 @@ const getRoute = (ac: ArtistCredit) => {
     }
   }
 }
+*/
 </script>
 
 <template>

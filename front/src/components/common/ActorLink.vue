@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import type { Actor } from '~/types'
+import type { components } from '~/generated/types'
 
 import { toRefs } from '@vueuse/core'
 import { computed } from 'vue'
 import { truncate } from '~/utils/filters'
 
-import Link from '~/components/ui/Link.vue'
 import Pill from '~/components/ui/Pill.vue'
 
 interface Props {
-  actor: Actor
+  actor: Actor | components['schemas']['APIActor']
   avatar?: boolean
   admin?: boolean
   displayName?: boolean
@@ -32,7 +32,7 @@ const repr = computed(() => {
     ? actor.value.preferred_username
     : actor.value.full_username
 
-  return truncate(name, truncateLength.value)
+  return truncate(name || '', truncateLength.value)
 })
 
 const url = computed(() => {

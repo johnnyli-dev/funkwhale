@@ -25,6 +25,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const newValues = reactive<Values>({
+  position: 0,
   description: '',
   title: '',
   tags: [],

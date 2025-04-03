@@ -107,6 +107,8 @@ const save = async () => {
 </script>
 
 <template>
+  <!-- TODO: type the different values in `settings` (use generics) -->
+  <!-- eslint-disable vue/valid-v-model -->
   <Section
     align-left
     :h2="group.label"
@@ -135,33 +137,30 @@ const save = async () => {
           v-bind="setting.fieldParams"
           v-model="values[setting.identifier]"
         />
-        <!-- eslint-disable vue/valid-v-model -->
         <signup-form-builder
           v-else-if="setting.fieldType === 'formBuilder'"
           v-model="values[setting.identifier] as Form"
           :signup-approval-enabled="!!values.moderation__signup_approval_enabled"
         />
-        <!-- eslint-enable vue/valid-v-model -->
         <Input
           v-else-if="setting.field.widget.class === 'PasswordInput'"
-          v-model="values[setting.identifier]"
+          v-model="values[setting.identifier] as string"
           password
           type="password"
           class="ui input"
         />
         <Input
           v-else-if="setting.field.widget.class === 'TextInput'"
-          v-model="values[setting.identifier]"
+          v-model="values[setting.identifier] as string"
           type="text"
           class="ui input"
         />
         <Input
           v-else-if="setting.field.class === 'IntegerField'"
-          v-model.number="values[setting.identifier]"
+          v-model.number="values[setting.identifier] as number"
           type="number"
           class="ui input"
         />
-        <!-- eslint-disable vue/valid-v-model -->
         <textarea
           v-else-if="setting.field.widget.class === 'Textarea'"
           v-model="values[setting.identifier] as string"
@@ -172,13 +171,11 @@ const save = async () => {
         <div
           v-else-if="setting.field.widget.class === 'CheckboxInput'"
         >
-          <!-- eslint-disable vue/valid-v-model -->
           <Toggle
             v-model="values[setting.identifier] as boolean"
             big
             :label="setting.verbose_name"
           />
-          <!-- eslint-enable vue/valid-v-model -->
           <Spacer :size="8" />
           <p v-if="setting.help_text">
             {{ setting.help_text }}
@@ -215,11 +212,15 @@ const save = async () => {
           </option>
         </select>
         <div v-else-if="setting.field.widget.class === 'ImageWidget'">
+          <!-- TODO: Implement image input -->
+
+          <!-- @vue-ignore -->
           <Input
             :id="setting.identifier"
             :ref="setFileRef(setting.identifier)"
             type="file"
           />
+
           <div v-if="values[setting.identifier]">
             <h3 class="ui header">
               {{ t('components.admin.SettingsGroup.header.image') }}
@@ -271,6 +272,7 @@ const save = async () => {
   </Section>
   <hr :class="$style.separator">
   <Spacer size-64 />
+  <!-- eslint-enable vue/valid-v-model -->
 </template>
 
 <style module>

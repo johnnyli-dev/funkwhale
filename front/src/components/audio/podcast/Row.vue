@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Track, Album, Playlist, Library, Channel, Actor, Cover, ArtistCredit } from '~/types'
 import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
+import { getArtistCoverUrl } from '~/utils/utils'
 
 import { ref } from 'vue'
 
