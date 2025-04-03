@@ -162,7 +162,7 @@ const submit = async () => {
         :placeholder="t('components.playlists.Form.placeholder.description')"
         :rows="3"
         :max-length="500"
-        />
+      />
     </div>
     <div class="field">
       <span id="updatePlaylistLabel" />

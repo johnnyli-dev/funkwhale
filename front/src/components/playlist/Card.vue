@@ -52,10 +52,10 @@ if (import.meta.env.PROD) {
     </template>
 
     <PlayButton
-        :icon-only="true"
-        :is-playable="playlist.is_playable"
-        :playlist="playlist"
-      />
+      :icon-only="true"
+      :is-playable="playlist.is_playable"
+      :playlist="playlist"
+    />
 
     <a
       class="funkwhale link"

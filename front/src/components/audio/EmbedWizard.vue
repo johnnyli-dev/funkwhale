@@ -101,9 +101,9 @@ const { copy, copied } = useClipboard({ source: embedCode })
         <div class="field">
           <Button
             class="right floated"
-            @click="copy()"
             icon="bi-copy"
             secondary
+            @click="copy()"
           >
             {{ t('components.audio.EmbedWizard.button.copy') }}
           </Button>

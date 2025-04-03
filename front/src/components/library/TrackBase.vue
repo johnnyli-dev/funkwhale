@@ -334,27 +334,30 @@ watch(showDeleteModal, (newValue) => {
       </Layout>
 
       <hr>
-      <Layout flex gap-8>
-          <span v-if="track.attributed_to">
-            {{ t('components.library.TrackBase.subtitle.with-uploader') }}
-          </span>
-          <span v-else>
-            {{ t('components.library.TrackBase.subtitle.without-uploader') }}
-          </span>
-          <ActorLink
-            v-if="track.attributed_to"
-            :actor="track.attributed_to"
-            :avatar="false"
-          />
+      <Layout
+        flex
+        gap-8
+      >
+        <span v-if="track.attributed_to">
+          {{ t('components.library.TrackBase.subtitle.with-uploader') }}
+        </span>
+        <span v-else>
+          {{ t('components.library.TrackBase.subtitle.without-uploader') }}
+        </span>
+        <ActorLink
+          v-if="track.attributed_to"
+          :actor="track.attributed_to"
+          :avatar="false"
+        />
 
-          <time
-            :title="track.creation_date"
-            :datetime="track.creation_date"
-          >
-            {{ momentFormat(new Date(track.creation_date), 'LL') }}
-          </time>
+        <time
+          :title="track.creation_date"
+          :datetime="track.creation_date"
+        >
+          {{ momentFormat(new Date(track.creation_date), 'LL') }}
+        </time>
       </Layout>
-      <Spacer :size=16 />
+      <Spacer :size="16" />
 
       <Modal
         v-if="isEmbedable"

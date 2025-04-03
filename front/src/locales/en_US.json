@@ -2866,7 +2866,8 @@
           "visibility": "Playlist visiblity"
         },
         "placeholder": {
-          "name": "My awesome playlist"
+          "name": "My awesome playlist",
+          "description": "Description"
         }
       },
       "PlaylistModal": {
@@ -4070,7 +4071,8 @@
           "overview": "Overview",
           "manageUploads": "Manage uploads"
         },
-        "title": "{username}'s profile"
+        "title": "{username}'s profile",
+        "copyUsername": "Copy federated profile link"
       },
       "ProfileOverview": {
         "button": {

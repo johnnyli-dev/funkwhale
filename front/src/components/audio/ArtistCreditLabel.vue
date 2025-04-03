@@ -25,15 +25,18 @@ const getRoute = (ac: ArtistCredit) => {
 </script>
 
 <template>
-  <Layout flex gap-8>
+  <Layout
+    flex
+    gap-8
+  >
     <template
       v-for="ac in props.artistCredit"
       :key="ac.artist.id"
     >
       <router-link
         :to="{name: 'library.artists.detail', params: {id: ac.artist.id }}"
-        @click.stop.prevent=""
         class="username"
+        @click.stop.prevent=""
       >
         <Pill>
           <template #image>

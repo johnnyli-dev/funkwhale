@@ -147,8 +147,8 @@ const deletePlaylist = async () => {
         >
       </div>
       <Layout
-      stack
-      style="flex: 1; gap: 8px;"
+        stack
+        style="flex: 1; gap: 8px;"
       >
         <Spacer />
         <h1>{{ playlist.name }}</h1>
@@ -158,7 +158,10 @@ const deletePlaylist = async () => {
           <i class="bi bi-dot" />
           <Duration :seconds="playlist.duration" />
         </div>
-        <Layout flex gap-8>
+        <Layout
+          flex
+          gap-8
+        >
           <!-- TODO: Translations -->
           by
           <ActorLink

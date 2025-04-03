@@ -280,8 +280,8 @@ const resetField = (fieldId: string) => {
         <template v-else-if="fieldConfig.type === 'content'">
           <Textarea
             :id="fieldConfig.id"
-            :label="fieldConfig.label"
             v-model="values[fieldConfig.id].text"
+            :label="fieldConfig.label"
             initial-lines="3"
           />
         </template>
