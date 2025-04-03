@@ -2152,7 +2152,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Channel'
+                $ref: '#/components/schemas/MetedataChoices'
           description: ''
   /api/v1/channels/rss-subscribe/:
     post:
@@ -11662,7 +11662,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Channel'
+                $ref: '#/components/schemas/MetedataChoices'
           description: ''
   /api/v2/channels/rss-subscribe/:
     post:
@@ -20948,6 +20948,16 @@ components:
       required:
       - channel
       - uuid
+    LanguageItem:
+      type: object
+      properties:
+        value:
+          type: string
+        label:
+          type: string
+      required:
+      - label
+      - value
     Library:
       type: object
       properties:
@@ -23286,6 +23296,20 @@ components:
           readOnly: true
       required:
       - tracks
+    MetedataChoices:
+      type: object
+      properties:
+        language:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageItem'
+        itunes_category:
+          type: array
+          items:
+            $ref: '#/components/schemas/iTunesCategoryItem'
+      required:
+      - itunes_category
+      - language
     ModerationTarget:
       type: object
       properties:
@@ -26069,6 +26093,19 @@ components:
           minLength: 1
       required:
       - key
+    iTunesCategoryItem:
+      type: object
+      properties:
+        value:
+          type: string
+        label:
+          type: string
+        children:
+          type: string
+      required:
+      - children
+      - label
+      - value
   securitySchemes:
     ApplicationToken:
       type: http
