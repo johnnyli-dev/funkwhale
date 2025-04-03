@@ -492,7 +492,7 @@ watch(queryDebounced, search, { immediate: true })
         <!-- If response has "url": "webfinger://node1@node1.funkwhale.test" -> Link to go directly to the federation page -->
 
         <span v-if="category.type === 'rss' && count(category) > 0">
-          <Alert>If the following link does not work, wait a few seconds and try again</Alert>
+          <Alert>{{ t('modals.search.tryAgain') }}</Alert>
           <Link
             v-for="channel in resultsPerCategory(category)"
             :key="channel.artist.fid"
@@ -504,7 +504,8 @@ watch(queryDebounced, search, { immediate: true })
         </span>
 
         <span v-else-if="category.type === 'federation'">
-          TODO: {{ resultsPerCategory(category) }}
+          <!-- TODO: Federation search: backend adapter + display, fix results_per_category query -->
+          <!-- {{ resultsPerCategory(category) }} -->
         </span>
 
         <EmptyState

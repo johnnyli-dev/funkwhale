@@ -6,6 +6,7 @@ import { computed, reactive, ref } from 'vue'
 import { isEqual, clone } from 'lodash-es'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
+import { useRoute } from 'vue-router'
 
 import axios from 'axios'
 
@@ -36,6 +37,7 @@ const props = withDefaults(defineProps<Props>(), {
 const { t } = useI18n()
 const configs = useEditConfigs()
 const store = useStore()
+const route = useRoute()
 
 const config = computed(() => configs[props.objectType])
 const currentState = computed(() => config.value.fields.reduce((state: ReviewState, field) => {
@@ -157,13 +159,15 @@ const resetField = (fieldId: string) => {
       {{ t('components.library.EditForm.button.new') }}
     </Button>
 
+    <!-- TODO: Implement link back to all types of object -->
     <Link
+      v-if="route.path.includes('album')"
       solid
       secondary
       raised
       :to="{ name: 'library.albums.detail', params: { id: object.id } }"
     >
-      Back to Album
+      {{ t('components.library.EditForm.button.backToAlbum') }}
     </Link>
   </Alert>
   <Layout

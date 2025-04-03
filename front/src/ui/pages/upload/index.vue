@@ -5,6 +5,8 @@ import { ref } from 'vue'
 import axios from 'axios'
 import { useAsyncState } from '@vueuse/core'
 
+// TODO: Delete this file?
+
 interface Tab {
   label: string
   icon: string
@@ -49,6 +51,7 @@ const { state: items } = useAsyncState(
 </script>
 
 <template>
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
   <div class="upload">
     <p> Select a destination for your audio files: </p>
 
@@ -98,6 +101,7 @@ const { state: items } = useAsyncState(
       Open library
     </FwButton>
   </div>
+  <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
 </template>
 
 <style scoped lang="scss">

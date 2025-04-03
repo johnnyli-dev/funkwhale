@@ -250,8 +250,7 @@ const save = async () => {
         red
       >
         <h4 class="header">
-          {{ group.label }}:
-          {{ t('components.admin.SettingsGroup.header.error') }}
+          {{ t('components.admin.SettingsGroup.header.error', {label: group.label}) }}
         </h4>
         <ul class="list">
           <li

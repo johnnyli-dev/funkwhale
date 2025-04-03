@@ -5,6 +5,8 @@ import { bytesToHumanSize } from '~/ui/composables/bytes'
 import { useUploadsStore, type UploadGroupEntry } from '~/ui/stores/upload'
 import CoverArt from '~/ui/components/CoverArt.vue'
 
+// TODO: Delete this file?
+
 interface Recording {
   guid: string
   title: string
@@ -49,6 +51,7 @@ const columns = [
 </script>
 
 <template>
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
   <div
     v-if="allTracks.length === 0"
     class="flex flex-col items-center py-32"
@@ -80,6 +83,7 @@ const columns = [
       {{ intl.format(value) }}
     </template>
   </FwTable>
+  <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
 </template>
 
 <style scoped>

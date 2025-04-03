@@ -22,6 +22,8 @@ import Button from '~/components/ui/Button.vue'
 import useErrorHandler from '~/composables/useErrorHandler'
 import useLogger from '~/composables/useLogger'
 
+// TODO: Depreciate & refactor essential functionality to new ui/modals/Search.vue
+
 type QueryType = 'artists' | 'albums' | 'tracks' | 'playlists' | 'tags' | 'radios' | 'podcasts' | 'series' | 'rss'
 
 const type = useRouteQuery<QueryType>('type', 'artists')
@@ -226,7 +228,6 @@ const radioConfig = computed(() => {
     class="main"
   >
     <section class="ui vertical stripe segment">
-      /front/src/components/audio/Search.vue
       <div
         v-if="id"
         class="ui small text container"

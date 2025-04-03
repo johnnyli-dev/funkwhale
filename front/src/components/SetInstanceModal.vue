@@ -7,6 +7,8 @@ import { ref, computed, watch, nextTick } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 
+// TODO: Delete this file?
+
 const { t } = useI18n()
 
 interface Props {
@@ -65,6 +67,7 @@ const checkAndSwitch = async (url: string) => {
 </script>
 
 <template>
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
   <Modal
     v-model="show"
     :title="t('views.ChooseInstance.header.chooseInstance')"
@@ -181,4 +184,5 @@ const checkAndSwitch = async (url: string) => {
       </button>
     </div>
   </Modal>
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
 </template>

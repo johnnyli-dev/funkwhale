@@ -63,7 +63,7 @@ const continueInBackground = () => {
   return router.push('/upload/running')
 }
 
-// TODO (whole file): Translations
+// TODO (whole file): Delete this file, please.
 
 // Sorting
 const sortItems = reactive([
@@ -94,6 +94,7 @@ const isOpen = computed({
 </script>
 
 <template>
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
   <Modal
     v-model="isOpen"
     title="Upload..."
@@ -162,6 +163,7 @@ const isOpen = computed({
       </Button>
     </template>
   </Modal>
+  <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
 </template>
 
 <style scoped lang="scss">

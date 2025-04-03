@@ -6,6 +6,8 @@ import UploadList from '~/ui/components/UploadList.vue'
 import { UseTimeAgo } from '@vueuse/components'
 import { Icon } from '@iconify/vue'
 
+// TODO: Delete this file, please.
+
 defineProps<{ groups: UploadGroup[], isUploading?: boolean }>()
 
 const openUploadGroup = ref<UploadGroup>()
@@ -45,6 +47,7 @@ const getDescription = (group: UploadGroup) => {
 </script>
 
 <template>
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
   <div>
     <div
       v-for="group of groups"
@@ -161,6 +164,7 @@ const getDescription = (group: UploadGroup) => {
       </VerticalCollapse>
     </div>
   </div>
+  <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
 </template>
 
 <style scoped lang="scss">

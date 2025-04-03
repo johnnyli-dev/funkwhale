@@ -4,6 +4,8 @@ import { useUploadsStore } from '~/ui/stores/upload'
 import { bytesToHumanSize } from '~/ui/composables/bytes'
 import UploadModal from '~/ui/components/UploadModal.vue'
 
+// TODO: Delete this file?
+
 const filesystemStats = reactive({
   total: 10737418240,
   used: 3e9
@@ -40,6 +42,7 @@ const tabs = computed(() => [
 </script>
 
 <template>
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
   <div class="flex items-center">
     <h1 class="mr-auto">
       Upload
@@ -82,6 +85,7 @@ const tabs = computed(() => [
   <RouterView />
 
   <UploadModal />
+  <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
 </template>
 
 <style scoped lang="scss">

@@ -71,7 +71,7 @@ watch(albums, (value) => {
       icon="bi-plus"
       :to="useModal('album').to"
     >
-      Add Album
+      {{ t('components.channels.AlbumSelect.add') }}
       <AlbumModal
         v-model="model.channel"
         @created="fetchAlbums"

@@ -330,7 +330,7 @@
           "save": "Save"
         },
         "header": {
-          "error": "Error while saving settings.",
+          "error": "{label}: Error while saving settings.",
           "image": "Current image"
         },
         "message": {
@@ -1027,6 +1027,7 @@
         }
       },
       "AlbumSelect": {
+        "add": "Add Album",
         "label": {
           "album": "Album",
           "series": "Series"
@@ -1642,6 +1643,7 @@
       },
       "EditForm": {
         "button": {
+          "backToAlbum": "Back to Album",
           "cancel": "Cancel",
           "clear": "Clear",
           "new": "Submit another edit",
@@ -1716,6 +1718,7 @@
               "size": "Size",
               "status": "Status"
             },
+            "progressNum": "{current} / {total}",
             "progress": "{percent}%",
             "status": {
               "pending": "Pending",
@@ -3253,6 +3256,16 @@
       "newAppVersion": "A new version of the app is available."
     }
   },
+  "modals": {
+    "search": {
+      "tryAgain": "If the following link does not work, wait a few seconds and try again"
+    },
+    "upload": {
+      "library": "Host music you listen to",
+      "musicChannel": "Publish music you make",
+      "podcastChannel": "Publish podcasts you make"
+    }
+  },
   "views": {
     "ChooseInstance": {
       "button": {
@@ -4371,7 +4384,7 @@
             "currentUsage": "Current usage"
           },
           "label": {
-            "currentUsage": "{amount} used on {max} allowed",
+            "currentUsage": "{currentAmount} used on {max} allowed",
             "errored": "Errored files",
             "pending": "Pending files",
             "percentUsed": "{progress}%",
@@ -4583,7 +4596,9 @@
           "tracks": "Tracks"
         },
         "meta": {
-          "tracks": "Playlist containing {n} track, by {username} | Playlist containing {n} tracks, by {username}"
+          "attribution": "by",
+          "tracks": "Playlist containing {n} track, by {username} | Playlist containing {n} tracks, by {username}",
+          "updated": "updated"
         },
         "modal": {
           "delete": {

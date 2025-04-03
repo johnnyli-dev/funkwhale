@@ -426,7 +426,7 @@ const isServerDisclosureOpen = ref(false)
           'yellow': files.length > uploadedFilesCount + erroredFilesCount
         }"
       >
-        {{ uploadedFilesCount + erroredFilesCount }} / {{ files.length }}
+        {{ t('components.library.FileUpload.table.upload.progressNum', {current: uploadedFilesCount + erroredFilesCount, total: files.length}) }}
       </Pill>
     </Layout>
     <Layout
@@ -435,7 +435,7 @@ const isServerDisclosureOpen = ref(false)
     >
       <label>{{ t('components.library.FileUpload.link.processing') }}</label>
       <Pill>
-        {{ processedFilesCount }} / {{ processableFiles }}
+        {{ t('components.library.FileUpload.table.upload.progressNum', {current: processedFilesCount, total: processableFiles}) }}
       </Pill>
     </Layout>
   </Layout>

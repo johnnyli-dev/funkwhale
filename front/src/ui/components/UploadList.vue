@@ -10,9 +10,12 @@ defineProps<{
   wide?: boolean
 }>()
 
+// TODO: Delete this file, please.
+
 </script>
 
 <template>
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
   <div class="file-list">
     <div
       v-for="track in uploads"
@@ -106,6 +109,7 @@ defineProps<{
       />
     </div>
   </div>
+  <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
 </template>
 
 <style scoped lang="scss">

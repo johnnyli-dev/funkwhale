@@ -162,15 +162,14 @@ const deletePlaylist = async () => {
           flex
           gap-8
         >
-          <!-- TODO: Translations -->
-          by
+          {{ t('views.playlists.Detail.meta.attribution') }}
           <ActorLink
             :actor="playlist.actor"
             :avatar="false"
             :discrete="true"
           />
           <i class="bi bi-dot" />
-          updated
+          {{ t('views.playlists.Detail.meta.updated') }}
           <HumanDate
             :date="playlist.modification_date"
           />

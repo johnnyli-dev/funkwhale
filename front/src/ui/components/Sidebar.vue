@@ -355,19 +355,6 @@ const moderationNotifications = computed(() =>
           {{ t('components.Sidebar.link.about') }}
         </Link>
         <Spacer shrink />
-        <Link
-          thin-font
-          to="/privacy"
-        >
-          Privacy
-        </Link>
-        <Spacer shrink />
-        <Link
-          thin-font
-          to="/legal"
-        >
-          Legal
-        </Link>
       </Layout>
     </Layout>
   </Layout>

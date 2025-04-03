@@ -110,7 +110,7 @@ const channelUpload = ref()
             :class="$style.icon"
           />
         </template>
-        {{ "Host music you listen to" /* TODO: Translate */ }}
+        {{ t('modals.upload.library') }}
       </Card>
       <Card
         small
@@ -125,7 +125,7 @@ const channelUpload = ref()
             :class="$style.icon"
           />
         </template>
-        {{ "Publish music you make" /* TODO: Translate */ }}
+        {{ t('modals.upload.musicChannel') }}
       </Card>
       <Card
         small
@@ -140,7 +140,7 @@ const channelUpload = ref()
             :class="$style.icon"
           />
         </template>
-        {{ "Publish podcasts you make" /* TODO: Translate */ }}
+        {{ t('modals.upload.podcastChannel') }}
       </Card>
     </Layout>
 

@@ -21,6 +21,8 @@ import Upload from '~/ui/pages/upload.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
+// TODO: Delete this file.
+
 const { t } = useI18n()
 
 const router = useRouter()
@@ -103,6 +105,7 @@ const openModal = (object_: Library | Channel) => {
 
 <template>
   <!-- TODO: Remove this module -->
+  <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
   <section
     v-title="labels.title"
     class="ui vertical aligned stripe segment"
@@ -160,4 +163,5 @@ const openModal = (object_: Library | Channel) => {
     <upload />
   </fw-modal>
   <!-- <channel-upload-modal v-if="store.state.auth.authenticated" /> -->
+  <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
 </template>
