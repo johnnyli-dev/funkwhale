@@ -56,7 +56,15 @@ const orderingOptions: [OrderingField, keyof typeof sharedLabels.filters][] = [
 
 const { t } = useI18n()
 const actionFilters = computed(() => ({ q: query.value, ...props.filters }))
-const actions = computed(() => [
+const actions = computed<{
+  name: string
+  label: string
+  isDangerous?: boolean
+  allowAll?: boolean
+  confirmColor?: 'success' | 'danger'
+  confirmationMessage?: string
+  filterChackable?: (item: any) => boolean
+}[]>(() => [
   {
     name: 'delete',
     label: t('components.manage.library.AlbumsTable.action.delete.label'),

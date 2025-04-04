@@ -4,7 +4,7 @@ import type { Playlist } from '~/types'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import defaultCover from '~/assets/audio/default-cover.png'
 import { momentFormat } from '~/utils/filters'
-import { ref, computed, reactive } from 'vue'
+import { ref, computed } from 'vue'
 import { useStore } from '~/store'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -54,9 +54,10 @@ function shuffleArray (array: string[]): string[] {
 
 const randomizedColors = computed(() => shuffleArray(bgcolors.value))
 
-const goToPlaylist = () => {
-  router.push({ name: 'library.playlists.detail', params: { id: props.playlist.id } })
-}
+// TODO: Chseck if the following function has a use
+// const goToPlaylist = () => {
+//   router.push({ name: 'library.playlists.detail', params: { id: props.playlist.id } })
+// }
 
 const updatedTitle = computed(() => {
   const date = momentFormat(new Date(props.playlist.modification_date ?? '1970-01-01'))

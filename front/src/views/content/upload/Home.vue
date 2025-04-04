@@ -1,20 +1,17 @@
 <script setup lang="ts">
 import { humanSize } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
-import { computed, ref, type Ref, defineAsyncComponent } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 import { useStore } from '~/store'
 
 // LIBRARIES BEGIN
 
 import type { Library, Channel } from '~/types'
-import { useRouter } from 'vue-router'
 
 import axios from 'axios'
 
-import LibraryForm from '../libraries/Form.vue'
 import LibraryCard from '../libraries/CardUpload.vue'
 import ChannelCard from '../channels/CardUpload.vue'
-import Quota from '../libraries/Quota.vue'
 import Upload from '~/ui/pages/upload.vue'
 // import UploadModal from '~/ui/pages/upload.vue'
 // const ChannelUploadModal = defineAsyncComponent(() => import('~/components/channels/UploadModal.vue'))
@@ -24,8 +21,6 @@ import useErrorHandler from '~/composables/useErrorHandler'
 // TODO: Delete this file.
 
 const { t } = useI18n()
-
-const router = useRouter()
 
 const libraries = ref([] as Library[])
 const channels = ref([] as Channel[])
@@ -69,9 +64,10 @@ const fetchChannels = async () => {
 fetchLibraries()
 fetchChannels()
 
-const libraryCreated = (library: Library) => {
-  router.push({ name: 'library.detail', params: { id: library.uuid } })
-}
+// TODO: Check if this is needed:
+// const libraryCreated = (library: Library) => {
+//   router.push({ name: 'library.detail', params: { id: library.uuid } })
+// }
 
 // LIBRARIES END
 
@@ -122,9 +118,11 @@ const openModal = (object_: Library | Channel) => {
         :title="'New Library'"
       />
 
+      <!-- TODO: Check what value `new` should be -->
       <library-card
         v-for="library in libraries"
         :key="library.uuid"
+        :new="false"
         :library="library"
       />
 

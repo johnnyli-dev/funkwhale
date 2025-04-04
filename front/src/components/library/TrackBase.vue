@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Track, Artist, Library } from '~/types'
-import type { Operations } from '~/generated/types'
+import type { Track, Library } from '~/types'
+import type { operations, components } from '~/generated/types'
 
 import { momentFormat } from '~/utils/filters'
 import { computed, ref, watch } from 'vue'
@@ -47,7 +47,7 @@ const props = defineProps<Props>()
 const { report, getReportableObjects } = useReport()
 
 const track = ref<Track | null>(null)
-const artist = ref<Artist | null>(null)
+const artist = ref<components['schemas']['ArtistWithAlbums'] | null>(null)
 const showEmbedModal = ref(false)
 const showDeleteModal = ref(false)
 const libraries = ref([] as Library[])
@@ -58,8 +58,15 @@ const route = useRoute()
 const store = useStore()
 
 const domain = computed(() => getDomain(track.value?.fid ?? ''))
-const publicLibraries = computed(() => libraries.value?.filter(library => library.privacy_level === 'everyone') ?? [])
-const isEmbedable = computed(() => artist.value?.channel?.actor || publicLibraries.value.length)
+
+// TODO: Why is nobody using the public libraries?
+// const publicLibraries = computed(() => libraries.value?.filter(library => library.privacy_level === 'everyone') ?? [])
+
+// TODO: Make it make sense:
+// const isEmbedable = computed(() => artist.value?.channel?.actor || publicLibraries.value.length)
+
+const isEmbedable = computed(() => false)
+
 const upload = computed(() => track.value?.uploads?.[0] ?? null)
 const wikipediaUrl = computed(() => `https://en.wikipedia.org/w/index.php?search=${encodeURI(`${track.value?.title ?? ''} ${track.value?.artist_credit?.[0].artist?.name ?? ''}`)}`)
 const discogsUrl = computed(() => `https://discogs.com/search/?type=release&title=${encodeURI(track.value?.album?.title ?? '')}&artist=${encodeURI(track.value?.artist_credit?.[0].artist?.name ?? '')}&title=${encodeURI(track.value?.title ?? '')}`)
@@ -70,15 +77,17 @@ const downloadUrl = computed(() => {
     : url
 })
 
-const attributedToUrl = computed(() => router.resolve({
-  name: 'profile.full.overview',
-  params: {
-    username: track.value?.attributed_to?.preferred_username,
-    domain: track.value?.attributed_to?.domain
-  }
-})?.href)
+// TODO: Still needed?:
 
-const artistCredit = track.value?.artist_credit
+// const attributedToUrl = computed(() => router.resolve({
+//   name: 'profile.full.overview',
+//   params: {
+//     username: track.value?.attributed_to?.preferred_username,
+//     domain: track.value?.attributed_to?.domain
+//   }
+// })?.href)
+
+// const artistCredit = track.value?.artist_credit
 
 const totalDuration = computed(() => track.value?.uploads?.[0]?.duration ?? 0)
 
@@ -89,15 +98,17 @@ const labels = computed(() => ({
   more: t('components.library.TrackBase.button.more')
 }))
 
-type TrackResponse = Operations['get_tracks_2']['responses']['200']['content']['application/json']
-type TrackParams = Operations['get_tracks_2']['parameters']['query']
+// Note: Mind the singular!
 
-type ArtistResponse = Operations['get_artists_2']['responses']['200']['content']['application/json']
+type TrackResponse = operations['get_track_2']['responses']['200']['content']['application/json']
+type ArtistResponse = operations['get_artist_2']['responses']['200']['content']['application/json']
 
+/* Too bad the following is just wrong now:
 const params: TrackParams = {
   refresh: 'true'
   // TypeScript will now show all available parameters with their types
 }
+  */
 
 const isLoading = ref(false)
 const fetchData = async () => {
@@ -287,7 +298,7 @@ watch(showDeleteModal, (newValue) => {
                   v-if="artist &&
                     store.state.auth.authenticated &&
                     artist.channel &&
-                    artist.attributed_to.full_username === store.state.auth.fullUsername"
+                    artist.attributed_to?.full_username === store.state.auth.fullUsername"
                   icon="bi-trash"
                   @click="showDeleteModal = true"
                 >

@@ -1,15 +1,10 @@
 <script setup lang="ts">
 import Button from '../Button.vue'
 
-interface Props {
+defineProps<{
   isSquare?: boolean
   isGhost?: boolean
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  isSquare: false,
-  isGhost: false
-})
+}>()
 </script>
 
 <template>

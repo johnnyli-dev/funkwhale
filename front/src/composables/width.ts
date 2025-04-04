@@ -42,13 +42,15 @@ const styles = {
   ...widths, ...sizes
 } as const satisfies Record<Key, string | ((w: string) => string)>
 
-const getStyle = (props: Partial<WidthProps>) => (key: Key) =>
-  typeof styles[key] === 'function' && key in props
-    ? styles[key](
-      // @ts-expect-error Typescript is hard. Make the typescript compiler understand `key in props`
-      props[key]
-    )
-    : styles[key]
+const getStyle = (props: Partial<WidthProps>) => (key: Key):string =>
+  key in props
+    ? typeof styles[key] === 'function'
+      ? styles[key](
+        // @ts-expect-error Typescript is hard. Make the typescript compiler understand `key in props`
+        props[key]
+      )
+      : styles[key] as string
+    : ''
 
 // All keys are exclusive
 const conflicts: Set<Key>[] = [

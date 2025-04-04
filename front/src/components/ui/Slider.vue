@@ -163,9 +163,6 @@ onMounted(() => {
     pointer-events: none;
     opacity: var(--slider-opacity);
   }
-  input:focus~.range {
-    // focused style
-  }
   input[type=range]::-moz-range-thumb {
     background-color: var(--fw-primary);
     transition: all .1s;

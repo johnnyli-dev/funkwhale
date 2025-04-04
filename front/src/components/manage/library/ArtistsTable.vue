@@ -54,16 +54,14 @@ const orderingOptions: [OrderingField, keyof typeof sharedLabels.filters][] = [
 ]
 
 const actionFilters = computed(() => ({ q: query.value, ...props.filters }))
-const actions = computed(() => [
-  {
+const actions = computed(() => [{
     name: 'delete',
     label: t('components.manage.library.ArtistsTable.action.delete.label'),
     confirmationMessage: t('components.manage.library.ArtistsTable.action.delete.warning'),
     isDangerous: true,
     allowAll: false,
     confirmColor: 'danger'
-  }
-])
+} as const])
 
 const isLoading = ref(false)
 const fetchData = async () => {

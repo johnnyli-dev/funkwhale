@@ -132,8 +132,14 @@ const open = ref(false)
         <PopoverItem
           v-if="artistCredit[0] &&
             store.state.auth.authenticated &&
-            artistCredit[0].artist.channel &&
-            artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername"
+            artistCredit[0].artist.channel
+            /*
+
+            TODO: Re-implement what was the intention behind the following line:
+
+            && artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername
+
+            */"
         >
           <DangerousButton
             :is-loading="isLoading"
@@ -148,8 +154,14 @@ const open = ref(false)
 
         <PopoverItem
           v-for="obj in getReportableObjects({
-            album: object,
-            channel: artistCredit[0]?.artist.channel
+            album: object
+            /*
+
+            TODO: The type of the following field has changed to number.
+            Find out if we want to load the corresponding channel instead.
+
+            , channel: artistCredit[0]?.artist.channel
+            */
           })"
           :key="obj.target.type + obj.target.id"
           icon="bi-flag"

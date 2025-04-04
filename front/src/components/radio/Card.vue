@@ -1,30 +1,27 @@
 <script setup lang="ts">
-import { usePastel } from '~/composables/color'
-import { FwCard, FwPlayButton } from '~/components'
-import { useRouter } from 'vue-router'
+import type { ComponentProps } from 'vue-component-type-helpers'
+import type { Radio } from '~/types'
+
 import { useI18n } from 'vue-i18n'
-import type { PastelProps } from '~/types/common-props'
-import type { Radio } from '~/types/models'
+
+import Card from '~/components/ui/Card.vue'
+import PlayButton from '~/components/audio/PlayButton.vue'
 
 const { t } = useI18n()
 
-interface Props {
+const play = defineEmit<[radio: Radio]>()
+const { radio, small, ...cardProps } = defineProps<{
   radio: Radio
   small?: boolean
-}
-
-const play = defineEmit<[radio: Radio]>()
-const props = defineProps<Props & PastelProps>()
-
-const pastel = usePastel(() => props.color)
+} & ComponentProps<typeof Card>>()
 </script>
 
 <template>
-  <fw-card
+  <Card
+    v-bind="cardProps"
     :title="radio.name"
-    :class="pastel"
     class="radio-card"
-    @click="navigate"
+    :to="/* TODO: get correct route here */ ''"
   >
     <template #image>
       <div class="cover-name">
@@ -32,7 +29,7 @@ const pastel = usePastel(() => props.color)
       </div>
     </template>
 
-    <fw-play-button @play="play(props.radio)" />
+    <PlayButton @play="play(radio)" />
 
     <div
       v-if="!small"
@@ -40,7 +37,7 @@ const pastel = usePastel(() => props.color)
     >
       {{ radio.description }}
     </div>
-  </fw-card>
+  </Card>
 </template>
 
 <style lang="scss">

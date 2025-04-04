@@ -2,7 +2,6 @@
 import type { Playlist } from '~/types'
 
 import PlaylistsCard from '~/components/playlists/Card.vue'
-import Layout from '~/components/ui/Layout.vue'
 
 interface Props {
   playlists: Playlist[]

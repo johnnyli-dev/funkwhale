@@ -49,17 +49,21 @@ const router = useRouter()
 const route = useRoute()
 
 const domain = computed(() => getDomain(object.value?.fid ?? ''))
-const isPlayable = computed(() => !!object.value?.albums.some(album => album.is_playable))
+
+// TODO: Re-implement `!!object.value?.albums.some(album => album.is_playable)` instead of `true`
+const isPlayable = computed(() => true)
 const wikipediaUrl = computed(() => `https://en.wikipedia.org/w/index.php?search=${encodeURI(object.value?.name ?? '')}`)
 const musicbrainzUrl = computed(() => object.value?.mbid ? `https://musicbrainz.org/artist/${object.value.mbid}` : null)
 const discogsUrl = computed(() => `https://discogs.com/search/?type=artist&title=${encodeURI(object.value?.name ?? '')}`)
 const publicLibraries = computed(() => libraries.value?.filter(library => library.privacy_level === 'everyone') ?? [])
 
+// TODO: This is cover logic. We use it a lot. Should all go into a single, smart, parametrised function.
+// Something like `useCover.ts`!
 const cover = computed(() => {
-  const artistCover: Cover | undefined = object.value?.cover
+  const artistCover = object.value?.cover
 
-  const albumCover: Cover | undefined = object.value?.albums
-    .find(album => album.cover?.urls.large_square_crop)?.cover
+  // const albumCover: Cover | null = object.value?.albums
+  //   .find(album => album.cover?.urls.large_square_crop)?.cover
 
   const trackCover = tracks.value?.find(
     (track: Track) => track.cover
@@ -67,15 +71,19 @@ const cover = computed(() => {
 
   const fallback : Cover = {
     uuid: '',
+    mimetype: 'jpeg',
+    creation_date: '',
+    size: 0,
     urls: {
       original: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
+      small_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
       medium_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`,
       large_square_crop: `${import.meta.env.BASE_URL}embed-default-cover.jpeg`
     }
   }
 
   return artistCover
-  || albumCover
+  // || albumCover
   || trackCover
   || fallback
 })
@@ -182,7 +190,7 @@ watch(() => props.id, fetchData, { immediate: true })
 
               <template #items>
                 <PopoverItem
-                  v-if="domain != store.getters['instance/domain']"
+                  v-if="object.fid && domain != store.getters['instance/domain']"
                   :to="object.fid"
                   target="_blank"
                   icon="bi-box-arrow-up-right"

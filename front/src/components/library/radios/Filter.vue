@@ -55,8 +55,11 @@ const el = useCurrentElement()
 
 onMounted(() => {
   for (const field of data.value.filter.fields) {
+    // @ts-expect-error We threw out Semantic UI types
     const settings: SemanticUI.DropdownSettings = {
+      // @ts-expect-error value? any!
       onChange (value) {
+        // @ts-expect-error dropdown? any!
         value = $(this).dropdown('get value').split(',')
 
         if (field.type === 'list' && field.subtype === 'number') {
@@ -75,11 +78,11 @@ onMounted(() => {
     if (field.autocomplete) {
       selector += '.autocomplete'
 
-      // @ts-expect-error Semantic UI types are incomplete
       settings.fields = field.autocomplete_fields
       settings.minCharacters = 1
       settings.apiSettings = {
         url: store.getters['instance/absoluteUrl'](`${field.autocomplete}?${field.autocomplete_qs}`),
+        // @ts-expect-error xhr? any!
         beforeXHR (xhrObject) {
           if (store.state.auth.oauth.accessToken) {
             xhrObject.setRequestHeader('Authorization', store.getters['auth/header'])
@@ -87,6 +90,7 @@ onMounted(() => {
 
           return xhrObject
         },
+        // @ts-expect-error initialResponse? any!
         onResponse (initialResponse) {
           return !settings.fields?.remoteValues
             ? { results: initialResponse.results }
@@ -95,6 +99,7 @@ onMounted(() => {
       }
     }
 
+    // @ts-expect-error jquery lives!
     $(el.value).find(selector).dropdown(settings)
   }
 })

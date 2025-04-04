@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { Playlist, PrivacyLevel, BackendError } from '~/types'
+import type { Playlist, BackendError } from '~/types'
+import type { components } from '~/generated/types'
 
-import { useVModels, useCurrentElement } from '@vueuse/core'
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { useVModels } from '@vueuse/core'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
@@ -16,7 +17,6 @@ import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'
 import Slider from '~/components/ui/Slider.vue'
-import Textarea from '~/components/ui/Textarea.vue'
 
 interface Events {
   (e: 'update:playlist', value: Playlist): void
@@ -56,10 +56,9 @@ const sharedLabels = useSharedLabels()
 const privacyLevelChoices = {
   me: sharedLabels.fields.privacy_level.choices.me,
   instance: sharedLabels.fields.privacy_level.choices.instance,
+  followers: sharedLabels.fields.privacy_level.choices.followers,
   everyone: sharedLabels.fields.privacy_level.choices.everyone
-} as const satisfies Record<PrivacyLevel, string>
-
-const el = useCurrentElement()
+} as const satisfies Record<components['schemas']['PrivacyLevelEnum'], string>
 
 const isLoading = ref(false)
 const submit = async () => {

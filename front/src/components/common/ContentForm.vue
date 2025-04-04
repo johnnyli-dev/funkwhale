@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import axios from 'axios'
-import { useVModel, watchDebounced, useTextareaAutosize, syncRef } from '@vueuse/core'
-import { ref, computed, watchEffect, onMounted, nextTick, watch } from 'vue'
+import { useVModel, useTextareaAutosize, syncRef } from '@vueuse/core'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-
-import useLogger from '~/composables/useLogger'
 
 import Textarea from '~/components/ui/Textarea.vue'
 
@@ -30,16 +27,10 @@ const props = withDefaults(defineProps<Props>(), {
   required: false
 })
 
-const logger = useLogger()
-
 const { t } = useI18n()
 const { textarea, input } = useTextareaAutosize()
 const value = useVModel(props, 'modelValue', emit)
 syncRef(value, input)
-
-const isPreviewing = ref(false)
-const preview = ref()
-const isLoadingPreview = ref(false)
 
 const labels = computed(() => ({
   placeholder: props.placeholder ?? t('components.common.ContentForm.placeholder.input')

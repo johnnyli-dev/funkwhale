@@ -41,10 +41,11 @@ const canEdit = store.state.auth.availablePermissions.library
     >
       {{ t('components.library.ArtistEdit.message.remote') }}
     </Alert>
+    <!-- TODO: Check if we need to load the corresponding Actor (field: `attributed_to`) -->
     <edit-form
       v-else
       :object-type="objectType"
-      :object="object"
+      :object="{ ...object, attributed_to: undefined }"
     />
   </Layout>
 </template>

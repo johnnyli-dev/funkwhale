@@ -3017,6 +3017,7 @@
           "privacyLevel": {
             "choices": {
               "instance": "Everyone on this instance",
+              "followers": "My followers",
               "private": "Nobody except me",
               "public": "Everyone, across all instances"
             },
@@ -3024,7 +3025,8 @@
             "label": "Activity visibility",
             "shortChoices": {
               "instance": "Instance",
-              "private": "Private",
+              "followers": "Followers",
+              "private": "Nobody except me",
               "public": "Everyone"
             }
           },

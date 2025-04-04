@@ -68,7 +68,6 @@ const labels = computed(() => ({
 }))
 
 const {
-  isShuffled,
   shuffle
 } = useQueue()
 
@@ -221,7 +220,7 @@ const remove = async () => {
               :is-playable="object.is_playable"
             />
             <Button
-              v-if="object.tracks.length > 2"
+              v-if="object?.tracks?.length && object?.tracks?.length > 2"
               primary
               icon="bi-shuffle"
               :aria-label="labels.shuffle"
@@ -232,8 +231,11 @@ const remove = async () => {
             <DangerousButton
               v-if="artistCredit[0] &&
                 store.state.auth.authenticated &&
-                artistCredit[0].artist.channel &&
-                artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername"
+                artistCredit[0].artist.channel
+                /* attributed_to is a number
+                   TODO: Re-implement the intention behind
+                   && artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername
+                */"
               :is-loading="isLoading"
               icon="bi-trash"
               @confirm="remove()"

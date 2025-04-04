@@ -10,7 +10,9 @@ import type { Playlist } from '~/types'
 
 const { t } = useI18n()
 
-const play = defineEmit<[playlist: Playlist]>()
+// TODO: Check if the following emit is ever caught anywhere
+// const play = defineEmit<[playlist: Playlist]>()
+
 const { playlist } = defineProps<{playlist: Playlist}>()
 
 const covers = computed(() => playlist.album_covers

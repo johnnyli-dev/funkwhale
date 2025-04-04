@@ -57,7 +57,7 @@ const isOver = computed(() => pendingUploads.length === processedUploads.value.l
 const isSuccessfull = computed(() => pendingUploads.length === finishedUploads.value.length)
 
 watch(() => store.state.channels.latestPublication, (value) => {
-  if (value?.channel.uuid === props.object.uuid && value.uploads.length > 0) {
+  if (value?.channel.uuid === props.object.uuid && value?.uploads && value?.uploads.length > 0) {
     pendingUploads.push(...value.uploads)
   }
 })

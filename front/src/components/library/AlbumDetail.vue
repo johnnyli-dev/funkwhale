@@ -34,22 +34,20 @@ const { t } = useI18n()
 const getDiscKey = (disc: Track[]) => disc?.map(track => track.id).join('|') ?? ''
 const page = ref(1)
 
-const discCount = computed(() => props.object.tracks.reduce((acc, track) => {
+const discCount = computed(() => props.object?.tracks?.reduce((acc, track) => {
   acc.add(track.disc_number)
   return acc
 }, new Set()).size)
 
-const discs = computed(() => props.object.tracks
-  .reduce((acc: Track[][], track: Track) => {
-    const discNumber = track.disc_number - (props.object.tracks[0]?.disc_number ?? 1)
-    acc[discNumber].push(track)
-    return acc
-  }, Array(discCount.value).fill(undefined).map(() => []))
-)
+const discs = computed(() => props.object?.tracks?.reduce((acc: Track[][], track: Track) => {
+  const discNumber = track.disc_number - (props.object?.tracks?.[0]?.disc_number ?? 1)
+  acc[discNumber].push(track)
+  return acc
+}, Array(discCount.value).fill(undefined).map(() => [])))
 
-const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy * (page.value - 1), props.paginateBy * page.value)
+const paginatedDiscs = computed(() => props.object?.tracks?.slice(props.paginateBy * (page.value - 1), props.paginateBy * page.value)
   .reduce((acc: Track[][], track: Track) => {
-    const discNumber = track.disc_number - (props.object.tracks[0]?.disc_number ?? 1)
+    const discNumber = track.disc_number - (props.object?.tracks?.[0]?.disc_number ?? 1)
     acc[discNumber].push(track)
     return acc
   }, Array(discCount.value).fill(undefined).map(() => []))
@@ -72,9 +70,10 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
 
     <channel-entries
       v-if="artistCredit && artistCredit[0].artist.channel && isSerie"
+      :default-cover="null"
       :is-podcast="isSerie"
       :limit="50"
-      :filters="{channel: artistCredit[0].artist.channel.uuid, album: object.id, ordering: '-creation_date'}"
+      :filters="{channel: artistCredit[0].artist.channel, album: object.id, ordering: '-creation_date'}"
     />
 
     <Loader v-if="isLoadingTracks" />
@@ -85,7 +84,7 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
         style="margin-top: -16px;"
         :tags="object.tags"
       />
-      <template v-if="discCount > 1">
+      <template v-if="(discCount || 0) > 1">
         <div
           v-for="tracks, index in paginatedDiscs"
           :key="index + getDiscKey(tracks)"
@@ -94,10 +93,10 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
             <div class="ui hidden divider" />
             <PlayButton
               class="right floated mini inverted vibrant"
-              :tracks="discs[index]"
+              :tracks="discs ? discs[index] : []"
             />
             <h3>
-              {{ t('components.library.AlbumDetail.meta.volume', {number: tracks[0].disc_number}) }}
+              {{ t('components.library.AlbumDetail.meta.volume', { number: tracks[0].disc_number }) }}
             </h3>
             <track-table
               :is-album="true"
@@ -111,7 +110,7 @@ const paginatedDiscs = computed(() => props.object.tracks.slice(props.paginateBy
           </template>
         </div>
       </template>
-      <template v-else>
+      <template v-else-if="object.tracks">
         <track-table
           :is-album="true"
           :tracks="object.tracks"

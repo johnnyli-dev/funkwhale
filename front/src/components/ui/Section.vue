@@ -62,6 +62,8 @@ const props = defineProps<{
             @click="() => expand ? expand() : collapse ? collapse() : (() => { return })()"
           >
             <slot name="topleft" />
+
+            <!-- @vue-ignore -->
             <Heading v-bind="props" />
           </Button>
           <i

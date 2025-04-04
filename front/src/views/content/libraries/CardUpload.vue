@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { Library, PrivacyLevel } from '~/types'
 
-import { humanSize } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 
@@ -24,7 +23,8 @@ const { t } = useI18n()
 
 const sharedLabels = useSharedLabels()
 
-const sizeLabel = computed(() => t('views.content.libraries.Card.label.size'))
+// TODO: Check if this is still needed:
+// const sizeLabel = computed(() => t('views.content.libraries.Card.label.size'))
 
 const privacyTooltips = (level: PrivacyLevel) => `Visibility: ${sharedLabels.fields.privacy_level.choices[level].toLowerCase()}`
 </script>
@@ -59,10 +59,12 @@ const privacyTooltips = (level: PrivacyLevel) => `Visibility: ${sharedLabels.fie
         </span>
       </h4>
 
-      <div class="description">
+      <!-- TODO: Does library have a description? Its schema has not. -->
+      <!-- <div class="description">
         {{ library.description }}
         <div class="ui hidden divider" />
-      </div>
+      </div> -->
+
       <div class="content">
         <i class="music icon" />
         {{ t('views.content.libraries.Card.meta.tracks', library.uploads_count) }}

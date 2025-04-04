@@ -1,22 +1,20 @@
 <script setup lang="ts">
 import type { OrderingProps } from '~/composables/navigation/useOrdering'
-import type { Album, PaginatedAlbumList } from '~/types'
-import { type operations } from '~/generated/types.ts'
+import type { PaginatedAlbumList } from '~/types'
+import type { operations } from '~/generated/types.ts'
 import type { RouteRecordName } from 'vue-router'
 import type { OrderingField } from '~/store/ui'
 
-import { computed, ref, watch, onMounted } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
 import { useI18n } from 'vue-i18n'
 import { syncRef } from '@vueuse/core'
 import { sortedUniq } from 'lodash-es'
 import { useStore } from '~/store'
 import { useModal } from '~/ui/composables/useModal.ts'
-import { useTags } from '~/ui/composables/useTags.ts'
 
 import axios from 'axios'
 
-import TagsSelector from '~/components/library/TagsSelector.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import Card from '~/components/ui/Card.vue'
 import AlbumCard from '~/components/album/Card.vue'

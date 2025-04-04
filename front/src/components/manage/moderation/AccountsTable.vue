@@ -232,8 +232,9 @@ const labels = computed(() => ({
   <div>
     <Pagination
       v-if="result && result.count > paginateBy"
-      v-model:current="page"
+      v-model:page="page"
       :paginate-by="paginateBy"
+      :pages="result.count"
     />
 
     <span v-if="result && result.results.length > 0">

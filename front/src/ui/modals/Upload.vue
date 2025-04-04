@@ -1,25 +1,18 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
-import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 import { useModal } from '~/ui/composables/useModal.ts'
 
 import Modal from '~/components/ui/Modal.vue'
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
-import Alert from '~/components/ui/Alert.vue'
 import Card from '~/components/ui/Card.vue'
 
-import type { Actor, Channel, PrivacyLevel } from '~/types'
-import type { paths } from '~/generated/types'
-import axios from 'axios'
-import FileUploadWidget from '~/components/library/FileUploadWidget.vue'
-import type { VueUploadItem } from 'vue-upload-component'
+import type { Channel, PrivacyLevel } from '~/types'
 import ChannelUpload from '~/components/channels/UploadForm.vue'
 import LibraryUpload from '~/components/library/FileUpload.vue'
-import LibraryWidget from '~/components/federation/LibraryWidget.vue'
 
 const { t } = useI18n()
 const store = useStore()

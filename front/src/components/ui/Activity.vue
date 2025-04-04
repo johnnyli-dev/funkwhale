@@ -16,15 +16,10 @@ const { track, user } = defineProps<{ track: Track, user: User }>()
 
 const router = useRouter()
 
-const navigate = (to: 'track' | 'artist' | 'user') =>
+const navigate = (to: 'track' | 'user') =>
   to === 'track'
     ? router.push({ name: 'library.tracks.detail', params: { id: track.id } })
-    : to === 'artist'
-      ? router.push({ name: 'library.artists.detail', params: { id: track.artist.id } })
-      : router.push({ name: 'profile.full', params: profileParams.value })
-
-const artistCredit = track.artist_credit || []
-const firstArtist = artistCredit.length > 0 ? artistCredit[0].artist : null
+    : router.push({ name: 'profile.full', params: profileParams.value })
 
 const profileParams = computed(() => {
   const [username, domain] = user.full_username.split('@')
@@ -50,10 +45,15 @@ const profileParams = computed(() => {
         {{ track.title }}
       </div>
       <a
+        v-for="{ artist } in track.artist_credit"
+        :key="artist.id"
         class="funkwhale link artist"
-        @click.stop="navigate('artist')"
+        @click.stop="router.push({
+          name: 'library.artists.detail',
+          params: { id: artist.id }
+        })"
       >
-        {{ firstArtist?.name /* TODO: Multi-Artist! */ }}
+        {{ artist.name }}
       </a>
       <a
         class="funkwhale link user"

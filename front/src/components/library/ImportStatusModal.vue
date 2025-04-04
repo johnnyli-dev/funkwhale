@@ -4,7 +4,6 @@ import { useVModel } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
 import Modal from '~/components/ui/Modal.vue'
-import Button from '~/components/ui/Button.vue'
 
 interface ErrorEntry {
   key: string

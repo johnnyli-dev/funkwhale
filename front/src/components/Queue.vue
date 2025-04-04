@@ -18,7 +18,6 @@ import { useI18n } from 'vue-i18n'
 import TrackFavoriteIcon from '~/components/favorites/TrackFavoriteIcon.vue'
 import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import PlayerControls from '~/components/audio/PlayerControls.vue'
-import ActorLink from '~/components/audio/ArtistCreditLabel.vue'
 
 import VirtualList from '~/components/vui/list/VirtualList.vue'
 import QueueItem from '~/components/QueueItem.vue'
@@ -27,7 +26,6 @@ import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Link from '~/components/ui/Link.vue'
 import Button from '~/components/ui/Button.vue'
-import Pill from '~/components/ui/Pill.vue'
 import ArtistCreditLabel from '~/components/audio/ArtistCreditLabel.vue'
 
 const MilkDrop = defineAsyncComponent(() => import('~/components/audio/visualizer/MilkDrop.vue'))
@@ -299,7 +297,8 @@ if (!isWebGLSupported) {
           </h2>
           <span>
             <ArtistCreditLabel
-              :artist-credit="currentTrack.artistCredit || undefined"
+              v-if="currentTrack.artistCredit"
+              :artist-credit="currentTrack.artistCredit"
             />
           </span>
           <div

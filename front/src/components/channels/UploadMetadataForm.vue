@@ -24,6 +24,7 @@ const props = withDefaults(defineProps<Props>(), {
   values: null
 })
 
+// TODO: check if `position: 0` is a good default
 const newValues = reactive<Values>({
   position: 0,
   description: '',

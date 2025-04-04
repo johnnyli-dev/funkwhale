@@ -28,11 +28,6 @@ const labels = computed(() => ({
   searchPlaceholder: t('components.common.InlineSearchBar.placeholder.search'),
   clear: t('components.common.InlineSearchBar.button.clear')
 }))
-
-const search = () => {
-  value.value = ''
-  emit('search', value.value)
-}
 </script>
 
 <template>

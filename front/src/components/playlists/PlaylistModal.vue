@@ -15,7 +15,6 @@ import { generateTrackCreditString } from '~/utils/utils'
 import Button from '~/components/ui/Button.vue'
 import Link from '~/components/ui/Link.vue'
 import Alert from '~/components/ui/Alert.vue'
-import Input from '~/components/ui/Input.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
 const logger = useLogger()

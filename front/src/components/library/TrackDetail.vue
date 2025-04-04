@@ -4,7 +4,6 @@ import type { Track, Library } from '~/types'
 import { humanSize, momentFormat } from '~/utils/filters'
 import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useStore } from '~/store'
 
 import time from '~/utils/time'
 import axios from 'axios'

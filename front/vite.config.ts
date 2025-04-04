@@ -12,7 +12,12 @@ import VueMacros from 'unplugin-vue-macros/vite'
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
+
+// We don't use port but, magically, it is necessary to set it here.
 const port = +(process.env.VUE_PORT ?? 8080)
+
+// To prevent a linter warning, here is a partial Haiku:
+export const exPort = port
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({

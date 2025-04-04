@@ -25,14 +25,20 @@ const store = useStore()
 const dropdown = ref()
 
 watch(() => props.modelValue, (value) => {
+  // TODO: root out jquery and all its malevolent offspring!
+  // @ts-expect-error drop up and down and up again
   const current = $(dropdown.value).dropdown('get value').split(',').sort()
 
   if (!isEqual([...value].sort(), current)) {
+    // TODO: root out jquery and all its malevolent offspring!
+    // @ts-expect-error drop up and down and up again
     $(dropdown.value).dropdown('set exactly', value)
   }
 })
 
 const handleUpdate = () => {
+  // TODO: root out jquery and all its malevolent offspring!
+  // @ts-expect-error drop up and down and up again
   const value = $(dropdown.value).dropdown('get value').split(',')
   emit('update:modelValue', value)
   return value
@@ -41,6 +47,8 @@ const handleUpdate = () => {
 onMounted(async () => {
   await nextTick()
 
+  // TODO: root out jquery and all its malevolent offspring!
+  // @ts-expect-error drop up and down and up again
   $(dropdown.value).dropdown({
     keys: { delimiter: 32 },
     forceSelection: false,
@@ -49,12 +57,14 @@ onMounted(async () => {
     preserveHTML: false,
     apiSettings: {
       url: store.getters['instance/absoluteUrl']('/api/v1/tags/?name__startswith={query}&ordering=length&page_size=5'),
+      // @ts-expect-error I'm not curious to research what xhr is but I'm sure it served its purpose well
       beforeXHR: function (xhrObject) {
         if (store.state.auth.oauth.accessToken) {
           xhrObject.setRequestHeader('Authorization', store.getters['auth/header'])
         }
         return xhrObject
       },
+      // @ts-expect-error yes, semantic-ui has a large API.
       onResponse (response) {
         response = { results: [], ...response }
 
@@ -85,6 +95,8 @@ onMounted(async () => {
     onChange: handleUpdate
   })
 
+  // TODO: root out jquery and all its malevolent offspring!
+  // @ts-expect-error drop up and down and up again
   $(dropdown.value).dropdown('set exactly', props.modelValue)
 })
 </script>

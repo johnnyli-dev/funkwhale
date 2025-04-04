@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { paths, components } from '~/generated/types.ts'
+import type { paths } from '~/generated/types.ts'
 import type { RadioConfig } from '~/store/radios'
 import axios from 'axios'
 import { ref, watch, computed } from 'vue'

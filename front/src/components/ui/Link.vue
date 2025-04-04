@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useSlots } from 'vue'
 
-import { type RouterLinkProps, RouterLink, useLink } from 'vue-router'
+import { type RouterLinkProps, RouterLink } from 'vue-router'
 import { type ColorProps, type DefaultProps, type VariantProps, color, isNoColors } from '~/composables/color'
 import { type WidthProps, width } from '~/composables/width'
 import { type AlignmentProps, align } from '~/composables/alignment'

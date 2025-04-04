@@ -6,7 +6,7 @@ import showdown from 'showdown'
 import SanitizedHtml from './SanitizedHtml.vue'
 
 interface Props {
-  md: string | null
+  md: string
 }
 
 const props = defineProps<Props>()

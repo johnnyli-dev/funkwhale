@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useStore } from '~/store'
+import { useI18n } from 'vue-i18n'
 import { onMounted } from 'vue'
 
 interface Props {
@@ -12,6 +13,7 @@ const props = defineProps<Props>()
 
 const router = useRouter()
 const store = useStore()
+const { t } = useI18n()
 
 onMounted(async () => {
   await store.dispatch('auth/handleOauthCallback', props.code)

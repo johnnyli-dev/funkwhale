@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useTimeAgo } from '@vueuse/core'
-import { useRouter } from 'vue-router'
 import type { Channel } from '~/types'
 
 import OptionsButton from '~/components/ui/button/Options.vue'
@@ -13,17 +12,12 @@ const timeAgo = useTimeAgo(new Date(podcast.artist?.modification_date ?? new Dat
 
 <template>
   <Card
-    :title="podcast.uuid"
+    :title="podcast.uuid || '' /* TODO: This is probably not what we want as a title? */"
     :image="podcast.artist?.cover?.urls.original"
     class="podcast-card"
-    @click="navigate"
+    :to="/* TODO: where should it link? */ ''"
   >
-    <a
-      class="funkwhale link"
-      @click.stop="navigate"
-    >
-      {{ podcast.artist?.name }}
-    </a>
+    {{ podcast.artist?.name }}
 
     <template #footer>
       {{ timeAgo }}

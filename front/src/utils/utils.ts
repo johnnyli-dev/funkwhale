@@ -1,4 +1,5 @@
-import type { Track, SimpleArtist, Album, ArtistCredit, QueueItemSource } from '~/types'
+import type { Track, Album, ArtistCredit, QueueItemSource } from '~/types'
+import type { components } from '~/generated/types'
 import { useStore } from '~/store'
 import type { QueueTrack } from '~/composables/audio/queue'
 
@@ -39,7 +40,7 @@ export function getArtistCoverUrl (artistCredits: ArtistCredit[]): string | unde
   return undefined
 }
 
-const getSimpleArtistCover = (artist: SimpleArtist) =>
+const getSimpleArtistCover = (artist: components['schemas']['SimpleChannelArtist'] | components['schemas']['Artist'] | components['schemas']['ArtistWithAlbums']) =>
   (field: 'original' | 'small_square_crop' | 'medium_square_crop' | 'large_square_crop') =>
     artist.cover
       ? (field in artist.cover ? artist.cover.urls[field] : null)
@@ -50,5 +51,5 @@ const getSimpleArtistCover = (artist: SimpleArtist) =>
  * @param artist: a simple artist
  * @param field: the size you want
 */
-export const getSimpleArtistCoverUrl = (artist: SimpleArtist, field: 'original' | 'small_square_crop' | 'medium_square_crop' | 'large_square_crop') =>
+export const getSimpleArtistCoverUrl = (artist: components['schemas']['SimpleChannelArtist'] | components['schemas']['Artist'] | components['schemas']['ArtistWithAlbums'], field: 'original' | 'small_square_crop' | 'medium_square_crop' | 'large_square_crop') =>
   store.getters['instance/absoluteUrl'](getSimpleArtistCover(artist)(field))

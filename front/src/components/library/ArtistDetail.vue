@@ -100,11 +100,9 @@ const loadMoreAlbums = async () => {
     <Loader v-if="isLoadingAlbums" />
     <template v-else-if="albums && albums.length > 0">
       <Heading
-        h2
+        :h2="t('components.library.ArtistDetail.header.album')"
         section-heading
-      >
-        {{ t('components.library.ArtistDetail.header.album') }}
-      </Heading>
+      />
       <Layout flex>
         <album-card
           v-for="album in allAlbums"
@@ -127,11 +125,9 @@ const loadMoreAlbums = async () => {
     </template>
     <template v-if="tracks.length > 0">
       <Heading
-        h2
+        :h2="t('components.library.ArtistDetail.header.track')"
         section-heading
-      >
-        {{ t('components.library.ArtistDetail.header.track') }}
-      </Heading>
+      />
       <TrackTable
         :is-artist="true"
         :show-position="false"
@@ -140,11 +136,9 @@ const loadMoreAlbums = async () => {
       />
     </template>
     <Heading
-      h2
+      :h2="t('components.library.ArtistDetail.header.library')"
       section-heading
-    >
-      {{ t('components.library.ArtistDetail.header.library') }}
-    </Heading>
+    />
     <LibraryWidget
       :url="'artists/' + object.id + '/libraries/'"
       @loaded="emit('libraries-loaded', $event)"

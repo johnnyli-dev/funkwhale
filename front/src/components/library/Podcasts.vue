@@ -24,7 +24,6 @@ import useErrorHandler from '~/composables/useErrorHandler'
 import usePage from '~/composables/navigation/usePage'
 import useLogger from '~/composables/useLogger'
 import { useRouter } from 'vue-router'
-import { useTags } from '~/ui/composables/useTags.ts'
 
 
 import Layout from '~/components/ui/Layout.vue'
@@ -140,7 +139,7 @@ const labels = computed(() => ({
 const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value].sort((a, b) => a - b)))
 
 const { isOpen: subscribeIsOpen, to: subscribe } = useModal('subscribe')
-const { isOpen: channelIsOpen, to: channel } = useModal('channel')
+const { isOpen: channelIsOpen } = useModal('channel')
 const { to: upload } = useModal('upload')
 </script>
 

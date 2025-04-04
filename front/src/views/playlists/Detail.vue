@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import type { PlaylistTrack, Playlist, Library } from '~/types'
+import type { PlaylistTrack, Playlist, Track } from '~/types'
 
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import { ref, computed } from 'vue'
 import { useStore } from '~/store'
-import { momentFormat } from '~/utils/filters'
 
 import axios from 'axios'
 
@@ -28,9 +26,10 @@ import PlaylistDropdown from '~/components/playlists/PlaylistDropdown.vue'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 
-interface Events {
-  (e: 'libraries-loaded', libraries: Library[]): void
-}
+// TODO: Is this event ever caught somewhere?
+// interface Events {
+//   (e: 'libraries-loaded', libraries: Library[]): void
+// }
 
 interface Props {
   id: number
@@ -42,7 +41,6 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const store = useStore()
-const router = useRouter()
 
 const edit = ref(props.defaultEdit)
 const playlist = ref<Playlist | null>(null)
@@ -50,7 +48,13 @@ const playlistTracks = ref<PlaylistTrack[]>([])
 
 const showEmbedModal = ref(false)
 
-const tracks = computed(() => playlistTracks.value.map(({ track }, index) => ({ ...track, position: index + 1 })))
+// TODO: Compute `tracks` with `track`. In the new types, `track` is just a string.
+// We probably have to load each track before loading it into `tracks`.
+// Original line: const tracks = computed(() => playlistTracks.value.map(({ track }, index) => ({ ...track, position: index + 1 })))
+const tracks = computed(() => playlistTracks.value.map(({ track }, index) => (
+  // @i-would-expect-ts-to-error because this typecasting is evil
+  { position: index + 1 } as Track
+)))
 
 const { t } = useI18n()
 const labels = computed(() => ({
@@ -108,20 +112,25 @@ function shuffleArray (array: string[]): string[] {
 
 const randomizedColors = computed(() => shuffleArray(bgcolors.value))
 
-const updatedTitle = computed(() => {
-  const date = momentFormat(new Date(playlist.value.modification_date ?? '1970-01-01'))
-  return t('components.audio.ChannelCard.title', { date })
-})
+// TODO: Check if this ref is still needed
+// const updatedTitle = computed(() => {
+//   const date = momentFormat(new Date(playlist.value?.modification_date ?? '1970-01-01'))
+//   return t('components.audio.ChannelCard.title', { date })
+// })
 
-const deletePlaylist = async () => {
-  try {
-    await axios.delete(`playlists/${props.id}/`)
-    store.dispatch('playlists/fetchOwn')
-    return router.push({ path: '/library' })
-  } catch (error) {
-    useErrorHandler(error as Error)
-  }
-}
+// TODO: Check if this function is still needed
+// const deletePlaylist = async () => {
+//   try {
+//     await axios.delete(`playlists/${props.id}/`)
+//     store.dispatch('playlists/fetchOwn')
+//     return router.push({ path: '/library' })
+//   } catch (error) {
+//     useErrorHandler(error as Error)
+//   }
+// }
+
+// TODO: Implement shuffle
+const shuffle = () => {}
 </script>
 
 <template>

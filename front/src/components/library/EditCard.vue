@@ -160,10 +160,10 @@ const approve = async (approved: boolean) => {
 
 const alertProps = computed(() => {
   return {
-    green: props.obj.is_approved && props.obj.is_applied,
-    red: props.obj.is_approved === false,
-    yellow: props.obj.is_applied === false
-  }
+    green: props.obj.is_approved && props.obj.is_applied || undefined,
+    red: props.obj.is_approved === false || undefined,
+    yellow: props.obj.is_applied === false || undefined
+  } as const
 })
 </script>
 
@@ -177,8 +177,8 @@ const alertProps = computed(() => {
       <div class="meta">
         <router-link
           v-if="obj.target && obj.target.type === 'track'"
-          :to="{name: 'library.tracks.detail', params: {id: obj.target.id }}"
-          :class="isInteractive"
+          :to="{ name: 'library.tracks.detail', params: { id: obj.target.id } }"
+          :class="/* TODO: find out: what is isInteractive? */ undefined"
         >
           <i class="bi bi-file-music-fill" />
           {{ t('components.library.EditCard.link.track', {id: obj.target.id, name: obj.target.repr}) }}
