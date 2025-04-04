@@ -10,7 +10,8 @@ import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Input from '~/components/ui/Input.vue'
-import FileUploadWidget from '~/components/library/FileUploadWidget.vue'
+
+// TODO: Delete this file once all upload functionality is moved to the new UI.
 
 const { t } = useI18n()
 
@@ -38,13 +39,15 @@ const combinedFileSize = computed(() => bytesToHumanSize(
 ))
 
 // Actions
-const processFiles = (fileList: FileList) => {
-  if (!uploads.currentUploadGroup) return
 
-  for (const file of fileList) {
-    uploads.currentUploadGroup.queueUpload(file)
-  }
-}
+// TODO: Is this needed?
+// const processFiles = (fileList: FileList) => {
+//   if (!uploads.currentUploadGroup) return
+
+//   for (const file of fileList) {
+//     uploads.currentUploadGroup.queueUpload(file)
+//   }
+// }
 
 const router = useRouter()
 const cancel = () => {
@@ -53,14 +56,14 @@ const cancel = () => {
   uploads.currentUploadGroup = undefined
 
   if (uploads.queue.length > 0) {
-    return router.push('/upload/running')
+    router.push('/upload/running')
   }
 }
 
 const continueInBackground = () => {
   libraryOpen.value = false
   uploads.currentUploadGroup = undefined
-  return router.push('/upload/running')
+  router.push('/upload/running')
 }
 
 // TODO (whole file): Delete this file, please.
@@ -106,12 +109,16 @@ const isOpen = computed({
       </Alert>
     </template>
 
+    <!-- TODO: Use a file input. We haven't implemented this yet.
+    We could say v-model can be of type `string | number | File | File[]`
+    and then implement this functionality. -->
+    <!-- v-model="processFiles" -->
+    <!-- @vue-ignore -->
     <Input
       type="file"
       :accept="['.flac', '.ogg', '.opus', '.mp3', '.aac', '.aif', '.aiff', '.m4a'].join(', ')"
       multiple
       auto-reset
-      @files="processFiles"
     />
 
     <!-- Upload path -->

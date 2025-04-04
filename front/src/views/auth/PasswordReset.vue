@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import type { BackendError } from '~/types'
 
-import { computed, ref, onMounted, nextTick } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import Input from '~/components/ui/Input.vue'
 import Button from '~/components/ui/Button.vue'
-import Spacer from '~/components/ui/Spacer.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Link from '~/components/ui/Link.vue'
 

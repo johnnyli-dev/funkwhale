@@ -16,10 +16,6 @@ export interface State {
   settings: Settings
 }
 
-type TotalCount = {
-  total: number
-}
-
 // export interface NodeInfo {
 //   version: string;
 //   software: {

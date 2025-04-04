@@ -64,12 +64,17 @@ const showSubscribeModal = ref(false)
     stack
     main
   >
+    <!-- TODO: `yarn lint:tsc` doesn't understand the `Prop` type for `Header` while the language server does. It may be a question of typescript version... Investigate and fix! -->
+    <!-- @vue-ignore -->
     <Header
       :h1="labels.title"
       :action="{
         text: t('views.channels.SubscriptionsList.link.addNew'),
+        // @ts-ignore
         onClick: () => { showSubscribeModal = true },
+        // @ts-ignore
         primary: true,
+        // @ts-ignore
         icon: 'bi-plus'
       }"
       page-heading

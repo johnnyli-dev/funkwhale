@@ -109,13 +109,23 @@ onMounted(() => {
           :key="key"
           :class="$style.description"
           :style="`margin-right: -20%; --current-step: 0; color: magenta;`"
-        ><Markdown :md="options[key]" /></span>
+        >
+          <!-- For some reason, the linter complains that (Record<T, string>)[T] is not string... -->
+          <!-- TODO: https://dev.funkwhale.audio/funkwhale/funkwhale/-/issues/2437 -->
+          <!-- @vue-ignore -->
+          <Markdown :md="options[model]" />
+        </span>
       </span>
       <span
         v-if="model !== undefined"
         style="position: absolute;"
         :class="$style.description"
-      ><Markdown :md="options[model]" /></span>
+      >
+        <!-- For some reason, the linter complains that (Record<T, string>)[T] is not string... -->
+        <!-- TODO: https://dev.funkwhale.audio/funkwhale/funkwhale/-/issues/2437 -->
+        <!-- @vue-ignore -->
+        <Markdown :md="options[model]" />
+      </span>
     </span>
   </Layout>
 </template>

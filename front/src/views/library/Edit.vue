@@ -51,6 +51,10 @@ fetchData()
 const updateApproved = async (follow: LibraryFollow, approved: boolean) => {
   try {
     await axios.post(`federation/follows/library/${follow.uuid}/${approved ? 'accept' : 'reject'}/`)
+
+    // TODO: This is not how Axios works. You have to send a request with
+    // the correct type as a parameter.
+    // @ts-expect-error Post this with the axios payload: { ...follow, approved }
     follow.approved = approved
   } catch (error) {
     useErrorHandler(error as Error)

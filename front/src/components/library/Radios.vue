@@ -277,7 +277,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
       flex
     >
       <Pagination
-        v-if="result && result.count > paginateBy"
+        v-if="page && result && result.count > paginateBy"
         v-model:page="page"
         :pages="Math.ceil(result.count / paginateBy)"
       />
@@ -288,7 +288,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         :custom-radio="radio"
       />
       <Pagination
-        v-if="result && result.count > paginateBy"
+        v-if="page && result && result.count > paginateBy"
         v-model:page="page"
         :pages="Math.ceil(result.count / paginateBy)"
       />

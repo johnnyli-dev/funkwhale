@@ -48,7 +48,9 @@ const isLoadingFollow = ref(false)
 const showScan = ref(false)
 const latestScan = ref(props.initialLibrary.latest_scan)
 
-const scanProgress = computed(() => Math.min(latestScan.value.processed_files * 100 / latestScan.value.total_files, 100))
+const scanProgress = computed(() => latestScan.value && latestScan.value.processed_files && latestScan.value.total_files
+  ? Math.min(latestScan.value.processed_files * 100 / latestScan.value.total_files, 100)
+  : 0)
 const scanStatus = computed(() => latestScan.value?.status ?? 'unknown')
 const canLaunchScan = computed(() => scanStatus.value !== 'pending' && scanStatus.value !== 'scanning')
 const radioPlayable = computed(() => (
@@ -191,8 +193,13 @@ const isOpen = ref(false)
     </template>
 
     <div class="content">
+      <!-- TODO: Add `description` field to `Library` -->
+      <!-- @vue-ignore -->
       <div class="description">
-        {{ library.description }}
+        {{
+          // @ts-ignore
+          library.description
+        }}
       </div>
       <Spacer :size="8" />
       <div
@@ -215,7 +222,7 @@ const isOpen = ref(false)
           <i class="bi bi-check-circle" />
           {{ t('views.content.remote.Card.label.scanSuccess') }}
         </template>
-        <template v-else-if="latestScan.status === 'finished' && latestScan.errored_files > 0">
+        <template v-else-if="latestScan.status === 'finished' && latestScan.errored_files && latestScan.errored_files > 0">
           <i class="bi bi-exclamation-circle" />
           {{ t('views.content.remote.Card.label.scanPartialSuccess') }}
         </template>

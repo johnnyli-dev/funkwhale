@@ -42,13 +42,13 @@ const styles = {
   ...widths, ...sizes
 } as const satisfies Record<Key, string | ((w: string) => string)>
 
+// The `lint:tsc` script more errors here than the language server is happy.
+// TODO: Fix this Issue: https://dev.funkwhale.audio/funkwhale/funkwhale/-/issues/2437
 const getStyle = (props: Partial<WidthProps>) => (key: Key):string =>
   key in props
     ? typeof styles[key] === 'function'
-      ? styles[key](
-        // @ts-expect-error Typescript is hard. Make the typescript compiler understand `key in props`
-        props[key]
-      )
+      // @ts-expect-error Typescript is hard. Make the typescript compiler understand `key in props`
+      ? styles[key](props[key])
       : styles[key] as string
     : ''
 

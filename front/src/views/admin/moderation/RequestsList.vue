@@ -110,10 +110,10 @@ const labels = computed(() => ({
           <Input
             id="requests-search"
             ref="search"
+            v-model="query"
             name="search"
             search
             :label="t('views.admin.moderation.RequestsList.label.search')"
-            :value="query"
             :placeholder="labels.searchPlaceholder"
           />
         </form>
@@ -194,8 +194,9 @@ const labels = computed(() => ({
       @handled="fetchData"
     />
     <Pagination
-      v-if="result.count > paginateBy"
-      v-model:current="page"
+      v-if="page && result.count > paginateBy"
+      v-model:page="page"
+      v-model:pages="result.count"
       :paginate-by="paginateBy"
     />
   </template>

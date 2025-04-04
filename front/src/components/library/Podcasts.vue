@@ -309,7 +309,7 @@ const { to: upload } = useModal('upload')
     </Layout>
     <Spacer grow />
     <Pagination
-      v-if="result && result.count > paginateBy"
+      v-if="page && result && result.count > paginateBy"
       :page="page"
       :pages="Math.ceil((result?.results.length || 0)/paginateBy)"
     />

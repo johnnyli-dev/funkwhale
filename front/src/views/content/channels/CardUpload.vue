@@ -6,8 +6,6 @@ import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 import { computed } from 'vue'
 
-import moment from 'moment'
-
 import TagsList from '~/components/tags/List.vue'
 
 interface Props {
@@ -25,20 +23,20 @@ const imageUrl = computed(() => props.channel.artist?.cover
   ? store.getters['instance/absoluteUrl'](props.channel.artist?.cover.urls.medium_square_crop)
   : fallbackImageUrl
 )
-const urlId = computed(() => props.channel.actor?.is_local
-  ? props.channel.actor.preferred_username
-  : props.channel.actor
-    ? props.channel.actor.full_username
-    : props.channel.uuid
-)
+
+// TODO: Find out if still useful:
+// const urlId = computed(() => props.channel.actor?.is_local
+//   ? props.channel.actor.preferred_username
+//   : props.channel.actor
+//     ? props.channel.actor.full_username
+//     : props.channel.uuid
+// )
 
 const { t } = useI18n()
 const updatedTitle = computed(() => {
   const date = momentFormat(new Date(props.channel.artist?.modification_date ?? '1970-01-01'))
   return t('components.audio.ChannelCard.title', { date })
 })
-
-const updatedAgo = computed(() => moment(props.channel.artist?.modification_date).fromNow())
 </script>
 
 <template>

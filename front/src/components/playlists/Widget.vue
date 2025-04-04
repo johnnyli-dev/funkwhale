@@ -105,7 +105,7 @@ watch(
     />
   </Section>
   <Pagination
-    v-if="objects && count > (props.filters.limit as number)"
+    v-if="page && objects && count > (props.filters.limit as number)"
     v-model:page="page"
     :pages="Math.ceil((count || 0) / (props.filters.limit as number))"
   />

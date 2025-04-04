@@ -194,9 +194,9 @@ const tabs = ref([{
         <i class="bi bi-music-note-list" />
         {{ t('views.library.LibraryBase.meta.tracks', object.uploads_count) }}
       </span>
-      <span v-if="object && 'size' in object && object.size">
+      <span v-if="object && 'size' in object && object.size && typeof object.size === 'number'">
         <i class="bi bi-database-fill" />
-        {{ humanSize(object.size) }}
+        {{ humanSize(object.size as number) }}
       </span>
     </Layout>
 
@@ -213,15 +213,18 @@ const tabs = ref([{
         v-if="!isOwner"
       >
         <library-follow-button
-          v-if="store.state.auth.authenticated"
+          v-if="store.state.auth.authenticated && object"
           :library="object"
         />
       </div>
     </Layout>
 
+    <!-- TODO: Add `description` field to library -->
+    <!-- @vue-ignore -->
     <rendered-description
-      :content="object?.description ? {html: object?.description} : null"
-      :update-url="`channels/${object?.uuid}/`"
+      v-if="object && 'description' in object"
+      :content="{ html: object.description }"
+      :update-url="`channels/${object.uuid}/`"
       :can-update="false"
     />
     <Layout form>

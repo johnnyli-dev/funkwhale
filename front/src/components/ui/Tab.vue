@@ -1,16 +1,9 @@
 <script setup lang="ts">
-import { type RouterLinkProps } from 'vue-router'
-import { TABS_INJECTION_KEY } from '~/injection-keys'
+import { type TabProps, TABS_INJECTION_KEY } from '~/injection-keys'
 import { whenever } from '@vueuse/core'
 import { inject, ref } from 'vue'
 
-export type Props = {
-  title: string,
-  to?: RouterLinkProps['to']
-  icon?: string
-}
-
-const props = defineProps<Props>()
+const props = defineProps<TabProps>()
 
 const { currentTitle, tabs } = inject(TABS_INJECTION_KEY, {
   currentTitle: ref(props.title),

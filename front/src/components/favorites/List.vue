@@ -215,7 +215,7 @@ const paginateOptions = computed(() => sortedUniq([12, 25, 50, paginateBy.value]
         </Layout>
       </Layout>
       <Pagination
-        v-if="results && count > paginateBy"
+        v-if="page && results && count > paginateBy"
         v-model:page="page"
         :pages="Math.ceil((count || 0) / paginateBy)"
         style="grid-column: 1 / -1;"

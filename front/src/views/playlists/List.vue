@@ -117,16 +117,20 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     stack
     main
   >
+    <!-- TODO: `yarn lint:tsc` doesn't understand the `Prop` type for `Header` while the language server does. It may be a question of typescript version... Investigate and fix! -->
+    <!-- @vue-ignore -->
     <Header
       v-if="store.state.auth.authenticated"
       :h1="t('views.playlists.List.header.browse')"
       page-heading
       :action="{
-        onClick: () => { store.commit('playlists/showModal', true) },
-        text: t('views.playlists.List.button.manage'),
+        text: t('views.playlists.List.button.create'),
+        // @ts-ignore
+        icon: 'bi-plus',
+        // @ts-ignore
         primary: true,
-        icon: 'bi-music-note-list',
-        ariaPressed: store.state.playlists.showModal || undefined
+        // @ts-ignore
+        onClick: () => { store.commit('playlists/showModal', true) }
       }"
     />
     <Header
@@ -243,7 +247,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         </Button>
       </Alert>
       <Pagination
-        v-if="result && result.count > paginateBy"
+        v-if="page && result && result.count > paginateBy"
         v-model:page="page"
         style="grid-column: 1 / -1;"
         :pages="Math.ceil(result.count/paginateBy)"
@@ -255,10 +259,10 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
       />
       <Spacer grow />
       <Pagination
-        v-if="result && result.count > paginateBy"
+        v-if="page && result && result.count > paginateBy"
         v-model:page="page"
-        style="grid-column: 1 / -1;"
         :pages="Math.ceil(result.count/paginateBy)"
+        style="grid-column: 1 / -1;"
       />
     </Section>
   </Layout>

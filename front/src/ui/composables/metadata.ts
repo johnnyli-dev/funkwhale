@@ -23,7 +23,9 @@
 //   return Metadata.parseBlob(file).then(metadata => metadata.common)
 // }
 
+// @ts-expect-error This is not installed...?
 import * as jsmediaTags from 'jsmediatags/dist/jsmediatags.min.js'
+// @ts-expect-error This is not installed...?
 import type { ShortcutTags } from 'jsmediatags'
 
 const REQUIRED_TAGS = ['title', 'artist', 'album']
@@ -47,6 +49,7 @@ export const getCoverUrl = async (tags: Tags): Promise<string | undefined> => {
 export const getTags = async (file: File) => {
   return new Promise((resolve, reject) => {
     jsmediaTags.read(file, {
+      // @ts-expect-error Please type `tags`
       onSuccess: ({ tags }) => {
         if (tags.picture?.data) {
           tags.picture.data = new Uint8Array(tags.picture.data)
@@ -59,6 +62,7 @@ export const getTags = async (file: File) => {
 
         resolve(tags)
       },
+      // @ts-expect-error Please type `error`
       onError: (error) => reject(error)
     })
   })

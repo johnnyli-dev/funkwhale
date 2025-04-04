@@ -56,8 +56,6 @@ const props = withDefaults(defineProps<Props>(), {
   orderingConfigName: undefined
 })
 
-const search = ref()
-
 const page = usePage()
 const result = ref<BackendResponse<Upload>>()
 
@@ -347,7 +345,7 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
   </action-table>
   <div>
     <Pagination
-      v-if="result && result.count > paginateBy"
+      v-if="page && result && result.count > paginateBy"
       v-model:page="page"
       :pages="Math.ceil(result.count / paginateBy)"
     />

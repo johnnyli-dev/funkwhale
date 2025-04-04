@@ -6,7 +6,6 @@ import defaultCover from '~/assets/audio/default-cover.png'
 import { momentFormat } from '~/utils/filters'
 import { ref, computed } from 'vue'
 import { useStore } from '~/store'
-import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
 import moment from 'moment'
@@ -21,7 +20,6 @@ interface Props {
 
 const props = defineProps<Props>()
 const store = useStore()
-const router = useRouter()
 const { t } = useI18n()
 
 const images = computed(() => {

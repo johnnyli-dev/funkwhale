@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ImportStatus, PrivacyLevel, Upload, BackendResponse } from '~/types'
+import type { ImportStatus, PrivacyLevel, Upload } from '~/types'
 import type { SmartSearchProps } from '~/composables/navigation/useSmartSearch'
 import type { OrderingProps } from '~/composables/navigation/useOrdering'
 import type { RouteRecordName } from 'vue-router'
@@ -595,12 +595,12 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
     </template>
   </action-table>
   <Pagination
-    v-if="result && result.count > paginateBy"
+    v-if="page && result && result.count > paginateBy"
     v-model:page="page"
     :pages="Math.ceil(result.count / paginateBy)"
   />
 
-  <span v-if="result && result.results.length > 0">
-    {{ t('components.manage.library.UploadsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
+  <span v-if="page && result && result.results.length > 0">
+    {{ t('components.manage.library.UploadsTable.pagination.results', { start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count }) }}
   </span>
 </template>

@@ -2,6 +2,9 @@
 import type { Library } from '~/types'
 
 import TrackTable from '~/components/audio/track/Table.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 interface Props {
   object: Library

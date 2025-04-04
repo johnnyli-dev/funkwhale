@@ -37,8 +37,9 @@ fetchData()
 
 const getLibraryFromFollow = (follow: LibraryFollow) => {
   const { target } = follow
-  target.follow = follow
-  return target as Library
+  // TODO: Actually load the target from the database or the cache. Use `client` with cache.
+  // @ts-expect-error target is a string, not a library!
+  return ({ ...target, follow: follow } as Library)
 }
 
 const scanResult = ref()

@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { TABS_INJECTION_KEY } from '~/injection-keys'
+import { type TabProps, TABS_INJECTION_KEY } from '~/injection-keys'
 import { computed, provide, reactive, ref, watch } from 'vue'
-
-import { type Props as TabProps } from '~/components/ui/Tab.vue'
 
 import Button from '~/components/ui/Button.vue'
 import Link from '~/components/ui/Link.vue'

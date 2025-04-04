@@ -230,13 +230,13 @@ const labels = computed(() => ({
   </div>
   <div>
     <Pagination
-      v-if="result && result.count > paginateBy"
+      v-if="page && result && result.count > paginateBy"
       v-model:page="page"
       v-model:pages="result.count"
       :paginate-by="paginateBy"
     />
 
-    <span v-if="result && result.results.length > 0">
+    <span v-if="page && result && result.results.length > 0">
       {{ t('components.manage.users.InvitationsTable.pagination.results', { start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count }, result.results.length) }}
     </span>
   </div>

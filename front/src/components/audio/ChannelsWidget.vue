@@ -90,7 +90,7 @@ watch([() => props.filters, page],
       />
     </template>
     <Pagination
-      v-if="result && count > limit && limit > 16"
+      v-if="page && result && count > limit && limit > 16"
       v-model:page="page"
       :pages="Math.ceil((count || 0) / limit)"
       style="grid-column: 1 / -1;"
@@ -101,7 +101,7 @@ watch([() => props.filters, page],
       :object="channel"
     />
     <Pagination
-      v-if="result && count > limit"
+      v-if="page && result && count > limit"
       v-model:page="page"
       :pages="Math.ceil((count || 0) / limit)"
       style="grid-column: 1 / -1;"

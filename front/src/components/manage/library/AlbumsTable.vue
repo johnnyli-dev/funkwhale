@@ -253,12 +253,12 @@ const labels = computed(() => ({
     </template>
   </action-table>
   <Pagination
-    v-if="result && result.count > paginateBy"
+    v-if="page && page !== undefined && result && result.count > paginateBy"
     v-model:page="page"
     :pages="Math.ceil(result.count / paginateBy)"
   />
 
-  <span v-if="result && result.results.length > 0">
+  <span v-if="page && result && result.results.length > 0">
     {{ t('components.manage.library.AlbumsTable.pagination.results', {start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count}) }}
   </span>
 </template>

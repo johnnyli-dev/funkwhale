@@ -1,5 +1,11 @@
 import { type InjectionKey, type Ref } from 'vue'
-import { type Props as TabProps } from '~/components/ui/Tab.vue'
+import { type RouterLinkProps } from 'vue-router'
+
+export type TabProps = {
+  title: string,
+  to?: RouterLinkProps['to']
+  icon?: string
+}
 
 export const TABS_INJECTION_KEY = Symbol('tabs') as InjectionKey<{
   tabs: TabProps[]

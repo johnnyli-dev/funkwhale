@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
 
 import Layout from '~/components/ui/Layout.vue'
 import Nav from '~/components/ui/Nav.vue'
@@ -33,6 +34,6 @@ const tabs = ref([
   >
     <Nav v-model="tabs" />
 
-    <router-view :key="$route.fullPath" />
+    <router-view :key="useRoute().fullPath" />
   </Layout>
 </template>

@@ -3,7 +3,6 @@ import { useElementSize } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { ref, computed, watch } from 'vue'
 import { isMobileView } from '~/composables/screen'
-import { preventNonNumeric } from '~/utils/event-validators'
 
 import Button from '~/components/ui/Button.vue'
 import Input from '~/components/ui/Input.vue'

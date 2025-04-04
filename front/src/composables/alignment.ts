@@ -39,16 +39,12 @@ const styles = {
   }[a!])
 } as const
 
-const getStyle = (props : Partial<AlignmentProps>) => ([key, value]: Entry<AlignmentProps>) =>
+const getStyle = (props : Partial<AlignmentProps>) => ([key, value]: Entry<AlignmentProps>):string =>
   (
-    typeof styles[key] === 'function'
-      ? (styles[key](
-          // @ts-expect-error We know that props[key] is a value accepted by styles[key]. The ts compiler is not so smart.
-          (key in props && props[key])
-            ? props[((props[key]), (key))]
-            : value
-        ))
-      : styles[key]
+    typeof styles[key] === 'string'
+      ? styles[key]
+      // @ts-expect-error We know that props[key] is a value accepted by styles[key]. The ts compiler is not so smart.
+      : (styles[key]((key in props && props[key]) ? props[((props[key]), (key))] : value))
   )
 
 const merge = (rules: string[]) => (attributes: HTMLAttributes = {}) =>

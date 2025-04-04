@@ -229,7 +229,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     </Layout>
     <Loader v-if="isLoading" />
     <Pagination
-      v-if="result && result.count > paginateBy"
+      v-if="page && result && result.count > paginateBy"
       v-model:page="page"
       :pages="Math.ceil((result.count || 0)/paginateBy)"
     />
@@ -271,7 +271,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
     </Layout>
     <Spacer grow />
     <Pagination
-      v-if="result && result.count > paginateBy"
+      v-if="page && result && result.count > paginateBy"
       v-model:page="page"
       :pages="Math.ceil((result.count || 0)/paginateBy)"
     />

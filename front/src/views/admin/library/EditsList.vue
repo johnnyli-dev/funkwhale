@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { computed } from 'vue'
 
 import EditsCardList from '~/components/manage/library/EditsCardList.vue'
 
@@ -15,9 +14,11 @@ withDefaults(defineProps<Props>(), {
 })
 
 const { t } = useI18n()
-const labels = computed(() => ({
-  title: t('views.admin.library.EditsList.title')
-}))
+
+// TODO: Do we want to use this title?
+// const labels = computed(() => ({
+//   title: t('views.admin.library.EditsList.title')
+// }))
 </script>
 
 <template>

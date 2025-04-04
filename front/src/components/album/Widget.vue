@@ -108,7 +108,7 @@ watch(
       />
     </slot>
     <Pagination
-      v-if="albums && count > props.limit"
+      v-if="page && albums && count > props.limit"
       v-model:page="page"
       :pages="Math.ceil((count || 0) / props.limit)"
       style="grid-column: 1 / -1;"

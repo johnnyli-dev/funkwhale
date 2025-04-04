@@ -4,8 +4,8 @@ import { computed, ref, type Ref } from 'vue'
 import { useStore } from '~/store'
 import axios from 'axios'
 
-type Item = { type: 'custom' | 'preset', label: string }
-type Model = { currents: Item[], others?: Item[] }
+export type Item = { type: 'custom' | 'preset', label: string }
+export type Model = { currents: Item[], others?: Item[] }
 
 /**
  * Load and cache all tags.

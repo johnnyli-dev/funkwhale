@@ -18,6 +18,7 @@ defineProps<Props>()
 <template>
   <section>
     <album-widget
+      v-if="object.uuid"
       :key="String(object.uploads_count)"
       :header="false"
       :search="true"

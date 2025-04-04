@@ -55,18 +55,30 @@ const privacyTooltips = (level: PrivacyLevel) => `Visibility: ${sharedLabels.fie
           <human-date :date="library.creation_date" />
         </span>
       </div>
+
+      <!-- TODO: Add `description` field to `Library` -->
+      <!-- @vue-ignore -->
       <div class="description">
-        {{ library.description }}
+        {{
+          // @ts-expect-error Property 'description' does not exist on type 'Library'
+          library.description
+        }}
         <div class="ui hidden divider" />
       </div>
+
       <div class="content">
+        <!-- TODO: Add `size` field to `Library` (or find out how else to load size) -->
+        <!-- @vue-ignore -->
         <span
           v-if="library.size"
           class="right floated"
           :data-tooltip="sizeLabel"
         >
           <i class="database icon" />
-          {{ humanSize(library.size) }}
+          {{
+            // @ts-expect-error Property 'size' does not exist on type 'Library'
+            humanSize(library.size)
+          }}
         </span>
         <i class="music icon" />
         {{ t('views.content.libraries.Card.meta.tracks', library.uploads_count) }}

@@ -14,7 +14,6 @@ import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import PopoverSubmenu from '~/components/ui/popover/PopoverSubmenu.vue'
 import Spacer from '~/components/ui/Spacer.vue'
-import Pill from '~/components/ui/Pill.vue'
 
 const route = useRoute()
 const store = useStore()

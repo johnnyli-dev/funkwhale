@@ -108,7 +108,7 @@ watch(
       :artist="artist"
     />
     <Pagination
-      v-if="artists && count > limit"
+      v-if="page && artists && count > limit"
       v-model:page="page"
       style="grid-column: 1 / -1;"
       :pages="Math.ceil((count || 0) / limit)"

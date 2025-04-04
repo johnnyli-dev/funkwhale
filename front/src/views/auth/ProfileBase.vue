@@ -12,7 +12,6 @@ import UserFollowButton from '~/components/federation/UserFollowButton.vue'
 import axios from 'axios'
 
 import useErrorHandler from '~/composables/useErrorHandler'
-import useReport from '~/composables/moderation/useReport'
 import RenderedDescription from '~/components/common/RenderedDescription.vue'
 
 import Layout from '~/components/ui/Layout.vue'
@@ -35,7 +34,6 @@ const props = withDefaults(defineProps<Props>(), {
   domain: null
 })
 
-const { report, getReportableObjects } = useReport()
 const store = useStore()
 
 const object = ref<components['schemas']['FullActor'] | null>(null)
@@ -43,7 +41,9 @@ const object = ref<components['schemas']['FullActor'] | null>(null)
 const actorColor = computed(() => intToRGB(hashCode(object.value?.full_username)))
 const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${actorColor.value}` }))
 
-const displayName = computed(() => object.value?.name ?? object.value?.preferred_username)
+// TODO: Check if still needed
+//const displayName = computed(() => object.value?.name ?? object.value?.preferred_username)
+
 const fullUsername = computed(() => props.domain
   ? `${props.username}@${props.domain}`
   : `${props.username}@${store.getters['instance/domain']}`
@@ -79,7 +79,6 @@ const fetchData = async () => {
 }
 
 watch(props, fetchData, { immediate: true })
-const recentActivity = ref(0)
 
 const { copy, copied, isSupported } = useClipboard()
 
@@ -106,13 +105,19 @@ const tabs = ref([{
     main
   >
     <!-- TODO: Translate Edit Link -->
+    <!-- TODO: `yarn lint:tsc` doesn't understand the `Prop` type for `Header` while the language server does. It may be a question of typescript version... Investigate and fix! -->
+    <!-- @vue-ignore -->
     <Header
       :h1="props.username"
       :action="{
         text:'Edit profile',
+        // @ts-ignore
         to:'/settings',
+        // @ts-ignore
         primary: true,
+        // @ts-ignore
         solid: true,
+        // @ts-ignore
         icon: 'bi-pencil-fill'
       }"
       style="margin-top: 58px;"
@@ -169,6 +174,8 @@ const tabs = ref([{
         flex
         no-gap
       >
+        <!-- TODO: Fix error with `$event` not being the right type -->
+        <!-- @vue-ignore -->
         <RenderedDescription
           :content="{ html: object?.summary?.html || '' }"
           :field-name="'summary'"

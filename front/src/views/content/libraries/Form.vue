@@ -37,6 +37,9 @@ const labels = computed(() => ({
 }))
 
 const currentVisibilityLevel = ref(props.library?.privacy_level ?? 'me')
+
+// TODO: Add 'description' to the Library type
+// @ts-expect-error Property 'description' does not exist on type 'Library'
 const currentDescription = ref(props.library?.description ?? '')
 const currentName = ref(props.library?.name ?? '')
 

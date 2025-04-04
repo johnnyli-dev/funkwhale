@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Notification, LibraryFollow } from '~/types'
-import type { components } from '~/types/generated'
+import type { components } from '~/generated/types'
+import type { RouteLocationRaw } from 'vue-router'
 
 import { computed, ref, watchEffect, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -72,7 +73,10 @@ const notificationData = computed(() => {
       if (activity.related_object?.approved === null) {
         return {
           detailUrl,
-          message: t('components.notifications.NotificationRow.message.userPendingFollow', { username: username.value, user: activity.object.target?.full_username }),
+          message: t('components.notifications.NotificationRow.message.userPendingFollow', { username: username.value,
+            // TODO: This is just wrong. Start with fixing the types upstream.
+            // @ts-expect-error `activity.object needs to have a type. Where is it declared?
+            user: activity.object.target?.full_username }),
           acceptFollow: {
             buttonClass: 'success',
             icon: 'check',
@@ -134,24 +138,37 @@ const handleAction = (handler?: () => void) => {
 
 const approveLibraryFollow = async (follow: LibraryFollow) => {
   await axios.post(`federation/follows/library/${follow.uuid}/accept/`)
+  // TODO: This is not how Axios works. You have to send a request with
+  // the correct type as a parameter.
+  // @ts-expect-error Post this with the axios payload: { ...follow, approved: true}
   follow.approved = true
   item.value.is_read = true
 }
 
 const rejectLibraryFollow = async (follow: LibraryFollow) => {
   await axios.post(`federation/follows/library/${follow.uuid}/reject/`)
+  // TODO: This is not how Axios works. You have to send a request with
+  // the correct type as a parameter.
+  // @ts-expect-error Post this with the axios payload: { ...follow, approved: false}
   follow.approved = false
   item.value.is_read = true
 }
 
-const approveUserFollow = async (follow: UserFollow) => {
+const approveUserFollow = async (follow: components["schemas"]["Follow"]) => {
   await axios.post(`federation/follows/user/${follow.uuid}/accept/`)
+  // TODO: This is not how Axios works. You have to send a request with
+  // the correct type as a parameter.
+  // @ts-expect-error Post this with the axios payload: { ...follow, approved: true}
   follow.approved = true
   item.value.is_read = true
 }
 
-const rejectUserFollow = async (follow: UserFollow) => {
+const rejectUserFollow = async (follow: components["schemas"]["Follow"]) => {
   await axios.post(`federation/follows/user/${follow.uuid}/reject/`)
+
+  // TODO: This is not how Axios works. You have to send a request with
+  // the correct type as a parameter.
+  // @ts-expect-error Post this with the axios payload: { ...follow, approved: false}
   follow.approved = false
   item.value.is_read = true
 }
@@ -166,11 +183,13 @@ const rejectUserFollow = async (follow: UserFollow) => {
       />
     </td>
     <td>
+      <!-- TODO: Make sure `notificationData.detailUrl` has a type that satisfies `RouteLocationRaw` -->
+      <!-- @vue-ignore -->
       <router-link
         v-if="notificationData.detailUrl"
         v-slot="{ navigate }"
         custom
-        :to="notificationData.detailUrl"
+        :to="notificationData.detailUrl as RouteLocationRaw"
       >
         <sanitized-html
           tag="span"

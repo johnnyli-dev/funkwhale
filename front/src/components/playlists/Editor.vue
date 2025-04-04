@@ -46,7 +46,7 @@ interface ModifiedPlaylistTrack extends PlaylistTrack {
 }
 
 const tracks = computed({
-  get: () => playlistTracks.value.map((playlistTrack, index) => ({ ...playlistTrack, _id: `${index}-${playlistTrack.track.id}` } as ModifiedPlaylistTrack)),
+  get: () => playlistTracks.value.map((playlistTrack, index) => ({ ...playlistTrack, _id: `${ index }-${ playlistTrack.track }` } as ModifiedPlaylistTrack)),
   set: (playlist) => {
     playlistTracks.value = playlist.map((modifiedPlaylistTrack, index) => {
       const res = { ...modifiedPlaylistTrack, index } as ModifiedPlaylistTrack

@@ -8,7 +8,6 @@ import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 
 import axios from 'axios'
-import $ from 'jquery'
 
 import Layout from '~/components/ui/Layout.vue'
 import Loader from '~/components/ui/Loader.vue'
@@ -108,6 +107,7 @@ fetchData()
 const el = useCurrentElement()
 watch(object, async () => {
   await nextTick()
+  // @ts-expect-error JQuery owhere to be found...
   $(el.value).find('select.dropdown').dropdown()
 })
 

@@ -142,6 +142,9 @@ const remove = async () => {
 
 const updateSubscriptionCount = (delta: number) => {
   if (object.value) {
+    // TODO: Store a modified copy in the cache or on the db instead of mutating the object in-memory.
+    // #2438
+    // @ts-expect-error Property 'subscriptions_count' is readonly on type 'Channel'
     object.value.subscriptions_count -= delta
   }
 }

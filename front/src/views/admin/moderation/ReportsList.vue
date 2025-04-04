@@ -47,11 +47,13 @@ const logger = useLogger()
 
 const search = ref()
 
-const page = usePage()
 const result = ref<BackendResponse<Report>>()
 
 const { onOrderingUpdate, orderingString, paginateBy, ordering, orderingDirection } = useOrdering(props)
 const { onSearch, query, addSearchToken, getTokenValue } = useSmartSearch(props)
+
+const page = usePage()
+const pages = computed(() => result.value?.count ? Math.ceil(result.value.count / paginateBy.value) : 0)
 
 const orderingOptions: [OrderingField, keyof typeof sharedLabels.filters][] = [
   ['creation_date', 'creation_date'],
@@ -214,8 +216,9 @@ const labels = computed(() => ({
     </div>
     <div class="ui center aligned basic segment">
       <Pagination
-        v-if="result && result.count > paginateBy"
-        v-model:current="page"
+        v-if="page && result && result.count > paginateBy"
+        v-model:page="page"
+        :pages="pages"
         :paginate-by="paginateBy"
       />
     </div>

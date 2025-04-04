@@ -4,10 +4,8 @@ import type { Library } from '~/types'
 import ArtistWidget from '~/components/artist/Widget.vue'
 
 import { useI18n } from 'vue-i18n'
-import { useStore } from '~/store'
 
 const { t } = useI18n()
-const store = useStore()
 
 interface Props {
   object: Library
@@ -20,12 +18,13 @@ defineProps<Props>()
 <template>
   <section>
     <artist-widget
+      v-if="object.uuid"
       :key="object.uploads_count"
       ref="artists"
       :header="false"
       :search="true"
       :controls="false"
-      :filters="{playable: true, ordering: '-creation_date', library: object.uuid}"
+      :filters="{ playable: true, ordering: '-creation_date', library: object.uuid }"
     >
       <template #empty-state>
         <empty-state>

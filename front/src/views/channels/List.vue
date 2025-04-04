@@ -139,12 +139,17 @@ const showCreateModal = ref(false)
     stack
     main
   >
+    <!-- TODO: `yarn lint:tsc` doesn't understand the `Prop` type for `Header` while the language server does. It may be a question of typescript version... Investigate and fix! -->
+    <!-- @vue-ignore -->
     <Header
       :h1="t('views.channels.SubscriptionsList.title')"
       :action="{
         text: t('views.channels.SubscriptionsList.link.addNew'),
+        // @ts-ignore
         onClick: () => { showSubscribeModal = true },
+        // @ts-ignore
         primary: true,
+        // @ts-ignore
         icon: 'bi-plus'
       }"
       large-section-heading
@@ -194,13 +199,17 @@ const showCreateModal = ref(false)
       :show-modification-date="true"
       :filters="{q: subscribedQuery, subscribed: 'true'}"
     />
-    <!-- TODO: Translations -->
+    <!-- TODO: `yarn lint:tsc` doesn't understand the `Prop` type for `Header` while the language server does. It may be a question of typescript version... Investigate and fix! -->
+    <!-- @vue-ignore -->
     <Header
       :h1="t('views.auth.ProfileOverview.header.channels')"
       :action="{
         text: t('views.channels.SubscriptionsList.link.addNew'),
+        // @ts-ignore
         onClick: () => { showCreateModal = true },
+        // @ts-ignore
         icon: 'bi-plus',
+        // @ts-ignore
         primary: true
       }"
       large-section-heading

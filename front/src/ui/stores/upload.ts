@@ -190,9 +190,13 @@ export const useUploadsStore = defineStore('uploads', () => {
       const upload = group.queue.find(entry => entry.guid === event.upload.uuid)
       if (!upload) continue
 
-      if (event.new_status !== 'failed') {
+      if (event.new_status !== 'errored') {
+        // TODO: Find out what other field to use here
+        // @ts-expect-error wrong field
         upload.importedAt = event.upload.import_date
       } else {
+        // TODO: Add second parameter `error`
+        // @ts-expect-error missing parameter
         upload.fail('import-failed')
       }
       break

@@ -216,7 +216,7 @@ watch(() => props.websocketHandlers.includes('Listen'), (to) => {
       />
     </div>
     <Pagination
-      v-if="count > props.limit"
+      v-if="page && count > props.limit"
       v-model:page="page"
       :pages="Math.ceil((count || 0) / props.limit)"
       style="grid-column: 1 / -1;"

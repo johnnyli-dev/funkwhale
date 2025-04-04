@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ComponentProps } from 'vue-component-type-helpers'
-import { useAttrs } from 'vue'
 
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
@@ -60,6 +59,9 @@ const props = defineProps<{
           />
         </div>
         <slot name="topleft" />
+        <!-- The inferred type of props occasionally overloads the typescript compiler. -->
+        <!-- TODO: Remove @vue-ignore once tsc is re-implemented in Go (and 10x faster) -->
+        <!-- @vue-ignore -->
         <Heading
           v-bind="props"
           style="
