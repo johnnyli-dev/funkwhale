@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { Notification, LibraryFollow, UserFollow } from '~/types'
+import type { Notification, LibraryFollow } from '~/types'
+import type { components } from '~/types/generated'
 
 import { computed, ref, watchEffect, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -64,7 +65,8 @@ const notificationData = computed(() => {
       }
     }
     if (activity.object && activity.object.type === 'federation.Actor') {
-      const userFollow = activity.related_object as UserFollow
+      // TODO: Correctly type `activity` instead of coercing the field:
+      const userFollow = activity.related_object as components["schemas"]["Follow"]
       const detailUrl = { name: 'profile.full', params: { username: activity.actor.preferred_username, domain: activity.actor.domain } }
 
       if (activity.related_object?.approved === null) {

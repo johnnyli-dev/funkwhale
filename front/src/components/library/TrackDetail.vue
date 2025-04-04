@@ -152,6 +152,8 @@ const trackDetails: {
         stack
         style="flex: 1; gap: 0;"
       >
+        <!-- TODO: Find out why lint:tsc doesn't like `to` while language server does -->
+        <!-- @vue-ignore -->
         <Section
           align-left
           h2="Release Details"

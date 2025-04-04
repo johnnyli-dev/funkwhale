@@ -6755,6 +6755,10 @@ export interface components {
             /** Format: uuid */
             channel: string;
         };
+        LanguageItem: {
+            value: string;
+            label: string;
+        };
         Library: {
             /** Format: uri */
             fid: string;
@@ -7650,6 +7654,10 @@ export interface components {
         };
         MetadataUsageFavorite: {
             readonly tracks: components["schemas"]["TotalCount"];
+        };
+        MetedataChoices: {
+            language: components["schemas"]["LanguageItem"][];
+            itunes_category: components["schemas"]["iTunesCategoryItem"][];
         };
         ModerationTarget: {
             type: components["schemas"]["ModerationTargetTypeEnum"];
@@ -8977,6 +8985,11 @@ export interface components {
         VerifyEmailRequest: {
             key: string;
         };
+        iTunesCategoryItem: {
+            value: string;
+            label: string;
+            children: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -10266,7 +10279,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Channel"];
+                    "application/json": components["schemas"]["MetedataChoices"];
                 };
             };
         };
@@ -17225,7 +17238,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Channel"];
+                    "application/json": components["schemas"]["MetedataChoices"];
                 };
             };
         };
