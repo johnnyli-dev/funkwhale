@@ -5,9 +5,8 @@ import type { Track } from '~/types'
 import { useI18n } from 'vue-i18n'
 
 import axios from 'axios'
-import $ from 'jquery'
 
-import { useCurrentElement, useVModel } from '@vueuse/core'
+import { useVModel } from '@vueuse/core'
 import { ref, onMounted, watch, computed } from 'vue'
 import { useStore } from '~/store'
 import { clone } from 'lodash-es'
@@ -48,7 +47,7 @@ const exclude = computed({
   set: (value: boolean) => (data.value.config.not = value)
 })
 
-const el = useCurrentElement()
+// const el = useCurrentElement()
 
 // This component appears on "create new radio" and offers filters. "New filter" => Dropdown search field
 // TODO: Re-implement with <Input>, <select>
@@ -59,14 +58,14 @@ onMounted(() => {
     const settings: SemanticUI.DropdownSettings = {
       // @ts-expect-error value? any!
       onChange (value) {
-        // @ts-expect-error dropdown? any!
-        value = $(this).dropdown('get value').split(',')
+        // TODO: Find out if the following removal causes any regression #2440
+        // value = $(this).dropdown('get value').split(',')
 
-        if (field.type === 'list' && field.subtype === 'number') {
-          value = value.map((number: string) => parseInt(number))
-        }
+        // if (field.type === 'list' && field.subtype === 'number') {
+        //   value = value.map((number: string) => parseInt(number))
+        // }
 
-        data.value.config[field.name] = value
+        // data.value.config[field.name] = value
         fetchCandidates()
       }
     }
@@ -99,8 +98,8 @@ onMounted(() => {
       }
     }
 
-    // @ts-expect-error jquery lives!
-    $(el.value).find(selector).dropdown(settings)
+    // TODO: Find out if the following removal causes any regression #2440
+    // $(el.value).find(selector).dropdown(settings)
   }
 })
 

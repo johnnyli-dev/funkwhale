@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { InstancePolicy } from '~/types'
 
-import { computed, ref, reactive, nextTick, watch } from 'vue'
-import { useCurrentElement } from '@vueuse/core'
+import { computed, ref, reactive } from 'vue'
+// import { useCurrentElement } from '@vueuse/core'
 import { humanSize } from '~/utils/filters'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
@@ -104,12 +104,12 @@ const fetchStats = async () => {
 fetchStats()
 fetchData()
 
-const el = useCurrentElement()
-watch(object, async () => {
-  await nextTick()
-  // @ts-expect-error JQuery owhere to be found...
-  $(el.value).find('select.dropdown').dropdown()
-})
+// TODO: Find out if the following removal causes any regression #2440
+// const el = useCurrentElement()
+// watch(object, async () => {
+//   await nextTick()
+//   $(el.value).find('select.dropdown').dropdown()
+// })
 
 const getQuery = (field: string, value: string) => `${field}:"${value}"`
 
