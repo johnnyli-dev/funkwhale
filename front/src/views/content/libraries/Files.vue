@@ -9,5 +9,5 @@ defineProps<Props>()
 </script>
 
 <template>
-    <library-files-table :default-query="query" />
+  <library-files-table :default-query="query" />
 </template>

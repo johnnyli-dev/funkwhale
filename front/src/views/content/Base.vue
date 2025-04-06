@@ -15,7 +15,7 @@ const tabs = ref([{
 },
 {
   title: t('views.content.Base.link.tracks'),
-  to: { name: 'content.libraries.files' },
+  to: { name: 'content.libraries.files' }
 }])
 
 const labels = computed(() => ({
