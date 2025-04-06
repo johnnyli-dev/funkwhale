@@ -227,6 +227,7 @@ const getImportStatusChoice = (importStatus: ImportStatus) => {
       </Layout>
     </Layout>
   </Layout>
+  <Spacer />
   <import-status-modal
     v-if="detailedUpload"
     v-model:show="showUploadDetailModal"

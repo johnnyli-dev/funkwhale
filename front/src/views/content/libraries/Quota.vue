@@ -12,6 +12,12 @@ import { useI18n } from 'vue-i18n'
 
 import DangerousButton from '~/components/common/DangerousButton.vue'
 
+import Alert from '~/components/ui/Alert.vue'
+import Section from '~/components/ui/Section.vue'
+import Layout from '~/components/ui/Layout.vue'
+import Link from '~/components/ui/Link.vue'
+import Spacer from '~/components/ui/Spacer.vue'
+
 const { t } = useI18n()
 
 const quotaStatus = ref()
@@ -56,10 +62,9 @@ const purgeErroredFiles = () => purge('errored')
 </script>
 
 <template>
-  <div class="ui segment">
-    <h3 class="ui header">
-      {{ t('views.content.libraries.Quota.header.currentUsage') }}
-    </h3>
+  <Section
+    :h3="t('views.content.libraries.Quota.header.currentUsage')"
+  >
     <div
       v-if="isLoading"
       :class="['ui', {'active': isLoading}, 'inverted', 'dimmer']"
@@ -68,9 +73,11 @@ const purgeErroredFiles = () => purge('errored')
         {{ t('views.content.libraries.Quota.loading.currentUsage') }}
       </div>
     </div>
-    <div
-      :class="['ui', {'success': progress < 60}, {'warning': progress >= 60 && progress < 96}, {'error': progress >= 95}, 'progress']"
+    <Alert
       data-percent="progress"
+      :green="progress < 60"
+      :yellow="progress >= 60 && progress < 96"
+      :red="progress >= 95"
     >
       <div
         class="bar"
@@ -86,17 +93,16 @@ const purgeErroredFiles = () => purge('errored')
       >
         {{ t('views.content.libraries.Quota.label.currentUsage', {max: humanSize(quotaStatus.max * 1000 * 1000), currentAmount: humanSize(quotaStatus.current * 1000 * 1000)}) }}
       </div>
-    </div>
-    <div class="ui hidden divider" />
-    <div
+    </Alert>
+    <Layout
       v-if="quotaStatus"
-      class="ui stackable three column grid"
+      flex
     >
-      <div
+      <Alert
         v-if="quotaStatus.pending > 0"
-        class="column"
+        yellow
       >
-        <div class="ui tiny warning statistic">
+        <div class="statistic">
           <div class="value">
             {{ humanSize(quotaStatus.pending * 1000 * 1000) }}
           </div>
@@ -104,13 +110,16 @@ const purgeErroredFiles = () => purge('errored')
             {{ t('views.content.libraries.Quota.label.pending') }}
           </div>
         </div>
-        <div>
-          <router-link
-            class="ui basic primary tiny button"
+        <Spacer />
+        <Layout flex>
+          <Link
+            primary
+            solid
+            low-height
             :to="{name: 'content.libraries.files', query: {q: compileTokens([{field: 'status', value: 'pending'}])}}"
           >
             {{ t('views.content.libraries.Quota.link.viewFiles') }}
-          </router-link>
+          </Link>
 
           <dangerous-button
             low-height
@@ -125,11 +134,11 @@ const purgeErroredFiles = () => purge('errored')
               {{ t('views.content.libraries.Quota.button.purge') }}
             </template>
           </dangerous-button>
-        </div>
-      </div>
-      <div
+        </Layout>
+      </Alert>
+      <Alert
         v-if="quotaStatus.skipped > 0"
-        class="column"
+        yellow
       >
         <div class="ui tiny statistic">
           <div class="value">
@@ -139,13 +148,16 @@ const purgeErroredFiles = () => purge('errored')
             {{ t('views.content.libraries.Quota.label.skipped') }}
           </div>
         </div>
-        <div>
-          <router-link
-            class="ui basic primary tiny button"
+        <Spacer />
+        <Layout flex>
+          <Link
+            primary
+            solid
+            low-height
             :to="{name: 'content.libraries.files', query: {q: compileTokens([{field: 'status', value: 'skipped'}])}}"
           >
             {{ t('views.content.libraries.Quota.link.viewFiles') }}
-          </router-link>
+          </Link>
           <dangerous-button
             low-height
             :action="purgeSkippedFiles"
@@ -159,11 +171,11 @@ const purgeErroredFiles = () => purge('errored')
               {{ t('views.content.libraries.Quota.button.purge') }}
             </template>
           </dangerous-button>
-        </div>
-      </div>
-      <div
+        </Layout>
+      </Alert>
+      <Alert
         v-if="quotaStatus.errored > 0"
-        class="column"
+        red
       >
         <div class="ui tiny danger statistic">
           <div class="value">
@@ -173,13 +185,16 @@ const purgeErroredFiles = () => purge('errored')
             {{ t('views.content.libraries.Quota.label.errored') }}
           </div>
         </div>
-        <div>
-          <router-link
-            class="ui basic primary tiny button"
+        <Spacer />
+        <Layout flex>
+          <Link
+            primary
+            solid
+            low-height
             :to="{name: 'content.libraries.files', query: {q: compileTokens([{field: 'status', value: 'errored'}])}}"
           >
             {{ t('views.content.libraries.Quota.link.viewFiles') }}
-          </router-link>
+          </Link>
           <dangerous-button
             low-height
             :action="purgeErroredFiles"
@@ -193,8 +208,8 @@ const purgeErroredFiles = () => purge('errored')
               {{ t('views.content.libraries.Quota.button.purge') }}
             </template>
           </dangerous-button>
-        </div>
-      </div>
-    </div>
-  </div>
+        </Layout>
+      </Alert>
+    </Layout>
+  </Section>
 </template>
