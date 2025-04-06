@@ -202,6 +202,7 @@ fetchInstanceSettings()
       :key="idx"
       :class="[{required: field.required}, 'field']"
     >
+    // TODO: "as string" is probably leading to issues with editform.
       <Textarea
         v-if="field.input_type === 'long_text'"
         :id="`custom-field-${idx}`"
