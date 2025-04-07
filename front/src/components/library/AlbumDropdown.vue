@@ -14,7 +14,6 @@ import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
-import DangerousButton from '~/components/common/DangerousButton.vue'
 import OptionsButton from '~/components/ui/button/Options.vue'
 
 interface Events {
@@ -51,8 +50,6 @@ const labels = computed(() => ({
 const isEmbedable = computed(() => (props.publicLibraries.length))
 const musicbrainzUrl = computed(() => props.object?.mbid ? `https://musicbrainz.org/release/${props.object.mbid}` : null)
 const discogsUrl = computed(() => `https://discogs.com/search/?type=release&title=${encodeURI(props.object?.title)}&artist=${encodeURI(props.object?.artist_credit[0].artist.name)}`)
-
-const remove = () => emit('remove')
 
 const open = ref(false)
 </script>
@@ -127,27 +124,6 @@ const open = ref(false)
           icon="bi-pencil"
         >
           {{ t('components.library.AlbumDropdown.button.edit') }}
-        </PopoverItem>
-
-        <PopoverItem
-          v-if="artistCredit[0] &&
-            store.state.auth.authenticated &&
-            artistCredit[0].artist.channel
-            /*
-
-            TODO: Re-implement what was the intention behind the following line:
-
-            && artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername
-
-            */"
-        >
-          <DangerousButton
-            :is-loading="isLoading"
-            icon="bi-trash"
-            @confirm="remove()"
-          >
-            {{ t('components.library.AlbumDropdown.button.delete') }}
-          </DangerousButton>
         </PopoverItem>
 
         <hr>

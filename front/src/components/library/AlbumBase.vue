@@ -232,8 +232,7 @@ const remove = async () => {
               v-if="artistCredit[0] &&
                 store.state.auth.authenticated &&
                 artistCredit[0].artist.channel
-                /* attributed_to is a number
-                   TODO: Re-implement the intention behind
+                /* TODO: Re-implement once attributed_to is not only a number
                    && artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername
                 */"
               :is-loading="isLoading"
