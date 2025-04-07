@@ -94,8 +94,6 @@ if (isOwner.value) {
       })
     })
 }
-
-const albumModal = ref()
 </script>
 
 <template>
@@ -207,7 +205,8 @@ const albumModal = ref()
     <album-modal
       v-if="isOwner"
       :model-value="object"
-      @created="albumModal.show = false; seriesKey = new Date()"
+      :channel="object"
+      @created="useModal('album').isOpen.value = false; seriesKey = new Date()"
     />
   </section>
 </template>
