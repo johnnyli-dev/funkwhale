@@ -13,7 +13,6 @@ import { useI18n } from 'vue-i18n'
 import DangerousButton from '~/components/common/DangerousButton.vue'
 
 import Alert from '~/components/ui/Alert.vue'
-import Section from '~/components/ui/Section.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Link from '~/components/ui/Link.vue'
 import Spacer from '~/components/ui/Spacer.vue'
