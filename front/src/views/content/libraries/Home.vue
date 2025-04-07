@@ -59,25 +59,8 @@ const libraryCreated = (library: Library) => {
     :h1="t('views.content.libraries.Home.header.libraries')"
     page-header
   >
-    <Alert
-      v-if="libraries.length == 0"
-      yellow
-    >
-      {{ t('views.content.libraries.Home.empty.noLibrary') }}
-      <Button
-        :aria-expanded="!hiddenForm"
-        :icon="hiddenForm ? 'bi-plus' : 'bi-minus'"
-        @click.prevent="hiddenForm = !hiddenForm"
-      >
-        {{ t('views.content.libraries.Home.link.createLibrary') }}
-      </Button>
-    </Alert>
-    <library-form
-      v-if="!hiddenForm"
-      @created="libraryCreated"
-    />
-  </Section>
   <quota />
+</Section>
   <Spacer />
   <Section
     v-if="libraries.length > 0"
