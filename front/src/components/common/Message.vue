@@ -40,7 +40,7 @@ onMounted(() => {
     <Alert
       v-if="isVisible"
       role="alert"
-      :color="messageColor"
+      :[messageColor]="true"
       class="is-notification"
     >
       {{ message.content }}
