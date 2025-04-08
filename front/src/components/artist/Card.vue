@@ -21,6 +21,9 @@ const props = defineProps<Props>()
 
 const { artist } = props
 
+if ('albums' in artist && Array.isArray(artist.albums)) {
+  albums.value = artist.albums
+}
 </script>
 
 <template>
@@ -35,7 +38,7 @@ const { artist } = props
     <template #topright>
       <PlayButton
         icon-only
-        :is-playable="Boolean(albums.find(album => album.is_playable))"
+        :is-playable="true"
         :artist="artist"
       />
     </template>
@@ -60,6 +63,13 @@ const { artist } = props
       </span>
       <span v-else-if="'tracks_count' in artist">
         {{ t('components.audio.artist.Card.meta.episodes', artist.tracks_count) }}
+      </span>
+      <i
+        v-if="albums"
+        class="bi bi-dot"
+      />
+      <span v-if="albums">
+        {{ t('components.audio.artist.Card.meta.albums', albums.length) }}
       </span>
       <Spacer style="flex-grow: 1" />
       <PlayButton

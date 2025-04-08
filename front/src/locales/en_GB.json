@@ -596,7 +596,8 @@
         "Card": {
           "meta": {
             "episodes": "No episodes | {n} episode | {n} episodes",
-            "tracks": "No tracks | {n} track | {n} tracks"
+            "tracks": "No tracks | {n} track | {n} tracks",
+            "albums": "No albums | {n} album | {n} albums"
           }
         },
         "Widget": {
