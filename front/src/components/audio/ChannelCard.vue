@@ -55,6 +55,7 @@ const updatedAgo = computed(() => moment(props.object.artist?.modification_date)
       <PlayButton
         icon-only
         :artist="object.artist"
+        :is-playable="true"
       />
     </template>
 

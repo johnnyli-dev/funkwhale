@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useStore } from '~/store'
 import { useI18n } from 'vue-i18n'
 import { momentFormat } from '~/utils/filters'
 import defaultCover from '~/assets/audio/default-cover.png'
 
 import PlayButton from '~/components/audio/PlayButton.vue'
-import Layout from '~/components/ui/Layout.vue'
 import Card from '~/components/ui/Card.vue'
-import ArtistCreditLabel from '~/components/audio/ArtistCreditLabel.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 
-import { type Album, type ArtistCredit } from '~/types'
+import { type Album } from '~/types'
 
 interface Props {
   serie: Album
@@ -22,8 +20,6 @@ const { t } = useI18n()
 const props = defineProps<Props>()
 
 const { serie } = props
-
-const artistCredit = serie.artist_credit || []
 
 const store = useStore()
 const imageUrl = computed(() => serie?.cover?.urls.original
