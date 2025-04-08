@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 import clip from 'text-clipper'
 
+import Layout from '~/components/ui/Layout.vue'
 import Button from '~/components/ui/Button.vue'
 import Alert from '~/components/ui/Alert.vue'
 
@@ -23,6 +24,7 @@ interface Props {
   fetchHtml?: boolean
   permissive?: boolean
   truncateLength?: number
+  moreLink?: boolean
 }
 
 const { t } = useI18n()
@@ -35,7 +37,8 @@ const props = withDefaults(defineProps<Props>(), {
   canUpdate: true,
   fetchHtml: false,
   permissive: false,
-  truncateLength: 200
+  truncateLength: 200,
+  moreLink: true
 })
 
 const preview = ref('')
@@ -89,34 +92,40 @@ const submit = async () => {
 </script>
 
 <template>
-  <template v-if="content && !isUpdating">
+  <Layout
+    v-if="content && !isUpdating"
+    flex
+    gap-4
+  >
     <!-- Render the truncated or full description -->
-
-    <sanitized-html :html="html" />
+    <sanitized-html
+      :html="html"
+      :class="['description', isTruncated ? 'truncated' : '']"
+    />
 
     <!-- Display the `show more` / `show less` button -->
 
     <template v-if="isTruncated">
       <a
-        v-if="showMore === false"
+        v-if="showMore === false && props.moreLink !== false"
         class="more"
-        style="align-self: end; color: var(--fw-primary);"
+        style="align-self: flex-end; color: var(--fw-primary);"
         href=""
         @click.stop.prevent="showMore = true"
       >
         {{ t('components.common.RenderedDescription.button.more') }}
       </a>
       <a
-        v-else
+        v-else-if="props.moreLink !== false"
         class="more"
-        style="align-self: end; color: var(--fw-primary);"
+        style="align-self: center; color: var(--fw-primary);"
         href=""
         @click.stop.prevent="showMore = false"
       >
         {{ t('components.common.RenderedDescription.button.less') }}
       </a>
     </template>
-  </template>
+  </Layout>
   <span v-else-if="!isUpdating">
     {{ t('components.common.RenderedDescription.empty.noDescription') }}
   </span>
@@ -166,3 +175,19 @@ const submit = async () => {
     </Button>
   </form>
 </template>
+
+<style lang="scss" scoped>
+  .description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    &.truncated {
+      -webkit-line-clamp: 1; /* Number of lines to show */
+      line-clamp: 1;
+      max-height: 72px;
+      flex-shrink: 1;
+    }
+  }
+</style>

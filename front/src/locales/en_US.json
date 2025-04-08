@@ -2925,19 +2925,6 @@
         "placeholder": {
           "noPlaylists": "No playlists have been created yet"
         }
-      },
-      "PlaylistDropdown": {
-        "button": {
-          "import": {
-            "header": "Rebuild playlist",
-            "description": "This will update the playlist with the content of the xspf file. Existing playlist tracks will be deleted"
-          },
-          "export": {
-            "header": "Download playlist",
-            "description": "This will provide an xspf file with the playlist data"
-          }
-        },
-        "more": "More"
       }
     },
     "radios": {
@@ -4581,6 +4568,12 @@
       }
     },
     "playlists": {
+      "Card": {
+        "title": "Updated on {date}",
+        "meta": {
+          "tracks": "No tracks | {n} track | {n} tracks"
+        }
+      },
       "Detail": {
         "button": {
           "cancel": "Cancel",
@@ -4615,6 +4608,59 @@
         },
         "title": "Playlist"
       },
+      "Editor": {
+        "button": {
+          "addDuplicate": "Add anyway",
+          "clear": "Clear playlist",
+          "copy": "Copy the current queue to this playlist",
+          "insertFromQueue": "Insert from queue ({n} track) | Insert from queue ({n} tracks"
+        },
+        "error": {
+          "sync": "An error occurred while saving your changes"
+        },
+        "header": {
+          "editor": "Playlist editor"
+        },
+        "help": {
+          "reorder": "Drag and drop rows to reorder tracks in the playlist"
+        },
+        "loading": {
+          "sync": "Syncing changes to server…"
+        },
+        "message": {
+          "sync": "Changes synced with server"
+        },
+        "modal": {
+          "clearPlaylist": {
+            "content": {
+              "warning": "This will remove all tracks from this playlist and cannot be undone."
+            },
+            "header": "Do you want to clear the playlist \"{playlist}\"?"
+          }
+        },
+        "warning": {
+          "duplicate": "Some tracks in your queue are already in this playlist:"
+        }
+      },
+      "Form": {
+        "button": {
+          "create": "Create playlist",
+          "update": "Update playlist"
+        },
+        "header": {
+          "createFailure": "The playlist could not be created",
+          "createPlaylist": "Create a new playlist",
+          "createSuccess": "Playlist created",
+          "updateSuccess": "Playlist updated"
+        },
+        "label": {
+          "name": "Playlist name",
+          "visibility": "Playlist visibility"
+        },
+        "placeholder": {
+          "name": "My awesome playlist"
+        }
+      },
       "List": {
         "button": {
           "create": "Create a playlist",
@@ -4645,6 +4691,72 @@
         "placeholder": {
           "search": "Enter playlist name…"
         }
+      },
+      "PlaylistModal": {
+        "button": {
+          "addDuplicate": "Add anyway",
+          "addToPlaylist": "Add to this playlist",
+          "addTrack": "Add track",
+          "cancel": "Cancel",
+          "edit": "Edit"
+        },
+        "empty": {
+          "noPlaylists": "No playlists have been created yet"
+        },
+        "header": {
+          "addFailure": "The track can't be added to a playlist",
+          "addToPlaylist": "Add to playlist",
+          "available": "Available playlists",
+          "manage": "Manage playlists",
+          "noResults": "No results matching your filter",
+          "track": "{title}, by {artist}"
+        },
+        "label": {
+          "filter": "Filter"
+        },
+        "placeholder": {
+          "filterPlaylist": "Enter playlist name"
+        },
+        "table": {
+          "edit": {
+            "header": {
+              "edit": "Edit",
+              "lastModification": "Last modification",
+              "name": "Name",
+              "tracks": "Tracks"
+            }
+          }
+        },
+        "warning": {
+          "duplicate": "{ 0 } is already in { 1 }."
+        }
+      },
+      "TrackPlaylistIcon": {
+        "button": {
+          "add": "Add to playlist…"
+        }
+      },
+      "Widget": {
+        "button": {
+          "create": "Create playlist",
+          "more": "Show more"
+        },
+        "placeholder": {
+          "noPlaylists": "No playlists have been created yet"
+        }
+      },
+      "PlaylistDropdown": {
+        "button": {
+          "import": {
+            "header": "Rebuild playlist",
+            "description": "This will update the playlist with the content of the xspf file. Existing playlist tracks will be deleted"
+          },
+          "export": {
+            "header": "Download playlist",
+            "description": "This will provide an xspf file with the playlist data"
+          }
+        },
+        "more": "More"
       }
     },
     "radios": {

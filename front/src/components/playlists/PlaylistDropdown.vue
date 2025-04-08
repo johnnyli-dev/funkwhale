@@ -9,6 +9,7 @@ import axios from 'axios'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import OptionsButton from '~/components/ui/button/Options.vue'
+import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Alert from '~/components/ui/Alert.vue'
 import Button from '~/components/ui/Button.vue'
@@ -104,7 +105,10 @@ const showDeleteModal = ref(false)
   <span>
     <Popover v-model="open">
       <template #default="{ toggleOpen }">
-        <OptionsButton @click="toggleOpen" />
+        <OptionsButton
+          is-square-small
+          @click="toggleOpen"
+        />
       </template>
       <template #items>
         <PopoverItem

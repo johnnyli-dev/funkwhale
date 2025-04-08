@@ -17,6 +17,7 @@ import TrackPlaylistIcon from '~/components/playlists/TrackPlaylistIcon.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import AlbumDropdown from './AlbumDropdown.vue'
 import Layout from '~/components/ui/Layout.vue'
+import Header from '~/components/ui/Header.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Button from '~/components/ui/Button.vue'
@@ -147,147 +148,154 @@ const remove = async () => {
 </script>
 
 <template>
-  <Layout
-    stack
-    main
+  <Loader
+    v-if="isLoading"
+    v-title="labels.title"
+  />
+  <Header
+    v-if="object"
+    :h1="object.title"
+    page-heading
   >
-    <Loader
-      v-if="isLoading"
-      v-title="labels.title"
-    />
-    <template v-if="object">
-      <Layout flex>
-        <img
-          v-if="object.cover && object.cover.urls.original"
-          v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.large_square_crop)"
-          :alt="object.title"
-          class="channel-image"
-        >
-        <img
-          v-else
-          alt=""
-          class="channel-image"
-          src="../../assets/audio/default-cover.png"
-        >
-        <Layout
-          stack
-          no-gap
-          style="flex: 1;"
-        >
-          <h1 style="margin-top: 64px; margin-bottom: 8px;">
-            {{ object.title }}
-          </h1>
-          <artist-credit-label
-            v-if="artistCredit"
-            :artist-credit="artistCredit"
-          />
-          <!-- Metadata: -->
-          <div class="meta">
-            <template v-if="object.release_date">
-              {{ momentFormat(new Date(object.release_date ?? '1970-01-01'), 'Y') }}
-              <i class="bi bi-dot" />
-            </template>
-            <template v-if="totalTracks > 0">
-              <span v-if="isSerie">
-                {{ t('components.library.AlbumBase.meta.episodes', totalTracks) }}
-              </span>
-              <span v-else>
-                {{ t('components.library.AlbumBase.meta.tracks', totalTracks) }}
-              </span>
-            </template>
-            <i
-              v-if="totalDuration > 0"
-              class="bi bi-dot"
-            />
-            <human-duration
-              v-if="totalDuration > 0"
-              :duration="totalDuration"
-            />
-            <!--TODO: License -->
-          </div>
-          <Layout flex>
-            <rendered-description
-              v-if="object.description"
-              :content="object.description"
-              :can-update="true"
-            />
-          </Layout>
-          <Layout flex>
-            <PlayButton
-              v-if="object.tracks"
-              split
-              :tracks="object.tracks"
-              :is-playable="object.is_playable"
-            />
-            <Button
-              v-if="object?.tracks?.length && object?.tracks?.length > 2"
-              primary
-              icon="bi-shuffle"
-              :aria-label="labels.shuffle"
-              @click.prevent.stop="shuffle()"
-            >
-              {{ labels.shuffle }}
-            </Button>
-            <DangerousButton
-              v-if="artistCredit[0] &&
-                store.state.auth.authenticated &&
-                artistCredit[0].artist.channel
-                /* TODO: Re-implement once attributed_to is not only a number
-                   && artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername
-                */"
-              :is-loading="isLoading"
-              icon="bi-trash"
-              @confirm="remove()"
-            >
-              {{ t('components.library.AlbumDropdown.button.delete') }}
-            </DangerousButton>
-            <Spacer
-              h
-              grow
-            />
-            <TrackFavoriteIcon
-              v-if="store.state.auth.authenticated"
-              :album="object"
-            />
-            <TrackPlaylistIcon
-              v-if="store.state.auth.authenticated"
-              :album="object"
-            />
-            <!-- TODO: Share Button -->
-            <album-dropdown
-              :object="object"
-              :public-libraries="publicLibraries"
-              :is-loading="isLoading"
-              :is-album="isAlbum"
-              :is-serie="isSerie"
-              :is-channel="isChannel"
-              :artist-credit="artistCredit"
-              @remove="remove"
-            />
-          </Layout>
-        </Layout>
-      </Layout>
-
-      <div style="flex 1;">
-        <router-view
-          v-if="object"
-          :key="route.fullPath"
-          :paginate-by="paginateBy"
-          :total-tracks="totalTracks"
-          :is-serie="isSerie"
-          :artist-credit="artistCredit"
-          :object="object"
-          :is-loading-tracks="isLoadingTracks"
-          object-type="album"
-          @libraries-loaded="libraries = $event"
-        />
-      </div>
+    <template #image>
+      <img
+        v-if="object.cover && object.cover.urls.original"
+        v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.large_square_crop)"
+        :alt="object.title"
+        class="channel-image"
+      >
+      <img
+        v-else
+        alt=""
+        class="channel-image"
+        src="../../assets/audio/default-cover.png"
+      >
     </template>
-  </Layout>
+    <artist-credit-label
+      v-if="artistCredit"
+      :artist-credit="artistCredit"
+    />
+    <!-- Metadata: -->
+    <Layout
+      gap-4
+      class="meta"
+    >
+      <Layout
+        flex
+        gap-4
+      >
+        <template v-if="object.release_date">
+          {{ momentFormat(new Date(object.release_date ?? '1970-01-01'), 'Y') }}
+          <i class="bi bi-dot" />
+        </template>
+        <template v-if="totalTracks > 0">
+          <span v-if="isSerie">
+            {{ t('components.library.AlbumBase.meta.episodes', totalTracks) }}
+          </span>
+          <span v-else>
+            {{ t('components.library.AlbumBase.meta.tracks', totalTracks) }}
+          </span>
+        </template>
+        <i
+          v-if="totalDuration > 0"
+          class="bi bi-dot"
+        />
+        <human-duration
+          v-if="totalDuration > 0"
+          :duration="totalDuration"
+        />
+        <!--TODO: License -->
+      </Layout>
+    </Layout>
+    <RenderedDescription
+      v-if="object.description"
+      :content="{ html: object.description.html }"
+      :truncate-length="50"
+    />
+    <Layout flex>
+      <PlayButton
+        v-if="object.tracks"
+        split
+        :tracks="object.tracks"
+        low-height
+        :is-playable="object.is_playable"
+      />
+      <Button
+        v-if="object?.tracks?.length && object?.tracks?.length > 2"
+        primary
+        icon="bi-shuffle"
+        low-height
+        :aria-label="labels.shuffle"
+        @click.prevent.stop="shuffle()"
+      >
+        {{ labels.shuffle }}
+      </Button>
+      <DangerousButton
+        v-if="artistCredit[0] &&
+          store.state.auth.authenticated &&
+          artistCredit[0].artist.channel
+          /* TODO: Re-implement once attributed_to is not only a number
+              && artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername
+          */"
+        :is-loading="isLoading"
+        low-height
+        icon="bi-trash"
+        @confirm="remove()"
+      >
+        {{ t('components.library.AlbumDropdown.button.delete') }}
+      </DangerousButton>
+      <Spacer
+        h
+        grow
+      />
+      <TrackFavoriteIcon
+        v-if="store.state.auth.authenticated"
+        square-small
+        :album="object"
+      />
+      <TrackPlaylistIcon
+        v-if="store.state.auth.authenticated"
+        square-small
+        :album="object"
+      />
+      <!-- TODO: Share Button -->
+      <album-dropdown
+        :object="object"
+        :public-libraries="publicLibraries"
+        :is-loading="isLoading"
+        :is-album="isAlbum"
+        :is-serie="isSerie"
+        :is-channel="isChannel"
+        :artist-credit="artistCredit"
+        @remove="remove"
+      />
+    </Layout>
+  </Header>
+
+  <div style="flex 1;">
+    <router-view
+      v-if="object"
+      :key="route.fullPath"
+      :paginate-by="paginateBy"
+      :total-tracks="totalTracks"
+      :is-serie="isSerie"
+      :artist-credit="artistCredit"
+      :object="object"
+      :is-loading-tracks="isLoadingTracks"
+      object-type="album"
+      @libraries-loaded="libraries = $event"
+    />
+  </div>
 </template>
 
-<style scopen>
+<style scoped lang="scss">
   .meta {
-    line-height: 48px;
+    font-size: 15px;
+    @include light-theme {
+      color: var(--fw-gray-700);
+    }
+    @include dark-theme {
+      color: var(--fw-gray-500);
+    }
   }
 </style>

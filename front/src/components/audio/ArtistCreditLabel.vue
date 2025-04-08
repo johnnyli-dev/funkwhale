@@ -66,5 +66,6 @@ const getRoute = (ac: ArtistCredit) => {
 <style lang="scss" scoped>
 a.username {
   text-decoration: none;
+  height: 25px;
 }
 </style>

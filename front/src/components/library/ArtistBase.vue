@@ -11,11 +11,14 @@ import { useStore } from '~/store'
 import axios from 'axios'
 import useReport from '~/composables/moderation/useReport'
 import useLogger from '~/composables/useLogger'
+import { useModal } from '~/ui/composables/useModal.ts'
 
 import HumanDuration from '~/components/common/HumanDuration.vue'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import Loader from '~/components/ui/Loader.vue'
+import Header from '~/components/ui/Header.vue'
 import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
 import OptionsButton from '~/components/ui/button/Options.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import RadioButton from '~/components/radios/Button.vue'
@@ -24,6 +27,7 @@ import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import Layout from '~/components/ui/Layout.vue'
 import Modal from '~/components/ui/Modal.vue'
 import Spacer from '~/components/ui/Spacer.vue'
+import RenderedDescription from '../common/RenderedDescription.vue'
 
 interface Props {
   id: number | string
@@ -125,192 +129,246 @@ const fetchData = async () => {
 const totalDuration = computed(() => sum((tracks.value ?? []).map(track => track.uploads[0]?.duration ?? 0)))
 
 watch(() => props.id, fetchData, { immediate: true })
+
+const isOpen = useModal('artist-description').isOpen
 </script>
 
 <template>
-  <Layout
+  <Loader v-if="isLoading" />
+  <Header
+    v-if="object && !isLoading"
     v-title="labels.title"
-    stack
-    main
+    :h1="object.name"
+    page-heading
   >
-    <Loader v-if="isLoading" />
-    <template v-if="object && !isLoading">
-      <Layout flex>
-        <img
-          v-lazy="cover.urls.large_square_crop"
-          :alt="object.name"
-          class="channel-image"
-        >
-        <Layout
-          stack
-          style="flex: 1; gap: 8px;"
-        >
-          <h1 style="margin-top: 64px; margin-bottom: 8px;">
-            {{ object.name }}
-          </h1>
-          <Layout
-            flex
-            class="meta"
-            style="gap: 0;"
-          >
-            <div
-              v-if="albums"
-            >
-              {{ t('components.library.ArtistBase.meta.tracks', totalTracks) }}
-              {{ t('components.library.ArtistBase.meta.albums', totalAlbums) }}
-            </div>
-            <div v-if="totalDuration > 0">
-              <i class="bi bi-dot" />
-              <human-duration
-                v-if="totalDuration > 0"
-                :duration="totalDuration"
-              />
-            </div>
-          </Layout>
-          <Spacer />
-          <Layout flex>
-            <PlayButton
-              :is-playable="isPlayable"
-              split
-              :artist="object"
-            >
-              {{ t('components.library.ArtistBase.button.play') }}
-            </PlayButton>
-            <radio-button
-              type="artist"
-              :object-id="object.id"
-            />
-            <Spacer grow />
-            <Popover>
-              <template #default="{ toggleOpen }">
-                <OptionsButton
-                  @click="toggleOpen"
-                />
-              </template>
-
-              <template #items>
-                <PopoverItem
-                  v-if="object.fid && domain != store.getters['instance/domain']"
-                  :to="object.fid"
-                  target="_blank"
-                  icon="bi-box-arrow-up-right"
-                >
-                  {{ t('components.library.ArtistBase.link.domain', {domain: domain}) }}
-                </PopoverItem>
-
-                <PopoverItem
-                  v-if="publicLibraries.length > 0"
-                  icon="bi-code-square"
-                  @click="showEmbedModal = true"
-                >
-                  {{ t('components.library.ArtistBase.button.embed') }}
-                </PopoverItem>
-
-                <PopoverItem
-                  :to="wikipediaUrl"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  icon="bi-wikipedia"
-                >
-                  {{ t('components.library.ArtistBase.link.wikipedia') }}
-                </PopoverItem>
-
-                <PopoverItem
-                  v-if="musicbrainzUrl"
-                  :to="musicbrainzUrl"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  icon="bi-box-arrow-up-right"
-                >
-                  {{ t('components.library.ArtistBase.link.musicbrainz') }}
-                </PopoverItem>
-
-                <PopoverItem
-                  :to="discogsUrl"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  icon="bi-box-arrow-up-right"
-                >
-                  {{ t('components.library.ArtistBase.link.discogs') }}
-                </PopoverItem>
-
-                <PopoverItem
-                  v-if="object.is_local"
-                  :to="{name: 'library.artists.edit', params: {id: object.id }}"
-                  icon="bi-pencil-fill"
-                >
-                  {{ t('components.library.ArtistBase.button.edit') }}
-                </PopoverItem>
-
-                <hr v-if="getReportableObjects({artist: object}).length>0">
-
-                <PopoverItem
-                  v-for="obj in getReportableObjects({artist: object})"
-                  :key="obj.target.type + obj.target.id"
-                  icon="bi-share-fill"
-                  @click="report(obj)"
-                >
-                  {{ obj.label }}
-                </PopoverItem>
-
-                <hr v-if="getReportableObjects({artist: object}).length>0">
-
-                <PopoverItem
-                  v-if="store.state.auth.availablePermissions['library']"
-                  :to="{name: 'manage.library.artists.detail', params: {id: object.id}}"
-                  icon="bi-wrench"
-                >
-                  {{ t('components.library.ArtistBase.link.moderation') }}
-                </PopoverItem>
-
-                <PopoverItem
-                  v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
-                  :to="store.getters['instance/absoluteUrl'](`/api/admin/music/artist/${object.id}`)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  icon="bi-wrench"
-                >
-                  {{ t('components.library.ArtistBase.link.django') }}
-                </PopoverItem>
-              </template>
-            </Popover>
-          </Layout>
-        </Layout>
-      </Layout>
-
-      <Modal
-        v-if="publicLibraries.length > 0"
-        v-model="showEmbedModal"
-        :title="t('components.library.ArtistBase.modal.embed.header')"
+    <template #image>
+      <img
+        v-lazy="cover.urls.large_square_crop"
+        :alt="object.name"
+        class="channel-image"
       >
-        <embed-wizard
-          :id="object.id"
-          type="artist"
-        />
-        <template #actions>
-          <Button secondary>
-            {{ t('components.library.ArtistBase.button.cancel') }}
-          </Button>
-        </template>
-      </Modal>
-      <hr>
-      <router-view
-        :key="route.fullPath"
-        :tracks="tracks"
-        :next-tracks-url="nextTracksUrl"
-        :next-albums-url="nextAlbumsUrl"
-        :albums="albums"
-        :is-loading-albums="isLoading"
-        :object="object"
-        object-type="artist"
-        @libraries-loaded="libraries = $event"
-      />
     </template>
-  </Layout>
+    <Layout
+      flex
+      class="meta"
+      no-gap
+    >
+      <div
+        v-if="albums"
+      >
+        {{ t('components.library.ArtistBase.meta.tracks', totalTracks) }}
+        {{ t('components.library.ArtistBase.meta.albums', totalAlbums) }}
+      </div>
+      <div v-if="totalDuration > 0">
+        <i class="bi bi-dot" />
+        <human-duration
+          v-if="totalDuration > 0"
+          :duration="totalDuration"
+        />
+      </div>
+    </Layout>
+    <Layout
+      flex
+      gap-4
+    >
+      <RenderedDescription
+        v-if="object.description"
+        class="description"
+        :content="{ ...object.description, text: object.description.text ?? undefined }"
+        :truncate-length="100"
+        :more-link="false"
+      />
+      <Spacer grow />
+      <Link
+        v-if="object.description"
+        :to="useModal('artist-description').to"
+        style="color: var(--fw-primary); text-decoration: underline;"
+        thin-font
+        force-underline
+      >
+        {{ t('components.common.RenderedDescription.button.more') }}
+      </Link>
+    </Layout>
+    <Modal
+      v-if="object.description"
+      v-model="isOpen"
+      :title="object.name"
+    >
+      <img
+        v-if="object.cover"
+        v-lazy="object.cover.urls.original"
+        :alt="object.name"
+        style="object-fit: cover; width: 100%; height: 100%;"
+      >
+      <sanitized-html
+        v-if="object.description"
+        :html="object.description.html"
+      />
+    </Modal>
+
+    <Layout flex>
+      <PlayButton
+        :is-playable="isPlayable"
+        split
+        :artist="object"
+        low-height
+      >
+        {{ t('components.library.ArtistBase.button.play') }}
+      </PlayButton>
+      <radio-button
+        type="artist"
+        :object-id="object.id"
+        low-height
+      />
+      <Spacer grow />
+      <Popover>
+        <template #default="{ toggleOpen }">
+          <OptionsButton
+            is-square-small
+            @click="toggleOpen"
+          />
+        </template>
+
+        <template #items>
+          <PopoverItem
+            v-if="object.fid && domain != store.getters['instance/domain']"
+            :to="object.fid"
+            target="_blank"
+            icon="bi-box-arrow-up-right"
+          >
+            {{ t('components.library.ArtistBase.link.domain', {domain: domain}) }}
+          </PopoverItem>
+
+          <PopoverItem
+            v-if="publicLibraries.length > 0"
+            icon="bi-code-square"
+            @click="showEmbedModal = true"
+          >
+            {{ t('components.library.ArtistBase.button.embed') }}
+          </PopoverItem>
+
+          <PopoverItem
+            :to="wikipediaUrl"
+            target="_blank"
+            rel="noreferrer noopener"
+            icon="bi-wikipedia"
+          >
+            {{ t('components.library.ArtistBase.link.wikipedia') }}
+          </PopoverItem>
+
+          <PopoverItem
+            v-if="musicbrainzUrl"
+            :to="musicbrainzUrl"
+            target="_blank"
+            rel="noreferrer noopener"
+            icon="bi-box-arrow-up-right"
+          >
+            {{ t('components.library.ArtistBase.link.musicbrainz') }}
+          </PopoverItem>
+
+          <PopoverItem
+            :to="discogsUrl"
+            target="_blank"
+            rel="noreferrer noopener"
+            icon="bi-box-arrow-up-right"
+          >
+            {{ t('components.library.ArtistBase.link.discogs') }}
+          </PopoverItem>
+
+          <PopoverItem
+            v-if="object.is_local"
+            :to="{name: 'library.artists.edit', params: {id: object.id }}"
+            icon="bi-pencil-fill"
+          >
+            {{ t('components.library.ArtistBase.button.edit') }}
+          </PopoverItem>
+
+          <hr v-if="getReportableObjects({artist: object}).length>0">
+
+          <PopoverItem
+            v-for="obj in getReportableObjects({artist: object})"
+            :key="obj.target.type + obj.target.id"
+            icon="bi-share-fill"
+            @click="report(obj)"
+          >
+            {{ obj.label }}
+          </PopoverItem>
+
+          <hr v-if="getReportableObjects({artist: object}).length>0">
+
+          <PopoverItem
+            v-if="store.state.auth.availablePermissions['library']"
+            :to="{name: 'manage.library.artists.detail', params: {id: object.id}}"
+            icon="bi-wrench"
+          >
+            {{ t('components.library.ArtistBase.link.moderation') }}
+          </PopoverItem>
+
+          <PopoverItem
+            v-if="store.state.auth.profile && store.state.auth.profile.is_superuser"
+            :to="store.getters['instance/absoluteUrl'](`/api/admin/music/artist/${object.id}`)"
+            target="_blank"
+            rel="noopener noreferrer"
+            icon="bi-wrench"
+          >
+            {{ t('components.library.ArtistBase.link.django') }}
+          </PopoverItem>
+        </template>
+      </Popover>
+    </Layout>
+
+    <Modal
+      v-if="publicLibraries.length > 0"
+      v-model="showEmbedModal"
+      :title="t('components.library.ArtistBase.modal.embed.header')"
+    >
+      <embed-wizard
+        :id="object.id"
+        type="artist"
+      />
+      <template #actions>
+        <Button secondary>
+          {{ t('components.library.ArtistBase.button.cancel') }}
+        </Button>
+      </template>
+    </Modal>
+  </Header>
+  <hr>
+  <router-view
+    :key="route.fullPath"
+    :tracks="tracks"
+    :next-tracks-url="nextTracksUrl"
+    :next-albums-url="nextAlbumsUrl"
+    :albums="albums"
+    :is-loading-albums="isLoading"
+    :object="object"
+    object-type="artist"
+    @libraries-loaded="libraries = $event"
+  />
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .channel-image {
     border-radius: 50%;
+  }
+
+  .meta {
+    font-size: 15px;
+    @include light-theme {
+      color: var(--fw-gray-700);
+    }
+    @include dark-theme {
+      color: var(--fw-gray-500);
+    }
+  }
+
+  .description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    -webkit-line-clamp: 1; /* Number of lines to show */
+    line-clamp: 1;
   }
 </style>

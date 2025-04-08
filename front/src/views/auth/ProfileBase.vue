@@ -9,16 +9,21 @@ import { useStore } from '~/store'
 import { hashCode, intToRGB } from '~/utils/color'
 
 import UserFollowButton from '~/components/federation/UserFollowButton.vue'
+import { useModal } from '~/ui/composables/useModal.ts'
+
 import axios from 'axios'
 
 import useErrorHandler from '~/composables/useErrorHandler'
 import RenderedDescription from '~/components/common/RenderedDescription.vue'
 
 import Layout from '~/components/ui/Layout.vue'
+import Spacer from '~/components/ui/Spacer.vue'
 import Header from '~/components/ui/Header.vue'
 import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
 import Nav from '~/components/ui/Nav.vue'
 import Alert from '~/components/ui/Alert.vue'
+import Modal from '~/components/ui/Modal.vue'
 
 interface Events {
   (e: 'updated', value: components['schemas']['FullActor']): void
@@ -96,6 +101,8 @@ const tabs = ref([{
       }]
     : []
 )])
+
+const isOpen = useModal('artist-description').isOpen
 </script>
 
 <template>
@@ -103,6 +110,7 @@ const tabs = ref([{
     v-title="labels.usernameProfile"
     stack
     main
+    no-gap
   >
     <!-- TODO: Translate Edit Link -->
     <!-- TODO: `yarn lint:tsc` doesn't understand the `Prop` type for `Header` while the language server does. It may be a question of typescript version... Investigate and fix! -->
@@ -118,9 +126,11 @@ const tabs = ref([{
         // @ts-ignore
         solid: true,
         // @ts-ignore
-        icon: 'bi-pencil-fill'
+        icon: 'bi-pencil-fill',
+        // @ts-ignore
+        lowHeight: true
       }"
-      style="margin-top: 58px;"
+      no-gap
       page-heading
     >
       <template #image>
@@ -148,6 +158,7 @@ const tabs = ref([{
             :title="t('components.common.CopyInput.button.copy')"
             ghost
             secondary
+            low-height
             @click="copy(fullUsername)"
           />
         </span>
@@ -174,19 +185,43 @@ const tabs = ref([{
         flex
         no-gap
       >
-        <!-- TODO: Fix error with `$event` not being the right type -->
-        <!-- @vue-ignore -->
         <RenderedDescription
-          :content="{ html: object?.summary?.html || '' }"
-          :field-name="'summary'"
-          :update-url="`users/${store.state.auth.username}/`"
-          :can-update="store.state.auth.authenticated && object?.full_username === store.state.auth.fullUsername"
+          v-if="object?.summary"
+          class="description"
+          :content="{ html: object?.summary.html || '' }"
           :truncate-length="100"
-          @updated="emit('updated', $event)"
+          :more-link="false"
         />
+        <Spacer grow />
+        <Link
+          v-if="object?.summary"
+          :to="useModal('artist-description').to"
+          style="color: var(--fw-primary); text-decoration: underline;"
+          thin-font
+          force-underline
+        >
+          {{ t('components.common.RenderedDescription.button.more') }}
+        </Link>
       </Layout>
+      <Modal
+        v-if="object?.summary"
+        v-model="isOpen"
+        :title="object?.name"
+      >
+        <img
+          v-if="object?.user.avatar"
+          v-lazy="object?.user.avatar.urls.original"
+          :alt="object?.name"
+          style="object-fit: cover; width: 100%; height: 100%;"
+        >
+        <sanitized-html
+          v-if="object?.summary"
+          :html="object?.summary.html"
+        />
+      </Modal>
       <UserFollowButton
         v-if="store.state.auth.authenticated && object && object.full_username !== store.state.auth.fullUsername"
+        low-height
         :actor="object"
       />
     </Header>
@@ -201,8 +236,8 @@ const tabs = ref([{
 
 <style scoped lang="scss">
   img.avatar {
-    width: 300px;
-    height: 300px;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
   }
 
@@ -215,8 +250,8 @@ const tabs = ref([{
     align-content: center;
     background-color: var(--fw-gray-500);
     border-radius: 50%;
-    width: 300px;
-    height: 300px;
+    width: 200px;
+    height: 200px;
   }
 
   h1 {

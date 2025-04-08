@@ -15,6 +15,7 @@ const props = defineProps<{
   alignLeft?: boolean
   action?: { text: string } & (ComponentProps<typeof Link> | ComponentProps<typeof Button>)
   icon?: string
+  noGap?: false
 } & {
   [H in `h${ '1' | '2' | '3' | '4' | '5' | '6' }`]? : string
 } & {
@@ -35,7 +36,8 @@ const props = defineProps<{
     </div>
     <Layout
       stack
-      gap-8
+      :gap-8="!(props.noGap as boolean)"
+      :no-gap="props.noGap"
       style="flex-grow: 1;"
     >
       <Layout
@@ -46,7 +48,7 @@ const props = defineProps<{
         <!-- Set distance between baseline and previous row -->
         <Spacer
           v
-          :size="68"
+          :size="53"
           style="align-self: baseline;"
         />
         <div
@@ -66,7 +68,7 @@ const props = defineProps<{
           v-bind="props"
           style="
             align-self: baseline;
-            padding: 0 0 24px 0;
+            padding: 0 0 0 0;
             margin: 0;
           "
         />
@@ -93,6 +95,7 @@ const props = defineProps<{
       <slot />
     </Layout>
   </Layout>
+  <Spacer />
 </template>
 
 <style module lang="scss">

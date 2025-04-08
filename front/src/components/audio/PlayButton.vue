@@ -25,6 +25,7 @@ interface Props extends PlayOptionsProps {
   iconOnly?: boolean
   playing?: boolean
   paused?: boolean
+  lowHeight?: boolean
 
   // TODO(wvffle): Remove after https://github.com/vuejs/core/pull/4512 is merged
   isPlayable?: boolean
@@ -56,7 +57,8 @@ const props = withDefaults(defineProps<Props>(), {
   iconOnly: () => false,
   isPlayable: () => false,
   playing: () => false,
-  paused: () => false
+  paused: () => false,
+  lowHeight: () => false
 })
 
 // (1) Create a PlayButton
@@ -125,6 +127,8 @@ const isOpen = ref(false)
       :class="[...buttonClasses, 'play-button']"
       :isloading="isLoading"
       :dropdown-only="dropdownOnly"
+      :low-height="lowHeight || undefined"
+      style="align-self: start;"
       @click.stop.prevent="replacePlay()"
       @split-click="isOpen = !isOpen"
     >
@@ -238,6 +242,7 @@ const isOpen = ref(false)
     :round="iconOnly"
     :primary="iconOnly && !discrete"
     :ghost="discrete"
+    :low-height="lowHeight || undefined"
     @click.stop.prevent="replacePlay()"
   >
     <template v-if="!discrete && !iconOnly">

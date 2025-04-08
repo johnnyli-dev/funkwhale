@@ -16,10 +16,6 @@ import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
 import OptionsButton from '~/components/ui/button/Options.vue'
 
-interface Events {
-  (e: 'remove'): void
-}
-
 interface Props {
   isLoading: boolean
   artistCredit: ArtistCredit[]
@@ -28,10 +24,10 @@ interface Props {
   isAlbum: boolean
   isChannel: boolean
   isSerie: boolean
+
 }
 
 const store = useStore()
-const emit = defineEmits<Events>()
 const props = defineProps<Props>()
 const { report, getReportableObjects } = useReport()
 
@@ -75,7 +71,7 @@ const open = ref(false)
       <template #default="{ toggleOpen }">
         <OptionsButton
           :title="labels.more"
-          is-square
+          is-square-small
           @click="toggleOpen()"
         />
       </template>

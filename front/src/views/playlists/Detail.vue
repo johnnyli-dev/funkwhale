@@ -8,7 +8,6 @@ import { useStore } from '~/store'
 import axios from 'axios'
 
 import defaultCover from '~/assets/audio/default-cover.png'
-import ActorLink from '~/components/common/ActorLink.vue'
 import PlaylistEditor from '~/components/playlists/Editor.vue'
 import EmbedWizard from '~/components/audio/EmbedWizard.vue'
 import HumanDate from '~/components/common/HumanDate.vue'
@@ -134,160 +133,161 @@ const shuffle = () => {}
 </script>
 
 <template>
-  <Layout
-    v-title="playlist?.name"
-    stack
-    main
+  <Loader
+    v-if="isLoading"
+    v-title="labels.playlist"
+  />
+  <Header
+    v-if="!isLoading && playlist"
+    :h1="playlist.name"
+    page-heading
   >
-    <Loader
-      v-if="isLoading"
-      v-title="labels.playlist"
-    />
-    <Header
-      v-if="!isLoading && playlist"
-      :h1="playlist.name"
-      page-heading
+    <template #image>
+      <div class="playlist-grid">
+        <img
+          v-for="(url, idx) in images"
+          :key="idx"
+          v-lazy="url"
+          :alt="playlist.name"
+          :style="{ backgroundColor: randomizedColors[idx % randomizedColors.length] }"
+        >
+      </div>
+    </template>
+    <Layout
+      gap-4
+      class="meta"
     >
-      <template #image>
-        <div class="playlist-grid">
-          <img
-            v-for="(url, idx) in images"
-            :key="idx"
-            v-lazy="url"
-            :alt="playlist.name"
-            :style="{ backgroundColor: randomizedColors[idx % randomizedColors.length] }"
-          >
-        </div>
-      </template>
-      <div class="meta">
+      <Layout
+        flex
+        gap-4
+      >
         {{ playlist.tracks_count }}
         {{ t('views.playlists.Detail.header.tracks') }}
         <i class="bi bi-dot" />
         <Duration :seconds="playlist.duration" />
-      </div>
+      </Layout>
       <Layout
         flex
-        gap-8
+        gap-4
       >
         {{ t('views.playlists.Detail.meta.attribution') }}
-        <ActorLink
-          :actor="playlist.actor"
-          :avatar="false"
-          :discrete="true"
-        />
+        {{ playlist.actor.full_username }}
         <i class="bi bi-dot" />
         {{ t('views.playlists.Detail.meta.updated') }}
         <HumanDate
           :date="playlist.modification_date"
         />
       </Layout>
-      <RenderedDescription
-        :content="{ html: playlist.description }"
-        :truncate-length="200"
-        :show-more="true"
+    </Layout>
+    <RenderedDescription
+      :content="{ html: playlist.description }"
+      :truncate-length="100"
+      :show-more="true"
+    />
+    <Layout
+      flex
+      class="header-buttons"
+    >
+      <PlayButton
+        split
+        low-height
+        :is-playable="true"
+        :tracks="tracks"
+      >
+        {{ t('views.playlists.Detail.button.playAll') }}
+      </PlayButton>
+      <Button
+        v-if="playlist.tracks_count > 1"
+        primary
+        icon="bi-shuffle"
+        low-height
+        :aria-label="t('components.audio.Player.label.shuffleQueue')"
+        @click.prevent.stop="shuffle()"
+      >
+        {{ t('components.audio.Player.label.shuffleQueue') }}
+      </Button>
+      <Button
+        v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
+        secondary
+        low-height
+        icon="bi-pencil"
+        @click="edit = !edit"
+      >
+        <template v-if="edit">
+          {{ t('views.playlists.Detail.button.stopEdit') }}
+        </template>
+        <template v-else>
+          {{ t('views.playlists.Detail.button.edit') }}
+        </template>
+      </Button>
+      <Spacer
+        h
+        grow
       />
+      <playlist-dropdown
+        :playlist="playlist"
+        @import="fetchData"
+      />
+    </Layout>
+  </Header>
+
+  <Layout stack>
+    <template v-if="edit">
+      <playlist-editor
+        v-model:playlist="playlist"
+        v-model:playlist-tracks="playlistTracks"
+      />
+    </template>
+    <template v-else-if="tracks.length > 0">
+      <track-table
+        :show-position="true"
+        :tracks="tracks"
+        :unique="false"
+      />
+    </template>
+    <Alert
+      v-else-if="!isLoading"
+      blue
+      align-items="center"
+    >
       <Layout
         flex
-        class="header-buttons"
+        :gap="8"
       >
-        <PlayButton
-          split
-          :is-playable="playlist.is_playable"
-          :tracks="tracks"
-        >
-          {{ t('views.playlists.Detail.button.playAll') }}
-        </PlayButton>
-        <Button
-          v-if="playlist.tracks_count > 1"
-          primary
-          icon="bi-shuffle"
-          :aria-label="t('components.audio.Player.label.shuffleQueue')"
-          @click.prevent.stop="shuffle()"
-        >
-          {{ t('components.audio.Player.label.shuffleQueue') }}
-        </Button>
-        <Button
-          v-if="store.state.auth.profile && playlist.actor.full_username === store.state.auth.fullUsername"
-          secondary
-          icon="bi-pencil"
-          @click="edit = !edit"
-        >
-          <template v-if="edit">
-            {{ t('views.playlists.Detail.button.stopEdit') }}
-          </template>
-          <template v-else>
-            {{ t('views.playlists.Detail.button.edit') }}
-          </template>
-        </Button>
-        <Spacer
-          h
-          grow
-        />
-        <playlist-dropdown
-          :playlist="playlist"
-          @import="fetchData"
-        />
+        <i class="bi bi-music-note-list" />
+        {{ t('views.playlists.Detail.empty.noTracks') }}
       </Layout>
-    </Header>
-
-    <Layout stack>
-      <template v-if="edit">
-        <playlist-editor
-          v-model:playlist="playlist"
-          v-model:playlist-tracks="playlistTracks"
-        />
-      </template>
-      <template v-else-if="tracks.length > 0">
-        <track-table
-          :show-position="true"
-          :tracks="tracks"
-          :unique="false"
-        />
-      </template>
-      <Alert
-        v-else-if="!isLoading"
-        blue
-        align-items="center"
+      <Spacer size-16 />
+      <Button
+        primary
+        icon="bi-pencil"
+        align-self="center"
+        @click="edit = !edit"
       >
-        <Layout
-          flex
-          :gap="8"
-        >
-          <i class="bi bi-music-note-list" />
-          {{ t('views.playlists.Detail.empty.noTracks') }}
-        </Layout>
-        <Spacer size-16 />
-        <Button
-          primary
-          icon="bi-pencil"
-          align-self="center"
-          @click="edit = !edit"
-        >
-          {{ t('views.playlists.Detail.button.edit') }}
-        </Button>
-      </Alert>
-    </Layout>
-
-    <Modal
-      v-if="playlist?.privacy_level === 'everyone' && playlist?.is_playable"
-      v-model="showEmbedModal"
-      title="t('views.playlists.Detail.modal.embed.header')"
-    >
-      <div class="scrolling content">
-        <div class="description">
-          <embed-wizard
-            :id="playlist.id"
-            type="playlist"
-          />
-        </div>
-      </div>
-      <template #actions>
-        <Button variant="outline">
-          {{ t('views.playlists.Detail.button.cancel') }}
-        </Button>
-      </template>
-    </Modal>
+        {{ t('views.playlists.Detail.button.edit') }}
+      </Button>
+    </Alert>
   </Layout>
+
+  <Modal
+    v-if="playlist?.privacy_level === 'everyone' && playlist?.is_playable"
+    v-model="showEmbedModal"
+    title="t('views.playlists.Detail.modal.embed.header')"
+  >
+    <div class="scrolling content">
+      <div class="description">
+        <embed-wizard
+          :id="playlist.id"
+          type="playlist"
+        />
+      </div>
+    </div>
+    <template #actions>
+      <Button variant="outline">
+        {{ t('views.playlists.Detail.button.cancel') }}
+      </Button>
+    </template>
+  </Modal>
 </template>
 
 <style lang="scss" scoped>
@@ -297,8 +297,8 @@ const shuffle = () => {}
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
   gap: 2px;
-  width: 300px;
-  height: 300px;
+  width: 200px;
+  height: 200px;
 }
 
 .playlist-grid img {
@@ -307,9 +307,14 @@ const shuffle = () => {}
   object-fit: cover;
 }
 
-.playlist-meta {
-  display: flex;
-  align-items: center;
+.meta {
+  font-size: 15px;
+  @include light-theme {
+    color: var(--fw-gray-700);
+  }
+  @include dark-theme {
+    color: var(--fw-gray-500);
+  }
 }
 
 .playlist-action {

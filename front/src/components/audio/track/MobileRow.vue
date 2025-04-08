@@ -110,8 +110,8 @@ const actionsButtonLabel = computed(() => t('components.audio.track.MobileRow.bu
         {{ generateTrackCreditString(track) }}
         <span class="middle middledot symbol" />
         <human-duration
-          v-if="track.uploads[0] && track.uploads[0].duration"
-          :duration="track.uploads[0].duration"
+          v-if="track.uploads?.[0]?.duration"
+          :duration="track.uploads[0]?.duration"
         />
       </p>
     </div>

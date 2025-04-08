@@ -4,6 +4,7 @@ import Button from '../Button.vue'
 defineProps<{
   isSquare?: boolean
   isGhost?: boolean
+  isSquareSmall?: boolean
 }>()
 </script>
 
@@ -14,7 +15,8 @@ defineProps<{
     :class="['options-button', {'is-ghost': isGhost}]"
     :secondary="!isGhost"
     :ghost="isGhost"
-    :round="!isSquare"
+    :round="!isSquare && !isSquareSmall"
+    :square-small="isSquareSmall"
   />
 </template>
 

@@ -2824,6 +2824,40 @@
           "tracks": "No tracks | {n} track | {n} tracks"
         }
       },
+      "Detail": {
+        "button": {
+          "cancel": "Cancel",
+          "confirm": "Delete playlist",
+          "delete": "Delete",
+          "edit": "Edit",
+          "embed": "Embed",
+          "playAll": "Play all",
+          "stopEdit": "Stop Editing"
+        },
+        "empty": {
+          "noTracks": "There are no tracks in this playlist yet"
+        },
+        "header": {
+          "tracks": "Tracks"
+        },
+        "meta": {
+          "attribution": "by",
+          "tracks": "Playlist containing {n} track, by {username} | Playlist containing {n} tracks, by {username}",
+          "updated": "updated"
+        },
+        "modal": {
+          "delete": {
+            "content": {
+              "warning": "This will completely delete this playlist and cannot be undone."
+            },
+            "header": "Do you want to delete the playlist {playlist}?"
+          },
+          "embed": {
+            "header": "Embed this playlist on your website"
+          }
+        },
+        "title": "Playlist"
+      },
       "Editor": {
         "button": {
           "addDuplicate": "Add anyway",
@@ -2876,6 +2910,50 @@
         "placeholder": {
           "name": "My awesome playlist"
         }
+      },
+      "List": {
+        "button": {
+          "create": "Create a playlist",
+          "manage": "Manage your playlists",
+          "search": "Search"
+        },
+        "empty": {
+          "noResults": "No results matching your query"
+        },
+        "header": {
+          "browse": "Browsing playlists",
+          "playlists": "Playlists"
+        },
+        "label": {
+          "search": "Search"
+        },
+        "ordering": {
+          "direction": {
+            "ascending": "Ascending",
+            "descending": "Descending",
+            "label": "Order"
+          },
+          "label": "Ordering"
+        },
+        "pagination": {
+          "results": "Results per page"
+        },
+        "placeholder": {
+          "search": "Enter playlist name…"
+        }
+      },
+      "PlaylistDropdown": {
+        "button": {
+          "import": {
+            "header": "Rebuild playlist",
+            "description": "This will update the playlist with the content of the xspf file. Existing playlist tracks will be deleted"
+          },
+          "export": {
+            "header": "Download playlist",
+            "description": "This will provide an xspf file with the playlist data"
+          }
+        },
+        "more": "More"
       },
       "PlaylistModal": {
         "button": {
