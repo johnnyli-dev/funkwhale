@@ -183,6 +183,7 @@ const attributes = computed(() =>
 
   border-radius: var(--fw-border-radius);
   font-size: 1rem;
+  overflow: hidden;
 
   >.covering {
     position: absolute;
