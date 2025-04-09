@@ -145,12 +145,12 @@ const isOpen = useModal('artist-description').isOpen
           :style="defaultAvatarStyle"
           class="ui avatar circular label"
         >
-          {{ object?.full_username?.[0] || "" }}
+          {{ fullUsername[0] || "" }}
         </span>
       </template>
       <Layout flex>
         <span style="grid-column: 1 / -1">
-          {{ object?.full_username }}
+          {{ fullUsername }}
           <Button
             icon="bi-copy"
             style="margin-left: 8px;"
