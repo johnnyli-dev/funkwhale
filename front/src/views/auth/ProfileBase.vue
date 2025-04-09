@@ -118,7 +118,7 @@ const isOpen = useModal('artist-description').isOpen
     <Header
       :h1="props.username"
       :action="{
-        text:'Edit profile',
+        text: t('views.auth.ProfileBase.link.edit'),
         // @ts-ignore
         to:'/settings',
         // @ts-ignore

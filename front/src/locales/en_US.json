@@ -4070,6 +4070,7 @@
         "link": {
           "activity": "Activity",
           "domainView": "View on {domain}",
+          "edit": "Edit profile",
           "moderation": "Open in moderation interface",
           "overview": "Overview",
           "manageUploads": "Manage uploads"
