@@ -39,12 +39,11 @@ const submit = async () => {
       title: newAlbumTitle.value,
       artist: channel.value.artist?.id
     })
-    emit('created')
   } catch (error) {
     errors.value = (error as BackendError).backendErrors
   } finally {
     isLoading.value = false
-    isOpen.value = false // TODO: Fix the @created event to close the modal in channels/DetailOverview.vue
+    emit('created')
   }
 }
 

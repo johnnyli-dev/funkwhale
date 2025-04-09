@@ -94,6 +94,8 @@ if (isOwner.value) {
       })
     })
 }
+
+const { to, isOpen } = useModal('album')
 </script>
 
 <template>
@@ -206,7 +208,7 @@ if (isOwner.value) {
       v-if="isOwner"
       :model-value="object"
       :channel="object"
-      @created="useModal('album').isOpen.value = false; seriesKey = new Date()"
+      @created="isOpen = false; seriesKey = new Date()"
     />
   </section>
 </template>
