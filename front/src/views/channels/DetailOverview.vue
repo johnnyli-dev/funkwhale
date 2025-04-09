@@ -196,7 +196,7 @@ const { to, isOpen } = useModal('album')
           class="actions"
         >
           <Link
-            :to="useModal('album').to"
+            :to="to"
           >
             <i class="bi bi-plus" />
             {{ t('views.channels.DetailOverview.link.addAlbum') }}
