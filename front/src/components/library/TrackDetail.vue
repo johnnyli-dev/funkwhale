@@ -147,7 +147,6 @@ const trackDetails: {
       flex
       style="gap: 24px;"
     >
-      <Spacer />
       <Layout
         stack
         style="flex: 1; gap: 0;"
