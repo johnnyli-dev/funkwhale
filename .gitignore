@@ -129,7 +129,7 @@ tsconfig.tsbuildinfo
 flake.nix
 flake.lock
 
-# Vscode
+# VS Code
 .vscode/
 
 # Zed
@@ -137,3 +137,6 @@ flake.lock
 
 # Node version (asdf)
 .tool-versions
+
+# Lychee link checker
+.lycheecache
