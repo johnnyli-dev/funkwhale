@@ -2,12 +2,14 @@
 import type { BackendError } from '~/types'
 
 import axios from 'axios'
-import Modal from '~/components/ui/Modal.vue'
-import Button from '~/components/ui/Button.vue'
 import { useTimeoutFn } from '@vueuse/core'
 import { ref } from 'vue'
 
 import { useI18n } from 'vue-i18n'
+
+import Modal from '~/components/ui/Modal.vue'
+import Button from '~/components/ui/Button.vue'
+
 
 const { t } = useI18n()
 
@@ -73,8 +75,11 @@ const { start: startPolling } = useTimeoutFn(poll, 1000, { immediate: false })
 </script>
 
 <template>
-  <div
-    role="button"
+  <Button
+    secondary
+    icon="bi-arrow-clockwise"
+    :loading="isLoading"
+    low-height
     @click="fetch"
   >
     <div>
@@ -220,5 +225,5 @@ const { start: startPolling } = useTimeoutFn(poll, 1000, { immediate: false })
         </Button>
       </div>
     </Modal>
-  </div>
+  </Button>
 </template>

@@ -3352,11 +3352,13 @@
           "channelData": "Channel data"
         },
         "label": {
-          "local": "Local"
+          "local": "Local",
+          "federated": "Federated"
         },
         "link": {
           "django": "View in Django's admin",
-          "localProfile": "Open local profile"
+          "localProfile": "Open local profile",
+          "rss": "RSS feed"
         },
         "modal": {
           "delete": {
@@ -3439,7 +3441,8 @@
             "activity": "Activity",
             "albumData": "Album data",
             "audioContent": "Audio content",
-            "local": "Local"
+            "local": "Local",
+            "federated": "Federated"
           },
           "link": {
             "artist": "Artist",
@@ -3492,7 +3495,8 @@
             "activity": "Activity",
             "artistData": "Artist data",
             "audioContent": "Audio content",
-            "local": "Local"
+            "local": "Local",
+            "federated": "Federated"
           },
           "link": {
             "albums": "Albums",
@@ -3608,7 +3612,8 @@
         },
         "TagDetail": {
           "button": {
-            "delete": "Delete"
+            "delete": "Delete",
+            "more": "Show more"
           },
           "header": {
             "activity": "Activity",
@@ -3648,6 +3653,7 @@
           "header": {
             "activity": "Activity",
             "local": "Local",
+            "federated": "Federated",
             "trackData": "Track data"
           },
           "link": {
@@ -3699,11 +3705,13 @@
         "UploadDetail": {
           "button": {
             "delete": "Delete",
-            "download": "Download"
+            "download": "Download",
+            "more": "Show more"
           },
           "header": {
             "activity": "Activity",
             "audioContent": "Audio content",
+            "federated": "Federated",
             "local": "Local",
             "uploadData": "Upload data"
           },
