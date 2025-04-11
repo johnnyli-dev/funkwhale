@@ -3,8 +3,6 @@ services:
     environment:
       - TYPESENSE_API_KEY
     image: typesense/typesense:28.0
-    networks:
-      - internal
     volumes:
       - ../.state/${COMPOSE_PROJECT_NAME:-funkwhale}/typesense/data:/data
     command: --data-dir /data --api-key=$${TYPESENSE_API_KEY} --enable-cors
