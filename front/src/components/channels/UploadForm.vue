@@ -291,6 +291,13 @@ const uploadedFilesById = computed(() => uploadedFiles.value.reduce((acc: Record
 //
 // Metadata
 //
+
+const baseImportMetadata = computed(() => ({
+  channel: values.channel,
+  import_status: 'draft',
+  import_metadata: { license: values.license, album: values.album }
+}))
+
 type Metadata = Pick<Track, 'title' | 'position' | 'tags'> & { cover: string | null, description: string }
 const uploadImportData = reactive({} as Record<string, Metadata>)
 const audioMetadata = reactive({} as Record<string, Record<string, string>>)
@@ -419,7 +426,6 @@ const publish = async () => {
   isLoading.value = true
 
   errors.value = []
-
   try {
     // Post list of uuids of uploadedFiles to axios action:publish
 
@@ -647,6 +653,7 @@ defineExpose({
       v-model="files"
       :class="['ui', 'button', 'channels']"
       :channel="selectedChannel.uuid"
+      :data="baseImportMetadata"
       @input-file="beforeFileUpload"
     >
       <div>
