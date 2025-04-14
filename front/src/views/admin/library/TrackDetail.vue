@@ -181,7 +181,6 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
       <Popover v-model="open">
         <template #default="{ toggleOpen }">
           <OptionsButton
-            :title="labels.more"
             is-square-small
             @click="toggleOpen()"
           />

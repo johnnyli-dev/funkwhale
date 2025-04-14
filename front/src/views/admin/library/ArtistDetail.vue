@@ -183,7 +183,6 @@ const open = ref(false)
       <Popover v-model="open">
         <template #default="{ toggleOpen }">
           <OptionsButton
-            :title="labels.more"
             is-square-small
             @click="toggleOpen()"
           />
@@ -307,10 +306,16 @@ const open = ref(false)
       stack
       style="flex: 1; gap: 0;"
     >
+      <!-- TODO: Fix tooltip and replace headings with headers. -->
       <Heading
         :h3="t('views.admin.library.ArtistDetail.header.activity')"
         class="category"
-      />
+      >
+        <template #action>
+          <tooltip :content="labels.statsWarning" />
+        </template>
+      </Heading>
+
       <Layout
         flex
         class="details"
