@@ -20,6 +20,8 @@ import usePage from '~/composables/navigation/usePage'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Input from '~/components/ui/Input.vue'
+import Link from '~/components/ui/Link.vue'
+import Button from '~/components/ui/Button.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 
@@ -202,10 +204,14 @@ const labels = computed(() => ({
         </router-link>
       </td>
       <td>
-        <router-link :to="{name: 'manage.library.artists.detail', params: {id: scope.obj.artist_credit[0].artist.id }}">
-          <i class="wrench icon" />
+        <Link
+          icon="bi-wrench"
+          solid
+          square-small
+          :to="{name: 'manage.library.artists.detail', params: {id: scope.obj.artist_credit[0].artist.id }}"
+        >
           <span class="visually-hidden">{{ labels.openModeration }}</span>
-        </router-link>
+        </Link>
         <a
           href=""
           class="discrete link"
@@ -215,25 +221,28 @@ const labels = computed(() => ({
       </td>
       <td>
         <template v-if="!scope.obj.is_local">
-          <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: scope.obj.domain }}">
-            <i class="wrench icon" />
+          <Link
+            icon="bi-box-arrow-up-right"
+            solid
+            square-small
+            :to="{name: 'manage.moderation.domains.detail', params: {id: scope.obj.domain }}"
+          >
             <span class="visually-hidden">{{ labels.openModeration }}</span>
-          </router-link>
+          </Link>
           <a
             href=""
             class="discrete link"
             @click.prevent="addSearchToken('domain', scope.obj.domain)"
           >{{ scope.obj.domain }}</a>
         </template>
-        <a
+        <Button
           v-else
-          href=""
-          class="ui tiny accent icon link label"
+          icon="bi-house-fill"
+          square-small
           @click.prevent="addSearchToken('domain', scope.obj.domain)"
         >
-          <i class="home icon" />
           {{ t('components.manage.library.AlbumsTable.link.local') }}
-        </a>
+        </Button>
       </td>
       <td>
         {{ scope.obj.tracks_count }}

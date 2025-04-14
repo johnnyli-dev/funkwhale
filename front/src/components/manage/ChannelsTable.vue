@@ -20,6 +20,7 @@ import usePage from '~/composables/navigation/usePage'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Input from '~/components/ui/Input.vue'
+import Link from '~/components/ui/Link.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 
@@ -205,10 +206,14 @@ const labels = computed(() => ({
         </router-link>
       </td>
       <td>
-        <router-link :to="{name: 'manage.moderation.accounts.detail', params: {id: scope.obj.attributed_to.full_username }}">
-          <i class="wrench icon" />
+        <Link
+          icon="bi-wrench"
+          solid
+          square-small
+          :to="{name: 'manage.moderation.accounts.detail', params: {id: scope.obj.attributed_to.full_username }}"
+        >
           <span class="visually-hidden">{{ labels.openModeration }}</span>
-        </router-link>
+        </Link>
         <a
           href=""
           class="discrete link"
@@ -217,10 +222,14 @@ const labels = computed(() => ({
       </td>
       <td>
         <template v-if="!scope.obj.is_local">
-          <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: scope.obj.attributed_to.domain }}">
-            <i class="wrench icon" />
+          <Link
+            icon="bi-wrench"
+            solid
+            square-small
+            :to="{name: 'manage.moderation.domains.detail', params: {id: scope.obj.attributed_to.domain }}"
+          >
             <span class="visually-hidden">{{ labels.openModeration }}</span>
-          </router-link>
+          </Link>
           <a
             href=""
             class="discrete link"

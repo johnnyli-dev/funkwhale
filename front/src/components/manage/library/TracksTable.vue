@@ -20,6 +20,7 @@ import usePage from '~/composables/navigation/usePage'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Input from '~/components/ui/Input.vue'
+import Link from '~/components/ui/Link.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 
@@ -191,9 +192,13 @@ const labels = computed(() => ({
       </td>
       <td>
         <template v-if="scope.obj.album">
-          <router-link :to="{name: 'manage.library.albums.detail', params: {id: scope.obj.album.id }}">
-            <i class="wrench icon" />
-          </router-link>
+          <Link
+            solid
+            ghost
+            square-small
+            icon="bi-wrench"
+            :to="{name: 'manage.library.albums.detail', params: {id: scope.obj.album.id }}"
+          />
           <a
             href=""
             class="discrete link"
@@ -203,9 +208,13 @@ const labels = computed(() => ({
         </template>
       </td>
       <td>
-        <router-link :to="{name: 'manage.library.artists.detail', params: {id: scope.obj.artist_credit[0].artist.id }}">
-          <i class="wrench icon" />
-        </router-link>
+        <Link
+          solid
+          ghost
+          square-small
+          icon="bi-wrench"
+          :to="{name: 'manage.library.artists.detail', params: {id: scope.obj.artist_credit[0].artist.id }}"
+        />
         <a
           href=""
           class="discrete link"
@@ -215,9 +224,13 @@ const labels = computed(() => ({
       </td>
       <td>
         <template v-if="!scope.obj.is_local">
-          <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: scope.obj.domain }}">
-            <i class="wrench icon" />
-          </router-link>
+          <Link
+            solid
+            ghost
+            square-small
+            icon="bi-wrench"
+            :to="{name: 'manage.moderation.domains.detail', params: {id: scope.obj.domain }}"
+          />
           <a
             href=""
             class="discrete link"
@@ -231,7 +244,7 @@ const labels = computed(() => ({
           class="ui tiny accent icon link label"
           @click.prevent="addSearchToken('domain', scope.obj.domain)"
         >
-          <i class="home icon" />
+          <i class="bi bi-house-fill" />
           {{ t('components.manage.library.TracksTable.link.local') }}
         </a>
       </td>

@@ -20,6 +20,8 @@ import usePage from '~/composables/navigation/usePage'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Input from '~/components/ui/Input.vue'
+import Link from '~/components/ui/Link.vue'
+import Button from '~/components/ui/Button.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 
@@ -219,9 +221,12 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
         </router-link>
       </td>
       <td>
-        <router-link :to="{name: 'manage.moderation.accounts.detail', params: {id: scope.obj.actor.full_username }}">
-          <i class="wrench icon" />
-        </router-link>
+        <Link
+          solid
+          square-small
+          icon="bi-wrench"
+          :to="{name: 'manage.moderation.accounts.detail', params: {id: scope.obj.actor.full_username }}"
+        />
         <a
           href=""
           class="discrete link"
@@ -231,9 +236,12 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
       </td>
       <td>
         <template v-if="!scope.obj.is_local">
-          <router-link :to="{name: 'manage.moderation.domains.detail', params: {id: scope.obj.domain }}">
-            <i class="wrench icon" />
-          </router-link>
+          <Link
+            solid
+            square-small
+            icon="bi-box-arrow-up-right"
+            :to="{name: 'manage.moderation.domains.detail', params: {id: scope.obj.domain }}"
+          />
           <a
             href=""
             class="discrete link"
@@ -241,15 +249,14 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
             @click.prevent="addSearchToken('domain', scope.obj.domain)"
           >{{ scope.obj.domain }}</a>
         </template>
-        <a
+        <Button
           v-else
-          href=""
-          class="ui tiny accent icon link label"
+          square-small
+          icon="bi-house-fill"
           @click.prevent="addSearchToken('domain', scope.obj.domain)"
         >
-          <i class="home icon" />
           {{ t('components.manage.library.LibrariesTable.link.local') }}
-        </a>
+        </Button>
       </td>
       <td>
         <a

@@ -23,6 +23,7 @@ import usePage from '~/composables/navigation/usePage'
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Button from '~/components/ui/Button.vue'
+import Link from '~/components/ui/Link.vue'
 import Input from '~/components/ui/Input.vue'
 import Loader from '~/components/ui/Loader.vue'
 import Pagination from '~/components/ui/Pagination.vue'
@@ -275,9 +276,12 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
         </router-link>
       </td>
       <td>
-        <router-link :to="{name: 'manage.library.libraries.detail', params: {id: scope.obj.library.uuid }}">
-          <i class="wrench icon" />
-        </router-link>
+        <Link
+          solid
+          square-small
+          icon="bi-wrench"
+          :to="{name: 'manage.library.libraries.detail', params: {id: scope.obj.library.uuid }}"
+        />
         <a
           href=""
           class="discrete link"
@@ -308,15 +312,14 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
             @click.prevent="addSearchToken('domain', scope.obj.domain)"
           >{{ scope.obj.domain }}</a>
         </template>
-        <a
+        <Button
           v-else
-          href=""
-          class="ui tiny accent icon link label"
+          square-small
+          icon="bi-house-fill"
           @click.prevent="addSearchToken('domain', scope.obj.domain)"
         >
-          <i class="home icon" />
           {{ t('components.manage.library.UploadsTable.link.local') }}
-        </a>
+        </Button>
       </td>
       <td>
         <a
@@ -338,7 +341,7 @@ const getPrivacyLevelChoice = (privacyLevel: PrivacyLevel) => {
           {{ getImportStatusChoice(scope.obj.import_status).label }}
         </a>
         <Button
-          class="tiny"
+          square-small
           icon="bi-question-circle"
           :title="sharedLabels.fields.import_status.label"
           @click="detailedUpload = scope.obj; showUploadDetailModal = true"
