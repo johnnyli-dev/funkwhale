@@ -293,7 +293,7 @@ const uploadedFilesById = computed(() => uploadedFiles.value.reduce((acc: Record
 //
 
 const baseImportMetadata = computed(() => ({
-  channel: values.channel,
+  channel: selectedChannel,
   import_status: 'draft',
   import_metadata: { license: values.license, album: values.album }
 }))

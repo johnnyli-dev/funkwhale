@@ -27,17 +27,16 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 // TODO: Make Tags work
-
 type Item = { type: 'custom' | 'preset', label: string }
 type tagsModel = {
   currents: Item[],
   others?: Item[],
 }
 
-const tags = ref({
+const tags = ref<tagsModel>({
   currents: [],
   others: []
-} satisfies tagsModel)
+})
 
 // TODO: check if `position: 0` is a good default
 const newValues = reactive<Values>({
