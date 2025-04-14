@@ -202,7 +202,7 @@ watch(showDeleteModal, (newValue) => {
     <div class="meta">
       <span>{{ t('components.library.TrackBase.title') }}</span>
       <i class="bi bi-dot" />
-      <span>{{ track.album.title }}</span>
+      <span>{{ track.album?.title }}</span>
       <i
         v-if="totalDuration > 0"
         class="bi bi-dot"

@@ -303,6 +303,7 @@ const resetField = (fieldId: string) => {
           </attachment-input>
         </template>
         <template v-else-if="fieldConfig.type === 'tags'">
+          <!-- TODO: Make Tags work -->
           <Pills
             :id="fieldConfig.id"
             ref="tags"
