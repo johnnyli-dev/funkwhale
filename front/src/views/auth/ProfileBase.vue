@@ -94,7 +94,7 @@ const tabs = ref([{
   title:  t('views.auth.ProfileBase.link.activity') ,
   to:  { name: 'profile.activity', params: routerParams }
 }, ...(
-  store.state.auth.authenticated && object.value?.full_username === store.state.auth.fullUsername
+  store.state.auth.authenticated && fullUsername.value === store.state.auth.fullUsername
     ? [{
         title: t('views.auth.ProfileBase.link.manageUploads') ,
         to: { name: 'profile.manageUploads', params: routerParams }

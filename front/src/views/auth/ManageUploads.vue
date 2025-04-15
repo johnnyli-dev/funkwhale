@@ -121,7 +121,7 @@ const globalPrivacyLevel = computed<PrivacyLevel | undefined>({
 
     for (const [index, item] of items.value.entries()) {
       if (!item.selected || item.privacy_level === level)
-        break;
+        continue;
 
       changes.push({
         uuid: item.uuid,
@@ -135,7 +135,7 @@ const globalPrivacyLevel = computed<PrivacyLevel | undefined>({
     // privacy_level as undefined is only a workaround for items in legacy libraries.
     axios.patch<paths['/api/v2/uploads/bulk_update/']['patch']['responses']['200']['content']['application/json']>(
       'uploads/bulk_update/',
-      { params: changes }
+      changes
     )
   }
 })
