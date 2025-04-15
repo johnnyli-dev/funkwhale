@@ -52,7 +52,7 @@ const createForm = ref()
             icon="bi-plus"
             thin-font
             force-underline
-            :to="to"
+            :to="useModal('createChannel').to"
           >
             {{ t('views.auth.ProfileOverview.link.addNew') }}
           </Link>
