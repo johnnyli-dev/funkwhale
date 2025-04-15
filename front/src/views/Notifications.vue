@@ -20,7 +20,6 @@ import Header from '~/components/ui/Header.vue'
 import Toggle from '~/components/ui/Toggle.vue'
 import Button from '~/components/ui/Button.vue'
 import Alert from '~/components/ui/Alert.vue'
-import Table from '~/components/ui/Table.vue'
 
 const store = useStore()
 const supportMessage = useMarkdown(() => store.state.instance.settings.instance.support_message.value)
@@ -248,8 +247,9 @@ const markAllAsRead = async () => {
 
     <Loader v-if="isLoading" />
 
-    <Table
+    <Layout
       v-else-if="notifications.count > 0"
+      stack
       :grid-template-columns="['auto', 'auto', 'auto', 'auto']"
     >
       <notification-row
@@ -257,7 +257,7 @@ const markAllAsRead = async () => {
         :key="item.id"
         :initial-item="item"
       />
-    </Table>
+    </Layout>
     <p v-else-if="additionalNotifications === 0">
       {{ t('views.Notifications.empty.notifications') }}
     </p>
