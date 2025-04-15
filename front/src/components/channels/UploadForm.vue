@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BackendError, Channel, Upload, Track, Album } from '~/types'
+import type { BackendError, Channel, Upload, Track } from '~/types'
 import type { VueUploadItem } from 'vue-upload-component'
 
 import { computed, ref, reactive, watchEffect, watch } from 'vue'
@@ -66,7 +66,7 @@ const errors = ref([] as string[])
 const values = reactive<{
   channelUuid: string | null; // Channel UUID
   license: string | null;
-  album: unknown;
+  album: string | null;
 }>({
   channelUuid: props.channel?.uuid ?? null,
   license: null,
@@ -162,18 +162,6 @@ const fetchChannels = async () => {
 
   isLoading.value = false
 }
-
-// Albums
-const albumSelection = ref<{channel: Channel, albumId: Album['id'] | '', albums: Album[]}>()
-
-watch(selectedChannel, channel => {
-  if (!channel) return
-  albumSelection.value = {
-    channel,
-    albumId: '',
-    albums: []
-  }
-})
 
 // Quota and space
 //
@@ -510,9 +498,9 @@ defineExpose({
       </select>
     </div>
     <album-select
-      v-if="selectedChannel !== null && albumSelection && albumSelection.albums.length > 0"
-      v-model="albumSelection"
-      :class="['ui', 'field']"
+      v-if="selectedChannel !== null"
+      v-model.number="values.album"
+      :channel="selectedChannel"
     />
     <div>
       <license-select
