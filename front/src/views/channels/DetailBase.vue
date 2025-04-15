@@ -278,12 +278,15 @@ const tabs = ref([
         flex
         class="header-buttons"
       >
+        <!-- TODO: Deeplink to channel upload with the channel selected -->
         <Link
           v-if="isOwner"
           solid
           primary
           low-height
           icon="bi-upload"
+          channel="object"
+          filter="object.artist?.content_category === 'podcast' ? 'podcast' : 'music'"
           :to="useModal('upload').to"
         >
           {{ t('views.channels.DetailBase.button.upload') }}
