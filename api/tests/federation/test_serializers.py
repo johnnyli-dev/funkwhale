@@ -548,13 +548,11 @@ def test_music_library_serializer_to_ap(factories):
         "type": "Library",
         "id": library.fid,
         "name": library.name,
-        "summary": library.description,
         "attributedTo": library.actor.fid,
         "totalItems": 0,
         "current": library.fid + "?page=1",
         "last": library.fid + "?page=1",
         "first": library.fid + "?page=1",
-        "followers": library.followers_url,
     }
 
     assert serializer.data == expected
@@ -569,10 +567,8 @@ def test_music_library_serializer_from_public(factories, mocker):
         "@context": jsonld.get_default_context(),
         "audience": "https://www.w3.org/ns/activitystreams#Public",
         "name": "Hello",
-        "summary": "World",
         "type": "Library",
         "id": "https://library.id",
-        "followers": "https://library.id/followers",
         "attributedTo": actor.fid,
         "totalItems": 12,
         "first": "https://library.id?page=1",
@@ -589,8 +585,6 @@ def test_music_library_serializer_from_public(factories, mocker):
     assert library.uploads_count == data["totalItems"]
     assert library.privacy_level == "everyone"
     assert library.name == "Hello"
-    assert library.description == "World"
-    assert library.followers_url == data["followers"]
 
     retrieve.assert_called_once_with(
         actor.fid,
@@ -609,10 +603,8 @@ def test_music_library_serializer_from_private(factories, mocker):
         "@context": jsonld.get_default_context(),
         "audience": "",
         "name": "Hello",
-        "summary": "World",
         "type": "Library",
         "id": "https://library.id",
-        "followers": "https://library.id/followers",
         "attributedTo": actor.fid,
         "totalItems": 12,
         "first": "https://library.id?page=1",
@@ -629,8 +621,6 @@ def test_music_library_serializer_from_private(factories, mocker):
     assert library.uploads_count == data["totalItems"]
     assert library.privacy_level == "me"
     assert library.name == "Hello"
-    assert library.description == "World"
-    assert library.followers_url == data["followers"]
     retrieve.assert_called_once_with(
         actor.fid,
         actor=None,
@@ -647,10 +637,8 @@ def test_music_library_serializer_from_ap_update(factories, mocker):
         "@context": jsonld.get_default_context(),
         "audience": "https://www.w3.org/ns/activitystreams#Public",
         "name": "Hello",
-        "summary": "World",
         "type": "Library",
         "id": library.fid,
-        "followers": "https://library.id/followers",
         "attributedTo": actor.fid,
         "totalItems": 12,
         "first": "https://library.id?page=1",
@@ -666,8 +654,6 @@ def test_music_library_serializer_from_ap_update(factories, mocker):
     assert library.uploads_count == data["totalItems"]
     assert library.privacy_level == "everyone"
     assert library.name == "Hello"
-    assert library.description == "World"
-    assert library.followers_url == data["followers"]
 
 
 def test_activity_pub_artist_serializer_to_ap(factories):
@@ -1282,7 +1268,7 @@ def test_activity_pub_upload_serializer_from_ap(factories, mocker, r_mock):
         "name": "Ignored",
         "published": published.isoformat(),
         "updated": updated.isoformat(),
-        "duration": 43,
+        "duration": "PT43S",
         "bitrate": 42,
         "size": 66,
         "url": {"href": "https://audio.file", "type": "Link", "mediaType": "audio/mp3"},
@@ -1351,7 +1337,7 @@ def test_activity_pub_upload_serializer_from_ap(factories, mocker, r_mock):
     assert track_create.call_count == 1
     assert upload.fid == data["id"]
     assert upload.track.fid == data["track"]["id"]
-    assert upload.duration == data["duration"]
+    assert upload.duration == 43
     assert upload.size == data["size"]
     assert upload.bitrate == data["bitrate"]
     assert upload.source == data["url"]["href"]
@@ -1371,7 +1357,7 @@ def test_activity_pub_upload_serializer_from_ap_update(factories, mocker, now, r
         "name": "Ignored",
         "published": now.isoformat(),
         "updated": now.isoformat(),
-        "duration": 42,
+        "duration": "PT42S",
         "bitrate": 42,
         "size": 66,
         "url": {
@@ -1390,7 +1376,7 @@ def test_activity_pub_upload_serializer_from_ap_update(factories, mocker, now, r
     upload.refresh_from_db()
 
     assert upload.fid == data["id"]
-    assert upload.duration == data["duration"]
+    assert upload.duration == 42
     assert upload.size == data["size"]
     assert upload.bitrate == data["bitrate"]
     assert upload.source == data["url"]["href"]
@@ -1422,7 +1408,7 @@ def test_activity_pub_audio_serializer_to_ap(factories):
         "name": upload.track.full_name,
         "published": upload.creation_date.isoformat(),
         "updated": upload.modification_date.isoformat(),
-        "duration": upload.duration,
+        "duration": "PT43S",
         "bitrate": upload.bitrate,
         "size": upload.size,
         "to": contexts.AS.Public,
@@ -1791,7 +1777,7 @@ def test_channel_upload_serializer(factories):
         "content": common_utils.render_html(content.text, content.content_type),
         "to": "https://www.w3.org/ns/activitystreams#Public",
         "position": upload.track.position,
-        "duration": upload.duration,
+        "duration": "PT54S",
         "album": upload.track.album.fid,
         "disc": upload.track.disc_number,
         "copyright": upload.track.copyright,
@@ -1840,7 +1826,7 @@ def test_channel_upload_serializer_from_ap_create(factories, now, mocker):
         "published": now.isoformat(),
         "mediaType": "text/html",
         "content": "<p>Hello</p>",
-        "duration": 543,
+        "duration": "PT543S",
         "position": 4,
         "disc": 2,
         "album": album.fid,
@@ -1889,7 +1875,7 @@ def test_channel_upload_serializer_from_ap_create(factories, now, mocker):
     assert upload.mimetype == payload["url"][1]["mediaType"]
     assert upload.size == payload["url"][1]["size"]
     assert upload.bitrate == payload["url"][1]["bitrate"]
-    assert upload.duration == payload["duration"]
+    assert upload.duration == 543
     assert upload.track.artist_credit.all()[0].artist == channel.artist
     assert upload.track.position == payload["position"]
     assert upload.track.disc_number == payload["disc"]
@@ -1923,7 +1909,7 @@ def test_channel_upload_serializer_from_ap_update(factories, now, mocker):
         "published": now.isoformat(),
         "mediaType": "text/html",
         "content": "<p>Hello</p>",
-        "duration": 543,
+        "duration": "PT543S",
         "position": 4,
         "disc": 2,
         "album": album.fid,
@@ -1973,7 +1959,7 @@ def test_channel_upload_serializer_from_ap_update(factories, now, mocker):
     assert upload.mimetype == payload["url"][1]["mediaType"]
     assert upload.size == payload["url"][1]["size"]
     assert upload.bitrate == payload["url"][1]["bitrate"]
-    assert upload.duration == payload["duration"]
+    assert upload.duration == 543
     assert upload.track.artist_credit.all()[0].artist == channel.artist
     assert upload.track.position == payload["position"]
     assert upload.track.disc_number == payload["disc"]

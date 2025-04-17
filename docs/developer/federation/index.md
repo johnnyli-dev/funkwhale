@@ -19,6 +19,12 @@ maxdepth: 1
 objects
 ```
 
+## How to use federation in the user interface
+
+If you have the fediverse handle of a user ('xx@xx.xx'), displayed in their profile, you can paste this address in the global search field. Funkwhale will then clone the profile onto your instance and you will be able to see their profile locally and follow their activities. You are not automatically subscribed to their channels or have access to their public libraries. We still have to implement this in a [viable way] (https://dev.funkwhale.audio/funkwhale/funkwhale/-/issues/2422)
+
+The same works for rss feeds that are outside of the fediverse. Just enter the RSS feed URI into the search field and you can add it as a podcast or music channel.
+
 ## Technologies and standards
 
 Funkwhale's federation is built on top of the following technologies:
@@ -798,8 +804,7 @@ An `Audio` object is a custom object used to store upload information. It extend
     - Integer
     - The bitrate of the audio in bytes/s
   * - `duration`*
-    - Integer
-    - The duration of the audio in seconds
+    - The duration of the audio as defined in [as](https://www.w3.org/TR/activitystreams-vocabulary/#dfn-duration)
   * - `library`*
     - String (URI)
     - The ID of the audio's containing [`Library` object](#library)
@@ -826,7 +831,7 @@ An `Audio` object is a custom object used to store upload information. It extend
   "name": "Krav Boca - Mortem",
   "size": 8656581,
   "bitrate": 320000,
-  "duration": 213,
+  "duration": "PT1312S,
   "library": "https://awesome.music/federation/music/libraries/dc702491-f6ce-441b-9da0-cecbed08bcc6",
   "updated": "2018-10-02T19:49:35.646372+00:00",
   "published": "2018-10-02T19:49:35.646359+00:00",

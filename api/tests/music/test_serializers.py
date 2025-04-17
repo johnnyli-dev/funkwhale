@@ -169,6 +169,7 @@ def test_upload_owner_serializer(factories, to_api_date):
         "import_details": {"hello": "world"},
         "source": "upload://test",
         "import_reference": "ref",
+        "privacy_level": upload.library.privacy_level,
     }
     serializer = serializers.UploadForOwnerSerializer(upload)
     assert serializer.data == expected
@@ -198,6 +199,10 @@ def test_album_serializer(factories, to_api_date):
         "is_local": album.is_local,
         "tags": [],
         "attributed_to": federation_serializers.APIActorSerializer(actor).data,
+        "description": None,
+        "tracks": [
+            serializers.TrackSerializer(track).data for track in album.tracks.all()
+        ],
     }
     serializer = serializers.AlbumSerializer(
         album.__class__.objects.with_tracks_count().get(pk=album.pk)
@@ -230,6 +235,10 @@ def test_track_album_serializer(factories, to_api_date):
         "is_local": album.is_local,
         "tags": [],
         "attributed_to": federation_serializers.APIActorSerializer(actor).data,
+        "description": None,
+        "tracks": [
+            serializers.TrackSerializer(track).data for track in album.tracks.all()
+        ],
     }
     serializer = serializers.AlbumSerializer(
         album.__class__.objects.with_tracks_count().get(pk=album.pk)
@@ -271,6 +280,7 @@ def test_track_serializer(factories, to_api_date):
         "cover": common_serializers.AttachmentSerializer(track.attachment_cover).data,
         "downloads_count": track.downloads_count,
         "is_playable": bool(track.playable_uploads),
+        "description": None,
     }
     serializer = serializers.TrackSerializer(track)
     assert serializer.data == expected
@@ -404,31 +414,6 @@ def test_track_upload_serializer(factories):
 
     data = serializers.TrackUploadSerializer(upload).data
     assert data == expected
-
-
-@pytest.mark.parametrize(
-    "field,before,after",
-    [
-        ("privacy_level", "me", "everyone"),
-        ("name", "Before", "After"),
-        ("description", "Before", "After"),
-    ],
-)
-def test_update_library_privacy_level_broadcasts_to_followers(
-    factories, field, before, after, mocker
-):
-    dispatch = mocker.patch("funkwhale_api.federation.routes.outbox.dispatch")
-    library = factories["music.Library"](**{field: before})
-
-    serializer = serializers.LibraryForOwnerSerializer(
-        library, data={field: after}, partial=True
-    )
-    assert serializer.is_valid(raise_exception=True)
-    serializer.save()
-
-    dispatch.assert_called_once_with(
-        {"type": "Update", "object": {"type": "Library"}}, context={"library": library}
-    )
 
 
 def test_upload_with_channel(factories, uploaded_audio_file):

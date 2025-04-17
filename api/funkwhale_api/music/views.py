@@ -8,7 +8,7 @@ import requests.exceptions
 from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
-from django.db.models import Count, F, Prefetch, Q, Sum
+from django.db.models import BooleanField, Case, Count, F, Prefetch, Q, Sum, Value, When
 from django.db.models.functions import Collate
 from django.utils import timezone
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
@@ -293,11 +293,8 @@ class AlbumViewSet(
 
 
 class LibraryViewSet(
-    mixins.CreateModelMixin,
     mixins.ListModelMixin,
     mixins.RetrieveModelMixin,
-    mixins.UpdateModelMixin,
-    mixins.DestroyModelMixin,
     viewsets.GenericViewSet,
 ):
     lookup_field = "uuid"
@@ -331,42 +328,6 @@ class LibraryViewSet(
             qs = qs.viewable_by(actor)
 
         return qs
-
-    def perform_create(self, serializer):
-        serializer.save(actor=self.request.user.actor)
-
-    @transaction.atomic
-    def perform_destroy(self, instance):
-        routes.outbox.dispatch(
-            {"type": "Delete", "object": {"type": "Library"}},
-            context={"library": instance},
-        )
-        instance.delete()
-
-    @extend_schema(
-        responses=federation_api_serializers.LibraryFollowSerializer(many=True)
-    )
-    @action(
-        methods=["get"],
-        detail=True,
-    )
-    @transaction.non_atomic_requests
-    def follows(self, request, *args, **kwargs):
-        library = self.get_object()
-        queryset = (
-            library.received_follows.filter(target__actor=self.request.user.actor)
-            .prefetch_related("actor", "target__actor")
-            .order_by("-creation_date")
-        )
-        page = self.paginate_queryset(queryset)
-        if page is not None:
-            serializer = federation_api_serializers.LibraryFollowSerializer(
-                page, many=True, required=False
-            )
-            return self.get_paginated_response(serializer.data)
-
-        serializer = self.get_serializer(queryset, many=True, required=False)
-        return Response(serializer.data)
 
     # TODO quickfix, basically specifying the response would be None
     @extend_schema(responses=None)
@@ -704,7 +665,15 @@ def handle_stream(track, request, download, explicit_file, format, max_bitrate):
     if explicit_file:
         queryset = queryset.filter(uuid=explicit_file)
     queryset = queryset.playable_by(actor)
-    queryset = queryset.order_by(F("audio_file").desc(nulls_last=True))
+    # third_party uploads are displayed before manual upload only if no audio file is found in manual upload
+    queryset = queryset.order_by(
+        Case(
+            When(third_party_provider__isnull=False, then=Value(1)),
+            default=Value(0),
+            output_field=BooleanField(),
+        ),
+        F("audio_file").desc(nulls_last=True),
+    )
     upload = queryset.first()
     if not upload:
         return Response(status=404)
@@ -828,6 +797,28 @@ class UploadViewSet(
         if cover_data and "content" in cover_data:
             cover_data["content"] = base64.b64encode(cover_data["content"])
         return Response(payload, status=200)
+
+    @extend_schema(
+        request=serializers.UploadBulkUpdateSerializer(many=True),
+    )
+    @action(detail=False, methods=["patch"])
+    def bulk_update(self, request, *args, **kwargs):
+        """
+        Used to move an upload from one library to another. Receive a upload uuid and a privacy_level
+        """
+        serializer = serializers.UploadBulkUpdateSerializer(
+            data=request.data, many=True
+        )
+        serializer.is_valid(raise_exception=True)
+
+        models.Upload.objects.bulk_update(serializer.validated_data, ["library"])
+
+        return Response(
+            serializers.UploadForOwnerSerializer(
+                serializer.validated_data, many=True
+            ).data,
+            status=200,
+        )
 
     @action(methods=["post"], detail=False)
     def action(self, request, *args, **kwargs):
