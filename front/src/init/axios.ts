@@ -5,7 +5,6 @@ import { parseAPIErrors } from '~/utils'
 import { i18n } from './locale'
 
 import createAuthRefreshInterceptor from 'axios-auth-refresh'
-import moment from 'moment'
 import axios from 'axios'
 
 import useLogger from '~/composables/useLogger'
@@ -61,23 +60,31 @@ export const install: InitModule = ({ store, router }) => {
         break
 
       case 429: {
-        let message
+        let message = ''
+
+        // TODO: Find out if the following fields are still relevant
         const rateLimitStatus: RateLimitStatus = {
           limit: error.response?.headers['x-ratelimit-limit'],
-          scope: error.response?.headers['x-ratelimit-scope'],
+          // scope: error.response?.headers['x-ratelimit-scope'],
           remaining: error.response?.headers['x-ratelimit-remaining'],
           duration: error.response?.headers['x-ratelimit-duration'],
-          availableSeconds: parseInt(error.response?.headers['retry-after'] ?? '60'),
+          // availableSeconds: parseInt(error.response?.headers['retry-after'] ?? '60'),
           reset: error.response?.headers['x-ratelimit-reset'],
-          resetSeconds: error.response?.headers['x-ratelimit-resetseconds']
+          // resetSeconds: error.response?.headers['x-ratelimit-resetseconds']
+          // The following fields were missing:
+          id: '',
+          rate: '',
+          description: '',
+          available: 0,
+          available_seconds: 0,
+          reset_seconds: 0
         }
 
-        if (rateLimitStatus.availableSeconds) {
-          const tryAgain = moment().add(rateLimitStatus.availableSeconds, 's').toNow(true)
-          message = t('init.axios.rateLimitDelay', { delay: tryAgain })
-        } else {
-          message = t('init.axios.rateLimitLater')
-        }
+        message = t('init.axios.rateLimitLater')
+        // if (rateLimitStatus.availableSeconds) {
+        //   const tryAgain = moment().add(rateLimitStatus.availableSeconds, 's').toNow(true)
+        //   message = t('init.axios.rateLimitDelay', { delay: tryAgain })
+        // }
 
         error.backendErrors.push(message)
         error.isHandled = true
