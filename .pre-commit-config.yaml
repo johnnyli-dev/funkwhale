@@ -9,7 +9,8 @@ repos:
         exclude: |
           (?x)(
             ^api/funkwhale_api/common/schema.yml|
-            ^api/tests/music/test_coverart.ogg
+            ^api/tests/music/test_coverart.ogg|
+            ^front/src/generated/types.ts
           )
 
       - id: check-case-conflict
