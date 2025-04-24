@@ -27,7 +27,7 @@
     "test/**/*.ts",
     "src/docs/vite.config.ts",
     "src/docs/**/*.ts",
-    "ui-docs/**/*.md"
+    "docs/**/*.md"
   ],
   "vueCompilerOptions": {
     "vitePressExtensions": [".md"],

@@ -8,7 +8,7 @@ import { type ColorProps, type DefaultProps, type RaisedProps, color } from '~/c
 
 /* TODO: Basic accessibility
 
--> See ui-docs
+-> See docs/
 
 */
 
