@@ -189,7 +189,7 @@ If a URL is specified, the index.html file will be fetched through HTTP.
 If a path is provided,
 it will be accessed from disk.
 
-Use something like ``/srv/funkwhale/front/dist/`` if the web processes shows
+Use something like ``/srv/funkwhale/app/dist/`` if the web processes shows
 request errors related to this.
 """
 

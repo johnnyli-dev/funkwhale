@@ -1,10 +1,10 @@
 # Update UI copy
 
 ```{note}
-Funkwhale is localized into several languages using [Weblate](https://translate.funkwhale.audio). You must make sure that any frontend strings are properly marked for localization. We use the [vue-i18n package](https://kazupon.github.io/vue-i18n/) to handle translation of frontend files.
+Funkwhale is localized into several languages using [Weblate](https://translate.funkwhale.audio). You must make sure that any app strings are properly marked for localization. We use the [vue-i18n package](https://kazupon.github.io/vue-i18n/) to handle translation of app files.
 ```
 
-All UI strings are stored in `front/locales/en.json` file. The file is structured to mimic the format of the repository. Each string should be labeled following the semantic naming for the item it applies to.
+All UI strings are stored in `app/locales/en.json` file. The file is structured to mimic the format of the repository. Each string should be labeled following the semantic naming for the item it applies to.
 
 UI strings can be added to both the `<script>` and `<template>` part of a Vue file using following syntax:
 

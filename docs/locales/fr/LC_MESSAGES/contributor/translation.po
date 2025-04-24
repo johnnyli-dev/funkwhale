@@ -86,7 +86,7 @@ msgstr "Weblate"
 #: ../../contributor_documentation/translation.md:15
 msgid ""
 "Funkwhale uses [Weblate](https://weblate.org) as its translation "
-"platform. Weblate provides an easy-to-use web frontend for submitting "
+"platform. Weblate provides an easy-to-use web app for submitting "
 "localized strings."
 msgstr ""
 "Funkwhale utilise [Weblate](https://weblate.org) comme plateforme de "

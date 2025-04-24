@@ -61,7 +61,7 @@ msgid "A Funkwhale API instance"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:20
-msgid "A Funkwhale frontend instance"
+msgid "A Funkwhale app instance"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:22
@@ -77,11 +77,11 @@ msgid "Password – `gitpod`"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:27
-msgid "Work on the frontend"
+msgid "Work on the app"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:29
-msgid "By default, Gitpod spins up an entire Funkwhale stack. If you want to work only on the frontend:"
+msgid "By default, Gitpod spins up an entire Funkwhale stack. If you want to work only on the app:"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:31
@@ -89,11 +89,11 @@ msgid "Select `File` > `Open Folder`"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:32
-msgid "Select `/workspace/funkwhale/front`"
+msgid "Select `/workspace/funkwhale/app`"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:34
-msgid "Gitpod starts a new Vite server on port 4000. This creates a frontend that isn't connected to any instance."
+msgid "Gitpod starts a new Vite server on port 4000. This creates a app that isn't connected to any instance."
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:36
@@ -166,7 +166,7 @@ msgid "Configure custom instance URL"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:62
-msgid "You can configure Gitpod to use your Funkwhale pod as the default server. This means you can test frontend changes on your pod without selecting it each time. To do this, add the following to your [Gitpod variables](https://gitpod.io/variables):"
+msgid "You can configure Gitpod to use your Funkwhale pod as the default server. This means you can test app changes on your pod without selecting it each time. To do this, add the following to your [Gitpod variables](https://gitpod.io/variables):"
 msgstr ""
 
 #: ../../developer/setup/gitpod.md:70

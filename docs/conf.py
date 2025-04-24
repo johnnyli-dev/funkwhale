@@ -113,7 +113,7 @@ html_context = {
     "gitlab_url": "https://dev.funkwhale.audio/funkwhale/funkwhale",
 }
 html_logo = "logo.svg"
-html_favicon = "../front/public/favicon.ico"
+html_favicon = "../app/public/favicon.ico"
 html_static_path = ["_static"]
 html_css_files = ["css/translation-hint.css"]
 html_js_files = ["js/translation-hint.js"]

@@ -40,10 +40,10 @@ tasks:
       gp ports await 5000
       poetry run celery -A funkwhale_api.taskapp worker -l debug -B --concurrency=0
 
-  - name: Frontend
+  - name: App
     env:
       VUE_EDITOR: code
-    before: cd front
+    before: cd app
     init: |
       yarn install
     command: yarn dev --host 0.0.0.0 --base ./
@@ -98,7 +98,7 @@ ports:
     visibility: private
     onOpen: ignore
 
-  - name: Frontend
+  - name: App
     port: 8080
     visibility: private
     onOpen: ignore

@@ -16,7 +16,7 @@ caption: Troubleshoot
 maxdepth: 1
 ---
 
-frontend
+app
 backend
 help
 

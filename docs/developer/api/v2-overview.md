@@ -359,10 +359,10 @@ In this format, no `Base` serializer ever references another entity. This reduce
 
 Most endpoints in API v1 return large amounts of information and terminate at the collection level or one subpath deeper. API v2 should be designed to split the responsibilities of endpoints into more specific subpath operations.
 
-Entities related to an item such as a collection, artist, release, or recording should be delegated to subpath queries such as `/api/v2/collections/{guid}/artists` rather than relying on filtering large result sets. While this increases the number of calls made by the frontend, it has the following positive impacts:
+Entities related to an item such as a collection, artist, release, or recording should be delegated to subpath queries such as `/api/v2/collections/{guid}/artists` rather than relying on filtering large result sets. While this increases the number of calls made by the app, it has the following positive impacts:
 
 - The API follows REST conventions more closely
-- Each call can be repeated by the frontend at a much lower cost. This can be useful for refreshing content or updating components
+- Each call can be repeated by the app at a much lower cost. This can be useful for refreshing content or updating components
 - It dramatically decreases the APIs complexity and makes the resulting code much more maintainable
 
 ### Case study

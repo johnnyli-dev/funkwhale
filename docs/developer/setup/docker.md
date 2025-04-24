@@ -598,13 +598,13 @@ In this case follow the manual steps from above. First create a super user as de
 Run the App test suite:
 
 ```sh
-docker compose run --rm front yarn test
+docker compose run --rm app yarn test
 ```
 
 Run the App tests with coverage:
 
 ```sh
-docker compose run --rm front yarn test:unit
+docker compose run --rm app yarn test:unit
 ```
 
 <!-- prettier-ignore -->

@@ -69,9 +69,9 @@ services:
       - '${MEDIA_ROOT}:${MEDIA_ROOT}'
       - '${STATIC_ROOT}:${STATIC_ROOT}'
 
-  front:
+  app:
     restart: unless-stopped
-    image: funkwhale/front:${FUNKWHALE_VERSION:-latest}
+    image: funkwhale/app:${FUNKWHALE_VERSION:-latest}
     depends_on:
       - api
     env_file:

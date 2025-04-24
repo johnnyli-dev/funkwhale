@@ -11,7 +11,7 @@ maxdepth: 1
 Environment file <env-file>
 Instance settings <instance-settings>
 object-storage
-Frontend customization <frontend>
+App customization <app>
 optimize
 ldap
 change-url

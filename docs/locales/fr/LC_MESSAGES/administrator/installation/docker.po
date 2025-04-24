@@ -264,7 +264,7 @@ msgstr ""
 
 #: ../../administrator_documentation/installation_docs/docker.md:217
 msgid ""
-"The frontend container ships default Nginx templates which serve content "
+"The app container ships default Nginx templates which serve content "
 "to the reverse proxy. These files read variables from your `.env` file to"
 " correctly serve content. In some cases, you might want to override these"
 " defaults. To do this:"
@@ -290,12 +290,12 @@ msgstr ""
 
 #: ../../administrator_documentation/installation_docs/docker.md:239
 msgid ""
-"Uncomment the lines in the `volumes` section of the `front` service by "
+"Uncomment the lines in the `volumes` section of the `app` service by "
 "deleting the `#` in front of them."
 msgstr ""
 
 #: ../../administrator_documentation/installation_docs/docker.md:253
-msgid "Bring the `front` container up again to pick up the changes."
+msgid "Bring the `app` container up again to pick up the changes."
 msgstr ""
 
 #: ../../administrator_documentation/installation_docs/docker.md:259
@@ -303,7 +303,7 @@ msgid ""
 "That's it! The container mounts your custom nginx files and uses its "
 "values to serve Funkwhale content. To revert to the default values, "
 "comment out the volumes by adding a `#` in front of them and bring the "
-"`front` container back up."
+"`app` container back up."
 msgstr ""
 
 #: ../../administrator_documentation/installation_docs/docker.md:261

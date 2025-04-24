@@ -4,7 +4,7 @@ CPU_CORES := $(shell N=$$(nproc); echo $$(( $$N > 4 ? 4 : $$N )))
 BAKE_FILES = \
 	docker-bake.json \
 	docker-bake.api.json \
-	docker-bake.front.json
+	docker-bake.app.json
 
 docker-bake.%.json:
 	./scripts/build_metadata.py --format bake --bake-target $* --bake-image docker.io/funkwhale/$* > $@
@@ -39,19 +39,19 @@ package:
 	zip -q 'funkwhale-api.zip' -r api && \
 	rm -Rf api
 
-	tar --create --gunzip --file='$(BUILD_DIR)/funkwhale-front.tar.gz' \
+	tar --create --gunzip --file='$(BUILD_DIR)/funkwhale-app.tar.gz' \
 		--owner='root' \
 		--group='root' \
 		--exclude-vcs \
-		--transform='s/^front\/dist/front/' \
-		front/dist
+		--transform='s/^app\/dist/app/' \
+		app/dist
 
 	cd '$(BUILD_DIR)' && \
-	tar --extract --gunzip --file='funkwhale-front.tar.gz' && \
-	zip -q 'funkwhale-front.zip' -r front && \
-	rm -Rf front
+	tar --extract --gunzip --file='funkwhale-app.tar.gz' && \
+	zip -q 'funkwhale-app.zip' -r app && \
+	rm -Rf app
 
 	# cd '$(BUILD_DIR)' && \
-	# cp ../front/tauri/target/release/bundle/appimage/funkwhale_*.AppImage FunkwhaleDesktop.AppImage
+	# cp ../app/tauri/target/release/bundle/appimage/funkwhale_*.AppImage FunkwhaleDesktop.AppImage
 
 	cd '$(BUILD_DIR)' && sha256sum * > SHA256SUMS

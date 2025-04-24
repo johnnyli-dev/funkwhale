@@ -273,7 +273,7 @@ def get_target_state(target):
 
     state = target_state_serializer(target).data
     # freeze target type/id in JSON so even if the corresponding object is deleted
-    # we can have the info and display it in the frontend
+    # we can have the info and display it in the app
     target_data = TARGET_FIELD.to_representation(target)
     state["_target"] = json.loads(json.dumps(target_data, cls=DjangoJSONEncoder))
 

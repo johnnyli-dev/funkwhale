@@ -65,7 +65,7 @@ msgid "Push your branch"
 msgstr ""
 
 #: ../../developer/workflows/git.md:35
-msgid "Create a merge request in the GitLab frontend"
+msgid "Create a merge request in the GitLab UI"
 msgstr ""
 
 #: ../../developer/workflows/git.md:36

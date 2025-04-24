@@ -22,21 +22,21 @@ variables:
     FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: 'true'
 
 .shared_caches:
-  # Cache for front related jobs
+  # Cache for app related jobs
   yarn_cache: &yarn_cache
-    key: front-yarn-$CI_COMMIT_REF_SLUG
+    key: app-yarn-$CI_COMMIT_REF_SLUG
     paths: [$YARN_CACHE_FOLDER]
   node_cache: &node_cache
     key:
-      prefix: front-node_modules-$CI_COMMIT_REF_SLUG
-      files: [front/yarn.lock]
-    paths: [front/node_modules]
+      prefix: app-node_modules-$CI_COMMIT_REF_SLUG
+      files: [app/yarn.lock]
+    paths: [app/node_modules]
   lint_cache: &lint_cache
     key:
-      prefix: front-lint-$CI_COMMIT_REF_SLUG
+      prefix: app-lint-$CI_COMMIT_REF_SLUG
       files:
-        - front/.eslintcache
-        - front/tsconfig.tsbuildinfo
+        - app/.eslintcache
+        - app/tsconfig.tsbuildinfo
   cypress_cache: &cypress_cache
     key: cypress-cache-$CI_COMMIT_REF_SLUG
     paths:
@@ -85,7 +85,7 @@ stages:
   - build
   - publish
 
-review_front:
+review_app:
   allow_failure: true
   stage: review
   needs: []
@@ -95,29 +95,29 @@ review_front:
 
   image: $CI_REGISTRY/funkwhale/ci/node-python:18
   variables:
-    BASE_URL: /-/$CI_PROJECT_NAME/-/jobs/$CI_JOB_ID/artifacts/front-review/
-    VUE_APP_ROUTER_BASE_URL: /-/$CI_PROJECT_NAME/-/jobs/$CI_JOB_ID/artifacts/front-review/
+    BASE_URL: /-/$CI_PROJECT_NAME/-/jobs/$CI_JOB_ID/artifacts/app-review/
+    VUE_APP_ROUTER_BASE_URL: /-/$CI_PROJECT_NAME/-/jobs/$CI_JOB_ID/artifacts/app-review/
     VUE_APP_INSTANCE_URL: https://demo.funkwhale.audio
     NODE_ENV: review
     NODE_OPTIONS: --max-old-space-size=4096
   environment:
-    name: review/front/$CI_COMMIT_REF_NAME
-    url: http://$CI_PROJECT_NAMESPACE.pages.funkwhale.audio/-/$CI_PROJECT_NAME/-/jobs/$CI_JOB_ID/artifacts/front-review/index.html
+    name: review/app/$CI_COMMIT_REF_NAME
+    url: http://$CI_PROJECT_NAMESPACE.pages.funkwhale.audio/-/$CI_PROJECT_NAME/-/jobs/$CI_JOB_ID/artifacts/app-review/index.html
   cache:
     - *yarn_cache
     - *node_cache
     - *lint_cache
   before_script:
-    - mkdir front-review
-    - cd front
+    - mkdir app-review
+    - cd app
     - yarn install --frozen-lockfile
   script:
     - yarn run build --base ./
-    - cp -r dist/* ../front-review
+    - cp -r dist/* ../app-review
   artifacts:
     expire_in: 2 weeks
     paths:
-      - front-review
+      - app-review
 
 review_docs:
   allow_failure: true
@@ -193,12 +193,12 @@ lint_api:
   script:
     - make lint
 
-lint_front:
+lint_app:
   stage: lint
   needs: []
   rules:
     - if: $CI_COMMIT_BRANCH =~ /(stable|develop)/
-    - changes: [front/**/*]
+    - changes: [app/**/*]
 
   image: $CI_REGISTRY/funkwhale/ci/node-python:18
   cache:
@@ -206,7 +206,7 @@ lint_front:
     - *node_cache
     - *lint_cache
   before_script:
-    - cd front
+    - cd app
     - yarn install --frozen-lockfile
   script:
     - yarn lint
@@ -280,13 +280,13 @@ test_api:
         path: api/coverage.xml
   coverage: '/TOTAL\s*\d*\s*\d*\s*(\d*%)/'
 
-test_front:
+test_app:
   stage: test
   needs:
-    - job: lint_front
+    - job: lint_app
   rules:
     - if: $CI_COMMIT_BRANCH =~ /(stable|develop)/
-    - changes: [front/**/*]
+    - changes: [app/**/*]
 
   image: $CI_REGISTRY/funkwhale/ci/node-python:18
   cache:
@@ -294,16 +294,16 @@ test_front:
     - *node_cache
     - *lint_cache
   before_script:
-    - cd front
+    - cd app
     - yarn install --frozen-lockfile
   script:
     - yarn test:unit
   artifacts:
     reports:
-      junit: front/test_results.xml
+      junit: app/test_results.xml
       coverage_report:
         coverage_format: cobertura
-        path: front/coverage/cobertura-coverage.xml
+        path: app/coverage/cobertura-coverage.xml
   coverage: '/All files\s+(?:\|\s+((?:\d+\.)?\d+)\s+){4}.*/'
 
 build_metadata:
@@ -321,7 +321,7 @@ build_metadata:
     paths:
       - docker-bake.json
       - docker-bake.api.json
-      - docker-bake.front.json
+      - docker-bake.app.json
 
 test_integration:
   stage: test
@@ -339,7 +339,7 @@ test_integration:
     - *cypress_cache
 
   before_script:
-    - cd front
+    - cd app
     - yarn install
   script:
     - yarn run cypress run
@@ -404,16 +404,16 @@ build_docs:
     paths:
       - public
 
-build_front:
+build_app:
   stage: build
   needs:
-    # The test_front job is currently disabled
-    # - job: test_front
-    - job: lint_front
+    # The test_app job is currently disabled
+    # - job: test_app
+    - job: lint_app
       optional: true
   rules:
     - if: $CI_COMMIT_BRANCH =~ /(stable|develop)/
-    - changes: [front/**/*]
+    - changes: [app/**/*]
 
   image: $CI_REGISTRY/funkwhale/ci/node-python:18
   variables:
@@ -424,14 +424,14 @@ build_front:
     - *node_cache
     - *lint_cache
   before_script:
-    - cd front
+    - cd app
     - yarn install --frozen-lockfile
   script:
     - yarn run build:deployment
   artifacts:
-    name: front_${CI_COMMIT_REF_NAME}
+    name: app_${CI_COMMIT_REF_NAME}
     paths:
-      - front/dist
+      - app/dist
 
 build_api:
   stage: build
@@ -460,7 +460,7 @@ build_api:
 #  stage: build
 #  rules:
 #    - if: $CI_COMMIT_BRANCH =~ /(stable|develop)/
-#    - changes: [front/**/*]
+#    - changes: [app/**/*]
 
 #  image: $CI_REGISTRY/funkwhale/ci/node-tauri:18
 #  variables:
@@ -473,7 +473,7 @@ build_api:
 #  artifacts:
 #    name: desktop_${CI_COMMIT_REF_NAME}
 #    paths:
-#      - front/tauri/target/release/bundle/appimage/*.AppImage
+#      - app/tauri/target/release/bundle/appimage/*.AppImage
 
 deploy_docs:
   interruptible: false
@@ -500,7 +500,7 @@ docker:
       artifacts: true
     - job: test_api
       optional: true
-    - job: test_front
+    - job: test_app
       optional: true
   rules:
     - if: $CI_COMMIT_TAG
@@ -562,7 +562,7 @@ package:
       artifacts: true
     - job: build_api
       artifacts: true
-    - job: build_front
+    - job: build_app
       artifacts: true
   #   - job: build_tauri
   #     artifacts: true

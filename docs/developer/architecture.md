@@ -9,10 +9,10 @@ Below is a diagram of Funkwhale's project setup.
       accTitle: Funkwhale data flow diagram
       accDescr: A diagram showing the components of the Funkwhale app and how data flows through each component.
       subgraph Entrypoints
-      user[User] --> frontend[Funkwhale web app]
+      user[User] --> app[Funkwhale web app]
       user --> ffa[Funkwhale for Android]
       user --> subsonic[Subsonic app]
-      frontend --> proxy[Nginx/Apache reverse proxy]
+      app --> proxy[Nginx/Apache reverse proxy]
       ffa --> proxy
       subsonic --> proxy
       end

@@ -1,6 +1,6 @@
 # Develop using Vite
 
-If you want to make changes to the frontend, you can use Vite to run a development server. This allows you to run a Funkwhale web app and see changes in real time
+If you want to make changes to the app, you can use Vite to run a development server. This allows you to run a Funkwhale web app and see changes in real time
 
 1. Clone the repository:
 
@@ -10,7 +10,7 @@ If you want to make changes to the frontend, you can use Vite to run a developme
 
    ```sh
    git clone git@dev.funkwhale.audio/funkwhale/funkwhale.git
-   cd funkwhale/front
+   cd funkwhale/app
    ```
 
    :::
@@ -19,7 +19,7 @@ If you want to make changes to the frontend, you can use Vite to run a developme
 
    ```sh
    git clone https://dev.funkwhale.audio/funkwhale/funkwhale.git
-   cd funkwhale/front
+   cd funkwhale/app
    ```
 
    :::
@@ -39,4 +39,4 @@ If you want to make changes to the frontend, you can use Vite to run a developme
    yarn dev
    ```
 
-You can access the Funkwhale web app at `http://localhost:8000/front`. Connect this app to your pod by selecting {guilabel}`Switch instance` in the sidebar.
+You can access the Funkwhale web app at `http://localhost:8000/app`. Connect this app to your pod by selecting {guilabel}`Switch instance` in the sidebar.

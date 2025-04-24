@@ -387,7 +387,7 @@ msgid "Automatically fetch next page of tracks (#1526)"
 msgstr ""
 
 #: ../../../CHANGELOG.md:125
-msgid "Build frontend natively for cross-arch docker images"
+msgid "Build app natively for cross-arch docker images"
 msgstr ""
 
 #: ../../../CHANGELOG.md:126
@@ -396,7 +396,7 @@ msgid "Change unmaintained PyMemoize library to django-cache-memoize to enable P
 msgstr ""
 
 #: ../../../CHANGELOG.md:128
-msgid "Cleaned up frontend docker container"
+msgid "Cleaned up app docker container"
 msgstr ""
 
 #: ../../../CHANGELOG.md:129
@@ -593,7 +593,7 @@ msgid "Allow enabling systemd funkwhale.target"
 msgstr ""
 
 #: ../../../CHANGELOG.md:184
-msgid "Allow playback of media from external frontend (#1937)."
+msgid "Allow playback of media from external app (#1937)."
 msgstr ""
 
 #: ../../../CHANGELOG.md:185
@@ -956,7 +956,7 @@ msgid "Unpin asgiref in API dependencies"
 msgstr ""
 
 #: ../../../CHANGELOG.md:276
-msgid "Use vite for building the frontend, #1644"
+msgid "Use vite for building the app, #1644"
 msgstr ""
 
 #: ../../../CHANGELOG.md:278
@@ -1658,7 +1658,7 @@ msgid "1.2.0 (2021-12-27)"
 msgstr ""
 
 #: ../../../CHANGELOG.md:682
-msgid "Due to a bug in our CI Pipeline frontend artifacts are not available at https://dev.funkwhale.audio/funkwhale/funkwhale/builds/artifacts/1.2.0/download?job=build_front as they would usually. Please use this URL to get your frontend build: https://dev.funkwhale.audio/funkwhale/funkwhale/-/jobs/81069/artifacts/download"
+msgid "Due to a bug in our CI Pipeline app artifacts are not available at https://dev.funkwhale.audio/funkwhale/funkwhale/builds/artifacts/1.2.0/download?job=build_front as they would usually. Please use this URL to get your app build: https://dev.funkwhale.audio/funkwhale/funkwhale/-/jobs/81069/artifacts/download"
 msgstr ""
 
 #: ../../../CHANGELOG.md:686
@@ -4579,7 +4579,7 @@ msgid "Added admin options to disable login for users, ensure related content is
 msgstr ""
 
 #: ../../../CHANGELOG.md:2155
-msgid "Added standardized translation context for all strings in the frontend to give accurate hints to translators."
+msgid "Added standardized translation context for all strings in the app to give accurate hints to translators."
 msgstr ""
 
 #: ../../../CHANGELOG.md:2156
@@ -5203,7 +5203,7 @@ msgid "**On non-docker setups**, edit your `/etc/nginx/sites-available/funkwhale
 msgstr ""
 
 #: ../../../CHANGELOG.md:2527
-msgid "Replace `${FUNKWHALE_FRONTEND_PATH}` by the corresponding variable from your .env file, which should be `/srv/funkwhale/front/dist` by default, then reload your nginx process with `sudo systemctl reload nginx`."
+msgid "Replace `${FUNKWHALE_FRONTEND_PATH}` by the corresponding variable from your .env file, which should be `/srv/funkwhale/app/dist` by default, then reload your nginx process with `sudo systemctl reload nginx`."
 msgstr ""
 
 #: ../../../CHANGELOG.md:2531
@@ -7759,7 +7759,7 @@ msgid "This relies internally on FFMPEG and can put some load on your server. It
 msgstr ""
 
 #: ../../../CHANGELOG.md:4464
-msgid "On the frontend, usage of transcoding should be transparent in the player."
+msgid "On the app, usage of transcoding should be transparent in the player."
 msgstr ""
 
 #: ../../../CHANGELOG.md:4466
@@ -7811,7 +7811,7 @@ msgid "0.3.5 (2018-01-07)"
 msgstr ""
 
 #: ../../../CHANGELOG.md:4488
-msgid "Smarter BACKEND_URL in frontend"
+msgid "Smarter BACKEND_URL in app"
 msgstr ""
 
 #: ../../../CHANGELOG.md:4490

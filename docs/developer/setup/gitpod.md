@@ -17,21 +17,21 @@ If you want to work on a particular branch, commit, or merge request, you can do
 When you start Gitpod, it creates the following using the selected branch:
 
 - A Funkwhale API instance
-- A Funkwhale frontend instance
+- A Funkwhale App instance
 
 You can access the web app at `http://localhost:8000`. Log in with the following credentials:
 
 - Username – `gitpod`
 - Password – `gitpod`
 
-## Work on the frontend
+## Work on the app
 
-By default, Gitpod spins up an entire Funkwhale stack. If you want to work only on the frontend:
+By default, Gitpod spins up an entire Funkwhale stack. If you want to work only on the app:
 
 1. Select `File` > `Open Folder`
-2. Select `/workspace/funkwhale/front`
+2. Select `/workspace/funkwhale/app`
 
-Gitpod starts a new Vite server on port 4000. This creates a frontend that isn't connected to any instance.
+Gitpod starts a new Vite server on port 4000. This creates an app that is not connected to any instance.
 
 ## GitLab Workflow extension
 
@@ -59,7 +59,7 @@ Use the following settings to automatically sign in to the extension with Gitpod
 
 ## Configure custom instance URL
 
-You can configure Gitpod to use your Funkwhale pod as the default server. This means you can test frontend changes on your pod without selecting it each time. To do this, add the following to your [Gitpod variables](https://gitpod.io/variables):
+You can configure Gitpod to use your Funkwhale pod as the default server. This means you can test changes in the app on your pod without selecting it each time. To do this, add the following to your [Gitpod variables](https://gitpod.io/variables):
 
 ```{list-table} Environment variables
    :header-rows: 1

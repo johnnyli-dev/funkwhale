@@ -7,7 +7,7 @@ Funkwhale is an open source project, which means we welcome contributions from a
 maxdepth: 1
 ---
 
-frontend
+app
 copy
 api
 
