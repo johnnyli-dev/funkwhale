@@ -1,7 +1,6 @@
 x-verify: &verify
   init: true
   image: 'busybox'
-  network_mode: bridge
   dns: 172.17.0.1
   dns_search: funkwhale.test
 

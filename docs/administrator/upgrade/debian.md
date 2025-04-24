@@ -19,7 +19,7 @@ If you installed Funkwhale following the [Debian guide](../installation/debian.m
 3. Remove the old files.
 
    ```console
-   # rm -Rf api/* front/* venv
+   # rm -Rf api/* app/* venv
    ```
 
 ## Download Funkwhale

@@ -1,6 +1,6 @@
 # Use the Django dashboard
 
-For some administration you need to access data that isn't available on the frontend. Funkwhale makes use of the [Django web framework](https://www.djangoproject.com/). This provides a dashboard that gives pod admins access to more tools and data than the frontend.
+For some administration you need to access data that isn't available in the app. Funkwhale makes use of the [Django web framework](https://www.djangoproject.com/). This provides a dashboard that gives pod admins access to more tools and data than the app.
 
 There are two ways to access the Django administration dashboard:
 

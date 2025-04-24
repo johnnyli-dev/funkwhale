@@ -227,7 +227,7 @@ That's it! You've created your Nginx file.
 
 ### Override default Nginx templates
 
-The frontend container ships default Nginx templates which serve content to the reverse proxy. These files read variables from your `.env` file to correctly serve content. In some cases, you might want to override these defaults. To do this:
+The app container ships default Nginx templates which serve content to the reverse proxy. These files read variables from your `.env` file to correctly serve content. In some cases, you might want to override these defaults. To do this:
 
 1. Create a `/srv/funkwhale/nginx` directory to house your files.
 
@@ -238,8 +238,8 @@ The frontend container ships default Nginx templates which serve content to the 
 2. Download the Nginx template files to the `/srv/funkwhale/nginx` directory.
 
    ```{code-block} sh
-   curl -L -o /srv/funkwhale/nginx/funkwhale.template "https://dev.funkwhale.audio/funkwhale/funkwhale/raw/${FUNKWHALE_VERSION}/front/docker/funkwhale.conf.template"
-   curl -L -o /srv/funkwhale/nginx/funkwhale_proxy.conf "https://dev.funkwhale.audio/funkwhale/funkwhale/raw/${FUNKWHALE_VERSION}/front/docker/funkwhale_proxy.conf"
+   curl -L -o /srv/funkwhale/nginx/funkwhale.template "https://dev.funkwhale.audio/funkwhale/funkwhale/raw/${FUNKWHALE_VERSION}/app/docker/funkwhale.conf.template"
+   curl -L -o /srv/funkwhale/nginx/funkwhale_proxy.conf "https://dev.funkwhale.audio/funkwhale/funkwhale/raw/${FUNKWHALE_VERSION}/app/docker/funkwhale_proxy.conf"
    ```
 
 3. Make any changes you want to make to these files.

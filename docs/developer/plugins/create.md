@@ -102,7 +102,7 @@ Your `plugins` should include the following information:
       - The name of your plugin, used in the `.env` file
    * - `label`
       - String
-      - The readable label that appears in the Funkwhale frontend
+      - The readable label that appears in the Funkwhale app
    * - `description`
       - String
       - A meaningful description of your plugin and what it does

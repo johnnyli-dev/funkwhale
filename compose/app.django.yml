@@ -1,20 +1,49 @@
 x-django: &django
   image: funkwhale-api
+  init: true
+  networks:
+    - internal
   volumes:
     - ../api:/app
-    - ../.env:/app/.env
     - '${MUSIC_DIRECTORY_SERVE_PATH:-../.state/music}:/music:ro'
     - '../.state/plugins:/srv/funkwhale/plugins'
     - '../.state/staticfiles:/staticfiles'
     - '../.state/media:/protected/media'
     - '../.state/${COMPOSE_PROJECT_NAME:-funkwhale}/media:/data/media'
-  depends_on:
-    postgres:
-      condition: service_healthy
-    redis:
-      condition: service_healthy
-  networks:
-    - internal
+  environment:
+    - DEBUG
+    - FORCE
+    - DEFAULT_FROM_EMAIL
+
+    - DJANGO_SETTINGS_MODULE
+    - DJANGO_SECRET_KEY
+
+    - EXTERNAL_REQUESTS_VERIFY_SSL
+
+    - 'FORCE_HTTPS_URLS=${FORCE_HTTPS_URLS:-False}'
+    - FUNKWHALE_PROTOCOL
+    - 'FUNKWHALE_HOSTNAME=${COMPOSE_PROJECT_NAME:-funkwhale}.${FUNKWHALE_DOMAIN}'
+
+    - DATABASE_URL
+    - CACHE_URL
+    - CELERY_BROKER_URL
+    - EMAIL_CONFIG
+    - TYPESENSE_API_KEY
+
+    - 'STATIC_URL=${FUNKWHALE_PROTOCOL}://${COMPOSE_PROJECT_NAME:-funkwhale}.${FUNKWHALE_DOMAIN}/static/'
+    - 'MEDIA_URL=${FUNKWHALE_PROTOCOL}://${COMPOSE_PROJECT_NAME:-funkwhale}.${FUNKWHALE_DOMAIN}/media/'
+
+    - STATIC_ROOT
+    - MEDIA_ROOT
+
+    - FUNKWHALE_SPA_HTML_ROOT
+    - LDAP_ENABLED
+    - BROWSABLE_API_ENABLED
+    - 'MUSIC_DIRECTORY_PATH=${MUSIC_DIRECTORY_PATH:-/music}'
+
+    - C_FORCE_ROOT
+    - PYTHONDONTWRITEBYTECODE
+    - PYTHONTRACEMALLOC
 
 services:
   api:
@@ -22,24 +51,20 @@ services:
     build:
       context: ../api
       dockerfile: Dockerfile.debian
+    command: develop
     healthcheck:
-      test: ['CMD-SHELL', 'docker compose logs api | grep -q "Uvicorn running on" || exit 0']
-      interval: 3s
+      test: ['CMD-SHELL', "curl -o /dev/null -s -w '%{http_code}' http://localhost:5000/api/v1 | grep '301' || exit 1"]
+      interval: 10s
       timeout: 5s
       retries: 3
-    command: >
-      sh -c "
-        funkwhale-manage collectstatic --no-input &&
-        uvicorn --reload config.asgi:application --host 0.0.0.0 --port 5000 --reload-dir config/ --reload-dir funkwhale_api/
-      "
+      start_period: 60s
 
-  celeryworker:
+  worker:
     <<: *django
-    command: >
-      sh -c '
-        pip install watchdog[watchmedo] &&
-        watchmedo auto-restart --patterns="*.py" --recursive -- celery -A funkwhale_api.taskapp worker -l debug -B --concurrency=${CELERYD_CONCURRENCY}
-      '
-    depends_on:
-      api:
-        condition: service_healthy
+    command: develop-worker
+    healthcheck:
+      test: ['CMD-SHELL', "celery -A funkwhale_api.taskapp status | grep 'OK' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

@@ -182,7 +182,7 @@ msgid ""
 msgstr ""
 
 #: ../../administrator/troubleshooting/backend.md:117
-msgid "Trigger a library scan in the Funkwhale frontend."
+msgid "Trigger a library scan in the Funkwhale app."
 msgstr ""
 
 #: ../../administrator/troubleshooting/backend.md:118

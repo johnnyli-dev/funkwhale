@@ -20,11 +20,11 @@ Funkwhale uses GitLab's merge requests to manage changes. The workflow looks lik
 
    :::
 
-   :::{tab-item} Frontend code
+   :::{tab-item} App code
 
    ```sh
-   cd front
-   yarn run eslint # Run eslint in the front directory
+   cd app
+   yarn run eslint # Run eslint in the app directory
    ```
 
    :::
@@ -32,7 +32,7 @@ Funkwhale uses GitLab's merge requests to manage changes. The workflow looks lik
    ::::
 
 8. Push your branch
-9. Create a merge request in the GitLab frontend
+9. Create a merge request in the GitLab UI
 10. We'll review your request and feed back
 
 ```{mermaid}

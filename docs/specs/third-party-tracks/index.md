@@ -28,7 +28,7 @@ An example can be found in `funkwhale_api.contrib.archivedl`
 
 -The frontend should update the track object if `TRIGGER_THIRD_PARTY_UPLOAD`
 `channels.group_send("instance_activity", {"type": "event.send", "text": "", "data": data})`
-`InstanceActivityConsumer` `/front/src/init/webSocket.ts`
+`InstanceActivityConsumer` `/app/src/init/webSocket.ts`
 
 - trigger a channels group send so the frontend can update track qs when/if the upload is ready
 - Third party track stream (do not download the file, only pass a stream)

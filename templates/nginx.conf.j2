@@ -16,10 +16,10 @@ upstream funkwhale-api {
 }
 {% endif %}
 {% endif %}
-{% if config.proxy_frontend %}
+{% if config.proxy_app %}
 
-upstream funkwhale-front {
-    server ${FUNKWHALE_FRONT_IP}:${FUNKWHALE_FRONT_PORT};
+upstream funkwhale-app {
+    server ${FUNKWHALE_APP_HOST}:${FUNKWHALE_APP_PORT};
 }
 {% endif %}
 
@@ -140,8 +140,8 @@ server {
 
     location ~ ^/@(vite-plugin-pwa|vite|id)/ {
         include /etc/nginx/funkwhale_proxy.conf;
-        {% if config.proxy_frontend  %}
-        proxy_pass   http://funkwhale-front;
+        {% if config.proxy_app  %}
+        proxy_pass   http://funkwhale-app;
         {% else %}
         {% if config.inside_docker %}
         alias /usr/share/nginx/html/;
@@ -163,9 +163,9 @@ server {
         expires 1d;
 {% endif %}
         include /etc/nginx/funkwhale_proxy.conf;
-{% if config.proxy_frontend and not config.reverse_proxy %}
-        proxy_pass http://funkwhale-front;
-{% elif not config.proxy_frontend and config.reverse_proxy %}
+{% if config.proxy_app and not config.reverse_proxy %}
+        proxy_pass http://funkwhale-app;
+{% elif not config.proxy_app and config.reverse_proxy %}
         proxy_pass http://fw;
 {% else %}
 {% if config.inside_docker %}
@@ -178,11 +178,11 @@ server {
     }
 
 {% if not config.reverse_proxy %}
-{% if config.proxy_frontend %}
+{% if config.proxy_app %}
     location = /embed.html {
-        proxy_pass http://funkwhale-front;
+        proxy_pass http://funkwhale-app;
 {% else %}
-    location ~ "/(front/)?embed.html" {
+    location ~ "/(app/)?embed.html" {
 {% if config.inside_docker %}
         alias /usr/share/nginx/html/embed.html;
 {% else %}
@@ -258,7 +258,7 @@ server {
         return 302 ${FUNKWHALE_PROTOCOL}://${FUNKWHALE_HOSTNAME}/api/v1/instance/spa-manifest.json;
     }
 
-{% if config.proxy_frontend %}
+{% if config.proxy_app %}
     location /staticfiles/ {
         alias /usr/share/nginx/html/staticfiles/;
     }

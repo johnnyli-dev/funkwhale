@@ -138,9 +138,9 @@ Users must be able to share any objects they want to (tracks, albums, artists, p
 
 This collection should not be visible to the end user.
 
-### Frontend
+### App
 
-In the frontend, the user has the ability to create, modify, and delete collections stored in their library. The user can assign content to collections during the upload process or by using the object's **context menu** after upload.
+In the app, the user has the ability to create, modify, and delete collections stored in their library. The user can assign content to collections during the upload process or by using the object's **context menu** after upload.
 
 When the user adds a containing object such as an artist discography, album, or playlist, all tracks **currently associated** with the object are added. The collection does not update if new content is associated to the object.
 

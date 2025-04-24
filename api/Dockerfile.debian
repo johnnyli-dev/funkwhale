@@ -51,6 +51,7 @@ ENV PATH="/venv/bin:$PATH"
 RUN --mount=type=cache,target=/var/lib/apt/lists \
       apt update; \
       apt install -y \
+        curl \
         ffmpeg \
         gettext \
         libjpeg-dev \
@@ -68,4 +69,5 @@ WORKDIR /app
 COPY . /app
 RUN poetry install --extras typesense
 
-CMD ["./docker/server.sh"]
+ADD --chown=0:0 --chmod=0755 ./entrypoint.sh /
+ENTRYPOINT [ "/entrypoint.sh" ]

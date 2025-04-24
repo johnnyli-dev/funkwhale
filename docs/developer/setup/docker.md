@@ -33,10 +33,13 @@ Funkwhale can be run in Docker containers for local development. You can work on
    ::::
 
 6. Activate the pre-commit hook:
+
    ```sh
    pre-commit install
    ```
+
 7. Finally, initialise the environment:
+
    ```sh
    cp .env.example .env
    ```
@@ -50,16 +53,18 @@ Funkwhale provides a `compose.yml` file following the default file naming conven
 To set up your Docker environment:
 
 1. Create a network for federation support via the web proxy:
+
    ```sh
    docker network create web
    ```
+
 2. Then build the application containers. Run this command any time there are upstream changes or dependency changes to ensure you're up-to-date.
 
    ```sh
    docker compose build
    ```
 
-## Set up auxiliary services
+## Set up network services
 
 To support ActivityPub in the local development environment, we use a
 combination of auxiliary services that provide DNS-based discovery, local email delivery and web/TLS termination. This also has the benefit that we can talk to
@@ -85,9 +90,11 @@ The services bind to the following ports on the default Docker bridge network:
 1. Create a wildcard certificate for the Common Name (CN) `funkwhale.test` and
    the Subject Alternative Name (SAN) `*.funkwhale.test` which will be
    installed into your system and browser trust stores with:
+
    ```sh
    mkcert -install -cert-file compose/var/test.crt -key-file compose/var/test.key "funkwhale.test" "*.funkwhale.test"
    ```
+
    It will be used by Træefik to secure connections, which is needed for
    ActivityPub to work locally.
 
@@ -257,42 +264,117 @@ Review the configuration:
 docker compose config
 ```
 
-### Set up local data for development
+## Set up example data for development
 
-You can create local data to mimic a live environment.
-
-Add some fake data to populate the database. The following command creates 25 artists with random albums, tracks, and metadata.
+You can create local data to simulate a live environment. We are providing a procedure to create fake data to populate the database. The following command creates 25 artists with random albums, tracks, and metadata.
 
 ```sh
-docker compose exec -T api funkwhale-manage shell -i python <<< "from funkwhale_api.music import fake_data; fake_data.create_data(super_user_name='YOURNAMEHERE')"
+docker compose run --rm -T api \
+  funkwhale-manage shell -i python \
+  <<< \
+  "from funkwhale_api.music import fake_data; fake_data.create_data(super_user_name='YOURNAMEHERE')"
 ```
 
-This will launch a development funkwhale instance with a super user having `COMPOSE_PROJECT_NAME` as username and `funkwhale` as password. Libraries, listenings and music data will be associated with the superuser :
+This will launch a development funkwhale instance with a super user having `COMPOSE_PROJECT_NAME` as username and `funkwhale` as password. Libraries, listening and music data will be associated with that superuser.
+
+The generated tracks do not contain any audio and are here for testing purposes of metadata handling only.
+
+Read about [seeding additional instances](#seeding-additional-instances) below.
+
+## Set up local documentation
+
+To build the documentation locally run:
 
 ```sh
-export COMPOSE_PROJECT_NAME=node1 ;  export VUE_PORT=8882 ; docker compose run --rm api funkwhale-manage migrate ; echo "from funkwhale_api.music import fake_data; fake_data.create_data(super_user_name=\"$COMPOSE_PROJECT_NAME\")" | docker compose run --rm -T api funkwhale-manage shell -i python
-
+docker compose -f compose.docs.yml up -d
 ```
 
-```{note}
-Username `funkwhale` is not permitted. You need to export COMPOSE_PROJECT_NAME to make sure it's different from `funkwhale`
+The documentation is then accessible at <https://docs.funkwhale.test>. The OpenAPI schema is available at <https://openapi.funkwhale.test>. The UI component library will be served at <https://ui.funkwhale.test>.
+
+Fallback ports are available for the documentation at <http://localhost:8001/>, for the OpenAPI schema at <http://localhost:8002/> and for the UI component library at <http://localhost:8003/>.
+
+Maintain their life cycle with similar commands to those used to
+[set up network services (point 2.)](#set-up-network-services).
+
+## Lifecycle
+
+Your local Funkwhale development environment will undergo various lifecycles
+during its existence. This is due to the immutable nature of containers and the
+way how we selectively apply state to them.
+
+Make yourself familiar with the following lifecycle commands to get an
+impression of the phase changes that happen in your local deployment.
+
+::::{tab-set}
+
+:::{tab-item} Application lifecycle
+
+Build the application images, which will be used to create containers later.
+This is often also needed after switching a branch or pulling new commits.
+
+```sh
+docker compose build
 ```
 
-### Lifecycle
+> Selectively rebuild container images.
+>
+> ```sh
+> docker compose build api
+> ```
+
+Start the whole composition detached (`-d`) in the background:
+
+```sh
+docker compose up -d
+```
+
+List running containers:
+
+```sh
+docker compose ps
+```
+
+> You can use the `-f` flag behind the `compose` command to target alternative
+> compositions:
+>
+> ```sh
+> docker compose -f compose.net.yml ps
+> docker compose -f compose.docs.yml ps -a
+> ```
 
 Recycle individual containers:
 
 ```sh
-docker compose rm -sf api celeryworker; docker compose up -d api celeryworker
+docker compose up -d --force-recreate app api
 ```
 
-Once you're done with the containers, you can stop them all:
+> Alternative, if the previous does not work as expected:
+>
+> ```sh
+> docker compose rm -sf api worker; docker compose up -d api worker
+> ```
+
+Once you're done for the day, you can stop them all:
 
 ```sh
 docker compose stop
 ```
 
-If you want to destroy your containers, run the following:
+List all containers, including expectedly or unexpectedly exited ones:
+
+```sh
+docker compose ps -a
+```
+
+**The following commands are destructive.**
+
+Stop running containers and remove all of them, but keep the network:
+
+```sh
+docker compose rm -sf
+```
+
+If you want to destroy your containers and the network, run:
 
 ```sh
 docker compose down
@@ -304,22 +386,62 @@ Destroy all state of your containers:
 docker compose down --volumes
 ```
 
-Remove all state of all Funkwhale-related containers, incl. from additional
-instances:
+**Remove all state of all Funkwhale containers**, incl. from any additional
+instance:
 
 ```sh
 rm -rf .state/
 ```
 
-### Running multiple instances
+:::
+
+:::{tab-item} Container engine lifecycle
+
+Your container engine, often Docker or Podman, over time will accumulate state.
+This state comes in form of images, networks and containers. Due to the nature
+of immutable infrastructure, assets are often replaced with newer generations.
+
+For images this means that old ones pile up, while new ones are being used with
+current containers.
+
+Delete dangling images regularly.
+
+```sh
+docker image prune
+```
+
+Delete all unused images, which are not used by any container, regularly.
+
+```sh
+docker image prune -a
+```
+
+Delete all unused networks regularly.
+
+```sh
+docker network prune
+```
+
+In case you run into trouble, as a last resort you can always reset the state of
+your container engine completely.
+
+```sh
+docker system prune -a
+```
+
+:::
+
+::::
+
+## Running multiple instances
 
 Set up as many different projects as you need. Make sure the
 `COMPOSE_PROJECT_NAME` and `VUE_PORT` variables are unique per instance.
 
 ```sh
-export COMPOSE_PROJECT_NAME=node2
+export COMPOSE_PROJECT_NAME=node1
 # VUE_PORT this has to be unique for each instance
-export VUE_PORT=1234
+export VUE_PORT=8081
 docker compose run --rm api funkwhale-manage fw users create --superuser
 docker compose up -d
 ```
@@ -332,23 +454,29 @@ You can access your project at `https://{COMPOSE_PROJECT_NAME}.funkwhale.test`.
 You may as well address the different Compose projects by using ad hoc
 environment variables:
 
-```
-COMPOSE_PROJECT_NAME=node1 VUE_PORT=1234 docker compose run --rm api funkwhale-manage fw users create --superuser
-COMPOSE_PROJECT_NAME=node1 VUE_PORT=1234 docker compose up -d
+```sh
+COMPOSE_PROJECT_NAME=node1 VUE_PORT=8081 docker compose run --rm api funkwhale-manage fw users create --superuser
+COMPOSE_PROJECT_NAME=node1 VUE_PORT=8081 docker compose up -d
 ```
 
 The `node1` instance will be available at [https://node1.funkwhale.test](https://node1.funkwhale.test).
 
-```
-COMPOSE_PROJECT_NAME=node2 VUE_PORT=1235 docker compose run --rm api funkwhale-manage fw users create --superuser
-COMPOSE_PROJECT_NAME=node2 VUE_PORT=1235 docker compose up -d
+```sh
+COMPOSE_PROJECT_NAME=node2 VUE_PORT=8082 docker compose run --rm api funkwhale-manage fw users create --superuser
+COMPOSE_PROJECT_NAME=node2 VUE_PORT=8082 docker compose up -d
 ```
 
 The `node2` instance will be available at [https://node2.funkwhale.test](https://node2.funkwhale.test).
 
-Proceed freely with different sets of values for `COMPOSE_PROJECT_NAME` and
+Proceed freely with different sets of non-overlapping values for `COMPOSE_PROJECT_NAME` and
 `VUE_PORT`.
 
+As a rule of thumb, remember to:
+
+- Prepend `COMPOSE_PROJECT_NAME=node1 VUE_PORT=8081` to the lifecycle commands `up` and `run` to execute containers of additional instances.
+- Prepend `COMPOSE_PROJECT_NAME=node1` to any other `docker compose` command to work with the indicated instance.
+
+By example, this mechanic also applies to the [set up of example data for development](#set-up-example-data-for-development) above.
 :::
 
 ::::{tab-set}
@@ -407,35 +535,76 @@ to learn how else you may interact directly with containers, when needed.
 
 ::::
 
-## Local documentation
+## Updating local environments
 
-To build the documentation locally run:
+During development you will find yourself switching between branches and pulling new configuration from your remotes, at least from `develop` and your feature branches.
+
+If the `.env.example` file changed, you need to make sure all are present in your current environment `.env`.
 
 ```sh
-docker compose -f compose.docs.yml up -d
+diff .env .env.example
 ```
 
-The documentation is then accessible at [https://docs.funkwhale.test](https://docs.funkwhale.test). The OpenAPI schema is available at [https://openapi.funkwhale.test](https://openapi.funkwhale.test). The UI component library is available at [https://ui.funkwhale.test](https://ui.funkwhale.test).
+In most cases when (a) changes are present and (b) you did not customise or modify the setup, then you are able to simply copy the new version.
 
-Fallback ports are available for the documentation at
-[http://localhost:8001/](http://localhost:8001/), for the OpenAPI schema at
-[http://localhost:8002/](http://localhost:8002/) and for the UI component library at [http://localhost:8003/](http://localhost:8003/).
+```sh
+cp .env.example .env
+```
 
-Maintain their life cycle with similar commands to those used to
-[set up auxiliary services (point 2.)](#set-up-auxiliary-services).
+In presence of customisations, you need to adapt the values manually to the example.
+
+If any of the `Dockerfile` manifests changed, you need to rebuild the (affected) containers.
+
+```sh
+docker compose build
+```
+
+Then recreate the application containers.
+
+```sh
+docker compose up -d --force-recreate
+```
+
+For the additional instances, this reads:
+
+```sh
+COMPOSE_PROJECT_NAME=node1 VUE_PORT=8081 docker compose up -d --force-recreate
+```
+
+The build images from the primary instance will be reused here, since they
+carry the same name and are expected to be at the same revision.
+
+## Seeding additional instances
+
+We provide a convenience method to initialise the additional Funkwhale instances with fake seed data altogether with a super user having `COMPOSE_PROJECT_NAME` as username and `funkwhale` as password. Libraries, listenings and music data will be associated to that superuser.
+
+```sh
+COMPOSE_PROJECT_NAME=node1 docker compose run --rm -T api \
+  funkwhale-manage shell -i python \
+  <<< \
+  "from os import getenv; from funkwhale_api.music import fake_data; fake_data.create_data(super_user_name=getenv('FUNKWHALE_HOSTNAME').split('.')[0])"
+```
+
+```{note}
+The username `funkwhale` is not permitted, since it violates the password constraint of not being equal to the password. Therefore you need to export the `COMPOSE_PROJECT_NAME` to make sure the method is only run in cases where it will be different from `funkwhale`.
+
+This step does not apply to the default instance when running `docker compose` without specifying a `COMPOSE_PROJECT_NAME`.
+
+In this case follow the manual steps from above. First create a super user as described in [set up application services](#set-up-application-services) and then continue with the [set up of example data for development](#set-up-example-data-for-development).
+```
 
 ## Running the test suites
 
 Run the App test suite:
 
 ```sh
-docker compose run --rm front yarn test
+docker compose run --rm app yarn test
 ```
 
 Run the App tests with coverage:
 
 ```sh
-docker compose run --rm front yarn test:unit
+docker compose run --rm app yarn test:unit
 ```
 
 <!-- prettier-ignore -->

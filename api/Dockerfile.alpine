@@ -103,6 +103,7 @@ ARG PIP_NO_CACHE_DIR=1
 RUN set -eux; \
   apk add --no-cache \
   bash \
+  curl \
   ffmpeg \
   gettext \
   jpeg-dev \
@@ -132,6 +133,5 @@ RUN --mount=type=cache,target=~/.cache/pip; \
   set -eux; \
   pip3 install --no-deps --editable .
 
-ENV IS_DOCKER_SETUP=true
-
-CMD ["./docker/server.sh"]
+ADD --chown=0:0 --chmod=0755 ./entrypoint.sh /
+ENTRYPOINT [ "/entrypoint.sh" ]

@@ -3,8 +3,8 @@ upstream funkwhale-api {
     server ${FUNKWHALE_API_HOST}:${FUNKWHALE_API_PORT};
 }
 
-upstream funkwhale-front {
-    server ${FUNKWHALE_FRONT_IP}:${FUNKWHALE_FRONT_PORT};
+upstream funkwhale-app {
+    server ${FUNKWHALE_APP_HOST}:${FUNKWHALE_APP_PORT};
 }
 
 # Required for websocket support.
@@ -76,7 +76,7 @@ server {
 
     location ~ ^/@(vite-plugin-pwa|vite|id)/ {
         include /etc/nginx/funkwhale_proxy.conf;
-        proxy_pass   http://funkwhale-front;
+        proxy_pass   http://funkwhale-app;
     }
 
     location /@ {
@@ -87,11 +87,11 @@ server {
     location / {
         expires 1d;
         include /etc/nginx/funkwhale_proxy.conf;
-        proxy_pass http://funkwhale-front;
+        proxy_pass http://funkwhale-app;
     }
 
     location = /embed.html {
-        proxy_pass http://funkwhale-front;
+        proxy_pass http://funkwhale-app;
         add_header Content-Security-Policy "connect-src https: http: 'self'; default-src 'self'; script-src 'self' unpkg.com 'unsafe-inline' 'unsafe-eval'; style-src https: http: 'self' 'unsafe-inline'; img-src https: http: 'self' data:; font-src https: http: 'self' data:; object-src 'none'; media-src https: http: 'self' data:";
         add_header Referrer-Policy "strict-origin-when-cross-origin";
 
