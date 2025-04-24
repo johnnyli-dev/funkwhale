@@ -1,9 +1,9 @@
 {
-  "name": "front",
-  "version": "0.1.0",
+  "name": "funkwhale-app",
+  "version": "2.0.0-rc0",
   "type": "module",
   "private": true,
-  "description": "Funkwhale front-end",
+  "description": "Funkwhale app",
   "author": "Funkwhale Collective <contact@funkwhale.audio>",
   "scripts": {
     "dev": "vite",

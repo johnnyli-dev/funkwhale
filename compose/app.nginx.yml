@@ -12,8 +12,8 @@ services:
       - FUNKWHALE_API_HOST
       - FUNKWHALE_API_PORT
 
-      - FUNKWHALE_FRONT_HOST
-      - FUNKWHALE_FRONT_PORT
+      - FUNKWHALE_APP_HOST
+      - FUNKWHALE_APP_PORT
 
       - NGINX_MAX_BODY_SIZE
 
@@ -25,7 +25,7 @@ services:
       - ./etc/nginx/conf.dev:/etc/nginx/templates/default.conf.template:ro
       - ../deploy/funkwhale_proxy.conf:/etc/nginx/funkwhale_proxy.conf:ro
 
-      - ../front:/frontend:ro
+      # - ../app:/funkwhale-app:ro # use for testing deployment scenarios
       - ../.state/staticfiles:/usr/share/nginx/html/staticfiles:ro
       - ../.state/media:/protected/media:ro
       - ../.state/${COMPOSE_PROJECT_NAME:-funkwhale}/media:/data/media:ro

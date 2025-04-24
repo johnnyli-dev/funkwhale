@@ -17,85 +17,85 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.11.0\n"
 
-#: ../../developer_documentation/contribute/frontend.md:1
-msgid "Contribute to the frontend"
+#: ../../developer_documentation/contribute/app.md:1
+msgid "Contribute to the app"
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:3
+#: ../../developer_documentation/contribute/app.md:3
 msgid ""
-"The Funkwhale frontend is a {abbr}`SPA (Single Page Application)` written"
+"The Funkwhale app is a {abbr}`SPA (Single Page Application)` written"
 " in [Typescript](https://typescriptlang.org) and "
 "[Vue.js](https://vuejs.org)."
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:5
+#: ../../developer_documentation/contribute/app.md:5
 msgid "Styles"
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:7
+#: ../../developer_documentation/contribute/app.md:7
 msgid ""
 "We currently use [Fomantic UI](https://fomantic-ui.com) as our UI "
 "framework. We customize this with our own SCSS files located in "
-"`front/src/styles/_main.scss`."
+"`app/src/styles/_main.scss`."
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:9
+#: ../../developer_documentation/contribute/app.md:9
 msgid "We apply changes to the Fomantic CSS files before we import them:"
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:11
+#: ../../developer_documentation/contribute/app.md:11
 msgid ""
 "We replace hardcoded color values with CSS variables to make themin "
 "easier. For example: `color: orange` is replaced by `color: var"
 "(--vibrant-color)`"
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:12
+#: ../../developer_documentation/contribute/app.md:12
 msgid "We remove unused values from the CSS files to keep the size down"
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:14
+#: ../../developer_documentation/contribute/app.md:14
 msgid ""
 "These changes are applied when you run `yarn install` through a "
 "`postinstall` hook. If you want to modify these changes, check the "
-"`front/scripts/fix-fomantic-css.py` script."
+"`app/scripts/fix-fomantic-css.py` script."
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:16
+#: ../../developer_documentation/contribute/app.md:16
 msgid ""
 "We plan to replace Fomantic with our own UI framework in the near future."
 " Check our [Penpot](https://design.funkwhale.audio) to see what we've got"
 " planned."
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:18
+#: ../../developer_documentation/contribute/app.md:18
 msgid "Components"
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:20
+#: ../../developer_documentation/contribute/app.md:20
 msgid ""
 "Our [component library](https://ui.funkwhale.audio) contains reusable Vue"
-" components that you can add to the Funkwhale frontend. If you want to "
+" components that you can add to the Funkwhale app. If you want to "
 "add a new component, check out [the "
 "repository](https://dev.funkwhale.audio/funkwhale/vui)."
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:22
+#: ../../developer_documentation/contribute/app.md:22
 msgid "Testing"
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:24
+#: ../../developer_documentation/contribute/app.md:24
 msgid ""
-"The Funkwhale frontend contains some tests to catch errors before changes"
+"The Funkwhale app contains some tests to catch errors before changes"
 " go live. The coverage is still fairly low, so we welcome any "
 "contributions."
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:26
+#: ../../developer_documentation/contribute/app.md:26
 msgid "To run the test suite, run the following command:"
 msgstr ""
 
-#: ../../developer_documentation/contribute/frontend.md:32
+#: ../../developer_documentation/contribute/app.md:32
 msgid ""
 "To run tests as you make changes, launch the test suite with the `-w` "
 "flag:"

@@ -8,20 +8,20 @@ env = Environment(
 files = [
     {
         "output": "docker/etc/nginx/conf.dev",
-        "config": {"proxy_frontend": True, "inside_docker": True},
+        "config": {"proxy_app": True, "inside_docker": True},
     },
     {
-        "output": "front/docker/funkwhale.conf.template",
-        "config": {"proxy_frontend": False, "inside_docker": True},
+        "output": "app/docker/funkwhale.conf.template",
+        "config": {"proxy_app": False, "inside_docker": True},
     },
     {
         "output": "deploy/nginx.template",
-        "config": {"proxy_frontend": False, "inside_docker": False},
+        "config": {"proxy_app": False, "inside_docker": False},
     },
     {
         "output": "deploy/docker.proxy.template",
         "config": {
-            "proxy_frontend": False,
+            "proxy_app": False,
             "inside_docker": False,
             "reverse_proxy": True,
         },

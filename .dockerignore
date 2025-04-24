@@ -47,7 +47,7 @@ htmlcov
 *.swo
 
 # npm
-front/node_modules/
+app/node_modules/
 
 # Compass
 .sass-cache

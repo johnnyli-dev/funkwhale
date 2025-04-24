@@ -1,4 +1,4 @@
-# Customize the Funkwhale frontend
+# Customize the Funkwhale app
 
 You can customize the look and behavior of the Funkwhale UI using a JSON configuration file. This file enables you to make very basic changes to the Funkwhale web app.
 
@@ -49,7 +49,7 @@ To customize your Funkwhale pod, you need to serve a {file}`settings.json` file 
 
    * - `defaultServerUrl`
       - URL
-      - The URL of the API server you want to connect the frontend to. Defaults to the current domain.
+      - The URL of the API server you want to connect the app to. Defaults to the current domain.
       - `"https://api.yourdomain.com"`
 
    ```
@@ -116,10 +116,10 @@ You can use a custom stylesheet to theme your Funkwhale pod. To do this:
    ```{code-block} sh
    nano settings.json
 
-   # Add ["/front/custom/custom.css"] to the additionalStylesheets parameter
+   # Add ["/app/custom/custom.css"] to the additionalStylesheets parameter
    # The resulting file looks like this:
    # {
-   #   "additionalStylesheets": ["/front/custom/custom.css"],
+   #   "additionalStylesheets": ["/app/custom/custom.css"],
    #   "defaultServerUrl": null
    # }
    ```

@@ -114,7 +114,7 @@ If you're having issues importing files, try the following:
 If you are having issues accessing federated content, try the following:
 
 - Check that the remote library received your follow request and approved it.
-- Trigger a library scan in the Funkwhale frontend.
+- Trigger a library scan in the Funkwhale app.
 - Check the Celery logs for errors during the scan.
 
 ### Memory tracing

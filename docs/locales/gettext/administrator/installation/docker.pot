@@ -205,7 +205,7 @@ msgid "Override default Nginx templates"
 msgstr ""
 
 #: ../../administrator/installation/docker.md:217
-msgid "The frontend container ships default Nginx templates which serve content to the reverse proxy. These files read variables from your `.env` file to correctly serve content. In some cases, you might want to override these defaults. To do this:"
+msgid "The app container ships default Nginx templates which serve content to the reverse proxy. These files read variables from your `.env` file to correctly serve content. In some cases, you might want to override these defaults. To do this:"
 msgstr ""
 
 #: ../../administrator/installation/docker.md:219
@@ -225,15 +225,15 @@ msgid "Open your `docker-compose.yml` file in a text editor. For this example, w
 msgstr ""
 
 #: ../../administrator/installation/docker.md:239
-msgid "Uncomment the lines in the `volumes` section of the `front` service by deleting the `#` in front of them."
+msgid "Uncomment the lines in the `volumes` section of the `app` service by deleting the `#` in front of them."
 msgstr ""
 
 #: ../../administrator/installation/docker.md:253
-msgid "Bring the `front` container up again to pick up the changes."
+msgid "Bring the `app` container up again to pick up the changes."
 msgstr ""
 
 #: ../../administrator/installation/docker.md:259
-msgid "That's it! The container mounts your custom nginx files and uses its values to serve Funkwhale content. To revert to the default values, comment out the volumes by adding a `#` in front of them and bring the `front` container back up."
+msgid "That's it! The container mounts your custom nginx files and uses its values to serve Funkwhale content. To revert to the default values, comment out the volumes by adding a `#` in front of them and bring the `app` container back up."
 msgstr ""
 
 #: ../../administrator/installation/docker.md:261

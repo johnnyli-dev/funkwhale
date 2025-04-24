@@ -2,7 +2,7 @@ services:
   app:
     image: funkwhale-app
     build:
-      context: ../front
+      context: ../app
       dockerfile: Dockerfile.dev
     command: 'yarn dev --host'
     ports:
@@ -10,7 +10,7 @@ services:
     networks:
       - internal
     volumes:
-      - '../front:/app'
+      - '../app:/app'
       - '/app/node_modules'
     environment:
       - HOST

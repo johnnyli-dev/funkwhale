@@ -17,7 +17,7 @@ for job in jobs:
         continue
     if job.attributes["tag"] is True:
         continue
-    if job.attributes["name"] not in ["build_api", "build_front", "pages"]:
+    if job.attributes["name"] not in ["build_api", "build_app", "pages"]:
         continue
     if job.attributes["created_at"].startswith(CLEAN_BEFORE):
         continue

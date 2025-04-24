@@ -502,7 +502,7 @@ For each semantic color, we set a foreground and a background. In addition, we n
 
 ## Theme color definitions
 
-All colors are defined in `front/src/style/colors.scss`.
+All colors are defined in `app/src/style/colors.scss`.
 
 Its structure is as follows:
 

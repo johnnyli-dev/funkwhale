@@ -12,7 +12,7 @@ We can also create language-specific sections of the forum to enable users to di
 
 ## Weblate
 
-Funkwhale uses [Weblate](https://weblate.org) as its translation platform. Weblate provides an easy-to-use web frontend for submitting localized strings.
+Funkwhale uses [Weblate](https://weblate.org) as its translation platform. Weblate provides an easy-to-use web app for submitting localized strings.
 
 To get started, sign up to our [Weblate instance](https://translate.funkwhale.audio) and follow the instructions to set up your language preferences. The following projects are available for translation:
 

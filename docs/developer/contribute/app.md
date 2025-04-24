@@ -1,6 +1,6 @@
-# Contribute to the frontend
+# Contribute to the app
 
-The Funkwhale frontend is a {abbr}`SPA (Single Page Application)` written in [Typescript](https://typescriptlang.org) and [Vue.js](https://vuejs.org).
+The Funkwhale app is a {abbr}`SPA (Single Page Application)` written in [Typescript](https://typescriptlang.org) and [Vue.js](https://vuejs.org).
 
 ## Troubleshooting
 
@@ -68,18 +68,18 @@ yarn dev:docs
 
 ### Unit tests
 
-The Funkwhale frontend contains some tests to catch errors before changes go live. The coverage is still fairly low, so we welcome any contributions.
+The Funkwhale app contains some tests to catch errors before changes go live. The coverage is still fairly low, so we welcome any contributions.
 
 To run the test suite, run the following command:
 
 ```sh
-docker compose run --rm front yarn test:unit
+docker compose run --rm app yarn test:unit
 ```
 
 To run tests as you make changes, launch the test suite with the `-w` flag:
 
 ```sh
-docker compose run --rm front yarn test:unit -w
+docker compose run --rm app yarn test:unit -w
 ```
 
 ### End-to-end testing and User testing

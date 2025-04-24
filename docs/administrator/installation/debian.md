@@ -90,12 +90,12 @@ That's it! Your directory structure should look like this:
 ```{code-block} text
 .
 ├── api           # the Funkwhale API
+├── app           # the Funkwhale App
 ├── config        # config / environment files
-├── data          # files served by the API
-|   ├── media     # storage location for media files
-|   ├── music     # storage location for audio files
-|   └── static    # storage location for persistent data
-└── front         # frontend files for the user interface
+└── data          # files served by the API
+    ├── media     # storage location for media files
+    ├── music     # storage location for audio files
+    └── static    # storage location for persistent data
 ```
 
 ### Download the Funkwhale release
@@ -111,7 +111,7 @@ Once you've created the directory structure you can download Funkwhale. Funkwhal
    sudo rm -rf extracted api-$FUNKWHALE_VERSION.zip
    ```
 
-2. Download the frontend
+2. Download the app
 
    ```{code-block} sh
    sudo curl -L -o "front-$FUNKWHALE_VERSION.zip" "https://dev.funkwhale.audio/funkwhale/funkwhale/-/jobs/artifacts/$FUNKWHALE_VERSION/download?job=build_front"

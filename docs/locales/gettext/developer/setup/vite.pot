@@ -21,7 +21,7 @@ msgid "Develop using Vite"
 msgstr ""
 
 #: ../../developer/setup/vite.md:3
-msgid "If you want to make changes to the frontend, you can use Vite to run a development server. This allows you to run a Funkwhale web app and see changes in real time"
+msgid "If you want to make changes to the app, you can use Vite to run a development server. This allows you to run a Funkwhale web app and see changes in real time"
 msgstr ""
 
 #: ../../developer/setup/vite.md:5
@@ -53,5 +53,5 @@ msgid "Launch the development server:"
 msgstr ""
 
 #: ../../developer/setup/vite.md:48
-msgid "You can access the Funkwhale web app at `http://localhost:8000/front`. Connect this app to your pod by selecting {guilabel}`Switch instance` in the sidebar."
+msgid "You can access the Funkwhale web app at `http://localhost:8000/app`. Connect this app to your pod by selecting {guilabel}`Switch instance` in the sidebar."
 msgstr ""

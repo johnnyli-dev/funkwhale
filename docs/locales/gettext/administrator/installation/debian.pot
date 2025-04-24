@@ -117,7 +117,7 @@ msgid "Download the API."
 msgstr ""
 
 #: ../../administrator/installation/debian.md:114
-msgid "Download the frontend"
+msgid "Download the app"
 msgstr ""
 
 #: ../../administrator/installation/debian.md:123
@@ -273,7 +273,7 @@ msgid "Collect static files"
 msgstr ""
 
 #: ../../administrator/installation/debian.md:276
-msgid "Funkwhale uses several static assets to serve its frontend. Use the `funkwhale-manage` command line interface to collect these files so that the webserver can serve them."
+msgid "Funkwhale uses several static assets to serve its app. Use the `funkwhale-manage` command line interface to collect these files so that the webserver can serve them."
 msgstr ""
 
 #: ../../administrator/installation/debian.md:282

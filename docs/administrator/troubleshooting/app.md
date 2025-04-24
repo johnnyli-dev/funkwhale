@@ -1,10 +1,10 @@
-# Troubleshoot frontend issues
+# Troubleshoot issues in the app
 
-The Funkwhale frontend is a {abbr}`SPA (Single Page Application)` written in [Vue.js](https://vuejs.org). It consumes the Funkwhale API to serve content and to federate with other Fediverse software.
+The Funkwhale app is a {abbr}`SPA (Single Page Application)` written in [Vue.js](https://vuejs.org). It consumes the Funkwhale API to serve content and to federate with other Fediverse software.
 
 ## Tools
 
-The most useful tools for troubleshooting issues with the Funkwhale frontend are your web browser's developer tools. The `Console` and `Network` tabs are particularly useful for tracking down issues in the Javascript code and API responses respectively. Use the following shortcut to open the developer tools for your browser:
+The most useful tools for troubleshooting issues with the Funkwhale app are your web browser's developer tools. The `Console` and `Network` tabs are particularly useful for tracking down issues in the Javascript code and API responses respectively. Use the following shortcut to open the developer tools for your browser:
 
 ```{list-table}
 :header-rows: 1
@@ -43,7 +43,7 @@ If applicable, try these steps while logged in and again while logged out to see
 
 If content isn't appearing, it is usually due to one of the following reasons:
 
-1. A conditional statement in the frontend code isn't working.
+1. A conditional statement in the app code isn't working.
 2. The API is not serving content.
 
 You can confirm which of these is causing the issue by checking the `Network` tab in your browser's developer tools.

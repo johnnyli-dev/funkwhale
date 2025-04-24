@@ -1,7 +1,7 @@
 {
   "group": {
     "default": {
-      "targets": ["api", "front"]
+      "targets": ["api", "app"]
     }
   },
   "target": {
@@ -9,8 +9,8 @@
       "context": "api",
       "target": "production"
     },
-    "front": {
-      "context": "front",
+    "app": {
+      "context": "app",
       "target": "production"
     }
   }

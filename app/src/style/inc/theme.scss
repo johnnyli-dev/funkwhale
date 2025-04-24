@@ -2,7 +2,7 @@ $font-main: "Lato", sans-serif;
 
 @mixin theme($isDark) {
   $root-selectors: ();
-  /* Satisfy both vitepress (docs) and funkwhale (front) convention */
+  /* Satisfy both vitepress (docs) and funkwhale (app) convention */
   /* Also note the strong (triple) force which satisfies the CSS gods very much (enough) */
   $root-element: ":is(body.theme-dark, html.dark>body:not(.theme-light)), .force-dark-theme.force-dark-theme.force-dark-theme";
 

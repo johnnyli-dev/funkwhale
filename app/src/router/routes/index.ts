@@ -32,8 +32,8 @@ export default [
     }
   },
   {
-    path: '/front',
-    name: 'front',
+    path: '/app',
+    name: 'app',
     redirect: to => {
       const { hash, query } = to
       return { name: 'index', hash, query }

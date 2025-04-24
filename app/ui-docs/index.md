@@ -57,6 +57,6 @@ Check out the design system on our Penpot.
 
 vitepress loads some stylesheets on its own, so the styles you see here may differ from those in the funkwhale app or on the homepage and the blog.
 
-You can find these stylesheets in the directory `front/node_modules/vitepress/dist/client/theme-default/styles/`.
+You can find these stylesheets in the directory `app/node_modules/vitepress/dist/client/theme-default/styles/`.
 
 :::

@@ -180,7 +180,7 @@ msgid "`label`"
 msgstr ""
 
 #: ../../developer/plugins/create.md:106
-msgid "The readable label that appears in the Funkwhale frontend"
+msgid "The readable label that appears in the Funkwhale app"
 msgstr ""
 
 #: ../../developer/plugins/create.md:107

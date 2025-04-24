@@ -50,7 +50,7 @@ report.xml
 *.swo
 
 # npm
-front/node_modules/
+app/node_modules/
 
 # Compass
 .sass-cache
@@ -80,30 +80,30 @@ api/celerybeat-*
 
 # Front
 oldfront/node_modules/
-front/static/translations
-front/node_modules/
-front/dist/
-front/dev-dist/
-front/npm-debug.log*
-front/yarn-debug.log*
-front/yarn-error.log*
-front/tests/unit/coverage
-front/tests/e2e/reports
-front/test_results.xml
-front/coverage/
-front/selenium-debug.log
+app/static/translations
+app/node_modules/
+app/dist/
+app/dev-dist/
+app/npm-debug.log*
+app/yarn-debug.log*
+app/yarn-error.log*
+app/tests/unit/coverage
+app/tests/e2e/reports
+app/test_results.xml
+app/coverage/
+app/selenium-debug.log
 
 # Vitepress
-front/ui-docs/.vitepress/.vite
-front/ui-docs/.vitepress/cache
-front/ui-docs/.vitepress/dist
-front/ui-docs/public
+app/ui-docs/.vitepress/.vite
+app/ui-docs/.vitepress/cache
+app/ui-docs/.vitepress/dist
+app/ui-docs/public
 
 # Docs
 docs/_build
 
 #Tauri
-front/tauri/gen
+app/tauri/gen
 
 /data/
 .state
