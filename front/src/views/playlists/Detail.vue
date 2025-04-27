@@ -277,7 +277,7 @@ const shuffle = () => {}
     <div class="scrolling content">
       <div class="description">
         <embed-wizard
-          :id="playlist.uuid"
+          :uuid="playlist.uuid"
           type="playlist"
         />
       </div>
