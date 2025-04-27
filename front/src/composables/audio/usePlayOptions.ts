@@ -129,7 +129,7 @@ export default (props: PlayOptionsProps) => {
         tracks.push(response.data as Track)
       }
     } else if (props.playlist) {
-      const response = await axios.get(`playlists/${props.playlist.id}/tracks/`)
+      const response = await axios.get(`playlists/${props.playlist.uuid}/tracks/`)
       const playlistTracks = (response.data.results as Array<{ track: Track }>).map(({ track }) => track as Track)
 
       const artistIds = store.getters['moderation/artistFilters']().map((filter: ContentFilter) => filter.target.id)
