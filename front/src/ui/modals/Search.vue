@@ -385,7 +385,7 @@ const radioConfig = computed<RadioConfig | null>(() =>
     : count({ type: 'playlists' }) > 0
       ? ({
           type: 'playlist',
-          ids: resultsPerCategory({ type: 'playlists' }).map(({ id }) => id.toString())
+          ids: resultsPerCategory({ type: 'playlists' }).map(({ uuid }) => uuid.toString())
         })
       : count({ type: 'artists' }) > 0
         ? ({
