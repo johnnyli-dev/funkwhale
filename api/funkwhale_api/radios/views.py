@@ -1,6 +1,5 @@
 import pickle
 
-from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from django.core.cache import cache
 from django.db.models import Q
@@ -9,7 +8,6 @@ from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
-from config import plugins
 from funkwhale_api.common import permissions as common_permissions
 from funkwhale_api.music import utils as music_utils
 from funkwhale_api.music.serializers import TrackSerializer
@@ -54,14 +52,8 @@ class RadioViewSet(
     def tracks(self, request, *args, **kwargs):
         radio = self.get_object()
         tracks = radio.get_candidates().for_nested_serialization()
-        tracks_without_upload = tracks.filter(uploads__isnull=True)
         actor = music_utils.get_actor_from_request(self.request)
         tracks = tracks.with_playable_uploads(actor)
-        for track in tracks_without_upload[: settings.THIRD_PARTY_UPLOAD_MAX_UPLOADS]:
-            plugins.trigger_hook(
-                plugins.TRIGGER_THIRD_PARTY_UPLOAD,
-                track=track,
-            )
         tracks = tracks.playable_by(actor)
         page = self.paginate_queryset(tracks)
         if page is not None:
