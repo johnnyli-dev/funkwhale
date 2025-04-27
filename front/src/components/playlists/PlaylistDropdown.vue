@@ -69,7 +69,7 @@ const deletePlaylist = async () => {
   try {
     await axios.delete(`playlists/${props.playlist.uuid}/`)
     store.dispatch('playlists/fetchOwn')
-    return router.push({ path: '/library' })
+    await router.push({ path: '/library' })  // <-- await instead of return
   } catch (error) {
     useErrorHandler(error as Error)
   }
@@ -161,7 +161,7 @@ const showDeleteModal = ref(false)
     <div class="scrolling content">
       <div class="description">
         <embed-wizard
-          :id="playlist.uuid"
+          :uuid="playlist.uuid"
           type="playlist"
         />
       </div>
