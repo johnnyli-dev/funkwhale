@@ -200,6 +200,14 @@ export default (props: PlayOptionsProps) => {
     return replacePlay(index)
   }
 
+  const requestPlaylistUploadsAccess = async (playlist: Playlist) => {
+    const libresponse = await axios.get(props.playlist?.library)
+    const response = await axios.post('federation/follows/library', {
+    params: { target: libresponse.data.results.uuid }
+  });
+  return response;
+};
+
   return {
     playable,
     filterableArtist,
@@ -208,6 +216,7 @@ export default (props: PlayOptionsProps) => {
     enqueueNext,
     replacePlay,
     activateTrack,
-    isLoading
+    isLoading,
+    requestPlaylistUploadsAccess
   }
 }
