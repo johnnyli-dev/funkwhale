@@ -8515,6 +8515,7 @@ export interface components {
             description?: string | null;
             /** Format: uri */
             readonly library: string;
+            readonly library_followed: boolean;
         };
         PlaylistAddManyRequest: {
             tracks: number[];
