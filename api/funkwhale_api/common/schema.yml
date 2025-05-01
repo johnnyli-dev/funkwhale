@@ -24846,6 +24846,9 @@ components:
           type: string
           format: uri
           readOnly: true
+        library_followed:
+          type: boolean
+          readOnly: true
       required:
       - actor
       - album_covers
@@ -24854,6 +24857,7 @@ components:
       - fid
       - is_playable
       - library
+      - library_followed
       - modification_date
       - name
       - tracks_count

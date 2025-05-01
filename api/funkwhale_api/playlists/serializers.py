@@ -35,6 +35,7 @@ class PlaylistSerializer(serializers.ModelSerializer):
     is_playable = serializers.SerializerMethodField()
     actor = APIActorSerializer(read_only=True)
     library = serializers.SerializerMethodField()
+    library_followed = serializers.SerializerMethodField()
 
     class Meta:
         model = models.Playlist
@@ -53,6 +54,7 @@ class PlaylistSerializer(serializers.ModelSerializer):
             "actor",
             "description",
             "library",
+            "library_followed",
         )
         read_only_fields = ["uuid", "fid", "modification_date", "creation_date"]
 
@@ -60,6 +62,15 @@ class PlaylistSerializer(serializers.ModelSerializer):
     def get_library(self, obj):
         if obj.library:
             return obj.library.fid
+        else:
+            return None
+
+    @extend_schema_field(OpenApiTypes.BOOL)
+    def get_library_followed(self, obj):
+        if lib_follow := obj.library.received_follows.filter(
+            actor=self.context["request"].user.actor
+        ):
+            return lib_follow.approved
         else:
             return None
 
