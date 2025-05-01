@@ -67,12 +67,22 @@ class PlaylistSerializer(serializers.ModelSerializer):
 
     @extend_schema_field(OpenApiTypes.BOOL)
     def get_library_followed(self, obj):
-        if lib_follow := obj.library.received_follows.filter(
-            actor=self.context["request"].user.actor
+        if self.context.get("request", False) and hasattr(
+            self.context["request"], "user"
         ):
-            return lib_follow.approved
-        else:
-            return None
+            actor = self.context["request"].user.actor
+            lib_qs = obj.library.received_follows.filter(actor=actor)
+            logger.info(f"lib_qs is {str(lib_qs)}")
+
+            if lib_qs.exists():
+                logger.info(f"lib_qs exiiiiiist {str(lib_qs[0].approved)}")
+                if lib_qs[0].approved is None:
+                    return False
+                else:
+                    return lib_qs[0].approved
+            else:
+                return None
+        return None
 
     @extend_schema_field(OpenApiTypes.BOOL)
     def get_is_playable(self, obj):
