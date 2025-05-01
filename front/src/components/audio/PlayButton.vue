@@ -100,9 +100,9 @@ const labels = computed(() => ({
         : props.playlist
           ? t('components.audio.PlayButton.button.playPlaylist')
           : t('components.audio.PlayButton.button.playTracks'),
-  PlaylistUploadAlreadyFollowed: t('components.audio.PlayButton.button.playPlaylist'),
+  PlaylistUploadGranted: t('components.audio.PlayButton.button.PlaylistUploadGranted'),
   PlaylistUploadPending:t('components.audio.PlayButton.button.PlaylistUploadPending'),
-  PlaylistUploadAccess: t('components.audio.PlayButton.button.PlaylistUploadAccess'),
+  PlaylistUploadNotRequest: t('components.audio.PlayButton.button.PlaylistUploadNotRequest'),
   PlaylistUploadTooltip: t('components.audio.PlayButton.button.PlaylistUploadTooltip')
   }))
 
@@ -116,7 +116,7 @@ const playlistFollowInfo = computed(() => {
 
   if (followed === true) {
     return {
-      label: labels.value.PlaylistUploadAlreadyFollowed,
+      label: labels.value.PlaylistUploadGranted,
       tooltip: labels.value.PlaylistUploadTooltip,
       icon: 'bi-check-circle',
       disabled: true
@@ -134,12 +134,12 @@ const playlistFollowInfo = computed(() => {
 
   // Assume null/undefined means not yet requested
   return {
-    label: labels.value.PlaylistUploadAccess,
+    label: labels.value.PlaylistUploadNotRequest,
     tooltip: labels.value.PlaylistUploadTooltip,
     icon: 'bi-eye-slash',
     disabled: false,
     action: requestPlaylistUploadsAccess
-  };
+  }
 });
 
 
@@ -272,7 +272,7 @@ const playlistFollowInfo = computed(() => {
         :title="playlistFollowInfo.tooltip"
         :icon="playlistFollowInfo.icon"
         :disabled="playlistFollowInfo.disabled"
-        @click.stop.prevent="playlistFollowInfo.action "
+        @click.stop.prevent="requestPlaylistUploadsAccess(playlist)"
       >
         {{ playlistFollowInfo.label }}
       </PopoverItem>
