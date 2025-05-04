@@ -2436,13 +2436,6 @@ class PlaylistSerializer(jsonld.JsonLdSerializer):
             "privacy_level": validated_data["audience"],
             "library": library,
         }
-        # to do : why I did this oO
-        # if not actor.is_local:
-        #     ap_to_fw_data["privacy_level"] = (
-        #         contexts.AS.Public
-        #         if validated_data.get("privacy_level", "") == "everyone"
-        #         else ""
-        #     )
 
         playlist, created = playlists_models.Playlist.objects.update_or_create(
             defaults=ap_to_fw_data,
