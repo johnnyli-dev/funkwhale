@@ -63,3 +63,4 @@ There is no other reason to share the playlit.library to remote.
 
 - [ ] Playlist discovery : add the playlist to my playlist collection = follow request to playlist
 - [ ] Playlist Track activity (to avoid having to refetch the whole playlist)
+- [ ] Add a popover button to force playlist scan ? or make playlist scan delay shorter ?
