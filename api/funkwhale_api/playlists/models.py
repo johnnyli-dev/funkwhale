@@ -252,7 +252,7 @@ class Playlist(federation_models.FederationMixin):
         latest_scan = (
             self.scans.exclude(status="errored").order_by("-creation_date").first()
         )
-        delay_between_scans = datetime.timedelta(seconds=3600 * 24)
+        delay_between_scans = datetime.timedelta(seconds=1)
         now = timezone.now()
         if (
             not force

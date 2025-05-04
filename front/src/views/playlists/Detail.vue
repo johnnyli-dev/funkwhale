@@ -2,7 +2,7 @@
 import type { PlaylistTrack, Playlist, Track } from '~/types'
 
 import { useI18n } from 'vue-i18n'
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { useStore } from '~/store'
 
 import axios from 'axios'
