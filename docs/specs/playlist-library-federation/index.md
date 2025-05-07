@@ -2,8 +2,8 @@
 
 ### The Issue
 
-- Has a user I want to share a list of tracks privately to my friends
-- Has a user I want to have a single container to curate my content (not playlist and libraries, only playlists)
+- As a user I want to share a list of tracks privately to my friends
+- As a user I want to have a single container to curate my content (not playlist and libraries, only playlists)
 
 ### Proposed Solution
 
