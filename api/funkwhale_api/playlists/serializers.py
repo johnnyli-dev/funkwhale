@@ -72,10 +72,8 @@ class PlaylistSerializer(serializers.ModelSerializer):
         ):
             actor = self.context["request"].user.actor
             lib_qs = obj.library.received_follows.filter(actor=actor)
-            logger.info(f"lib_qs is {str(lib_qs)}")
 
             if lib_qs.exists():
-                logger.info(f"lib_qs exiiiiiist {str(lib_qs[0].approved)}")
                 if lib_qs[0].approved is None:
                     return False
                 else:
