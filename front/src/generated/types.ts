@@ -2288,7 +2288,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_playlist_artits"];
+        get: operations["get_playlist_artists"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5281,7 +5281,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_playlist_artits_2"];
+        get: operations["get_playlist_artists_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -14304,7 +14304,7 @@ export interface operations {
             };
         };
     };
-    get_playlist_artits: {
+    get_playlist_artists: {
         parameters: {
             query?: {
                 format?: "json" | "xspf";
@@ -21305,7 +21305,7 @@ export interface operations {
             };
         };
     };
-    get_playlist_artits_2: {
+    get_playlist_artists_2: {
         parameters: {
             query?: {
                 format?: "json" | "xspf";
