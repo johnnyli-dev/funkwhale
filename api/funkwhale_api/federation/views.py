@@ -726,7 +726,6 @@ class PlaylistViewSet(
     FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet
 ):
     authentication_classes = [authentication.SignatureAuthentication]
-    permission_classes = [common_permissions.PrivacyLevelPermission]
     renderer_classes = renderers.get_ap_renderers()
     queryset = playlists_models.Playlist.objects.local().select_related("actor")
     serializer_class = serializers.PlaylistCollectionSerializer
@@ -759,7 +758,6 @@ class PlaylistTrackViewSet(
     FederationMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet
 ):
     authentication_classes = [authentication.SignatureAuthentication]
-    permission_classes = [common_permissions.PrivacyLevelPermission]
     renderer_classes = renderers.get_ap_renderers()
     queryset = playlists_models.PlaylistTrack.objects.local().select_related("actor")
     serializer_class = serializers.PlaylistTrackSerializer
@@ -767,6 +765,8 @@ class PlaylistTrackViewSet(
 
     def retrieve(self, request, *args, **kwargs):
         plt = self.get_object()
+        if not has_playlist_access(request, plt.playlist):
+            return response.Response(status=403)
         if utils.should_redirect_ap_to_html(request.headers.get("accept")):
             return redirect_to_html(plt.get_absolute_url())
 
