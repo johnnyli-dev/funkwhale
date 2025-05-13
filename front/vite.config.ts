@@ -65,7 +65,8 @@ export default defineConfig(({ mode }) => ({
     port: +(process.env.VUE_PORT ?? 8080),
     watch: {
       usePolling: true
-    }
+    },
+    allowedHosts: ['.funkwhale.test']
   },
   resolve: {
     alias: [
