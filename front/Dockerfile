@@ -13,7 +13,7 @@ COPY src /app/src
 COPY index.html pwa-manifest.json tsconfig.json vite.config.ts /app/
 RUN yarn build:deployment
 
-FROM nginx:1.23.4-alpine AS production
+FROM nginx:1.28.0-alpine AS production
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY docker/funkwhale.conf.template /etc/nginx/templates/default.conf.template
