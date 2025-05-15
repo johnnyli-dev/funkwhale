@@ -1,11 +1,11 @@
 @charset "utf-8";
-@import "base/index";
-@import "inc/theme.scss";
-@import "font";
-@import "colors";
+@use "base/index";
+@use "inc/theme.scss";
+@use "font";
+@use "colors";
 
 html, body {
-  font-family: $font-main;
+  font-family: theme.$font-main;
   font-size: 16px;
   margin: 0;
 }

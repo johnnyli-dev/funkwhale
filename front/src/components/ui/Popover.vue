@@ -159,5 +159,5 @@ watch(isOpen, (isOpen) => {
 </template>
 
 <style lang="scss">
-@import './popover.scss'
+@use './popover.scss'
 </style>

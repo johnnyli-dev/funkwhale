@@ -3,5 +3,5 @@
 
 .theme-dark {
   $fwVars: meta.module-variables("vars");
-  @import "../../_css_vars.scss";
+  @use "../../_css_vars.scss";
 }

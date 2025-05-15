@@ -21,5 +21,5 @@ const { container = true } = defineProps<{ container?: boolean }>()
 </template>
 
 <style lang="scss">
-@import './loader.scss'
+@use './loader.scss'
 </style>

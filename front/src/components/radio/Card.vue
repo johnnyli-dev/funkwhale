@@ -41,5 +41,5 @@ const { radio, small, ...cardProps } = defineProps<{
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@use './style.scss'
 </style>

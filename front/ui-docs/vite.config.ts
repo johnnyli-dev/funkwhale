@@ -20,9 +20,9 @@ export default defineConfig({
       scss: {
         additionalData: `
           $docs: ${!!process.env.VP_DOCS};
-          @import "~/style/inc/theme.scss";
-          @import "~/style/inc/docs.scss";
-          @import "~/style/funkwhale.scss";
+          @use "~/style/inc/theme.scss";
+          @use "~/style/inc/docs.scss";
+          @use "~/style/funkwhale.scss";
         `
       }
     }

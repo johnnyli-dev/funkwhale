@@ -21,5 +21,5 @@ defineProps<{
 </template>
 
 <style lang="scss">
-@import './options.scss'
+@use './options.scss'
 </style>

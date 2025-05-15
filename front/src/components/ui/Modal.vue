@@ -148,5 +148,5 @@ onKeyboardShortcut('escape', () => { isOpen.value = false })
 </template>
 
 <style lang="scss">
-@import './modal.scss'
+@use './modal.scss'
 </style>
