@@ -208,7 +208,7 @@ const categories = computed(() => [
       object_uri: trimmedQuery.value
     }
   }
-] as const satisfies {
+] as const satisfies readonly {
   type: Category
   label: string
   post?: true

@@ -301,7 +301,6 @@ const showUploadDetailModal = ref(false)
       >
         <Slider
           v-model="globalPrivacyLevel"
-          :disabled="selectedItems.length === 0 ? true : undefined"
           :options="options"
           :label="`Privacy level (${ selectedItems.length } items)`"
         />

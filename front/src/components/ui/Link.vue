@@ -14,7 +14,7 @@ const props = defineProps<{
   thinFont?: true
 
   icon?: string;
-  round?: true;
+  round?: boolean;
 
   autofocus? : boolean
   forceUnderline? : true
