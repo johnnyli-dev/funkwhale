@@ -55,5 +55,5 @@ watchEffect(() => {
 </template>
 
 <style lang="scss">
-@import './toc.scss'
+@use './toc.scss'
 </style>

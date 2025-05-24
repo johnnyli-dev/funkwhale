@@ -63,5 +63,5 @@ watch(tabs, () => {
 </template>
 
 <style lang="scss">
-@import './tabs.scss'
+@use './tabs.scss'
 </style>

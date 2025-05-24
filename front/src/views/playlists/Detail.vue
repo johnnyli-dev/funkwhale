@@ -222,7 +222,7 @@ const shuffle = () => {}
       />
       <playlist-dropdown
         :playlist="playlist"
-        @import="fetchData"
+        @use="fetchData"
       />
     </Layout>
   </Header>

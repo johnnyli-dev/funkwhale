@@ -69,5 +69,5 @@ const profileParams = computed(() => {
 </template>
 
 <style lang="scss">
-@import './activity.scss'
+@use './activity.scss'
 </style>

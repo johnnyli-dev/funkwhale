@@ -179,5 +179,5 @@ watch(page, (_) => {
 </template>
 
 <style lang="scss">
-@import './pagination.scss'
+@use './pagination.scss'
 </style>

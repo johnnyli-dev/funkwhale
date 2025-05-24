@@ -156,7 +156,7 @@ const model = defineModel<string|number>({ required: true })
 </template>
 
 <style lang="scss">
-@import './input.scss';
+@use './input.scss';
 
 input[type=number]::-webkit-inner-spin-button {
     opacity: 1;

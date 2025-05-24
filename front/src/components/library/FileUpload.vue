@@ -589,7 +589,7 @@ const isServerDisclosureOpen = ref(false)
         v-model="fsPath"
         :loading="isLoadingFs"
         :data="fsStatus"
-        @import="importFs"
+        @use="importFs"
       />
       <template v-if="fsStatus && fsStatus.import">
         <h3 class="ui header">

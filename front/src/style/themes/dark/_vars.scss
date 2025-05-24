@@ -30,4 +30,4 @@ $secondary-menu-active-item-color: $text-color;
 $segment-background: $light-background-color;
 $table-background: $input-background;
 
-@import "../../_vars";
+@use "../../_vars";

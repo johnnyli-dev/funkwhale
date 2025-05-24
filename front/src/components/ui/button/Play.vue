@@ -15,5 +15,5 @@ const play = defineEmits(['play'])
 </template>
 
 <style lang="scss">
-@import './play.scss';
+@use './play.scss';
 </style>

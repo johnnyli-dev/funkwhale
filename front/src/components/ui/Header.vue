@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ComponentProps } from 'vue-component-type-helpers'
+import { computed } from 'vue'
 
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
@@ -15,7 +16,7 @@ const props = defineProps<{
   alignLeft?: boolean
   action?: { text: string } & (ComponentProps<typeof Link> | ComponentProps<typeof Button>)
   icon?: string
-  noGap?: false
+  noGap?: boolean
 } & {
   [H in `h${ '1' | '2' | '3' | '4' | '5' | '6' }`]? : string
 } & {
@@ -23,6 +24,13 @@ const props = defineProps<{
 } & {
   [Operation in 'expand' | 'collapse']?: () => void
 }>()
+
+const noGap = computed(() => {
+  const noGapValue = (props as { noGap?: boolean }).noGap
+  return noGapValue === true
+})
+
+const gap8 = computed(() => !noGap.value)
 </script>
 
 <template>
@@ -36,8 +44,8 @@ const props = defineProps<{
     </div>
     <Layout
       stack
-      :gap-8="!(props.noGap as boolean)"
-      :no-gap="props.noGap"
+      :gap-8="gap8"
+      :no-gap="noGap"
       style="flex-grow: 1;"
     >
       <Layout

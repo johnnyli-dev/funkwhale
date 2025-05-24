@@ -28,7 +28,7 @@ const defaultAvatarStyle = computed(() => ({ backgroundColor: `#${userColor.valu
 
 <template>
   <Link
-    :to="user"
+    :to="{name: 'profile.overview', params: {username: user.full_username}}"
     :title="user.full_username"
     class="username"
     :solid="!discrete"

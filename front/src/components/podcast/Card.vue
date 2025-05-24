@@ -27,5 +27,5 @@ const timeAgo = useTimeAgo(new Date(podcast.artist?.modification_date ?? new Dat
 </template>
 
 <style lang="scss">
-@import './style.scss'
+@use './style.scss'
 </style>

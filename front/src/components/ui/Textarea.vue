@@ -362,5 +362,5 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-@import './textarea.scss';
+@use './textarea.scss';
 </style>

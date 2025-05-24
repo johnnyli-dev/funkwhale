@@ -32,5 +32,5 @@ const props = defineProps<Props>()
 </template>
 
 <style lang="scss">
-@import './alert.scss'
+@use './alert.scss'
 </style>
