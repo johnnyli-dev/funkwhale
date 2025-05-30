@@ -245,7 +245,7 @@ const updatePage = (page: number) => {
       <Loader v-if="isLoading" />
 
       <!-- For each item, build a row -->
-<!-- 
+      <!-- 
       <track-mobile-row
         v-for="(track, index) in allTracks"
         :key="track.id"
