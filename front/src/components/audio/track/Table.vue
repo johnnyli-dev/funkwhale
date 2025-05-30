@@ -245,7 +245,7 @@ const updatePage = (page: number) => {
       <Loader v-if="isLoading" />
 
       <!-- For each item, build a row -->
-
+<!-- 
       <track-mobile-row
         v-for="(track, index) in allTracks"
         :key="track.id"
@@ -258,7 +258,7 @@ const updatePage = (page: number) => {
         :is-artist="isArtist"
         :is-album="isAlbum"
         :is-podcast="isPodcast"
-      />
+      /> -->
       <Pagination
         v-if="paginateResults"
         :pages="paginateBy"
