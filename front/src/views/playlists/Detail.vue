@@ -94,7 +94,7 @@ const loadMoreTracks = async () => {
       // Update pagination metadata
       nextPage.value = response.data.next;
     } catch (error) {
-      console.error("Error loading more tracks:", error);
+      useErrorHandler(error as Error)
     } finally {
       isLoadingMoreTracks.value = false; // Reset loading state
     }
@@ -265,7 +265,12 @@ const shuffle = () => {}
         :tracks="tracks"
         :unique="false"
       />
-      <Button v-if="nextPage" @click="loadMoreTracks" primary  :is-loading="isLoadingMoreTracks">
+      <Button
+        v-if="nextPage"
+        primary
+        :is-loading="isLoadingMoreTracks"
+        @click="loadMoreTracks"
+      >
         {{ t('views.playlists.Detail.button.loadMoreTracks') }}
       </Button>
     </template>
