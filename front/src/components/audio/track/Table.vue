@@ -271,6 +271,7 @@ function openTrackModal(track: Track, index: number) {
         :is-podcast="isPodcast"
         @open-modal="openTrackModal"
       />
+      <!-- TODO: Replace with <PlayButton :dropdown-only="true"> after its display is fixed for mobile -->
       <track-modal
         v-if="modalTrack"
         v-model:show="showTrackModal"

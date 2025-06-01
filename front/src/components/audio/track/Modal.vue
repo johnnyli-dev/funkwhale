@@ -94,6 +94,7 @@ const labels = computed(() => ({
 </script>
 
 <template>
+  <!-- TODO: Delete this file after this modal is replaced with playbutton dropdown-only popover -->
   <Modal
     v-model="show"
     :title="track.title"

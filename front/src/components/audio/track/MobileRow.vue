@@ -128,6 +128,7 @@ const actionsButtonLabel = computed(() => t('components.audio.track.MobileRow.bu
       ]"
       :track="track"
     />
+    <!-- TODO: Replace with <PlayButton :dropdown-only="true"> after its display is fixed for mobile -->
     <Button
       :aria-label="actionsButtonLabel"
       icon="bi-three-dots-vertical"
