@@ -147,7 +147,7 @@ const actionsButtonLabel = computed(() => t('components.audio.track.MobileRow.bu
       <i class="ellipsis large vertical icon" />
     </div>
     <track-modal
-      v-model:show="showTrackModal"
+      v-if="showTrackModal"
       :track="track"
       :index="index"
       :is-artist="isArtist"

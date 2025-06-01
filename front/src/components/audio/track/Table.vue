@@ -245,20 +245,19 @@ const updatePage = (page: number) => {
       <Loader v-if="isLoading" />
 
       <!-- For each item, build a row -->
-      <!-- 
+
       <track-mobile-row
         v-for="(track, index) in allTracks"
         :key="track.id"
         :track="track"
         :index="index"
-        :tracks="allTracks"
         :show-position="showPosition"
         :show-art="showArt"
         :show-duration="showDuration"
         :is-artist="isArtist"
         :is-album="isAlbum"
         :is-podcast="isPodcast"
-      /> -->
+      />
       <Pagination
         v-if="paginateResults"
         :pages="paginateBy"
