@@ -359,22 +359,6 @@ CONTEXTS = [
             }
         },
     },
-    {
-        "shortId": "MB",
-        "contextUrl": None,
-        "documentUrl": "http://musicbrainz.org/ns/mmd-1.0#",
-        "document": {
-            "@context": {
-                "mb": "http://musicbrainz.org/ns/mmd-1.0#",
-                "schema": "http://schema.org#",
-                "Recording": "schema:MusicRecording",
-                "name": "schema:name",
-                "duration": "schema:duration",
-                "@id": "@id",
-                "@type": "@type",
-            },
-        },
-    },
 ]
 
 CONTEXTS_BY_ID = {c["shortId"]: c for c in CONTEXTS}
@@ -408,4 +392,3 @@ SEC = NS(CONTEXTS_BY_ID["SEC"])
 FW = NS(CONTEXTS_BY_ID["FW"])
 SC = NS(CONTEXTS_BY_ID["SC"])
 LITEPUB = NS(CONTEXTS_BY_ID["LITEPUB"])
-MB = NS(CONTEXTS_BY_ID["MB"])
