@@ -414,6 +414,7 @@ class Fetch(models.Model):
             contexts.AS.Application: [serializers.ActorSerializer],
             # for mb the key must be the api namespace
             "recordings": [musicbrainz_serializers.RecordingSerializer],
+            "releases": [musicbrainz_serializers.ReleaseSerializer],
         }
 
     @property
