@@ -482,10 +482,13 @@ def musicbrainz_metadata_handler(type_, id):
         else:
             return obj
 
+    if type_ == "recordings":
+        includes = ["tags", "artists", "releases"]
+    elif type_ == "releases":
+        includes = ["tags", "artists", "recordings"]
+
     result = replace_hyphens_in_keys(
-        getattr(musicbrainz.api, type_).get(
-            id=id, includes=["tags", "artists", "releases"]
-        )
+        getattr(musicbrainz.api, type_).get(id=id, includes=includes)
     )
 
     existing = (
@@ -535,7 +538,7 @@ def third_party_fetch(fetch_obj):
         type_, id = type_and_id_from_third_party[service](fetch_obj)
         logger.debug("Parsed URL %s into type %s and id %s", url, type_, id)
     except ValueError as e:
-        return error("url_parse_error", message=e.message)
+        return error("url_parse_error", message=str(e))
 
     try:
         result, existing = metadata_from_third_party_[service](type_, id)
@@ -585,6 +588,7 @@ def third_party_fetch(fetch_obj):
     fetch_obj.object = obj
     fetch_obj.status = "finished"
     fetch_obj.fetch_date = timezone.now()
+    # to do : trigger third party download ?
     return fetch_obj.save(
         update_fields=["fetch_date", "status", "object_id", "object_content_type"]
     )
