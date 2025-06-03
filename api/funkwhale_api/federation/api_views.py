@@ -1,3 +1,5 @@
+from urllib.parse import urlparse
+
 import requests.exceptions
 from django.conf import settings
 from django.db import transaction
@@ -252,11 +254,18 @@ class FetchViewSet(
         if fetch.status == "finished":
             # a duplicate was returned, no need to fetch again
             return
-        if settings.FEDERATION_SYNCHRONOUS_FETCH:
-            tasks.fetch(fetch_id=fetch.pk)
+
+        parsed_url = urlparse(fetch.url)
+        domain = parsed_url.netloc
+        if domain in fetch.supported_services:
+            tasks.third_party_fetch(fetch_id=fetch.pk)
             fetch.refresh_from_db()
         else:
-            common_utils.on_commit(tasks.fetch.delay, fetch_id=fetch.pk)
+            if settings.FEDERATION_SYNCHRONOUS_FETCH:
+                tasks.fetch(fetch_id=fetch.pk)
+                fetch.refresh_from_db()
+            else:
+                common_utils.on_commit(tasks.fetch.delay, fetch_id=fetch.pk)
 
 
 class DomainViewSet(
