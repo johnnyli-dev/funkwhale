@@ -2,6 +2,8 @@ import datetime
 import json
 import logging
 import os
+import uuid
+from urllib.parse import urlparse
 
 import requests
 from django.conf import settings
@@ -13,6 +15,7 @@ from django.utils import timezone
 from dynamic_preferences.registries import global_preferences_registry
 from requests.exceptions import RequestException
 
+from funkwhale_api import musicbrainz
 from funkwhale_api.audio import models as audio_models
 from funkwhale_api.common import models as common_models
 from funkwhale_api.common import preferences, session
@@ -449,6 +452,137 @@ def fetch(fetch_obj):
                         max_pages=settings.FEDERATION_COLLECTION_MAX_PAGES - 1,
                         is_page=True,
                     )
+
+    fetch_obj.object = obj
+    fetch_obj.status = "finished"
+    fetch_obj.fetch_date = timezone.now()
+    return fetch_obj.save(
+        update_fields=["fetch_date", "status", "object_id", "object_content_type"]
+    )
+
+
+def musicbrainz_type_handler(fetch):
+    url = fetch.url
+    path_parts = urlparse(url).path.strip("/").split("/")
+    type_ = path_parts[0] + "s"
+    mbid = path_parts[1]
+    try:
+        uuid.UUID(mbid)
+    except ValueError:
+        raise ValueError(f"could no get mbid from url {url}")
+    return type_, mbid
+
+
+def musicbrainz_metadata_handler(type_, id):
+    def replace_hyphens_in_keys(obj):
+        if isinstance(obj, dict):
+            return {
+                k.replace("-", "_"): replace_hyphens_in_keys(v) for k, v in obj.items()
+            }
+        elif isinstance(obj, list):
+            return [replace_hyphens_in_keys(item) for item in obj]
+        else:
+            return obj
+
+    result = replace_hyphens_in_keys(
+        getattr(musicbrainz.api, type_).get(
+            id=id, includes=["tags", "artists", "releases"]
+        )
+    )
+
+    existing = (
+        music_models.Track.objects.filter(mbid=id).first()
+        if music_models.Track.objects.filter(mbid=id).exists()
+        else None
+    )
+    return result, existing
+
+
+type_and_id_from_third_party = {"musicbrainz.org": musicbrainz_type_handler}
+metadata_from_third_party_ = {"musicbrainz.org": musicbrainz_metadata_handler}
+
+
+@celery.app.task(name="third_party_fetch")
+@transaction.atomic
+@celery.require_instance(
+    models.Fetch.objects.filter(status="pending").select_related("actor"),
+    "fetch_obj",
+    "fetch_id",
+)
+def third_party_fetch(fetch_obj):
+    def error(code, **kwargs):
+        fetch_obj.status = "errored"
+        fetch_obj.fetch_date = timezone.now()
+        fetch_obj.detail = {"error_code": code}
+        fetch_obj.detail.update(kwargs)
+        fetch_obj.save(update_fields=["fetch_date", "status", "detail"])
+
+    def check_url(url):
+        if not url.startswith("webfinger://"):
+            payload, updated = mrf.inbox.apply({"id": url})
+            if not payload:
+                return error("blocked", message="Blocked by MRF")
+
+        parsed_url = urlparse(url)
+        service = parsed_url.netloc
+        if service not in fetch_obj.supported_services:
+            return error("invalid_url", message=f"Unsupported domain {service}")
+        return service
+
+    url = fetch_obj.url
+    actor = fetch_obj.actor
+    service = check_url(url)
+
+    try:
+        type_, id = type_and_id_from_third_party[service](fetch_obj)
+        logger.debug("Parsed URL %s into type %s and id %s", url, type_, id)
+    except ValueError as e:
+        return error("url_parse_error", message=e.message)
+
+    try:
+        result, existing = metadata_from_third_party_[service](type_, id)
+        logger.debug(
+            f"Remote answered with {result} and we found {existing} in database"
+        )
+    except requests.exceptions.HTTPError as e:
+        return error(
+            "http",
+            status_code=e.response.status_code if e.response else None,
+            message=e.response.text,
+        )
+    except requests.exceptions.Timeout:
+        return error("timeout")
+    except requests.exceptions.ConnectionError as e:
+        return error("connection", message=str(e))
+    except requests.RequestException as e:
+        return error("request", message=str(e))
+    except Exception as e:
+        return error("unhandled", message=str(e))
+
+    try:
+        serializer_classes = fetch_obj.serializers.get(type_)
+    except (KeyError, AttributeError):
+        fetch_obj.status = "skipped"
+        fetch_obj.fetch_date = timezone.now()
+        fetch_obj.detail = {"reason": "unhandled_type", "type": type_}
+        return fetch_obj.save(update_fields=["fetch_date", "status", "detail"])
+
+    serializer = None
+    for serializer_class in serializer_classes:
+        serializer = serializer_class(
+            existing, data=result, context={"fetch_actor": actor}
+        )
+        if not serializer.is_valid():
+            continue
+        else:
+            break
+    if serializer.errors:
+        return error("validation", validation_errors=serializer.errors)
+    try:
+        obj = serializer.save()
+    except Exception as e:
+        error("save", message=str(e))
+        raise
 
     fetch_obj.object = obj
     fetch_obj.status = "finished"

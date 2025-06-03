@@ -18,6 +18,7 @@ from funkwhale_api.common import session
 from funkwhale_api.common import utils as common_utils
 from funkwhale_api.common import validators as common_validators
 from funkwhale_api.music import utils as music_utils
+from funkwhale_api.musicbrainz import serializers as musicbrainz_serializers
 
 from . import utils as federation_utils
 
@@ -411,7 +412,13 @@ class Fetch(models.Model):
             contexts.AS.Organization: [serializers.ActorSerializer],
             contexts.AS.Service: [serializers.ActorSerializer],
             contexts.AS.Application: [serializers.ActorSerializer],
+            # for mb the key must be the api namespace
+            "recordings": [musicbrainz_serializers.RecordingSerializer],
         }
+
+    @property
+    def supported_services(self):
+        return ["musicbrainz.org"]
 
 
 class InboxItem(models.Model):
