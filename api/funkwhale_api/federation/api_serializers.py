@@ -13,7 +13,9 @@ from funkwhale_api.audio import models as audio_models
 from funkwhale_api.audio import serializers as audio_serializers
 from funkwhale_api.common import serializers as common_serializers
 from funkwhale_api.music import models as music_models
+from funkwhale_api.music import serializers as music_serializers
 from funkwhale_api.playlists import models as playlists_models
+from funkwhale_api.playlists import serializers as playlist_serializers
 from funkwhale_api.users import serializers as users_serializers
 
 from . import filters, models
@@ -197,9 +199,18 @@ OBJECT_SERIALIZER_MAPPING = {
     music_models.Artist: federation_serializers.ArtistSerializer,
     music_models.Album: federation_serializers.AlbumSerializer,
     music_models.Track: federation_serializers.TrackSerializer,
+    music_models.Library: federation_serializers.LibrarySerializer,
     models.Actor: federation_serializers.APIActorSerializer,
     audio_models.Channel: audio_serializers.ChannelSerializer,
     playlists_models.Playlist: federation_serializers.PlaylistSerializer,
+}
+OBJECT_MUSIC_SERIALIZER_MAPPING = {
+    music_models.Artist: music_serializers.ArtistSerializer,
+    music_models.Album: music_serializers.AlbumSerializer,
+    music_models.Track: music_serializers.TrackSerializer,
+    models.Actor: federation_serializers.APIActorSerializer,
+    audio_models.Channel: audio_serializers.ChannelSerializer,
+    playlists_models.Playlist: playlist_serializers.PlaylistSerializer,
 }
 
 
@@ -283,6 +294,9 @@ class FetchSerializer(serializers.ModelSerializer):
             return value
         return f"webfinger://{value}"
 
+    # to do : this is incomplete, schema conflict because
+    # federation serializers have the same name than musi serializer -> upgrade fed serializers to new names
+    # and add the new object here
     @extend_schema_field(
         {
             "oneOf": [
@@ -300,7 +314,12 @@ class FetchSerializer(serializers.ModelSerializer):
         if obj is None:
             return None
 
-        serializer_class = OBJECT_SERIALIZER_MAPPING.get(type(obj))
+        media_type = self.context.get("media_type")
+
+        if media_type == "application/activity+json":
+            serializer_class = OBJECT_SERIALIZER_MAPPING.get(type(obj))
+        else:
+            serializer_class = OBJECT_MUSIC_SERIALIZER_MAPPING.get(type(obj))
         if serializer_class:
             return serializer_class(obj).data
         return None

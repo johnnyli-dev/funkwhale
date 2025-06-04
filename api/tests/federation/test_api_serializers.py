@@ -173,7 +173,12 @@ def test_fetch_serializer_with_object(
         "actor": serializers.APIActorSerializer(fetch.actor).data,
     }
 
-    assert api_serializers.FetchSerializer(fetch).data == expected
+    assert (
+        api_serializers.FetchSerializer(
+            fetch, context={"media_type": "application/activity+json"}
+        ).data
+        == expected
+    )
 
 
 def test_fetch_serializer_unhandled_obj(factories, to_api_date):
