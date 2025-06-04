@@ -10590,6 +10590,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/activity+json": components["schemas"]["Fetch"];
                     "application/json": components["schemas"]["Fetch"];
                 };
             };
@@ -10612,6 +10613,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/activity+json": components["schemas"]["Fetch"];
                     "application/json": components["schemas"]["Fetch"];
                 };
             };
@@ -17537,6 +17539,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/activity+json": components["schemas"]["Fetch"];
                     "application/json": components["schemas"]["Fetch"];
                 };
             };
@@ -17559,6 +17562,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/activity+json": components["schemas"]["Fetch"];
                     "application/json": components["schemas"]["Fetch"];
                 };
             };

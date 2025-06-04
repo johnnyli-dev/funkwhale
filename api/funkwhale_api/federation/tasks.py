@@ -452,7 +452,6 @@ def fetch(fetch_obj):
                         max_pages=settings.FEDERATION_COLLECTION_MAX_PAGES - 1,
                         is_page=True,
                     )
-
     fetch_obj.object = obj
     fetch_obj.status = "finished"
     fetch_obj.fetch_date = timezone.now()

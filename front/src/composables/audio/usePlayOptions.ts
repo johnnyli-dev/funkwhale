@@ -210,13 +210,19 @@ export default (props: PlayOptionsProps) => {
   if (!id) {
     throw new Error("Library id not found in response.");
   }
-  const fetchResponse = await axios.post('federation/fetches',
-    { object: id }
+  const fetchResponse = await axios.post(
+    'federation/fetches',
+    { object_uri: id },
+    {
+      headers: {
+        Accept: 'application/activity+json'
+      }
+    }
   );
 
   const response = await axios.post(
     'federation/follows/library',
-    { target: fetchResponse.data.object.uuid }
+    { target: fetchResponse.data.object.id.split('/').pop() }
   );
 
   return response;

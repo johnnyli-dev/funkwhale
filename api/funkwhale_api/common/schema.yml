@@ -2462,6 +2462,9 @@ paths:
       responses:
         '201':
           content:
+            application/activity+json:
+              schema:
+                $ref: '#/components/schemas/Fetch'
             application/json:
               schema:
                 $ref: '#/components/schemas/Fetch'
@@ -2484,6 +2487,9 @@ paths:
       responses:
         '200':
           content:
+            application/activity+json:
+              schema:
+                $ref: '#/components/schemas/Fetch'
             application/json:
               schema:
                 $ref: '#/components/schemas/Fetch'
@@ -11972,6 +11978,9 @@ paths:
       responses:
         '201':
           content:
+            application/activity+json:
+              schema:
+                $ref: '#/components/schemas/Fetch'
             application/json:
               schema:
                 $ref: '#/components/schemas/Fetch'
@@ -11994,6 +12003,9 @@ paths:
       responses:
         '200':
           content:
+            application/activity+json:
+              schema:
+                $ref: '#/components/schemas/Fetch'
             application/json:
               schema:
                 $ref: '#/components/schemas/Fetch'

@@ -7,10 +7,13 @@ from django.db.models import Count, Q
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import decorators, mixins, permissions, response, viewsets
 from rest_framework.exceptions import NotFound as RestNotFound
+from rest_framework.negotiation import DefaultContentNegotiation
+from rest_framework.renderers import JSONRenderer
 
 from funkwhale_api.common import preferences
 from funkwhale_api.common import utils as common_utils
 from funkwhale_api.common.permissions import ConditionalAuthentication
+from funkwhale_api.common.renderers import ActivityStreamRenderer
 from funkwhale_api.music import models as music_models
 from funkwhale_api.music import serializers as music_serializers
 from funkwhale_api.music import views as music_views
@@ -245,9 +248,23 @@ class FetchViewSet(
     serializer_class = api_serializers.FetchSerializer
     permission_classes = [permissions.IsAuthenticated]
     throttling_scopes = {"create": {"authenticated": "fetch"}}
+    renderer_classes = [ActivityStreamRenderer, JSONRenderer]
 
     def get_queryset(self):
         return super().get_queryset().filter(actor=self.request.user.actor)
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+
+        negotiator = DefaultContentNegotiation()
+        try:
+            renderer, media_type = negotiator.select_renderer(
+                self.request, self.get_renderers()
+            )
+            context["media_type"] = media_type
+        except Exception:
+            context["media_type"] = None
+        return context
 
     def perform_create(self, serializer):
         fetch = serializer.save(actor=self.request.user.actor)
