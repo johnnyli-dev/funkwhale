@@ -304,7 +304,9 @@ const resetField = (fieldId: string) => {
         </template>
         <template v-else-if="fieldConfig.type === 'tags'">
           <Pills
+            v-for="version in [JSON.stringify(values[fieldConfig.id])]"
             :id="fieldConfig.id"
+            :key="version"
             :get="model => { values[fieldConfig.id] = model.currents.map(({ label }) => label) }"
             :set="model => ({
               ...model,
