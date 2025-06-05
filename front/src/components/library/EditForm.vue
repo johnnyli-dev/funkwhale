@@ -255,7 +255,7 @@ const resetField = (fieldId: string) => {
             :id="fieldConfig.id"
             v-model="values[fieldConfig.id]"
             :type="fieldConfig.inputType || 'text'"
-            :required="fieldConfig.required"
+            :required="fieldConfig.required || undefined"
             :name="fieldConfig.id"
             :label="fieldConfig.label"
           />
