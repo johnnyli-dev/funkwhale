@@ -366,6 +366,7 @@ const resetField = (fieldId: string) => {
           {{ t('components.library.EditForm.button.suggest') }}
         </span>
       </Button>
+      <Spacer />
     </form>
   </Layout>
 </template>
