@@ -303,17 +303,16 @@ const resetField = (fieldId: string) => {
           </attachment-input>
         </template>
         <template v-else-if="fieldConfig.type === 'tags'">
-          <!-- TODO: Make Tags work -->
           <Pills
             :id="fieldConfig.id"
-            ref="tags"
             :get="model => { values[fieldConfig.id] = model.currents.map(({ label }) => label) }"
             :set="model => ({
               ...model,
+              others: [],
               currents: (values[fieldConfig.id] as string[]).map(tag => ({ type: 'custom' as const, label: tag })),
             })"
             :label="fieldConfig.label"
-            required="fieldConfig.required"
+            :required="fieldConfig.required"
           >
             <Button
               icon="bi-x"
