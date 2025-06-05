@@ -153,6 +153,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         :get="model => { tags = model.currents.map(({ label }) => label) }"
         :set="model => ({
           ...model,
+          others: [],
           currents: tags.map(tag => ({ type: 'custom' as const, label: tag })),
         })"
         :label="t('components.library.Artists.label.tags')"

@@ -237,6 +237,7 @@ const showCreateModal = ref(false)
         :get="model => { tags = model.currents.map(({ label }) => label) }"
         :set="model => ({
           ...model,
+          others: [],
           currents: tags.map(tag => ({ type: 'custom' as const, label: tag })),
         })"
         :label="t('components.library.Podcasts.label.tags')"
