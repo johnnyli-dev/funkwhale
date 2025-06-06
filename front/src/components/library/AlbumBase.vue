@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Track, Artist, Library, ArtistCredit } from '~/types'
+import type { Track, Library } from '~/types'
 
 import { momentFormat } from '~/utils/filters'
 import { computed, reactive, ref, watch } from 'vue'
@@ -43,7 +43,7 @@ const props = defineProps<Props>()
 
 const object = computed(() => dataStore.get("album", props.id).value)
 const artistCredit = computed(() => object.value?.artist_credit ?? [])
-const artist = computed(() => dataStore.get("artist", artistCredit.value[0].artist.id))
+
 
 const libraries = ref([] as Library[])
 const paginateBy = ref(50)
@@ -131,7 +131,8 @@ const remove = async () => {
   try {
     await axios.delete(`albums/${object.value?.id}`)
     emit('deleted')
-    router.push({ name: 'library.artists.detail', params: { id: artist.value?.id } })
+    if (artistCredit.value)
+      router.push({ name: 'library.artists.detail', params: { id: artistCredit.value[0].artist.id } })
   } catch (error) {
     useErrorHandler(error as Error)
   }
