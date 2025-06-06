@@ -318,8 +318,8 @@ const resetField = (fieldId: string) => {
             :get="model => { values[fieldConfig.id] = model.currents.map(({ label }) => label) }"
             :set="model => ({
               ...model,
-              others: [],
               currents: (values[fieldConfig.id] as string[]).map(tag => ({ type: 'custom' as const, label: tag })),
+              others: dataStore.tags().value.map(({ name }) => ({ type: 'preset' as const, label: name })),
             })"
             :label="fieldConfig.label"
             :required="fieldConfig.required"
