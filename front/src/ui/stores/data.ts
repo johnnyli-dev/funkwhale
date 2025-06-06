@@ -53,16 +53,16 @@ export const useDataStore
     }
 
     const tagsCache = ref<Tag[]>([])
-    var tagsTimestamp = 0
+    const tagsTimestamp = ref(0)
 
     /**
     * @returns an auto-updating reference to all tags or `[]` if either none are loaded yet, or there was an error
     */
     const tags = () => {
       // Re-fetch if immediate is true or the item is not cached or older than 1 second
-      if (tagsTimestamp< Date.now() - 1000) {
+      if (tagsTimestamp.value < Date.now() - 1000) {
         axios.get<components['schemas']['PaginatedTagList']>('tags/', { params: { page_size: 10000 } }).then(({ data }) => {
-          tagsTimestamp = Date.now();
+          tagsTimestamp.value = Date.now();
           tagsCache.value = data.results;
         });
       }
