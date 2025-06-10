@@ -96,6 +96,7 @@ const pressedKey = (e: KeyboardEvent) => {
   // confirm or cancel
   switch (e.key) {
     case "Enter":
+      confirmed(); canceled (); break;
     case "Tab":
     case "ArrowLeft":
     case "ArrowRight":
