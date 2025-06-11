@@ -399,6 +399,7 @@ class UploadSerializer(serializers.ModelSerializer):
             "import_date",
             "import_status",
             "privacy_level",
+            "third_party_provider",
         ]
 
         read_only_fields = [

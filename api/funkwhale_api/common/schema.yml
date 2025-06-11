@@ -9326,6 +9326,36 @@ paths:
               schema:
                 $ref: '#/components/schemas/UploadForOwner'
           description: ''
+  /api/v1/uploads/trigger-download/:
+    post:
+      operationId: create_upload_trigger_download
+      tags:
+      - uploads
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadForOwnerRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UploadForOwnerRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadForOwnerRequest'
+          application/activity+json:
+            schema:
+              $ref: '#/components/schemas/UploadForOwnerRequest'
+        required: true
+      security:
+      - oauth2: []
+      - ApplicationToken: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadForOwner'
+          description: ''
   /api/v1/users/{username}/:
     put:
       operationId: update_user
@@ -19007,6 +19037,36 @@ paths:
               schema:
                 $ref: '#/components/schemas/UploadForOwner'
           description: ''
+  /api/v2/uploads/trigger-download/:
+    post:
+      operationId: create_upload_trigger_download_2
+      tags:
+      - uploads
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadForOwnerRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UploadForOwnerRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadForOwnerRequest'
+          application/activity+json:
+            schema:
+              $ref: '#/components/schemas/UploadForOwnerRequest'
+        required: true
+      security:
+      - oauth2: []
+      - ApplicationToken: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadForOwner'
+          description: ''
   /api/v2/users/{username}/:
     put:
       operationId: update_user_3
@@ -24767,6 +24827,10 @@ components:
           default: pending
         privacy_level:
           $ref: '#/components/schemas/LibraryPrivacyLevelEnum'
+        third_party_provider:
+          type: string
+          nullable: true
+          maxLength: 100
         import_metadata:
           $ref: '#/components/schemas/ImportMetadataRequest'
         import_reference:
@@ -25908,6 +25972,10 @@ components:
           default: pending
         privacy_level:
           $ref: '#/components/schemas/LibraryPrivacyLevelEnum'
+        third_party_provider:
+          type: string
+          nullable: true
+          maxLength: 100
         import_details:
           readOnly: true
         import_metadata:
@@ -25951,6 +26019,10 @@ components:
           default: pending
         privacy_level:
           $ref: '#/components/schemas/LibraryPrivacyLevelEnum'
+        third_party_provider:
+          type: string
+          nullable: true
+          maxLength: 100
         import_metadata:
           $ref: '#/components/schemas/ImportMetadataRequest'
         import_reference:

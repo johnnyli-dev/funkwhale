@@ -3,7 +3,7 @@ import type { Track, Artist, Album, Playlist, Library, Channel, Actor } from '~/
 import type { components } from '~/generated/types'
 import type { PlayOptionsProps } from '~/composables/audio/usePlayOptions'
 
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import usePlayOptions from '~/composables/audio/usePlayOptions'
 import useReport from '~/composables/moderation/useReport'
@@ -14,6 +14,7 @@ import Button from '~/components/ui/Button.vue'
 import OptionsButton from '~/components/ui/button/Options.vue'
 import Popover from '~/components/ui/Popover.vue'
 import PopoverItem from '~/components/ui/popover/PopoverItem.vue'
+import axios from 'axios'
 
 interface Props extends PlayOptionsProps {
   split?: boolean
@@ -103,10 +104,36 @@ const labels = computed(() => ({
   PlaylistUploadGranted: t('components.audio.PlayButton.button.PlaylistUploadGranted'),
   PlaylistUploadPending:t('components.audio.PlayButton.button.PlaylistUploadPending'),
   PlaylistUploadNotRequest: t('components.audio.PlayButton.button.PlaylistUploadNotRequest'),
-  PlaylistUploadTooltip: t('components.audio.PlayButton.button.PlaylistUploadTooltip')
+  PlaylistUploadTooltip: t('components.audio.PlayButton.button.PlaylistUploadTooltip'),
+  thirdPartyDownload: t('components.audio.PlayButton.button.thirdPartyDownload'),
+  thirdPartyDownloadTooltip: t('components.audio.PlayButton.button.thirdPartyDownload'),
+  thirdPartyDownloadTriggered: t('components.audio.PlayButton.button.thirdPartyDownloadTriggered')
+
   }))
 
 const isOpen = ref(false)
+const uploads = ref<components['schemas']['UploadForOwner'][]>([])
+
+const thirdPartyUpload = computed(() => {
+  if (uploads.value?.find(upload => 'third_party_provider' in upload)) { return false } else { return true }
+})
+
+const triggerThirdPartyHook = async () => {
+  const response = await axios.post(
+    'uploads/trigger-download',
+    { track: props.track?.id }
+  );
+
+  if (response.status === 404) {
+    uploads.value.push({ third_party_upload: "triggered" });
+    return null;
+  } else if (response.status === 200) {
+    console.log("uploads 400  (response.dat ", response.data)
+    uploads.value.push(response.data)
+    return response.data;
+  }
+};
+triggerThirdPartyHook()
 
 const playlistLibraryFollowInfo = computed(() => {
   const playlist = props.playlist;
@@ -246,7 +273,22 @@ const playlistLibraryFollowInfo = computed(() => {
           {{ t('components.audio.PlayButton.button.trackDetails') }}
         </span>
       </PopoverItem>
-
+      <PopoverItem
+        v-if="!playable && thirdPartyUpload"
+        :title="labels.thirdPartyDownloadTooltip"
+        icon="bi-cloud-download"
+        @click.stop.prevent="triggerThirdPartyHook();"
+      >
+        {{ labels.thirdPartyDownload }}
+      </PopoverItem>
+      <PopoverItem
+        v-else-if="!playable && !thirdPartyUpload"
+        :title="labels.thirdPartyDownloadTooltip"
+        :disabled="true"
+        icon="bi-cloud-download"
+      >
+        {{ labels.thirdPartyDownloadTriggered }}
+      </PopoverItem>
       <hr v-if="filterableArtist || Object.keys(getReportableObjects({ track, album, artist, playlist, account, channel })).length > 0">
 
       <PopoverItem

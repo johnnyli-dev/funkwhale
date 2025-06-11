@@ -18,6 +18,7 @@ from rest_framework import views, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
+from config import plugins
 from funkwhale_api.common import decorators as common_decorators
 from funkwhale_api.common import permissions as common_permissions
 from funkwhale_api.common import preferences
@@ -819,6 +820,27 @@ class UploadViewSet(
             ).data,
             status=200,
         )
+
+    @action(methods=["post"], detail=False, url_path="trigger-download")
+    def trigger_download(self, request, *args, **kwargs):
+        qs = self.get_queryset()
+        track = models.Track.objects.get(pk=request.data["track"])
+        actor = utils.get_actor_from_request(self.request)
+        tp_upload = models.Upload.objects.filter(
+            track=track, third_party_provider__isnull=False
+        )
+        if tp_upload.exists():
+            return Response(
+                serializers.UploadSerializer(tp_upload.first()).data,
+                status=200,
+            )
+        if not qs.filter(track=track).exists():
+            plugins.trigger_hook(
+                plugins.TRIGGER_THIRD_PARTY_UPLOAD,
+                track=track,
+                actor=actor,
+            )
+            return Response(status=404)
 
     @action(methods=["post"], detail=False)
     def action(self, request, *args, **kwargs):

@@ -228,7 +228,6 @@ export default (props: PlayOptionsProps) => {
   return response;
 };
 
-
   return {
     playable,
     filterableArtist,
