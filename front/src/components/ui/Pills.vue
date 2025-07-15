@@ -93,15 +93,15 @@ onMounted(() => {
         v-model:others="model.others"
         :cancel="cancel"
         :autofocus="index === nextIndex && nextIndex < model.currents.length"
-        outline
         no-underline
-        :class="[$style.pill, $style[
-          isStatic
-            ? 'static'
-            : model.currents[index].label === ''
-              ? 'empty'
-              : model.currents[index].type
-        ]]"
+        secondary
+        :class="[
+          $style.pill,
+          isStatic ? $style.static
+          : model.currents[index].label === '' ? $style.empty
+            : model.currents[index].type === 'custom' ? $style.custom
+              : $style.preset
+        ]"
         @opened="() => { model = props.set(model); }"
         @closed="() => { sanitize(); }"
         @confirmed="() => { next(index) }"
@@ -134,36 +134,41 @@ onMounted(() => {
 </template>
 
 <style module lang="scss">
-  .pills {
-    >.label {
-      margin-top: -18px;
-      padding-bottom: 8px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    >.list {
-      position: relative;
-
-      // Compensation for round shapes -> https://en.wikipedia.org/wiki/Overshoot_(typography)
-      margin: 0 -4px;
-
-      // padding: 4px;
-      border-radius: 22px;
-
-      gap: 8px;
-      padding: 2px;
-
-      min-height: 36px;
-
-      .empty {
-        flex-grow: 1;
-      }
-    }
-    &:hover:has(select)>.list {
-      box-shadow: inset 0 0 0 4px var(--border-color)
-    }
-    :has(>select:focus) {
-      box-shadow: inset 0 0 0 4px var(--focus-ring-color)
-    }
+.pills {
+  >.label {
+    margin-top: -18px;
+    padding-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
   }
+  >.list {
+    position: relative;
+
+    // Compensation for round shapes -> https://en.wikipedia.org/wiki/Overshoot_(typography)
+    margin: 0 -4px;
+
+    border-radius: 22px;
+
+    gap: 8px;
+    padding: 8px 11px;
+
+    min-height: 36px;
+
+    // Different kinds of pills
+    > .pill {
+        background: transparent !important;
+        border-color: transparent !important;
+    }
+    .empty {
+      flex-grow: 1;
+    }
+
+  }
+  &:hover:has(select)>.list {
+    box-shadow: inset 0 0 0 4px var(--border-color)
+  }
+  :has(>select:focus) {
+    box-shadow: inset 0 0 0 4px var(--focus-ring-color)
+  }
+}
 </style>
