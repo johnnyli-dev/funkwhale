@@ -242,7 +242,7 @@ const showCreateModal = ref(false)
           currents: tags.map(tag => ({ type: 'custom' as const, label: tag })),
         })"
         :label="t('components.library.Podcasts.label.tags')"
-        style="max-width: 150px;"
+        style="max-width: 350px;"
       />
       <Layout
         stack

@@ -180,7 +180,7 @@ const { to: upload } = useModal('upload')
           others: dataStore.tags().value.map(({ name }) => ({ type: 'custom' as const, label: name })),
         })"
         :label="t('components.library.Podcasts.label.tags')"
-        style="max-width: 150px;"
+        style="max-width: 350px;"
       />
       <Layout
         stack
