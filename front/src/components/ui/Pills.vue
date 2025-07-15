@@ -151,7 +151,7 @@ onMounted(() => {
     border-radius: 22px;
 
     gap: 0px;
-    padding: 2.5px 6px;
+    padding: 4.5px 6px;
 
     min-height: 36px;
 
