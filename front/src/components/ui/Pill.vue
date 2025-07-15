@@ -308,7 +308,7 @@ const current = computed(() => (
                 />
               </template>
             </PopoverItem>
-            <hr>
+            <hr v-if="sortedOthers.length > 0" />
 
             <!-- Other items, Sorted by matchingness -->
 
@@ -335,7 +335,7 @@ const current = computed(() => (
               </template>
             </PopoverItem>
 
-            <hr>
+            <hr v-if="cancel || sortedOthers.length > 0" />
 
             <PopoverItem
               v-if="cancel"
