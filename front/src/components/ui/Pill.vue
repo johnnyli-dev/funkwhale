@@ -250,7 +250,6 @@ const current = computed(() => (
       } as const
       : undefined
 ))
-
 </script>
 
 <template>
@@ -359,121 +358,121 @@ const current = computed(() => (
 </template>
 
 <style module lang="scss">
-  .pill {
-    position: relative;
-    display: block;
-    appearance: none;
-    background: transparent;
-    outline: 0px transparent;
-    border: 0px;
+.pill {
+  position: relative;
+  display: block;
+  appearance: none;
+  background: transparent;
+  outline: 0px transparent;
+  border: 0px;
 
-    font-size: 12px;
-    line-height: 16px;
+  font-size: 12px;
+  line-height: 16px;
 
-    border-radius: 100vh;
+  border-radius: 100vh;
 
-    // Negative margins for increased interactive area; visual correction for rounded shape
-    margin: -4 -8px;
-    padding: 4px 4px;
+  // Negative margins for increased interactive area; visual correction for rounded shape
+  margin: -4 -8px;
+  padding: 4px 4px;
 
-    border-radius: 100vh;
+  border-radius: 100vh;
 
-    width: fit-content;
+  width: fit-content;
 
-    > .container {
+  > .container {
 
+    border-radius: inherit;
+
+    > .pill-content {
+      // 1px border
+      padding: 4px 9px;
+      white-space: nowrap;
+      min-width: 56px;
       border-radius: inherit;
 
-      > .pill-content {
-        // 1px border
-        padding: 4px 9px;
-        white-space: nowrap;
-        min-width: 56px;
-        border-radius: inherit;
+      //Works as anchor point for popup
+      position: relative;
 
-        //Works as anchor point for popup
-        position: relative;
-
-        &input {
-          min-width: 44px; flex-basis: 44px;
-        }
-
-        &:focus-visible, &:focus {
-          outline: 1px solid var(--focus-ring-color);
-          outline-offset: 2px;
-        }
-
-        &:has(+.pill-action) {
-          margin-right: -26px;
-          padding-right: 26px;
-        }
+      &input {
+        min-width: 44px; flex-basis: 44px;
       }
 
-      > .pill-image {
-        position: relative;
-        border-radius: inherit;
-        overflow: hidden;
-        height: 26px;
-        aspect-ratio: 1;
-        align-content: center;
-
-        > * {
-          height: 100%;
-          width: 100%;
-        }
-
-        > i.bi {
-          font-size: 18px;
-        }
-
-        > img {
-          object-fit: cover;
-        }
+      &:focus-visible, &:focus {
+        outline: 1px solid var(--focus-ring-color);
+        outline-offset: 2px;
       }
 
-      > .pill-action {
-        position: relative;
-        width: 44px;
-        height: 44px;
-        padding: 9px;
-        margin: -9px;
-        aspect-ratio: 1;
-        border-radius: inherit;
-        overflow: hidden;
-        align-content: center;
-        flex-shrink:0;
+      &:has(+.pill-action) {
+        margin-right: -26px;
+        padding-right: 26px;
+      }
+    }
 
-        > * {
-          height: 100% !important;
-          width: 100% !important;
-          padding: 0 !important;
-        }
+    > .pill-image {
+      position: relative;
+      border-radius: inherit;
+      overflow: hidden;
+      height: 26px;
+      aspect-ratio: 1;
+      align-content: center;
+
+      > * {
+        height: 100%;
+        width: 100%;
       }
 
+      > i.bi {
+        font-size: 18px;
+      }
+
+      > img {
+        object-fit: cover;
+      }
     }
 
-    &:hover:not(.no-underline) {
-      text-decoration: underline;
+    > .pill-action {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      padding: 9px;
+      margin: -9px;
+      aspect-ratio: 1;
+      border-radius: inherit;
+      overflow: hidden;
+      align-content: center;
+      flex-shrink:0;
+
+      > * {
+        height: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
     }
 
-    &[disabled] {
-      font-weight: normal;
-      cursor: default;
-    }
-
-    &.is-focused,
-    &:focus {
-      box-shadow: none !important;
-    }
   }
-  .input {
-    // Position the input label within a 40px high popover item
-    margin: -4px -16px;
-    position: relative;
-    top: -4px;
-    &:has(+* .input-delete-button:hover) input{
-      background: var(--background-color);
-      color: var(--disabled-color) !important;
-    }
+
+  &:hover:not(.no-underline) {
+    text-decoration: underline;
   }
+
+  &[disabled] {
+    font-weight: normal;
+    cursor: default;
+  }
+
+  &.is-focused,
+  &:focus {
+    box-shadow: none !important;
+  }
+}
+.input {
+  // Position the input label within a 40px high popover item
+  margin: -4px -16px;
+  position: relative;
+  top: -4px;
+  &:has(+* .input-delete-button:hover) input{
+    background: var(--background-color);
+    color: var(--disabled-color) !important;
+  }
+}
 </style>
