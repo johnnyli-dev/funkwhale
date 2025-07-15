@@ -96,7 +96,7 @@ const pressedKey = (e: KeyboardEvent) => {
   // confirm or cancel
   switch (e.key) {
     case "Enter":
-      confirmed(); canceled (); break;
+      confirmed(); closed (); break;
     case "Tab":
     case "ArrowLeft":
     case "ArrowRight":
@@ -148,6 +148,11 @@ const confirmed = () => {
   if (previousValue !== currentItem.value)
     emit('confirmed')
 }
+
+const closed = () => {
+  // Close dropdown
+  isEditing.value = false
+};
 
 const sortedOthers = computed(()=>
   otherItems.value && currentItem.value
@@ -368,8 +373,8 @@ const current = computed(() => (
     border-radius: 100vh;
 
     // Negative margins for increased interactive area; visual correction for rounded shape
-    margin: -4px -4px;
-    padding: 0px;
+    margin: -4 -8px;
+    padding: 4px 4px;
 
     border-radius: 100vh;
 
