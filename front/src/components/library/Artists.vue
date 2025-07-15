@@ -159,7 +159,7 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
           others: dataStore.tags().value.map(({ name }) => ({ type: 'custom' as const, label: name })),
         })"
         :label="t('components.library.Artists.label.tags')"
-        style="max-width: 150px;"
+        style="max-width: 350px;"
       />
       <Layout
         stack
