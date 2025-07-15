@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, computed, onMounted } from 'vue'
-import { type ColorProps, type PastelProps, type VariantProps, type RaisedProps, color } from '~/composables/color'
+import { type ColorProps, type PastelProps, type VariantProps, type RaisedProps, type DefaultProps, color } from '~/composables/color'
 
 import Layout from './Layout.vue'
 import Button from './Button.vue'
@@ -23,7 +23,7 @@ const props = defineProps<{
   noUnderline?: true,
   cancel?: string,
   autofocus?: boolean
-} & (PastelProps | ColorProps)
+} & (PastelProps | ColorProps | DefaultProps)
   & VariantProps
   & RaisedProps
 >()
