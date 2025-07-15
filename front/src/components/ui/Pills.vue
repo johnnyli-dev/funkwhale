@@ -94,7 +94,7 @@ onMounted(() => {
         :cancel="cancel"
         :autofocus="index === nextIndex && nextIndex < model.currents.length"
         no-underline
-        secondary
+        v-bind="model.currents[index].label === '' ? {'solid': true, 'default': true} : {'secondary':true}"
         :class="[
           $style.pill,
           isStatic ? $style.static
@@ -109,7 +109,8 @@ onMounted(() => {
         <span
           v-if="isStatic"
           :class="$style['pill-content']"
-        >{{ model.currents[index].label }}</span>
+          >{{ model.currents[index].label }}</span
+        >
         <template
           v-if="model.others && model.currents[index].label !== ''"
           #action
