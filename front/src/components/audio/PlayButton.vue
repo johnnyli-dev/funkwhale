@@ -115,25 +115,25 @@ const isOpen = ref(false)
 const uploads = ref<components['schemas']['UploadForOwner'][]>([])
 
 const thirdPartyUpload = computed(() => {
-  if (uploads.value?.find(upload => 'third_party_provider' in upload)) { return false } else { return true }
+  if (uploads.value?.find(upload => 'third_party_provider' in upload)) { return false } else if (props.track?.uploads.find(upload => 'third_party_provider' in upload)) {return false} else { return true }
 })
 
 const triggerThirdPartyHook = async () => {
+  if (!props.track) {return false}
   const response = await axios.post(
     'uploads/trigger-download',
-    { track: props.track?.id }
+    { track: props.track.id }
   );
 
   if (response.status === 404) {
     uploads.value.push({ third_party_upload: "triggered" });
     return null;
   } else if (response.status === 200) {
-    console.log("uploads 400  (response.dat ", response.data)
+    console.log("uploads 200  (response.dat ", response.data)
     uploads.value.push(response.data)
     return response.data;
   }
 };
-triggerThirdPartyHook()
 
 const playlistLibraryFollowInfo = computed(() => {
   const playlist = props.playlist;

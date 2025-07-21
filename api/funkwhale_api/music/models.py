@@ -527,6 +527,12 @@ class TrackQuerySet(common_models.LocalFromFidQuerySet, models.QuerySet):
             models.Prefetch("uploads", queryset=uploads, to_attr="playable_uploads")
         )
 
+    def with_third_party_uploads(self):
+        uploads = Upload.objects.filter(third_party_provider__isnull=False)
+        return self.prefetch_related(
+            models.Prefetch("uploads", queryset=uploads, to_attr="third_party_uploads")
+        )
+
     def order_for_album(self):
         """
         Order by disc number then position

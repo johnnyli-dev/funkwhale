@@ -440,10 +440,8 @@ class TrackViewSet(
         user = self.request.user
         if user.is_authenticated and filter_favorites == "true":
             queryset = queryset.filter(track_favorites__user=user)
-
-        queryset = queryset.with_playable_uploads(
-            utils.get_actor_from_request(self.request)
-        )
+        actor = utils.get_actor_from_request(self.request)
+        queryset = queryset.with_playable_uploads(actor).with_third_party_uploads()
         return queryset.prefetch_related(TAG_PREFETCH)
 
     libraries = get_libraries(lambda o, uploads: uploads.filter(track=o))

@@ -59,7 +59,9 @@ class ReleaseForRecordingSerializer(serializers.Serializer):
     title = serializers.CharField()
     artist_credit = ArtistCreditSerializer(many=True)
     tags = serializers.ListField(child=serializers.CharField(), allow_empty=True)
-    date = serializers.DateField(input_formats=["%Y", "%Y/%m/%d", "%Y-%m-%d"])
+    date = serializers.DateField(
+        input_formats=["%Y", "%Y/%m", "%Y-%m", "%Y/%m/%d", "%Y-%m-%d"]
+    )
 
     def create(self, validated_data):
         from funkwhale_api.music.models import Album
@@ -203,7 +205,9 @@ class ReleaseSerializer(serializers.Serializer):
     title = serializers.CharField()
     artist_credit = ArtistCreditSerializer(many=True)
     tags = serializers.ListField(child=serializers.CharField(), allow_empty=True)
-    date = serializers.DateField(input_formats=["%Y", "%Y/%m/%d", "%Y-%m-%d"])
+    date = serializers.DateField(
+        input_formats=["%Y", "%Y/%m", "%Y-%m", "%Y/%m/%d", "%Y-%m-%d"]
+    )
     media = serializers.ListField(child=MediaSerializer())
 
     def create(self, validated_data):
