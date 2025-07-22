@@ -47,7 +47,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const page = usePage()
 
-const tags = useRouteQuery<string[]>('tag', [], { transform: (param: string | string[] | null) => (param === null ? [] : Array.isArray(param) ? param : [param]).filter(p => p.trim() !== '') })
+const tags = useRouteQuery<string[]>('tag', [], { transform: (param: string[]) => param.filter(p => p.trim() !== '') })
 
 const q = useRouteQuery('query', '')
 const query = ref(q.value ?? '')
