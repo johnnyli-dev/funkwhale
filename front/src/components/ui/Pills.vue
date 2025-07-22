@@ -33,7 +33,7 @@ const emptyItem = {
   label: '', type: 'custom'
 } as const
 
-const nextIndex = ref<number | undefined>(undefined)
+const nextIndex = ref<number | undefined>()
 
 const sanitize = () => {
   if (model.value.others) {
@@ -48,10 +48,9 @@ watch(model, () => {
   sanitize()
 })
 
-sanitize();
-
 onMounted(() => {
   model.value = props.set(model.value)
+  sanitize();
 })
 </script>
 
@@ -112,8 +111,7 @@ onMounted(() => {
         <span
           v-if="isStatic"
           :class="$style['pill-content']"
-          >{{ model.currents[index].label }}</span
-        >
+        >{{ model.currents[index].label }}</span>
         <template
           v-if="model.others && model.currents[index].label !== ''"
           #action
