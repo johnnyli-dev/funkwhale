@@ -334,7 +334,7 @@ const current = computed(() => (
               </template>
             </PopoverItem>
 
-            <hr v-if="cancel || sortedOthers.length > 0">
+            <hr v-if="cancel && sortedOthers.length > 0">
 
             <PopoverItem
               v-if="cancel"
