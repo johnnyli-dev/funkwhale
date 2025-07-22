@@ -162,6 +162,7 @@ onMounted(() => {
     }
     .empty {
       flex-grow: 1;
+      --cursor: text;
     }
 
   }

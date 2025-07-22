@@ -498,3 +498,9 @@ See [Using width](/using-width) and [Using alignment](/using-alignment)
     <Button alignText="right">🐌</Button>
   </Layout>
 </Layout>
+
+### Override the cursor
+
+With the css variable `--cursor`, you can override the default (pointer).
+
+<Button style="--cursor: text;">Text cursor here</Button>
