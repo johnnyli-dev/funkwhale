@@ -156,7 +156,9 @@ const paginateOptions = computed(() => sortedUniq([12, 30, 50, paginateBy.value]
         :get="model => { tags = model.currents.map(({ label }) => label) }"
         :set="model => ({
           currents: tags.map(tag => ({ type: 'custom' as const, label: tag })),
-          others: dataStore.tags().value.map(({ name }) => ({ type: 'custom' as const, label: name })),
+          others: dataStore.tags().value
+            .filter(({ name }) => result?.results?.some((object) => object.tags?.includes(name)) && !tags.includes(name))
+            .map(({ name }) => ({ type: 'preset' as const, label: name })),
         })"
         :label="t('components.library.Artists.label.tags')"
         style="max-width: 350px;"
