@@ -83,7 +83,10 @@ onMounted(() => {
     <Layout
       flex
       gap-4
-      v-bind="color({}, ['solid', 'default', 'secondary'])()"
+      v-bind="{
+        ...$attrs,
+        ...color({}, ['solid', 'default', 'secondary'])()
+      }"
       :class="$style.list"
     >
       <Pill
