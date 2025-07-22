@@ -2,12 +2,14 @@
 import { ref, watch, nextTick, computed, onMounted } from 'vue'
 import { type ColorProps, type PastelProps, type VariantProps, type RaisedProps, type DefaultProps, color } from '~/composables/color'
 
+import { uniqBy } from 'lodash-es'
+import { stringSimilarity } from "string-similarity-js";
+
 import Layout from './Layout.vue'
 import Button from './Button.vue'
 import Input from './Input.vue'
 import Popover from './Popover.vue'
 import PopoverItem from './popover/PopoverItem.vue'
-import { uniqBy } from 'lodash-es'
 
 /* Event */
 
@@ -157,15 +159,13 @@ const closed = () => {
 const sortedOthers = computed(()=>
   otherItems.value && currentItem.value
     ? otherItems.value.map((item) =>
-      item.label.toLowerCase().includes(currentItem.value?.label.toLowerCase() || '')
-        ? [item.label.length - (currentItem.value?.label.length || 0), item] as const /* TODO: Use a more sophisticated algorithm for suggestions */
-        : [99, item] as const
+      [ 1-stringSimilarity(item.label, currentItem.value?.label || ''), item] as const
     )
     .sort(([deltaA, a], [deltaB, b]) =>
       deltaA - deltaB
     )
     .map(([delta, item], index) =>
-      index===0 && delta < 99 && currentItem.value && currentItem.value.label.length>0 &&  currentItem.value.label !== previousValue?.label
+      index===0 && delta < 0.99 && currentItem.value && currentItem.value.label.length>0 &&  currentItem.value.label !== previousValue?.label
         ? [-1, item] as const /* It's a match */
         : [delta, item] as const /* It's not a match */
       )

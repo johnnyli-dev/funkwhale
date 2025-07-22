@@ -55,6 +55,7 @@
     "showdown": "2.1.0",
     "stacktrace-js": "2.0.2",
     "standardized-audio-context": "25.3.60",
+    "string-similarity-js": "2.1.4",
     "text-clipper": "2.2.0",
     "transliteration": "2.3.5",
     "type-fest": "4.30.1",
