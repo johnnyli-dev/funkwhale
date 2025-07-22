@@ -379,6 +379,8 @@ const current = computed(() => (
 
   width: fit-content;
 
+  cursor:var(--cursor, pointer);
+
   > .container {
 
     border-radius: inherit;
@@ -433,6 +435,7 @@ const current = computed(() => (
     > .pill-action {
       position: relative;
       width: 44px;
+      cursor: var(--cursor, pointer);
       height: 44px;
       padding: 9px;
       margin: -9px;
