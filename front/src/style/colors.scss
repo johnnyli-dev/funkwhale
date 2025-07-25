@@ -170,6 +170,10 @@
     --color-over-transparent: var(--background-color);
     --background-color:var(--fw-blue-400);
     --border-color:var(--fw-blue-010);
+
+    // Since the focus outline color is primary, it would be invisible if overlaid with the element itself, so we shift it outward:
+    outline-offset: 2px;
+
     &> .primary {
       --border-color:var(--fw-blue-010);
     }
@@ -419,6 +423,11 @@
     --disabled-background-color:color-mix(in oklab, var(--fw-blue-700) 50%, var(--fw-blue-600));
     --disabled-border-color:transparent;
 
+    --focus-ring-color: var(--background-color);
+
+    // Since the focus outline color is the primary background, it would be invisible if overlaid with the element itself, so we shift it outward:
+    // A11y: indicate primary focus though shape rather than color
+    outline-offset: 2px;
 
     &.raised {
       --background-color:var(--fw-blue-500);
@@ -522,7 +531,7 @@
 
 :is(.VPDoc .vp-doc, .funkwhale){
 
-  // (3a) Applying colors to everything that has no explicit color props
+  // (3a) Applying colors to everything that has no explicit color props (for A11y)
 
   color: var(--color);
 
@@ -546,10 +555,12 @@
   }
 
   // Indicate autofocus when using a mouse
+  // The [fake-focus] attribute enables the same focus decoration for
+  // inputs that currently can be confirmed by pressing ENTER
 
-  [autofocus]:focus:not(:focus-visible) {
-    outline: 4px solid var(--autofocus-outline-color);
-    outline-offset: 2px;
+  [autofocus]:focus:not(:focus-visible), [fake-focus] {
+    outline: 4px solid var(--autofocus-outline-color) !important;
+    outline-offset: 2px !important;
   }
 
   // Fallback for decorative elements without explicit color props
