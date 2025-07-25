@@ -156,18 +156,28 @@ const closed = () => {
   isEditing.value = false
 };
 
+/* TODO:
+- Add MusicBrainz Tags from the Funkwhale Database
+*/
 const sortedOthers = computed(()=>
   otherItems.value && currentItem.value
     ? otherItems.value.map((item) =>
       [ 1-stringSimilarity(item.label, currentItem.value?.label || ''), item] as const
     )
+    .filter(([delta, item]) =>
+      // The current label is empty
+      currentItem.value!.label!.length < 2
+      // OR The difference between the other label and the current one is less than 100%
+      || delta<1
+    )
     .sort(([deltaA, a], [deltaB, b]) =>
+      // Sort from the lowest to the highest delta
       deltaA - deltaB
     )
     .map(([delta, item], index) =>
       index===0 && delta < 0.99 && currentItem.value && currentItem.value.label.length>0 &&  currentItem.value.label !== previousValue?.label
         ? [-1, item] as const /* It's a match */
-        : [delta, item] as const /* It's not a match */
+        : [delta, item] as const /* It's not a direct match */
       )
     : []
 )
@@ -178,6 +188,7 @@ const match = computed(()=>
     : undefined
 )
 
+/* Properties of any non-current item */
 const other = computed(() => (option: Item) => ({
   item: {
     onClick: () => {
