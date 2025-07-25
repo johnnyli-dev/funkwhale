@@ -140,15 +140,9 @@ const confirmed = (option:"BestMatch" | "New") => {
       ? match.value && other.value(match.value).item.isCurrent
         ? match.value
         : { label: currentItem.value.label.replace(',', '').replace(' ', '').trim(), type: "custom" }
-      : option === "BestMatch"
+      : match.value && option === "BestMatch"
         ? match.value
-        : undefined
-
-  // // Apply the identical, otherwise the best match, if available
-  // currentItem.value
-  //   = otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
-  //     || match.value
-  //     || currentItem.value
+        : currentItem.value
 
   // Close dropdown
   isEditing.value = false
