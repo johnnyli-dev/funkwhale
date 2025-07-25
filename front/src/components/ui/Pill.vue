@@ -242,7 +242,7 @@ const current = computed(() => (
     : currentItem.value.label === previousValue?.label && currentItem.value.type==='custom' && !otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim()) && currentItem.value.label !== ''
       ? {
         attributes: {
-          title: `Delete ${currentItem.value.label}`,
+          title: `Delete "${currentItem.value.label}"`,
           icon: 'bi-trash',
           destructive: true
         },
