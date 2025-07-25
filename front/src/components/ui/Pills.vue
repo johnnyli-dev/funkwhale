@@ -3,6 +3,8 @@ import { computed, nextTick, ref, watch, onMounted } from 'vue'
 
 import { color } from '~/composables/color'
 
+import { uniqBy } from 'lodash-es'
+
 import Pill from './Pill.vue'
 import Layout from './Layout.vue'
 import Button from './Button.vue'
@@ -35,9 +37,16 @@ const emptyItem = {
 
 const nextIndex = ref<number | undefined>()
 
+const unique = (value: Item[]) => uniqBy(value, item => item.label)
+
 const sanitize = () => {
   if (model.value.others) {
-    model.value.currents = [...model.value.currents.filter(({ label }) => label !== ''), { ...emptyItem }]
+    // Filter out empty items and add an empty item at the endfor the user to add pills
+    model.value.currents = unique([...model.value.currents.filter(({ label }) => label !== ''), { ...emptyItem }])
+    // Filter out others that are already in the current list
+    model.value.others = model.value.others.filter(({ label }) => model.value.currents.every(item => item.label !== label))
+    // Store the result, excluding the added empty item
+    // TODO: Check if this needs to run on every sanitization
     props.get({ ...model.value, currents: [...model.value.currents.filter(({ label }) => label !== '')] });
   }
 }
