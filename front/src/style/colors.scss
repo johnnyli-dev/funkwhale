@@ -558,7 +558,7 @@
   // The [fake-focus] attribute enables the same focus decoration for
   // inputs that currently can be confirmed by pressing ENTER
 
-  [autofocus]:focus:not(:focus-visible), [fake-focus] {
+  [autofocus]:focus:not(:focus-visible), [fake-focus=true] {
     outline: 4px solid var(--autofocus-outline-color) !important;
     outline-offset: 2px !important;
   }

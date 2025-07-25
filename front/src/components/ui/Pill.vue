@@ -325,7 +325,12 @@ const current = computed(() => (
             <PopoverItem
               v-for="[, option] in sortedOthers"
               :key="option.label"
-              :aria-pressed="other(option).item.isMatch || other(option).item.isSame || undefined"
+              v-bind="(other(option).item.isMatch || other(option).item.isSame
+                ? ['aria-selected', 'fake-focus', 'solid', 'primary'] as const
+                : [] as const
+              ).reduce((acc, key) => ({ ...acc, [key]: true }), {})"
+              :icon-after="other(option).item.isMatch || other(option).item.isSame ? 'bi-arrow-return-left' : undefined"
+              :title="other(option).item.isMatch || other(option).item.isSame ? 'Press ENTER key to accept' : undefined"
               @click.stop.prevent="other(option).item.onClick"
             >
               <span :class="other(option).item.isMatch && $style.match">
