@@ -158,11 +158,6 @@ const confirmed = (option:"BestMatch" | "New") => {
     emit('confirmed')
 }
 
-const closed = () => {
-  // Close dropdown
-  isEditing.value = false
-};
-
 /* TODO:
 - Add MusicBrainz Tags from the Funkwhale Database
 */
