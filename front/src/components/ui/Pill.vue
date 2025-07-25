@@ -255,9 +255,9 @@ const current = computed(() => (
       : currentItem.value.label !== match.value?.label && currentItem.value.type === 'custom' && currentItem.value.label.trim() !== '' && !otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
       ? {
         attributes: {
-          title: `Press SPACE to add ${currentItem.value.label}`,
+          title: `Press SPACE to add "${currentItem.value.label}"`,
           icon: 'bi-plus',
-          'aria-pressed': !match.value,
+          'solid': !match.value,
           primary: true
         },
         onClick: () => {
@@ -319,7 +319,7 @@ const current = computed(() => (
                   ghost
                   v-bind="current?.attributes"
                   square-small
-                  style="border-radius: 4px;"
+                  style="border-radius: 0 4px 4px 0;"
                   :class="$style['input-delete-button']"
                   @click.stop.prevent="current?.onClick"
                 />
@@ -333,7 +333,7 @@ const current = computed(() => (
               v-for="[, option] in sortedOthers"
               :key="option.label"
               v-bind="(other(option).item.isMatch || other(option).item.isCurrent
-                ? ['aria-selected', 'fake-focus', 'solid', 'primary'] as const
+                ? ['aria-selected', 'solid', 'primary'] as const
                 : [] as const
               ).reduce((acc, key) => ({ ...acc, [key]: true }), {})"
               :icon-after="other(option).item.isMatch || other(option).item.isCurrent ? 'bi-arrow-return-left' : undefined"
