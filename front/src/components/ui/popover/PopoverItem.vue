@@ -11,6 +11,7 @@ const { parentPopoverContext, to } = defineProps<{
   parentPopoverContext?: PopoverContext;
   to?:RouterLinkProps['to'];
   icon?: string;
+  iconAfter?: string;
 }>()
 const { items, hoveredItem } = parentPopoverContext ?? inject(POPOVER_CONTEXT_INJECTION_KEY, {
   items: ref(0),
@@ -35,6 +36,10 @@ emit('setId', id)
     <slot />
 
     <div class="after">
+      <i
+        v-if="iconAfter"
+        :class="['bi', iconAfter]"
+      />
       <slot name="after" />
     </div>
   </a>
@@ -51,6 +56,10 @@ emit('setId', id)
     <slot />
 
     <div class="after">
+      <i
+        v-if="iconAfter"
+        :class="['bi', iconAfter]"
+      />
       <slot name="after" />
     </div>
   </RouterLink>
@@ -61,7 +70,7 @@ emit('setId', id)
     v-bind="$attrs"
     style="
       width: 100%;
-      textAlign: left;
+      text-align: left;
       gap: 8px;
     "
     :icon="icon"
@@ -71,6 +80,10 @@ emit('setId', id)
     <slot />
 
     <div class="after">
+      <i
+        v-if="iconAfter"
+        :class="['bi', iconAfter]"
+      />
       <slot name="after" />
     </div>
   </Button>
@@ -133,6 +146,9 @@ emit('setId', id)
       display: flex;
       place-items: center;
       gap: 8px;
+      > i:last-child {
+          margin-right: 12px;
+      }
     }
   }
 }
