@@ -98,14 +98,14 @@ const pressedKey = (e: KeyboardEvent) => {
   // confirm or cancel
   switch (e.key) {
     case "Enter":
-      confirmed(); closed (); break;
+      confirmed("BestMatch"); break;
     case "Tab":
-    case "ArrowLeft":
-    case "ArrowRight":
+    // case "ArrowLeft":
+    // case "ArrowRight":
     case "Space":
     case ",":
     case " ":
-      confirmed(); break;
+      confirmed("New"); break;
     case "Escape":
       canceled(); break;
   }
@@ -131,17 +131,24 @@ const canceled = () => {
   isEditing.value = false
 }
 
-const confirmed = () => {
+const confirmed = (option:"BestMatch" | "New") => {
   if (!previousValue || !currentItem.value || !otherItems.value) return
 
-  // Sanitize label
-  currentItem.value.label = currentItem.value.label.replace(',', '').replace(' ', '').trim()
-
-  // Apply the identical, otherwise the best match, if available
+  // Save the choice
   currentItem.value
-    = otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
-      || match.value
-      || currentItem.value
+    = option === "New"
+      ? match.value && other.value(match.value).item.isCurrent
+        ? match.value
+        : { label: currentItem.value.label.replace(',', '').replace(' ', '').trim(), type: "custom" }
+      : option === "BestMatch"
+        ? match.value
+        : undefined
+
+  // // Apply the identical, otherwise the best match, if available
+  // currentItem.value
+  //   = otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
+  //     || match.value
+  //     || currentItem.value
 
   // Close dropdown
   isEditing.value = false
@@ -204,7 +211,7 @@ const other = computed(() => (option: Item) => ({
       isEditing.value = false
     },
     isMatch: match.value?.label === option.label,
-    isSame: option.label === currentItem.value?.label
+    isCurrent: option.label === currentItem.value?.label
   },
   action: option.type === 'custom'
     ? {
@@ -248,7 +255,7 @@ const current = computed(() => (
       : currentItem.value.label !== match.value?.label && currentItem.value.type === 'custom' && currentItem.value.label.trim() !== '' && !otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
       ? {
         attributes: {
-          title: `Add ${currentItem.value.label}`,
+          title: `Press SPACE to add ${currentItem.value.label}`,
           icon: 'bi-plus',
           'aria-pressed': !match.value,
           primary: true
@@ -325,12 +332,12 @@ const current = computed(() => (
             <PopoverItem
               v-for="[, option] in sortedOthers"
               :key="option.label"
-              v-bind="(other(option).item.isMatch || other(option).item.isSame
+              v-bind="(other(option).item.isMatch || other(option).item.isCurrent
                 ? ['aria-selected', 'fake-focus', 'solid', 'primary'] as const
                 : [] as const
               ).reduce((acc, key) => ({ ...acc, [key]: true }), {})"
-              :icon-after="other(option).item.isMatch || other(option).item.isSame ? 'bi-arrow-return-left' : undefined"
-              :title="other(option).item.isMatch || other(option).item.isSame ? 'Press ENTER key to accept' : undefined"
+              :icon-after="other(option).item.isMatch || other(option).item.isCurrent ? 'bi-arrow-return-left' : undefined"
+              :title="other(option).item.isMatch || other(option).item.isCurrent ? 'Press ENTER key to accept' : undefined"
               @click.stop.prevent="other(option).item.onClick"
             >
               <span :class="other(option).item.isMatch && $style.match">
