@@ -203,6 +203,11 @@ const reset = () => { current.value = initial.value }
       font-size:18px;
       margin: auto;
     }
+
+    &:has(>i) {
+        /* Icon prefixes allow click-through; i.e. the user can open the dropdown by clicking the icon */
+        pointer-events: none;
+    }
   }
 
   &:has(>.prefix)>input {
