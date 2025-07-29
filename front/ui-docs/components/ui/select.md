@@ -14,6 +14,7 @@ const nullable = ref(undefined)
 const nullableOptions = computed(()=>[nullable.value, ...options.value])
 
 const initial = ref(1)
+
 const isOpen = ref(false)
 </script>
 
@@ -33,6 +34,18 @@ _Note that this component currently extends the native HTML `<select>` element a
 
 <Layout flex>
 
+<Layout stack no-gap>
+
+```ts
+const current = ref(2);
+const options = ref([
+  [1, 'One'],
+  [2, 'Two'],
+  [3, 'Three']
+]);
+
+```
+
 ```vue-html
 <Select
   label="Select an option"
@@ -40,6 +53,8 @@ _Note that this component currently extends the native HTML `<select>` element a
   v-model:options="options"
 />
 ```
+
+</Layout>
 
 <div class="preview">
 <Select
@@ -55,6 +70,8 @@ _Note that this component currently extends the native HTML `<select>` element a
 
 The select supports a `label` slot for custom label content instead of using the `label` prop.
 
+<Layout flex>
+
 ```vue-html
 <Select
   v-model:current="current"
@@ -66,6 +83,8 @@ The select supports a `label` slot for custom label content instead of using the
 </Select>
 ```
 
+<div class="preview">
+
 <Select
   v-model:current="current"
   v-model:options="options"
@@ -74,6 +93,9 @@ The select supports a `label` slot for custom label content instead of using the
     <i class="bi bi-star"/> Custom Label
   </template>
 </Select>
+
+</div>
+</Layout>
 
 ## Add a prefix icon
 
@@ -108,28 +130,37 @@ The placeholder cannot be re-selected but stays visible.
 
 <Layout flex>
 
+<Layout stack no-gap>
+
+```ts
+const nullable = ref(undefined)
+```
+
 ```vue-html
 <Select
   label="Choose an option"
   placeholder="Select one..."
   v-model:current="nullable"
-  v-model:options="nullableOptions"
+  v-model:options="options"
 />
 ```
+</Layout>
 
 <div class="preview">
 <Select
   label="Choose an option"
   placeholder="Select one..."
+  v-model:current="nullable"
   v-model:options="options"
 />
+{{ nullable ?? "No option selected" }}
 </div>
 
 </Layout>
 
-## Let the user reset to an `initial` value
+## Let the user reset to an initial value
 
-Set the `initial` prop.
+Set the `initial` prop. A `reset` button appears when the current value is different from the initial value.
 
 <Layout flex>
 <Layout stack no-gap>
@@ -155,8 +186,6 @@ const initial = ref(1)
   v-model:options="options"
   v-model:initial="initial"
 />
-{{ initial }} -
-{{ current }}
 </div>
 
 </Layout>
