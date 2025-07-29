@@ -8,14 +8,13 @@ import Modal from "~/components/ui/Modal.vue";
 import Heading from "~/components/ui/Heading.vue";
 
 const current = ref(2);
-const options = ref([[1, 'One'], [2, 'Two'], [3, 'Three']]);
+const options = ref({1: 'One', 2: 'Two', 3: 'Three'});
 
-const nullable = ref(undefined)
-const nullableOptions = computed(()=>[nullable.value, ...options.value])
+const nullable = ref(undefined);
 
-const initial = ref(1)
+const initial = ref(1);
 
-const isOpen = ref(false)
+const isOpen = ref(false);
 </script>
 
 ```ts
@@ -26,7 +25,7 @@ import Select from "~/components/ui/Select.vue"
 
 Select a value from a list of labeled options.
 
-Uses two v-model bindings: `v-model:current` for the selected value and `v-model:options` for the available options. Each option is a `[value, label]` tuple where value is `string | number`.
+Uses two v-model bindings: `v-model:current` for the selected value and `v-model:options` for the available options. Each option is a `value: label` field where value is `string | number`.
 
 _Note that this component currently extends the native HTML `<select>` element and inherits its frustrating shortcomings, especially when it comes to styleing. For future paths, see [this excellent article on css-tricks](https://css-tricks.com/striking-a-balance-between-native-and-custom-select-elements/)_.
 
@@ -38,11 +37,11 @@ _Note that this component currently extends the native HTML `<select>` element a
 
 ```ts
 const current = ref(2);
-const options = ref([
-  [1, 'One'],
-  [2, 'Two'],
-  [3, 'Three']
-]);
+const options = ref({
+  1: 'One',
+  2: 'Two',
+  3: 'Three'
+});
 
 ```
 

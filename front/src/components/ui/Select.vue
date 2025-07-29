@@ -27,23 +27,24 @@ onMounted(() => props.autofocus && nextTick(() => {
   previouslyFocusedElement.value = document.activeElement
   previouslyFocusedElement.value?.blur()
   select.value.focus()
-  current.value = current.value ?? initial.value ?? options.value[0][0]
+  // Use initial value if current is undefined
+  current.value = current.value ?? initial.value
 }))
 
 onUnmounted(() =>
   previouslyFocusedElement.value?.focus()
 )
 
-const current = defineModel<TOption>('current')
-const options = defineModel<[TOption, string][]>('options', { required: true })
+const current = defineModel<TOption | string>('current')
+const options = defineModel<Record<TOption, string>>('options', { required: true })
 const initial = defineModel<TOption>('initial')
 
 // const selected =computed(()=> current.value ?? props.placeholder ?? initial.value ?? '')
-const selected = computed<TOption>({
-  get(_) {
-    return current.value ?? props.placeholder ?? initial.value ?? ''
+const selected = computed<TOption | string>({
+  get():TOption | string{
+    return current.value ?? initial.value ?? props.placeholder ?? ''
   },
-  set(newValue: TOption) {
+  set(newValue: TOption | string) {
     current.value = newValue
   }
 })
@@ -79,7 +80,7 @@ const reset = () => { current.value = initial.value }
       :autofocus="autofocus || undefined"
     >
       <option
-        v-for="([option, label_], index) in placeholder ? [[placeholder, placeholder], ...options] : options"
+        v-for="([option, label_], index) in placeholder ? [[placeholder, placeholder], ...Object.entries(options)] : Object.entries(options)"
         :key="index"
         :value="option"
         :disabled="label_ === placeholder"
