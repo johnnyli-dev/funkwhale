@@ -10,12 +10,13 @@ import type { paths, components } from '~/generated/types'
 import { humanSize, truncate } from '~/utils/filters'
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouteQuery } from '@vueuse/router'
 
 import axios from 'axios'
 
 import ImportStatusModal from '~/components/library/ImportStatusModal.vue'
 
-import useSmartSearch from '~/composables/navigation/useSmartSearch'
+// import useSmartSearch from '~/composables/navigation/useSmartSearch'
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
 import useErrorHandler from '~/composables/useErrorHandler'
@@ -31,12 +32,16 @@ import Loader from '~/components/ui/Loader.vue'
 import Pagination from '~/components/ui/Pagination.vue'
 import Table from '~/components/ui/Table.vue'
 import Slider from '~/components/ui/Slider.vue'
+import Select from '~/components/ui/Select.vue'
 
 interface Props extends SmartSearchProps, OrderingProps {
   object: Actor
   filters?: object
 
   // TODO(wvffle): Remove after https://github.com/vuejs/core/pull/4512 is merged
+  // // Was merged on 2022-10-26
+  //  // https://github.com/vuejs/core/issues/4498
+  // TODO (flupsi): Simplify this code if possible. It seems that it supports unnecessary cases (?), and Vue might support a more declarative way to express its intention by now... (?)
   orderingConfigName?: RouteRecordName
   defaultQuery?: string
   updateUrl?: boolean
@@ -44,13 +49,10 @@ interface Props extends SmartSearchProps, OrderingProps {
 
 const props = withDefaults(defineProps<Props>(), {
   defaultQuery: '',
-  updateUrl: false,
+  updateUrl: true,
   filters: () => ({}),
   orderingConfigName: undefined
 })
-
-const search = ref()
-
 const page = usePage()
 const result = ref<paths['/api/v2/uploads/']['get']['responses']['200']['content']['application/json']>()
 
@@ -93,13 +95,7 @@ const isAllSelected = computed<boolean | 'mixed'>({
   }
 })
 
-// For privacy slider
-const options = {
-  me: sharedLabels.fields.privacy_level.choices.me,
-  instance: sharedLabels.fields.privacy_level.choices.instance,
-  everyone: sharedLabels.fields.privacy_level.choices.everyone
-} as const satisfies Record<PrivacyLevel, string>
-
+// For privacy slider and <select>
 
 // Model for use in global slider `privacy_level`
 const globalPrivacyLevel = computed<PrivacyLevel | undefined>({
@@ -139,17 +135,10 @@ const globalPrivacyLevel = computed<PrivacyLevel | undefined>({
   }
 })
 
-const { onSearch, query, addSearchToken, getTokenValue } = useSmartSearch(props)
-const { onOrderingUpdate, orderingString, paginateBy, ordering, orderingDirection } = useOrdering(props)
+/// SEARCH
 
-const orderingOptions: [OrderingField, keyof typeof sharedLabels.filters][] = [
-  ['creation_date', 'creation_date'],
-  ['modification_date', 'modification_date'],
-  ['accessed_date', 'accessed_date'],
-  ['size', 'size'],
-  ['bitrate', 'bitrate'],
-  ['duration', 'duration']
-]
+// const { onSearch, query, addSearchToken, getTokenValue, token } = useSmartSearch(props)
+const { onOrderingUpdate, orderingString, paginateBy, ordering, orderingDirection } = useOrdering(props)
 
 const { t } = useI18n()
 
@@ -161,7 +150,7 @@ const fetchData = async () => {
       scope: 'me',
       page: page.value,
       page_size: paginateBy.value,
-      q: query.value,
+      q: q.value,
       ordering: orderingString.value,
       ...props.filters
     }})
@@ -175,11 +164,6 @@ const fetchData = async () => {
   }
 }
 
-onSearch(() => (page.value = 1))
-watch(page, fetchData)
-onOrderingUpdate(fetchData)
-fetchData()
-
 const labels = computed(() => ({
   searchPlaceholder: t('components.manage.library.UploadsTable.placeholder.search')
 }))
@@ -190,125 +174,180 @@ const displayName = (item: Item): string => {
 
 const detailedUpload = ref<Item>()
 const showUploadDetailModal = ref(false)
+
+const privacyOptions = {
+  me: sharedLabels.fields.privacy_level.choices.me,
+  instance: sharedLabels.fields.privacy_level.choices.instance,
+  everyone: sharedLabels.fields.privacy_level.choices.everyone
+} as const satisfies Record<PrivacyLevel, string>
+
+
+// TODO:
+// - [x] `ordering` and `orderingDirection` are 2-way synced with the
+//          `ordering` parameter of the URL
+// - [x] `q` is 2-way synced with the `q` parameter of the URL
+// - [x] `q` is also 2-way synced with the `search` input
+// - [ ] `status` and `privacy_level` are linked to tokens inside the `q`
+// - [x] Inside `q`, quoted ranges are interpreted as atomic tokens;
+//          otherwise words are tokens.
+// - [x]? the whole `q` is used as a parameter for search (`fetchData`)
+//
+// Test cases:
+// - q = `"Hello you"` searches a single full-text token
+// - q = `"Hello you" privacy_level:me` filters it by privacy_level==='me'
+// - q = `a b` gives the same result as `b a` because the tokens form a set
+//
+// Ux considerations:
+// - The `token` behavior is not communicated through the Ui.
+//    A potential way to communicate it would be to
+//    - Draw pill-shaped pastel backgrounds behind each token
+//    - Integrate the (duplicate) `Select` controls into the `Input`
+//    - Replace `Search` with `Filter` to make it clear that we are already
+//       operating on a smaller pool: the user's Uploads, not global/federation.
+// - The ordering is cumbersome and at the wrong place (it's not a filter).
+//    - Use conventional arrow controls on table headers for switching
+//       between all the ordering configurations
+
+/* Sync up `q` with tokens stored in the `q` parameter of the Url */
+const q = useRouteQuery<string>('q', '')
+// const query = ref(q.value ?? '')
+// syncRef(q, query, { direction: 'ltr' })
+
+/* Go to first page whenever the query parameters change  */
+watch([q, ordering], () =>
+  { page.value = 1 }
+)
+
+/* Represent the `q` parameter of the Url as a Map of tokens.
+- Key-Value pairs `key:value` are stored as [key, value] in the Map
+- Deduplication: The last key in the Url overrides all previous ones
+- Words `w` and phrases `"x y` are concatenated in order of insertion under the `''` key
+   and moved to the start of `q` resp. `tokens`.*/
+const tokens = {
+  get: () => q.value
+    .split(' ')
+    .filter(token => token.trim())
+    .map(token => token.split(':'))
+    .filter(([head, ...tail]) => tail.length !== 1 || tail[0].trim())
+    .reduce((dict, [head, ...tail]) =>
+      // TODO: Once we activate ES2025, we can use pattern matching here:
+      tail.length === 1
+        ? dict.set(head, tail[0])
+        : dict.set('', `${dict.get('') ?? ''} ${head} ${tail.join(':')}`.trim())
+      , new Map<string, string>()),
+  set: (dict: Map<string, string>) => {
+    const fullText = dict.get('') ?? ''
+    const keyValuePairs = Array.from(dict)
+      .filter(([key]) => key !== '')
+      .map(([key, value]) => `${key}:${value}`)
+
+    q.value = [fullText, ...keyValuePairs].filter(part => part.trim()).join(' ')
+  }
+}
+
+/* Ref with a token of form `key:value` within the Url parameter `q`.
+ - Updating the `q` parameter updates the token, and vice versa
+ - Deduplication: The last key in the Url overrides all previous ones
+ - Words and phrases are accessible under the `''` key */
+const token = (key: string) =>
+  computed({
+    get: () => tokens.get().get(key) ?? '',
+    set: (value: string) => tokens.set(tokens.get().set(key, value))
+  })
+
+/* Options and `refs` for each filter `<Select>` control */
+const searchFilters = ref({
+  'privacy_level': {
+    label: t('components.manage.library.UploadsTable.label.visibility'),
+    current: token('privacy_level'),
+    options: {
+      '': t('components.manage.library.UploadsTable.option.all'),
+      ...privacyOptions
+    }
+  },
+  'status': {
+    label: t('components.manage.library.UploadsTable.label.status'),
+    current: token('import_status'),
+    options: {
+      '': t('components.manage.library.UploadsTable.option.all'),
+      'pending': t('components.manage.library.UploadsTable.option.pending'),
+      'skipped': t('components.manage.library.UploadsTable.option.skipped'),
+      'errored': t('components.manage.library.UploadsTable.option.failed'),
+      'finished': t('components.manage.library.UploadsTable.option.finished')
+    }
+  },
+  'ordering': {
+    label: t('components.manage.library.UploadsTable.ordering.label'),
+    current: ordering,
+    options: {
+      'creation_date': sharedLabels.filters.creation_date,
+      'modification_date': sharedLabels.filters.modification_date,
+      'accessed_date': sharedLabels.filters.accessed_date,
+      'size': sharedLabels.filters.size,
+      'bitrate': sharedLabels.filters.bitrate,
+      'duration': sharedLabels.filters.duration
+    } satisfies Partial<Record<OrderingField, string>>
+  },
+  'orderingDirection': {
+    label: t('components.manage.library.UploadsTable.ordering.direction.label'),
+    current: orderingDirection,
+    options: {
+      '+': t('components.manage.library.UploadsTable.ordering.direction.ascending'),
+      '-': t('components.manage.library.UploadsTable.ordering.direction.descending')
+    }
+  }
+} as const)
+
+watch(page, fetchData)
+onOrderingUpdate(fetchData)
+fetchData()
 </script>
 
 <template>
-  <div class="ui inline form">
-    <div class="fields">
-      <div class="ui six wide field">
-        <form @submit.prevent="query = search.value">
-          <Input
-            id="uploads-search"
-            ref="search"
-            v-model="query"
-            name="search"
-            search
-            :label="t('components.manage.library.UploadsTable.label.search')"
-            :placeholder="labels.searchPlaceholder"
-          />
-        </form>
-      </div>
-      <Spacer :size="16" />
-      <Layout flex>
-        <Spacer grow />
-        <div class="field">
-          <label for="uploads-visibility">{{ t('components.manage.library.UploadsTable.label.visibility') }}</label>
-          <select
-            id="uploads-visibility"
-            class="ui dropdown"
-            :value="getTokenValue('privacy_level', '')"
-            @change="addSearchToken('privacy_level', ($event.target as HTMLSelectElement).value)"
-          >
-            <option value="">
-              {{ t('components.manage.library.UploadsTable.option.all') }}
-            </option>
-            <option value="me">
-              {{ sharedLabels.fields.privacy_level.shortChoices.me }}
-            </option>
-            <option value="instance">
-              {{ sharedLabels.fields.privacy_level.shortChoices.instance }}
-            </option>
-            <option value="everyone">
-              {{ sharedLabels.fields.privacy_level.shortChoices.everyone }}
-            </option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="uploads-status">{{ t('components.manage.library.UploadsTable.label.status') }}</label>
-          <select
-            id="uploads-status"
-            class="ui dropdown"
-            :value="getTokenValue('status', '')"
-            @change="addSearchToken('status', ($event.target as HTMLSelectElement).value)"
-          >
-            <option value="">
-              {{ t('components.manage.library.UploadsTable.option.all') }}
-            </option>
-            <option value="pending">
-              {{ t('components.manage.library.UploadsTable.option.pending') }}
-            </option>
-            <option value="skipped">
-              {{ t('components.manage.library.UploadsTable.option.skipped') }}
-            </option>
-            <option value="errored">
-              {{ t('components.manage.library.UploadsTable.option.failed') }}
-            </option>
-            <option value="finished">
-              {{ t('components.manage.library.UploadsTable.option.finished') }}
-            </option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="uploads-ordering">{{ t('components.manage.library.UploadsTable.ordering.label') }}</label>
-          <select
-            id="uploads-ordering"
-            v-model="ordering"
-            class="ui dropdown"
-          >
-            <option
-              v-for="(option, key) in orderingOptions"
-              :key="key"
-              :value="option[0]"
-            >
-              {{ sharedLabels.filters[option[1]] }}
-            </option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="uploads-ordering-direction">{{ t('components.manage.library.UploadsTable.ordering.direction.label') }}</label>
-          <select
-            id="uploads-ordering-direction"
-            v-model="orderingDirection"
-            class="ui dropdown"
-          >
-            <option value="+">
-              {{ t('components.manage.library.UploadsTable.ordering.direction.ascending') }}
-            </option>
-            <option value="-">
-              {{ t('components.manage.library.UploadsTable.ordering.direction.descending') }}
-            </option>
-          </select>
-        </div>
-      </Layout>
+  <Spacer />
+  <Layout
+    form
+    flex
+    @submit.prevent="fetchData"
+  >
+    <!-- Enter a search string and start the search -->
 
-      <!-- Edit the currently selected items -->
+    <Input
+      v-model="q"
+      :label="t('components.manage.library.UploadsTable.label.search')"
+      :placeholder="labels.searchPlaceholder"
+      search
+      style="min-width: min(100%, 520px)"
+    />
 
-      <Spacer />
-      <Spacer />
-      <div
-        class="default solid raised"
-        style="margin: -32px; padding: 32px;"
-      >
-        <Slider
-          v-model="globalPrivacyLevel"
-          :disabled="selectedItems.length === 0 ? true : undefined"
-          :options="options"
-          :label="`Privacy level (${ selectedItems.length } items)`"
-        />
-      </div>
-      <Spacer />
-    </div>
+    <!-- Filter the search results -->
+
+    <Select
+      v-for="[id, filter] in Object.entries(searchFilters)"
+      :id="`uploads-${id}`"
+      :key="id"
+      v-model:current="filter.current"
+      v-model:options="filter.options"
+      :label="filter.label"
+    />
+  </Layout>
+
+  <Spacer />
+
+  <!-- Edit the currently selected items -->
+
+  <div :class="['default solid raised', $style.toolbox]">
+    <Spacer />
+    <Slider
+      v-model="globalPrivacyLevel"
+      :disabled="selectedItems.length === 0 ? true : undefined"
+      :options="privacyOptions"
+      :label="`Privacy level (${ selectedItems.length } items)`"
+    />
   </div>
+
+  <!-- Select my items -->
+
   <!-- TODO (wvffle): Check if :upload shouldn't be v-model:upload -->
   <!-- Alternative design: v-model of type components['schemas']['UploadForOwner'] | null (:show would be non-null) -->
   <!-- TODO (flupsi): Check if we can safely upgrade from type Upload to type components['schemas']['UploadForOwner'] -->
@@ -383,7 +422,7 @@ const showUploadDetailModal = ref(false)
       <Pill
         :title="t('components.manage.library.UploadsTable.table.upload.header.visibility')"
         v-bind="item.privacy_level
-          ? { onClick: () => addSearchToken('privacy_level', item.privacy_level as PrivacyLevel) }
+          ? { onClick: () => { token('privacy_level').value = item.privacy_level as PrivacyLevel } }
           : { disabled: true }
         "
       >
@@ -399,9 +438,9 @@ const showUploadDetailModal = ref(false)
           pending: 'blue',
           finished: 'green',
           errored: 'red',
-          skipped: 'purple'
+          skipped: 'purple',
         }[item.import_status]]: true }"
-        @click="addSearchToken('import_status', item.import_status)"
+        @click="() => { token('import_status').value = item.import_status }"
       >
         {{ item.import_status }}
         <template #action>
@@ -447,3 +486,17 @@ const showUploadDetailModal = ref(false)
     {{ t('components.manage.library.UploadsTable.pagination.results', { start: ((page-1) * paginateBy) + 1, end: ((page-1) * paginateBy) + result.results.length, total: result.count }) }}
   </span>
 </template>
+
+<style module>
+.toolbox {
+    margin: 0 -32px;
+    padding: 32px;
+    max-height: 20em;
+    transition: opacity 0.2s ease-in-out;
+
+    &:has([disabled]) {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+}
+</style>
