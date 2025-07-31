@@ -130,15 +130,21 @@ const reset = () => { current.value = initial.value }
   position: relative;
   flex-grow: 1;
   --gap: 8px;
-  --line-height: 26px;
+  --height: 48px;
   --v: 8px;
 
-  > select {
+  box-sizing: border-box;
+
+  * {
     box-sizing: border-box;
+  }
+
+  > select {
     width: 100%;
+    min-height:var(--height);
     padding: calc(var(--v) - 0.5px) 16px calc(var(--v) + 0.5px) 16px;
     font-size: 14px;
-    line-height: var(--line-height);
+    line-height: var(--height);
     border-radius: var(--fw-border-radius);
     color:var(--color);
 
