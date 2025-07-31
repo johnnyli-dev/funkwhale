@@ -300,7 +300,16 @@ const searchFilters = ref({
   }
 } as const)
 
+// Reload data when changing page
 watch(page, fetchData)
+
+// Reset page and reload data when privacy level or import status changes
+watch([token('privacy_level'), token('import_status')], () => {
+  page.value !== 1
+    ? page.value = 1
+    : fetchData();
+});
+
 onOrderingUpdate(fetchData)
 fetchData()
 </script>
