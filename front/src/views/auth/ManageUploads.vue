@@ -150,8 +150,8 @@ const fetchData = async () => {
       scope: 'me',
       page: page.value,
       page_size: paginateBy.value,
-      q: q.value,
       ordering: orderingString.value,
+      ...Object.fromEntries(tokens.get()),
       ...props.filters
     }})
 
@@ -208,13 +208,13 @@ const privacyOptions = {
 //    - Use conventional arrow controls on table headers for switching
 //       between all the ordering configurations
 
-/* Sync up `q` with tokens stored in the `q` parameter of the Url */
-const q = useRouteQuery<string>('q', '')
-// const query = ref(q.value ?? '')
+/* Sync up `query` with tokens stored in the `q` parameter of the Url */
+const query = useRouteQuery<string>('q', '')
+// const query = ref(query.value ?? '')
 // syncRef(q, query, { direction: 'ltr' })
 
 /* Go to first page whenever the query parameters change  */
-watch([q, ordering], () =>
+watch([query, ordering], () =>
   { page.value = 1 }
 )
 
@@ -224,7 +224,7 @@ watch([q, ordering], () =>
 - Words `w` and phrases `"x y` are concatenated in order of insertion under the `''` key
    and moved to the start of `q` resp. `tokens`.*/
 const tokens = {
-  get: () => q.value
+  get: () => query.value
     .split(' ')
     .filter(token => token.trim())
     .map(token => token.split(':'))
@@ -233,27 +233,29 @@ const tokens = {
       // TODO: Once we activate ES2025, we can use pattern matching here:
       tail.length === 1
         ? dict.set(head, tail[0])
-        : dict.set('', `${dict.get('') ?? ''} ${head} ${tail.join(':')}`.trim())
+        : dict.set('q', `${dict.get('q') ?? ''} ${head} ${tail.join(':')}`.trim())
       , new Map<string, string>()),
   set: (dict: Map<string, string>) => {
-    const fullText = dict.get('') ?? ''
+    const fullText = dict.get('q') ?? ''
     const keyValuePairs = Array.from(dict)
-      .filter(([key]) => key !== '')
+      .filter(([key]) => key !== 'q')
       .map(([key, value]) => `${key}:${value}`)
 
-    q.value = [fullText, ...keyValuePairs].filter(part => part.trim()).join(' ')
+    query.value = [fullText, ...keyValuePairs].filter(part => part.trim()).join(' ')
   }
 }
 
 /* Ref with a token of form `key:value` within the Url parameter `q`.
  - Updating the `q` parameter updates the token, and vice versa
  - Deduplication: The last key in the Url overrides all previous ones
- - Words and phrases are accessible under the `''` key */
+ - Words and phrases are accessible under the `'q'` key */
 const token = (key: string) =>
   computed({
     get: () => tokens.get().get(key) ?? '',
     set: (value: string) => tokens.set(tokens.get().set(key, value))
   })
+
+const search = token('q')
 
 /* Options and `refs` for each filter `<Select>` control */
 const searchFilters = ref({
@@ -312,8 +314,10 @@ fetchData()
   >
     <!-- Enter a search string and start the search -->
 
+    <!-- TODO: [v2+] Replace with `Pills` component and allow editing all tokens (filters) -->
+
     <Input
-      v-model="q"
+      v-model="search"
       :label="t('components.manage.library.UploadsTable.label.search')"
       :placeholder="labels.searchPlaceholder"
       search
@@ -321,6 +325,8 @@ fetchData()
     />
 
     <!-- Filter the search results -->
+
+    <!-- TODO: [v2+] Integrate these filters as `Pills` into above control -->
 
     <Select
       v-for="[id, filter] in Object.entries(searchFilters)"
