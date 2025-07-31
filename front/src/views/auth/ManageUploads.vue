@@ -209,7 +209,7 @@ const privacyOptions = {
 //       between all the ordering configurations
 
 /* Sync up `query` with tokens stored in the `q` parameter of the Url */
-const query = useRouteQuery<string>('q', '')
+const query = useRouteQuery<string>('query', '')
 // const query = ref(query.value ?? '')
 // syncRef(q, query, { direction: 'ltr' })
 
