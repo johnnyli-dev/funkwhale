@@ -362,7 +362,10 @@ fetchData()
     v-model:show="showUploadDetailModal"
     :upload="detailedUpload as unknown as Upload"
   />
-  <Loader v-if="isLoading" />
+  <Loader
+    v-if="isLoading"
+    style="height: 0;"
+  />
 
   <Table
     v-if="result"
