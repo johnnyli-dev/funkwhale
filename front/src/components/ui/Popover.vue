@@ -48,7 +48,7 @@ whenever(isOpen, update, { immediate: true })
 
 const { width: screenWidth, height: screenHeight } = useScreenSize()
 
-// TODO (basic functionality):
+// TODO (2.0.0+) ~Type::A11y #2487:
 // - I can't operate the popup with a keyboard. Remove barrier for people not using a mouse (A11y)
 // - Switching to submenus is error-prone. When moving cursor into freshly opened submenu, it should not close if the cursor crosses another menu item
 // - Large menus disappear. When menus get big, they need to scroll.

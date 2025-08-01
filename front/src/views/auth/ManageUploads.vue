@@ -16,6 +16,7 @@ import axios from 'axios'
 
 import ImportStatusModal from '~/components/library/ImportStatusModal.vue'
 
+// TODO (2.0.0+): Consolidate token logic from useSmartSearch and search.ts
 // import useSmartSearch from '~/composables/navigation/useSmartSearch'
 import useSharedLabels from '~/composables/locale/useSharedLabels'
 import useOrdering from '~/composables/navigation/useOrdering'
@@ -41,7 +42,7 @@ interface Props extends SmartSearchProps, OrderingProps {
   // TODO(wvffle): Remove after https://github.com/vuejs/core/pull/4512 is merged
   // // Was merged on 2022-10-26
   //  // https://github.com/vuejs/core/issues/4498
-  // TODO (flupsi): Simplify this code if possible. It seems that it supports unnecessary cases (?), and Vue might support a more declarative way to express its intention by now... (?)
+  // TODO (2.0.0+): Simplify this code if possible. It seems that it supports unnecessary cases (?), and Vue might support a more declarative way to express its intention by now... (?)
   orderingConfigName?: RouteRecordName
   defaultQuery?: string
   updateUrl?: boolean
@@ -182,20 +183,30 @@ const privacyOptions = {
 } as const satisfies Record<PrivacyLevel, string>
 
 
-// TODO:
+// Current logic:
 // - [x] `ordering` and `orderingDirection` are 2-way synced with the
-//          `ordering` parameter of the URL
-// - [x] `q` is 2-way synced with the `q` parameter of the URL
-// - [x] `q` is also 2-way synced with the `search` input
-// - [ ] `status` and `privacy_level` are linked to tokens inside the `q`
+//          `ordering` parameter of the URL and parametrize `fetchData`
+// - [x] `query` is 2-way synced with the `query` parameter of the URL
+// - [x] `query.q` field is 2-way synced with the `search` input
+// - [x] `status` and `privacy_level` are linked to tokens/fields inside `query`
 // - [x] Inside `q`, quoted ranges are interpreted as atomic tokens;
-//          otherwise words are tokens.
-// - [x]? the whole `q` is used as a parameter for search (`fetchData`)
+//          otherwise words are tokens (Is this backend logic?).
+// - [x] `query` provides parameters for search (`fetchData`)
 //
-// Test cases:
+// TODO (2.0.0+): Consolidate token logic from useSmartSearch and search.ts
+// - [ ] Document usage sites for tokenized search logic
+// - [ ] Document logic and check in with backend to confirm completeness
+// - [ ] Consolidate search.ts with useSmartSearch composable if possible
+// - [ ] Once ES2025 is activated, refactor logic to use iterator method chain
+//         instead of imperative procedures
+// - [ ] Strongly type parameters according to endpoint (check if schema is complete)
+// - [ ] Integrate into `useDataStore` (data.ts) to activate search result caching and
+//         eager fetching
+//
+// Test cases (draft):
 // - q = `"Hello you"` searches a single full-text token
 // - q = `"Hello you" privacy_level:me` filters it by privacy_level==='me'
-// - q = `a b` gives the same result as `b a` because the tokens form a set
+// - q = `a b` gives the same result as `b a` because the tokens form a set (?)
 //
 // Ux considerations:
 // - The `token` behavior is not communicated through the Ui.
@@ -207,6 +218,29 @@ const privacyOptions = {
 // - The ordering is cumbersome and at the wrong place (it's not a filter).
 //    - Use conventional arrow controls on table headers for switching
 //       between all the ordering configurations
+// TODO (2.0.0+): User-test, re-design and consolidate search/filter interface
+// **A11y (UX):**
+// The search/filter interface is perceivable
+// - [ ] All users gather the purpose and semantics of all operations available
+// The search/filter interface is operable
+// - [ ] Users can access all controls by using only their keyboard
+// - [ ] Users have enough time
+// - [ ] No seizures or physical reactions
+// - [ ] Users can always tell where they are (navigation, focus, cursor...) and how to find what they are looking for
+// - [ ] Users can operate the interface with pointers (including aborting functions)
+// The search/filter interface is understandable
+// - [ ] User can easily read and understand content
+// - [ ] Users can successfully predict next steps
+// - [ ] Context changes are only initiated on user request
+// - [ ] If errors are possible, correcting them is easy
+// The search/filter interface is robust
+// - [ ] It can be interpreted by 95% of browsers, and by standard assistive tech
+// The search/filter interface conforms to WCAG 2.1
+// **Consolidation (DX):**
+// - [ ] Where possible, search/filter interfaces are implemented with the same patterns,
+//         or abstracted into components if that reduces cognitive load on developers
+// - [ ] Data handling is consolidated around the generated schema and the Url as the
+//         source of truth, and abstracted into composables/stores where possible
 
 /* Sync up `query` with tokens stored in the `q` parameter of the Url */
 const query = useRouteQuery<string>('query', '')
@@ -222,7 +256,10 @@ watch([query, ordering], () =>
 - Key-Value pairs `key:value` are stored as [key, value] in the Map
 - Deduplication: The last key in the Url overrides all previous ones
 - Words `w` and phrases `"x y` are concatenated in order of insertion under the `''` key
-   and moved to the start of `q` resp. `tokens`.*/
+   and moved to the start of `q` resp. `tokens`.
+
+TODO (2.0.0+): The quote/unquote feature from search.ts is still missing in this file!
+*/
 const tokens = {
   get: () => query.value
     .split(' ')
@@ -238,7 +275,7 @@ const tokens = {
   set: (dict: Map<string, string>) => {
     const fullText = dict.get('q') ?? ''
     const keyValuePairs = Array.from(dict)
-      .filter(([key]) => key !== 'q')
+      .filter(([key, value]) => key !== 'q' )
       .map(([key, value]) => `${key}:${value}`)
 
     query.value = [fullText, ...keyValuePairs].filter(part => part.trim()).join(' ')
@@ -323,7 +360,7 @@ fetchData()
   >
     <!-- Enter a search string and start the search -->
 
-    <!-- TODO: [v2+] Replace with `Pills` component and allow editing all tokens (filters) -->
+    <!-- TODO (2.0.0+): Replace with `Pills` component and allow editing all tokens (filters) -->
 
     <Input
       v-model="search"
@@ -335,7 +372,7 @@ fetchData()
 
     <!-- Filter the search results -->
 
-    <!-- TODO: [v2+] Integrate these filters as `Pills` into above control -->
+    <!-- TODO (2.0.0+): Integrate these filters as `Pills` into above control -->
 
     <Select
       v-for="[id, filter] in Object.entries(searchFilters)"
@@ -365,7 +402,7 @@ fetchData()
 
   <!-- TODO (wvffle): Check if :upload shouldn't be v-model:upload -->
   <!-- Alternative design: v-model of type components['schemas']['UploadForOwner'] | null (:show would be non-null) -->
-  <!-- TODO (flupsi): Check if we can safely upgrade from type Upload to type components['schemas']['UploadForOwner'] -->
+  <!-- TODO (2.0.0+): Check if we can safely upgrade from type Upload to type components['schemas']['UploadForOwner'] -->
   <import-status-modal
     v-if="detailedUpload"
     v-model:show="showUploadDetailModal"
