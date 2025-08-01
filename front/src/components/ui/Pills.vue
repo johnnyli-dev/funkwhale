@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { color } from '~/composables/color'
 
@@ -8,6 +9,8 @@ import { uniqBy } from 'lodash-es'
 import Pill from './Pill.vue'
 import Layout from './Layout.vue'
 import Button from './Button.vue'
+
+const { t } = useI18n()
 
 /**
  * Use `get` to read the pills into your app.
@@ -130,11 +133,11 @@ onMounted(() => {
             primary
             round
             icon="bi-x"
-            title="Deselect"
+            :title="t('vui.deselect')"
             @click.stop.prevent="() => {
               if (!model.others) return
-              model.others.push({...model.currents[index]});
-              model.currents[index] = {label: '', type: 'custom'}
+              model.others.push({ ...model.currents[index] });
+              model.currents[index] = { label: '', type: 'custom' }
               sanitize()
             }"
           />

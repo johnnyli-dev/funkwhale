@@ -4,12 +4,15 @@ import { type ColorProps, type PastelProps, type VariantProps, type RaisedProps,
 
 import { uniqBy } from 'lodash-es'
 import { stringSimilarity } from "string-similarity-js";
+import { useI18n } from 'vue-i18n'
 
 import Layout from './Layout.vue'
 import Button from './Button.vue'
 import Input from './Input.vue'
 import Popover from './Popover.vue'
 import PopoverItem from './popover/PopoverItem.vue'
+
+const { t } = useI18n()
 
 /* Event */
 
@@ -152,7 +155,7 @@ const confirmed = (option:"BestMatch" | "New") => {
     emit('confirmed')
 }
 
-/* TODO:
+/* TODO (2.0.0+):
 - Add MusicBrainz Tags from the Funkwhale Database
 */
 const sortedOthers = computed(()=>
@@ -204,7 +207,7 @@ const other = computed(() => (option: Item) => ({
   },
   action: option.type === 'custom'
     ? {
-      title: 'Delete custom',
+      title: t('vui.delete'),
       icon: 'bi-trash',
       onClick: () => {
         if (!currentItem.value || !otherItems.value) return;
@@ -220,7 +223,7 @@ const current = computed(() => (
     : currentItem.value.label === '' && previousValue?.label !== ''
       ? {
         attributes: {
-          title: `Reset to ${previousValue?.label || currentItem.value}`,
+          title: t('vui.resetTo', { previousValue: (previousValue || currentItem.value)?.label }),
           icon: 'bi-arrow-counterclockwise'
         },
         onClick: () => {
@@ -231,7 +234,7 @@ const current = computed(() => (
     : currentItem.value.label === previousValue?.label && currentItem.value.type==='custom' && !otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim()) && currentItem.value.label !== ''
       ? {
         attributes: {
-          title: `Delete "${currentItem.value.label}"`,
+          title: t('vui.deletItem', { item: currentItem.value.label }),
           icon: 'bi-trash',
           destructive: true
         },
@@ -241,16 +244,20 @@ const current = computed(() => (
           isEditing.value = false
         }
       } as const
-      : currentItem.value.label !== match.value?.label && currentItem.value.type === 'custom' && currentItem.value.label.trim() !== '' && !otherItems.value?.find(({ label })=>label === currentItem.value?.label.trim())
+      : currentItem.value.label !== match.value?.label
+        && currentItem.value.type === 'custom'
+        && currentItem.value.label.trim() !== ''
+        && !otherItems.value?.find(({ label }) => label === currentItem.value?.label.trim())
       ? {
         attributes: {
-          title: `Press SPACE to add "${currentItem.value.label}"`,
+          title: t('vui.addItem', { item: currentItem.value.label }),
           icon: 'bi-plus',
           'solid': !match.value,
           primary: true
         },
         onClick: () => {
-          if (!otherItems.value || !currentItem.value || otherItems.value.find(({ label })=>label === currentItem.value?.label.trim())) return
+          if (!otherItems.value || !currentItem.value || otherItems.value.find(({ label }) => label === currentItem.value?.label.trim()))
+            return
           otherItems.value.push({...currentItem.value})
           otherItems.value = unique(otherItems.value)
         }
@@ -325,8 +332,12 @@ const current = computed(() => (
                 ? ['aria-selected', 'solid', 'primary'] as const
                 : [] as const
               ).reduce((acc, key) => ({ ...acc, [key]: true }), {})"
-              :icon-after="other(option).item.isMatch || other(option).item.isCurrent ? 'bi-arrow-return-left' : undefined"
-              :title="other(option).item.isMatch || other(option).item.isCurrent ? 'Press ENTER key to accept' : undefined"
+              :icon-after="other(option).item.isMatch || other(option).item.isCurrent
+                ? 'bi-arrow-return-left'
+                : undefined"
+              :title="other(option).item.isMatch || other(option).item.isCurrent
+                ? t('vui.pressKeyToAction', { key: 'ENTER', action: 'accept' })
+                : undefined"
               @click.stop.prevent="other(option).item.onClick"
             >
               <span :class="other(option).item.isMatch && $style.match">
