@@ -6,6 +6,8 @@ import { refDebounced } from '@vueuse/core'
 
 import Button from '~/components/ui/Button.vue'
 
+const animation = ref<'none' | 'flash'>('none')
+
 const emit = defineEmits<{ setId: [value: number] }>()
 
 const isOpen = ref(true)
@@ -37,7 +39,7 @@ emit('setId', id)
       class="popover-item"
       target="_blank"
       @mouseover="hoveredItem = id"
-      @click="() => { if (!keepOpen) { close() } }"
+      @click="() => { if (!keepOpen) { animation = 'flash'; close(); } }"
     >
       <i
         v-if="icon"
@@ -58,7 +60,7 @@ emit('setId', id)
       :to="to"
       class="popover-item"
       @mouseover="hoveredItem = id"
-      @click="() => { if (!keepOpen) { close()} }"
+      @click="() => { if (!keepOpen) { animation = 'flash'; close(); } }"
     >
       <i
         v-if="icon"
@@ -88,7 +90,7 @@ emit('setId', id)
       class="popover-item"
       :on-click="(event) => {
         ($attrs.onClick as Function | undefined)?.(event);
-        if (!keepOpen) { close() }
+        if (!keepOpen) { animation = 'flash'; close(); }
       }"
       @mouseover="hoveredItem = id"
     >
@@ -119,6 +121,8 @@ div { color:var(--fw-text-color); }
   align-items: center;
   border-radius: var(--fw-border-radius);
   white-space: nowrap;
+
+  animation: v-bind('animation') 0.15s steps(1, end) 2 reverse;
 
   &:hover {
     background-color: var(--hover-background-color);
@@ -166,6 +170,11 @@ div { color:var(--fw-text-color); }
           margin-right: 12px;
       }
     }
+  }
+}
+@keyframes flash {
+  50% {
+    filter: invert(1);
   }
 }
 </style>
