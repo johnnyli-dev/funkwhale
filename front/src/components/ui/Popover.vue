@@ -100,11 +100,15 @@ onScopeDispose(() => {
   stack?.splice(stack.indexOf(isOpen), 1)
 })
 
+// Check if there's an ancestral context to inherit close function from
+const ancestralContext = inject(POPOVER_CONTEXT_INJECTION_KEY, null)
+
 // Provide context for child items
 const hoveredItem = ref(-2)
 provide(POPOVER_CONTEXT_INJECTION_KEY, {
   items: ref(0),
-  hoveredItem
+  hoveredItem,
+  close: ancestralContext?.close ?? (() => { isOpen.value = false })
 })
 
 // Closing
@@ -154,10 +158,7 @@ watch(isOpen, (isOpen) => {
         v-bind="color(colorProps)()"
         style="display:flex; flex-direction:column;"
       >
-        <slot
-          name="items"
-          :close="() => isOpen = false"
-        />
+        <slot name="items" />
       </div>
     </div>
   </teleport>
