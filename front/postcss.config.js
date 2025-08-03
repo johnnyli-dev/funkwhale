@@ -1,5 +1,7 @@
 export default {
-  plugins: {
+  plugins: process.env.NODE_ENV === 'development' ? {
+    // Skip autoprefixer in development - modern dev browsers don't need prefixes
+  } : {
     autoprefixer: {
       overrideBrowserslist: [
         '> 1%',
