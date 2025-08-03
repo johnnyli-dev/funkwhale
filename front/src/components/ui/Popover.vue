@@ -13,8 +13,10 @@ import { type ColorProps, type DefaultProps, type RaisedProps, color } from '~/c
 */
 
 const isOpen = defineModel<boolean>({ default: false })
-// Delay closing by 300ms
-const isOpenDelayed = refDebounced(isOpen, () => isOpen.value ? 0 : 300)
+
+// Delay closing by 300ms, but allow immediate closing
+const shouldDelayClose = ref(true)
+const isOpenDelayed = refDebounced(isOpen, () => isOpen.value ? 0 : (shouldDelayClose.value ? 300 : 0))
 
 const { positioning = 'vertical', ...colorProps } = defineProps<{
   positioning?:'horizontal' | 'vertical'
@@ -29,12 +31,14 @@ const inSlot = ref()
 const mobileClickOutside = (event: MouseEvent) => {
   const inPopover = !!(event.target as HTMLElement).closest('.funkwhale.popover')
   if (isMobile.value && !inPopover) {
+    shouldDelayClose.value = false
     isOpen.value = false
   }
 }
 onClickOutside(popover, async (event) => {
   const inPopover = !!(event.target as HTMLElement).closest('.funkwhale.popover')
   if (!isMobile.value && !inPopover) {
+    shouldDelayClose.value = false
     isOpen.value = false
   }
 }, { ignore: [slot] })
@@ -121,7 +125,10 @@ const closeChild = () => {
 
 // Recursively close popover tree
 watch(isOpen, (isOpen) => {
-  if (isOpen) return
+  if (isOpen) {
+    shouldDelayClose.value = true
+    return
+  }
   closeChild()
 })
 </script>
