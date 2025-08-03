@@ -88,7 +88,7 @@ emit('setId', id)
     "
       :icon="icon"
       class="popover-item"
-      :on-click="(event) => {
+      :on-click="(event:unknown) => {
         ($attrs.onClick as Function | undefined)?.(event);
         if (!keepOpen) { animation = 'flash'; close(); }
       }"
