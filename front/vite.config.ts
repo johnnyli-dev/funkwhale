@@ -2,7 +2,7 @@ import { visualizer } from 'rollup-plugin-visualizer'
 import { defineConfig, type PluginOption } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
-import UnoCSS from 'unocss/vite'
+
 
 
 import manifest from './pwa-manifest.json'
@@ -64,8 +64,7 @@ export default defineConfig(({ mode }) => ({
     // see: https://github.com/Borewit/music-metadata-browser/issues/836
     nodePolyfills(),
 
-    // https://unocss.dev/
-    UnoCSS(),
+
     vueDevTools()
   ],
   server: {
@@ -119,7 +118,6 @@ export default defineConfig(({ mode }) => ({
         manualChunks: {
           axios: ['axios', 'axios-auth-refresh'],
           dompurify: ['dompurify'],
-          jquery: ['jquery'],
           lodash: ['lodash-es'],
           moment: ['moment'],
           sentry: ['@sentry/vue', '@sentry/tracing'],
