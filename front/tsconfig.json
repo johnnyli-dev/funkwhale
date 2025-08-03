@@ -6,7 +6,7 @@
     "noUnusedLocals": true,
     "noImplicitAny": true,
     "experimentalDecorators": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "typeRoots": ["node_modules", "node_modules/@types"],
     "types": [
       "vitest/globals",

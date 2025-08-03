@@ -4,6 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 import UnoCSS from 'unocss/vite'
 
+
 import manifest from './pwa-manifest.json'
 
 import VueI18n from '@intlify/unplugin-vue-i18n/vite'
@@ -93,7 +94,14 @@ export default defineConfig(({ mode }) => ({
       }
     }
   },
+  esbuild: {
+    target: 'es2020',
+    supported: {
+      'top-level-await': true
+    }
+  },
   build: {
+    target: ['es2020', 'chrome87', 'firefox78', 'safari14', 'edge88'],
     sourcemap: true,
     // https://rollupjs.org/configuration-options/
     rollupOptions: {
