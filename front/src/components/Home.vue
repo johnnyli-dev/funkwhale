@@ -136,10 +136,10 @@ whenever(() => store.state.auth.authenticated, () => {
         alt=""
       >
     </Section>
-
+    <Spacer size="32" />
     <Section>
       <Layout
-        grid="auto / repeat(auto-fit, minmax(180px, 4fr))"
+        grid="auto / repeat(4, 1fr)"
       >
         <Layout stack no-gap>
           <Heading :h3="t('components.Home.header.aboutFunkwhale')" section-heading />
