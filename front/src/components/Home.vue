@@ -216,7 +216,10 @@ whenever(() => store.state.auth.authenticated, () => {
             <p v-if="defaultUploadQuota">
               {{ t('components.Home.description.quota', { quota: humanSize(defaultUploadQuota * 1000 * 1000) }) }}
             </p>
-            <SignupForm button-classes="success" :show-login="false" />
+            <SignupForm
+              button-classes="success"
+              :show-login="false"
+            />
           </template>
           <template v-else>
             <p>{{ t('components.Home.help.registrationsClosed') }}</p>
