@@ -80,22 +80,40 @@ whenever(() => store.state.auth.authenticated, () => {
       :style="headerStyle"
     >
       <template v-if="shortDescription">
-        <Spacer v-if="shortDescription" size="8" />
-        <Heading :h2="shortDescription" section-heading />
+        <Spacer
+          v-if="shortDescription"
+          size="8"
+        />
+        <Heading
+          :h2="shortDescription"
+          section-heading
+        />
       </template>
     </Section>
 
     <Section>
-      <Layout flex gap-32>
+      <Layout
+        flex
+        gap-32
+      >
         <Card
           v-if="stats"
           title="Statistics"
           grow
           class="stats"
         >
-          <Layout flex gap-32>
-            <Layout stack no-gap>
-              <Heading :h2="t('components.Home.header.about')" section-heading />
+          <Layout
+            flex
+            gap-32
+          >
+            <Layout
+              stack
+              no-gap
+            >
+              <Heading
+                :h2="t('components.Home.header.about')"
+                section-heading
+              />
               <template v-if="!longDescription">
                 <p>{{ t('components.Home.placeholder.noDescription') }}</p>
               </template>
@@ -103,16 +121,27 @@ whenever(() => store.state.auth.authenticated, () => {
                 <SanitizedHtml :html="longDescription" />
                 <Spacer size="8" />
                 <Layout stack>
-                  <Link v-if="longDescription" :to="{ name: 'about' }" icon="arrow-right">
+                  <Link
+                    v-if="longDescription"
+                    :to="{ name: 'about' }"
+                    icon="arrow-right"
+                  >
                     {{ t('components.Home.link.learnMore') }}
                   </Link>
-                  <Link v-if="rules" :to="{ name: 'about', hash: '#rules' }" icon="book-open">
+                  <Link
+                    v-if="rules"
+                    :to="{ name: 'about', hash: '#rules' }"
+                    icon="bi bi-book-fill"
+                  >
                     {{ t('components.Home.link.rules') }}
                   </Link>
                 </Layout>
               </template>
             </Layout>
-            <Layout stack no-gap>
+            <Layout
+              stack
+              no-gap
+            >
               <p>
                 <i class="bi bi-people-fill" />
                 {{ t('components.Home.stat.activeUsers', stats.users) }}
@@ -130,7 +159,7 @@ whenever(() => store.state.auth.authenticated, () => {
           </Layout>
         </Card>
       </Layout>
-      <Spacer grow/>
+      <Spacer grow />
       <img
         src="../assets/network.png"
         alt=""
@@ -141,22 +170,47 @@ whenever(() => store.state.auth.authenticated, () => {
       <Layout
         grid="auto / repeat(4, 1fr)"
       >
-        <Layout stack no-gap>
-          <Heading :h3="t('components.Home.header.aboutFunkwhale')" section-heading />
+        <Layout
+          stack
+          no-gap
+        >
+          <Heading
+            :h3="t('components.Home.header.aboutFunkwhale')"
+            section-heading
+          />
           <p>{{ t('components.Home.description.funkwhale.paragraph1') }}</p>
           <p>{{ t('components.Home.description.funkwhale.paragraph2') }}</p>
-          <Link to="https://funkwhale.audio" target="_blank" icon="bi bi-box-arrow-up-right">
+          <Link
+            to="https://funkwhale.audio"
+            target="_blank"
+            icon="bi bi-box-arrow-up-right"
+          >
             {{ t('components.Home.link.funkwhale') }}
           </Link>
         </Layout>
 
-        <Layout stack no-gap>
-          <Heading :h3="t('components.Home.header.login')" section-heading />
-          <LoginForm button-classes="success" :show-signup="false" />
+        <Layout
+          stack
+          no-gap
+        >
+          <Heading
+            :h3="t('components.Home.header.login')"
+            section-heading
+          />
+          <LoginForm
+            button-classes="success"
+            :show-signup="false"
+          />
         </Layout>
 
-        <Layout stack no-gap>
-          <Heading :h3="t('components.Home.header.signup')" section-heading />
+        <Layout
+          stack
+          no-gap
+        >
+          <Heading
+            :h3="t('components.Home.header.signup')"
+            section-heading
+          />
           <template v-if="openRegistrations">
             <p>{{ t('components.Home.description.signup') }}</p>
             <p v-if="defaultUploadQuota">
@@ -166,23 +220,45 @@ whenever(() => store.state.auth.authenticated, () => {
           </template>
           <template v-else>
             <p>{{ t('components.Home.help.registrationsClosed') }}</p>
-            <Link to="https://funkwhale.audio/#get-started" target="_blank" icon="bi bi-box-arrow-up-right">
+            <Link
+              to="https://funkwhale.audio/#get-started"
+              target="_blank"
+              icon="bi bi-box-arrow-up-right"
+            >
               {{ t('components.Home.link.findOtherPod') }}
             </Link>
           </template>
         </Layout>
 
-        <Layout stack no-gap>
-          <Heading :h3="t('components.Home.header.links')" section-heading />
-          <Link v-if="anonymousCanListen" to="/library" icon="bi bi-headphones">
+        <Layout
+          stack
+          no-gap
+        >
+          <Heading
+            :h3="t('components.Home.header.links')"
+            section-heading
+          />
+          <Link
+            v-if="anonymousCanListen"
+            to="/library"
+            icon="bi bi-headphones"
+          >
             {{ t('components.Home.link.publicContent.label') }}
           </Link>
           <p>{{ t('components.Home.link.publicContent.description') }}</p>
-          <Link to="https://funkwhale.audio/apps" target="_blank" icon="bi bi-phone-fill">
+          <Link
+            to="https://funkwhale.audio/apps"
+            target="_blank"
+            icon="bi bi-phone-fill"
+          >
             {{ t('components.Home.link.mobileApps.label') }}
           </Link>
           <p>{{ t('components.Home.link.mobileApps.description') }}</p>
-          <Link to="https://docs.funkwhale.audio/users/index.html" target="_blank" icon="bi bi-book-fill">
+          <Link
+            to="https://docs.funkwhale.audio/users/index.html"
+            target="_blank"
+            icon="bi bi-book-fill"
+          >
             {{ t('components.Home.link.userGuides.label') }}
           </Link>
           <p>{{ t('components.Home.link.userGuides.description') }}</p>
@@ -191,7 +267,10 @@ whenever(() => store.state.auth.authenticated, () => {
     </Section>
 
     <Section v-if="anonymousCanListen">
-      <AlbumWidget :filters="{ playable: true, ordering: '-creation_date' }" :limit="10">
+      <AlbumWidget
+        :filters="{ playable: true, ordering: '-creation_date' }"
+        :limit="10"
+      >
         <template #title>
           {{ t('components.Home.header.newAlbums') }}
         </template>
@@ -200,8 +279,15 @@ whenever(() => store.state.auth.authenticated, () => {
         </Link>
       </AlbumWidget>
       <Spacer size="16" />
-      <Heading :h3="t('components.Home.header.newChannels')" section-heading />
-      <ChannelsWidget :show-modification-date="true" :limit="10" :filters="{ ordering: '-creation_date', external: 'false' }" />
+      <Heading
+        :h3="t('components.Home.header.newChannels')"
+        section-heading
+      />
+      <ChannelsWidget
+        :show-modification-date="true"
+        :limit="10"
+        :filters="{ ordering: '-creation_date', external: 'false' }"
+      />
     </Section>
 
     <Section
