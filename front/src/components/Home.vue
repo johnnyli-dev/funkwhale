@@ -76,6 +76,7 @@ whenever(() => store.state.auth.authenticated, () => {
       class="home-hero"
       :h1="t('components.Home.header.welcome', { podName: podName })"
       page-heading
+      :style="headerStyle"
     >
       <template v-if="shortDescription">
         <Spacer v-if="shortDescription" size="8" />
@@ -234,6 +235,7 @@ whenever(() => store.state.auth.authenticated, () => {
   background: -webkit-linear-gradient(left, #28587d, #4082b4);
   background: linear-gradient(90deg, #28587d, #4082b4);
 }
+
 .stats {
   padding: 24px;
 }
