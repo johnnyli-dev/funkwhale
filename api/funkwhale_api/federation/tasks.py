@@ -122,7 +122,9 @@ def dispatch_outbox(activity):
         # federation is disabled, we only deliver to local recipients
         return
 
-    deliveries = activity.deliveries.filter(is_delivered=False)
+    deliveries = activity.deliveries.filter(is_delivered=False).filter(
+        domain__reachable=True
+    )
 
     for id in deliveries.values_list("pk", flat=True):
         deliver_to_remote.delay(delivery_id=id)
