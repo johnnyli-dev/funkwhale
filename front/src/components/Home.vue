@@ -71,9 +71,10 @@ whenever(() => store.state.auth.authenticated, () => {
     main
     page
     stack
+    class="main page-home"
   >
     <Section
-      class="home-hero"
+      :class="['home-hero', 'head', {'with-background': banner}]"
       :h1="t('components.Home.header.welcome', { podName: podName })"
       page-heading
       :style="headerStyle"
@@ -120,7 +121,11 @@ whenever(() => store.state.auth.authenticated, () => {
                 <i class="bi bi-music-note-beamed" />
                 {{ t('components.Home.stat.hoursOfMusic', stats.hours) }}
               </p>
-              <a v-if="contactEmail" :href="`mailto:${contactEmail}`">{{ contactEmail }}</a>
+              <template v-if="contactEmail">
+                <Heading :h3="t('components.Home.header.contact')" />
+                <i class="bi bi-at" />
+                <a :href="`mailto:${contactEmail}`">{{ contactEmail }}</a>
+              </template>
             </Layout>
           </Layout>
         </Card>
@@ -134,7 +139,7 @@ whenever(() => store.state.auth.authenticated, () => {
 
     <Section>
       <Layout
-        grid="auto / repeat(auto-fit, minmax(180px, 2fr))"
+        grid="auto / repeat(auto-fit, minmax(180px, 4fr))"
       >
         <Layout stack no-gap>
           <Heading :h3="t('components.Home.header.aboutFunkwhale')" section-heading />
