@@ -25,6 +25,7 @@
     "fmt:html": "node --experimental-strip-types node_modules/prettier/bin/prettier.cjs index.html public/embed.html --write"
   },
   "dependencies": {
+    "@rstore/vue": "0.6.18",
     "@sentry/tracing": "7.47.0",
     "@sentry/vue": "7.47.0",
     "@tauri-apps/api": "2.0.0-beta.1",
@@ -52,6 +53,7 @@
     "nanoid": "5.0.4",
     "pinia": "2.1.7",
     "showdown": "2.1.0",
+    "stable-hash": "0.0.6",
     "stacktrace-js": "2.0.2",
     "standardized-audio-context": "25.3.60",
     "string-similarity-js": "2.1.4",
