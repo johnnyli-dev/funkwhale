@@ -1066,6 +1066,7 @@ class LibrarySerializer(PaginatedCollectionSerializer):
         privacy = {"": "me", "./": "me", None: "me", contexts.AS.Public: "everyone"}
         library, created = music_models.Library.objects.update_or_create(
             fid=validated_data["id"],
+            uuid=validated_data["id"].rstrip("/").split("/")[-1],
             actor=actor,
             defaults={
                 "uploads_count": validated_data["totalItems"],
@@ -1449,7 +1450,7 @@ class AlbumSerializer(MusicEntitySerializer):
                     acs.append(
                         utils.retrieve_ap_object(
                             ac["id"],
-                            actor=self.context.get("fetch_actor"),
+                            actor=self.context.get("_actor"),
                             queryset=music_models.ArtistCredit,
                             serializer_class=ArtistCreditSerializer,
                         )

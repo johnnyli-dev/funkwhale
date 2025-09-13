@@ -522,7 +522,10 @@
           "playTracks": "Play tracks",
           "report": "Report…",
           "startRadio": "Play similar songs",
-          "trackDetails": "Track details"
+          "trackDetails": "Track details",
+          "thirdPartyDownload": "Try to download from third-party service",
+          "thirdPartyDownloadTooltip": "This relies on installed plugins and may not work on all pods.",
+          "thirdPartyDownloadTriggered": "Download triggered, come back later"
         },
         "title": {
           "more": "More…",

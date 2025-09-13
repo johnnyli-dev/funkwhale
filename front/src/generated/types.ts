@@ -2895,6 +2895,22 @@ export interface paths {
         patch: operations["partial_update_upload_bulk_update"];
         trace?: never;
     };
+    "/api/v1/uploads/trigger-download/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create_upload_trigger_download"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{username}/": {
         parameters: {
             query?: never;
@@ -6019,6 +6035,22 @@ export interface paths {
         patch: operations["partial_update_upload_bulk_update_2"];
         trace?: never;
     };
+    "/api/v2/uploads/trigger-download/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create_upload_trigger_download_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/users/{username}/": {
         parameters: {
             query?: never;
@@ -8492,6 +8524,7 @@ export interface components {
             /** @default pending */
             import_status: components["schemas"]["ImportStatusEnum"];
             privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            third_party_provider?: string | null;
             import_metadata?: components["schemas"]["ImportMetadataRequest"];
             import_reference?: string;
             source?: string | null;
@@ -8913,6 +8946,7 @@ export interface components {
             /** @default pending */
             import_status: components["schemas"]["ImportStatusEnum"];
             privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            third_party_provider?: string | null;
             readonly import_details: unknown;
             import_metadata?: components["schemas"]["ImportMetadata"];
             import_reference?: string;
@@ -8927,6 +8961,7 @@ export interface components {
             /** @default pending */
             import_status: components["schemas"]["ImportStatusEnum"];
             privacy_level?: components["schemas"]["LibraryPrivacyLevelEnum"];
+            third_party_provider?: string | null;
             import_metadata?: components["schemas"]["ImportMetadataRequest"];
             import_reference?: string;
             source?: string | null;
@@ -10610,6 +10645,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/activity+json": components["schemas"]["Fetch"];
                     "application/json": components["schemas"]["Fetch"];
                 };
             };
@@ -10632,6 +10668,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/activity+json": components["schemas"]["Fetch"];
                     "application/json": components["schemas"]["Fetch"];
                 };
             };
@@ -15778,6 +15815,32 @@ export interface operations {
             };
         };
     };
+    create_upload_trigger_download: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["UploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["UploadForOwnerRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadForOwner"];
+                };
+            };
+        };
+    };
     update_user: {
         parameters: {
             query?: never;
@@ -17559,6 +17622,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/activity+json": components["schemas"]["Fetch"];
                     "application/json": components["schemas"]["Fetch"];
                 };
             };
@@ -17581,6 +17645,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/activity+json": components["schemas"]["Fetch"];
                     "application/json": components["schemas"]["Fetch"];
                 };
             };
@@ -22924,6 +22989,32 @@ export interface operations {
                 "application/x-www-form-urlencoded": components["schemas"]["UploadBulkUpdateRequest"][];
                 "multipart/form-data": components["schemas"]["UploadBulkUpdateRequest"][];
                 "application/activity+json": components["schemas"]["UploadBulkUpdateRequest"][];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadForOwner"];
+                };
+            };
+        };
+    };
+    create_upload_trigger_download_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadForOwnerRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadForOwnerRequest"];
+                "multipart/form-data": components["schemas"]["UploadForOwnerRequest"];
+                "application/activity+json": components["schemas"]["UploadForOwnerRequest"];
             };
         };
         responses: {

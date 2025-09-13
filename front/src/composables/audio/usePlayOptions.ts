@@ -33,18 +33,21 @@ export default (props: PlayOptionsProps) => {
       return true
     }
 
-    if (props.track) {
-      return props.track.uploads?.length > 0
-    } else if (props.artist) {
-      // TODO: Find out how to get tracks, album from Artist
+    // TODO : wrong playable state, appears has playable when it shouldn't (if tp upload is triggered)
+    // probably because we nowreturn all upload to be hable to see if a upload request has been made.
+    // before continuing implementation i need to write proper doc for this.
+    // if (props.track) {
+    //   return props.track.uploads?.length > 0
+    // } else if (props.artist) {
+    //   // TODO: Find out how to get tracks, album from Artist
 
-      /*
-      return props.artist.tracks_count > 0
-        || props.artist?.albums?.some((album) => album.is_playable === true)
-      */
-    } else if (props.tracks) {
-      return props.tracks?.some((track) => (track.uploads?.length ?? 0) > 0)
-    }
+    //   /*
+    //   return props.artist.tracks_count > 0
+    //     || props.artist?.albums?.some((album) => album.is_playable === true)
+    //   */
+    // } else if (props.tracks) {
+    //   return props.tracks?.some((track) => (track.uploads?.length ?? 0) > 0)
+    // }
 
     return false
   })
@@ -210,18 +213,23 @@ export default (props: PlayOptionsProps) => {
   if (!id) {
     throw new Error("Library id not found in response.");
   }
-  const fetchResponse = await axios.post('federation/fetches',
-    { object: id }
+  const fetchResponse = await axios.post(
+    'federation/fetches',
+    { object_uri: id },
+    {
+      headers: {
+        Accept: 'application/activity+json'
+      }
+    }
   );
 
   const response = await axios.post(
     'federation/follows/library',
-    { target: fetchResponse.data.object.uuid }
+    { target: fetchResponse.data.object.id.split('/').pop() }
   );
 
   return response;
 };
-
 
   return {
     playable,

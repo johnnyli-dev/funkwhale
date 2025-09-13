@@ -53,7 +53,7 @@ def check_last_third_party_queries(track, count):
         check_last_third_party_queries(track, count)
 
 
-def create_upload(url, track, files_data):
+def get_or_create_upload(url, track, files_data):
     mimetype = f"audio/{files_data.get('format', 'unknown')}"
     duration = files_data.get("mtime", 0)
     filesize = files_data.get("size", 0)
@@ -64,19 +64,23 @@ def create_upload(url, track, files_data):
         actor=actors.get_service_actor(),
     )
 
-    return models.Upload.objects.create(
+    defaults = {
+        "creation_date": timezone.now(),
+        "duration": duration,
+        "size": filesize,
+        "bitrate": bitrate,
+        "import_status": "pending",
+    }
+    upload, created = models.Upload.objects.get_or_create(
+        defaults=defaults,
         mimetype=mimetype,
         source=url,
         third_party_provider="archive-dl",
-        creation_date=timezone.now(),
         track=track,
-        duration=duration,
-        size=filesize,
-        bitrate=bitrate,
         library=service_library,
         from_activity=None,
-        import_status="pending",
     )
+    return upload
 
 
 @celery.app.task(name="archivedl.archive_download")
@@ -89,9 +93,11 @@ def archive_download(track, conf):
         logger.error(e)
         return
     artist_name = utils.get_artist_credit_string(track)
+    # a lot of times this don't find anything, archive relies more on albums than tracks
     query = f"mediatype:audio AND title:{track.title} AND creator:{artist_name}"
     with requests.Session() as session:
         url = get_search_url(query, page_size=1, page=1)
+        get_or_create_upload(url, track, files_data={})
         page_data = fetch_json(url, session)
         for obj in page_data["response"]["docs"]:
             logger.info(f"launching download item for {str(obj)}")
@@ -123,7 +129,7 @@ def download_item(
         )
     )
     url = f"https://archive.org/download/{item_data['identifier']}/{to_download[0]['name']}"
-    upload = create_upload(url, track, to_download[0])
+    upload = get_or_create_upload(url, track, to_download[0])
     try:
         with tempfile.TemporaryDirectory() as temp_dir:
             path = os.path.join(temp_dir, to_download[0]["name"])

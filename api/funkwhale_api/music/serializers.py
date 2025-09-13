@@ -213,6 +213,7 @@ class TrackUploadSerializer(serializers.Serializer):
     mimetype = serializers.CharField()
     extension = serializers.CharField()
     is_local = serializers.SerializerMethodField()
+    third_party_provider = serializers.CharField()
 
     def get_is_local(self, upload) -> bool:
         return federation_utils.is_local(upload.fid)
@@ -269,6 +270,12 @@ class TrackSerializer(OptionalDescriptionMixin, serializers.Serializer):
             TrackUploadSerializer(u).data for u in sort_uploads_for_listen(uploads)
         ]
         uploads = sorted(uploads, key=lambda u: u["is_local"], reverse=True)
+
+        tp_uploads = getattr(obj, "third_party_uploads", [])
+        tp_uploads = [
+            TrackUploadSerializer(u).data for u in sort_uploads_for_listen(tp_uploads)
+        ]
+        uploads.extend(tp_uploads)
         return list(uploads)
 
     @extend_schema_field({"type": "array", "items": {"type": "string"}})
@@ -401,6 +408,7 @@ class UploadSerializer(serializers.ModelSerializer):
             "import_date",
             "import_status",
             "privacy_level",
+            "third_party_provider",
         ]
 
         read_only_fields = [
