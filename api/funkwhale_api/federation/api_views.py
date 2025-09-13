@@ -1,3 +1,5 @@
+from urllib.parse import urlparse
+
 import requests.exceptions
 from django.conf import settings
 from django.db import transaction
@@ -5,10 +7,13 @@ from django.db.models import Count, Q
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import decorators, mixins, permissions, response, viewsets
 from rest_framework.exceptions import NotFound as RestNotFound
+from rest_framework.negotiation import DefaultContentNegotiation
+from rest_framework.renderers import JSONRenderer
 
 from funkwhale_api.common import preferences
 from funkwhale_api.common import utils as common_utils
 from funkwhale_api.common.permissions import ConditionalAuthentication
+from funkwhale_api.common.renderers import ActivityStreamRenderer
 from funkwhale_api.music import models as music_models
 from funkwhale_api.music import serializers as music_serializers
 from funkwhale_api.music import views as music_views
@@ -243,20 +248,41 @@ class FetchViewSet(
     serializer_class = api_serializers.FetchSerializer
     permission_classes = [permissions.IsAuthenticated]
     throttling_scopes = {"create": {"authenticated": "fetch"}}
+    renderer_classes = [ActivityStreamRenderer, JSONRenderer]
 
     def get_queryset(self):
         return super().get_queryset().filter(actor=self.request.user.actor)
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+
+        negotiator = DefaultContentNegotiation()
+        try:
+            renderer, media_type = negotiator.select_renderer(
+                self.request, self.get_renderers()
+            )
+            context["media_type"] = media_type
+        except Exception:
+            context["media_type"] = None
+        return context
 
     def perform_create(self, serializer):
         fetch = serializer.save(actor=self.request.user.actor)
         if fetch.status == "finished":
             # a duplicate was returned, no need to fetch again
             return
-        if settings.FEDERATION_SYNCHRONOUS_FETCH:
-            tasks.fetch(fetch_id=fetch.pk)
+
+        parsed_url = urlparse(fetch.url)
+        domain = parsed_url.netloc
+        if domain in fetch.supported_services:
+            tasks.third_party_fetch(fetch_id=fetch.pk)
             fetch.refresh_from_db()
         else:
-            common_utils.on_commit(tasks.fetch.delay, fetch_id=fetch.pk)
+            if settings.FEDERATION_SYNCHRONOUS_FETCH:
+                tasks.fetch(fetch_id=fetch.pk)
+                fetch.refresh_from_db()
+            else:
+                common_utils.on_commit(tasks.fetch.delay, fetch_id=fetch.pk)
 
 
 class DomainViewSet(

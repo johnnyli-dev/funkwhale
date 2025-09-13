@@ -73,7 +73,6 @@ watch(() => props.url, () => {
     />
     <Alert
       v-if="!isLoading && libraries.length === 0"
-      blue
       style="grid-column: 1 / -1;"
     >
       {{ t('components.federation.LibraryWidget.empty.noMatch') }}
