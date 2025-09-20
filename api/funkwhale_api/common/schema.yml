@@ -3464,6 +3464,10 @@ paths:
     get:
       operationId: get_libraries
       parameters:
+      - in: query
+        name: actor
+        schema:
+          type: string
       - name: ordering
         required: false
         in: query
@@ -12982,6 +12986,10 @@ paths:
     get:
       operationId: get_libraries_2
       parameters:
+      - in: query
+        name: actor
+        schema:
+          type: string
       - name: ordering
         required: false
         in: query
