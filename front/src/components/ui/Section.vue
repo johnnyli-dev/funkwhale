@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { ComponentProps } from 'vue-component-type-helpers'
 
+import { computed } from 'vue'
+
 import Layout from '~/components/ui/Layout.vue'
 import Spacer from '~/components/ui/Spacer.vue'
 import Button from '~/components/ui/Button.vue'
@@ -10,7 +12,7 @@ import Heading from '~/components/ui/Heading.vue'
 const props = defineProps<{
   columnsPerItem?: 1 | 2 | 3 | 4
   alignLeft?: boolean
-  action?: { text: string } & (ComponentProps<typeof Link> | ComponentProps<typeof Button>)
+  action?: { text: string, id?: string } & (ComponentProps<typeof Link> | ComponentProps<typeof Button>)
   icon?: string
 } & {
   [H in `h${ '1' | '2' | '3' | '4' | '5' | '6' }`]? : string
@@ -20,6 +22,18 @@ const props = defineProps<{
   [Operation in 'expand' | 'collapse']?: () => void
 }>()
 
+const hasContent = computed(() => {
+  // @ts-expect-error too complex type thingy
+  return Object.keys(props).some(key => (key === 'expand' || key === 'collapse' || key === 'action' || key.startsWith('h')) && props[key])
+})
+
+// TODO: (flupsi) Have to tidy this up...
+const headingProps = computed(() =>
+  Object.fromEntries(Object.entries(props).filter(
+    ([key, value]) => value
+      && (['pageHeading', 'sectionHeading', 'largeSectionHeading', 'subsectionHeading', 'caption', 'title', 'radio', 'secondary']
+        .includes(key) || key.startsWith('h'))
+  )))
 </script>
 
 <template>
@@ -37,13 +51,14 @@ const props = defineProps<{
       <Layout
         flex
         no-gap
-        style="
+        :style="`
           grid-column: 1 / -1;
           align-self: baseline;
           align-items: baseline;
           position: relative;
           flex-grow: 1;
-        "
+          ${ hasContent ? '' : 'pointer-events: none;'}
+        `"
       >
         <!-- Accordion? -->
 
@@ -61,7 +76,7 @@ const props = defineProps<{
             <slot name="topleft" />
 
             <!-- @vue-ignore -->
-            <Heading v-bind="props" />
+            <Heading v-bind="headingProps" />
           </Button>
           <i
             :class="!!expand ? 'bi bi-chevron-down' : 'bi bi-chevron-up'"
@@ -82,37 +97,48 @@ const props = defineProps<{
             v
             :size="64"
           />
-          <div
-            v-if="icon"
-            style="display: flex; justify-content: center; align-items: center; width: 48px;"
-          >
-            <i
-              :class="['bi', icon]"
-              style="font-size: 18px;"
-            />
-          </div>
           <slot name="topleft" />
           <Heading
-            v-bind="props"
+            v-bind="headingProps"
             style="
               padding: 0 0 24px 0;
               margin: 0;
             "
-          />
+          >
+            <template
+              v-if="icon"
+              #before
+            >
+              <div style="float: left; padding-right: .5em;">
+                <i :class="['bi', icon]" />
+              </div>
+            </template>
+          </Heading>
           <Spacer grow />
         </template>
+
         <!-- Action! You can either specify `to` or `onClick`. -->
-        <component
-          :is="'to' in action ? Link : Button"
-          v-if="action"
-          thin-font
-          min-content
-          align-self="baseline"
-          :class="$style.action"
-          v-bind="action"
-        >
-          {{ action?.text }}
-        </component>
+        <!-- Note: We cannot simplify with  `<component is="action && 'to' in action ? Link : Button"` due to a Vue bug -->
+
+        <template v-if="action">
+          <Link
+            v-if="'to' in action"
+            :class="$style.action"
+            v-bind="action"
+          >
+            {{ action.text }}
+          </Link>
+          <Button
+            v-else
+            thin-font
+            min-content
+            align-self="baseline"
+            :class="$style.action"
+            v-bind="action"
+          >
+            {{ action.text }}
+          </Button>
+        </template>
       </Layout>
     </Layout>
 
@@ -139,7 +165,7 @@ const props = defineProps<{
       `"
       v-bind="columnsPerItem
         ? { grid: 'auto / repeat(auto-fit, 46px)' }
-        : { flex: true }
+        : { stack: true }
       "
     >
       <slot />
@@ -148,24 +174,24 @@ const props = defineProps<{
 </template>
 
 <style module lang="scss">
-  // Thank you, css, for offering this weird alternative to !important
-  header.left.left {
-    justify-content: start;
-  }
+// Thank you, css, for offering this weird alternative to !important
+header.left.left {
+  justify-content: start;
+}
 
-  .uncollapsible {
-    margin-top: -64px;
-  }
+.uncollapsible {
+  margin-top: -64px;
+}
 
-  .summary {
-    align-self: baseline;
-    min-width: calc(100% + 32px);
-    margin: 0 -16px;
-    --fw-border-radius: 32px;
-  }
+.summary {
+  align-self: baseline;
+  min-width: calc(100% + 32px);
+  margin: 0 -16px;
+  --fw-border-radius: 32px;
+}
 
-  // Visually push ghost link and non-solid button to the edge
-  .action:global(.interactive:not(:is(.primary, .solid, .destructive, .secondary)):is(button, a.ghost)) {
-    margin-right: -16px;
-  }
+// Visually push ghost link and non-solid button to the edge
+.action:global(.interactive:not(:is(.primary, .solid, .destructive, .secondary)):is(button, a.ghost)) {
+  margin-right: -16px;
+}
 </style>

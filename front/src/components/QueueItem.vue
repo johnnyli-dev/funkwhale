@@ -25,7 +25,7 @@ defineProps<Props>()
 
 <template>
   <div
-    class="queue-item"
+    class="queue-item interactive ghost solid default raised "
     tabindex="0"
   >
     <div class="handle">

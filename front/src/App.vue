@@ -9,6 +9,8 @@ import { color } from '~/composables/color'
 
 import { generateTrackCreditStringFromQueue } from '~/utils/utils'
 
+import '~/style/funkwhale.scss'
+
 import PlaylistModal from '~/components/playlists/PlaylistModal.vue'
 import FilterModal from '~/components/moderation/FilterModal.vue'
 import ReportModal from '~/components/moderation/ReportModal.vue'
@@ -74,20 +76,19 @@ useIntervalFn(() => {
 // NOTE: We're not checking if we're authenticated in the store,
 //       because we want to learn if we are authenticated at all
 store.dispatch('auth/fetchUser')
-
 </script>
 
 <template>
   <div class="funkwhale responsive">
-    <Sidebar />
+    <Sidebar style="grid-area: sidebar;" />
     <RouterView
       v-slot="{ Component }"
       v-bind="color({}, ['default', 'solid'])()"
       :class="$style.layout"
+      style="grid-area: main;"
     >
       <Transition
         v-if="Component"
-        name="main"
         mode="out-in"
       >
         <KeepAlive :max="10">
@@ -118,26 +119,44 @@ store.dispatch('auth/fetchUser')
   <SearchModal />
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .responsive {
   display: grid !important;
-  grid-template-rows: min-content;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: min-content auto 4rem;
+
   min-height: 100vh;
 
+  grid-template-areas:
+    "sidebar sidebar"
+    "main main"
+    "player player";
+
   @media screen and (min-width: 1024px) {
-    grid-template-columns: 300px 1fr;
-    grid-template-rows: 100% 0 0;
+    grid-template-areas:
+      "sidebar main"
+      "sidebar main"
+      "player player";
   }
 }
 </style>
 <style>
-  /* Make inert pages (behind modals) unscrollable */
-  body:has(#app[inert="true"]) {
-    overflow:hidden;
-  }
+html, body {
+    background-color: var(--background-color);
+}
+
+/* Make inert pages (behind modals) unscrollable */
+body:has(#app[inert="true"]) {
+  overflow: hidden;
+}
 </style>
 <style module>
-  .layout {
-    padding: 32px;
-  }
+.layout {
+  padding: 32px;
+
+  /* Make space for the play bar */
+  padding-bottom: 5rem;
+
+  transition: all .3s;
+}
 </style>

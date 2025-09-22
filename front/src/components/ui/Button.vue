@@ -18,7 +18,7 @@ const props = defineProps<{
   round?: boolean
   icon?: string | `right ${string}`
 
-  onClick?:(...args: any[]) => void | Promise<void> // The default fallback is `submit`
+  onClick?: (...args: any[]) => void | Promise<void> // The default fallback is `submit`
 
   split?: boolean // Add this prop for split button support
   splitIcon?: string // Add this prop for the split button icon
@@ -28,8 +28,8 @@ const props = defineProps<{
 
   disabled?: boolean
 
-  autofocus? : boolean
-  ariaPressed? : true
+  autofocus?: boolean
+  ariaPressed?: true
 } & (ColorProps | DefaultProps | PastelProps)
   & VariantProps
   & RaisedProps
@@ -41,11 +41,11 @@ const slots = useSlots()
 // TODO: Refactor this once upload button progress indicator can be tested (in Sidebar.vue)
 const isIconOnly = computed(() =>
   !!props.icon
-    && (!slots.default
-        || ('square' in props && props.square)
-        || ('squareSmall' in props && props.squareSmall)
-      )
-    )
+  && (!slots.default
+    || ('square' in props && props.square)
+    || ('squareSmall' in props && props.squareSmall)
+  )
+)
 
 const isSplitIconOnly = computed(() => !!props.splitIcon && !props.splitTitle)
 
@@ -91,8 +91,10 @@ onUnmounted(() =>
         ...$attrs,
         ...color(props, ['interactive'])(
           width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
-            align(props, { alignText:'center' })(
-            )))}"
+            align(props, { alignText: 'center' })(
+            ))
+        )
+      }"
       class="funkwhale button split-main"
       :autofocus="autofocus || undefined"
       :disabled="disabled || undefined"
@@ -131,8 +133,9 @@ onUnmounted(() =>
         ...$attrs,
         ...color(props, ['interactive'])(
           width(props, isSplitIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
-            align(props, { alignSelf:'start', alignText:'center' })(
-            )))}"
+            align(props, { alignSelf: 'start', alignText: 'center' })(
+            )))
+      }"
       :disabled="disabled || undefined"
       :autofocus="autofocus || undefined"
       :class="[
@@ -158,7 +161,7 @@ onUnmounted(() =>
     ref="button"
     v-bind="color(props, ['interactive'])(
       width(props, isIconOnly ? ['square'] : ['normalHeight', 'buttonWidth'])(
-        align(props, { alignText:'center' })(
+        align(props, { alignText: 'center' })(
         )))"
     :disabled="disabled || undefined"
     :autofocus="autofocus || undefined"
@@ -193,9 +196,11 @@ onUnmounted(() =>
 </template>
 
 <style lang="scss">
+@import '~/style/funkwhale.scss';
+
 .funkwhale {
   &.split-button {
-      cursor: var(--cursor, pointer);
+    cursor: var(--cursor, pointer);
 
     .button {
       display: inline-flex; // Ensure consistent display
@@ -215,7 +220,7 @@ onUnmounted(() =>
   }
 
   &.button {
-      cursor: var(--cursor, pointer);
+    cursor: var(--cursor, pointer);
 
     // Layout
 
@@ -234,6 +239,7 @@ onUnmounted(() =>
     }
 
     padding: calc(var(--padding) / 2 - var(--shift-by)) var(--padding) calc(var(--padding) / 2 + var(--shift-by)) var(--padding);
+
     &.is-icon-only {
       padding: var(--padding);
     }
@@ -256,6 +262,7 @@ onUnmounted(() =>
     }
 
     border-radius: var(--fw-border-radius);
+
     &.is-round {
       border-radius: 100vh;
     }
@@ -268,40 +275,43 @@ onUnmounted(() =>
     }
 
     &.is-loading {
-      @extend :active;
+      @extend :active !optional;
 
-      > span {
+      >span {
         opacity: 0;
       }
     }
 
     // Content
 
-    > span {
+    >span {
       position: relative;
       top: calc(0px - var(--shift-by));
     }
 
     // Icon
 
-    > i.bi {
+    >i.bi {
       font-size: 18px;
       margin: -2px 0;
+
       &.large {
         font-size: 32px;
         margin: -8px 0;
       }
     }
+
     &.is-icon-only i.bi {
       margin: -6px;
+
       &.large {
         margin: -8px;
       }
     }
-    &:has(>i){
+
+    &:has(>i) {
       gap: 10px;
     }
   }
 }
-
 </style>

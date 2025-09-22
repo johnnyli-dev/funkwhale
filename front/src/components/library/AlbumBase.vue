@@ -142,42 +142,43 @@ const remove = async () => {
 </script>
 
 <template>
-  <Loader
-    v-if="isLoading"
-    v-title="labels.title"
-  />
-  <Header
-    v-if="object"
-    :key="object.title /*Re-render component when title changes after an update*/"
-    :h1="object.title"
-    page-heading
+  <Layout
+    main
+    stack
   >
-    <template #image>
-      <img
-        v-if="object.cover && object.cover.urls.original"
-        v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.large_square_crop)"
-        :alt="object.title"
-        class="channel-image"
-      >
-      <img
-        v-else
-        alt=""
-        class="channel-image"
-        src="../../assets/audio/default-cover.png"
-      >
-    </template>
-    <artist-credit-label
-      v-if="artistCredit"
-      :artist-credit="artistCredit"
+    <Loader
+      v-if="isLoading"
+      v-title="labels.title"
     />
-    <!-- Metadata: -->
-    <Layout
-      gap-4
-      class="meta"
+    <Header
+      v-if="object"
+      :key="object.title /*Re-render component when title changes after an update*/"
+      :h1="object.title"
+      page-heading
     >
+      <template #image>
+        <img
+          v-if="object.cover && object.cover.urls.original"
+          v-lazy="store.getters['instance/absoluteUrl'](object.cover.urls.large_square_crop)"
+          :alt="object.title"
+          class="channel-image"
+        >
+        <img
+          v-else
+          alt=""
+          class="channel-image"
+          src="../../assets/audio/default-cover.png"
+        >
+      </template>
+      <artist-credit-label
+        v-if="artistCredit"
+        :artist-credit="artistCredit"
+      />
+      <!-- Metadata: -->
       <Layout
         flex
         gap-4
+        style="line-height: 32px; opacity: .6; font-size: 15px;/* TODO: find more consistent way to express this with layout primitives *?"
       >
         <template v-if="object.release_date">
           {{ momentFormat(new Date(object.release_date ?? '1970-01-01'), 'Y') }}
@@ -201,73 +202,77 @@ const remove = async () => {
         />
         <!--TODO: License -->
       </Layout>
-    </Layout>
-    <RenderedDescription
-      v-if="object.description"
-      :content="{ html: object.description.html }"
-      :truncate-length="50"
-    />
-    <Layout flex>
-      <PlayButton
-        v-if="object.tracks"
-        split
-        :tracks="object.tracks"
-        low-height
-        :is-playable="object.is_playable"
+      <RenderedDescription
+        v-if="object.description"
+        :content="{ html: object.description.html }"
+        :truncate-length="50"
       />
-      <Button
-        v-if="object?.tracks?.length && object?.tracks?.length > 2"
-        primary
-        icon="bi-shuffle"
-        low-height
-        :aria-label="labels.shuffle"
-        @click.prevent.stop="shuffle()"
-      >
-        {{ labels.shuffle }}
-      </Button>
-      <DangerousButton
-        v-if="artistCredit[0] &&
-          store.state.auth.authenticated &&
-          artistCredit[0].artist.channel
+      <Layout flex>
+        <PlayButton
+          v-if="object.tracks"
+          split
+          :tracks="object.tracks"
+          low-height
+          :is-playable="object.is_playable"
+        />
+        <Button
+          v-if="object?.tracks?.length && object?.tracks?.length > 2"
+          primary
+          icon="bi-shuffle"
+          low-height
+          :aria-label="labels.shuffle"
+          @click.prevent.stop="shuffle()"
+        >
+          {{ labels.shuffle }}
+        </Button>
+        <DangerousButton
+          v-if="artistCredit[0] &&
+            store.state.auth.authenticated &&
+            artistCredit[0].artist.channel
           /* TODO: Re-implement once attributed_to is not only a number
               && artistCredit[0].artist.attributed_to?.full_username === store.state.auth.fullUsername
           */"
-        :is-loading="isLoading"
-        low-height
-        icon="bi-trash"
-        @confirm="remove()"
-      >
-        {{ t('components.library.AlbumDropdown.button.delete') }}
-      </DangerousButton>
-      <Spacer
-        h
-        grow
-      />
-      <TrackFavoriteIcon
-        v-if="store.state.auth.authenticated"
-        square-small
-        :album="object"
-      />
-      <TrackPlaylistIcon
-        v-if="store.state.auth.authenticated"
-        square-small
-        :album="object"
-      />
-      <!-- TODO: Share Button -->
-      <album-dropdown
-        :object="object"
-        :public-libraries="publicLibraries"
-        :is-loading="isLoading"
-        :is-album="isAlbum"
-        :is-serie="isSerie"
-        :is-channel="isChannel"
-        :artist-credit="artistCredit"
-        @remove="remove"
-      />
-    </Layout>
-  </Header>
+          :is-loading="isLoading"
+          low-height
+          icon="bi-trash"
+          @confirm="remove()"
+        >
+          {{ t('components.library.AlbumDropdown.button.delete') }}
+        </DangerousButton>
+        <Spacer
+          h
+          grow
+        />
+        <TrackFavoriteIcon
+          v-if="store.state.auth.authenticated"
+          default
+          raised
+          square-small
+          :album="object"
+        />
+        <TrackPlaylistIcon
+          v-if="store.state.auth.authenticated"
+          default
+          raised
+          square-small
+          :album="object"
+        />
+        <!-- TODO: Share Button -->
+        <album-dropdown
+          default
+          raised
+          :object="object"
+          :public-libraries="publicLibraries"
+          :is-loading="isLoading"
+          :is-album="isAlbum"
+          :is-serie="isSerie"
+          :is-channel="isChannel"
+          :artist-credit="artistCredit"
+          @remove="remove"
+        />
+      </Layout>
+    </Header>
 
-  <div style="flex: 1;">
     <router-view
       v-if="object"
       :key="route.fullPath"
@@ -280,17 +285,22 @@ const remove = async () => {
       object-type="album"
       @libraries-loaded="libraries = $event"
     />
-  </div>
+    <Spacer grow />
+  </Layout>
 </template>
 
 <style scoped lang="scss">
-  .meta {
-    font-size: 15px;
-    @include light-theme {
-      color: var(--fw-gray-700);
-    }
-    @include dark-theme {
-      color: var(--fw-gray-500);
-    }
+@import '~/style/funkwhale.scss';
+
+.meta {
+  font-size: 15px;
+
+  @include light-theme {
+    color: var(--fw-gray-700);
   }
+
+  @include dark-theme {
+    color: var(--fw-gray-500);
+  }
+}
 </style>

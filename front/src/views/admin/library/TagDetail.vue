@@ -96,10 +96,10 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
         :title="t('views.admin.library.TagDetail.modal.delete.header')"
       >
         {{ t('views.admin.library.TagDetail.button.delete') }}
-        <template #modal-content>
+        <template #content>
           {{ t('views.admin.library.TagDetail.modal.delete.content.warning') }}
         </template>
-        <template #modal-confirm>
+        <template #confirm>
           {{ t('views.admin.library.TagDetail.button.delete') }}
         </template>
       </dangerous-button>
@@ -236,9 +236,11 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
 </template>
 
 <style scoped lang="scss">
- h3.category {
-    margin-bottom: 16px;
-  }
+@import '~/style/funkwhale.scss';
+
+h3.category {
+  margin-bottom: 16px;
+}
 
 .details {
   padding: 0 16px;
@@ -250,6 +252,7 @@ const getQuery = (field: string, value: string) => `${field}:"${value}"`
   @include light-theme {
     border-color: var(--fw-gray-300);
   }
+
   @include dark-theme {
     border-color: var(--fw-gray-800);
   }

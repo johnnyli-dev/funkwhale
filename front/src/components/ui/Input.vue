@@ -3,22 +3,25 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import onKeyboardShortcut from '~/composables/onKeyboardShortcut'
 import { type ColorProps, type VariantProps, type DefaultProps, type RaisedProps, type PastelProps, color } from '~/composables/color.ts'
+import { type WidthProps, width } from '~/composables/width'
 
 import Button from '~/components/ui/Button.vue'
 import Layout from '~/components/ui/Layout.vue'
 
 const { icon, placeholder, ...props } = defineProps<{
-    icon?: string;
-    placeholder?: string;
-    password?: true;
-    search?: true;
-    numeric?: true;
-    label?: string;
-    autofocus?: boolean;
-    reset?:() => void;
-  } & (ColorProps | DefaultProps | PastelProps)
-    & VariantProps
-    & RaisedProps>()
+  icon?: string;
+  placeholder?: string;
+  password?: true;
+  search?: true;
+  numeric?: true;
+  label?: string;
+  autofocus?: boolean;
+  reset?: () => void;
+} & (ColorProps | DefaultProps | PastelProps)
+  & VariantProps
+  & RaisedProps
+  & WidthProps
+>()
 
 // TODO(A11y): Add `inputmode="numeric" pattern="[0-9]*"` to input if model type is number:
 // https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/
@@ -53,7 +56,7 @@ onUnmounted(() =>
   previouslyFocusedElement.value?.focus()
 )
 
-const model = defineModel<string|number>({ required: true })
+const model = defineModel<string | number>({ required: true })
 </script>
 
 <template>
@@ -79,7 +82,7 @@ const model = defineModel<string|number>({ required: true })
     </span>
 
     <input
-      v-bind="{...$attrs, ...attributes, ...color(props, ['solid', 'default', 'secondary'])()}"
+      v-bind="{ ...$attrs, ...attributes, ...color(props, ['solid', 'default', 'secondary'])(width(props)()) }"
       ref="input"
       v-model="model"
       :autofocus="autofocus || undefined"
@@ -93,6 +96,7 @@ const model = defineModel<string|number>({ required: true })
     <div
       v-if="icon"
       class="prefix"
+      :style="`--input-label-gap: ${label ? 7 : 0}px`"
     >
       <i :class="['bi', icon]" />
     </div>
@@ -101,6 +105,7 @@ const model = defineModel<string|number>({ required: true })
     <div
       v-if="props.search"
       class="prefix"
+      :style="`--input-label-gap: ${label ? 7 : 0}px`"
     >
       <i class="bi bi-search" />
     </div>
@@ -119,7 +124,7 @@ const model = defineModel<string|number>({ required: true })
     <!-- Password -->
     <button
       v-if="props.password"
-      v-bind="{...$attrs, ...attributes, ...color(props, ['solid', 'default', 'secondary'])()}"
+      v-bind="{ ...$attrs, ...attributes, ...color(props, ['solid', 'default', 'secondary'])() }"
       style="background:transparent; border:none; appearance:none; height:calc(100% - 16px); color:var(--color); cursor:pointer;"
       role="switch"
       type="button"
@@ -158,9 +163,141 @@ const model = defineModel<string|number>({ required: true })
 </template>
 
 <style lang="scss">
-@import './input.scss';
+@import '~/style/funkwhale.scss';
 
-input[type=number]::-webkit-inner-spin-button {
-    opacity: 1;
+.funkwhale.input {
+  position: relative;
+  flex-grow: 1;
+
+  --padding-v: 9px;
+  --padding: 16px;
+
+  > input {
+    border: none !important;
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-family: $font-main;
+    line-height: 28px;
+    border-radius: var(--fw-border-radius);
+    cursor: text;
+
+    @include light-theme {
+        &.raised {
+          background-color: #ffffff;
+          border-color: var(--border-color);
+        }
+    }
+
+    &:hover {
+      box-shadow: inset 0 0 0 4px var(--border-color);
+    }
+
+    &:focus {
+      box-shadow: inset 0 0 0 4px var(--focus-ring-color);
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    &::placeholder {
+      color: var(--fw-placeholder-color);
+    }
+  }
+
+  &.has-icon > input {
+    padding-left: 36px;
+  }
+
+  > .label {
+    margin-top: -18px;
+    padding-bottom: 8px;
+    font-size:14px;
+    font-weight:600;
+  }
+
+  &:has(>[required])>.label:after {
+      content: ' *';
+  }
+
+  > .prefix,
+  > .input-right {
+    align-items: center;
+    font-size: 14px;
+    color: var(--fw-placeholder-color);
+  }
+
+  > .prefix {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    height: calc(100% - var(--input-label-gap));
+    min-width: 48px;
+    display: flex;
+
+    > i {
+      font-size:18px;
+      margin: auto;
+    }
+  }
+
+  &:has(>.prefix)>input {
+    padding-left: 40px;
+  }
+
+  > .input-right {
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
+    height: 100%;
+    min-width: 48px;
+    display: flex;
+
+    > i {
+      font-size:18px;
+    }
+
+    > .span-right {
+      padding: calc(var(--padding-v) - 1px) var(--padding) calc(var(--padding-v) + 1px) var(--padding);
+
+      > .button {
+        margin-right: -16px;
+        margin-top: 2px;
+        border-bottom-left-radius: 0px;
+        border-top-left-radius: 0px;
+      }
+    }
+
+  }
+
+  > .search {
+    > i {
+      font-size:18px;
+    }
+    &.button {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+  &:has(>.search)>input {
+    padding-right: 140px;
+  }
+
+  > .show-password {
+    justify-content:center;
+  }
+  &:has(>.show-password)>input {
+    padding-right: 40px;
+  }
+
+  >.reset {
+    min-width: auto;
+    margin: 4px;
+
+    // Make button fit snuggly into rounded border
+    border-radius: 4px;
+  }
 }
 </style>

@@ -17,10 +17,11 @@
     "tracks": "{n} track | {n} tracks",
     "episodes": "{n} episode | {n} episodes",
     "by-user": "by {username}",
-    "go-to": "Go to",
     "pagination": {
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "ellipsis": "…",
+      "enterPageNumber": "Go to page…"
     },
     "aria": {
       "close": "Close",
@@ -46,7 +47,7 @@
       },
       "pagination": {
         "nav": "Pagination Navigation",
-        "gotoPage": "Go to Page {n}",
+        "goToPage": "Go to Page {n}",
         "gotoPrevious": "Go to Previous Page",
         "gotoNext": "Go to Next Page",
         "currentPage": "Current Page, Page {n}"
@@ -853,7 +854,7 @@
         "button": {
           "delete": "Delete",
           "deleteAccount": "Delete my account…",
-          "deleteAccountConfirm": "Delete my account",
+          "deleteAccountConfirm": "I accept the risk. Delete my account",
           "disableSubsonic": "Disable access",
           "edit": "Edit",
           "password": "Change password",
@@ -1905,11 +1906,14 @@
       "TagDetail": {
         "header": {
           "channels": "Channels",
-          "tracks": "Tracks"
+          "tracks": "Tracks",
+          "artists": "Artists",
+          "albums": "Albums"
         },
         "link": {
-          "albums": "Albums",
-          "artists": "Artists",
+          "albums": "Browse Albums...",
+          "artists": "Browse artists...",
+          "channels": "Browse channels...",
           "moderation": "Open in moderation interface"
         }
       },

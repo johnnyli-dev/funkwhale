@@ -180,7 +180,7 @@ if (!isWebGLSupported) {
 
 <template>
   <section
-    class="main opaque component-queue"
+    class="main opaque component-queue default solid"
     :aria-label="labels.queue"
   >
     <div
@@ -401,7 +401,7 @@ if (!isWebGLSupported) {
                 @click="store.commit('ui/queueFocused', null)"
               />
               <Button
-                red
+                destructive
                 outline
                 icon="bi-trash-fill"
                 style="float: right; margin-right: 16px;"

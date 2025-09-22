@@ -259,9 +259,7 @@ const handleRemovedNote = (uuid: string) => {
         </tr>
       </tbody>
     </table>
-    <template
-      v-if="!isCollapsed"
-    >
+    <template v-if="!isCollapsed">
       <Layout flex>
         <div class="column">
           <h3>
@@ -449,10 +447,10 @@ const handleRemovedNote = (uuid: string) => {
             :icon="`${action.iconColor} ${action.icon}`"
           >
             {{ action.label }}
-            <template #modal-content>
+            <template #content>
               {{ action.modalContent }}
             </template>
-            <template #modal-confirm>
+            <template #confirm>
               {{ action.modalConfirmLabel }}
             </template>
           </dangerous-button>

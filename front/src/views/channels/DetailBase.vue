@@ -2,7 +2,7 @@
 import type { Channel } from '~/types'
 
 import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
-import { computed, ref, reactive, watch, watchEffect } from 'vue'
+import { computed, ref, reactive, watch, watchEffect, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from '~/store'
 import { useModal } from '~/ui/composables/useModal.ts'
@@ -20,6 +20,7 @@ import HumanDuration from '~/components/common/HumanDuration.vue'
 import PlayButton from '~/components/audio/PlayButton.vue'
 import TagsList from '~/components/tags/List.vue'
 import RadioButton from '~/components/radios/Button.vue'
+import RenderedDescription from '~/components/common/RenderedDescription.vue'
 
 import Loader from '~/components/ui/Loader.vue'
 import Layout from '~/components/ui/Layout.vue'
@@ -47,7 +48,7 @@ const { report, getReportableObjects } = useReport()
 const store = useStore()
 
 const object = ref<Channel | null>(null)
-const editForm = ref()
+const editForm = useTemplateRef('editForm')
 const totalTracks = ref(0)
 
 const edit = reactive({
@@ -153,14 +154,20 @@ const updateSubscriptionCount = (delta: number) => {
 const tabs = ref([
   {
     title: t('views.channels.DetailBase.link.channelOverview'),
-    to: {name: 'channels.detail', params: { id: props.id }}
+    to: { name: 'channels.detail', params: { id: props.id } }
 
   },
   {
     title: t('views.channels.DetailBase.link.channelEpisodes'),
-    to: {name: 'channels.detail.episodes', params: { id: props.id }}
+    to: { name: 'channels.detail.episodes', params: { id: props.id } }
   }
 ])
+
+const renderedDescription = computed(() => {
+  const description = object.value?.artist?.description
+  return description && ({ text: description.text || undefined, html: description.html })
+}
+)
 </script>
 
 <template>
@@ -200,14 +207,10 @@ const tabs = ref([
           no-gap
         >
           <template v-if="totalTracks > 0">
-            <span
-              v-if="object.artist?.content_category === 'podcast'"
-            >
+            <span v-if="object.artist?.content_category === 'podcast'">
               {{ t('views.channels.DetailBase.meta.episodes', totalTracks) }}
             </span>
-            <span
-              v-else
-            >
+            <span v-else>
               {{ t('views.channels.DetailBase.meta.tracks', totalTracks) }}
             </span>
             <i class="bi bi-dot" />
@@ -232,9 +235,7 @@ const tabs = ref([
             <span>
               {{ t('views.channels.DetailBase.header.podcastChannel') }}
             </span>
-            <span
-              v-if="!object.actor"
-            >
+            <span v-if="!object.actor">
               <i class="bi bi-dot" />
               <a
                 :href="object.url || object.rss_url"
@@ -242,7 +243,7 @@ const tabs = ref([
                 target="_blank"
               >
                 <i class="bi bi-box-arrow-up-right" />
-                {{ t('views.channels.DetailBase.link.mirrored', {domain: externalDomain}) }}
+                {{ t('views.channels.DetailBase.link.mirrored', { domain: externalDomain }) }}
               </a>
             </span>
           </template>
@@ -268,11 +269,10 @@ const tabs = ref([
           />
         </Layout>
       </Layout>
-      <rendered-description
-        :content="object.artist?.description"
+      <RenderedDescription
+        :content="renderedDescription"
         :update-url="`channels/${object.uuid}/`"
         :can-update="false"
-        @updated="object = $event"
       />
       <Layout
         flex
@@ -306,10 +306,13 @@ const tabs = ref([
           low-height
         />
 
+        <Spacer grow />
+
         <Popover>
           <template #default="{ toggleOpen }">
             <OptionsButton
               is-square-small
+              raised
               @click="toggleOpen"
             />
           </template>
@@ -327,11 +330,11 @@ const tabs = ref([
               target="_blank"
               icon="bi-box-arrow-up-right"
             >
-              {{ t('views.channels.DetailBase.link.domainView', {domain: object.actor.domain}) }}
+              {{ t('views.channels.DetailBase.link.domainView', { domain: object.actor.domain }) }}
             </PopoverItem>
             <hr>
             <PopoverItem
-              v-for="obj in getReportableObjects({account: object.attributed_to, channel: object})"
+              v-for="obj in getReportableObjects({ account: object.attributed_to, channel: object })"
               :key="obj.target.type + obj.target.id"
               icon="bi-share"
               @click.stop.prevent="report(obj)"
@@ -347,24 +350,24 @@ const tabs = ref([
               >
                 {{ t('views.channels.DetailBase.button.edit') }}
               </PopoverItem>
-              <dangerous-button
+              <DangerousButton
                 v-if="object"
                 popover-item
                 :title="t('views.channels.DetailBase.button.confirm')"
                 :is-loading="isLoading"
                 icon="bi-trash"
-                @confirm="remove()"
+                @confirm="remove"
               >
-                {{ t('views.channels.DetailBase.button.confirm') }}
-                <template #modal-content>
+                <template #default>
+                  {{ t('views.channels.DetailBase.button.confirm') }}
+                </template>
+                <template #content>
                   {{ t('views.channels.DetailBase.modal.delete.content.warning') }}
                 </template>
-                <template #modal-confirm>
-                  <p>
-                    {{ t('views.channels.DetailBase.button.confirm') }}
-                  </p>
+                <template #confirm>
+                  {{ t('views.channels.DetailBase.button.confirm') }}
                 </template>
-              </dangerous-button>
+              </DangerousButton>
             </template>
             <template v-if="store.state.auth.availablePermissions['library']">
               <hr>
@@ -377,10 +380,6 @@ const tabs = ref([
             </template>
           </template>
         </Popover>
-        <Spacer
-          h
-          grow
-        />
         <subscribe-button
           v-if="store.state.auth.authenticated && object?.attributed_to.full_username !== store.state.auth.fullUsername"
           low-height
@@ -412,24 +411,32 @@ const tabs = ref([
         <Modal
           v-if="isOwner"
           v-model="showEditModal"
-          :title="
-            object.artist?.content_category === 'podcast'
-              ? t('views.channels.DetailBase.header.podcastChannel')
-              : t('views.channels.DetailBase.header.artistChannel')
+          :title="object.artist?.content_category === 'podcast'
+            ? t('views.channels.DetailBase.header.podcastChannel')
+            : t('views.channels.DetailBase.header.artistChannel')
           "
         >
-          <div class="scrolling content">
-            <channel-form
-              ref="editForm"
-              :object="object"
-              @loading="edit.loading = $event"
-              @submittable="edit.submittable = $event"
-              @updated="fetchData"
-            />
-            <div class="ui hidden divider" />
-          </div>
+          <Spacer />
+          <channel-form
+            ref="editForm"
+            :object="object"
+            @loading="edit.loading = $event"
+            @submittable="edit.submittable = $event"
+            @updated="fetchData"
+          />
           <template #actions>
+            <Spacer grow />
             <Button
+              primary
+              autofocus
+              low-height
+              :is-loading="edit.loading"
+              :disabled="!edit.submittable"
+              @click.stop="() => { editForm?.submit(); }"
+            >
+              {{ t('views.channels.DetailBase.button.updateChannel') }}
+            </Button>
+            <!-- <Button
               primary
               autofocus
               low-height
@@ -438,11 +445,12 @@ const tabs = ref([
               @click.stop="editForm?.submit"
             >
               {{ t('views.channels.DetailBase.button.updateChannel') }}
-            </Button>
+            </Button> -->
           </template>
         </Modal>
         <Button
           secondary
+          raised
           icon="bi-rss"
           square-small
           @click.stop.prevent="showSubscribeModal = true"
@@ -454,31 +462,29 @@ const tabs = ref([
           :cancel="t('views.channels.DetailBase.button.cancel')"
         >
           <div class="scrollable content">
-            <div class="description">
+            <Layout class="description">
               <template v-if="object.rss_url">
                 <h3>
                   <i class="feed icon" />
                   {{ t('views.channels.DetailBase.modal.subscribe.rss.header') }}
                 </h3>
-                <p>
-                  {{ t('views.channels.DetailBase.modal.subscribe.rss.content.help') }}
-                </p>
-                <copy-input :value="object.rss_url" />
+                <copy-input
+                  :value="object.rss_url"
+                  :label="t('views.channels.DetailBase.modal.subscribe.rss.content.help')"
+                />
               </template>
               <template v-if="object.actor">
                 <h3>
                   <i class="bell icon" />
                   {{ t('views.channels.DetailBase.modal.subscribe.fediverse.header') }}
                 </h3>
-                <p>
-                  {{ t('views.channels.DetailBase.modal.subscribe.fediverse.content.help') }}
-                </p>
                 <copy-input
                   id="copy-tag"
                   :value="`@${object.actor.full_username}`"
+                  :label="t('views.channels.DetailBase.modal.subscribe.fediverse.content.help')"
                 />
               </template>
-            </div>
+            </Layout>
           </div>
         </Modal>
       </Layout>
@@ -501,20 +507,26 @@ const tabs = ref([
 </template>
 
 <style scoped lang="scss">
-  .channel-image {
-    border-radius: 50%;
+@import '~/style/funkwhale.scss';
+
+.channel-image {
+  border-radius: 50%;
+}
+
+.huge {
+  width: 200px;
+  height: 200px;
+}
+
+.meta {
+  font-size: 15px;
+
+  @include light-theme {
+    color: var(--fw-gray-700);
   }
-  .huge {
-    width: 200px;
-    height: 200px;
+
+  @include dark-theme {
+    color: var(--fw-gray-500);
   }
-  .meta {
-    font-size: 15px;
-    @include light-theme {
-      color: var(--fw-gray-700);
-    }
-    @include dark-theme {
-      color: var(--fw-gray-500);
-    }
-  }
+}
 </style>

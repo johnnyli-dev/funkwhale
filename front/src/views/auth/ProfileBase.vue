@@ -83,17 +83,17 @@ watch(props, fetchData, { immediate: true })
 const { copy, copied, isSupported } = useClipboard()
 
 const tabs = ref([{
-  title:  t('views.auth.ProfileBase.link.overview') ,
-  to:  { name: 'profile.overview', params: routerParams }
+  title: t('views.auth.ProfileBase.link.overview'),
+  to: { name: 'profile.overview', params: routerParams }
 }, {
-  title:  t('views.auth.ProfileBase.link.activity') ,
-  to:  { name: 'profile.activity', params: routerParams }
+  title: t('views.auth.ProfileBase.link.activity'),
+  to: { name: 'profile.activity', params: routerParams }
 }, ...(
   store.state.auth.authenticated && fullUsername.value === store.state.auth.fullUsername
     ? [{
-        title: t('views.auth.ProfileBase.link.manageUploads') ,
-        to: { name: 'profile.manageUploads', params: routerParams }
-      }]
+      title: t('views.auth.ProfileBase.link.manageUploads'),
+      to: { name: 'profile.manageUploads', params: routerParams }
+    }]
     : []
 )])
 
@@ -115,7 +115,7 @@ const isOpen = useModal('artist-description').isOpen
       :action="{
         text: t('views.auth.ProfileBase.link.edit'),
         // @ts-ignore
-        to:'/settings',
+        to: '/settings',
         // @ts-ignore
         primary: true,
         // @ts-ignore
@@ -228,36 +228,36 @@ const isOpen = useModal('artist-description').isOpen
   </Layout>
 </template>
 
-<style scoped lang="scss">
-  img.avatar {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-  }
+<style scoped>
+img.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+}
 
-  span.avatar {
-    display: block;
-    font-size: 150px;
-    font-style: normal;
-    font-weight: 800;
-    text-align: center;
-    align-content: center;
-    background-color: var(--fw-gray-500);
-    border-radius: 50%;
-    width: 200px;
-    height: 200px;
-  }
+span.avatar {
+  display: block;
+  font-size: 150px;
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+  align-content: center;
+  background-color: var(--fw-gray-500);
+  border-radius: 50%;
+  width: 200px;
+  height: 200px;
+}
 
-  h1 {
-    font-size: 48px;
-    margin-bottom: 8px;
-  }
+h1 {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
 
-  a.edit span {
-    color: var(--fw-primary);
+a.edit span {
+  color: var(--fw-primary);
 
-    &:hover {
-      color: var(--color);
-    }
+  &:hover {
+    color: var(--color);
   }
+}
 </style>

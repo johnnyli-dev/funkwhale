@@ -105,6 +105,7 @@ const fetchData = async () => {
   } catch (error) {
     useErrorHandler(error as Error)
     result.value = undefined
+    setTimeout(()=> page.value = 1, 1000)
   } finally {
     measureLoading()
     isLoading.value = false
@@ -145,8 +146,6 @@ const { to: upload } = useModal('upload')
     stack
     main
   >
-    <!-- TODO: Find out why lint:tsc doesn't like `onClick` while language server does -->
-    <!-- @vue-ignore -->
     <Header
       page-heading
       :h1="t('components.library.Podcasts.header.browse')"

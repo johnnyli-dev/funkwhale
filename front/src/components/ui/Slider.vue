@@ -16,12 +16,12 @@ const keys = computed(() => Object.keys(props.options) as T[])
 const model = defineModel<T | undefined>({ required: true })
 
 const index = computed({
-  get () {
+  get() {
     return model.value
       ? keys.value.indexOf(model.value)
       : undefined
   },
-  set (newIndex) {
+  set(newIndex) {
     model.value = newIndex
       ? keys.value[newIndex]
       : undefined
@@ -43,8 +43,8 @@ onMounted(() => {
     :style="`
       --step-size: calc(100% / ${keys.length + 2});
       --slider-width: calc(var(--step-size) * ${keys.length - 1} + 16px);
-      --slider-opacity: ${ index === undefined ? .5 : 1 };
-      --current-step: ${ index === undefined ? keys.length - 1 : index };
+      --slider-opacity: ${index === undefined ? .5 : 1};
+      --current-step: ${index === undefined ? keys.length - 1 : index};
     `"
   >
     <!-- Label -->
@@ -71,7 +71,7 @@ onMounted(() => {
       <button
         v-for="key in keys"
         :key="key"
-        :class="[$style.key, { [$style.current]: key === model } ]"
+        :class="[$style.key, { [$style.current]: key === model }]"
         style="flex-basis: var(--step-size); padding-bottom: 8px;"
         type="button"
         tabindex="-1"
@@ -131,6 +131,8 @@ onMounted(() => {
 </template>
 
 <style module lang="scss">
+@import '~/style/funkwhale.scss';
+
 .slider {
   .label {
     margin-top: -18px;
@@ -138,14 +140,17 @@ onMounted(() => {
     font-size: 14px;
     font-weight: 600;
   }
+
   .key {
     all: unset;
     cursor: pointer;
     opacity: .7;
+
     &.current {
-        opacity: 1;
+      opacity: 1;
     }
   }
+
   .description {
     font-size: 12px;
     font-weight: 600;
@@ -155,11 +160,13 @@ onMounted(() => {
     --inset: calc(var(--step-size) * var(--current-step));
     margin-left: var(--inset);
     margin-right: calc(0px - var(--inset));
+
     p {
       margin: 0;
       line-height: 1.5em;
     }
   }
+
   // Fake slider
   .range {
     width: calc(var(--step-size) * var(--current-step) + 4px);
@@ -173,17 +180,21 @@ onMounted(() => {
     pointer-events: none;
     opacity: var(--slider-opacity);
   }
+
   input[type=range]::-moz-range-thumb {
     background-color: var(--fw-primary);
     transition: all .1s;
     pointer-events: none;
   }
+
   input[type="range"]::-moz-range-track {
     border-radius: 8px;
+
     @include light-theme {
       background: var(--fw-gray-400);
     }
   }
+
   .pin {
     border-radius: 8px;
     width: 16px;
@@ -196,16 +207,18 @@ onMounted(() => {
     transition: all .1s;
     pointer-events: none;
   }
+
   input:focus~.pin,
   input:hover~.pin {
     outline: 1px solid currentColor;
   }
+
   &[disabled] .pin {
     display: none;
   }
+
   &[disabled] * {
     pointer-events: none;
   }
 }
-
 </style>

@@ -17,6 +17,8 @@ interface Props {
   fieldId: string
 }
 
+// TODO: Migrate `defaultShow` and `copyButton` functionality to ui password component and delete this module
+
 const emit = defineEmits<Events>()
 const props = withDefaults(defineProps<Props>(), {
   defaultShow: false,
@@ -67,14 +69,14 @@ const copyPassword = () => {
 </template>
 
 <style lang="scss" scoped>
-  .funkwhale.input .input-right.copy {
-    position: absolute;
-    background:transparent;
-    border:none;
-    appearance:none;
-    right: 40px;
-    bottom: 12px;
-    font-size: 18px;
-    color: var(--fw-placeholder-color);
-  }
+.funkwhale.input .input-right.copy {
+  position: absolute;
+  background:transparent;
+  border:none;
+  appearance:none;
+  right: 40px;
+  bottom: 12px;
+  font-size: 18px;
+  color: var(--fw-placeholder-color);
+}
 </style>

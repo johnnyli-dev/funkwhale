@@ -19,8 +19,8 @@ const shouldDelayClose = ref(true)
 const isOpenDelayed = refDebounced(isOpen, () => isOpen.value ? 0 : (shouldDelayClose.value ? 300 : 0))
 
 const { positioning = 'vertical', ...colorProps } = defineProps<{
-  positioning?:'horizontal' | 'vertical'
-} &(ColorProps | DefaultProps) & RaisedProps>()
+  positioning?: 'horizontal' | 'vertical'
+} & (ColorProps | DefaultProps) & RaisedProps>()
 
 // Template refs
 const popover = ref()
@@ -162,15 +162,85 @@ watch(isOpen, (isOpen) => {
         :style="position"
         :class="{ 'is-mobile': isMobile }"
         class="funkwhale popover"
-        v-bind="color(colorProps)()"
+        v-bind="color(colorProps, ['default'])()"
         style="display:flex; flex-direction:column;"
       >
-        <slot name="items" />
+        <slot
+          name="items"
+          :close="() => isOpen = false"
+        />
       </div>
     </div>
   </teleport>
 </template>
 
 <style lang="scss">
-@import './popover.scss'
+@import '~/style/funkwhale.scss';
+
+.funkwhale.popover-container {
+  width: max-content;
+
+  &.split-button {
+     display: inline-flex;
+     gap: 0;
+   }
+}
+
+.funkwhale.popover-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99999;
+
+  &:not(.is-mobile) {
+    pointer-events: none;
+  }
+}
+
+.funkwhale.popover {
+    border: 1px solid var(--fw-border-color);
+    background-color: color-mix(in oklab, var(--background-color) 98%, var(--color));
+
+    hr {
+      border-bottom: 1px solid var(--fw-border-color);
+    }
+
+    @include light-theme {
+      --fw-border-color: var(--fw-gray-500);
+
+    }
+
+    @include dark-theme {
+      --fw-border-color: var(--fw-gray-800);
+
+      .popover-item:hover {
+        background-color: var(--hover-background-color);
+      }
+    }
+
+    pointer-events: auto;
+
+    &.is-mobile {
+      width: 90vw;
+      margin: 0 5vw;
+      left: 0 !important;
+      box-shadow: 0 0 0 1000vh rgba(0,0,0,0.2),
+                  0 0 100vh rgba(0,0,0,0.6);
+    }
+
+    position: absolute;
+    padding: 16px;
+    border-radius: var(--fw-border-radius);
+    min-width: 246px;
+    z-index: 999;
+
+    font-size: 0.875rem;
+
+    hr {
+      padding-top: 12px;
+      margin-bottom: 12px;
+    }
+  }
 </style>
